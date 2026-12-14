@@ -1,6 +1,6 @@
 ---
 tema: viv-M11012
-titulo: Cádiz roza los 3100 €/m² y supera en un 47,9 % a su provincia
+titulo: Cádiz supera en un 47,9 % la media de su provincia
 descripcion: Cádiz se tasó en 3021,1 €/m² en 2026T2, un 28,3 % sobre España y un 47,9 % sobre la media provincial. Baja un 2,5 % desde su máximo. Suelo urbano.
 entradilla: Cádiz marcó su máximo en el primer trimestre de 2026 y el segundo deja el valor tasado en 3021,1 euros por metro cuadrado, el más alto de los 12 municipios gaditanos con dato.
 periodo_datos: 2026T2

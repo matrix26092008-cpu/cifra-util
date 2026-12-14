@@ -34,4 +34,4 @@ Mientras la vivienda llega a su máximo, el suelo ha bajado en el último año.
 
 Son medias de toda la provincia. No valen como tasación: el precio de cada inmueble depende de su localidad, su estado y su entorno.
 
-Como referencia práctica, recuerda que el valor tasado es la cifra técnica con la que trabajan las entidades de crédito; no equivale al precio final de una compraventa, que se negocia caso a caso según la vivienda y su entorno.
+Si estás valorando tu casa, lo más fiable es cruzar esta media con ventas recientes de pisos parecidos en tu localidad.

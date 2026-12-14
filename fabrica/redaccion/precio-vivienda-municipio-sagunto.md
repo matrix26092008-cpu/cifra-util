@@ -36,3 +36,5 @@ El máximo de la serie es de 1709,2 €/m² en el segundo trimestre de 2008. La 
 La estadística de suelo es provincial. En Valencia/València, 261,36 €/m² de media (21,5 % más que hace un año), con 443 compraventas. En el tramo de municipios más poblados, 434,45 €/m², un 26,1 % más.
 
 Para quien compra o vende, un valor cercano al pico anterior invita a revisar las tasaciones al cierre de cada trimestre.
+
+En conjunto, el municipio ha recorrido casi todo el camino hasta su máximo anterior, pero el último trimestre apenas se mueve, lo que sugiere una fase de estabilización.

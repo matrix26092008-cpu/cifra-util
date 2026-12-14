@@ -33,3 +33,5 @@ La estadística de suelo pertenece al conjunto de la provincia: **261,36 €/m²
 ### Para quien compra o vende
 
 Son medias de toda la provincia, que incluye entornos muy distintos. Antes de fijar un precio, compáralo con operaciones recientes de tu zona.
+
+Un apunte útil: en esta provincia la distancia entre vivienda nueva y usada es marcada, así que conviene saber en qué grupo está el inmueble antes de comparar precios, y recordar que el valor tasado es una referencia técnica y no un precio de cierre.

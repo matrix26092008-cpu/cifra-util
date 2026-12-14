@@ -33,3 +33,5 @@ Hay 1095 tasaciones detrás de la media, la mayor base de esta serie, para una p
 ### Suelo en la provincia de Barcelona
 
 En el tramo de municipios más poblados, el suelo urbano costó 438,08 €/m² (12,1 % más que hace un año). Para el conjunto de la provincia, 226,24 €/m² (-2,4 %), con 732 compraventas. La estadística no llega al nivel municipal.
+
+Para quien compra o vende, un valor cercano a la media nacional en una provincia mucho más cara significa que el municipio queda en una franja intermedia, útil como alternativa en la comparación de zonas.

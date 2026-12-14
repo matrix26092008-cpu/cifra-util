@@ -1,6 +1,6 @@
 ---
 tema: viv-P06
-titulo: Badajoz, en el puesto 47 de 52: 1029 €/m² y solo un 9,3 % más en un año
+titulo: Badajoz, puesto 47 de 52: 1029 €/m² y un 9,3 % más en un año
 descripcion: Badajoz: 1029 €/m² en 2026T2, un 56,3 % bajo la media nacional y a poca distancia del máximo de 1065,4 €/m² de 2008. Suelo a 112,28 €/m².
 entradilla: La provincia de Badajoz está casi en su máximo histórico de 2008, aunque a un nivel bajo respecto a España.
 periodo_datos: 2026T2
@@ -33,3 +33,7 @@ El suelo de todos los tamaños costó 112,28 €/m², con una variación interan
 ### Matiz
 
 Medias provinciales: orientan, pero no reemplazan a una tasación concreta.
+
+### Lectura rápida
+
+Badajoz combina un nivel de precio bajo con un valor tasado muy próximo al máximo de la serie. La subida del último año es inferior a la media española y el suelo urbano retrocede ligeramente. Para quien quiera comparar con otras provincias, lo más útil es la posición 47 de 52 y la distancia con la media de España.

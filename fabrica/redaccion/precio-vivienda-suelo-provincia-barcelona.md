@@ -32,3 +32,7 @@ El suelo de todos los tamaños marcó 226,24 €/m², con una variación interan
 ### Cómo usarlo
 
 Es el promedio de toda la provincia. Dentro de ella hay municipios muy por encima y otros muy por debajo; consulta el de tu interés antes de sacar conclusiones.
+
+### Contexto de la tabla
+
+Barcelona queda por delante de casi todas las demás provincias y su valor tasado supera ampliamente la media española. Aun así, su subida a doce meses es menor que la del conjunto del país. Esto es útil si comparas con otras zonas: la provincia parte de un nivel alto y se mueve más despacio.

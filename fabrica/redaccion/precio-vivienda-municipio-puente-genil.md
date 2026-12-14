@@ -33,3 +33,5 @@ La subida del último año es casi idéntica al 12,5 % de España, pero los plaz
 ### Suelo urbano
 
 La estadística de suelo es provincial. En Córdoba, 178,79 €/m² de media (15,4 % más en un año) y 124 compraventas; en el tramo de municipios medianos, 205,68 €/m², con una subida de 31,0 %.
+
+Si vas a vender, ten presente que una media tan baja y con pocas tasaciones se mueve con facilidad: una operación atípica puede desplazarla de un trimestre a otro.

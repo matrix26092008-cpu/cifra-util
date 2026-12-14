@@ -27,3 +27,5 @@ Frente a la media española (2355 €/m²) queda un 31,3 % por encima, y es el p
 ### El suelo se mide por provincia
 
 En Santa Cruz de Tenerife, el suelo urbano se vendió a 264,04 €/m² de media, con una subida de 5,4 % en el año y 89 compraventas. En el tramo de municipios medianos, a 227,19 €/m², un 3,0 % más. Son valores de terreno, no de vivienda.
+
+En la práctica, una subida anual tan alta aconseja actualizar cualquier referencia antigua antes de fijar un precio, y comparar siempre con viviendas de características similares.

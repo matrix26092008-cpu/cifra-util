@@ -35,3 +35,5 @@ La vivienda ha subido a buen ritmo, pero el suelo casi no se ha movido en el úl
 ### ¿Se puede usar para tasar?
 
 No: son medias de la provincia. Sirven para situarse, pero el valor de un inmueble depende del municipio, la zona y el estado de conservación.
+
+Una pauta para vendedores: si tu vivienda supera los cinco años, la referencia más cercana es la de 1811,8 €/m²; si es de estreno, la de 2169,5 €/m². Y para compradores, recuerda que el valor tasado es una referencia técnica, no el precio de cierre.

@@ -29,3 +29,5 @@ La estadística solo llega a la provincia: **126,72 €/m²**, con una variació
 ### Qué conviene recordar
 
 Se trata de medias de toda la provincia; el valor de una vivienda cambia según el municipio y su estado. Utiliza estos datos como punto de partida y compáralos con ventas recientes de tu entorno.
+
+Un apunte para quien vende: con un avance anual tan marcado, el valor tasado puede quedarse corto frente a lo que se pida en operaciones recientes, o ir por delante en zonas donde el mercado no se mueve. Contrasta siempre con ventas cerradas cerca de tu vivienda.

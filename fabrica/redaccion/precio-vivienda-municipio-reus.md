@@ -31,3 +31,5 @@ La serie tuvo su valor más alto en el cuarto trimestre de 2007, con 1993,6 €/
 La estadística de suelo es provincial: 115,59 €/m² de media, 1,0 % más que hace un año, con 234 compraventas. En el tramo de los municipios más poblados, 120,10 €/m², con una variación de -53,2 %; una caída tan grande en un tramo concreto aconseja cautela.
 
 Para quien compra o vende, el ajuste del último trimestre no cambia la lectura anual, pero conviene seguir los próximos datos.
+
+Con una muestra tan amplia, la cifra es fiable como promedio del municipio, pero no sustituye al análisis de la zona y del estado de la vivienda.

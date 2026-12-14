@@ -36,3 +36,5 @@ Los datos de suelo son provinciales: **98,77 €/m²**, con una variación inter
 ### Conclusión
 
 Son medias de toda la provincia y, en mercados pequeños, unas pocas ventas pueden alterarlas bastante. Úsalas como orientación, no como valor de un inmueble concreto.
+
+Para quien compra, la prudencia es útil: en una provincia con poca oferta, el precio pedido de un inmueble puede desviarse bastante de la media tasada, y el margen de negociación suele depender más de cada caso que del promedio.

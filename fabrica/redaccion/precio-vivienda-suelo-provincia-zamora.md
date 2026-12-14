@@ -1,6 +1,6 @@
 ---
 tema: viv-P49
-titulo: Zamora: el suelo urbano cae un 36,2 % mientras la vivienda sube un 14,0 %
+titulo: Zamora: vivienda +14,0 % y suelo urbano con -36,2 % en un año
 descripcion: Zamora tasa la vivienda a 1005,7 €/m² en el 2.º trimestre de 2026, puesto 48 de 52. El suelo urbano marca -36,2 % interanual con 46 compraventas.
 entradilla: Zamora registra una vivienda a 1005,7 €/m² que sube, y un suelo urbano que retrocede con fuerza en el último año.
 periodo_datos: 2026T2

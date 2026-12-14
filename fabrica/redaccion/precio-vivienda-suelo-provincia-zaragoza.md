@@ -31,3 +31,5 @@ La estadística de suelo es provincial. En Zaragoza el precio fue de 161,17 €/
 ### Cómo leer estos datos
 
 Son medias de toda la provincia. En el valor de un piso influyen el municipio, la zona, la antigüedad y el estado, de modo que ninguna media sustituye a una tasación profesional ni a la comparación con ventas recientes cercanas.
+
+Un apunte final para vendedores: con un pico histórico todavía por recuperar, el valor tasado puede servir como techo de referencia prudente, pero la cifra real de una operación depende de lo que se pague por viviendas parecidas en el barrio.

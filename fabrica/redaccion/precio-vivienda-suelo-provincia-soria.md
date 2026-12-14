@@ -32,4 +32,4 @@ La estadística de suelo es provincial. En Soria el precio fue de 62,71 €/m²,
 
 Estas cifras son medias de la provincia, no precios de inmuebles concretos. En una provincia de mercado tan acotado, unas pocas operaciones pueden cambiar mucho el promedio.
 
-Como referencia práctica, recuerda que el valor tasado es la cifra técnica con la que trabajan las entidades de crédito; no equivale al precio final de una compraventa, que se negocia caso a caso según la vivienda y su entorno.
+Con un mercado tan pequeño, cada cifra de esta ficha conviene leerla como indicio y no como sentencia.

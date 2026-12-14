@@ -29,3 +29,5 @@ Se han usado 119 tasaciones. El municipio tiene 27.666 habitantes según el padr
 ### Terreno urbano
 
 La estadística de suelo es provincial. En Valencia/València, 261,36 €/m² de media, un 21,5 % más que hace un año; en el tramo de municipios medianos, 310,58 €/m² (41,9 % más). Hubo 443 compraventas de suelo en la provincia.
+
+Dada la rapidez del avance, los datos de hace dos o tres años describen un municipio bastante distinto del actual, y conviene no usarlos como referencia.

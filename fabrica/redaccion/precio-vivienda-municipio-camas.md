@@ -2,7 +2,7 @@
 tema: viv-M41021
 titulo: Camas: 1768,7 €/m² y un 18,2 % más que hace un año
 descripcion: Camas se tasó en 1768,7 €/m² en 2026T2, un 24,9 % bajo España y un 6,4 % bajo la media de Sevilla. Sube un 18,2 % anual. Suelo urbano provincial.
-entradilla: Camas anota una de las subidas anuales más altas de su entorno, un 18,2 %, aunque su valor tasado de 1768,7 euros por metro cuadrado sigue bajo la media sevillana.
+entradilla: Camas sube un 18,2 % en un año, por encima del conjunto de España, aunque su valor tasado de 1768,7 euros por metro cuadrado sigue bajo la media sevillana.
 periodo_datos: 2026T2
 redactado_por: IA (Claude, Anthropic) a partir del encargo de la estación 5
 fecha: 2026-12-14

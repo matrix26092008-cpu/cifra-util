@@ -31,3 +31,5 @@ El último trimestre aporta un 0,6 %; el último año, un 16,6 %, por encima del
 El suelo urbano se estudia por provincia. En la Comunidad de Madrid se vendió a 420,55 €/m² de media (17,5 % más que hace un año), con 482 compraventas. En el tramo de municipios medianos, a 347,25 €/m², un 18,4 % más.
 
 Para quien compra o vende, la lectura es que el municipio queda en una posición intermedia: caro frente al país, asequible frente a la comunidad.
+
+Con 102 tasaciones, una operación fuera de lo normal puede mover la media, por lo que conviene observar varios trimestres antes de extraer conclusiones firmes.

@@ -1,6 +1,6 @@
 ---
 tema: viv-M07026
-titulo: Eivissa, tercera de España en valor tasado, cede un 4,4 % en el trimestre
+titulo: Eivissa, 3.ª en valor tasado, cede un 4,4 % en el trimestre
 descripcion: Eivissa se tasó en 5473,3 €/m² en 2026T2, un 132,4 % sobre España. Baja un 4,4 % en el trimestre desde su máximo y sube un 2,7 % anual.
 entradilla: Eivissa ocupa el puesto 3 de 306 municipios grandes, con 5473,3 euros por metro cuadrado, pero el último trimestre trae un retroceso del 4,4 % desde su máximo.
 periodo_datos: 2026T2

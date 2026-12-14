@@ -28,3 +28,5 @@ La media se obtiene de 142 tasaciones en un municipio de 42.856 habitantes (1 de
 Los datos de suelo urbano llegan solo hasta la provincia: 246,44 €/m² de media, con un 25,6 % más que hace un año y 129 compraventas. Para el tramo de municipios medianos, 258,82 €/m² (5,9 % más).
 
 Para quien compra o vende, la comparación con el máximo de 2008 ofrece una referencia útil: el valor actual es muy cercano a aquel nivel, pero el último trimestre muestra un ligero ajuste.
+
+Un valor tan próximo al máximo no implica que vaya a superarlo; es solo una referencia para situar el momento actual del municipio.

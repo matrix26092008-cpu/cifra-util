@@ -32,3 +32,5 @@ La estadística de suelo urbano se publica por provincia. En Valladolid fue de 1
 ### A tener en cuenta
 
 Las cifras son medias provinciales. No deben tomarse como tasación de ningún inmueble concreto, porque dentro de la provincia hay zonas con precios muy distintos.
+
+Si piensas vender, la cercanía al máximo de 2007 es un dato de contexto, no una garantía: el valor final lo fija la operación concreta, y el estado y la antigüedad de la vivienda pesan tanto como la media provincial.

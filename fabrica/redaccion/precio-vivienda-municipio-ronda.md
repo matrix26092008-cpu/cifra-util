@@ -29,3 +29,5 @@ El máximo de la serie, 1933,0 €/m², se registró en el segundo trimestre de 
 ### Suelo urbano provincial
 
 La estadística de suelo no llega al municipio. En Málaga se vendió a 445,40 €/m² de media, un 26,9 % más que hace un año. En el tramo de municipios medianos, el precio fue de 225,26 €/m², con una variación de -19,4 %. La provincia anotó 314 compraventas de suelo en el trimestre. Son valores de terreno, no de vivienda, y no se pueden aplicar directamente a Ronda.
+
+Quien compare con el resto de la provincia debe tener en cuenta que la media malagueña está muy influida por municipios de valores más altos, por lo que la distancia exagera la diferencia real con localidades parecidas.

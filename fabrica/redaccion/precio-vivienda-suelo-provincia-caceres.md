@@ -35,3 +35,7 @@ El suelo de todos los tamaños se cifró en 133,27 €/m², con un aumento inter
 ### En resumen
 
 Se trata de medias de toda la provincia. Para valorar un inmueble concreto hace falta una tasación.
+
+### Cómo situarse
+
+Cáceres está entre las provincias con menor valor tasado y su serie lleva más de una década por debajo del máximo de 2011. Si comparas con otras zonas, fíjate sobre todo en la posición 49 de 52 y en la diferencia de valor entre vivienda reciente y antigua, que es la más clara de las cifras publicadas.

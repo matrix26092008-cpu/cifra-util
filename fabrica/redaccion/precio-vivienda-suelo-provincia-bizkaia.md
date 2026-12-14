@@ -1,7 +1,7 @@
 ---
 tema: viv-P48
-titulo: Bizkaia: el suelo cae un 23 % en un año, con solo 22 compraventas
-descripcion: Bizkaia: 3024,7 €/m² en 2026T2, un 28,4 % sobre España y sexta de 52. Suelo a 218,08 €/m² con -23 % interanual. Máximo: 3115,1 €/m² en 2008.
+titulo: Bizkaia: el suelo baja un 23,0 % en un año, con solo 22 compraventas
+descripcion: Bizkaia: 3024,7 €/m² en 2026T2, un 28,4 % sobre España y sexta de 52. Suelo a 218,08 €/m² con -23,0 % interanual. Máximo: 3115,1 €/m² en 2008.
 entradilla: La provincia de Bizkaia queda cerca de su máximo de 2008, y su suelo urbano baja sobre una muestra mínima.
 periodo_datos: 2026T2
 redactado_por: IA (Claude, Anthropic) a partir del encargo de la estación 5
@@ -31,8 +31,12 @@ Es llamativo que la revalorización a cinco y a diez años sea la misma.
 
 ### El suelo, con muy poca muestra
 
-El suelo urbano de todos los tamaños costó 218,08 €/m², con una variación interanual de -23 %. Esa caída se basa en solo 22 compraventas en el trimestre: con tan pocas operaciones, el valor medio es muy volátil.
+El suelo urbano de todos los tamaños costó 218,08 €/m², con una variación interanual de -23,0 %. Esa caída se basa en solo 22 compraventas en el trimestre: con tan pocas operaciones, el valor medio es muy volátil.
 
 ### Para tener presente
 
 Son medias provinciales y no sustituyen a una tasación.
+
+### Lectura rápida
+
+Bizkaia mantiene un valor tasado alto frente a España y se acerca a su máximo, mientras que el suelo muestra el comportamiento opuesto, con una caída interanual sobre muy pocas operaciones. Conviene no mezclar ambas señales: la de la vivienda se apoya en una base amplia de tasaciones y la del suelo, no.

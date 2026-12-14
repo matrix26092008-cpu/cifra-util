@@ -26,3 +26,5 @@ El máximo de la serie, 1472,0 €/m², se anotó en el tercer trimestre de 2007
 ### Suelo leonés
 
 El suelo urbano se mide por provincia. En León, 64,65 €/m² de media, con una variación de -14,9 % en un año y 129 compraventas. En el tramo de municipios medianos, 58,38 €/m² (-14,6 %). Son precios de terreno, no de vivienda.
+
+Con una muestra de este tamaño, un trimestre fuerte puede corregirse en el siguiente, así que la tendencia anual es una guía más estable que la cifra trimestral.

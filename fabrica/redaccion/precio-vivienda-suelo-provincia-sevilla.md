@@ -29,4 +29,4 @@ El dato de suelo urbano pertenece a la provincia entera y no a un municipio: **1
 
 Al ser medias, estas cifras no sustituyen a una tasación: dentro de la provincia pueden convivir zonas con valores muy distintos.
 
-Como referencia práctica, recuerda que el valor tasado es la cifra técnica con la que trabajan las entidades de crédito; no equivale al precio final de una compraventa, que se negocia caso a caso según la vivienda y su entorno.
+Quien compre o venda debería tratar la media provincial como un marco general y bajar luego al detalle de su barrio.

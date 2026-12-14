@@ -1,6 +1,6 @@
 ---
 tema: viv-M49275
-titulo: Zamora sube un 8,5 % en el trimestre y supera en un 42,8 % a su provincia
+titulo: Zamora sube un 8,5 % en el trimestre y supera un 42,8 % a su provincia
 descripcion: Zamora: 1436,4 €/m² en 2026T2, un 39 % bajo la media de España y un 42,8 % sobre la de la provincia. Máximo de 1650,6 €/m² en 2007.
 entradilla: Zamora está muy por encima del valor medio de su provincia, aunque queda lejos de la media española y de su máximo de 2007.
 periodo_datos: 2026T2

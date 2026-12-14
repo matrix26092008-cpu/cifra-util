@@ -28,3 +28,5 @@ La media se calcula con 552 tasaciones, una muestra grande, en un municipio de 1
 ### Suelo almeriense
 
 El suelo urbano no se mide por municipio. En la provincia de Almería se vendió a 215,09 €/m² (19,4 % más que hace un año), con 102 compraventas. En el tramo de municipios más poblados, 290,05 €/m² y un 25,1 % más. Son precios de terrenos, no de viviendas.
+
+Para quien compra o vende, la combinación de muestra amplia y valor aún por debajo del máximo ofrece una referencia estable, aunque siempre aproximada.

@@ -29,3 +29,5 @@ Un valor en máximos, con una muestra amplia, apunta a una subida consolidada, a
 ### Suelo en la provincia
 
 La estadística de suelo es provincial. En Santa Cruz de Tenerife, 264,04 €/m² de media, un 5,4 % más que hace un año, con 89 compraventas. En el tramo de municipios más poblados, 388,21 €/m², con un 29,5 % más.
+
+Al ser un máximo apoyado en muchas tasaciones, es una referencia sólida del momento actual, aunque no indica por sí sola qué ocurrirá en los próximos trimestres.

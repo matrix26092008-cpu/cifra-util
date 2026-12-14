@@ -33,3 +33,5 @@ En una década apenas ha cambiado. El valor máximo se registró en el tercer tr
 En Ciudad Real, el suelo urbano se vendió a 107,08 €/m² (-7,1 % interanual), con 229 compraventas. En el tramo de municipios medianos, 164,25 €/m² y una variación de 10,5 %.
 
 Para quien compra o vende, la lectura práctica es que se trata de un mercado de valores muy contenidos, con subidas anuales parecidas a las nacionales pero sin haber recuperado su nivel de hace casi dos décadas.
+
+Al ser una de las medias más bajas del listado, las diferencias entre viviendas concretas pesan proporcionalmente mucho en la tasación final.

@@ -31,4 +31,4 @@ La estadística de suelo urbano solo se publica por provincia. En Salamanca fue 
 
 Todo lo anterior son medias provinciales. Si estás pensando en vender o comprar, afina con operaciones recientes en tu municipio y barrio, porque la dispersión dentro de una provincia puede ser importante.
 
-Como referencia práctica, recuerda que el valor tasado es la cifra técnica con la que trabajan las entidades de crédito; no equivale al precio final de una compraventa, que se negocia caso a caso según la vivienda y su entorno.
+Un consejo de uso: el valor tasado orienta, pero el precio acordado depende del estado del inmueble y de la negociación.

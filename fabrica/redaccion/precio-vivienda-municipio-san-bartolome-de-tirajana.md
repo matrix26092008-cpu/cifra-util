@@ -29,3 +29,5 @@ El último dato es el más alto de su serie. Llega tras una subida de 4,7 % en e
 La estadística de suelo no llega al municipio. En Las Palmas se vendió a 383,46 €/m² de media, un 30,8 % más que hace un año, con 110 compraventas. En el tramo de municipios más poblados, 470,43 €/m², con un 32,4 % más.
 
 Para quien compra o vende, un valor en máximos y con subida anual alta recomienda apoyarse en tasaciones recientes de viviendas de características parecidas.
+
+La media es del municipio completo y no distingue entre zonas ni tipos de vivienda, por lo que conviene verla como un punto de partida.

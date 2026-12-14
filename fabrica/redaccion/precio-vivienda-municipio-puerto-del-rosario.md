@@ -30,3 +30,5 @@ España: 2355 €/m², un 16,8 % por encima del municipio. Provincia de Las Palm
 No hay cifra municipal de suelo. En la provincia de Las Palmas se vendió a 383,46 €/m² (30,8 % más que hace un año); en el tramo de municipios medianos, a 338,00 €/m² (35,6 % más). Se anotaron 110 compraventas de suelo en el trimestre.
 
 En términos prácticos, el municipio ha recuperado casi por completo el nivel de hace algo menos de veinte años, un dato útil para quien compare tasaciones antiguas con las actuales.
+
+La proximidad al máximo es una referencia útil para negociar, pero no garantiza que el siguiente trimestre lo supere.

@@ -26,3 +26,5 @@ La estadística de suelo solo existe por provincia. En A Coruña se vendió a 20
 ### Muestra
 
 70 tasaciones, muestra pequeña, y 27.136 habitantes a 1 de enero de 2026. La media describe al municipio en su conjunto.
+
+Con solo 70 tasaciones, un pequeño número de operaciones puede cambiar la media de un trimestre a otro, así que las comparaciones deben tomarse con cierta prudencia.

@@ -30,3 +30,5 @@ España promedia 2355 €/m²: Salt queda un 44,2 % por debajo y es el 254.º de
 La estadística de suelo es solo provincial. En Girona se vendió a 182,90 €/m² de media, con un 6,0 % más que hace un año y 356 compraventas. En el tramo de municipios medianos, el precio fue de 232,87 €/m², con un 21,8 % más.
 
 Para quien vende, conviene comprobar con datos recientes si el ajuste del último trimestre se confirma.
+
+Dado el fuerte contraste entre trimestre y año, la prudencia aconseja esperar a los próximos datos antes de sacar conclusiones sobre la dirección del mercado.

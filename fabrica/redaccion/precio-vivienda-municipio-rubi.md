@@ -32,3 +32,5 @@ Con 396 tasaciones y una población de 83.754 habitantes (1 de enero de 2026), l
 El suelo urbano se mide por provincia. En Barcelona, 226,24 €/m² (-2,4 % interanual) y 732 compraventas. En el tramo de municipios más poblados, 438,08 €/m², con un 12,1 % más.
 
 Para quien tase o compre, el mensaje es que el municipio ofrece valores intermedios entre la media española y la barcelonesa.
+
+La subida anual y el hueco que queda hasta el máximo son dos datos que conviene mirar a la vez al valorar si el precio pedido es razonable.

@@ -30,3 +30,5 @@ España: 2355 €/m², un 9,4 % por encima de Salamanca. Provincia de Salamanca:
 ### Suelo urbano
 
 En la provincia de Salamanca, 100,12 €/m² de media, con una subida de 10,1 % y 91 compraventas. En el tramo de municipios más poblados, el precio fue de 204,79 €/m², sin variación interanual publicada.
+
+Para quien compra o vende, la distancia con el máximo de 2007 y la comparación con su provincia son los dos puntos de referencia más útiles de esta ficha. Conviene además contrastar la media con tasaciones recientes de viviendas parecidas, porque el valor de un piso depende mucho de la zona de la ciudad.

@@ -31,3 +31,7 @@ El suelo de todos los tamaños se situó en 371,12 €/m², con un aumento inter
 ### Qué significan estas cifras
 
 Son promedios de toda la provincia, así que la media sirve de marco y no de precio de un inmueble concreto.
+
+### Para quien compra o vende
+
+Si la vivienda es de menos de cinco años, la referencia correcta está más cerca de 2549,9 €/m² que de la media general. Si es más antigua, se acerca a 2003,8 €/m². Elegir bien el grupo evita partir de un precio equivocado.
