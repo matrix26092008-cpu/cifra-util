@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""Construye el sitio estático en sitio/ a partir de web/ y data/*.json.
+
+Cada página es un único HTML autónomo: CSS, JS y datos incrustados. Sin dependencias externas
+ni peticiones de red (lo impone además una Content-Security-Policy en la plantilla).
+No publica nada: deja los ficheros en sitio/.
+
+Uso: .venv/bin/python scripts/construir.py
+"""
+from __future__ import annotations
+
+import datetime as dt
+import html
+import json
+import shutil
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from comun import DATA, RAIZ, cargar_json, registro_fuentes  # noqa: E402
+
+WEB = RAIZ / "web"
+SITIO = RAIZ / "sitio"
+
+
+def orden_p(p: str):
+    return (int(p[:4]), int(p[-1]))
+
+
+def todos_los_periodos(*listas):
+    ps = sorted({o for lst in listas for o in lst}, key=orden_p)
+    ini, fin = orden_p(ps[0]), orden_p(ps[-1])
+    out, (a, t) = [], ini
+    while (a, t) <= fin:
+        out.append(f"{a}T{t}")
+        a, t = (a, t + 1) if t < 4 else (a + 1, 1)
+    return out
+
+
+def serie_compacta(obs, idx, campo="valor"):
+    pares = [(o["periodo"], o.get(campo)) for o in obs]
+    pares = [(p, v) for p, v in pares if p in idx]
+    if not pares:
+        return None
+    i0 = idx[pares[0][0]]
+    i1 = idx[pares[-1][0]]
+    v = [None] * (i1 - i0 + 1)
+    for p, x in pares:
+        v[idx[p] - i0] = x
+    while v and v[-1] is None:
+        v.pop()
+    return {"i": i0, "v": v} if v else None
+
+
+def fuente_web(meta: dict) -> dict:
+    return {
+        "organismo": meta["organismo"], "operacion": meta["operacion"], "tabla": meta["tabla"],
+        "url": meta["url"], "url_pagina": meta["url_pagina"], "url_metodologia": meta.get("url_metodologia"),
+        "act": meta.get("ultima_actualizacion_fuente"), "desc": meta.get("fecha_descarga"), "cita": meta["cita"],
+    }
+
+
+def datos_comparador() -> dict:
+    vt = cargar_json(DATA / "vivienda_valor_tasado.json")
+    su = cargar_json(DATA / "vivienda_suelo.json")
+    vm = cargar_json(DATA / "vivienda_valor_tasado_municipios.json")
+    te = cargar_json(DATA / "territorio.json")
+
+    listas = []
+    for d in (vt, su, vm):
+        for t in d["tablas"].values():
+            for s in t["series"]:
+                listas.append([o["periodo"] for o in s["observaciones"]])
+    periodos = todos_los_periodos(*listas)
+    idx = {p: k for k, p in enumerate(periodos)}
+
+    fuentes, orden_f = {}, []
+
+    def reg(t):
+        fid = t["fuente"]["id"]
+        if fid not in fuentes:
+            fuentes[fid] = fuente_web(t["fuente"])
+            orden_f.append(fid)
+
+    out_vt = {}
+    for k, t in vt["tablas"].items():
+        reg(t)
+        out_vt[k] = {s["zona"]: serie_compacta(s["observaciones"], idx) for s in t["series"]}
+    out_su = {}
+    for k, t in su["tablas"].items():
+        reg(t)
+        if k == "transacciones":
+            continue
+        out_su[k] = {s["zona"]: serie_compacta(s["observaciones"], idx) for s in t["series"]}
+    trans = {s["zona"]: serie_compacta(s["observaciones"], idx) for s in su["tablas"]["transacciones"]["series"]}
+    tm = vm["tablas"]["total"]
+    reg(tm)
+    vtm = {s["municipio"]: serie_compacta(s["observaciones"], idx) for s in tm["series"]}
+    tasm = {s["municipio"]: serie_compacta(s["observaciones"], idx, "tasaciones") for s in tm["series"]}
+    tp = te["tablas"]["poblacion"]
+    reg(tp)
+    munis = {m["codigo"]: {"n": m["nombre"], "p": m["provincia"], "pob": m["poblacion"]["valor"],
+                           "pobp": m["poblacion"]["periodo"], "tr": m["tramo_suelo"]}
+             for m in tp["municipios"] if vtm.get(m["codigo"])}
+
+    zonas = {}
+    for z in te["zonas"]:
+        d = {"n": z["nombre"], "t": z["tipo"]}
+        if z.get("ccaa"):
+            d["ca"] = z["ccaa"]
+        if z.get("equivale_a"):
+            d["eq"] = z["equivale_a"]
+        if z.get("provincias"):
+            d["pr"] = z["provincias"]
+        zonas[z["id"]] = d
+    orden_ccaa = sorted([z for z in zonas if zonas[z]["t"] == "ccaa"])
+    orden_prov = sorted([z for z in zonas if zonas[z]["t"] == "provincia"], key=lambda z: (zonas[z]["ca"], zonas[z]["n"]))
+    return {
+        "periodos": periodos,
+        "ultimo": {"vt": vt["ultimo_periodo"], "suelo": su["ultimo_periodo"]},
+        "zonas": zonas, "orden_ccaa": orden_ccaa, "orden_provincias": orden_prov,
+        "vt": out_vt, "suelo": out_su, "trans": trans, "vtm": vtm, "tasm": tasm, "munis": munis,
+        "tramos": su["tramos"], "fuentes": fuentes, "fuentes_orden": orden_f,
+    }
+
+
+def json_para_script(obj) -> str:
+    s = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+    return s.replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+
+
+def pagina(titulo, descripcion, contenido, raiz, scripts="", actualizado="—"):
+    cfg = cargar_json(WEB / "plantilla" / "config.json")
+    lic = registro_fuentes()["licencias"]
+    citas = " · ".join(f"{html.escape(l['cita'])}" for l in lic.values()) + "."
+    base = (WEB / "plantilla" / "base.html").read_text(encoding="utf-8")
+    reemplazos = {
+        "{{CSS}}": (WEB / "plantilla" / "estilos.css").read_text(encoding="utf-8"),
+        "{{JS_COMUN}}": (WEB / "plantilla" / "comun.js").read_text(encoding="utf-8"),
+        "{{TITULO}}": html.escape(titulo), "{{DESCRIPCION}}": html.escape(descripcion),
+        "{{NOMBRE_SITIO}}": html.escape(cfg["nombre_sitio"]), "{{LEMA}}": html.escape(cfg["lema"]),
+        "{{ANUNCIOS_ACTIVOS}}": "true" if cfg["anuncios_activos"] else "false",
+        "{{BANNER_COOKIES_ACTIVO}}": "true" if cfg["banner_cookies_activo"] else "false",
+        "{{CITAS}}": citas, "{{ACTUALIZADO}}": actualizado,
+        "{{GENERADO}}": dt.date.today().strftime("%d/%m/%Y"),
+        "{{SCRIPTS}}": scripts,
+    }
+    out = base.replace("{{CONTENIDO}}", contenido)
+    for k, v in reemplazos.items():
+        out = out.replace(k, v)
+    out = out.replace("{{RAIZ}}", raiz)
+    if "{{" in out:
+        raise SystemExit(f"Plantilla con huecos sin rellenar en «{titulo}»")
+    return out
+
+
+def fecha_es(iso):
+    if not iso:
+        return "—"
+    a, m, d = iso[:10].split("-")
+    return f"{d}/{m}/{a}"
+
+
+def construir_comparador():
+    datos = datos_comparador()
+    carpeta = WEB / "herramientas" / "comparador-vivienda"
+    contenido = (carpeta / "contenido.html").read_text(encoding="utf-8")
+    scripts = (
+        "<script>window.DATOS=" + json_para_script(datos) + ";</script>\n"
+        "<script>\n" + (carpeta / "calculo.js").read_text(encoding="utf-8") + "\n</script>\n"
+        "<script>\n" + (carpeta / "app.js").read_text(encoding="utf-8") + "\n</script>"
+    )
+    act = max(f["act"] for f in datos["fuentes"].values() if f["act"] and f["organismo"].startswith("Ministerio"))
+    out = pagina("Precio del m² de vivienda y suelo urbano por provincia y municipio",
+                 "Compara el valor tasado medio de la vivienda y el precio del suelo urbano por m² en tu provincia o municipio con otras zonas, con datos oficiales del Ministerio de Vivienda.",
+                 contenido, "../../", scripts, fecha_es(act))
+    destino = SITIO / "vivienda" / "comparador-precio-m2" / "index.html"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(out, encoding="utf-8")
+    return destino, datos
+
+
+def construir_portada():
+    contenido = """
+<div class="cabeza-pagina">
+  <h1>Herramientas claras con datos oficiales</h1>
+  <p class="entradilla">Calculadoras y comparadores sobre vivienda, pensiones e impuestos en España. Cada cifra indica su fuente oficial y su fecha.</p>
+</div>
+<section class="seccion" id="vivienda"><h2>Vivienda</h2>
+  <div class="tarjetas-herr">
+    <a class="tarjeta tarjeta-herr" href="vivienda/comparador-precio-m2/index.html">
+      <h3>Precio del m² en tu zona</h3>
+      <p class="peq">Valor tasado de la vivienda y precio del suelo urbano por provincia y municipio, comparados y con su evolución trimestral.</p>
+    </a>
+  </div>
+</section>
+<section class="seccion" id="pensiones"><h2>Pensiones</h2><p class="peq pronto">Próximamente. Solo se publicarán herramientas con fórmulas verificadas en el BOE y la Seguridad Social.</p></section>
+<section class="seccion" id="impuestos"><h2>Impuestos</h2><p class="peq pronto">Próximamente. Solo se publicarán herramientas con fórmulas verificadas en el BOE y la AEAT, indicando su vigencia.</p></section>
+"""
+    (SITIO / "index.html").write_text(pagina("Inicio", "Herramientas con datos oficiales sobre vivienda, pensiones e impuestos en España.", contenido, ""), encoding="utf-8")
+
+
+def construir_fuentes():
+    reg = registro_fuentes()
+    man = cargar_json(DATA / "raw" / "manifest.json")
+    bloques = []
+    for lid, l in reg["licencias"].items():
+        items = "".join(f"<li>{html.escape(x)}</li>" for x in l["resumen"])
+        bloques.append(f"""<div class="tarjeta seccion"><h2>{html.escape(l['titular'])}</h2>
+<p class="peq">{html.escape(l['marco'])} <a href="{html.escape(l['url'])}" rel="noopener noreferrer">Texto completo de las condiciones</a> (consultado el {fecha_es(l['consultado'])}).</p>
+<ul>{items}</ul><p>Cita que usamos: <em>{html.escape(l['cita'])}</em>.</p></div>""")
+    filas = []
+    for f in reg["fuentes"]:
+        m = man.get(f["fichero"], {})
+        filas.append(f"<tr><td>{html.escape(f['organismo'])}</td><td>{html.escape(f['operacion'])}<div class='ayuda'>{html.escape(f['tabla'])}</div></td>"
+                     f"<td><a href=\"{html.escape(f['url'])}\" rel=\"noopener noreferrer\">fichero</a></td><td>{fecha_es(m.get('last_modified'))}</td><td>{fecha_es(m.get('fecha_descarga'))}</td></tr>")
+    contenido = f"""
+<div class="cabeza-pagina"><h1>Fuentes y condiciones de reutilización</h1>
+<p class="entradilla">Solo usamos datos de organismos públicos. Esta web no está vinculada a ellos ni cuenta con su patrocinio o aprobación.</p></div>
+<section class="tarjeta"><h2>Ficheros utilizados</h2><div class="tabla-scroll"><table>
+<thead><tr><th>Organismo</th><th>Operación y tabla</th><th>Enlace</th><th>Actualizado por la fuente</th><th>Descargado</th></tr></thead>
+<tbody>{''.join(filas)}</tbody></table></div>
+<p class="ayuda">«Actualizado por la fuente» es la fecha de última modificación que devuelve el servidor oficial al descargar el fichero.</p></section>
+{''.join(bloques)}
+<section class="tarjeta seccion"><h2>Privacidad</h2><p>Sin cookies, sin analítica y sin peticiones a otros servidores. Solo se guarda en tu navegador (localStorage) tu preferencia de tema claro u oscuro.</p></section>
+"""
+    (SITIO / "fuentes-y-licencias.html").write_text(pagina("Fuentes y licencias", "Fuentes oficiales y condiciones de reutilización de los datos.", contenido, ""), encoding="utf-8")
+
+
+def main() -> int:
+    if SITIO.exists():
+        shutil.rmtree(SITIO)
+    SITIO.mkdir()
+    destino, datos = construir_comparador()
+    construir_portada()
+    construir_fuentes()
+    for p in sorted(SITIO.rglob("*.html")):
+        print(f"[OK] {p.relative_to(RAIZ)}  {p.stat().st_size / 1024:.0f} KB")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

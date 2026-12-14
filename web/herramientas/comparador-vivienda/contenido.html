@@ -1,0 +1,148 @@
+<div class="cabeza-pagina">
+  <div class="migas"><a href="{{RAIZ}}index.html">Inicio</a> › <a href="{{RAIZ}}index.html#vivienda">Vivienda</a> › Comparador de precio por m²</div>
+  <h1>¿Cuánto vale el m² en tu zona? Vivienda y suelo urbano, con datos oficiales</h1>
+  <p class="entradilla">Elige tu provincia (o tu municipio, si supera los 25.000 habitantes) y compárala con otras zonas: valor tasado medio de la vivienda libre, precio medio del suelo urbano, su evolución trimestre a trimestre y una estimación a partir de tus metros cuadrados.</p>
+  <div class="aviso" role="note">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg>
+    <div><strong>Referencia orientativa, no es una tasación.</strong>
+      <p>Las cifras son medias oficiales de toda una zona. El valor de una vivienda concreta depende de su estado, planta, calidades, orientación o calle, y puede alejarse mucho de la media. Para comprar, vender o pedir una hipoteca necesitas una tasación hecha por una sociedad de tasación homologada.</p></div>
+  </div>
+</div>
+
+<section class="tarjeta" aria-labelledby="t-zona">
+  <h2 id="t-zona">1. Tu zona</h2>
+  <div class="rejilla rejilla-4">
+    <div>
+      <label for="sel-zona">Provincia o comunidad</label>
+      <select id="sel-zona"></select>
+    </div>
+    <div>
+      <label for="sel-muni">Municipio (opcional)</label>
+      <select id="sel-muni"></select>
+      <p class="ayuda" id="ayuda-muni">Solo hay dato municipal para municipios de más de 25.000 habitantes.</p>
+    </div>
+    <div>
+      <label for="sel-antig">Antigüedad de la vivienda</label>
+      <select id="sel-antig">
+        <option value="total">Todas</option>
+        <option value="hasta5">Hasta 5 años</option>
+        <option value="mas5">Más de 5 años</option>
+      </select>
+      <p class="ayuda" id="ayuda-antig">Desglose publicado desde 2010 y solo para provincias y comunidades.</p>
+    </div>
+    <div>
+      <label for="sel-tramo">Tamaño del municipio (suelo)</label>
+      <select id="sel-tramo"></select>
+      <p class="ayuda" id="ayuda-tramo">El precio del suelo se publica por provincia y tamaño de municipio, no por municipio.</p>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="t-res">
+  <h2 id="t-res">2. Precio por m² en <span id="nombre-zona">tu zona</span> <span class="sub" id="periodo-res"></span></h2>
+  <div class="rejilla rejilla-2">
+    <article class="tarjeta" aria-live="polite">
+      <div class="etiqueta">Valor tasado medio · vivienda libre</div>
+      <div class="cifra num" id="vt-cifra">—</div>
+      <div id="vt-cambio"></div>
+      <div id="vt-chips"></div>
+      <p class="dato-meta" id="vt-meta"></p>
+    </article>
+    <article class="tarjeta" aria-live="polite">
+      <div class="etiqueta">Precio medio del suelo urbano · terreno sin edificar</div>
+      <div class="cifra num" id="su-cifra">—</div>
+      <div id="su-cambio"></div>
+      <div id="su-chips"></div>
+      <p class="dato-meta" id="su-meta"></p>
+    </article>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="t-est">
+  <h2 id="t-est">3. Estimación orientativa con tus metros</h2>
+  <div class="tarjeta estimacion">
+    <div class="rejilla rejilla-2">
+      <div>
+        <label for="in-m2">Superficie construida de la vivienda (m²)</label>
+        <input id="in-m2" type="number" inputmode="decimal" min="1" max="100000" step="1" placeholder="Por ejemplo, 90">
+        <p class="ayuda">Construida, no útil: es la que usa la estadística. Suele figurar en la nota simple o en el catastro.</p>
+        <div id="est-viv" aria-live="polite"></div>
+      </div>
+      <div>
+        <label for="in-parcela">Superficie de un terreno urbano sin edificar (m²)</label>
+        <input id="in-parcela" type="number" inputmode="decimal" min="1" max="100000" step="1" placeholder="Opcional">
+        <p class="ayuda">Solo para solares o parcelas sin construir.</p>
+        <div id="est-suelo" aria-live="polite"></div>
+      </div>
+    </div>
+    <p class="peq" style="margin-top:1rem"><strong>Referencia orientativa, no es una tasación.</strong> Es una simple multiplicación de tus m² por la media oficial de la zona. No sumes las dos cifras: miden cosas distintas (viviendas ya construidas frente a terrenos sin edificar).</p>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="t-comp">
+  <h2 id="t-comp">4. Compara con otras zonas</h2>
+  <div class="tarjeta">
+    <div class="rejilla rejilla-4" id="comparadores"></div>
+    <div class="tabla-scroll" style="margin-top:1rem">
+      <table id="tabla-comp">
+        <caption class="oculto-visual">Comparación del último trimestre publicado</caption>
+        <thead></thead><tbody></tbody>
+      </table>
+    </div>
+    <p class="ayuda" id="nota-comp"></p>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="t-evo">
+  <h2 id="t-evo">5. Evolución trimestral</h2>
+  <div class="tarjeta">
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-bottom:.6rem">
+      <div class="segmentado" role="group" aria-label="Indicador" id="seg-metrica">
+        <button type="button" data-v="vt" aria-pressed="true">Vivienda</button>
+        <button type="button" data-v="suelo" aria-pressed="false">Suelo</button>
+      </div>
+      <div class="segmentado" role="group" aria-label="Periodo" id="seg-rango">
+        <button type="button" data-v="20" aria-pressed="false">5 años</button>
+        <button type="button" data-v="40" aria-pressed="true">10 años</button>
+        <button type="button" data-v="0" aria-pressed="false">Todo</button>
+      </div>
+    </div>
+    <div class="leyenda" id="leyenda"></div>
+    <div class="grafico" id="grafico"><div class="tooltip" id="tooltip" hidden></div></div>
+    <p class="ayuda" id="nota-graf"></p>
+    <details><summary>Ver los datos en una tabla</summary><div class="tabla-scroll"><table id="tabla-evo"><thead></thead><tbody></tbody></table></div></details>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="t-rank">
+  <h2 id="t-rank">6. Todas las provincias <span class="sub" id="rank-sub"></span></h2>
+  <div class="tarjeta">
+    <div class="segmentado" role="group" aria-label="Indicador del ranking" id="seg-rank" style="margin-bottom:.8rem">
+      <button type="button" data-v="vt" aria-pressed="true">Vivienda (€/m² construido)</button>
+      <button type="button" data-v="suelo" aria-pressed="false">Suelo (€/m² de terreno)</button>
+    </div>
+    <ol class="ranking" id="ranking"></ol>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="t-como">
+  <h2 id="t-como">Cómo leer estas cifras</h2>
+  <div class="tarjeta">
+    <h3>Valor tasado de la vivienda</h3>
+    <p>Lo calcula el Ministerio de Vivienda y Agenda Urbana a partir de las tasaciones que hacen las sociedades de tasación asociadas a la AEV. Para cada vivienda se divide su valor de tasación entre su superficie construida; después se promedia por grupos homogéneos (zona, antigüedad, tipo de edificio) y se pondera según el parque de viviendas del Catastro. Solo cuenta vivienda libre, terminada o en rehabilitación. Es un valor de tasación, no el precio al que finalmente se firmó una compraventa.</p>
+    <h3>Precio del suelo urbano</h3>
+    <p>Sale de las compraventas de terrenos urbanos o urbanizables <em>sin edificar</em> inscritas en los Registros de la Propiedad. Dentro de cada tramo de superficie de la parcela se divide el valor total entre la superficie total y se pondera por número de operaciones. Como en algunas provincias hay pocas compraventas cada trimestre, la serie da saltos bruscos: mira la tendencia de varios trimestres y el número de transacciones antes de sacar conclusiones.</p>
+    <h3>Huecos en los datos</h3>
+    <p>Cuando la fuente no publica una cifra (la marca como «n.r», «n.s.» o «.»), aquí aparece como «sin dato» y nunca se rellena ni se estima. Si el último trimestre no tiene dato, se muestra el último disponible indicando claramente su fecha.</p>
+    <h3>Variaciones y diferencias</h3>
+    <p>La variación interanual compara un trimestre con el mismo trimestre del año anterior: (valor actual ÷ valor de hace 4 trimestres − 1) × 100. La columna «frente a tu zona» aplica la misma cuenta entre dos zonas. Están calculadas aquí con las cifras publicadas, que vienen redondeadas, así que pueden diferir en una décima de las que publica el Ministerio.</p>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="t-fuentes">
+  <h2 id="t-fuentes">Fuentes de esta página</h2>
+  <div class="tarjeta">
+    <p class="peq">Origen de los datos: Ministerio de Vivienda y Agenda Urbana (Estadística de Valor Tasado de Vivienda y Estadística de Precios de Suelo Urbano). Población municipal: elaboración propia con datos extraídos del sitio web del INE: www.ine.es.</p>
+    <details><summary>Ver cada fichero, su enlace y su fecha de actualización</summary><ul class="lista-fuentes" id="lista-fuentes"></ul></details>
+  </div>
+</section>
