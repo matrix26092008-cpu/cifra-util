@@ -1,0 +1,12 @@
+// Cloudflare Workers: publica la carpeta sitio/ como web estática (sin código de servidor).
+// En Cloudflare: Workers → Crear aplicación → Desde repositorio Git, directorio raíz "/",
+// comando de despliegue "npx wrangler deploy". Cada push a main vuelve a publicar.
+{
+  "name": "cifra-util",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./sitio",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

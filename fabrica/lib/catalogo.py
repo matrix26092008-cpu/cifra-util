@@ -59,6 +59,7 @@ def catalogo() -> dict[str, dict]:
             "nombre_zona": m["nombre"], "provincia": m["provincia"], "nombre_provincia": prov,
             "slug": f"precio-vivienda-municipio-{sm}" + (f"-{slug(prov)}" if repetidos[sm] > 1 else ""),
             "terminos_zona": sorted(variantes_zona(m["nombre"])),
+            "poblacion": (m.get("poblacion") or {}).get("valor"),
         }
     for t in leer_json(FABRICA / "temas_manuales.json", {"temas": []})["temas"]:
         temas[t["id"]] = dict(t, terminos_zona=[])

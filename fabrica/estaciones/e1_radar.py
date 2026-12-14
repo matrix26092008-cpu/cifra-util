@@ -9,6 +9,9 @@ Formatos admitidos:
   - Export de Search Console (Consultas): "Consultas principales,Clics,Impresiones,CTR,Posición"
 Las filas con números inválidos se descartan y se anotan (no detienen la estación).
 
+Si no hay ninguna fila y config «sin_demanda» = «poblacion», ordena los municipios por población
+(padrón del INE, dato oficial) en vez de por demanda.
+
 Salida: trabajo/<lote>/radar.json
 """
 import csv
@@ -78,9 +81,18 @@ def main():
         e = por_tema.setdefault(t, {"tema": t, "categoria": temas[t]["categoria"], "puntuacion": 0.0, "consultas": []})
         e["puntuacion"] += punt
         e["consultas"].append(d["consulta"])
+    criterio = "demanda"
+    if not filas and esp.config.get("sin_demanda") == "poblacion":
+        # Sin datos de búsquedas: ordena los municipios por su población oficial (padrón del INE).
+        # Es un orden objetivo, no una estimación de demanda.
+        criterio = "poblacion_padron_ine"
+        for t in temas.values():
+            if t.get("tipo") == "vivienda_municipio" and t.get("poblacion"):
+                por_tema[t["id"]] = {"tema": t["id"], "categoria": "vivienda", "puntuacion": float(t["poblacion"]),
+                                     "consultas": [], "criterio": criterio}
     lote = esp.nuevo_lote()
     salida = {
-        "lote": lote, "fichero_demanda": str(ruta.relative_to(RAIZ)) if ruta.is_relative_to(RAIZ) else str(ruta),
+        "lote": lote, "criterio": criterio, "fichero_demanda": str(ruta.relative_to(RAIZ)) if ruta.is_relative_to(RAIZ) else str(ruta),
         "filas_leidas": len(filas), "filas_descartadas": descartes,
         "temas": sorted(por_tema.values(), key=lambda x: -x["puntuacion"]),
         "consultas_sin_tema": [{"consulta": k, "puntuacion": v} for k, v in sorted(sin_tema.items(), key=lambda x: -x[1])],
@@ -89,7 +101,9 @@ def main():
     esp.guardar_piezas([], lote)
     esp.log("e1", "info", f"Lote {lote}: {len(filas)} consultas, {len(por_tema)} temas con demanda, "
                           f"{len(sin_tema)} consultas sin tema, {len(descartes)} filas descartadas.")
-    if not filas:
+    if criterio == "poblacion_padron_ine":
+        esp.log("e1", "info", f"Sin datos de demanda: {len(por_tema)} municipios ordenados por población (padrón del INE).")
+    elif not filas:
         esp.log("e1", "aviso", "data/demanda.csv está vacío: pega tus consultas de Search Console o Google Trends.")
     esp.estacion("e1", "ok", len(filas))
     return 0
