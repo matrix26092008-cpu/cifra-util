@@ -24,7 +24,11 @@ def slug(s: str) -> str:
 def nombre_para_slug(nombre: str) -> str:
     """«Palmas de Gran Canaria, Las» -> «Las Palmas de Gran Canaria»; «Alacant/Alicante» -> «Alicante»."""
     if "/" in nombre:
-        nombre = nombre.split("/")[-1].strip()
+        partes = [x.strip() for x in nombre.split("/")]
+        # Nombre más buscado en castellano (revisado a mano para los 15 nombres bilingües del INE)
+        preferidos = {"Alicante", "Castellón", "Valencia", "Álava", "Alcoy", "Elche", "Jávea", "San Vicente del Raspeig",
+                      "Villajoyosa", "Burriana", "Castellón de la Plana", "San Sebastián", "Pamplona", "Sagunto"}
+        nombre = next((x for x in partes if x in preferidos), partes[-1])
     m = re.match(r"^(.*), (el|la|los|las|l'|les|els|es|sa|a|o|os|as)$", nombre.strip(), re.I)
     if m:
         art = m.group(2)[0].upper() + m.group(2)[1:]
