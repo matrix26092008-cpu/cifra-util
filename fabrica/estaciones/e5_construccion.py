@@ -1,0 +1,327 @@
+#!/usr/bin/env python3
+"""Estación 5 · Construcción.
+
+Genera la página de cada pieza desde la plantilla común + plantilla de tipo, con TEXTO PROPIO.
+El texto lo redacta una IA (u otra persona) en fabrica/redaccion/<slug>.md; este script nunca
+redacta ni rellena con frases-plantilla. Si falta el texto (o se escribió con datos de otro
+trimestre), deja un ENCARGO en encargos/<slug>.md con los datos permitidos y marca la pieza
+como «esperando_redaccion». Al volver a ejecutar la fábrica, la pieza continúa.
+
+Salida: trabajo/<lote>/<pieza>/index.html y texto.txt
+"""
+import html
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
+import vivienda as V  # noqa: E402
+from catalogo import catalogo  # noqa: E402
+from fabrica_comun import FABRICA, activas, arrancar, escribir_json, fmt_num, leer_json  # noqa: E402
+
+import construir  # noqa: E402  (scripts/construir.py: plantilla común del sitio)
+
+CAMPOS_OBLIGATORIOS = ("tema", "titulo", "descripcion", "entradilla", "periodo_datos", "redactado_por", "fecha")
+
+
+# ---------------------------------------------------------------- redacción
+def leer_redaccion(ruta: Path):
+    t = ruta.read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", t, re.S)
+    if not m:
+        raise ValueError("falta la cabecera --- ... ---")
+    meta = {}
+    for linea in m.group(1).splitlines():
+        if ":" in linea:
+            k, v = linea.split(":", 1)
+            meta[k.strip()] = v.strip()
+    faltan = [c for c in CAMPOS_OBLIGATORIOS if not meta.get(c)]
+    if faltan:
+        raise ValueError("faltan campos en la cabecera: " + ", ".join(faltan))
+    return meta, m.group(2).strip()
+
+
+def md_a_html(md: str) -> str:
+    out, lista = [], False
+    for bloque in re.split(r"\n\s*\n", md.strip()):
+        lineas = bloque.strip().splitlines()
+        if all(l.strip().startswith("- ") for l in lineas):
+            out.append("<ul>" + "".join(f"<li>{inline(l.strip()[2:])}</li>" for l in lineas) + "</ul>")
+        elif lineas[0].startswith("### "):
+            out.append(f"<h3>{inline(lineas[0][4:])}</h3>")
+        elif lineas[0].startswith("## "):
+            out.append(f"<h3>{inline(lineas[0][3:])}</h3>")
+        else:
+            out.append(f"<p>{inline(' '.join(l.strip() for l in lineas))}</p>")
+    return "\n".join(out)
+
+
+def inline(s: str) -> str:
+    s = html.escape(s, quote=False)
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+
+
+def texto_plano(md: str) -> str:
+    return re.sub(r"[#*\-]+ ?", " ", md)
+
+
+# ---------------------------------------------------------------- encargo
+def escribir_encargo(esp, pieza, brief, ficha, cifras, motivo):
+    f = ficha
+    claves = [
+        ("Valor tasado medio (€/m² construido)", f["valor_tasado"]["valor"], 1),
+        ("Media de España (€/m²)", f["espana"]["valor"], 1),
+        ("Diferencia con España (%)", f["diferencia_espana_pct"]["valor"], 1),
+        ("Variación trimestral (%)", f["var_trimestral"]["valor"], 1),
+        ("Variación interanual (%)", f["var_anual"]["valor"], 1),
+        ("Variación desde " + f["var_5_anos"]["desde"] + " (%)", f["var_5_anos"]["valor"], 1),
+        ("Variación desde " + f["var_10_anos"]["desde"] + " (%)", f["var_10_anos"]["valor"], 1),
+        ("Variación interanual de España (%)", f["espana_var_anual"]["valor"], 1),
+    ]
+    if f.get("valor_provincia"):
+        claves += [("Valor de su provincia (€/m²)", f["valor_provincia"]["valor"], 1),
+                   ("Diferencia con su provincia (%)", f["diferencia_provincia_pct"]["valor"], 1),
+                   ("Tasaciones en el trimestre", f["tasaciones"]["valor"], 0),
+                   ("Población oficial a " + f["poblacion"]["periodo"], f["poblacion"]["valor"], 0)]
+    for k in ("valor_hasta5", "valor_mas5"):
+        if f.get(k):
+            claves.append((("Vivienda de hasta 5 años" if k == "valor_hasta5" else "Vivienda de más de 5 años") + " (€/m²)", f[k]["valor"], 1))
+    for k in ("suelo_total", "suelo_tramo"):
+        s = f.get(k)
+        if s:
+            nz = "Ceuta y Melilla" if s["zona"] == "CEML" else V.cargar()["zonas"][s["zona"]]["nombre"]
+            claves.append((f"Suelo urbano ({s['nombre_tramo'].lower()}) en {nz} (€/m², {s['periodo']})", s["valor"], 2))
+            claves.append((f"Variación interanual de ese suelo (%)", s["var_anual"], 1))
+    claves.append(("Compraventas de suelo en el trimestre (provincia)", f["transacciones_suelo"]["valor"], 0))
+    tabla = "\n".join(f"- {k}: {'sin dato' if v is None else fmt_num(v, d)}" for k, v, d in claves)
+    texto = f"""# Encargo de redacción · {pieza['slug']}
+
+Motivo: {motivo}
+
+Escribe el fichero `fabrica/redaccion/{pieza['slug']}.md` con esta cabecera y un texto propio en español.
+
+```
+---
+tema: {pieza['tema']}
+titulo: (titular único, máx. 70 caracteres, que no sea «Precio de la vivienda en X»)
+descripcion: (meta descripción, máx. 155 caracteres)
+entradilla: (una o dos frases)
+periodo_datos: {brief['periodo']}
+redactado_por: IA (indica el modelo) / persona
+fecha: AAAA-MM-DD
+---
+```
+
+## Reglas (las comprueba el control de calidad, que es bloqueante)
+- Entre {esp.config['calidad']['min_palabras_texto']} y {esp.config['calidad']['max_palabras_texto']} palabras. Tono claro, útil para alguien que quiere comprar, vender o alquilar.
+- SOLO puedes escribir cifras que estén en la lista de abajo (con el mismo redondeo o menos decimales),
+  años o enteros pequeños (hasta {esp.config['calidad']['enteros_libres_hasta']}). Cualquier otro número rechaza la pieza.
+- No atribuyas causas que los datos no muestran (nada de «por el turismo», «por los tipos de interés»...).
+- No menciones portales inmobiliarios ni copies textos de otras webs.
+- No repitas estructuras de otras páginas: el control rechaza textos parecidos (similitud > {esp.config['calidad']['max_similitud']}).
+- El aviso «referencia orientativa, no es una tasación» y las fuentes ya los pone la plantilla.
+- Puedes usar párrafos, subtítulos «### », listas «- » y **negritas**.
+
+## Ángulo
+{brief['angulo']}
+
+## Dato único de esta página
+""" + "\n".join(f"- {x}" for x in brief["dato_unico"]) + f"""
+
+## Cifras disponibles ({f['nombre']}, {brief['periodo']})
+{tabla}
+
+Lista completa de valores citables (para referencia): {', '.join(fmt_num(c, 2) for c in cifras[:400])}
+"""
+    esp.encargos.mkdir(parents=True, exist_ok=True)
+    (esp.encargos / f"{pieza['slug']}.md").write_text(texto, encoding="utf-8")
+
+
+# ---------------------------------------------------------------- página
+def euros(x, d=0):
+    return "sin dato" if x is None else fmt_num(x, d)
+
+
+def pct(x):
+    return "—" if x is None else ("+" if x > 0 else "") + fmt_num(x, 1) + " %"
+
+
+def periodo_txt(p):
+    return f"{p[-1]}.º trimestre de {p[:4]}"
+
+
+def fecha_es(iso):
+    return construir.fecha_es(iso)
+
+
+def tarjeta(titulo, cifra, unidad, lineas, fuente_txt):
+    return f"""    <article class="tarjeta"><div class="etiqueta">{titulo}</div>
+      <div class="cifra num">{cifra}<span class="ud">{unidad}</span></div>
+      {''.join(f'<div class="peq" style="margin-top:.3rem">{l}</div>' for l in lineas)}
+      <p class="dato-meta">{fuente_txt}</p></article>"""
+
+
+def cita_fuente(fu, periodo):
+    return (f'Fuente: <a href="{html.escape(fu["url_pagina"])}" rel="noopener noreferrer">{html.escape(fu["operacion"])}</a> '
+            f'({html.escape(fu["organismo"])}). Dato de {periodo_txt(periodo)} · actualizado por la fuente el {fecha_es(fu["ultima_actualizacion_fuente"])}.')
+
+
+def grafico_svg(serie, serie_es, nombre):
+    pts = [(o["periodo"], o["valor"]) for o in serie]
+    es = {o["periodo"]: o["valor"] for o in serie_es}
+    periodos = [p for p, _ in pts]
+    vals = [v for _, v in pts if v is not None] + [es[p] for p in periodos if es.get(p) is not None]
+    W, H, ml, mr, mt, mb = 760, 300, 56, 150, 24, 28
+    lo, hi = min(vals), max(vals)
+    paso = 10 ** len(str(int(max(1, (hi - lo) / 5)))) / 10
+    for f in (1, 2, 5, 10):
+        if (hi - lo) / (paso * f) <= 6:
+            paso *= f
+            break
+    y0, y1 = max(0, (lo // paso) * paso), (hi // paso + 1) * paso
+    X = lambda k: ml + k * (W - ml - mr) / max(1, len(periodos) - 1)  # noqa: E731
+    Y = lambda v: mt + (1 - (v - y0) / (y1 - y0)) * (H - mt - mb)  # noqa: E731
+    s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Evolución del valor tasado en {html.escape(nombre)} y en España, euros por m²">']
+    v = y0
+    while v <= y1 + 1e-9:
+        s.append(f'<line x1="{ml}" x2="{W-mr}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="var(--rejilla)"/>'
+                 f'<text x="{ml-8}" y="{Y(v)+4:.1f}" text-anchor="end" font-size="11" fill="var(--texto-3)">{fmt_num(v)}</text>')
+        v += paso
+    s.append(f'<text x="{ml-8}" y="{mt-12}" text-anchor="end" font-size="11" fill="var(--texto-3)">€/m²</text>')
+    for k, p in enumerate(periodos):
+        if p.endswith("T1") and int(p[:4]) % 2 == 0:
+            s.append(f'<text x="{X(k):.1f}" y="{H-8}" text-anchor="middle" font-size="11" fill="var(--texto-3)">{p[:4]}</text>')
+    etiquetas = []
+    for nom, color, getter in ((nombre, "var(--serie-1)", dict(pts).get), ("España", "var(--serie-2)", es.get)):
+        d, abierto, ult = "", False, None
+        for k, p in enumerate(periodos):
+            val = getter(p)
+            if val is None:
+                abierto = False
+                continue
+            d += f"{'L' if abierto else 'M'}{X(k):.1f} {Y(val):.1f}"
+            abierto, ult = True, (X(k), Y(val))
+        s.append(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="2" stroke-linejoin="round"/>')
+        if ult:
+            s.append(f'<circle cx="{ult[0]:.1f}" cy="{ult[1]:.1f}" r="4" fill="{color}" stroke="var(--superficie)" stroke-width="2"/>')
+            etiquetas.append([ult[1], nom])
+    etiquetas.sort()
+    if len(etiquetas) == 2 and etiquetas[1][0] - etiquetas[0][0] < 14:
+        etiquetas[1][0] = etiquetas[0][0] + 14
+    for y, nom in etiquetas:
+        s.append(f'<text x="{W-mr+10}" y="{y+4:.1f}" font-size="11" font-weight="600" fill="var(--texto-2)">{html.escape(nom[:22])}</text>')
+    s.append("</svg>")
+    leyenda = (f'<div class="leyenda"><span><i style="background:var(--serie-1)"></i>{html.escape(nombre)}</span>'
+               f'<span><i style="background:var(--serie-2)"></i>España</span></div>')
+    return leyenda + '<div class="grafico">' + "".join(s) + "</div>"
+
+
+def tabla_html(serie, serie_es):
+    es = {o["periodo"]: o["valor"] for o in serie_es}
+    filas = "".join(f'<tr><td>{periodo_txt(o["periodo"])}</td><td class="n">{euros(o["valor"], 1)}</td><td class="n">{euros(es.get(o["periodo"]), 1)}</td></tr>'
+                    for o in reversed(serie[-12:]))
+    return f"<table><thead><tr><th>Trimestre</th><th class='n'>Zona €/m²</th><th class='n'>España €/m²</th></tr></thead><tbody>{filas}</tbody></table>"
+
+
+def construir_vivienda(tema, ficha, meta, cuerpo_md):
+    f = ficha
+    p = f["periodo"]
+    tarjetas = []
+    lin = [f"{pct(f['var_anual']['valor'])} en un año · {pct(f['var_trimestral']['valor'])} en el último trimestre",
+           f"España: {euros(f['espana']['valor'], 1)} €/m² ({pct(f['diferencia_espana_pct']['valor'])} de diferencia)"]
+    if f.get("posicion_provincias"):
+        lin.append(f"Puesto {f['posicion_provincias']['valor']} de {f['posicion_provincias']['de']} provincias")
+    if f.get("posicion_municipios"):
+        lin.append(f"Puesto {f['posicion_municipios']['valor']} de {f['posicion_municipios']['de']} municipios con dato · "
+                   f"{euros(f['tasaciones']['valor'])} tasaciones en el trimestre")
+        lin.append(f"Provincia de {html.escape(f['nombre_provincia'])}: {euros(f['valor_provincia']['valor'], 1)} €/m²")
+    tarjetas.append(tarjeta("Valor tasado medio · vivienda libre", euros(f["valor_tasado"]["valor"], 1), "€/m² construido", lin,
+                            cita_fuente(f["fuente_vt"], p)))
+    s = f.get("suelo_tramo") or f.get("suelo_total")
+    clave = "fuente_suelo_tramo" if f.get("suelo_tramo") else "fuente_suelo_total"
+    if s:
+        lin_s = [f"{pct(s['var_anual'])} en un año · {html.escape(s['nombre_tramo'])} de la provincia de {html.escape(f['nombre_provincia'])}",
+                 f"{euros(f['transacciones_suelo']['valor'])} compraventas de suelo en la provincia en el trimestre"]
+        if s["periodo"] != s["ultimo_publicado"]:
+            lin_s.append(f"<span class='chip alerta'>Sin dato en {periodo_txt(s['ultimo_publicado'])}: último disponible</span>")
+        tarjetas.append(tarjeta("Precio medio del suelo urbano · terreno sin edificar", euros(s["valor"], 2), "€/m² de terreno", lin_s,
+                                cita_fuente(f[clave], s["periodo"])))
+    fuentes = []
+    vistas = set()
+    for k in ("fuente_vt", "fuente_suelo_total", "fuente_suelo_tramo", "fuente_transacciones", "fuente_poblacion"):
+        fu = f.get(k)
+        if fu and fu["id"] not in vistas:
+            vistas.add(fu["id"])
+            fuentes.append(f'<li><strong>{html.escape(fu["organismo"])}</strong> — {html.escape(fu["operacion"])}. {html.escape(fu["tabla"])}. '
+                           f'<a href="{html.escape(fu["url"])}" rel="noopener noreferrer">Fichero</a> · '
+                           f'<a href="{html.escape(fu["url_pagina"])}" rel="noopener noreferrer">Página</a>. '
+                           + (f'Actualizado por la fuente el {fecha_es(fu["ultima_actualizacion_fuente"])}; ' if fu.get("ultima_actualizacion_fuente")
+                              else f'Fecha de referencia de los datos: {fecha_es(f["poblacion"]["periodo"]) if k == "fuente_poblacion" else "—"}; ')
+                           + f'descargado el {fecha_es(fu["fecha_descarga"])}. '
+                           f'<em>{html.escape(fu["cita"])}</em>.</li>')
+    zona_q = f"zona={f['provincia']}" + (f"&amp;muni={f['zona'][1:]}" if f["es_municipio"] else "") + "&amp;comp=ES"
+    contenido = (FABRICA / "plantillas" / "vivienda_zona.html").read_text(encoding="utf-8")
+    rep = {
+        "{{H1}}": html.escape(meta["titulo"]), "{{ENTRADILLA}}": html.escape(meta["entradilla"]),
+        "{{NOMBRE}}": html.escape(f["nombre"]), "{{PERIODO}}": periodo_txt(p),
+        "{{TARJETAS}}": "\n".join(tarjetas), "{{GRAFICO}}": grafico_svg(f["serie"], f["serie_espana"], f["nombre"]),
+        "{{TABLA}}": tabla_html(f["serie"], f["serie_espana"]), "{{TEXTO}}": md_a_html(cuerpo_md),
+        "{{ENLACE_COMPARADOR}}": "../comparador-precio-m2/index.html#" + zona_q, "{{FUENTES}}": "\n".join(fuentes),
+    }
+    for k, v in rep.items():
+        contenido = contenido.replace(k, v)
+    return construir.pagina(meta["titulo"], meta["descripcion"], contenido, "../../",
+                            actualizado=fecha_es(f["fuente_vt"]["ultima_actualizacion_fuente"]))
+
+
+def main():
+    esp, a = arrancar("e5")
+    d = esp.dir_lote(a.lote)
+    piezas = esp.piezas(d.name)
+    temas = catalogo()
+    # Las piezas que esperaban redacción vuelven a la cola de esta estación
+    for p in piezas:
+        if p["estado"] == "esperando_redaccion":
+            p["estado"] = "en_proceso"
+    n = 0
+    for p in activas(piezas):
+        t = temas[p["tema"]]
+        brief = leer_json(d / p["id"] / "brief.json")
+        datos = leer_json(d / p["id"] / "datos.json")
+        ruta = esp.redaccion / f"{p['slug']}.md"
+        motivo = None
+        meta = cuerpo = None
+        if not ruta.exists():
+            motivo = "no hay texto redactado todavía"
+        else:
+            try:
+                meta, cuerpo = leer_redaccion(ruta)
+                if meta["periodo_datos"] != brief["periodo"]:
+                    motivo = f"el texto se escribió con datos de {meta['periodo_datos']} y ahora hay {brief['periodo']}"
+                elif meta["tema"] != p["tema"]:
+                    motivo = f"el texto es del tema {meta['tema']}, no de {p['tema']}"
+            except ValueError as e:
+                motivo = f"texto mal formado: {e}"
+        p["estacion"] = "e5"
+        if motivo:
+            escribir_encargo(esp, p, brief, datos["ficha"], datos["cifras_citables"], motivo)
+            p["estado"] = "esperando_redaccion"
+            p["motivo"] = f"Esperando redacción ({motivo}). Encargo en encargos/{p['slug']}.md"
+            esp.log("e5", "aviso", f"{p['slug']}: {p['motivo']}")
+        else:
+            pagina = construir_vivienda(t, datos["ficha"], meta, cuerpo)
+            (d / p["id"] / "index.html").write_text(pagina, encoding="utf-8")
+            (d / p["id"] / "texto.txt").write_text(texto_plano(cuerpo), encoding="utf-8")
+            escribir_json(d / p["id"] / "redaccion_meta.json", meta)
+            p["titulo"] = meta["titulo"]
+            p["motivo"] = None
+            n += 1
+            esp.log("e5", "info", f"{p['slug']}: página construida ({len(pagina) // 1024} KB)")
+        esp.anotar_registro(p)
+    esp.guardar_piezas(piezas, d.name)
+    esp.estacion("e5", "ok", n)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

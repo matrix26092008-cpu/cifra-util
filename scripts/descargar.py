@@ -71,6 +71,11 @@ def main() -> int:
                 lm_iso = parsedate_to_datetime(last_mod).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             except (TypeError, ValueError):
                 lm_iso = last_mod
+        ahora_iso = dt.datetime.now(dt.timezone.utc)
+        if lm_iso and lm_iso.endswith("Z"):
+            lm_dt = dt.datetime.strptime(lm_iso, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+            if abs((ahora_iso - lm_dt).total_seconds()) < 300:
+                lm_iso = None  # servidor dinámico (p. ej. API del INE): la cabecera es la hora de la petición, no informa
         man[f["fichero"]] = {
             "fuente_id": f["id"],
             "url": f["url"],

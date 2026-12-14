@@ -8,8 +8,8 @@ Web estática de herramientas sobre vivienda, pensiones e impuestos en España, 
 | Fase | Contenido | Estado |
 |---|---|---|
 | 1 | Prototipo: comparador de precio del m² (vivienda y suelo) | hecho |
-| 2 | Fábrica por estaciones | pendiente de tu OK |
-| 3 | Panel visual de la fábrica | pendiente |
+| 2 | Fábrica por estaciones (ver `fabrica/LEEME.md`) | hecho |
+| 3 | Panel visual de la fábrica | pendiente de tu OK |
 
 ## Estructura
 

@@ -392,7 +392,7 @@
       return '<li><strong>' + esc(f.organismo) + '</strong> — ' + esc(f.operacion) + '. ' + esc(f.tabla) + '. ' +
         '<a href="' + esc(f.url) + '" rel="noopener noreferrer">Fichero</a> · <a href="' + esc(f.url_pagina) + '" rel="noopener noreferrer">Página</a>' +
         (f.url_metodologia ? ' · <a href="' + esc(f.url_metodologia) + '" rel="noopener noreferrer">Metodología</a>' : '') +
-        '. Última actualización de la fuente: ' + fechaLegible(f.act) + '. Descargado: ' + fechaLegible(f.desc) + '. <em>' + esc(f.cita) + '</em>.</li>';
+        '. ' + (f.act ? 'Última actualización de la fuente: ' + fechaLegible(f.act) : 'La fuente no publica fecha de actualización del fichero; fecha de referencia de los datos indicada junto a cada cifra') + '. Descargado: ' + fechaLegible(f.desc) + '. <em>' + esc(f.cita) + '</em>.</li>';
     }).join('');
   }
 
