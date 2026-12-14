@@ -1,6 +1,6 @@
 ---
 tema: viv-M28096
-titulo: Navalcarnero: récord de 2487,2 €/m² y un 39,2 % bajo la media madrileña
+titulo: Navalcarnero: récord de 2487,2 €/m² y un 39,2 % bajo Madrid
 descripcion: Vivienda libre en Navalcarnero, 2.º trimestre de 2026: 2487,2 €/m², máximo de la serie y un 5,6 % sobre España. Comparativa con Madrid y suelo urbano.
 entradilla: Navalcarnero alcanza su máximo histórico con 2487,2 euros por metro cuadrado, por encima de la media española pero muy por debajo de la madrileña.
 periodo_datos: 2026T2

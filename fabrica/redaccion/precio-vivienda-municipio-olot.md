@@ -27,3 +27,5 @@ El suelo no se mide por municipio. En la provincia de Girona se vendió a 182,90
 ### Sobre la media
 
 Se calcula con 125 tasaciones, en un municipio de 40.048 habitantes. Es una referencia general, no el precio de una vivienda concreta.
+
+Quien piense en comprar o vender haría bien en contrastar esta media con operaciones cercanas y recientes, y en seguir la evolución durante varios trimestres antes de decidir.

@@ -33,3 +33,5 @@ El suelo no se publica por municipio. En la provincia de Almería se vendió a 2
 ### Contexto
 
 El municipio tiene 32.888 habitantes. La cifra es un promedio, no el precio de una vivienda concreta.
+
+Si estás valorando comprar o vender aquí, espera a ver si los próximos trimestres confirman el nivel y compara con inmuebles parecidos de la misma zona, sin fiarte de un solo dato.

@@ -1,6 +1,6 @@
 ---
 tema: viv-M46181
-titulo: Oliva cae un 7,8 % en un trimestre, pero mantiene un 6,1 % de subida anual
+titulo: Oliva cae un 7,8 % en el trimestre pero sube un 6,1 % en el año
 descripcion: Vivienda libre en Oliva, 2.º trimestre de 2026: 1503,5 €/m², un 36,2 % bajo España y un 24,1 % bajo Valencia/València. Evolución y suelo urbano.
 entradilla: El valor tasado en Oliva retrocede un 7,8 % en el último trimestre hasta 1503,5 euros por metro cuadrado, y acumula un 88,9 % en diez años.
 periodo_datos: 2026T2

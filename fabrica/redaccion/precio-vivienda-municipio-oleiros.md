@@ -29,3 +29,5 @@ El suelo no se publica por municipio. En la provincia de A Coruña, el suelo urb
 ### Cómo usarla
 
 Son 108 tasaciones, en un municipio de 39.204 habitantes. Es la media de todo Oleiros: el valor de una vivienda concreta puede apartarse bastante de ella.
+
+Antes de comprar o vender, conviene mirar la zona concreta del municipio, el tamaño y el estado de la vivienda, porque la media municipal oculta diferencias notables entre unas áreas y otras.

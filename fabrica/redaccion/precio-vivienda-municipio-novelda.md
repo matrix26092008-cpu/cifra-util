@@ -33,3 +33,5 @@ La estadística de suelo es provincial. En Alicante/Alacant, el suelo urbano se 
 ### Fiabilidad
 
 Son 97 tasaciones, en un municipio de 27.115 habitantes. Es una media y no sustituye la valoración de cada vivienda.
+
+Para tasar o negociar, completa esta media con ventas recientes y cercanas de superficie y antigüedad parecidas; la cifra municipal solo da el marco general.

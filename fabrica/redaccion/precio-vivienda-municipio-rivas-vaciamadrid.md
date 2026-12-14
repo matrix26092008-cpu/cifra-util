@@ -1,6 +1,6 @@
 ---
 tema: viv-M28123
-titulo: Rivas-Vaciamadrid supera los 3500 €/m² y marca máximo
+titulo: Rivas-Vaciamadrid marca máximo: 3521,2 €/m² y +17,6 % anual
 descripcion: Rivas-Vaciamadrid tasa a 3521,2 €/m² en el 2.º trimestre de 2026, su máximo, un 49,5 % sobre España y un 13,9 % bajo la media madrileña.
 entradilla: Rivas-Vaciamadrid alcanza 3521,2 euros por metro cuadrado, el valor más alto de su serie, tras subir un 17,6 % en un año.
 periodo_datos: 2026T2

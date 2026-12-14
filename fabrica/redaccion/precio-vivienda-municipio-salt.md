@@ -9,7 +9,7 @@ fecha: 2026-12-14
 ---
 ### Dos señales contrarias
 
-Salt se tasó en **1313,8 €/m² construido** en el segundo trimestre de 2026. La variación trimestral es de -6,7 %, la más negativa de esta lista; la variación interanual, en cambio, es de 15,5 %, por encima del 12,5 % de España. Un solo trimestre débil no basta para hablar de cambio de rumbo.
+Salt se tasó en **1313,8 €/m² construido** en el segundo trimestre de 2026. La variación trimestral es de -6,7 %, la que más destaca; la variación interanual, en cambio, es de 15,5 %, por encima del 12,5 % de España. Un solo trimestre débil no basta para hablar de cambio de rumbo.
 
 ### Perspectiva larga
 

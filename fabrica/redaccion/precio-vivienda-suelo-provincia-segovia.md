@@ -32,3 +32,5 @@ El dato de suelo es provincial: 88,40 €/m², con una variación interanual de 
 ### Cómo interpretarlo
 
 Son medias de toda la provincia. En Segovia, como en cualquier otra, los precios varían mucho entre municipios, y el valor tasado no es una tasación. Si vas a vender, conviene comparar con operaciones cerradas en tu zona y ajustar según estado y antigüedad.
+
+Un detalle práctico: la cifra tasada es la referencia técnica de las entidades de crédito, no el precio final de cierre, que se negocia caso a caso.

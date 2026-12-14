@@ -1,6 +1,6 @@
 ---
 tema: viv-M35011
-titulo: Ingenio, último de Las Palmas con 1419,7 €/m² y a un paso del techo de 2007
+titulo: Ingenio, último de Las Palmas: 1419,7 €/m² y cerca del techo de 2007
 descripcion: Ingenio: 1419,7 €/m² de valor tasado en 2026T2, un 37,3 % bajo la media de Las Palmas y un 39,7 % bajo España. Máximo de 1547,4 en 2007.
 entradilla: La vivienda en Ingenio se tasa en 1419,7 euros por metro cuadrado, el valor más bajo de los 10 municipios de Las Palmas con dato.
 periodo_datos: 2026T2

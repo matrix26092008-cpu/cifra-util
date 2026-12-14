@@ -7,9 +7,9 @@ periodo_datos: 2026T2
 redactado_por: IA (Claude, Anthropic) a partir del encargo de la estación 5
 fecha: 2026-12-14
 ---
-### Un detalle curioso en las cifras
+### Un detalle en las cifras
 
-Si se compara con 2021, la subida es de 44,0 %. Si se compara con 2016, es de 42,0 %. Es decir, el valor actual apenas está por encima, en términos de variación, de lo que mostraba a cinco años que a diez: el mercado estuvo más bajo en 2021 que en 2016 y ha recuperado terreno desde entonces.
+Frente al mismo trimestre de 2021, la variación es de 44,0 %. Frente al de 2016, es de 42,0 %. Es poco habitual que la comparación a cinco años sea mayor que la de diez, y conviene tenerlo presente al leer ambas cifras.
 
 ### La cifra del trimestre
 

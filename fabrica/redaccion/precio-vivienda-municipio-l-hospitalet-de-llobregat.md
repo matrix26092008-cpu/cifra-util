@@ -1,6 +1,6 @@
 ---
 tema: viv-M08101
-titulo: L'Hospitalet de Llobregat duplica el valor de 2016, aún sin su pico de 2008
+titulo: L'Hospitalet de Llobregat duplica el valor de 2016: +111,1 %
 descripcion: L'Hospitalet de Llobregat: 3094,1 €/m² de valor tasado en 2026T2, un 111,1 % más que en 2016 y un 3,4 % bajo la media de Barcelona.
 entradilla: En diez años el valor tasado en L'Hospitalet de Llobregat ha subido un 111,1 %, hasta 3094,1 euros por metro cuadrado, todavía por debajo del máximo de 2008.
 periodo_datos: 2026T2

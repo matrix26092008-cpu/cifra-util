@@ -1,6 +1,6 @@
 ---
 tema: viv-M18140
-titulo: Motril, a un 3,0 % de la media de Granada: 1623,1 €/m² y +5,1 % en el trimestre
+titulo: Motril, a un 3,0 % de la media de Granada: 1623,1 €/m²
 descripcion: Vivienda libre en Motril, 2.º trimestre de 2026: 1623,1 €/m², un 31,1 % bajo España y un 3,0 % bajo Granada. Evolución y suelo urbano.
 entradilla: Motril tasa su vivienda libre en 1623,1 euros por metro cuadrado, muy cerca de la media granadina, con un avance interanual del 17,6 %.
 periodo_datos: 2026T2

@@ -27,3 +27,5 @@ El suelo se mide a escala de provincia. En A Coruña, el suelo urbano se vendió
 ### Muestra
 
 120 tasaciones respaldan la media, en un municipio de 40.332 habitantes. Es un promedio municipal.
+
+Para quien compra o vende, el dato útil es la tendencia sostenida: conviene cruzar esta media con viviendas comparables del mismo barrio y con su estado de conservación antes de fijar cifras.

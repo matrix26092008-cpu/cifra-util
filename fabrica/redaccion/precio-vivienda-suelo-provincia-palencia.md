@@ -2,7 +2,7 @@
 tema: viv-P34
 titulo: Palencia sube un 6,8 % en un solo trimestre hasta 1127,6 €/m²
 descripcion: Palencia tasa la vivienda a 1127,6 €/m² en el 2.º trimestre de 2026, con +6,8 % trimestral y un 52,1 % bajo la media de España. Suelo urbano a 64,56 €/m².
-entradilla: Palencia protagoniza uno de los saltos trimestrales más grandes de esta serie, aunque sigue lejos de su máximo de 2008.
+entradilla: Palencia registra un avance trimestral del 6,8 %, pero su valor tasado sigue lejos del máximo de 2008.
 periodo_datos: 2026T2
 redactado_por: IA (Claude, Anthropic) a partir del encargo de la estación 5
 fecha: 2026-12-14
