@@ -21,6 +21,17 @@ def slug(s: str) -> str:
     return re.sub(r"-+", "-", normaliza(s).replace(" ", "-")).strip("-")
 
 
+def nombre_para_slug(nombre: str) -> str:
+    """«Palmas de Gran Canaria, Las» -> «Las Palmas de Gran Canaria»; «Alacant/Alicante» -> «Alicante»."""
+    if "/" in nombre:
+        nombre = nombre.split("/")[-1].strip()
+    m = re.match(r"^(.*), (el|la|los|las|l'|les|els|es|sa|a|o|os|as)$", nombre.strip(), re.I)
+    if m:
+        art = m.group(2)[0].upper() + m.group(2)[1:]
+        nombre = f"{art}{'' if art.endswith(chr(39)) else ' '}{m.group(1)}"
+    return nombre
+
+
 def variantes_zona(nombre: str) -> set[str]:
     out = set()
     for parte in [nombre] + nombre.split("/"):
@@ -46,14 +57,14 @@ def catalogo() -> dict[str, dict]:
         nombre = z["nombre"]
         temas[f"viv-{z['id']}"] = {
             "id": f"viv-{z['id']}", "categoria": "vivienda", "tipo": "vivienda_provincia", "zona": z["id"],
-            "nombre_zona": nombre, "slug": f"precio-vivienda-suelo-provincia-{slug(nombre)}",
+            "nombre_zona": nombre, "slug": f"precio-vivienda-suelo-provincia-{slug(nombre_para_slug(nombre))}",
             "terminos_zona": sorted(variantes_zona(nombre)),
         }
     from collections import Counter
-    repetidos = Counter(slug(m["nombre"]) for m in te["tablas"]["poblacion"]["municipios"])
+    repetidos = Counter(slug(nombre_para_slug(m["nombre"])) for m in te["tablas"]["poblacion"]["municipios"])
     for m in te["tablas"]["poblacion"]["municipios"]:
         prov = zonas[m["provincia"]]["nombre"]
-        sm = slug(m["nombre"])
+        sm = slug(nombre_para_slug(m["nombre"]))
         temas[f"viv-M{m['codigo']}"] = {
             "id": f"viv-M{m['codigo']}", "categoria": "vivienda", "tipo": "vivienda_municipio", "zona": f"M{m['codigo']}",
             "nombre_zona": m["nombre"], "provincia": m["provincia"], "nombre_provincia": prov,

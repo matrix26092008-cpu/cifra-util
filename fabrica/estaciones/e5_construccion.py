@@ -70,7 +70,9 @@ def inline(s: str) -> str:
 
 
 def texto_plano(md: str) -> str:
-    return re.sub(r"[#*\-]+ ?", " ", md)
+    # Quita marcas de Markdown (viñetas al inicio de línea, #, *) sin borrar el signo menos de las cifras
+    md = re.sub(r"(?m)^\s*[-*]\s+", " ", md)
+    return re.sub(r"[#*]+ ?", " ", md)
 
 
 # ---------------------------------------------------------------- encargo
