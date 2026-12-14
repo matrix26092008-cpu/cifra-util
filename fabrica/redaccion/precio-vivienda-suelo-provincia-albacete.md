@@ -38,4 +38,4 @@ Medias provinciales: no equivalen a la tasación de una vivienda.
 
 ### Qué conviene mirar primero
 
-Si estás comparando, empieza por la posición de la provincia: el puesto 39 de 52 la sitúa en la parte baja de la tabla, y la distancia con la media española es amplia. Después revisa la diferencia entre vivienda reciente y antigua, que aquí supera los 200 €/m² de un grupo a otro, y deja el suelo como dato complementario, dado el número reducido de operaciones.
+Si estás comparando, empieza por la posición de la provincia: el puesto 39 de 52 la sitúa en la parte baja de la tabla, y la distancia con la media española es amplia. Después revisa la diferencia entre vivienda reciente y antigua, que aquí es amplia de un grupo a otro, y deja el suelo como dato complementario, dado el número reducido de operaciones.
