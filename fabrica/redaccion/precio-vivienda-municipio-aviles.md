@@ -27,3 +27,7 @@ En un año, la variación es de 16,6 %; en el último trimestre, 1,4 %. España 
 ### Suelo urbano: Principado de Asturias
 
 La estadística no llega al municipio. En el Principado, el suelo urbano valió 138,92 €/m² (11,1 % interanual) y 195,4 €/m² (14 %) en el tramo de municipios más poblados. Se anotaron 93 compraventas de suelo en el trimestre.
+
+### Antes de decidir
+
+Las medias municipales mezclan viviendas muy diferentes. Para comprar o vender en Avilés, esta cifra ayuda a situar el mercado frente a España y Asturias, pero un inmueble concreto exige su propia valoración, con su zona, su estado y su superficie.

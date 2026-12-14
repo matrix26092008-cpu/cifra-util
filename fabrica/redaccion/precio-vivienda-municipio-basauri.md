@@ -29,3 +29,7 @@ Procede de 107 tasaciones, una muestra moderada. En el padrón de 1 de enero de 
 ### Suelo urbano en Bizkaia
 
 Aunque la estadística de suelo no llega al municipio, la provincia de Bizkaia registró 218,08 €/m² con una variación interanual de -23 %, y 155,01 €/m² con -30,5 % en el tramo de municipios de tamaño intermedio. La provincia anotó solo 22 compraventas de suelo en el trimestre, por lo que son cifras muy volátiles.
+
+### Antes de decidir
+
+Una variación anual casi igual a la nacional indica un mercado que avanza al ritmo del conjunto del país. Aun así, la media del municipio no distingue barrios ni estados de conservación, por lo que conviene contrastarla con operaciones similares de la zona.

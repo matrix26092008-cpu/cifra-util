@@ -28,3 +28,5 @@ La estadística de suelo no baja del nivel provincial. En Zamora el precio fue d
 ### Para decidir
 
 Si piensas en comprar, la referencia de la vivienda mejora. Si buscas terreno, el suelo cuesta menos que hace un año. Son medias de toda la provincia, y no sustituyen una tasación.
+
+Un último apunte: en provincias de mercado pequeño, la media puede variar bastante de un trimestre a otro, por lo que conviene seguir su evolución antes de tomar una decisión importante.

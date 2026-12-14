@@ -31,3 +31,7 @@ Es una media del municipio: mezcla casco antiguo, ensanches y viviendas de disti
 ### Suelo urbano en la provincia de Ávila
 
 No hay dato de suelo por municipio. En la provincia, el suelo urbano costó 78,12 €/m², con una variación interanual de -0,5 %. En el tramo de los municipios más poblados, 141,21 €/m² y 31,5 % más que un año antes. Se anotaron 86 compraventas de suelo en el trimestre.
+
+### Antes de decidir
+
+Que el municipio supere con holgura a su provincia no significa que todas sus viviendas lo hagan: la media recoge casco histórico, barrios nuevos y entorno rural en proporciones desconocidas. Úsala como contexto y no como precio de salida.

@@ -33,3 +33,7 @@ España varió un 12,5 % en el último año.
 ### Suelo urbano en la provincia de Alicante
 
 El suelo no se publica por municipio. En la provincia, el precio medio fue de 371,12 €/m², con una variación interanual de 39,9 %; en el tramo de los municipios más poblados, 497,92 €/m² y 25,1 %. Se anotaron 215 compraventas de suelo en el trimestre.
+
+### Antes de decidir
+
+Estar tan por encima de la media provincial indica un mercado con valores muy distintos a los de su entorno, así que comparar con municipios vecinos puede inducir a error. La cifra es un promedio de todo el municipio y no sustituye una tasación individual.

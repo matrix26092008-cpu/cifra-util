@@ -34,3 +34,7 @@ Un 32,9 % por debajo de la media de España (2355 €/m²), en el puesto 217 de 
 ### Suelo urbano en la provincia de Badajoz
 
 No existe dato municipal. En la provincia, 112,28 €/m² y -2,2 % de variación interanual; en el tramo de los municipios más poblados, 336,93 €/m² y -7,2 %. Se anotaron 139 compraventas de suelo en el trimestre.
+
+### Antes de decidir
+
+Que la ciudad lidere su provincia refleja sobre todo que la media provincial recoge municipios más pequeños. Si vas a vender o comprar, esta media de todo el término sirve como referencia general y debe contrastarse con inmuebles similares de tu zona.

@@ -29,3 +29,7 @@ Respecto a España (2355 €/m²), un 22,1 % por encima; puesto 73 de 306 munici
 ### Suelo en Bizkaia
 
 El suelo urbano se mide para la provincia: 218,08 €/m² en el segundo trimestre de 2026, con una variación interanual de -23 %. Solo hubo 22 compraventas, una muestra tan reducida que el precio es muy volátil. Para el tramo de los municipios más poblados, el último dato publicado es del tercer trimestre de 2025: 539,25 €/m².
+
+### Antes de decidir
+
+El municipio se mueve cerca de la media de su provincia, de modo que las diferencias entre barrios y tipos de vivienda pesarán más que la comparación entre medias. Esta cifra sirve como referencia general, no como tasación, y conviene complementarla con una valoración específica.

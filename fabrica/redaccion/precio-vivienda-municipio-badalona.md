@@ -30,3 +30,7 @@ Frente a los 2355 €/m² de España, Badalona está un 19,9 % por encima y ocup
 ### Suelo urbano en la provincia de Barcelona
 
 La estadística no tiene detalle municipal. El suelo urbano valió 226,24 €/m² en la provincia, con -2,4 % de variación interanual, y 438,08 €/m² (12,1 %) en el tramo de los municipios más poblados. Hubo 732 compraventas de suelo en el trimestre.
+
+### Antes de decidir
+
+Con una muestra tan amplia, la media es fiable como retrato del conjunto, pero sigue sin distinguir barrios ni tipologías. Quien compre o venda debería contrastarla con operaciones comparables y no tomarla como precio de una vivienda concreta.

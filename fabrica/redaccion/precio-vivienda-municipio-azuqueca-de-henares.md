@@ -26,3 +26,7 @@ Guadalajara, con 1755,3 €/m² de media, queda un 20,6 % por debajo de Azuqueca
 ### Suelo urbano en la provincia de Guadalajara
 
 El suelo no tiene detalle municipal. El precio medio provincial fue de 111,28 €/m², con una variación interanual de 53,6 %; en el tramo de municipios de tamaño intermedio, 127,61 €/m² y 35,8 %. Hubo 200 compraventas de suelo en el trimestre.
+
+### Antes de decidir
+
+Conviene recordar que un dato trimestral ligeramente negativo tras un máximo no cambia la tendencia de fondo. La media del municipio es un punto de partida y no sustituye una tasación individual, que dependerá de la vivienda y de su entorno.

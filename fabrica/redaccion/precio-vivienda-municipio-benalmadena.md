@@ -29,3 +29,7 @@ En el último año la variación es de 12,8 %, casi como la de España (12,5 %),
 ### Suelo urbano en la provincia de Málaga
 
 El suelo se mide por provincia. El precio medio fue de 445,4 €/m², con 26,9 % interanual, y de 653,52 €/m² (38,8 %) en el tramo de los municipios más poblados. En el trimestre hubo 314 compraventas de suelo.
+
+### Antes de decidir
+
+Un máximo de serie y un avance acumulado tan grande invitan a mirar con calma el precio de salida. La media del municipio mezcla zonas y tipologías muy distintas, y por eso solo es una referencia general antes de pedir una valoración específica.

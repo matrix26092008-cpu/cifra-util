@@ -22,3 +22,7 @@ La media sale de 97 tasaciones, de modo que un salto tan grande en un trimestre 
 ### Suelo urbano en la provincia de Castellón
 
 La estadística no llega al nivel municipal. En la provincia, 188,68 €/m² y una variación interanual de 60,5 %; en el tramo de municipios de tamaño intermedio, 200,59 €/m² y 37,8 %. Se anotaron 123 compraventas de suelo en el trimestre.
+
+### Antes de decidir
+
+Dada la magnitud del último trimestre, lo prudente es esperar a ver si se consolida antes de extraer conclusiones firmes. Mientras tanto, la cifra sirve como referencia general del municipio y no como precio de una vivienda concreta.

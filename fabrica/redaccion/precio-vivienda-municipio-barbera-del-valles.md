@@ -28,3 +28,7 @@ El máximo de la serie fue de 2895,3 €/m² en el cuarto trimestre de 2007, de 
 ### Suelo urbano de la provincia de Barcelona
 
 El suelo no se publica por municipio. En la provincia valió 226,24 €/m² (-2,4 % interanual) y 233,64 €/m² (-13 %) en el tramo de municipios de tamaño intermedio. Se anotaron 732 compraventas de suelo en el trimestre.
+
+### Antes de decidir
+
+La combinación de un valor por encima de la media española y por debajo de la provincial es útil para situar la oferta, pero no sustituye una tasación. La media agrupa todo el término municipal, con sus zonas y sus tipos de vivienda.
