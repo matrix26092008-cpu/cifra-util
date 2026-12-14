@@ -1,7 +1,7 @@
 # Cifra Útil — herramientas con datos oficiales
 
 Web estática de herramientas sobre vivienda, pensiones e impuestos en España, y (fase 2) una
-«fábrica» que las produce de forma controlada. Todo local, sin cuentas, sin claves y sin coste.
+«fábrica» que las produce de forma controlada. Se publica gratis en Cloudflare Pages con un solo comando (`scripts/publicar.py`).
 
 ## Estado
 
@@ -9,7 +9,8 @@ Web estática de herramientas sobre vivienda, pensiones e impuestos en España, 
 |---|---|---|
 | 1 | Prototipo: comparador de precio del m² (vivienda y suelo) | hecho |
 | 2 | Fábrica por estaciones (ver `fabrica/LEEME.md`) | hecho |
-| 3 | Panel visual de la fábrica y aprobación humana (`fabrica/index.html`) | pendiente de tu OK |
+| 3 | Panel visual de la fábrica y aprobación humana (`fabrica/index.html`) | hecho |
+| 4 | Publicación automática (Cloudflare Pages), aviso legal, privacidad, sitemap | falta conectar cuentas y datos del titular |
 
 ## Estructura
 
@@ -30,9 +31,10 @@ ejemplos/ejemplos.csv       plantilla vacía para tus anotaciones manuales. NO s
 data/publicadas.csv         lo que HAS publicado (slug,url,fecha_publicacion): lo rellenas tú
 data/visitas.csv            visitas por página (fecha,url_o_slug,visitas,origen): lo rellenas tú, SIN analítica con cookies
 data/aprobaciones.json      tus decisiones exportadas del panel (no se crea solo)
-listas_para_publicar/       páginas que has aprobado, listas para subir (no se publican solas)
+listas_para_publicar/       páginas aprobadas (automática o manualmente); forman parte de la web publicada
 fabrica/                    la fábrica de páginas y su panel (fabrica/index.html); ver fabrica/LEEME.md
-sitio/                      resultado listo para subir (no se publica solo)
+sitio/                      la web tal cual se publica (Cloudflare Pages sirve esta carpeta)
+scripts/publicar.py         fábrica → construir → comprobar → commit → push, en un solo comando
 ```
 
 ## Uso
@@ -44,11 +46,30 @@ python3 -m venv .venv && .venv/bin/pip install xlrd==2.0.1 openpyxl==3.1.5   # u
 ./comprobar.sh                                 # valida, construye y pasa los tests (sin red)
 ```
 
-Abre `sitio/index.html` en el navegador. Para publicar, sube el contenido de `sitio/`.
+Abre `sitio/index.html` en el navegador.
 
-## Fase 3: panel y aprobación humana (pendiente de tu OK)
+## Publicar (un solo comando)
 
-Nada se publica sin tu visto bueno. Flujo:
+```bash
+.venv/bin/python scripts/publicar.py
+```
+
+Ejecuta la fábrica, reconstruye `sitio/`, valida datos y tests, comprueba el sitio (sin recursos externos, con
+canónico y datos legales), anota las páginas nuevas en `data/publicadas.csv`, hace commit y `git push`.
+Cloudflare Pages publica la carpeta `sitio/` en un minuto. Si algo falla, no sube nada.
+
+Configuración una sola vez:
+1. `web/plantilla/config.json`: `url_base` (p.ej. `https://cifra-util.pages.dev`) y `titular` (nombre y email;
+   NIF y domicilio son obligatorios si activas anuncios).
+2. Repositorio en GitHub como `origin` y, en Cloudflare: Workers & Pages → Create → Pages → conectar el
+   repositorio; framework «None», build command vacío, output directory `sitio`.
+
+Aprobación: con `"aprobacion": "automatica"` (fabrica/config.json) se publica todo lo que supera el control de
+calidad; tus decisiones en `data/aprobaciones.json` mandan si existen. Con `"manual"`, solo lo que apruebes.
+
+## Fase 3: panel y aprobación (modo manual)
+
+Flujo con `"aprobacion": "manual"`:
 
 1. `.venv/bin/python fabrica/ejecutar.py` — la fábrica prepara páginas; las que pasan el control de calidad esperan tu OK.
 2. Abre `fabrica/index.html` en el navegador (doble clic) y decide cada página: aprobar, rechazar o pedir cambios.

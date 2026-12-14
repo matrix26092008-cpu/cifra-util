@@ -161,6 +161,10 @@ def c_formula(tema):
 def ejecutar_tests():
     py = sys.executable
     import os
+    if os.environ.get("FABRICA_SIN_E2E"):
+        # Ya estamos dentro de la batería de tests (lanzada por otro control de calidad o por publicar.py):
+        # volver a lanzarla crearía una recursión. La batería exterior es la que comprueba los tests.
+        return []
     entorno = dict(os.environ, FABRICA_SIN_E2E="1")  # evita que el test de punta a punta se llame a sí mismo
     r1 = subprocess.run([py, "-m", "unittest", "discover", "-s", str(RAIZ / "tests")], capture_output=True, text=True, cwd=RAIZ, env=entorno)
     tests_js = sorted(str(p) for p in (RAIZ / "tests").glob("*.test.js"))

@@ -3,7 +3,9 @@
 
 Cada página es un único HTML autónomo: CSS, JS y datos incrustados. Sin dependencias externas
 ni peticiones de red (lo impone además una Content-Security-Policy en la plantilla).
-No publica nada: deja los ficheros en sitio/.
+Incorpora además las páginas de la fábrica que están en listas_para_publicar/ (ya superaron el control
+de calidad) y genera aviso legal, privacidad, 404, robots.txt, sitemap.xml y _headers (Cloudflare Pages).
+No publica nada: deja los ficheros en sitio/ (publicar es scripts/publicar.py).
 
 Uso: .venv/bin/python scripts/construir.py
 """
@@ -21,6 +23,31 @@ from comun import DATA, RAIZ, cargar_json, registro_fuentes  # noqa: E402
 
 WEB = RAIZ / "web"
 SITIO = RAIZ / "sitio"
+LISTAS = RAIZ / "listas_para_publicar"
+CATEGORIAS = {"vivienda": "Vivienda", "pensiones": "Pensiones", "impuestos": "Impuestos"}
+PENDIENTE = "[pendiente de completar]"
+
+
+def config_sitio() -> dict:
+    return cargar_json(WEB / "plantilla" / "config.json")
+
+
+def paginas_fabrica() -> list[dict]:
+    """Fichas de las páginas aprobadas que hay en listas_para_publicar/<slug>/ (ficha.json + index.html)."""
+    out = []
+    if not LISTAS.exists():
+        return out
+    for f in sorted(LISTAS.glob("*/ficha.json")):
+        ficha = cargar_json(f)
+        ruta = ficha.get("ruta_publicacion", "")
+        partes = Path(ruta).parts
+        if (len(partes) < 3 or partes[0] != "sitio" or ".." in partes or ficha.get("categoria") not in CATEGORIAS
+                or not (f.parent / "index.html").exists()):
+            raise SystemExit(f"Ficha no válida en {f.relative_to(RAIZ)} (ruta «{ruta}»)")
+        ficha["_origen"] = f.parent / "index.html"
+        ficha["_href"] = "/".join(partes[1:])
+        out.append(ficha)
+    return out
 
 
 def orden_p(p: str):
@@ -180,12 +207,23 @@ def construir_comparador():
     return destino, datos
 
 
-def construir_portada():
-    contenido = """
-<div class="cabeza-pagina">
-  <h1>Herramientas claras con datos oficiales</h1>
-  <p class="entradilla">Calculadoras y comparadores sobre vivienda, pensiones e impuestos en España. Cada cifra indica su fuente oficial y su fecha.</p>
-</div>
+def construir_portada(fabrica: list[dict]):
+    por_cat = {c: [] for c in CATEGORIAS}
+    for f in fabrica:
+        por_cat[f["categoria"]].append(f)
+
+    def tarjetas(cat):
+        fs = sorted(por_cat[cat], key=lambda f: f["titulo"])
+        if not fs:
+            return ""
+        items = "".join(f'<li><a href="{html.escape(f["_href"])}">{html.escape(f["titulo"])}</a></li>' for f in fs)
+        return f'<h3 class="peq">Análisis por zona ({len(fs)})</h3><ul class="lista-analisis">{items}</ul>'
+
+    pronto = {
+        "pensiones": "Próximamente. Solo se publicarán herramientas con fórmulas verificadas en el BOE y la Seguridad Social.",
+        "impuestos": "Próximamente. Solo se publicarán herramientas con fórmulas verificadas en el BOE y la AEAT, indicando su vigencia.",
+    }
+    secciones = f"""
 <section class="seccion" id="vivienda"><h2>Vivienda</h2>
   <div class="tarjetas-herr">
     <a class="tarjeta tarjeta-herr" href="vivienda/comparador-precio-m2/index.html">
@@ -193,10 +231,16 @@ def construir_portada():
       <p class="peq">Valor tasado de la vivienda y precio del suelo urbano por provincia y municipio, comparados y con su evolución trimestral.</p>
     </a>
   </div>
-</section>
-<section class="seccion" id="pensiones"><h2>Pensiones</h2><p class="peq pronto">Próximamente. Solo se publicarán herramientas con fórmulas verificadas en el BOE y la Seguridad Social.</p></section>
-<section class="seccion" id="impuestos"><h2>Impuestos</h2><p class="peq pronto">Próximamente. Solo se publicarán herramientas con fórmulas verificadas en el BOE y la AEAT, indicando su vigencia.</p></section>
-"""
+  {tarjetas("vivienda")}
+</section>"""
+    for cat in ("pensiones", "impuestos"):
+        cuerpo = tarjetas(cat) or f'<p class="peq pronto">{pronto[cat]}</p>'
+        secciones += f'\n<section class="seccion" id="{cat}"><h2>{CATEGORIAS[cat]}</h2>{cuerpo}</section>'
+    contenido = """
+<div class="cabeza-pagina">
+  <h1>Herramientas claras con datos oficiales</h1>
+  <p class="entradilla">Calculadoras y comparadores sobre vivienda, pensiones e impuestos en España. Cada cifra indica su fuente oficial y su fecha.</p>
+</div>""" + secciones
     (SITIO / "index.html").write_text(pagina("Inicio", "Herramientas con datos oficiales sobre vivienda, pensiones e impuestos en España.", contenido, ""), encoding="utf-8")
 
 
@@ -227,15 +271,129 @@ def construir_fuentes():
     (SITIO / "fuentes-y-licencias.html").write_text(pagina("Fuentes y licencias", "Fuentes oficiales y condiciones de reutilización de los datos.", contenido, ""), encoding="utf-8")
 
 
+def dato(v) -> str:
+    return html.escape(v.strip()) if isinstance(v, str) and v.strip() else PENDIENTE
+
+
+def construir_legal():
+    cfg = config_sitio()
+    t = cfg.get("titular", {})
+    email = t.get("email", "").strip()
+    email_html = f'<a href="mailto:{html.escape(email)}">{html.escape(email)}</a>' if email else PENDIENTE
+    nombre_sitio = html.escape(cfg["nombre_sitio"])
+    # NIF y domicilio: obligatorios si la web tiene actividad económica (anuncios); si no, solo se muestran si existen
+    filas_titular = f"<li>Nombre: {dato(t.get('nombre'))}</li>"
+    for campo, etiqueta in (("nif", "NIF"), ("domicilio", "Domicilio")):
+        if str(t.get(campo, "")).strip() or cfg.get("anuncios_activos"):
+            filas_titular += f"<li>{etiqueta}: {dato(t.get(campo))}</li>"
+    aviso = f"""
+<div class="cabeza-pagina"><h1>Aviso legal</h1>
+<p class="entradilla">Información general exigida por el artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI).</p></div>
+<section class="tarjeta seccion"><h2>Titular de la web</h2>
+<ul>{filas_titular}<li>Correo electrónico: {email_html}</li></ul></section>
+<section class="tarjeta seccion"><h2>Qué es {nombre_sitio}</h2>
+<p>Una web informativa con herramientas y análisis elaborados a partir de datos públicos oficiales. Las cifras y estimaciones son <strong>una referencia orientativa</strong>: no son una tasación, ni asesoramiento financiero, fiscal o jurídico, y no sustituyen a la información de los organismos oficiales ni a la de un profesional.</p></section>
+<section class="tarjeta seccion"><h2>Origen de los datos</h2>
+<p>Los datos proceden de organismos públicos y se reutilizan conforme a sus condiciones (Ley 37/2007, sobre reutilización de la información del sector público). Cada página indica su fuente, su enlace y su fecha. Esta web no está vinculada a esos organismos ni cuenta con su patrocinio o aprobación. Detalle en <a href="fuentes-y-licencias.html">Fuentes y licencias</a>.</p></section>
+<section class="tarjeta seccion"><h2>Enlaces</h2>
+<p>Los enlaces a webs oficiales se ofrecen para consultar la fuente original. {nombre_sitio} no controla su contenido.</p></section>
+<section class="tarjeta seccion"><h2>Errores</h2>
+<p>Si encuentras un dato incorrecto, escríbenos a {email_html} indicando la página y lo corregiremos.</p></section>
+"""
+    privacidad = f"""
+<div class="cabeza-pagina"><h1>Privacidad y cookies</h1>
+<p class="entradilla">Esta web no usa cookies, no tiene analítica y no tiene formularios.</p></div>
+<section class="tarjeta seccion"><h2>Responsable</h2>
+<p>{dato(t.get("nombre"))} · {email_html}</p></section>
+<section class="tarjeta seccion"><h2>Qué datos se tratan</h2>
+<ul>
+<li><strong>Cookies:</strong> ninguna, ni propias ni de terceros.</li>
+<li><strong>Analítica:</strong> ninguna.</li>
+<li><strong>En tu navegador:</strong> solo se guarda tu preferencia de tema claro u oscuro (localStorage). No sale de tu dispositivo y puedes borrarla desde tu navegador.</li>
+<li><strong>Alojamiento:</strong> el proveedor que sirve la web puede registrar datos técnicos de conexión (como la dirección IP) para entregar las páginas y por seguridad.</li>
+<li><strong>Correo:</strong> si nos escribes, usaremos tu dirección solo para responderte.</li>
+</ul></section>
+<section class="tarjeta seccion"><h2>Tus derechos</h2>
+<p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a {email_html}. También puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener noreferrer">www.aepd.es</a>).</p></section>
+"""
+    (SITIO / "aviso-legal.html").write_text(pagina("Aviso legal", "Titular de la web, condiciones de uso y origen de los datos.", aviso, ""), encoding="utf-8")
+    (SITIO / "privacidad.html").write_text(pagina("Privacidad y cookies", "Esta web no usa cookies ni analítica.", privacidad, ""), encoding="utf-8")
+
+
+def construir_404():
+    contenido = """
+<div class="cabeza-pagina"><h1>Página no encontrada</h1>
+<p class="entradilla">La dirección no existe o ha cambiado.</p></div>
+<p><a href="/index.html">Ir al inicio</a> · <a href="/vivienda/comparador-precio-m2/index.html">Comparador del precio del m²</a></p>
+"""
+    # Se sirve en cualquier ruta: los enlaces de la plantilla van desde la raíz del dominio
+    (SITIO / "404.html").write_text(pagina("Página no encontrada", "Página no encontrada.", contenido, "/"), encoding="utf-8")
+
+
+ENLACES_LEGALES = 'Fuentes y licencias</a> · <a href="{r}aviso-legal.html">Aviso legal</a> · <a href="{r}privacidad.html">Privacidad</a></p>'
+
+
+def incorporar_fabrica(fabrica: list[dict]):
+    """Copia cada página aprobada a su ruta en sitio/ (las generadas antes de existir el aviso legal reciben su enlace)."""
+    for f in fabrica:
+        destino = RAIZ / f["ruta_publicacion"]
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        texto = f["_origen"].read_text(encoding="utf-8")
+        if "aviso-legal.html" not in texto:
+            r = "../" * (len(Path(f["ruta_publicacion"]).parts) - 2)
+            texto = texto.replace("Fuentes y licencias</a></p>", ENLACES_LEGALES.format(r=r), 1)
+        destino.write_text(texto, encoding="utf-8")
+
+
+def url_publica(base: str, rel: str) -> str:
+    rel = rel.replace("\\", "/")
+    if rel == "index.html":
+        return base + "/"
+    if rel.endswith("/index.html"):
+        return base + "/" + rel[: -len("index.html")]
+    return base + "/" + rel
+
+
+def construir_indexacion():
+    """robots.txt, _headers y, si hay url_base, sitemap.xml y <link rel=canonical> en cada página."""
+    base = config_sitio().get("url_base", "").strip().rstrip("/")
+    paginas = sorted(p for p in SITIO.rglob("*.html") if p.name != "404.html")
+    robots = "User-agent: *\nAllow: /\n"
+    if base:
+        hoy = dt.date.today().isoformat()
+        urls = []
+        for p in paginas:
+            u = url_publica(base, p.relative_to(SITIO).as_posix())
+            urls.append(f"  <url><loc>{html.escape(u)}</loc><lastmod>{hoy}</lastmod></url>")
+            texto = p.read_text(encoding="utf-8")
+            if 'rel="canonical"' not in texto:
+                texto = texto.replace('<meta name="color-scheme"', f'<link rel="canonical" href="{html.escape(u)}">\n<meta name="color-scheme"', 1)
+                p.write_text(texto, encoding="utf-8")
+        (SITIO / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+                                           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                           + "\n".join(urls) + "\n</urlset>\n", encoding="utf-8")
+        robots += f"Sitemap: {base}/sitemap.xml\n"
+    (SITIO / "robots.txt").write_text(robots, encoding="utf-8")
+    (SITIO / "_headers").write_text("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n"
+                                    "  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n",
+                                    encoding="utf-8")
+
+
 def main() -> int:
     if SITIO.exists():
         shutil.rmtree(SITIO)
     SITIO.mkdir()
+    fabrica = paginas_fabrica()
     destino, datos = construir_comparador()
-    construir_portada()
+    construir_portada(fabrica)
     construir_fuentes()
+    construir_legal()
+    construir_404()
+    incorporar_fabrica(fabrica)
+    construir_indexacion()
     for p in sorted(SITIO.rglob("*.html")):
         print(f"[OK] {p.relative_to(RAIZ)}  {p.stat().st_size / 1024:.0f} KB")
+    print(f"Páginas de la fábrica incorporadas: {len(fabrica)}")
     return 0
 
 

@@ -126,6 +126,8 @@ class EspacioDePrueba:
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.env = dict(os.environ, FABRICA_HOY="2026-12-14")
+        # Los tests del flujo de aprobación usan el modo manual; el automático tiene su propio test
+        (self.tmp / "config.json").write_text(json.dumps({"aprobacion": "manual"}), encoding="utf-8")
 
     def tearDown(self):
         shutil.rmtree(self.tmp)
@@ -243,7 +245,7 @@ class EstadoJs(EspacioDePrueba, unittest.TestCase):
 @SIN_E2E
 class TopesIA(EspacioDePrueba, unittest.TestCase):
     def test_tope_diario_no_crea_encargo_y_avisa(self):
-        (self.tmp / "config.json").write_text(json.dumps({"ia": {"tope_dia": 1, "tope_semana": 40}}), encoding="utf-8")
+        (self.tmp / "config.json").write_text(json.dumps({"aprobacion": "manual", "ia": {"tope_dia": 1, "tope_semana": 40}}), encoding="utf-8")
         env = dict(self.env, FABRICA_REDACCION=str(self.tmp / "redaccion_vacia"))
         est = self.demo(env)
         self.assertEqual(len(list((self.tmp / "encargos").glob("*.md"))), 1)  # solo UN encargo: el segundo choca con el tope
@@ -269,7 +271,7 @@ class TopesIA(EspacioDePrueba, unittest.TestCase):
     def test_semana_es_ventana_de_7_dias_incluyendo_hoy(self):
         from unittest import mock
         from fabrica_comun import Espacio, escribir_json
-        (self.tmp / "config.json").write_text(json.dumps({"ia": {"tope_dia": 10, "tope_semana": 3}}), encoding="utf-8")
+        (self.tmp / "config.json").write_text(json.dumps({"aprobacion": "manual", "ia": {"tope_dia": 10, "tope_semana": 3}}), encoding="utf-8")
         esp = Espacio(self.tmp)
         usos = [{"fecha": f, "pieza": f"p{i}", "tipo": "redaccion"}
                 for i, f in enumerate(["2026-12-07", "2026-12-08", "2026-12-10", "2026-12-14"])]
@@ -395,7 +397,25 @@ class Aprobacion(EspacioDePrueba, unittest.TestCase):
 
 
 @SIN_E2E
+@SIN_E2E
+class AprobacionAutomatica(EspacioDePrueba, unittest.TestCase):
+    def test_lo_que_supera_calidad_se_empaqueta_salvo_decision_tuya(self):
+        (self.tmp / "config.json").write_text(json.dumps({"aprobacion": "automatica"}), encoding="utf-8")
+        datos = self.tmp / "data"
+        datos.mkdir(exist_ok=True)
+        (datos / "aprobaciones.json").write_text(json.dumps({"version": 1, "generado": "2026-12-14T10:00:00Z", "decisiones": [
+            {"id": "x", "slug": MALAGA, "lote": "2026-12-14_01", "titulo": "t", "decision": "cambios",
+             "comentario": "Más contexto", "fecha": "2026-12-14T10:00:00Z"}]}), encoding="utf-8")
+        self.demo()
+        listas = self.tmp / "listas_para_publicar"
+        self.assertTrue((listas / MADRID / "index.html").exists())
+        self.assertFalse((listas / MALAGA).exists())  # tu decisión manda sobre la automática
+        ficha = json.loads((listas / MADRID / "ficha.json").read_text(encoding="utf-8"))
+        self.assertIn("automática", ficha["aprobacion"]["comentario"])
+
+
 class Dashboard(EspacioDePrueba, unittest.TestCase):
+    @SIN_E2E  # ejecuta la demo completa (control de calidad incluido)
     def test_publicadas_y_visitas_desde_csv_con_filas_invalidas(self):
         self.demo()
         (self.tmp / "data").mkdir(exist_ok=True)

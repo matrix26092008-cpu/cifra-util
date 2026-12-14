@@ -123,6 +123,17 @@ def main():
                                + ", ".join(f"{l}/{s}" for l, s in desconocidas[:5]))
         esp.aviso("info", f"{len(desconocidas)} decisiones de data/aprobaciones.json se refieren a lotes o páginas que "
                           "no existen aquí y se han ignorado.")
+    # Modo automático (config "aprobacion": "automatica"): lo que superó el control de calidad se aprueba solo,
+    # salvo que data/aprobaciones.json tenga una decisión tuya para esa pieza (la tuya manda siempre).
+    automatica = esp.config.get("aprobacion") == "automatica"
+    if automatica:
+        ahora = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        for lote, piezas in por_lote.items():
+            for p in piezas:
+                if p["estado"] == "aprobada" and (lote, p["slug"]) not in ganadoras:
+                    ganadoras[(lote, p["slug"])] = {"lote": lote, "slug": p["slug"], "decision": "aprobar", "fecha": ahora,
+                                                    "comentario": "Aprobación automática: superó el control de calidad",
+                                                    "automatica": True}
     cola = leer_json(esp.cola_p, [])
     n_empaq = n_dev = 0
     ya_aplicadas = len(ya_devueltas)
@@ -147,7 +158,8 @@ def main():
                 escribir_json(dst / "ficha.json", ficha_paquete(esp, p, d, dec))
                 p["estado"], p["estacion"] = "empaquetada", "e7"
                 n_empaq += 1
-                esp.log("e7", "ok", f"{p['slug']} aprobada por ti: copiada a {dst.relative_to(esp.listas.parent)} (sin publicar)")
+                quien = "automáticamente" if dec.get("automatica") else "por ti"
+                esp.log("e7", "ok", f"{p['slug']} aprobada {quien}: copiada a {dst.relative_to(esp.listas.parent)} (sin publicar)")
             else:
                 huella = None
                 ruta_txt = esp.redaccion / f"{p['slug']}.md"
