@@ -9,7 +9,7 @@ Web estática de herramientas sobre vivienda, pensiones e impuestos en España, 
 |---|---|---|
 | 1 | Prototipo: comparador de precio del m² (vivienda y suelo) | hecho |
 | 2 | Fábrica por estaciones (ver `fabrica/LEEME.md`) | hecho |
-| 3 | Panel visual de la fábrica | pendiente de tu OK |
+| 3 | Panel visual de la fábrica y aprobación humana (`fabrica/index.html`) | pendiente de tu OK |
 
 ## Estructura
 
@@ -27,6 +27,11 @@ web/plantilla/              plantilla común (huecos de anuncio y banner de cook
 web/herramientas/           código de cada herramienta
 tests/                      tests con celdas reales de la fuente (Python) y del cálculo (Node)
 ejemplos/ejemplos.csv       plantilla vacía para tus anotaciones manuales. NO se publica.
+data/publicadas.csv         lo que HAS publicado (slug,url,fecha_publicacion): lo rellenas tú
+data/visitas.csv            visitas por página (fecha,url_o_slug,visitas,origen): lo rellenas tú, SIN analítica con cookies
+data/aprobaciones.json      tus decisiones exportadas del panel (no se crea solo)
+listas_para_publicar/       páginas que has aprobado, listas para subir (no se publican solas)
+fabrica/                    la fábrica de páginas y su panel (fabrica/index.html); ver fabrica/LEEME.md
 sitio/                      resultado listo para subir (no se publica solo)
 ```
 
@@ -40,6 +45,22 @@ python3 -m venv .venv && .venv/bin/pip install xlrd==2.0.1 openpyxl==3.1.5   # u
 ```
 
 Abre `sitio/index.html` en el navegador. Para publicar, sube el contenido de `sitio/`.
+
+## Fase 3: panel y aprobación humana (pendiente de tu OK)
+
+Nada se publica sin tu visto bueno. Flujo:
+
+1. `.venv/bin/python fabrica/ejecutar.py` — la fábrica prepara páginas; las que pasan el control de calidad esperan tu OK.
+2. Abre `fabrica/index.html` en el navegador (doble clic) y decide cada página: aprobar, rechazar o pedir cambios.
+3. **Exportar decisiones** y guarda el fichero como `data/aprobaciones.json`.
+4. `.venv/bin/python fabrica/ejecutar.py` otra vez: lo aprobado se copia a `listas_para_publicar/<slug>/`;
+   lo rechazado o con cambios vuelve a la cola con tu comentario (prioridad en la siguiente tanda).
+5. Publica tú lo que quieras (copia a `sitio/<categoría>/<slug>/` y sube) y apúntalo en `data/publicadas.csv`.
+   Si quieres ver visitas en el dashboard, añade filas a `data/visitas.csv` (Search Console «clics» o estadísticas sin
+   cookies de tu alojamiento) y ejecuta `.venv/bin/python fabrica/ejecutar.py --estado`.
+
+Topes de IA (`fabrica/config.json`): 10 tareas al día y 40 en los últimos 7 días (una tarea = un encargo de redacción);
+al alcanzarlos la fábrica no crea más encargos y lo avisa en el panel. Detalle y formatos en `fabrica/LEEME.md`.
 
 ## Reglas de datos
 

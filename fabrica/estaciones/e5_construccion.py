@@ -7,8 +7,16 @@ redacta ni rellena con frases-plantilla. Si falta el texto (o se escribió con d
 trimestre), deja un ENCARGO en encargos/<slug>.md con los datos permitidos y marca la pieza
 como «esperando_redaccion». Al volver a ejecutar la fábrica, la pieza continúa.
 
+Topes de IA: un encargo = una tarea de IA. Antes de crear uno NUEVO se comprueban los topes de config.json
+(«ia»: tope_dia y tope_semana; semana = últimos 7 días naturales incluyendo hoy). Si se alcanzan, NO se crea el
+encargo: la pieza queda esperando y se anota un aviso «pausa_tope». Reescribir un encargo ya contado no gasta tope.
+
+Piezas devueltas por ti (rechazar / pedir cambios): el encargo incluye LITERALMENTE tus comentarios, y un texto
+que ya devolviste (misma huella sha256) no se vuelve a usar: hay que redactarlo de nuevo.
+
 Salida: trabajo/<lote>/<pieza>/index.html y texto.txt
 """
+import hashlib
 import html
 import re
 import sys
@@ -66,7 +74,7 @@ def texto_plano(md: str) -> str:
 
 
 # ---------------------------------------------------------------- encargo
-def escribir_encargo(esp, pieza, brief, ficha, cifras, motivo):
+def escribir_encargo(esp, pieza, brief, ficha, cifras, motivo, comentarios=()):
     f = ficha
     claves = [
         ("Valor tasado medio (€/m² construido)", f["valor_tasado"]["valor"], 1),
@@ -94,10 +102,16 @@ def escribir_encargo(esp, pieza, brief, ficha, cifras, motivo):
             claves.append((f"Variación interanual de ese suelo (%)", s["var_anual"], 1))
     claves.append(("Compraventas de suelo en el trimestre (provincia)", f["transacciones_suelo"]["valor"], 0))
     tabla = "\n".join(f"- {k}: {'sin dato' if v is None else fmt_num(v, d)}" for k, v, d in claves)
+    bloque_user = ""
+    if comentarios:
+        bloque_user = ("\n## Comentarios del usuario sobre la versión anterior (INSTRUCCIONES OBLIGATORIAS)\n"
+                       "El usuario devolvió esta página. Aplica sus comentarios, tal cual los escribió, en el texto nuevo:\n\n"
+                       + "\n\n".join(f"### {c.get('fecha', '')} · {c.get('decision', '')}\n{c.get('comentario') or '(sin comentario)'}"
+                                     for c in comentarios) + "\n")
     texto = f"""# Encargo de redacción · {pieza['slug']}
 
 Motivo: {motivo}
-
+{bloque_user}
 Escribe el fichero `fabrica/redaccion/{pieza['slug']}.md` con esta cabecera y un texto propio en español.
 
 ```
@@ -291,8 +305,11 @@ def main():
         ruta = esp.redaccion / f"{p['slug']}.md"
         motivo = None
         meta = cuerpo = None
+        comentarios = p.get("comentarios_usuario") or []
         if not ruta.exists():
             motivo = "no hay texto redactado todavía"
+        elif hashlib.sha256(ruta.read_bytes()).hexdigest() in (p.get("textos_devueltos") or []):
+            motivo = "el texto actual es el que devolviste: hay que reescribirlo siguiendo tus comentarios"
         else:
             try:
                 meta, cuerpo = leer_redaccion(ruta)
@@ -304,7 +321,17 @@ def main():
                 motivo = f"texto mal formado: {e}"
         p["estacion"] = "e5"
         if motivo:
-            escribir_encargo(esp, p, brief, datos["ficha"], datos["cifras_citables"], motivo)
+            if not esp.ia_ya_contada(p["id"]):
+                permitido, porque = esp.ia_permite()
+                if not permitido:
+                    p["estado"] = "esperando_redaccion"
+                    p["motivo"] = f"Pausa por tope de IA: {porque}. No se ha creado el encargo; se reintenta en la próxima ejecución."
+                    esp.log("e5", "aviso", f"{p['slug']}: {p['motivo']}")
+                    esp.aviso("pausa_tope", f"{p['slug']}: {porque}. No se ha creado el encargo de redacción y la pieza espera.")
+                    esp.anotar_registro(p)
+                    continue
+                esp.ia_registrar(p["id"], "redaccion")
+            escribir_encargo(esp, p, brief, datos["ficha"], datos["cifras_citables"], motivo, comentarios)
             p["estado"] = "esperando_redaccion"
             p["motivo"] = f"Esperando redacción ({motivo}). Encargo en encargos/{p['slug']}.md"
             esp.log("e5", "aviso", f"{p['slug']}: {p['motivo']}")

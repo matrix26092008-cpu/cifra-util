@@ -4,6 +4,9 @@
   .venv/bin/python fabrica/ejecutar.py                 lote nuevo: estaciones 1 a 7
   .venv/bin/python fabrica/ejecutar.py --continuar     sigue el lote actual desde la estación 5
                                                        (tras escribir los textos encargados)
+La estación 7 aplica tus decisiones de data/aprobaciones.json (aprobar / rechazar / pedir cambios).
+  --estado           solo recalcula y escribe estado.json / estado.js (para el panel), sin ejecutar estaciones
+                     (útil tras guardar data/aprobaciones.json, data/publicadas.csv o data/visitas.csv)
   --demanda RUTA     otro fichero de demanda (p. ej. fabrica/demo/demanda_demo.csv)
   --espacio RUTA     otro directorio de trabajo (el modo demo usa fabrica/demo/espacio)
   --descargar        la estación 4 vuelve a bajar los datos oficiales antes de validar
@@ -20,10 +23,14 @@ ESTACIONES = ["e1_radar", "e2_selector", "e3_brief", "e4_datos", "e5_construccio
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--continuar", action="store_true")
+    ap.add_argument("--estado", action="store_true")
     ap.add_argument("--demanda")
     ap.add_argument("--espacio")
     ap.add_argument("--descargar", action="store_true")
     a = ap.parse_args()
+    if a.estado:
+        args = [sys.executable, str(AQUI / "estado.py")] + (["--espacio", a.espacio] if a.espacio else [])
+        return subprocess.run(args).returncode
     lista = ESTACIONES[4:] if a.continuar else ESTACIONES
     for e in lista:
         args = [sys.executable, str(AQUI / "estaciones" / f"{e}.py")]

@@ -3,7 +3,9 @@
 Diseño:
 - Cada estación es un script independiente que lee lo que dejó la anterior en trabajo/<lote>/
   y escribe su resultado. Ninguna estación hace bucles indefinidos ni llamadas de red.
-- fabrica/estado.json  -> lo que ve el panel (Fase 3): estaciones, piezas, contadores, registro.
+- fabrica/estado.json  -> lo que ve el panel (Fase 3): estaciones, piezas, contadores, registro, ia, cola,
+  avisos, dashboard... (lo completa estado_panel.py). fabrica/estado.js es el mismo JSON como
+  `window.ESTADO_FABRICA = {...};` para que fabrica/index.html lo lea abriéndolo con doble clic (sin servidor).
 - fabrica/registro.json -> historial permanente de piezas (para límites diarios y duplicados).
 - Pausa: si existe fabrica/PAUSA (o estado.pausado = true) ninguna estación arranca.
 """
@@ -31,6 +33,7 @@ ESTACIONES = [
 ]
 CATEGORIAS = ("vivienda", "pensiones", "impuestos")
 MAX_REGISTRO = 300
+MAX_AVISOS = 40
 
 
 def ahora() -> str:
@@ -48,6 +51,28 @@ def leer_json(p: Path, defecto=None):
         return json.load(f)
 
 
+def fusionar(base: dict, sobre: dict) -> dict:
+    """Mezcla recursiva de diccionarios (lo de `sobre` manda). Para el config.json propio de un espacio de prueba."""
+    out = dict(base)
+    for k, v in sobre.items():
+        out[k] = fusionar(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
+    return out
+
+
+def js_seguro(obj) -> str:
+    """JSON apto para incrustar en un <script>/.js: sin «</» y sin los separadores U+2028/U+2029."""
+    t = json.dumps(obj, ensure_ascii=False, indent=1)
+    return t.replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+
+
+def escribir_texto(p: Path, texto: str) -> None:
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(p.suffix + ".tmp")
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(texto)
+    os.replace(tmp, p)
+
+
 def escribir_json(p: Path, obj) -> None:
     p.parent.mkdir(parents=True, exist_ok=True)
     tmp = p.with_suffix(p.suffix + ".tmp")
@@ -63,11 +88,24 @@ class Espacio:
     def __init__(self, base: Path | None = None):
         self.base = Path(base or os.environ.get("FABRICA_ESPACIO") or FABRICA)
         self.trabajo = self.base / "trabajo"
-        self.paquetes = self.base / "paquetes"
         self.estado_p = self.base / "estado.json"
+        self.estado_js_p = self.base / "estado.js"
         self.registro_p = self.base / "registro.json"
         self.pausa_p = self.base / "PAUSA"
+        self.ia_uso_p = self.base / "ia_uso.json"
+        self.cola_p = self.base / "cola_devuelta.json"
         self.config = leer_json(FABRICA / "config.json")
+        if self.base.resolve() != FABRICA.resolve() and (self.base / "config.json").exists():
+            # un espacio de prueba puede sobrescribir parámetros (p. ej. topes de IA pequeños)
+            self.config = fusionar(self.config, leer_json(self.base / "config.json"))
+        # Entradas/salidas de la aprobación humana. En el espacio real viven en data/ y en la raíz del
+        # proyecto; en cualquier otro espacio (demo, tests) dentro del propio espacio.
+        real = self.base.resolve() == FABRICA.resolve()
+        self.datos = RAIZ / "data" if real else self.base / "data"
+        self.aprobaciones_p = self.datos / "aprobaciones.json"
+        self.publicadas_p = self.datos / "publicadas.csv"
+        self.visitas_p = self.datos / "visitas.csv"
+        self.listas = RAIZ / "listas_para_publicar" if real else self.base / "listas_para_publicar"
         self.redaccion = Path(os.environ.get("FABRICA_REDACCION") or FABRICA / "redaccion")
         self.encargos = self.base / "encargos"
 
@@ -99,14 +137,74 @@ class Espacio:
         escribir_json(self.dir_lote(lote) / "piezas.json", piezas)
         self.sincronizar_estado(piezas)
 
+    def lotes(self) -> list[str]:
+        if not self.trabajo.exists():
+            return []
+        return sorted(d.name for d in self.trabajo.iterdir() if d.is_dir() and (d / "piezas.json").exists())
+
     # ---------- registro histórico ----------
     def registro(self) -> list[dict]:
         return leer_json(self.registro_p, [])
 
+    CAMPOS_REGISTRO = ("id", "tema", "slug", "categoria", "titulo", "estado", "motivo", "lote", "fecha",
+                       "fecha_qc", "aprobada_qc", "decision", "comentarios_usuario")
+
     def anotar_registro(self, pieza: dict) -> None:
-        reg = [r for r in self.registro() if r["id"] != pieza["id"]]
-        reg.append({k: pieza.get(k) for k in ("id", "tema", "slug", "categoria", "titulo", "estado", "motivo", "lote", "fecha")})
+        reg = self.registro()
+        previo = next((r for r in reg if r["id"] == pieza["id"]), {})
+        nuevo = {k: pieza.get(k, previo.get(k)) for k in self.CAMPOS_REGISTRO}
+        # «aprobada_qc» no se pierde nunca: es el histórico de piezas que pasaron el control de calidad
+        nuevo["aprobada_qc"] = bool(nuevo.get("aprobada_qc") or previo.get("aprobada_qc"))
+        reg = [r for r in reg if r["id"] != pieza["id"]] + [nuevo]
         escribir_json(self.registro_p, reg)
+
+    # ---------- topes de IA ----------
+    # Una «tarea de IA» = un encargo de redacción. Semana = los últimos 7 días naturales INCLUYENDO hoy
+    # (hoy-6 .. hoy), una ventana móvil: no depende de en qué día de la semana se ejecute la fábrica.
+    def ia_usos(self):
+        """Lista de usos, o None si ia_uso.json está corrupto (entonces se asume el tope alcanzado)."""
+        try:
+            usos = leer_json(self.ia_uso_p, [])
+        except (ValueError, OSError):
+            return None
+        return usos if isinstance(usos, list) else None
+
+    def ia_conteo(self, usos=None) -> dict:
+        usos = self.ia_usos() if usos is None else usos
+        cfg = self.config.get("ia", {})
+        h = dt.date.fromisoformat(hoy())
+        desde = h - dt.timedelta(days=6)
+        n_hoy = n_sem = 0
+        for u in usos or []:
+            try:
+                f = dt.date.fromisoformat(str(u["fecha"])[:10])
+            except (KeyError, ValueError):
+                continue
+            if f == h:
+                n_hoy += 1
+            if desde <= f <= h:
+                n_sem += 1
+        return {"hoy": n_hoy, "tope_dia": cfg.get("tope_dia"), "semana": n_sem, "tope_semana": cfg.get("tope_semana")}
+
+    def ia_permite(self) -> tuple[bool, str]:
+        """¿Se puede crear un encargo de redacción nuevo ahora? Devuelve (sí/no, motivo si no)."""
+        usos = self.ia_usos()
+        if usos is None:
+            return False, "ia_uso.json está corrupto: no se puede comprobar el tope de IA"
+        c = self.ia_conteo(usos)
+        if c["tope_dia"] is not None and c["hoy"] >= c["tope_dia"]:
+            return False, f"tope diario de IA alcanzado ({c['hoy']}/{c['tope_dia']} tareas hoy)"
+        if c["tope_semana"] is not None and c["semana"] >= c["tope_semana"]:
+            return False, f"tope semanal de IA alcanzado ({c['semana']}/{c['tope_semana']} tareas en 7 días)"
+        return True, ""
+
+    def ia_registrar(self, pieza_id: str, tipo: str = "redaccion") -> None:
+        usos = self.ia_usos() or []
+        usos.append({"fecha": hoy(), "pieza": pieza_id, "tipo": tipo})
+        escribir_json(self.ia_uso_p, usos)
+
+    def ia_ya_contada(self, pieza_id: str, tipo: str = "redaccion") -> bool:
+        return any(u.get("pieza") == pieza_id and u.get("tipo") == tipo for u in (self.ia_usos() or []))
 
     # ---------- pausa ----------
     def pausado(self) -> bool:
@@ -124,13 +222,31 @@ class Espacio:
             est = {"version": 1, "pausado": False, "lote": None, "demo": False,
                    "estaciones": [{"id": i, "nombre": n, "estado": "inactiva", "procesadas": 0, "ultima": None} for i, n in ESTACIONES],
                    "piezas": [], "contadores": {"aprobadas": 0, "rechazadas": 0, "pendientes": 0, "empaquetadas": 0},
-                   "registro": []}
+                   "registro": [], "avisos_fijos": []}
+        est.setdefault("avisos_fijos", [])
         return est
 
     def _guardar_estado(self, est: dict) -> None:
+        """Escribe estado.json y estado.js (atómico). Siempre los dos a la vez."""
+        import estado_panel  # import tardío: estado_panel usa este módulo
         est["actualizado"] = ahora()
         est["pausado"] = self.pausa_p.exists()
+        estado_panel.completar(self, est)
         escribir_json(self.estado_p, est)
+        escribir_texto(self.estado_js_p, "window.ESTADO_FABRICA = " + js_seguro(est) + ";\n")
+
+    def aviso(self, tipo: str, texto: str) -> None:
+        """Aviso persistente para el panel (tipo: pausa_tope | error | sin_fuente | info). Sin duplicados del mismo día."""
+        est = self._estado()
+        fijos = est["avisos_fijos"]
+        if not any(a["tipo"] == tipo and a["texto"] == texto and a["fecha"][:10] == hoy() for a in fijos):
+            fijos.append({"tipo": tipo, "texto": texto, "fecha": ahora()})
+        est["avisos_fijos"] = fijos[-MAX_AVISOS:]
+        self._guardar_estado(est)
+
+    def refrescar_estado(self) -> None:
+        """Recalcula y reescribe estado.json/estado.js sin ejecutar ninguna estación."""
+        self.sincronizar_estado()
 
     def estacion(self, eid: str, estado: str, procesadas: int | None = None) -> None:
         est = self._estado()
@@ -146,18 +262,32 @@ class Espacio:
     def log(self, eid: str, nivel: str, mensaje: str) -> None:
         print(f"[{eid}] {nivel.upper():5} {mensaje}")
         est = self._estado()
-        est["registro"].append({"t": ahora(), "estacion": eid, "nivel": nivel, "mensaje": mensaje})
+        t = ahora()
+        est["registro"].append({"t": t, "fecha": t, "estacion": eid, "nivel": nivel, "mensaje": mensaje})
         est["registro"] = est["registro"][-MAX_REGISTRO:]
         self._guardar_estado(est)
 
-    def sincronizar_estado(self, piezas) -> None:
+    def piezas_visibles(self) -> list[dict]:
+        """Piezas del lote actual + las de lotes anteriores que siguen esperando tu OK (estado «aprobada»)."""
+        actual = self.lote_actual()
+        out = []
+        for lote in self.lotes():
+            for p in leer_json(self.trabajo / lote / "piezas.json", []):
+                if lote == actual or p.get("estado") == "aprobada":
+                    out.append(p)
+        return out
+
+    def sincronizar_estado(self, piezas=None) -> None:
+        """`piezas` se admite por compatibilidad: el estado siempre se recalcula leyendo los lotes en disco."""
         est = self._estado()
-        est["piezas"] = [{k: p.get(k) for k in ("id", "slug", "titulo", "categoria", "estacion", "estado", "motivo")} for p in piezas]
+        piezas = self.piezas_visibles()
         reg = self.registro()
         est["contadores"] = {
             "aprobadas": sum(1 for r in reg if r["estado"] in ("aprobada", "empaquetada")),
             "empaquetadas": sum(1 for r in reg if r["estado"] == "empaquetada"),
             "rechazadas": sum(1 for r in reg if r["estado"] == "rechazada"),
+            "devueltas": sum(1 for r in reg if r["estado"] == "devuelta"),
+            "esperando_ok": sum(1 for p in piezas if p["estado"] == "aprobada"),
             "pendientes": sum(1 for p in piezas if p["estado"] in ("en_proceso", "esperando_redaccion")),
         }
         est["lote"] = self.lote_actual()

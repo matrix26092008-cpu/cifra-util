@@ -115,8 +115,14 @@ class Calidad(unittest.TestCase):
         self.assertTrue(any("sin verificar contra BOE/AEAT" in x for x in f))
 
 
-@unittest.skipIf(os.environ.get("FABRICA_SIN_E2E"), "se omite cuando lo lanza el propio control de calidad")
-class PuntaAPunta(unittest.TestCase):
+SIN_E2E = unittest.skipIf(os.environ.get("FABRICA_SIN_E2E"), "se omite cuando lo lanza el propio control de calidad")
+DEMO = str(FAB / "demo" / "demanda_demo.csv")
+MADRID, MALAGA = "precio-vivienda-municipio-madrid", "precio-vivienda-municipio-malaga"
+
+
+class EspacioDePrueba:
+    """Ayudante: un espacio temporal aislado (sus data/, listas_para_publicar/, estado... viven dentro)."""
+
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.env = dict(os.environ, FABRICA_HOY="2026-12-14")
@@ -128,29 +134,316 @@ class PuntaAPunta(unittest.TestCase):
         return subprocess.run([sys.executable, str(FAB / "ejecutar.py"), "--espacio", str(self.tmp), *args],
                               capture_output=True, text=True, env=env or self.env)
 
-    def test_demo_completa(self):
-        r = self.ejecutar("--demanda", str(FAB / "demo" / "demanda_demo.csv"))
+    def estado(self):
+        return json.loads((self.tmp / "estado.json").read_text(encoding="utf-8"))
+
+    def demo(self, env=None):
+        r = self.ejecutar("--demanda", DEMO, env=env)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        paquetes = sorted(p.name for p in (self.tmp / "paquetes" / "2026-12-14").iterdir() if p.is_dir())
-        self.assertEqual(paquetes, ["precio-vivienda-municipio-madrid", "precio-vivienda-municipio-malaga"])
-        est = json.loads((self.tmp / "estado.json").read_text(encoding="utf-8"))
-        self.assertEqual(est["contadores"]["empaquetadas"], 2)
+        return self.estado()
+
+    def escribir_aprobaciones(self, decisiones, **extra):
+        (self.tmp / "data").mkdir(exist_ok=True)
+        doc = dict({"version": 1, "generado": "2026-12-14T20:00:00Z", "decisiones": decisiones}, **extra)
+        (self.tmp / "data" / "aprobaciones.json").write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+
+    def decision(self, est, slug, decision, comentario="", fecha="2026-12-14T20:00:00Z"):
+        p = next(x for x in est["piezas"] if x["slug"] == slug)
+        return {"id": p["id"], "slug": slug, "lote": p["lote"], "titulo": p["titulo"], "decision": decision,
+                "comentario": comentario, "fecha": fecha}
+
+    def listas(self):
+        d = self.tmp / "listas_para_publicar"
+        return sorted(x.name for x in d.iterdir() if x.is_dir()) if d.exists() else []
+
+    def avisos(self, tipo):
+        return [a["texto"] for a in self.estado()["avisos"] if a["tipo"] == tipo]
+
+
+@SIN_E2E
+class PuntaAPunta(EspacioDePrueba, unittest.TestCase):
+    def test_demo_completa(self):
+        est = self.demo()
+        # Tras pasar el control de calidad esperan TU decisión: nada se empaqueta solo
+        self.assertEqual(sorted(p["slug"] for p in est["piezas"]), [MADRID, MALAGA])
+        self.assertEqual({p["estado"] for p in est["piezas"]}, {"aprobada"})
+        self.assertEqual({p["estacion"] for p in est["piezas"]}, {"e7"})
+        self.assertEqual(sorted(est["esperando_ok"]), sorted(p["id"] for p in est["piezas"]))
+        self.assertEqual(est["contadores"]["empaquetadas"], 0)
+        self.assertEqual(est["contadores"]["esperando_ok"], 2)
+        self.assertEqual(self.listas(), [])
+        self.assertFalse((self.tmp / "paquetes").exists())
         self.assertTrue(all(e["estado"] == "ok" for e in est["estaciones"]))
+        for p in est["piezas"]:  # ficha y vista previa para el panel
+            self.assertTrue(p["fecha_qc"])
+            self.assertEqual(p["ficha"]["url_fuente"][:8], "https://")
+            self.assertRegex(p["ficha"]["qc"], r"^Aprobada · cifras \d+/\d+ · texto único \d,\d\d$")
+            self.assertGreater(len(p["vista_previa"]["extracto"]), 100)
+            self.assertLessEqual(len(p["vista_previa"]["extracto"]), 301)
+            self.assertNotIn("<", p["vista_previa"]["extracto"])
+            self.assertTrue(p["vista_previa"]["ruta"].endswith("/index.html"))
+            self.assertEqual(p["comentarios_usuario"], [])
+        for k in ("lote", "actualizado", "pausado", "estaciones", "contadores", "registro", "piezas", "esperando_ok", "ia",
+                  "cola", "siguiente_tanda", "avisos", "dashboard"):
+            self.assertIn(k, est)
+        self.assertEqual(est["dashboard"]["creadas"], 2)
+        self.assertTrue(all("fecha" in r and r["fecha"] == r["t"] for r in est["registro"]))
         # Segunda pasada el mismo día: vivienda ya tiene su 40 % -> nada nuevo
-        self.ejecutar("--demanda", str(FAB / "demo" / "demanda_demo.csv"))
+        self.ejecutar("--demanda", DEMO)
         lote = (self.tmp / "trabajo" / "ACTUAL").read_text().strip()
         self.assertEqual(json.loads((self.tmp / "trabajo" / lote / "piezas.json").read_text()), [])
+        self.assertEqual(len(self.estado()["esperando_ok"]), 2)  # las del lote anterior siguen esperando
 
     def test_sin_texto_queda_esperando_y_pausa_detiene(self):
         env = dict(self.env, FABRICA_REDACCION=str(self.tmp / "redaccion_vacia"))
-        r = self.ejecutar("--demanda", str(FAB / "demo" / "demanda_demo.csv"), env=env)
+        r = self.ejecutar("--demanda", DEMO, env=env)
         self.assertEqual(r.returncode, 0)
-        est = json.loads((self.tmp / "estado.json").read_text(encoding="utf-8"))
+        est = self.estado()
         self.assertEqual({p["estado"] for p in est["piezas"]}, {"esperando_redaccion"})
-        self.assertTrue((self.tmp / "encargos" / "precio-vivienda-municipio-madrid.md").exists())
+        self.assertTrue((self.tmp / "encargos" / f"{MADRID}.md").exists())
         (self.tmp / "PAUSA").write_text("x")
         r = self.ejecutar("--continuar", env=env)
         self.assertEqual(r.returncode, 3)
+
+
+@SIN_E2E
+class EstadoJs(EspacioDePrueba, unittest.TestCase):
+    def test_estado_js_valido_y_escapado(self):
+        from fabrica_comun import Espacio
+        esp = Espacio(self.tmp)
+        malo = "cierra </script> y separador \u2028 \u2029 fin"
+        esp.log("t", "info", malo)
+        js = (self.tmp / "estado.js").read_text(encoding="utf-8")
+        pref = "window.ESTADO_FABRICA = "
+        self.assertTrue(js.startswith(pref) and js.rstrip().endswith(";"))
+        self.assertNotIn("</", js)
+        self.assertNotIn("\u2028", js)
+        self.assertNotIn("\u2029", js)
+        self.assertIn("<\\/script>", js)
+        datos = json.loads(js.rstrip()[len(pref):-1])
+        self.assertEqual(datos["registro"][-1]["mensaje"], malo)  # el escape no altera el contenido
+        self.assertEqual(datos["registro"][-1]["fecha"], datos["registro"][-1]["t"])
+        self.assertEqual(datos, json.loads((self.tmp / "estado.json").read_text(encoding="utf-8")))
+        self.assertFalse(list(self.tmp.glob("*.tmp")))  # escritura atómica: sin temporales
+        if shutil.which("node"):
+            self.assertEqual(subprocess.run(["node", "--check", str(self.tmp / "estado.js")], capture_output=True).returncode, 0)
+            r = subprocess.run(["node", "-e", "const vm=require('vm'),fs=require('fs');const w={};vm.runInNewContext("
+                                "fs.readFileSync(process.argv[1],'utf8'),{window:w});"
+                                "console.log(w.ESTADO_FABRICA.registro.pop().mensaje)", str(self.tmp / "estado.js")],
+                               capture_output=True, text=True)
+            self.assertEqual(r.stdout.strip(), malo)
+
+    def test_estado_solo_recalcula(self):
+        r = self.ejecutar("--estado")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertTrue((self.tmp / "estado.js").exists() and (self.tmp / "estado.json").exists())
+        self.assertFalse((self.tmp / "trabajo").exists())  # no ejecuta estaciones
+
+
+@SIN_E2E
+class TopesIA(EspacioDePrueba, unittest.TestCase):
+    def test_tope_diario_no_crea_encargo_y_avisa(self):
+        (self.tmp / "config.json").write_text(json.dumps({"ia": {"tope_dia": 1, "tope_semana": 40}}), encoding="utf-8")
+        env = dict(self.env, FABRICA_REDACCION=str(self.tmp / "redaccion_vacia"))
+        est = self.demo(env)
+        self.assertEqual(len(list((self.tmp / "encargos").glob("*.md"))), 1)  # solo UN encargo: el segundo choca con el tope
+        usos = json.loads((self.tmp / "ia_uso.json").read_text(encoding="utf-8"))
+        self.assertEqual([(u["fecha"], u["tipo"]) for u in usos], [("2026-12-14", "redaccion")])
+        self.assertEqual(est["ia"], {"hoy": 1, "tope_dia": 1, "semana": 1, "tope_semana": 40})
+        self.assertEqual({p["estado"] for p in est["piezas"]}, {"esperando_redaccion"})
+        pausadas = [p for p in est["piezas"] if "tope de IA" in (p["motivo"] or "")]
+        self.assertEqual(len(pausadas), 1)
+        avisos = [a for a in est["avisos"] if a["tipo"] == "pausa_tope"]
+        self.assertEqual(len(avisos), 1)
+        self.assertIn("tope diario", avisos[0]["texto"])
+        self.assertTrue(any("tope de IA" in r["mensaje"] and r["nivel"] == "aviso" for r in est["registro"]))
+        # Mismo día: reescribir el encargo ya contado no gasta tope y la pausada sigue sin encargo
+        self.ejecutar("--continuar", env=env)
+        self.assertEqual(len(json.loads((self.tmp / "ia_uso.json").read_text())), 1)
+        self.assertEqual(len(list((self.tmp / "encargos").glob("*.md"))), 1)
+        # Al día siguiente hay tope libre y la pieza en pausa recibe su encargo
+        self.ejecutar("--continuar", env=dict(env, FABRICA_HOY="2026-12-15"))
+        self.assertEqual(len(list((self.tmp / "encargos").glob("*.md"))), 2)
+        self.assertEqual(len(json.loads((self.tmp / "ia_uso.json").read_text())), 2)
+
+    def test_semana_es_ventana_de_7_dias_incluyendo_hoy(self):
+        from unittest import mock
+        from fabrica_comun import Espacio, escribir_json
+        (self.tmp / "config.json").write_text(json.dumps({"ia": {"tope_dia": 10, "tope_semana": 3}}), encoding="utf-8")
+        esp = Espacio(self.tmp)
+        usos = [{"fecha": f, "pieza": f"p{i}", "tipo": "redaccion"}
+                for i, f in enumerate(["2026-12-07", "2026-12-08", "2026-12-10", "2026-12-14"])]
+        escribir_json(esp.ia_uso_p, usos)
+        with mock.patch.dict(os.environ, {"FABRICA_HOY": "2026-12-14"}):
+            c = esp.ia_conteo()
+            self.assertEqual((c["hoy"], c["semana"]), (1, 3))  # el del día 7 (hace 7 días) ya no cuenta
+            self.assertFalse(esp.ia_permite()[0])
+        with mock.patch.dict(os.environ, {"FABRICA_HOY": "2026-12-15"}):
+            self.assertEqual(esp.ia_conteo()["semana"], 2)  # ventana 9..15: cae fuera el del día 8
+            self.assertTrue(esp.ia_permite()[0])
+        with mock.patch.dict(os.environ, {"FABRICA_HOY": "2026-12-17"}):
+            self.assertEqual(esp.ia_conteo()["semana"], 1)  # ventana 11..17: solo queda el del 14
+
+    def test_ia_uso_corrupto_no_crea_encargos(self):
+        (self.tmp / "ia_uso.json").write_text("{no es json", encoding="utf-8")
+        env = dict(self.env, FABRICA_REDACCION=str(self.tmp / "redaccion_vacia"))
+        self.demo(env)
+        self.assertEqual(list((self.tmp / "encargos").glob("*.md")) if (self.tmp / "encargos").exists() else [], [])
+        self.assertTrue(any("corrupto" in t for t in self.avisos("pausa_tope")))
+
+
+@SIN_E2E
+class Aprobacion(EspacioDePrueba, unittest.TestCase):
+    def test_aprobar_una_y_pedir_cambios_a_otra(self):
+        est = self.demo()
+        comentario = "Explica mejor qué es el valor tasado y añade una frase sobre la diferencia con la media de la provincia."
+        self.escribir_aprobaciones([self.decision(est, MADRID, "aprobar", "Perfecta"),
+                                    self.decision(est, MALAGA, "cambios", comentario)])
+        r = self.ejecutar()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        # Aprobada -> copiada a listas_para_publicar/ (nada se publica ni se sube)
+        self.assertEqual(self.listas(), [MADRID])
+        ficha = json.loads((self.tmp / "listas_para_publicar" / MADRID / "ficha.json").read_text(encoding="utf-8"))
+        self.assertFalse(ficha["publicado"])
+        self.assertEqual(ficha["aprobacion"]["comentario"], "Perfecta")
+        self.assertTrue((self.tmp / "listas_para_publicar" / MADRID / "index.html").exists())
+        # Cambios -> sale del lote y su tema vuelve a la cola con el comentario
+        cola = json.loads((self.tmp / "cola_devuelta.json").read_text(encoding="utf-8"))
+        self.assertEqual([c["slug"] for c in cola], [MALAGA])
+        self.assertEqual(cola[0]["comentarios_usuario"][0]["comentario"], comentario)
+        self.assertEqual(cola[0]["comentarios_usuario"][0]["decision"], "cambios")
+        e2 = self.estado()
+        self.assertEqual(e2["esperando_ok"], [])
+        self.assertEqual(e2["cola"][0]["tema"], cola[0]["tema"])  # la devuelta va la primera de la cola
+        self.assertEqual((e2["dashboard"]["aprobadas_por_ti"], e2["dashboard"]["cambios_pedidos"], e2["dashboard"]["rechazadas_por_ti"]), (1, 1, 0))
+        self.assertEqual(e2["dashboard"]["listas_para_publicar"], 1)
+        self.assertEqual(e2["dashboard"]["creadas"], 2)
+        # Idempotente: repetir la pasada no vuelve a aplicar ni duplica el comentario
+        # (la siguiente tanda ya recoge el tema devuelto: queda esperando su nuevo texto)
+        r = self.ejecutar()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        e3 = self.estado()
+        nueva = [p for p in e3["piezas"] if p["slug"] == MALAGA]
+        self.assertEqual(len(nueva), 1)
+        self.assertEqual(nueva[0]["estado"], "esperando_redaccion")  # el texto anterior fue el devuelto: hay que reescribir
+        self.assertEqual(len(nueva[0]["comentarios_usuario"]), 1)
+        self.assertEqual(nueva[0]["comentarios_usuario"][0]["comentario"], comentario)
+        # El encargo de redacción lleva LITERALMENTE tu comentario
+        encargo = (self.tmp / "encargos" / f"{MALAGA}.md").read_text(encoding="utf-8")
+        self.assertIn(comentario, encargo)
+        self.assertIn("INSTRUCCIONES OBLIGATORIAS", encargo)
+        self.assertEqual(json.loads((self.tmp / "cola_devuelta.json").read_text(encoding="utf-8")), [])
+        self.assertEqual(self.listas(), [MADRID])
+        self.assertEqual(len(json.loads((self.tmp / "ia_uso.json").read_text())), 1)  # el encargo nuevo cuenta como 1 tarea de IA
+
+    def test_rechazar_tambien_devuelve_el_tema_a_la_cola(self):
+        est = self.demo()
+        self.escribir_aprobaciones([self.decision(est, MADRID, "rechazar", "No me convence el titular")])
+        self.ejecutar("--continuar")
+        cola = json.loads((self.tmp / "cola_devuelta.json").read_text(encoding="utf-8"))
+        self.assertEqual([(c["slug"], c["comentarios_usuario"][0]["decision"]) for c in cola], [(MADRID, "rechazar")])
+        self.assertEqual(self.listas(), [])
+        self.assertEqual(self.estado()["dashboard"]["rechazadas_por_ti"], 1)
+        self.assertEqual(len(self.estado()["esperando_ok"]), 1)  # la otra sigue esperando
+
+    def test_gana_la_decision_mas_reciente_y_se_ignoran_desconocidas(self):
+        est = self.demo()
+        self.escribir_aprobaciones([
+            self.decision(est, MADRID, "rechazar", "antes", fecha="2026-12-14T18:00:00Z"),
+            self.decision(est, MADRID, "aprobar", "despues", fecha="2026-12-14T19:00:00Z"),
+            dict(self.decision(est, MALAGA, "aprobar"), lote="1999-01-01_01"),
+            dict(self.decision(est, MALAGA, "aprobar"), slug="no-existe"),
+        ])
+        self.ejecutar("--continuar")
+        self.assertEqual(self.listas(), [MADRID])
+        self.assertFalse((self.tmp / "cola_devuelta.json").exists())
+        self.assertEqual(len(self.estado()["esperando_ok"]), 1)  # Málaga sigue esperando
+        self.assertTrue(any("2 decisiones" in t for t in self.avisos("info")))
+
+    def test_sin_decision_no_falla_y_nada_se_empaqueta(self):
+        self.demo()
+        r = self.ejecutar("--continuar")  # no hay data/aprobaciones.json: es lo normal
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(self.listas(), [])
+        self.assertEqual(len(self.estado()["esperando_ok"]), 2)
+        self.assertEqual(self.avisos("error"), [])
+
+    def test_aprobaciones_demo_se_ignoran(self):
+        est = self.demo()
+        self.escribir_aprobaciones([self.decision(est, MADRID, "aprobar"), self.decision(est, MALAGA, "aprobar")], demo=True)
+        r = self.ejecutar("--continuar")
+        self.assertEqual(r.returncode, 0)
+        self.assertEqual(self.listas(), [])
+        self.assertEqual(len(self.estado()["esperando_ok"]), 2)
+        self.assertTrue(any("demostración" in t for t in self.avisos("info")))
+
+    def test_aprobaciones_invalidas_dan_error_y_no_hacen_nada(self):
+        est = self.demo()
+        d = self.decision(est, MADRID, "aprobar")
+        (self.tmp / "data").mkdir()
+        (self.tmp / "data" / "aprobaciones.json").write_text("{esto no es json", encoding="utf-8")
+        self.assertEqual(self.ejecutar("--continuar").returncode, 0)
+        self.assertTrue(any("JSON" in t for t in self.avisos("error")))
+        self.escribir_aprobaciones([d], version=2)
+        self.assertEqual(self.ejecutar("--continuar").returncode, 0)
+        self.assertTrue(any("versión desconocida" in t for t in self.avisos("error")))
+        self.escribir_aprobaciones([dict(d, decision="publicar")])
+        self.ejecutar("--continuar")
+        self.assertTrue(any("formato inválido" in t for t in self.avisos("error")))
+        self.assertEqual(self.listas(), [])
+        self.assertEqual(len(self.estado()["esperando_ok"]), 2)
+
+
+@SIN_E2E
+class Dashboard(EspacioDePrueba, unittest.TestCase):
+    def test_publicadas_y_visitas_desde_csv_con_filas_invalidas(self):
+        self.demo()
+        (self.tmp / "data").mkdir(exist_ok=True)
+        url = f"https://ejemplo.es/vivienda/{MADRID}/"
+        (self.tmp / "data" / "publicadas.csv").write_text(
+            "slug,url,fecha_publicacion\n"
+            f"{MADRID},{url},2026-12-10\n"
+            f"{MALAGA},http://ejemplo.es/{MALAGA}/,2026-12-11\n"  # http: inválida
+            "otro,https://ejemplo.es/otro/,10/12/2026\n", encoding="utf-8")  # fecha mal formada
+        (self.tmp / "data" / "visitas.csv").write_text(
+            "fecha,url_o_slug,visitas,origen\n"
+            f"2026-12-12,{MADRID},10,search_console\n"
+            f"2026-12-13,{url},5,alojamiento\n"            # misma página por URL
+            f"2026-11-01,{MADRID},100,search_console\n"    # fuera de los últimos 30 días
+            "2026-12-13,https://otra.es/x/,7,search_console\n"
+            "13/12/2026,x,3,a\n"                           # fecha mal
+            f"2026-12-13,{MADRID},-4,a\n"                  # negativa
+            f"2026-12-13,{MADRID},dos,a\n"                 # no entera
+            "2026-12-13,http://otra.es/y/,9,a\n",             # http
+            encoding="utf-8")
+        self.assertEqual(self.ejecutar("--estado").returncode, 0)
+        est = self.estado()
+        d = est["dashboard"]
+        self.assertEqual(d["publicadas"], 1)
+        self.assertEqual((d["visitas_total"], d["visitas_30d"]), (122, 22))
+        self.assertEqual(d["por_categoria"]["vivienda"], {"creadas": 2, "publicadas": 1, "visitas": 115})
+        self.assertEqual(d["por_categoria"]["pensiones"], {"creadas": 0, "publicadas": 0, "visitas": 0})
+        self.assertEqual(d["serie_visitas"], [{"fecha": "2026-11-01", "visitas": 100}, {"fecha": "2026-12-12", "visitas": 10},
+                                              {"fecha": "2026-12-13", "visitas": 12}])
+        self.assertEqual(d["top_paginas"][0], {"slug": MADRID, "titulo": "Madrid capital: el m² tasado más que duplica la media española",
+                                               "url": url, "visitas": 115})
+        self.assertEqual(d["top_paginas"][1]["visitas"], 7)
+        self.assertIn("sin cookies", d["fuente_visitas"].lower())
+        errores = self.avisos("error")
+        self.assertEqual(len(errores), 6, errores)
+        for texto, linea in (("publicadas.csv línea 3", "https"), ("publicadas.csv línea 4", "fecha"), ("visitas.csv línea 6", "fecha"),
+                             ("visitas.csv línea 7", "entero"), ("visitas.csv línea 8", "entero"), ("visitas.csv línea 9", "https")):
+            self.assertTrue(any(texto in e and linea in e for e in errores), (texto, errores))
+        # Corregir el CSV hace desaparecer los avisos (no se acumulan)
+        (self.tmp / "data" / "visitas.csv").write_text("fecha,url_o_slug,visitas,origen\n", encoding="utf-8")
+        self.ejecutar("--estado")
+        self.assertEqual(len(self.avisos("error")), 2)
+        self.assertEqual(self.estado()["dashboard"]["visitas_total"], 0)
+
+    def test_sin_csv_todo_a_cero(self):
+        self.ejecutar("--estado")
+        d = self.estado()["dashboard"]
+        self.assertEqual((d["publicadas"], d["visitas_total"], d["visitas_30d"], d["top_paginas"], d["serie_visitas"]), (0, 0, 0, [], []))
 
 
 if __name__ == "__main__":

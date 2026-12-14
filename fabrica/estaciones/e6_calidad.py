@@ -26,7 +26,7 @@ from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
 from catalogo import catalogo  # noqa: E402
-from fabrica_comun import (FABRICA, RAIZ, activas, arrancar, escribir_json, hoy, leer_json,  # noqa: E402
+from fabrica_comun import (FABRICA, RAIZ, activas, ahora, arrancar, escribir_json, hoy, leer_json,  # noqa: E402
                            normaliza, numeros_en_texto, rechazar)
 
 DOMINIOS_FORMULA = {"www.boe.es", "boe.es", "sede.agenciatributaria.gob.es", "www.agenciatributaria.es", "www.seg-social.es"}
@@ -238,18 +238,24 @@ def main():
                 "html_seguro": c_html_seguro(html),
             })
             informe["similitud_maxima"] = {"valor": round(peor[0], 3), "con": peor[1]}
+            n_cifras = len(numeros_en_texto(texto_total))
+            informe["cifras_verificadas"] = {"total": n_cifras, "ok": n_cifras - len(informe["comprobaciones"]["cifras"])}
         fallos = [f"{k}: {m}" for k, ms in informe["comprobaciones"].items() for m in ms]
         informe["resultado"] = "rechazada" if fallos else "aprobada"
         escribir_json(d / p["id"] / "calidad.json", informe)
+        p["fecha_qc"] = ahora()  # momento del veredicto (aprobada o rechazada)
         if fallos:
             rechazar(p, "e6", " | ".join(fallos))
             esp.log("e6", "error", f"{p['slug']} RECHAZADA: {p['motivo']}")
         else:
+            # Aprobada por el control de calidad, pero NO se empaqueta: espera tu decisión (estación 7)
             p["estado"] = "aprobada"
+            p["estacion"] = "e7"
+            p["aprobada_qc"] = True
             p["motivo"] = None
             aprobadas_lote[p["slug"]] = texto
             n_ok += 1
-            esp.log("e6", "ok", f"{p['slug']} aprobada (similitud máx. {informe['similitud_maxima']['valor']})")
+            esp.log("e6", "ok", f"{p['slug']} aprobada (similitud máx. {informe['similitud_maxima']['valor']}); espera tu decisión")
         esp.anotar_registro(p)
     esp.guardar_piezas(piezas, d.name)
     esp.estacion("e6", "ok", n_ok)
