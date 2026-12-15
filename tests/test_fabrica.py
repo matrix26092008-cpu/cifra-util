@@ -111,7 +111,7 @@ class Calidad(unittest.TestCase):
 
     def test_aviso_terminos_longitud_html(self):
         self.assertTrue(E6.c_aviso("<p>nada</p>", CFG))
-        self.assertEqual(E6.c_aviso("Referencia orientativa, no es una tasación.", CFG), [])
+        self.assertEqual(E6.c_aviso(CFG["aviso_obligatorio"], CFG), [])
         self.assertTrue(E6.c_terminos("según Idealista el precio...", CFG))
         self.assertTrue(E6.c_longitud("pocas palabras", CFG))
         self.assertTrue(E6.c_html_seguro('<script src="https://cdn.x/a.js"></script>'))
@@ -165,8 +165,13 @@ class Robot(unittest.TestCase):
         self.assertTrue(E6._seguro(revienta)[0].startswith("error del script"))
 
     def test_seo(self):
-        html = '<html lang="es"><title>Un título correcto</title><meta name="description" content="' + "d" * 80 + '"><h1>x</h1>'
+        html = ('<html lang="es"><title>' + "t" * 55 + '</title><meta name="description" content="' + "d" * 150 + '">'
+                '<link rel="canonical" href="https://x/"><meta property="og:title" content="t"><meta property="og:description" '
+                'content="d"><meta property="og:url" content="https://x/"><script type="application/ld+json">'
+                '{"@type": "BreadcrumbList"}</script><h1>x</h1>')
         self.assertEqual(E6.c_seo(html, {"titulo": "Título"}, self.R), [])
+        self.assertTrue(E6.c_seo(html.replace("t" * 55, "t" * 40), {"titulo": "Título"}, self.R))
+        self.assertTrue(E6.c_seo(html.replace("BreadcrumbList", "Nada"), {"titulo": "Título"}, self.R))
         self.assertTrue(E6.c_seo(html, {"titulo": "t" * 71}, self.R))
         self.assertTrue(E6.c_seo(html.replace("<h1>x</h1>", ""), {"titulo": "Título"}, self.R))
         self.assertTrue(E6.c_seo(html.replace('lang="es"', ""), {"titulo": "Título"}, self.R))

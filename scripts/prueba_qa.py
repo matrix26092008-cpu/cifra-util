@@ -64,10 +64,11 @@ def titulo_largo(d: Path):
 
 def quitar_aviso(d: Path):
     h = (d / "index.html").read_text(encoding="utf-8")
-    (d / "index.html").write_text(h.replace("Referencia orientativa, no es una tasación.", ""), encoding="utf-8")
+    aviso = json.loads((RAIZ / "fabrica" / "config.json").read_text(encoding="utf-8"))["calidad"]["aviso_obligatorio"]
+    (d / "index.html").write_text(h.replace(aviso, ""), encoding="utf-8")
 
 
-ZARAGOZA = {"id": "2026-12-15_01-01", "tema": "viv-M50297", "slug": "precio-vivienda-municipio-zaragoza", "categoria": "vivienda"}
+ZARAGOZA = {"id": "2026-12-15_02-358", "tema": "viv-M50297", "slug": "precio-vivienda-municipio-zaragoza", "categoria": "vivienda"}
 CASOS = [
     # (nombre, pieza, tema del catálogo, cambio, semáforo esperado, comprobación que debe saltar)
     ("Página correcta (control)", ZARAGOZA, "viv-M50297", None, "verde", None),
@@ -76,8 +77,8 @@ CASOS = [
     ("Duplicada: el mismo tema ya está publicado", dict(ZARAGOZA, id="prueba-duplicada"), "viv-M50297", None, "rojo", "sin_duplicados"),
     ("Casi idéntica con otro nombre (clon de Zaragoza)", dict(ZARAGOZA, id="prueba-clon", tema="prueba-clon", slug="prueba-clon"),
      "viv-M50297", None, "rojo", "texto_unico"),
-    ("Sin aviso «Referencia orientativa»", ZARAGOZA, "viv-M50297", quitar_aviso, "rojo", "aviso"),
-    ("Título SEO de 71 caracteres (máx. 70)", ZARAGOZA, "viv-M50297", titulo_largo, "rojo", "seo"),
+    ("Sin nota de método («Tu caso concreto puede variar.»)", ZARAGOZA, "viv-M50297", quitar_aviso, "rojo", "aviso"),
+    ("Titular (H1) de 71 caracteres (máx. 70)", ZARAGOZA, "viv-M50297", titulo_largo, "rojo", "seo"),
     ("Sin fecha de actualización de la fuente (no concluyente)", ZARAGOZA, "viv-M50297", quitar_fechas, "ambar", "fecha_vigencia"),
     ("Pensiones con fórmula sin verificar en BOE/Seguridad Social", dict(ZARAGOZA, categoria="pensiones"),
      "pen-pensiones-minimas", None, "ambar", "formula"),

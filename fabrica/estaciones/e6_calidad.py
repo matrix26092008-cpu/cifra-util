@@ -29,6 +29,7 @@ Comprobaciones (las 7 primeras son las que el panel enseña en la lista del robo
  11. seo              <html lang="es">, <title>, título ≤ máx., meta description dentro de límites, un solo <h1>.
 """
 import datetime as dt
+import json
 from html import escape, unescape
 import importlib.util
 import re
@@ -99,18 +100,23 @@ def c_fecha_vigencia(html, datos, max_dias):
 
 
 def c_seo(html, meta, rcfg):
-    """Metadatos SEO con límites objetivos."""
+    """Metadatos SEO con límites objetivos (config.json → robot.seo)."""
     s = rcfg["seo"]
     fallos = []
     if not re.search(r'<html[^>]*\blang="es"', html):
         fallos.append('falta <html lang="es">')
-    if not re.search(r"<title>[^<]{5,}</title>", html):
+    m = re.search(r"<title>([^<]*)</title>", html)
+    if not m:
         fallos.append("falta <title>")
+    else:
+        n = len(unescape(m.group(1)))
+        if not s["min_titulo"] <= n <= s["max_titulo"]:
+            fallos.append(f"<title> de {n} caracteres (entre {s['min_titulo']} y {s['max_titulo']})")
     tit = (meta.get("titulo") or "").strip()
     if not tit:
-        fallos.append("la redacción no tiene título")
-    elif len(tit) > s["max_titulo"]:
-        fallos.append(f"título de {len(tit)} caracteres (máximo {s['max_titulo']})")
+        fallos.append("la redacción no tiene titular (H1)")
+    elif len(tit) > s.get("max_h1", 70):
+        fallos.append(f"titular de {len(tit)} caracteres (máximo {s.get('max_h1', 70)})")
     m = re.search(r'<meta name="description" content="([^"]*)"', html)
     if not m:
         fallos.append("falta la meta description")
@@ -121,11 +127,26 @@ def c_seo(html, meta, rcfg):
     h1 = len(re.findall(r"<h1\b", html))
     if h1 != 1:
         fallos.append(f"la página tiene {h1} <h1> (debe tener uno)")
+    if 'rel="canonical"' not in html:
+        fallos.append("falta el enlace canonical")
+    for prop in ("og:title", "og:description", "og:url"):
+        if f'property="{prop}"' not in html:
+            fallos.append(f"falta Open Graph «{prop}»")
+    tipos = []
+    for bloque in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+        try:
+            tipos.append(json.loads(bloque).get("@type"))
+        except ValueError:
+            fallos.append("JSON-LD no válido")
+    if "BreadcrumbList" not in tipos:
+        fallos.append("falta el JSON-LD BreadcrumbList")
+    if "FAQPage" in tipos and "<details" not in html:
+        fallos.append("JSON-LD FAQPage sin preguntas visibles")
     return fallos
 
 
 def c_aviso(html, cfg):
-    return [] if cfg["aviso_obligatorio"] in html else ["falta el aviso «Referencia orientativa, no es una tasación.»"]
+    return [] if cfg["aviso_obligatorio"] in html else [f"falta la nota de método («{cfg['aviso_obligatorio']}»)"]
 
 
 def redondeo(x, dec):

@@ -156,7 +156,7 @@ def json_para_script(obj) -> str:
     return s.replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
 
 
-def pagina(titulo, descripcion, contenido, raiz, scripts="", actualizado="—"):
+def pagina(titulo, descripcion, contenido, raiz, scripts="", actualizado="—", head_extra="", titulo_completo=None):
     cfg = cargar_json(WEB / "plantilla" / "config.json")
     lic = registro_fuentes()["licencias"]
     citas = " · ".join(f"{html.escape(l['cita'])}" for l in lic.values()) + "."
@@ -164,6 +164,8 @@ def pagina(titulo, descripcion, contenido, raiz, scripts="", actualizado="—"):
     reemplazos = {
         "{{CSS}}": (WEB / "plantilla" / "estilos.css").read_text(encoding="utf-8"),
         "{{JS_COMUN}}": (WEB / "plantilla" / "comun.js").read_text(encoding="utf-8"),
+        "{{TITULO_COMPLETO}}": html.escape(titulo_completo or f"{titulo} · {cfg['nombre_sitio']}"),
+        "{{HEAD_EXTRA}}": head_extra,
         "{{TITULO}}": html.escape(titulo), "{{DESCRIPCION}}": html.escape(descripcion),
         "{{NOMBRE_SITIO}}": html.escape(cfg["nombre_sitio"]), "{{LEMA}}": html.escape(cfg["lema"]),
         "{{ANUNCIOS_ACTIVOS}}": "true" if cfg["anuncios_activos"] else "false",
@@ -334,7 +336,10 @@ ENLACES_LEGALES = 'Fuentes y licencias</a> · <a href="{r}aviso-legal.html">Avis
 
 
 def incorporar_fabrica(fabrica: list[dict]):
-    """Copia cada página aprobada a su ruta en sitio/ (las generadas antes de existir el aviso legal reciben su enlace)."""
+    """Copia cada página aprobada a su ruta en sitio/ (las generadas antes de existir el aviso legal reciben su enlace)
+    y añade el bloque de 3 a 5 páginas relacionadas (solo enlaza páginas que están en el sitio)."""
+    rel = relacionadas(fabrica)
+    nombres = nombres_cortos(fabrica)
     for f in fabrica:
         destino = RAIZ / f["ruta_publicacion"]
         destino.parent.mkdir(parents=True, exist_ok=True)
@@ -342,7 +347,140 @@ def incorporar_fabrica(fabrica: list[dict]):
         if "aviso-legal.html" not in texto:
             r = "../" * (len(Path(f["ruta_publicacion"]).parts) - 2)
             texto = texto.replace("Fuentes y licencias</a></p>", ENLACES_LEGALES.format(r=r), 1)
+        if rel.get(f["slug"]) and 'class="seccion relacionadas"' not in texto:
+            texto = texto.replace('<section class="seccion" aria-labelledby="t-fuentes">',
+                                  bloque_relacionadas(rel[f["slug"]], nombres) + '<section class="seccion" aria-labelledby="t-fuentes">', 1)
         destino.write_text(texto, encoding="utf-8")
+
+
+# ------------------------------------------------------------------ SEO y navegación del sitio
+def _cat():
+    sys.path.insert(0, str(RAIZ / "fabrica" / "lib"))
+    from catalogo import catalogo, nombre_para_slug
+    return catalogo(), nombre_para_slug
+
+
+def relacionadas(fabrica: list[dict]) -> dict[str, list[tuple[str, str]]]:
+    """3 a 5 páginas relacionadas por página: su provincia y los municipios más poblados de la misma provincia
+    (o, en una provincia, sus municipios más poblados). Solo enlaza páginas que están en el sitio."""
+    temas, _ = _cat()
+    por_slug = {f["slug"]: f for f in fabrica}
+    t_por_slug = {t["slug"]: t for t in temas.values() if t["slug"] in por_slug}
+    prov_pag = {t["zona"]: t["slug"] for t in t_por_slug.values() if t["tipo"] == "vivienda_provincia"}
+    munis = {}
+    for t in t_por_slug.values():
+        if t["tipo"] == "vivienda_municipio":
+            munis.setdefault(t["provincia"], []).append(t)
+    for l in munis.values():
+        l.sort(key=lambda t: -(t.get("poblacion") or 0))
+    out = {}
+    for slug, t in t_por_slug.items():
+        rel = []
+        prov = t.get("provincia") if t["tipo"] == "vivienda_municipio" else t["zona"]
+        if t["tipo"] == "vivienda_municipio" and prov in prov_pag:
+            rel.append(prov_pag[prov])
+        rel += [m["slug"] for m in munis.get(prov, []) if m["slug"] != slug][:5 - len(rel)]
+        if len(rel) < 3:  # provincia con pocos municipios con dato: completar con provincias
+            rel += [s for s in sorted(prov_pag.values()) if s not in rel and s != slug][:3 - len(rel)]
+        out[slug] = [(s, por_slug[s]["titulo"]) for s in rel[:5]]
+    return out
+
+
+def bloque_relacionadas(lista, nombres) -> str:
+    li = "".join(f'<li><a href="../{s}/index.html">{html.escape(nombres.get(s, s))}</a></li>' for s, _ in lista)
+    return ('<section class="seccion relacionadas" aria-labelledby="t-rel"><h2 id="t-rel">Páginas relacionadas</h2>'
+            f'<div class="tarjeta"><ul>{li}</ul></div></section>\n')
+
+
+def nombres_cortos(fabrica: list[dict]) -> dict[str, str]:
+    temas, nps = _cat()
+    out = {}
+    for t in temas.values():
+        if t["tipo"] == "vivienda_municipio":
+            out[t["slug"]] = f"Precio de la vivienda en {nps(t['nombre_zona'])}"
+        elif t["tipo"] == "vivienda_provincia":
+            out[t["slug"]] = f"Vivienda y suelo en la provincia de {nps(t['nombre_zona'])}"
+    return out
+
+
+def construir_indice_vivienda(fabrica: list[dict]):
+    """Índice de la categoría: todas las páginas de vivienda agrupadas por provincia."""
+    temas, nps = _cat()
+    zonas = {z["id"]: z for z in cargar_json(DATA / "territorio.json")["zonas"]}
+    por_slug = {t["slug"]: t for t in temas.values()}
+    grupos = {}
+    for f in fabrica:
+        t = por_slug.get(f["slug"])
+        if not t or f.get("categoria") != "vivienda":
+            continue
+        prov = t.get("provincia") if t["tipo"] == "vivienda_municipio" else t["zona"]
+        grupos.setdefault(prov, []).append(t)
+    secciones = []
+    for prov in sorted(grupos, key=lambda z: nps(zonas[z]["nombre"])):
+        ts = sorted(grupos[prov], key=lambda t: (t["tipo"] != "vivienda_provincia", nps(t["nombre_zona"])))
+        li = "".join(f'<li><a href="{t["slug"]}/index.html">'
+                     + (f"Provincia de {html.escape(nps(t['nombre_zona']))}" if t["tipo"] == "vivienda_provincia"
+                        else html.escape(nps(t["nombre_zona"]))) + "</a></li>" for t in ts)
+        secciones.append(f'<section class="seccion"><h2>{html.escape(nps(zonas[prov]["nombre"]))}</h2>'
+                         f'<div class="tarjeta"><ul class="lista-analisis">{li}</ul></div></section>')
+    n = sum(len(v) for v in grupos.values())
+    contenido = ('<div class="cabeza-pagina"><div class="migas"><a href="../index.html">Inicio</a> › Vivienda</div>'
+                 f'<h1>Precio de la vivienda por municipio y provincia</h1><p class="entradilla">{n} páginas con el valor '
+                 'tasado de la vivienda y el precio del suelo urbano, con datos oficiales del Ministerio de Vivienda y Agenda '
+                 'Urbana. También puedes usar el <a href="comparador-precio-m2/index.html">comparador de precio por m²</a>.</p></div>'
+                 + "".join(secciones))
+    titulo = "Precio de la vivienda por municipio y provincia en España"
+    desc = (f"Índice de {n} páginas con el precio de la vivienda (valor tasado por m²) y del suelo urbano en municipios "
+            "y provincias de España, con datos oficiales del Ministerio de Vivienda.")
+    (SITIO / "vivienda").mkdir(parents=True, exist_ok=True)
+    (SITIO / "vivienda" / "index.html").write_text(pagina(titulo, desc[:160], contenido, "../",
+                                                          titulo_completo=titulo), encoding="utf-8")
+
+
+def construir_como_calculamos():
+    contenido = """
+<div class="cabeza-pagina"><div class="migas"><a href="index.html">Inicio</a> › Cómo calculamos</div>
+<h1>Cómo calculamos</h1>
+<p class="entradilla">Metodología, fuentes y controles de las cifras de esta web.</p></div>
+<section class="tarjeta seccion"><h2>Origen de los datos</h2>
+<p>Todas las cifras proceden de organismos públicos: Ministerio de Vivienda y Agenda Urbana (Estadística de Valor Tasado de Vivienda y Estadística de Precios de Suelo Urbano) e Instituto Nacional de Estadística (padrón municipal). Cada página enlaza el fichero oficial exacto, la página de la estadística y la fecha en que la fuente lo actualizó. Detalle en <a href="fuentes-y-licencias.html">Fuentes y licencias</a>.</p></section>
+<section class="tarjeta seccion"><h2>Qué significa cada cifra</h2>
+<ul>
+<li><strong>Valor tasado medio</strong>: media de las tasaciones de vivienda libre realizadas en el trimestre, en euros por metro cuadrado construido. No es el precio de venta de una vivienda concreta.</li>
+<li><strong>Precio del suelo urbano</strong>: precio medio por metro cuadrado de las compraventas de suelo urbano. Solo se publica por provincia y por tamaño de municipio, no por municipio.</li>
+<li><strong>Variaciones</strong>: (valor ÷ valor de referencia − 1) × 100, con las cifras publicadas, redondeadas al decimal.</li>
+<li><strong>Puestos y comparaciones</strong>: se ordenan las zonas con dato en el mismo trimestre.</li>
+</ul></section>
+<section class="tarjeta seccion"><h2>Controles antes de publicar</h2>
+<p>Cada página pasa un control automático antes de publicarse: fuente oficial enlazada, fecha de vigencia visible, todas las cifras del texto iguales a las oficiales, texto propio y distinto de las demás páginas, sin duplicados, nota de método y metadatos correctos. Si algo falla, la página no se publica; si algo es dudoso, la revisa una persona.</p></section>
+<section class="tarjeta seccion"><h2>Límites</h2>
+<p>Son medias oficiales de toda una zona. Una vivienda concreta puede valer bastante más o menos según su estado, planta, calidades o calle. No es una tasación ni asesoramiento financiero, fiscal o jurídico.</p></section>
+"""
+    titulo = "Cómo calculamos: metodología y fuentes oficiales de Cifra Útil"
+    desc = ("Metodología de Cifra Útil: de dónde salen las cifras de vivienda, qué significa el valor tasado y el precio "
+            "del suelo, cómo se calculan las variaciones y qué controles pasa cada página.")
+    (SITIO / "como-calculamos.html").write_text(pagina(titulo, desc, contenido, "", titulo_completo=titulo), encoding="utf-8")
+
+
+def seo_generico(p: Path, base: str, u: str):
+    """Canonical, Open Graph y BreadcrumbList para las páginas que no traen los suyos (portada, legales...)."""
+    texto = p.read_text(encoding="utf-8")
+    if 'property="og:title"' in texto:
+        return
+    sys.path.insert(0, str(RAIZ / "fabrica" / "lib"))
+    import re as _re
+    import seo
+    tit = html.unescape(_re.search(r"<title>([^<]*)</title>", texto).group(1))
+    m = _re.search(r'<meta name="description" content="([^"]*)"', texto)
+    desc = html.unescape(m.group(1)) if m else tit
+    h1 = _re.search(r"<h1[^>]*>(.*?)</h1>", texto, _re.S)
+    nombre = html.unescape(_re.sub(r"<[^>]+>", "", h1.group(1))).strip() if h1 else tit
+    migas = [("Inicio", base + "/")] + ([] if u == base + "/" else [(nombre, u)])
+    tipo = "herramienta" if "comparador" in u else "pagina"
+    cab = seo.cabecera(u, tit, desc, migas, tipo)
+    texto = _re.sub(r'<link rel="canonical"[^>]*>\n?', "", texto)
+    texto = texto.replace('<meta name="color-scheme"', cab + '<meta name="color-scheme"', 1)
+    p.write_text(texto, encoding="utf-8")
 
 
 def url_publica(base: str, rel: str) -> str:
@@ -365,6 +503,7 @@ def construir_indexacion():
         for p in paginas:
             u = url_publica(base, p.relative_to(SITIO).as_posix())
             urls.append(f"  <url><loc>{html.escape(u)}</loc><lastmod>{hoy}</lastmod></url>")
+            seo_generico(p, base, u)
             texto = p.read_text(encoding="utf-8")
             if 'rel="canonical"' not in texto:
                 texto = texto.replace('<meta name="color-scheme"', f'<link rel="canonical" href="{html.escape(u)}">\n<meta name="color-scheme"', 1)
@@ -390,6 +529,8 @@ def main() -> int:
     construir_legal()
     construir_404()
     incorporar_fabrica(fabrica)
+    construir_indice_vivienda(fabrica)
+    construir_como_calculamos()
     construir_indexacion()
     for p in sorted(SITIO.rglob("*.html")):
         print(f"[OK] {p.relative_to(RAIZ)}  {p.stat().st_size / 1024:.0f} KB")

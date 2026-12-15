@@ -25,6 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
 import vivienda as V  # noqa: E402
 from catalogo import catalogo  # noqa: E402
+import seo  # noqa: E402
 from fabrica_comun import FABRICA, activas, arrancar, escribir_json, fmt_num, leer_json  # noqa: E402
 
 import construir  # noqa: E402  (scripts/construir.py: plantilla común del sitio)
@@ -275,6 +276,14 @@ def construir_vivienda(tema, ficha, meta, cuerpo_md):
                               else f'Fecha de referencia de los datos: {fecha_es(f["poblacion"]["periodo"]) if k == "fuente_poblacion" else "—"}; ')
                            + f'descargado el {fecha_es(fu["fecha_descarga"])}. '
                            f'<em>{html.escape(fu["cita"])}</em>.</li>')
+    # Nota de método: discreta, bajo los resultados
+    orgs = []
+    for k in ("fuente_vt", "fuente_suelo_total", "fuente_poblacion"):
+        fu = f.get(k)
+        if fu and fu["organismo"] not in orgs:
+            orgs.append(fu["organismo"])
+    nota = (f"Estimación calculada con datos oficiales de {html.escape(' y '.join(orgs))}, vigentes a "
+            f"{fecha_es(f['fuente_vt']['ultima_actualizacion_fuente'])} ({periodo_txt(p)}). Tu caso concreto puede variar.")
     zona_q = f"zona={f['provincia']}" + (f"&amp;muni={f['zona'][1:]}" if f["es_municipio"] else "") + "&amp;comp=ES"
     contenido = (FABRICA / "plantillas" / "vivienda_zona.html").read_text(encoding="utf-8")
     rep = {
@@ -283,15 +292,29 @@ def construir_vivienda(tema, ficha, meta, cuerpo_md):
         "{{TARJETAS}}": "\n".join(tarjetas), "{{GRAFICO}}": grafico_svg(f["serie"], f["serie_espana"], f["nombre"]),
         "{{TABLA}}": tabla_html(f["serie"], f["serie_espana"]), "{{TEXTO}}": md_a_html(cuerpo_md),
         "{{ENLACE_COMPARADOR}}": "../comparador-precio-m2/index.html#" + zona_q, "{{FUENTES}}": "\n".join(fuentes),
+        "{{NOTA_METODO}}": nota, "{{RAIZ}}": "../../",
     }
     for k, v in rep.items():
         contenido = contenido.replace(k, v)
-    return construir.pagina(meta["titulo"], meta["descripcion"], contenido, "../../",
-                            actualizado=fecha_es(f["fuente_vt"]["ultima_actualizacion_fuente"]))
+    # SEO mecánico (fabrica/lib/seo.py): título y descripción con la consulta al principio, canonical, OG y JSON-LD
+    s_cfg = ESPACIO_CFG["robot"]["seo"]
+    titulo_seo = seo.titulo_seo(f, s_cfg)
+    desc_seo = seo.descripcion_seo(f, s_cfg)
+    base = construir.config_sitio().get("url_base", "").strip().rstrip("/")
+    url = f"{base}/{tema['categoria']}/{tema['slug']}/"
+    migas = [("Inicio", f"{base}/"), ("Vivienda", f"{base}/vivienda/"), (seo.nombre_visible(f), url)]
+    cab = seo.cabecera(url, titulo_seo, desc_seo, migas)
+    return construir.pagina(meta["titulo"], desc_seo, contenido, "../../",
+                            actualizado=fecha_es(f["fuente_vt"]["ultima_actualizacion_fuente"]),
+                            head_extra=cab, titulo_completo=titulo_seo)
+
+
+ESPACIO_CFG: dict = {}
 
 
 def main():
     esp, a = arrancar("e5")
+    ESPACIO_CFG.update(esp.config)
     d = esp.dir_lote(a.lote)
     piezas = esp.piezas(d.name)
     temas = catalogo()
