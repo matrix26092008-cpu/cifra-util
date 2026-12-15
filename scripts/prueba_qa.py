@@ -68,7 +68,14 @@ def quitar_aviso(d: Path):
     (d / "index.html").write_text(h.replace(aviso, ""), encoding="utf-8")
 
 
-ZARAGOZA = {"id": "2026-12-15_02-358", "tema": "viv-M50297", "slug": "precio-vivienda-municipio-zaragoza", "categoria": "vivienda"}
+def _id_zaragoza() -> str:
+    """Id de la pieza real de Zaragoza más reciente (cambia al reconstruir las páginas)."""
+    reg = json.loads((RAIZ / "fabrica" / "registro.json").read_text(encoding="utf-8"))
+    ids = [r["id"] for r in reg if r.get("tema") == "viv-M50297" and r.get("estado") in ("aprobada", "empaquetada")]
+    return ids[-1] if ids else "sin-pieza-zaragoza"
+
+
+ZARAGOZA = {"id": _id_zaragoza(), "tema": "viv-M50297", "slug": "precio-vivienda-municipio-zaragoza", "categoria": "vivienda"}
 CASOS = [
     # (nombre, pieza, tema del catálogo, cambio, semáforo esperado, comprobación que debe saltar)
     ("Página correcta (control)", ZARAGOZA, "viv-M50297", None, "verde", None),
