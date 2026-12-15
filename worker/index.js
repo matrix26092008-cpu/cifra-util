@@ -12,6 +12,7 @@ import { validarRuta, diaUTC, diaLimite } from "./ruta.js";
 const DIAS_HISTORIAL = 400;
 const MAX_RUTAS_POR_DIA = 5000; // tope de filas nuevas por día: evita que alguien llene el almacenamiento
 const MAX_CUERPO = 512;
+const VERIFICACION_GOOGLE = "google876b08a227a2f15e.html";
 
 export class Contador extends DurableObject {
   constructor(ctx, env) {
@@ -67,6 +68,14 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const stub = () => env.CONTADOR.get(env.CONTADOR.idFromName("global"));
+
+    // Verificación de Google Search Console (método «Archivo HTML»): se sirve aquí, con 200 y sin redirección,
+    // porque los assets redirigirían /x.html a /x (html_handling auto-trailing-slash).
+    if (url.pathname === "/" + VERIFICACION_GOOGLE) {
+      return new Response("google-site-verification: " + VERIFICACION_GOOGLE, {
+        headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+      });
+    }
 
     if (url.pathname === "/_c") {
       if (request.method !== "POST") return new Response("Método no permitido", { status: 405, headers: { Allow: "POST" } });
