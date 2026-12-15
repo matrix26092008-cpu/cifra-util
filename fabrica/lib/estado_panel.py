@@ -112,6 +112,9 @@ def pieza_panel(esp, p: dict) -> dict:
     d = esp.trabajo / (p.get("lote") or "") / p["id"]
     pag = d / "index.html"
     vp = {"extracto": "", "ruta": None}
+    paquete = esp.listas / (p.get("slug") or "_") / "index.html"
+    if p.get("estado") == "empaquetada" and paquete.exists():
+        pag = paquete  # la copia que se publica (versionada en git), idéntica a la de la web
     if pag.exists():
         vp["extracto"] = extracto(pag.read_text(encoding="utf-8"))
         vp["ruta"] = Path(os.path.relpath(pag, FABRICA)).as_posix()
