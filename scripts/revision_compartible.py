@@ -48,6 +48,23 @@ li button{border-bottom:0!important}
 .btn.pri{border:0;color:#fff;background:linear-gradient(180deg,#ff8a3d,#ff5f0f);box-shadow:0 2px 10px rgba(255,106,26,.35)}
 .btn.pri:hover:not(:disabled){filter:brightness(1.06)}
 .btn.sec{color:#ff7a2a;border-color:#ff7a2a}
+.vcab{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.vcab .checks{flex:1}
+.btn.ver{display:inline-flex;align-items:center;gap:6px;border:0;color:#fff;background:linear-gradient(180deg,#3b82f6,#2563eb);box-shadow:0 2px 10px rgba(37,99,235,.35)}
+.btn.ver svg{width:16px;height:16px}
+.ojo{all:unset;display:flex;align-items:center;padding:0 12px;cursor:pointer;color:var(--t2)}.ojo:hover{color:#3b82f6}.ojo:focus-visible{outline:2px solid #3b82f6;outline-offset:-2px}
+.ojo svg{width:18px;height:18px}
+#visor{position:fixed;inset:0;z-index:50;background:#0b0b0c;display:none;flex-direction:column}
+#visor.abierto{display:flex}
+#visor .vbar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#141414;border-bottom:1px solid #262626;color:#eee;font-size:14px}
+#visor .vbar .vt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#visor .url{font:12px ui-monospace,monospace;color:#9a9a9a;background:#0b0b0c;border:1px solid #262626;border-radius:6px;padding:4px 8px;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#visor .seg{display:flex;border:1px solid #333;border-radius:8px;overflow:hidden}
+#visor .seg button{all:unset;padding:6px 12px;cursor:pointer;color:#ccc}#visor .seg button[aria-pressed=true]{background:#ff6a1a;color:#fff}
+#visor .seg button:focus-visible{outline:2px solid #ff8a3d;outline-offset:-2px}
+#visor .vbar .btn{padding:7px 12px}
+#visor .lienzo{flex:1;display:flex;justify-content:center;overflow:auto;padding:0}
+#visor iframe{border:0;border-radius:0;width:100%;height:100%;background:#fff}
+#visor.movil .lienzo{padding:18px}#visor.movil iframe{flex:none;width:390px;height:844px;max-height:calc(100vh - 100px);border-radius:28px;border:10px solid #222;box-shadow:0 10px 40px rgba(0,0,0,.6)}
 .estado{margin:0 24px 8px;padding:10px 12px;border-radius:10px;font-size:14px;display:none}
 .estado.ok{display:block;background:color-mix(in srgb,var(--v) 14%,transparent);border:1px solid var(--v)}
 .estado.error{display:block;background:color-mix(in srgb,var(--r) 12%,transparent);border:1px solid var(--r)}
@@ -75,16 +92,25 @@ Me llega el aviso y las publico; te contesto en un comentario de esta página. P
   <button class="btn sec" id="pubTodas">Publicar todas (@@N@@)</button>
 </div>
 <div class="estado" id="estado" role="status" aria-live="polite"></div>
-<main><ul id="lista"></ul><section><div class="checks" id="checks"></div>
+<main><ul id="lista"></ul><section><div class="vcab"><div class="checks" id="checks"></div>
+<button class="btn ver" id="btnVer" title="Ver la página a pantalla completa, como un visitante">@@OJO@@ Visualizar web</button></div>
 <iframe id="vista" title="Vista previa de la página" sandbox="allow-scripts allow-same-origin"></iframe></section></main>
+<div id="visor" role="dialog" aria-modal="true" aria-labelledby="visorT">
+ <div class="vbar"><span class="vt" id="visorT">—</span><span class="url" id="visorU"></span>
+  <div class="seg" role="group" aria-label="Dispositivo"><button type="button" id="dOrd" aria-pressed="true">Ordenador</button><button type="button" id="dMov" aria-pressed="false">Móvil</button></div>
+  <button class="btn" id="vAnt" aria-label="Página anterior">‹</button><button class="btn" id="vSig" aria-label="Página siguiente">›</button>
+  <button class="btn" id="vCerrar">Cerrar (Esc)</button></div>
+ <div class="lienzo"><iframe id="visorF" title="Página a pantalla completa" sandbox="allow-scripts allow-same-origin"></iframe></div>
+</div>
 <dialog id="conf" aria-labelledby="confT"><h2 id="confT">¿Publicar?</h2><p id="confP"></p><ul id="confL"></ul>
 <div class="acc"><button class="btn" id="confNo">Cancelar</button><button class="btn pri" id="confSi">Sí, publicar</button></div></dialog>
 <script>
 var D=@@DATOS@@, LOTE="@@LOTE@@";
+var OJO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 var L=document.getElementById('lista'),V=document.getElementById('vista'),C=document.getElementById('checks');
-var sel=new Set(), enviando=false, pendiente=null;
+var sel=new Set(), enviando=false, pendiente=null, actual=0, BASE="@@BASE@@";
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function ver(i){var d=D[i];V.src='paginas/'+encodeURIComponent(d.slug)+'.html';
+function ver(i){actual=i;var d=D[i];V.src='paginas/'+encodeURIComponent(d.slug)+'.html';
  C.innerHTML=d.checks.map(function(c){return '<span class="'+esc(c.r)+'">'+esc(c.n)+'</span>'}).join('')
   +(d.cifras?'<span class="ok">'+d.cifras.ok+' de '+d.cifras.total+' cifras iguales a las oficiales</span>':'')
   +(d.similitud!=null?'<span class="ok">parecido máx. con otra página: '+Math.round(d.similitud*100)+' %</span>':'');
@@ -97,7 +123,23 @@ D.forEach(function(d,i){var li=document.createElement('li'),lb=document.createEl
  lb.className='sel';cb.type='checkbox';cb.setAttribute('aria-label','Seleccionar '+d.titulo);cb.dataset.slug=d.slug;
  cb.onchange=function(){cb.checked?sel.add(d.slug):sel.delete(d.slug);pintar()};lb.appendChild(cb);
  b.innerHTML='<div class="t">'+esc(d.titulo)+'</div><div class="s"><span class="sem '+esc(d.semaforo)+'">'+esc(d.semaforo.toUpperCase())+'</span>'+esc(d.slug)+'</div>';
- b.onclick=function(){ver(i)};li.appendChild(lb);li.appendChild(b);L.appendChild(li)});
+ b.onclick=function(){ver(i)};var o=document.createElement('button');o.className='ojo';o.innerHTML=OJO;
+ o.setAttribute('aria-label','Visualizar web: '+d.titulo);o.title='Visualizar web';o.onclick=function(){ver(i);abrirVisor(i)};
+ li.appendChild(lb);li.appendChild(b);li.appendChild(o);L.appendChild(li)});
+var VZ=document.getElementById('visor'),VF=document.getElementById('visorF'),volver=null;
+function abrirVisor(i){actual=i;var d=D[i];volver=document.activeElement;VF.src='paginas/'+encodeURIComponent(d.slug)+'.html';
+ document.getElementById('visorT').textContent=d.titulo+'  ·  '+(i+1)+' de '+D.length;
+ document.getElementById('visorU').textContent=BASE+'/'+(d.categoria||'vivienda')+'/'+d.slug+'/';
+ VZ.classList.add('abierto');document.getElementById('vCerrar').focus();}
+function cerrarVisor(){VZ.classList.remove('abierto');VF.src='about:blank';if(volver)volver.focus();}
+function disp(m){VZ.classList.toggle('movil',m);document.getElementById('dMov').setAttribute('aria-pressed',m);document.getElementById('dOrd').setAttribute('aria-pressed',!m);}
+document.getElementById('btnVer').onclick=function(){if(D.length)abrirVisor(actual)};
+document.getElementById('vCerrar').onclick=cerrarVisor;
+document.getElementById('dOrd').onclick=function(){disp(false)};document.getElementById('dMov').onclick=function(){disp(true)};
+document.getElementById('vAnt').onclick=function(){var i=(actual-1+D.length)%D.length;ver(i);abrirVisor(i)};
+document.getElementById('vSig').onclick=function(){var i=(actual+1)%D.length;ver(i);abrirVisor(i)};
+document.addEventListener('keydown',function(e){if(!VZ.classList.contains('abierto'))return;
+ if(e.key==='Escape'){e.preventDefault();cerrarVisor()}else if(e.key==='ArrowRight')document.getElementById('vSig').click();else if(e.key==='ArrowLeft')document.getElementById('vAnt').click();});
 document.getElementById('todas').onchange=function(e){sel=new Set(e.target.checked?D.map(function(d){return d.slug}):[]);
  L.querySelectorAll('input[type=checkbox]').forEach(function(c){c.checked=e.target.checked});pintar()};
 function texto(slugs){var todas=slugs.length===D.length;
@@ -130,6 +172,18 @@ pintar();
 """
 
 
+OJO_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+           'stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>'
+           '<circle cx="12" cy="12" r="3"/></svg>')
+
+
+def base_url() -> str:
+    try:
+        return json.loads((RAIZ / "web" / "plantilla" / "config.json").read_text(encoding="utf-8")).get("url_base", "").rstrip("/")
+    except (OSError, ValueError):
+        return ""
+
+
 def main() -> int:
     esp = Espacio(None)
     pend = []
@@ -154,7 +208,8 @@ def main() -> int:
     n = len(items)
     lote_ref = max((p.get("lote") or p["id"].rsplit("-", 1)[0] for p, _ in pend), default="")
     pagina = (PLANTILLA.replace("@@CSS@@", CSS).replace("@@N@@", str(n)).replace("@@DATOS@@", datos)
-              .replace("@@LOTE@@", html.escape(lote_ref)))
+              .replace("@@LOTE@@", html.escape(lote_ref)).replace("@@OJO@@", OJO_SVG)
+              .replace("@@BASE@@", html.escape(base_url())))
     (OUT / "index.html").write_text(pagina, encoding="utf-8")
     print(f"{OUT.relative_to(RAIZ)}: {n} páginas para revisar")
     return 0
