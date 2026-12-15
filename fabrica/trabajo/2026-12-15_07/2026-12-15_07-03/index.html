@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sueldo necesario para comprar un coche: calculadora</title>
+<meta name="description" content="Calcula el sueldo neto que necesitas para pagar un coche con préstamo, seguro y gastos, o el precio máximo que puedes pagar con tu sueldo y tu porcentaje.">
+<link rel="canonical" href="https://cifra-util.matrix26092008.workers.dev/calculadoras/cuanto-ganar-al-mes-para-comprar-coche/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Cifra Útil">
+<meta property="og:title" content="Sueldo necesario para comprar un coche: calculadora">
+<meta property="og:description" content="Calcula el sueldo neto que necesitas para pagar un coche con préstamo, seguro y gastos, o el precio máximo que puedes pagar con tu sueldo y tu porcentaje.">
+<meta property="og:url" content="https://cifra-util.matrix26092008.workers.dev/calculadoras/cuanto-ganar-al-mes-para-comprar-coche/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://cifra-util.matrix26092008.workers.dev/"}, {"@type": "ListItem", "position": 2, "name": "Calculadoras", "item": "https://cifra-util.matrix26092008.workers.dev/calculadoras/"}, {"@type": "ListItem", "position": 3, "name": "¿Cuánto tienes que ganar al mes para comprarte este coche?", "item": "https://cifra-util.matrix26092008.workers.dev/calculadoras/cuanto-ganar-al-mes-para-comprar-coche/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sueldo necesario para comprar un coche: calculadora", "url": "https://cifra-util.matrix26092008.workers.dev/calculadoras/cuanto-ganar-al-mes-para-comprar-coche/", "description": "Calcula el sueldo neto que necesitas para pagar un coche con préstamo, seguro y gastos, o el precio máximo que puedes pagar con tu sueldo y tu porcentaje.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "es", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<script>/* tema antes de pintar: evita el parpadeo. Se guarda en localStorage (no es una cookie). */
+(function(){try{var t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<style>
+/* ===== Tokens ===== */
+:root{
+  color-scheme: light;
+  --fondo:#f6f7f9; --superficie:#ffffff; --superficie-2:#f0f2f5; --borde:#dfe3e8; --borde-fuerte:#c5ccd5;
+  --texto:#191919; --texto-2:#555b63; --texto-3:#737a83;
+  --acento:#1b64be; --acento-suave:#e6f0fc; --acento-texto:#ffffff;
+  --aviso-fondo:#fff6db; --aviso-borde:#e0a800; --aviso-texto:#4d3800;
+  --ok:#0a7a28; --mal:#b42318;
+  --serie-1:#257de0; --serie-2:#f47230; --serie-3:#00b894; --serie-4:#f2a600;
+  --barra:#c9d1db; --rejilla:#e9ecf0;
+  --radio:12px; --radio-s:8px; --sombra:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+  --fuente: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --fondo:#121416; --superficie:#191b1e; --superficie-2:#22252a; --borde:#2f343a; --borde-fuerte:#444b53;
+    --texto:#efefef; --texto-2:#b4bac2; --texto-3:#9c9c9c;
+    --acento:#5aa2f2; --acento-suave:#17304f; --acento-texto:#0b1420;
+    --aviso-fondo:#2e2507; --aviso-borde:#d29b00; --aviso-texto:#ffe39a;
+    --ok:#4cc26a; --mal:#ff8a80;
+    --serie-1:#338ced; --serie-2:#e76624; --serie-3:#00a888; --serie-4:#d28e05;
+    --barra:#3a4048; --rejilla:#262a2f;
+    --sombra:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --fondo:#121416; --superficie:#191b1e; --superficie-2:#22252a; --borde:#2f343a; --borde-fuerte:#444b53;
+  --texto:#efefef; --texto-2:#b4bac2; --texto-3:#9c9c9c;
+  --acento:#5aa2f2; --acento-suave:#17304f; --acento-texto:#0b1420;
+  --aviso-fondo:#2e2507; --aviso-borde:#d29b00; --aviso-texto:#ffe39a;
+  --ok:#4cc26a; --mal:#ff8a80;
+  --serie-1:#338ced; --serie-2:#e76624; --serie-3:#00a888; --serie-4:#d28e05;
+  --barra:#3a4048; --rejilla:#262a2f;
+  --sombra:0 1px 2px rgba(0,0,0,.4);
+}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.55 var(--fuente)}
+a{color:var(--acento)}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(1.6rem,1.1rem + 2vw,2.3rem);letter-spacing:-.01em}
+h2{font-size:1.3rem}
+h3{font-size:1.05rem}
+p{margin:0 0 .8em}
+small,.peq{font-size:.85rem}
+.contenedor{width:min(1120px,100% - 2rem);margin-inline:auto}
+.saltar{position:absolute;left:-999px;top:0;background:var(--acento);color:var(--acento-texto);padding:.5rem 1rem;z-index:10}
+.saltar:focus{left:1rem}
+:focus-visible{outline:3px solid var(--acento);outline-offset:2px;border-radius:4px}
+.oculto-visual{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+
+/* ===== Cabecera / pie ===== */
+.cabecera{background:var(--superficie);border-bottom:1px solid var(--borde);position:sticky;top:0;z-index:5}
+.cabecera__fila{display:flex;align-items:center;gap:1rem;min-height:56px}
+.marca{display:flex;align-items:center;gap:.5rem;font-weight:700;color:var(--texto);text-decoration:none;font-size:1.05rem}
+.marca svg{fill:var(--acento)}
+.nav{display:flex;gap:1rem;margin-left:auto;flex-wrap:wrap}
+.nav a{color:var(--texto-2);text-decoration:none;font-size:.95rem}
+.nav a:hover{color:var(--texto)}
+.boton-tema{border:1px solid var(--borde);background:var(--superficie-2);color:var(--texto);border-radius:999px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer}
+.boton-tema svg{fill:currentColor;stroke:currentColor}
+.ico-luna{display:none}
+:root[data-theme="dark"] .ico-sol{display:none} :root[data-theme="dark"] .ico-luna{display:block}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ico-sol{display:none}:root:not([data-theme="light"]) .ico-luna{display:block}}
+@media (max-width:640px){.nav{display:none}.boton-tema{margin-left:auto}}
+.pie{margin-top:3rem;border-top:1px solid var(--borde);background:var(--superficie);color:var(--texto-2);font-size:.9rem;padding:1.5rem 0}
+.pie__meta{color:var(--texto-3)}
+.hueco-anuncio[hidden],.banner-cookies[hidden]{display:none!important}
+.hueco-anuncio{min-height:90px;margin:1rem auto;width:min(1120px,100% - 2rem);border:1px dashed var(--borde-fuerte);border-radius:var(--radio-s)}
+.banner-cookies{position:fixed;inset:auto 1rem 1rem 1rem;background:var(--superficie);border:1px solid var(--borde);padding:1rem;border-radius:var(--radio);box-shadow:var(--sombra);display:flex;gap:1rem;align-items:center}
+
+/* ===== Componentes ===== */
+.cabeza-pagina{padding:2rem 0 1rem}
+.cabeza-pagina .entradilla{color:var(--texto-2);font-size:1.08rem;max-width:62ch}
+.migas{font-size:.85rem;color:var(--texto-3);margin-bottom:.6rem}
+.migas a{color:var(--texto-3)}
+.aviso{display:flex;gap:.8rem;align-items:flex-start;background:var(--aviso-fondo);border:1px solid var(--aviso-borde);border-left-width:6px;color:var(--aviso-texto);border-radius:var(--radio-s);padding:.9rem 1rem;margin:1rem 0}
+.aviso svg{flex:none;fill:currentColor;margin-top:2px}
+.aviso strong{font-size:1.05rem}
+.aviso p{margin:.2rem 0 0}
+.tarjeta{background:var(--superficie);border:1px solid var(--borde);border-radius:var(--radio);padding:1.25rem;box-shadow:var(--sombra)}
+.seccion{margin-top:1.5rem}
+.seccion > h2{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.seccion > h2 .sub{font-size:.9rem;font-weight:400;color:var(--texto-3)}
+.rejilla{display:grid;gap:1rem}
+.rejilla-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.rejilla-4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+label,.etiqueta{display:block;font-size:.85rem;font-weight:600;color:var(--texto-2);margin-bottom:.3rem}
+select,input[type="number"]{width:100%;font:inherit;color:var(--texto);background:var(--superficie);border:1px solid var(--borde-fuerte);border-radius:var(--radio-s);padding:.55rem .7rem;min-height:44px}
+select:disabled{opacity:.6}
+.ayuda{font-size:.8rem;color:var(--texto-3);margin-top:.3rem}
+.segmentado{display:inline-flex;border:1px solid var(--borde-fuerte);border-radius:var(--radio-s);overflow:hidden;flex-wrap:wrap}
+.segmentado button{font:inherit;font-size:.9rem;border:0;background:var(--superficie);color:var(--texto-2);padding:.45rem .8rem;cursor:pointer;min-height:38px}
+.segmentado button+button{border-left:1px solid var(--borde-fuerte)}
+.segmentado button[aria-pressed="true"]{background:var(--acento);color:var(--acento-texto)}
+.boton{font:inherit;border:1px solid var(--borde-fuerte);background:var(--superficie-2);color:var(--texto);border-radius:var(--radio-s);padding:.5rem .9rem;cursor:pointer;min-height:40px}
+.boton:hover{border-color:var(--acento)}
+.cifra{font-size:clamp(1.8rem,1.3rem + 1.6vw,2.4rem);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.cifra .ud{font-size:.5em;font-weight:600;color:var(--texto-2);margin-left:.2rem}
+.dato-meta{font-size:.82rem;color:var(--texto-3);margin-top:.5rem}
+.dato-meta a{color:var(--texto-3)}
+.cambio{display:inline-block;font-weight:600;font-size:.9rem;margin-top:.4rem}
+.cambio.sube{color:var(--ok)} .cambio.baja{color:var(--mal)}
+.chip{display:inline-block;font-size:.75rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;background:var(--superficie-2);color:var(--texto-2);border:1px solid var(--borde)}
+.chip.alerta{background:var(--aviso-fondo);color:var(--aviso-texto);border-color:var(--aviso-borde)}
+.estimacion{border:2px solid var(--aviso-borde)}
+.estimacion .resultado{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.1rem);font-weight:700}
+.formula{font-family:var(--mono);font-size:.85rem;background:var(--superficie-2);border-radius:6px;padding:.4rem .6rem;display:inline-block;margin-top:.4rem;color:var(--texto-2)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--borde);vertical-align:top}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:var(--texto-3);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.mia td{background:var(--acento-suave);font-weight:600}
+.tabla-scroll{overflow-x:auto}
+details{margin-top:.8rem}
+summary{cursor:pointer;color:var(--acento);font-weight:600}
+.leyenda{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.88rem;color:var(--texto-2);margin:.2rem 0 .6rem}
+.leyenda span{display:inline-flex;align-items:center;gap:.4rem}
+.leyenda i{display:inline-block;width:14px;height:3px;border-radius:2px}
+.grafico{position:relative}
+.grafico svg{display:block;width:100%;height:auto;overflow:visible}
+.grafico .eje text{fill:var(--texto-3);font-size:11px}
+.grafico .rejilla-l{stroke:var(--rejilla);stroke-width:1}
+.grafico .linea{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.grafico .etq-fin{font-size:11px;font-weight:600;fill:var(--texto-2)}
+.grafico .cruz{stroke:var(--texto-3);stroke-width:1;stroke-dasharray:3 3}
+.tooltip{position:absolute;pointer-events:none;background:var(--superficie);border:1px solid var(--borde-fuerte);border-radius:var(--radio-s);box-shadow:var(--sombra);padding:.5rem .65rem;font-size:.82rem;min-width:160px;z-index:3}
+.tooltip[hidden]{display:none}
+.tooltip b{display:block;margin-bottom:.2rem}
+.tooltip .fila{display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.tooltip .fila i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:.35rem;vertical-align:middle}
+.ranking{list-style:none;margin:0;padding:0;columns:2 320px;column-gap:2rem}
+.ranking li{display:grid;grid-template-columns:1.6rem minmax(7rem,9.5rem) 1fr auto;align-items:center;gap:.5rem;padding:.18rem 0;font-size:.86rem;break-inside:avoid}
+.ranking .pos{color:var(--texto-3);text-align:right;font-variant-numeric:tabular-nums}
+.ranking .nom{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ranking .barra{height:10px;border-radius:0 4px 4px 0;background:var(--barra);min-width:2px}
+.ranking li.mia .barra{background:var(--serie-1)}
+.ranking li.mia{font-weight:700}
+.ranking .val{font-variant-numeric:tabular-nums;color:var(--texto-2)}
+.lista-fuentes li{margin-bottom:.6rem}
+.tarjetas-herr{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.tarjeta-herr{display:block;text-decoration:none;color:inherit}
+.tarjeta-herr:hover{border-color:var(--acento)}
+.pronto{opacity:.65}
+@media print{.cabecera,.boton-tema,.pie,.hueco-anuncio{display:none}.tarjeta{box-shadow:none}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.lista-analisis{columns:2 260px;column-gap:2rem;padding-left:1.1rem;margin:.4rem 0 0}
+.lista-analisis li{break-inside:avoid;margin:.2rem 0}
+
+/* Nota de método: discreta, pequeña y en color neutro (sin iconos ni alarmas) */
+.nota-metodo{font-size:.82rem;color:var(--texto-suave,#667);margin:.7rem 0 0;line-height:1.45}
+.nota-metodo a{color:inherit}
+.relacionadas ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))}
+
+/* Calculadora de las páginas de zona */
+.calc-fila{display:flex;flex-wrap:wrap;gap:1rem}
+.calc-campo{display:flex;flex-direction:column;gap:.35rem;flex:1 1 14rem;font-size:.9rem;color:var(--texto-2)}
+.calc-campo input,.calc-campo select{font:inherit;font-size:1rem;padding:.6rem .7rem;border:1px solid var(--borde);border-radius:.5rem;background:var(--superficie);color:var(--texto)}
+.calc-res{margin:1rem 0 .2rem;font-size:1rem}
+.calc-res strong{display:block;font-size:2rem;line-height:1.15;color:var(--texto)}
+
+/* Calculadoras de la fábrica (fabrica/calculadoras/) */
+.calc-error{margin:1rem 0 0;padding:.7rem .9rem;border-radius:var(--radio-s);background:var(--aviso-fondo);border:1px solid var(--aviso-borde);color:var(--aviso-texto);font-size:.95rem}
+.calc-res-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-top:1.2rem}
+.calc-res-grid .cifra{font-size:1.45rem;overflow-wrap:anywhere}
+.calc-res-grid .principal{grid-column:1/-1}
+.calc-res-grid .principal .cifra{font-size:clamp(1.9rem,1.4rem + 2vw,2.6rem)}
+.calc-res-grid>div{padding:.2rem 0}
+.calc-modo{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin:0 0 1rem;padding:0;border:0}
+.calc-modo legend{font-size:.85rem;font-weight:600;color:var(--texto-2);margin-bottom:.4rem;padding:0}
+.calc-modo label{display:inline-flex;align-items:center;gap:.5rem;font-weight:500;color:var(--texto);margin:0;min-height:44px}
+.calc-modo input{width:auto;min-height:0;margin:0}
+.calc-campo.oculto{display:none}
+.grafico text{font-family:inherit}
+.tabla-calc{margin-top:1rem}
+.formula-calc{font-size:1.05rem;line-height:1.7;margin:.2rem 0 .4rem}
+
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a class="marca" href="../../index.html" aria-label="Cifra Útil, inicio">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="11" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg>
+      <span>Cifra Útil</span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="../../vivienda/index.html">Vivienda</a>
+      <a href="../../calculadoras/index.html">Calculadoras</a>
+      <a href="../../index.html#pensiones">Pensiones</a>
+      <a href="../../index.html#impuestos">Impuestos</a>
+      <a href="../../fuentes-y-licencias.html">Fuentes</a>
+    </nav>
+    <button class="boton-tema" type="button" id="boton-tema" aria-label="Cambiar tema claro u oscuro" title="Tema claro / oscuro">
+      <svg class="ico-sol" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+      <svg class="ico-luna" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- HUECO DE ANUNCIO (cabecera). Desactivado: se activa en web/plantilla/config.json -->
+<aside class="hueco-anuncio" data-hueco="cabecera" data-activo="false" hidden aria-hidden="true"></aside>
+
+<main id="contenido" class="contenedor">
+<div class="cabeza-pagina">
+  <div class="migas"><a href="../../index.html">Inicio</a> › <a href="../../calculadoras/index.html">Calculadoras</a> › Sueldo necesario para un coche</div>
+  <h1>¿Cuánto tienes que ganar al mes para comprarte este coche?</h1>
+  <p class="entradilla">Mete el precio, la financiación y tus gastos mensuales, elige qué parte de tus ingresos quieres dedicar al coche y descubre el sueldo necesario.</p>
+  <div class="aviso" role="note">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg>
+    <div><strong>Referencia orientativa: el porcentaje de tus ingresos lo eliges tú.</strong>
+      <p>Esta calculadora no recomienda ningún porcentaje: te enseña qué sueldo hace falta (o qué coche puedes pagar) con el reparto que tú decidas. La cuota real depende de la oferta de financiación de cada entidad, y los gastos mensuales son los que escribes tú.</p></div>
+  </div>
+</div>
+
+<section class="seccion" aria-labelledby="t-calc">
+  <h2 id="t-calc">Calcula el sueldo que necesitas para tu coche</h2>
+  <div class="tarjeta calc">
+    <fieldset class="calc-modo"><legend>¿Qué quieres saber?</legend>
+      <label for="c-modo-directo"><input type="radio" name="c-modo" id="c-modo-directo" value="directo" checked> Cuánto tengo que ganar para este coche</label>
+      <label for="c-modo-inverso"><input type="radio" name="c-modo" id="c-modo-inverso" value="inverso"> Qué coche puedo pagar con mi sueldo</label>
+    </fieldset>
+    <div class="calc-fila">
+      <label class="calc-campo" id="f-precio" for="c-precio"><span>Precio del coche (€)</span><input id="c-precio" type="number" inputmode="decimal" min="1" step="any"></label>
+      <label class="calc-campo oculto" id="f-sueldo" for="c-sueldo"><span>Tu sueldo neto mensual (€)</span><input id="c-sueldo" type="number" inputmode="decimal" min="1" step="any"></label>
+      <label class="calc-campo" for="c-pct_ingresos"><span>Porcentaje de tus ingresos que quieres dedicar al coche (%)</span><input id="c-pct_ingresos" type="number" inputmode="decimal" min="1" max="100" step="any"></label>
+      <label class="calc-campo" for="c-entrada"><span>Entrada que pones (€)</span><input id="c-entrada" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
+      <label class="calc-campo" for="c-anios"><span>Plazo del préstamo (años)</span><input id="c-anios" type="number" inputmode="numeric" min="1" max="20" step="1"></label>
+      <label class="calc-campo" for="c-tin"><span>TIN, tipo de interés nominal anual (%)</span><input id="c-tin" type="number" inputmode="decimal" min="0" max="100" step="any"></label>
+    </div>
+    <h3 class="peq" style="margin-top:1rem">Gastos mensuales (los escribes tú; 0 si no los cuentas)</h3>
+    <div class="calc-fila">
+      <label class="calc-campo" for="c-seguro"><span>Seguro (€/mes)</span><input id="c-seguro" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
+      <label class="calc-campo" for="c-combustible"><span>Combustible o carga (€/mes)</span><input id="c-combustible" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
+      <label class="calc-campo" for="c-mantenimiento"><span>Mantenimiento (€/mes)</span><input id="c-mantenimiento" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
+    </div>
+    <p class="calc-error" id="c-error" role="alert" style="display:none"></p>
+    <div class="calc-res-grid" id="c-res" aria-live="polite">
+      <div class="principal"><div class="etiqueta" id="r-etq">Sueldo neto mensual necesario</div><div class="cifra num" id="r-principal">—</div></div>
+      <div id="b-prestamo"><div class="etiqueta" id="r-etq1">Importe del préstamo</div><div class="cifra num" id="r-1">—</div></div>
+      <div><div class="etiqueta" id="r-etq2">Cuota mensual</div><div class="cifra num" id="r-2">—</div></div>
+      <div><div class="etiqueta">Gastos mensuales</div><div class="cifra num" id="r-3">—</div></div>
+      <div><div class="etiqueta" id="r-etq4">Coste mensual total</div><div class="cifra num" id="r-4">—</div></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="seccion" aria-labelledby="t-metodo">
+  <h2 id="t-metodo">Cómo se calcula</h2>
+  <div class="tarjeta">
+    <p class="formula-calc">cuota = C · i / (1 − (1 + i)<sup>−n</sup>); coste mensual = cuota + seguro + combustible + mantenimiento; sueldo neto necesario = coste mensual / porcentaje de ingresos. En el modo inverso: cuota máxima = sueldo × porcentaje − gastos, y precio máximo = cuota máxima × (1 − (1 + i)<sup>−n</sup>) / i + entrada.</p>
+    <p class="nota-metodo">Préstamo calculado con el sistema de amortización francés descrito por el Banco de España. Los gastos de seguro, combustible y mantenimiento son los que introduces tú; no se usa ningún valor por defecto. Tu caso concreto puede variar. <a href="../../como-calculamos.html">Cómo calculamos</a></p>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="t-texto">
+  <h2 id="t-texto">Cuánto cuesta de verdad tener un coche cada mes</h2>
+  <div class="tarjeta texto-redactado">
+<p>Comprar un coche no es solo pagar su precio: cada mes hay que sumar la cuota del préstamo, el seguro, el combustible y el mantenimiento. Esta calculadora junta todo ese coste mensual y lo compara con tus ingresos. Una particularidad: no te dice qué porcentaje de tu sueldo es razonable dedicar al coche, porque no existe una cifra oficial que valga para todos. Lo eliges tú.</p>
+<h3>Dos formas de usarla</h3>
+<p>En el modo directo escribes el precio del coche, la entrada, el plazo y el TIN del préstamo, tus gastos mensuales y el porcentaje de ingresos que quieres destinar. La calculadora halla la cuota con el sistema francés que describe el Banco de España, le suma los gastos y divide el coste mensual total entre el porcentaje para obtener el sueldo neto mensual necesario. En el modo inverso partes de tu sueldo: multiplicado por el porcentaje te da el presupuesto mensual, se restan los gastos y lo que queda es la cuota máxima, de la que sale el préstamo máximo y, sumando la entrada, el precio máximo del coche.</p>
+<h3>Un ejemplo resuelto</h3>
+<p>Un coche de 18.000 € con 3.000 € de entrada deja un préstamo de 15.000 €. A 5 años y con un TIN del 7 %, la cuota es de 297,02 € al mes. Si el seguro cuesta 60 €, el combustible 90 € y el mantenimiento 40 €, los gastos suman 190 € y el coste mensual total es de 487,02 €. Si eliges dedicar el 15 % de tus ingresos al coche, el sueldo neto necesario es de 3.246,79 € al mes.</p>
+<p>Ahora el camino inverso: con un sueldo de 2.000 €, un 15 % de presupuesto, 2.000 € de entrada, 5 años, un TIN del 6 % y gastos de 160 €, la cuota máxima es de 140 €, el préstamo máximo de 7.241,58 € y el precio máximo del coche, de 9.241,58 €.</p>
+<h3>Cosas que el cálculo no sabe</h3>
+<ul><li>Los gastos son los que tú escribes; la calculadora no usa valores por defecto. Si no los cuentas, ponlos a cero, pero el coste real será mayor.</li><li>No incluye impuestos de matriculación o circulación, aparcamiento ni averías imprevistas.</li><li>La depreciación del coche, es decir, lo que pierde de valor cada año, tampoco entra en el cálculo.</li><li>La cuota real depende de la oferta de financiación de cada entidad.</li></ul>
+<p>Si el resultado te parece alto, prueba con otro plazo, más entrada o un coche más barato y compara.</p>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="t-fuentes">
+  <h2 id="t-fuentes">Fuentes</h2>
+  <div class="tarjeta"><ul class="lista-fuentes">
+<li><strong>Banco de España, Portal del Cliente Bancario: simulador de préstamo (sistema francés)</strong>. <a href="https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html" rel="noopener noreferrer">Enlace a la fuente</a> (fuente oficial). Fórmula comprobada con 7 casos de prueba el 15/12/2026.</li>
+  </ul>
+  <p class="ayuda">Cálculo comprobado automáticamente con casos de prueba resueltos de forma independiente. Texto redactado con ayuda de IA y revisado por el control de calidad automático (fuente, fórmula, cifras y originalidad).</p></div>
+</section>
+
+</main>
+
+<!-- HUECO DE ANUNCIO (pie). Desactivado. -->
+<aside class="hueco-anuncio" data-hueco="pie" data-activo="false" hidden aria-hidden="true"></aside>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p><strong>Cifra Útil</strong> · Herramientas con datos oficiales sobre vivienda, pensiones e impuestos.</p>
+    <p>Origen de los datos: Ministerio de Vivienda y Agenda Urbana · Elaboración propia con datos extraídos del sitio web del INE: www.ine.es.</p>
+    <p>Esta web no está vinculada a ningún organismo público ni cuenta con su patrocinio o aprobación. Sin cookies, sin analítica y sin peticiones a otros servidores: todos los cálculos se hacen en tu navegador.</p>
+    <p class="pie__meta">Datos actualizados por la fuente: 15/12/2026 · Página generada: 15/12/2026 · <a href="../../como-calculamos.html">Cómo calculamos</a> · <a href="../../fuentes-y-licencias.html">Fuentes y licencias</a> · <a href="../../aviso-legal.html">Aviso legal</a> · <a href="../../privacidad.html">Privacidad</a></p>
+  </div>
+</footer>
+
+<!-- BANNER DE COOKIES. Desactivado: el sitio no usa cookies. Solo se mostraría si se activa en config.json. -->
+<div class="banner-cookies" id="banner-cookies" data-activo="false" role="dialog" aria-label="Aviso de cookies" hidden>
+  <p>Este sitio no utiliza cookies propias ni de terceros.</p>
+  <button type="button" data-cerrar-banner>Entendido</button>
+</div>
+
+<script>
+/* JS común a todas las páginas. Sin red, sin cookies. */
+(function () {
+  var raiz = document.documentElement;
+  var boton = document.getElementById('boton-tema');
+  function temaEfectivo() {
+    if (raiz.dataset.theme) return raiz.dataset.theme;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  if (boton) {
+    boton.addEventListener('click', function () {
+      var nuevo = temaEfectivo() === 'dark' ? 'light' : 'dark';
+      raiz.dataset.theme = nuevo;
+      try { localStorage.setItem('tema', nuevo); } catch (e) { /* modo privado: sin persistencia */ }
+      document.dispatchEvent(new CustomEvent('tema-cambiado'));
+    });
+  }
+  // Huecos de anuncio y banner de cookies: solo se muestran si la plantilla los activa.
+  document.querySelectorAll('.hueco-anuncio').forEach(function (h) {
+    if (h.dataset.activo === 'true') { h.hidden = false; h.removeAttribute('aria-hidden'); }
+  });
+  var banner = document.getElementById('banner-cookies');
+  if (banner && banner.dataset.activo === 'true') {
+    banner.hidden = false;
+    banner.querySelector('[data-cerrar-banner]').addEventListener('click', function () { banner.hidden = true; });
+  }
+})();
+
+</script>
+<script id="calc-puro">
+/* Cálculo puro (sin DOM). Misma lógica que fabrica/formulas/coche_sueldo_necesario.py */
+function num(x){return (x===''||x===null||x===undefined)?NaN:Number(x);}
+function cuotaDe(p,tin,anios){var n=Math.round(anios*12),i=tin/100/12;if(p===0)return 0;return i===0?p/n:p*i/(1-Math.pow(1+i,-n));}
+function prestamoDe(c,tin,anios){var n=Math.round(anios*12),i=tin/100/12;return i===0?c*n:c*(1-Math.pow(1+i,-n))/i;}
+function detalle(e){
+  var modo=e.modo,ent=num(e.entrada),anios=num(e.anios),tin=num(e.tin),seg=num(e.seguro),com=num(e.combustible),man=num(e.mantenimiento),pct=num(e.pct_ingresos);
+  if(modo!=='directo'&&modo!=='inverso')return {error:'Elige un modo de cálculo.'};
+  if(!(pct>0&&pct<=100))return {error:'Elige el porcentaje de tus ingresos que quieres dedicar al coche (entre 1 y 100).'};
+  if(!(ent>=0))return {error:'Escribe la entrada que pones (0 si no pones nada).'};
+  if(!(anios>=1&&anios<=20))return {error:'Los años del préstamo deben estar entre 1 y 20.'};
+  if(!(tin>=0&&tin<=100))return {error:'El TIN debe estar entre 0 y 100 %.'};
+  if(!(seg>=0&&com>=0&&man>=0))return {error:'Los gastos mensuales no pueden ser negativos (pon 0 si no los quieres contar).'};
+  var gastos=seg+com+man;
+  if(modo==='directo'){
+    var precio=num(e.precio);
+    if(!(precio>0))return {error:'Escribe el precio del coche (mayor que 0).'};
+    if(ent>precio)return {error:'La entrada no puede superar el precio del coche.'};
+    var prestamo=precio-ent,cuota=cuotaDe(prestamo,tin,anios),coste=cuota+gastos;
+    return {prestamo:prestamo,cuota:cuota,gastos:gastos,coste_mensual:coste,sueldo_necesario:coste/(pct/100)};
+  }
+  var sueldo=num(e.sueldo);
+  if(!(sueldo>0))return {error:'Escribe tu sueldo neto mensual (mayor que 0).'};
+  var presupuesto=sueldo*pct/100,cmax=Math.max(0,presupuesto-gastos),pmax=prestamoDe(cmax,tin,anios);
+  return {presupuesto_mensual:presupuesto,gastos:gastos,cuota_maxima:cmax,prestamo_maximo:pmax,precio_maximo:pmax+ent};
+}
+function calcular(e){var d=detalle(e);return d.error?null:(e.modo==='directo'?d.sueldo_necesario:d.precio_maximo);}
+
+</script>
+<script id="calc-ui">
+/* Ayudas de interfaz comunes a las calculadoras (sin red, sin cookies). */
+function $(id){return document.getElementById(id);}
+function fmt(x,d){return Number(x).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function eur(x,d){return fmt(x,d===undefined?2:d)+' €';}
+function leerCampos(prefijo,ids){var e={};ids.forEach(function(k){var el=$(prefijo+k);if(el)e[k]=el.value;});return e;}
+function escuchar(prefijo,ids,fn){ids.forEach(function(k){var el=$(prefijo+k);if(el){el.addEventListener('input',fn);el.addEventListener('change',fn);}});}
+function mostrarError(msg){var er=$('c-error'),rs=$('c-res');if(msg){er.textContent=msg;er.style.display='';rs.style.display='none';}else{er.style.display='none';rs.style.display='';}}
+function escapar(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+(function(){
+  var ids=['precio','sueldo','pct_ingresos','entrada','anios','tin','seguro','combustible','mantenimiento'];
+  function modo(){return $('c-modo-inverso').checked?'inverso':'directo';}
+  function leer(){var e=leerCampos('c-',ids);e.modo=modo();return e;}
+  function pintar(){
+    var m=modo();
+    $('f-precio').className='calc-campo'+(m==='directo'?'':' oculto');
+    $('f-sueldo').className='calc-campo'+(m==='inverso'?'':' oculto');
+    var d=detalle(leer());
+    if(d.error){mostrarError(d.error);return;}
+    mostrarError('');
+    if(m==='directo'){
+      $('r-etq').textContent='Sueldo neto mensual necesario';$('r-principal').textContent=eur(d.sueldo_necesario,2);
+      $('r-etq1').textContent='Importe del préstamo';$('r-1').textContent=eur(d.prestamo,2);
+      $('r-etq2').textContent='Cuota mensual';$('r-2').textContent=eur(d.cuota,2);
+      $('r-3').textContent=eur(d.gastos,2);
+      $('r-etq4').textContent='Coste mensual total';$('r-4').textContent=eur(d.coste_mensual,2);
+    }else{
+      $('r-etq').textContent='Precio máximo del coche';$('r-principal').textContent=eur(d.precio_maximo,2);
+      $('r-etq1').textContent='Presupuesto mensual (sueldo × porcentaje)';$('r-1').textContent=eur(d.presupuesto_mensual,2);
+      $('r-etq2').textContent='Cuota máxima del préstamo';$('r-2').textContent=eur(d.cuota_maxima,2);
+      $('r-3').textContent=eur(d.gastos,2);
+      $('r-etq4').textContent='Préstamo máximo';$('r-4').textContent=eur(d.prestamo_maximo,2);
+    }
+  }
+  escuchar('c-',ids,pintar);
+  ['c-modo-directo','c-modo-inverso'].forEach(function(i){$(i).addEventListener('change',pintar);});
+  pintar();
+})();
+
+</script>
+</body>
+</html>

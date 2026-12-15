@@ -93,11 +93,18 @@ def ficha_paquete(esp, p, d, dec):
     datos = leer_json(d / "datos.json")
     f = datos["ficha"]
     html = (d / "index.html").read_bytes()
+    if datos.get("calculadora"):  # calculadora: la fuente es la de su fórmula (y los ficheros oficiales, si usa datos)
+        cal = datos["calculadora"]
+        periodo = datos.get("periodo_datos") or "no_aplica"
+        fuentes = sorted({cal["url_fuente"]} | {fu["url"] for fu in datos.get("fuentes_datos") or []})
+    else:
+        periodo = f["periodo"]
+        fuentes = sorted({f[k]["url"] for k in f if k.startswith("fuente_") and isinstance(f[k], dict)})
     return {
         "pieza": p["id"], "tema": p["tema"], "categoria": p["categoria"], "slug": p["slug"], "titulo": p["titulo"],
         "ruta_publicacion": f"sitio/{p['categoria']}/{p['slug']}/index.html",
-        "periodo_datos": f["periodo"],
-        "fuentes": sorted({f[k]["url"] for k in f if k.startswith("fuente_") and isinstance(f[k], dict)}),
+        "periodo_datos": periodo,
+        "fuentes": fuentes,
         "redaccion": leer_json(d / "redaccion_meta.json"),
         "calidad": leer_json(d / "calidad.json"),
         "sha256": hashlib.sha256(html).hexdigest(),

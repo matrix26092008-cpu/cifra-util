@@ -1,0 +1,24 @@
+<section class="seccion" aria-labelledby="t-calc">
+  <h2 id="t-calc">Simula tu inversión</h2>
+  <div class="tarjeta calc">
+    <div class="calc-fila">
+      <label class="calc-campo" for="c-capital_inicial"><span>Capital inicial (€)</span><input id="c-capital_inicial" type="number" inputmode="decimal" min="0" step="any" value="10000"></label>
+      <label class="calc-campo" for="c-aportacion_mensual"><span>Aportación mensual (€)</span><input id="c-aportacion_mensual" type="number" inputmode="decimal" min="0" step="any" value="200"></label>
+      <label class="calc-campo" for="c-rentabilidad"><span>Rentabilidad anual supuesta (%)</span><input id="c-rentabilidad" type="number" inputmode="decimal" min="-50" max="100" step="any" value="5"></label>
+      <label class="calc-campo" for="c-anios"><span>Años</span><input id="c-anios" type="number" inputmode="numeric" min="1" max="80" step="1" value="10"></label>
+    </div>
+    <p class="ayuda">Los valores iniciales son un ejemplo: cámbialos por los tuyos. La rentabilidad es una suposición tuya, no un dato.</p>
+    <p class="calc-error" id="c-error" role="alert" style="display:none"></p>
+    <div id="c-res" aria-live="polite">
+      <div class="calc-res-grid">
+        <div class="principal"><div class="etiqueta">Capital final</div><div class="cifra num" id="r-final">—</div></div>
+        <div><div class="etiqueta">Total aportado (capital inicial + aportaciones)</div><div class="cifra num" id="r-aportado">—</div></div>
+        <div><div class="etiqueta">Intereses generados</div><div class="cifra num" id="r-intereses">—</div></div>
+      </div>
+      <h3 class="peq" style="margin-top:1.4rem">Evolución año a año</h3>
+      <div class="leyenda"><span><i style="background:var(--serie-1)"></i>Capital acumulado</span><span><i style="background:var(--serie-2)"></i>Total aportado</span></div>
+      <div class="grafico" id="r-grafico"></div>
+      <details class="tabla-calc"><summary>Ver la tabla por año</summary><div class="tabla-scroll"><table><thead><tr><th>Año</th><th class="n">Total aportado</th><th class="n">Capital acumulado</th><th class="n">Intereses</th></tr></thead><tbody id="r-tabla"></tbody></table></div></details>
+    </div>
+  </div>
+</section>

@@ -62,7 +62,14 @@ def main() -> int:
         fallos += c_terminos(total, CFG)
         if len(meta.get("titulo", "")) > 70:
             fallos.append(f"título de {len(meta['titulo'])} caracteres (máx. 70)")
-        if len(meta.get("descripcion", "")) > 155:
+        if meta.get("titulo_seo"):  # calculadora: <title> de 50 a 60 y descripción de 140 a 160 caracteres
+            if not 50 <= len(meta["titulo_seo"]) <= 60:
+                fallos.append(f"titulo_seo de {len(meta['titulo_seo'])} caracteres (entre 50 y 60)")
+            if not 140 <= len(meta.get("descripcion", "")) <= 160:
+                fallos.append(f"descripción de {len(meta.get('descripcion', ''))} caracteres (entre 140 y 160)")
+            if len(meta.get("h1", "")) > 70:
+                fallos.append(f"h1 de {len(meta['h1'])} caracteres (máx. 70)")
+        elif len(meta.get("descripcion", "")) > 155:
             fallos.append(f"descripción de {len(meta['descripcion'])} caracteres (máx. 155)")
         s = shingles(texto, CFG["tamano_shingle"])
         peor = max(((similitud(s, shingles(t, CFG["tamano_shingle"])), n) for n, t in todos.items() if n != ruta.stem),

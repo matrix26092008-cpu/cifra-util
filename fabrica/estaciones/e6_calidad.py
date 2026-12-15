@@ -26,6 +26,8 @@ Comprobaciones (las 7 primeras son las que el panel enseña en la lista del robo
   9. html_seguro      Sin recursos externos, sin cookies; anuncios y banner desactivados.
  10. formula          Pensiones/impuestos: fórmula registrada en formulas_verificadas.json con
                       URL del BOE/AEAT, artículo, vigencia en curso y casos de prueba que pasan.
+ 12. calculadoras     (categoría «calculadoras», ver fabrica/CALCULADORAS.md) formula_calc, js_calc, nota_metodo y las
+                      comprobaciones anteriores adaptadas: TODO fallo es ROJO. Casos de prueba en Python y en el JS de la página.
  11. seo              <html lang="es">, <title>, título ≤ máx., meta description dentro de límites, un solo <h1>.
 """
 import datetime as dt
@@ -39,6 +41,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
+import calculadoras as calc  # noqa: E402
 from catalogo import catalogo  # noqa: E402
 from fabrica_comun import (FABRICA, RAIZ, activas, ahora, arrancar, escribir_json, hoy, leer_json,  # noqa: E402
                            normaliza, numeros_en_texto, rechazar)
@@ -248,6 +251,67 @@ def c_formula(tema):
     return fallos
 
 
+# ------------------------------------------------------------------ calculadoras
+def _rojo(fallos):
+    """Los fallos de una calculadora son siempre ROJOS (nada de ámbar): una calculadora que calcula mal no se arregla con un OK."""
+    return [m if m.startswith("ROJO:") else "ROJO: " + m for m in fallos]
+
+
+def c_formula_calc(f, fid):
+    """La fórmula está registrada con fuente + URL y sus ≥5 casos de prueba dan el esperado (tolerancia 0,01) en el módulo Python."""
+    fallos = calc.validar_registro(f, fid)
+    if not fallos:
+        fallos = calc.probar_python(f)
+    return _rojo(fallos)
+
+
+def c_js_calc(html, f):
+    """Los mismos casos de prueba, ejecutados con node sobre el JavaScript de la PÁGINA, dan el esperado y lo mismo que Python."""
+    return _rojo(calc.probar_js(html, f))
+
+
+def c_fuente_calc(html, f, datos):
+    fallos = []
+    urls = [f["url_fuente"]] + [fu[c] for fu in datos.get("fuentes_datos") or [] for c in ("url", "url_pagina")]
+    for u in urls:
+        if u not in html and escape(u) not in html:
+            fallos.append(f"la página no enlaza la fuente {u}")
+    if f["tipo_fuente"] == "publicacion_cientifica" and "no organismo oficial" not in html:
+        fallos.append("la fuente es una publicación científica y la página no lo dice (no es un organismo oficial)")
+    return _rojo(fallos)
+
+
+def c_fecha_calc(html, f, datos):
+    fallos = []
+    a, m, d = f["verificado_el"].split("-")
+    if f"{d}/{m}/{a}" not in html:
+        fallos.append("falta la fecha en que se comprobó la fórmula")
+    for fu in datos.get("fuentes_datos") or []:
+        a, m, d = fu["ultima_actualizacion_fuente"][:10].split("-")
+        if f"{d}/{m}/{a}" not in html:
+            fallos.append(f"falta la fecha de actualización de {fu['id']}")
+    p = datos.get("periodo_datos")
+    if p and f"{p[-1]}.º trimestre de {p[:4]}" not in html:
+        fallos.append("no se indica el trimestre de los datos")
+    return _rojo(fallos)
+
+
+def c_nota_metodo(html, cfg, f):
+    """Nota de método visible y avisos orientativos propios de la calculadora."""
+    fallos = []
+    m = re.search(r'<p class="nota-metodo">(.*?)</p>', html, re.S)
+    if not m:
+        fallos.append("falta la nota de método")
+    elif cfg["aviso_obligatorio"] not in m.group(1):
+        fallos.append(f"la nota de método no incluye «{cfg['aviso_obligatorio']}»")
+    if 'class="aviso"' not in html:
+        fallos.append("falta el aviso orientativo")
+    for a in f.get("avisos_obligatorios") or []:
+        if a not in html:
+            fallos.append(f"falta el aviso «{a}»")
+    return _rojo(fallos)
+
+
 def ejecutar_tests():
     py = sys.executable
     import os
@@ -282,7 +346,8 @@ def textos_existentes(esp, excluir_slug):
 LISTA_ROBOT = [("fuente_oficial", "Fuente oficial"), ("fecha_vigencia", "Fecha de vigencia"),
                ("cifras", "Cifras iguales a las oficiales"), ("texto_unico", "Texto único"),
                ("sin_duplicados", "Sin duplicados"), ("aviso", "Aviso orientativo"), ("seo", "Metadatos SEO")]
-EXTRAS = {"tests": "Tests del proyecto", "formula": "Fórmula BOE/AEAT", "longitud": "Longitud del texto",
+EXTRAS = {"formula_calc": "Fórmula y casos de prueba", "js_calc": "Cálculo de la página (JS)", "nota_metodo": "Nota de método y avisos",
+          "tests": "Tests del proyecto", "formula": "Fórmula BOE/AEAT", "longitud": "Longitud del texto",
           "terminos": "Términos prohibidos", "html_seguro": "HTML seguro", "construccion": "Construcción",
           "error_script": "Error de un script"}
 
@@ -332,6 +397,7 @@ def revisar_pieza(esp, p, d, t, cfg, rcfg, fallos_tests, extra_textos=None) -> d
     informe = {"pieza": p["id"], "fecha": hoy(), "revisado": ahora(), "comprobaciones": {}}
     if t["categoria"] in ("pensiones", "impuestos"):
         informe["comprobaciones"]["formula"] = _seguro(c_formula, t)
+    es_calc = t["categoria"] == "calculadoras"
     html_p = d / "index.html"
     if not html_p.exists():
         informe["comprobaciones"]["construccion"] = ["no hay página construida"]
@@ -363,15 +429,30 @@ def revisar_pieza(esp, p, d, t, cfg, rcfg, fallos_tests, extra_textos=None) -> d
                     dup.append(f"el tema ya está producido en la pieza {r['id']}")
                 elif r.get("titulo") and normaliza(r["titulo"]) == normaliza(meta.get("h1") or meta.get("titulo", "")):
                     dup.append(f"título idéntico al de la pieza {r['id']}")
+            if es_calc:
+                f = calc.formula(t.get("formula"))
+                informe["comprobaciones"]["formula_calc"] = _seguro(c_formula_calc, f, t.get("formula") or "?")
+                if f:
+                    informe["comprobaciones"]["js_calc"] = _seguro(c_js_calc, html, f)
+                    informe["comprobaciones"]["nota_metodo"] = _seguro(c_nota_metodo, html, cfg, f)
+                fuente_ok = _seguro(c_fuente_calc, html, f, datos) if f else ["ROJO: sin fórmula registrada"]
+                fecha_ok = _seguro(c_fecha_calc, html, f, datos) if f else ["ROJO: sin fórmula registrada"]
+                aviso_ok = _seguro(c_aviso, html, cfg)
+                tests_ok = _rojo(fallos_tests)
+            else:
+                fuente_ok = _seguro(c_fuente_oficial, html, datos, rcfg)
+                fecha_ok = _seguro(c_fecha_vigencia, html, datos, esp.config["datos"]["max_dias_desde_descarga"])
+                aviso_ok = _seguro(c_aviso, html, cfg)
+                tests_ok = fallos_tests
             informe["comprobaciones"].update({
-                "fuente_oficial": _seguro(c_fuente_oficial, html, datos, rcfg),
-                "fecha_vigencia": _seguro(c_fecha_vigencia, html, datos, esp.config["datos"]["max_dias_desde_descarga"]),
+                "fuente_oficial": fuente_ok,
+                "fecha_vigencia": fecha_ok,
                 "cifras": _seguro(c_cifras, texto_total, datos["cifras_citables"], cfg),
                 "texto_unico": unico,
                 "sin_duplicados": dup,
-                "aviso": _seguro(c_aviso, html, cfg),
+                "aviso": aviso_ok,
                 "seo": _seguro(c_seo, html, meta, rcfg),
-                "tests": fallos_tests,
+                "tests": tests_ok,
                 "longitud": _seguro(c_longitud, texto, cfg),
                 "terminos": _seguro(c_terminos, texto_total, cfg),
                 "html_seguro": _seguro(c_html_seguro, html),

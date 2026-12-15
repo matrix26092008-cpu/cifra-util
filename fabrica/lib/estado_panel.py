@@ -90,7 +90,14 @@ def ficha_pieza(esp, p: dict, d: Path) -> dict:
     cal = leer_json(d / "calidad.json", None)
     brief = leer_json(d / "brief.json", None) or {}
     fuente = url = vigencia = ""
-    if datos:
+    if datos and datos.get("calculadora"):  # calculadora: fuente de su fórmula (no hay ficha de zona)
+        c = datos["calculadora"]
+        fuente = f"{c['fuente']} ({'fuente oficial' if c['tipo_fuente'] == 'oficial' else 'publicación científica, no organismo oficial'})"
+        url = c["url_fuente"]
+        vigencia = f"Fórmula comprobada con {len(c['casos_prueba'])} casos de prueba el {fecha_es(c['verificado_el'])}"
+        if datos.get("periodo_datos"):
+            vigencia += f" · datos del {periodo_txt(datos['periodo_datos'])}"
+    elif datos:
         f = datos["ficha"]
         textos = []
         for k in ("fuente_vt", "fuente_suelo_total", "fuente_suelo_tramo", "fuente_transacciones", "fuente_poblacion"):

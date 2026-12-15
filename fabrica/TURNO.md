@@ -33,6 +33,9 @@ archivo. No depende de que el ordenador del titular esté encendido. **Un turno 
    `.venv/bin/python fabrica/revisar_texto.py --encargos fabrica/encargos fabrica/redaccion/<slug>.md`
    hasta que den OK, y después `.venv/bin/python fabrica/ejecutar.py --continuar`.
    Máximo 40 textos por turno; los demás quedan para el siguiente.
+   Las calculadoras (categoría «calculadoras») tienen su propio encargo (300–500 palabras, cabecera con `h1`, `titulo_seo` de 50–60
+   y `descripcion` de 140–160). Para añadir una nueva (solo si el titular lo pide por una orden) sigue `fabrica/CALCULADORAS.md`;
+   pensiones, IRPF e impuestos NO se añaden por esa vía.
 5. Publicar: `.venv/bin/python scripts/publicar.py` (sale solo lo que el titular ya aprobó; hace commit y push;
    Cloudflare lo despliega). Si no hay nada aprobado, no sale nada nuevo: es lo normal.
 6. Guardar el estado de la fábrica: `git add fabrica/registro.json fabrica/redaccion fabrica/cola_devuelta.json

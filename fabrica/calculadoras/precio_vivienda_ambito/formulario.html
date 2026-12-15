@@ -1,0 +1,23 @@
+<section class="seccion" aria-labelledby="t-calc">
+  <h2 id="t-calc">Estima el precio de una vivienda</h2>
+  <div class="tarjeta calc">
+    <div class="calc-fila">
+      <label class="calc-campo" for="c-ccaa"><span>Comunidad autónoma</span><select id="c-ccaa"></select></label>
+      <label class="calc-campo" for="c-provincia"><span>Provincia</span><select id="c-provincia"></select></label>
+      <label class="calc-campo" for="c-municipio"><span>Municipio (opcional)</span><select id="c-municipio"></select></label>
+    </div>
+    <div class="calc-fila" style="margin-top:1rem">
+      <label class="calc-campo" for="c-m2"><span>Superficie construida (m²)</span><input id="c-m2" type="number" inputmode="decimal" min="1" max="100000" step="any" value="80"></label>
+      <label class="calc-campo" for="c-antiguedad"><span>Antigüedad de la vivienda</span><select id="c-antiguedad"><option value="total">Cualquiera (valor medio)</option><option value="hasta5">Hasta 5 años</option><option value="mas5">Más de 5 años</option></select></label>
+    </div>
+    <p class="ayuda">Solo hay dato municipal para municipios de más de 25.000 habitantes y solo hay dato por antigüedad para provincias y comunidades. Si no hay dato en el ámbito elegido, se usa el siguiente más amplio y se indica.</p>
+    <p class="calc-error" id="c-error" role="alert" style="display:none"></p>
+    <div class="calc-res-grid" id="c-res" aria-live="polite">
+      <div class="principal"><div class="etiqueta">Precio estimado</div><div class="cifra num" id="r-precio">—</div></div>
+      <div><div class="etiqueta">Valor usado (€/m²)</div><div class="cifra num" id="r-valor">—</div></div>
+      <div><div class="etiqueta">Ámbito usado</div><div class="cifra num" id="r-ambito" style="font-size:1.15rem">—</div></div>
+      <div><div class="etiqueta">Trimestre de los datos</div><div class="cifra num" id="r-periodo" style="font-size:1.15rem">—</div></div>
+    </div>
+    <p class="dato-meta" id="r-aviso" style="display:none"></p>
+  </div>
+</section>

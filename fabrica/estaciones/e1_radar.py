@@ -12,6 +12,8 @@ Las filas con números inválidos se descartan y se anotan (no detienen la estac
 Si no hay ninguna fila y config «sin_demanda» = «poblacion», ordena los municipios por población
 (padrón del INE, dato oficial) en vez de por demanda.
 
+Las calculadoras (catálogo manual) entran siempre como candidatas en el espacio real.
+
 Salida: trabajo/<lote>/radar.json
 """
 import csv
@@ -20,7 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
 from catalogo import asignar_tema, catalogo  # noqa: E402
-from fabrica_comun import RAIZ, arrancar, escribir_json  # noqa: E402
+from fabrica_comun import FABRICA, RAIZ, arrancar, escribir_json, leer_json  # noqa: E402
 
 
 def numero(x):
@@ -98,6 +100,15 @@ def main():
                 # Las provincias van detrás de los municipios (sin población propia en el catálogo)
                 por_tema[t["id"]] = {"tema": t["id"], "categoria": "vivienda", "puntuacion": 1.0,
                                      "consultas": [], "criterio": criterio}
+    # Calculadoras: temas declarados a mano por el titular (temas_manuales.json). Siempre son candidatas; la demanda
+    # de búsquedas, si la hay, sube su puntuación. Sin fórmula verificada el selector las bloquea (no gastan cupo).
+    # (En el espacio real van siempre; un espacio de prueba o demo solo si su propio config.json lo pide.)
+    real = esp.base.resolve() == FABRICA.resolve()
+    siempre = (leer_json(esp.base / "config.json", {}) or {}).get("calculadoras", {}).get("siempre_candidatas", real)
+    for t in temas.values():
+        if siempre and t["categoria"] == "calculadoras" and t["id"] not in por_tema:
+            por_tema[t["id"]] = {"tema": t["id"], "categoria": "calculadoras", "consultas": [], "criterio": "calculadora_declarada",
+                                 "puntuacion": 1e12 if criterio == "poblacion_padron_ine" else 0.5}
     # Multiplicar lo que funciona: los temas de un tipo GANADOR (lib/rendimiento.py) suben de prioridad
     fac = {}
     try:

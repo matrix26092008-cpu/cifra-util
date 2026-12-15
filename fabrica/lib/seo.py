@@ -115,7 +115,8 @@ def descripcion_seo(ficha: dict, s: dict) -> str:
     return _elige(cands, s["min_descripcion"], s["max_descripcion"], s["max_descripcion"] - 5)
 
 
-def cabecera(url: str, titulo: str, descripcion: str, migas: list[tuple[str, str]], tipo: str = "articulo") -> str:
+def cabecera(url: str, titulo: str, descripcion: str, migas: list[tuple[str, str]], tipo: str = "articulo",
+             app_categoria: str = "FinanceApplication") -> str:
     """<link rel=canonical>, Open Graph y JSON-LD (BreadcrumbList; WebApplication solo si tipo == «herramienta»)."""
     e = html.escape
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -123,7 +124,7 @@ def cabecera(url: str, titulo: str, descripcion: str, migas: list[tuple[str, str
                                for i, (nombre, u) in enumerate(migas, 1)]}]
     if tipo == "herramienta":
         ld.append({"@context": "https://schema.org", "@type": "WebApplication", "name": titulo, "url": url,
-                   "description": descripcion, "applicationCategory": "FinanceApplication", "operatingSystem": "Web",
+                   "description": descripcion, "applicationCategory": app_categoria, "operatingSystem": "Web",
                    "inLanguage": "es", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}})
     js = "\n".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
                    for x in ld)

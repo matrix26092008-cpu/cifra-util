@@ -4,6 +4,7 @@
 Para cada pieza define QUÉ DATO ÚNICO aporta. Sin dato propio, la pieza se rechaza aquí.
   - Vivienda: la zona debe tener valor tasado publicado en el último trimestre y, además,
     al menos dos rasgos propios calculables (posición, evolución, diferencia con España...).
+  - Calculadoras: exige su fórmula registrada en formulas_calculadoras.json (fuente, URL y ≥5 casos de prueba).
   - Pensiones / impuestos: exige que sus datos oficiales estén cargados en data/. Si no lo
     están, se rechaza indicando qué falta (no se inventan cifras ni fórmulas).
 Salida: trabajo/<lote>/<pieza>/brief.json
@@ -12,6 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
+import calculadoras as calc  # noqa: E402
 import vivienda as V  # noqa: E402
 from catalogo import catalogo  # noqa: E402
 from fabrica_comun import RAIZ, activas, arrancar, escribir_json, fmt_num, rechazar  # noqa: E402
@@ -82,6 +84,23 @@ def main():
                     escribir_json(d / p["id"] / "brief.json", brief)
                     p["titulo"] = brief["titulo_provisional"]
                     n_ok += 1
+        elif t["categoria"] == "calculadoras":
+            f = calc.formula(t.get("formula"))
+            fallos = calc.validar_registro(f, t.get("formula") or "?")
+            if fallos:
+                rechazar(p, "e3", "Sin fórmula verificada: " + "; ".join(fallos))
+            else:
+                periodo = "no_aplica"
+                if f.get("usa_datos"):
+                    periodo = V.cargar()["ultimo_vt"]
+                brief = {"pieza": p["id"], "tema": t["id"], "tipo": t["tipo"], "formula": f["id"], "slug": t["slug"],
+                         "titulo_provisional": t["titulo_provisional"], "periodo": periodo,
+                         "dato_unico": [f"Fórmula: {f['formula']}", f"Fuente ({f['tipo_fuente']}): {f['fuente']}",
+                                        f"Comprobada con {len(f['casos_prueba'])} casos de prueba el {f['verificado_el']}."],
+                         "angulo": f["descripcion"]}
+                escribir_json(d / p["id"] / "brief.json", brief)
+                p["titulo"] = brief["titulo_provisional"]
+                n_ok += 1
         else:
             faltan = [x for x in t.get("requiere_datos", []) if not (RAIZ / "data" / x).exists()]
             if faltan:

@@ -14,6 +14,7 @@ from __future__ import annotations
 import datetime as dt
 import html
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -24,7 +25,7 @@ from comun import DATA, RAIZ, cargar_json, registro_fuentes  # noqa: E402
 WEB = RAIZ / "web"
 SITIO = RAIZ / "sitio"
 LISTAS = RAIZ / "listas_para_publicar"
-CATEGORIAS = {"vivienda": "Vivienda", "pensiones": "Pensiones", "impuestos": "Impuestos"}
+CATEGORIAS = {"vivienda": "Vivienda", "calculadoras": "Calculadoras", "pensiones": "Pensiones", "impuestos": "Impuestos"}
 PENDIENTE = "[pendiente de completar]"
 
 
@@ -235,6 +236,11 @@ def construir_portada(fabrica: list[dict]):
   </div>
   {tarjetas("vivienda")}
 </section>"""
+    cal = sorted(por_cat["calculadoras"], key=lambda f: f["titulo"])
+    items_cal = "".join(f'<a class="tarjeta tarjeta-herr" href="{html.escape(f["_href"])}"><h3>{html.escape(f["titulo"])}</h3></a>' for f in cal)
+    secciones += (f'\n<section class="seccion" id="calculadoras"><h2>Calculadoras</h2>'
+                  + (f'<div class="tarjetas-herr">{items_cal}</div>' if cal else '<p class="peq pronto">Próximamente.</p>')
+                  + '<p><a href="calculadoras/index.html">Ver todas las calculadoras</a></p></section>')
     for cat in ("pensiones", "impuestos"):
         cuerpo = tarjetas(cat) or f'<p class="peq pronto">{pronto[cat]}</p>'
         secciones += f'\n<section class="seccion" id="{cat}"><h2>{CATEGORIAS[cat]}</h2>{cuerpo}</section>'
@@ -347,7 +353,13 @@ def incorporar_fabrica(fabrica: list[dict]):
         if "aviso-legal.html" not in texto:
             r = "../" * (len(Path(f["ruta_publicacion"]).parts) - 2)
             texto = texto.replace("Fuentes y licencias</a></p>", ENLACES_LEGALES.format(r=r), 1)
-        if rel.get(f["slug"]) and 'class="seccion relacionadas"' not in texto:
+        if "calculadoras/index.html" not in texto:  # las páginas empaquetadas antes de existir la sección reciben su enlace
+            texto = re.sub(r'(<a href="((?:\.\./)*)vivienda/index.html">Vivienda</a>)',
+                           lambda m: m.group(1) + f'\n      <a href="{m.group(2)}calculadoras/index.html">Calculadoras</a>', texto, count=1)
+        if f.get("categoria") == "calculadoras" and 'class="seccion relacionadas"' not in texto:
+            texto = texto.replace('<section class="seccion" aria-labelledby="t-fuentes">',
+                                  bloque_relacionadas_calculadoras(f["slug"], fabrica) + '<section class="seccion" aria-labelledby="t-fuentes">', 1)
+        elif rel.get(f["slug"]) and 'class="seccion relacionadas"' not in texto:
             texto = texto.replace('<section class="seccion" aria-labelledby="t-fuentes">',
                                   bloque_relacionadas(rel[f["slug"]], nombres) + '<section class="seccion" aria-labelledby="t-fuentes">', 1)
         destino.write_text(texto, encoding="utf-8")
@@ -365,7 +377,7 @@ def relacionadas(fabrica: list[dict]) -> dict[str, list[tuple[str, str]]]:
     (o, en una provincia, sus municipios más poblados). Solo enlaza páginas que están en el sitio."""
     temas, _ = _cat()
     por_slug = {f["slug"]: f for f in fabrica}
-    t_por_slug = {t["slug"]: t for t in temas.values() if t["slug"] in por_slug}
+    t_por_slug = {t["slug"]: t for t in temas.values() if t["slug"] in por_slug and t["categoria"] == "vivienda"}
     prov_pag = {t["zona"]: t["slug"] for t in t_por_slug.values() if t["tipo"] == "vivienda_provincia"}
     zonas = {z["id"]: z for z in cargar_json(DATA / "territorio.json")["zonas"]}
     ccaa_pag = {t["zona"]: t["slug"] for t in t_por_slug.values() if t["tipo"] == "vivienda_ccaa"}
@@ -415,6 +427,37 @@ def nombres_cortos(fabrica: list[dict]) -> dict[str, str]:
     return out
 
 
+def bloque_relacionadas_calculadoras(slug: str, fabrica: list[dict]) -> str:
+    """3 a 5 enlaces: otras calculadoras publicadas (hasta 3), el comparador de precio por m² y el índice de calculadoras."""
+    hermanas = sorted((f for f in fabrica if f.get("categoria") == "calculadoras" and f["slug"] != slug), key=lambda f: f["titulo"])[:3]
+    enlaces = [(f"../{f['slug']}/index.html", f["titulo"]) for f in hermanas]
+    enlaces.append(("../../vivienda/comparador-precio-m2/index.html", "Comparador del precio del m² por provincia y municipio"))
+    enlaces.append(("../index.html", "Todas las calculadoras de Cifra Útil"))
+    if len(enlaces) < 3:
+        enlaces.append(("../../como-calculamos.html", "Cómo calculamos: metodología y fuentes"))
+    li = "".join(f'<li><a href="{html.escape(h)}">{html.escape(n)}</a></li>' for h, n in enlaces[:5])
+    return ('<section class="seccion relacionadas" aria-labelledby="t-rel"><h2 id="t-rel">Páginas relacionadas</h2>'
+            f'<div class="tarjeta"><ul>{li}</ul></div></section>\n')
+
+
+def construir_indice_calculadoras(fabrica: list[dict]):
+    """Índice /calculadoras/: las calculadoras que ya están en la web."""
+    cal = sorted((f for f in fabrica if f.get("categoria") == "calculadoras"), key=lambda f: f["titulo"])
+    items = "".join(f'<a class="tarjeta tarjeta-herr" href="{html.escape(f["slug"])}/index.html"><h3>{html.escape(f["titulo"])}</h3></a>' for f in cal)
+    cuerpo = (f'<div class="tarjetas-herr">{items}</div>' if cal else
+              '<p class="peq pronto">Próximamente: todavía no hay calculadoras publicadas.</p>')
+    contenido = ('<div class="cabeza-pagina"><div class="migas"><a href="../index.html">Inicio</a> › Calculadoras</div>'
+                 '<h1>Calculadoras útiles: hipoteca, inversión, coche, gimnasio y vivienda</h1>'
+                 '<p class="entradilla">Calculadoras que funcionan en tu navegador, sin registro ni cookies. Cada una explica su fórmula, '
+                 'cita su fuente y se comprueba con casos de prueba antes de publicarse.</p></div>'
+                 f'<section class="seccion">{cuerpo}</section>')
+    titulo = "Calculadoras útiles: hipoteca, interés compuesto y más"
+    desc = ("Calculadoras gratuitas con fórmula y fuente explicadas: cuota de hipoteca, interés compuesto, sueldo para un coche, "
+            "repetición máxima en el gimnasio y precio de una vivienda por zona.")
+    (SITIO / "calculadoras").mkdir(parents=True, exist_ok=True)
+    (SITIO / "calculadoras" / "index.html").write_text(pagina(titulo, desc[:160], contenido, "../", titulo_completo=titulo), encoding="utf-8")
+
+
 def construir_indice_vivienda(fabrica: list[dict]):
     """Índice de la categoría: todas las páginas de vivienda agrupadas por provincia."""
     temas, nps = _cat()
@@ -442,6 +485,12 @@ def construir_indice_vivienda(fabrica: list[dict]):
         li = "".join(f'<li><a href="{t["slug"]}/index.html">{html.escape(t["nombre_zona"])}</a></li>'
                      for t in sorted(comunidades, key=lambda t: nps(t["nombre_zona"])))
         secciones.insert(0, '<section class="seccion"><h2>Comunidades autónomas</h2>'
+                            f'<div class="tarjeta"><ul class="lista-analisis">{li}</ul></div></section>')
+    calc_viv = [f for f in fabrica if f.get("categoria") == "calculadoras" and f["slug"] in
+                ("calculadora-hipoteca-cuota-mensual", "calculadora-precio-vivienda-comunidad-provincia-municipio")]
+    if calc_viv:
+        li = "".join(f'<li><a href="../{html.escape(f["_href"])}">{html.escape(f["titulo"])}</a></li>' for f in sorted(calc_viv, key=lambda f: f["titulo"]))
+        secciones.insert(0, '<section class="seccion"><h2>Calculadoras de vivienda</h2>'
                             f'<div class="tarjeta"><ul class="lista-analisis">{li}</ul></div></section>')
     n = sum(len(v) for v in grupos.values()) + len(comunidades)
     contenido = ('<div class="cabeza-pagina"><div class="migas"><a href="../index.html">Inicio</a> › Vivienda</div>'
@@ -550,6 +599,7 @@ def main() -> int:
     construir_404()
     incorporar_fabrica(fabrica)
     construir_indice_vivienda(fabrica)
+    construir_indice_calculadoras(fabrica)
     construir_como_calculamos()
     construir_indexacion()
     for p in sorted(SITIO.rglob("*.html")):

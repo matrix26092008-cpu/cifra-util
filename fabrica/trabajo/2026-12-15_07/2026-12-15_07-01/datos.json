@@ -1,0 +1,189 @@
+{
+ "calculadora": {
+  "id": "hipoteca_cuota_francesa",
+  "descripcion": "Cuota mensual de un préstamo por el sistema de amortización francés.",
+  "fuente": "Banco de España, Portal del Cliente Bancario: simulador de préstamo hipotecario (hipótesis: sistema francés, cuotas iguales, pagos mensuales)",
+  "url_fuente": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+  "tipo_fuente": "oficial",
+  "formula": "cuota = C · i / (1 − (1 + i)^−n), con i = TIN/12 y n = años · 12 (si i = 0, cuota = C / n)",
+  "verificado_el": "2026-12-15",
+  "modulo": "hipoteca_cuota_francesa",
+  "avisos_obligatorios": [
+   "Referencia orientativa"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "precio": 100000,
+     "ahorro": 0,
+     "anios": 25,
+     "tin": 3
+    },
+    "esperado": 474.21,
+    "esperado_detalle": {
+     "prestamo": 100000,
+     "cuota": 474.21,
+     "intereses_totales": 42263.39,
+     "total_pagado": 142263.39,
+     "pct_financiado": 100.0
+    },
+    "origen": "Valor de referencia conocido: 100.000 € a 25 años al 3 % TIN = 474,21 €/mes. Simulación mes a mes del cuadro de amortización (saldo final = 0), independiente de la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "precio": 200000,
+     "ahorro": 40000,
+     "anios": 25,
+     "tin": 3
+    },
+    "esperado": 758.74,
+    "esperado_detalle": {
+     "prestamo": 160000,
+     "cuota": 758.74,
+     "intereses_totales": 67621.43,
+     "total_pagado": 227621.43,
+     "pct_financiado": 80.0
+    },
+    "origen": "Simulación mes a mes del cuadro de amortización (saldo final = 0), independiente de la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "precio": 150000,
+     "ahorro": 30000,
+     "anios": 30,
+     "tin": 2.5
+    },
+    "esperado": 474.15,
+    "esperado_detalle": {
+     "prestamo": 120000,
+     "cuota": 474.15,
+     "intereses_totales": 50692.23,
+     "total_pagado": 170692.23,
+     "pct_financiado": 80.0
+    },
+    "origen": "Simulación mes a mes del cuadro de amortización (saldo final = 0), independiente de la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "precio": 250000,
+     "ahorro": 50000,
+     "anios": 20,
+     "tin": 3.5
+    },
+    "esperado": 1159.92,
+    "esperado_detalle": {
+     "prestamo": 200000,
+     "cuota": 1159.92,
+     "intereses_totales": 78380.66,
+     "total_pagado": 278380.66,
+     "pct_financiado": 80.0
+    },
+    "origen": "Simulación mes a mes del cuadro de amortización (saldo final = 0), independiente de la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "precio": 180000,
+     "ahorro": 18000,
+     "anios": 30,
+     "tin": 4
+    },
+    "esperado": 773.41,
+    "esperado_detalle": {
+     "prestamo": 162000,
+     "cuota": 773.41,
+     "intereses_totales": 116428.6,
+     "total_pagado": 278428.6,
+     "pct_financiado": 90.0
+    },
+    "origen": "Simulación mes a mes del cuadro de amortización (saldo final = 0), independiente de la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "precio": 120000,
+     "ahorro": 20000,
+     "anios": 10,
+     "tin": 0
+    },
+    "esperado": 833.33,
+    "esperado_detalle": {
+     "prestamo": 100000,
+     "cuota": 833.33,
+     "intereses_totales": 0.0,
+     "total_pagado": 100000.0,
+     "pct_financiado": 83.3333
+    },
+    "origen": "Sin intereses (TIN 0): 100.000 € / 120 cuotas, aritmética directa"
+   }
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  1.0,
+  2.5,
+  3.0,
+  3.5,
+  4.0,
+  10.0,
+  12.0,
+  20.0,
+  25.0,
+  30.0,
+  80.0,
+  83.3333,
+  83.33333333333334,
+  90.0,
+  100.0,
+  120.0,
+  240.0,
+  300.0,
+  360.0,
+  474.1450785812626,
+  474.15,
+  474.21,
+  474.21131385767984,
+  758.7381021722878,
+  758.74,
+  773.41,
+  773.4127786540352,
+  833.33,
+  833.3333333333334,
+  1159.9194359661835,
+  1159.92,
+  18000.0,
+  20000.0,
+  30000.0,
+  40000.0,
+  42263.39,
+  42263.39415730396,
+  50000.0,
+  50692.22828925453,
+  50692.23,
+  67621.43,
+  67621.43065168633,
+  78380.66,
+  78380.66463188402,
+  100000.0,
+  116428.6,
+  116428.60031545267,
+  120000.0,
+  142263.39,
+  142263.39415730396,
+  150000.0,
+  160000.0,
+  162000.0,
+  170692.22828925453,
+  170692.23,
+  180000.0,
+  200000.0,
+  227621.43,
+  227621.43065168633,
+  250000.0,
+  278380.66,
+  278380.664631884,
+  278428.6,
+  278428.60031545267
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-15"
+}

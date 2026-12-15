@@ -31,7 +31,7 @@ ESTACIONES = [
     ("e6", "Control de calidad"),
     ("e7", "Empaquetado"),
 ]
-CATEGORIAS = ("vivienda", "pensiones", "impuestos")
+CATEGORIAS = ("vivienda", "pensiones", "impuestos", "calculadoras")
 MAX_REGISTRO = 300
 MAX_AVISOS = 40
 

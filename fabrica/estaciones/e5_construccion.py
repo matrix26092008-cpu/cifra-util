@@ -18,6 +18,7 @@ Salida: trabajo/<lote>/<pieza>/index.html y texto.txt
 """
 import hashlib
 import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -26,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
 import vivienda as V  # noqa: E402
 from catalogo import catalogo, nombre_para_slug  # noqa: E402
 import seo  # noqa: E402
+import calculadoras as calc  # noqa: E402
 from fabrica_comun import FABRICA, activas, arrancar, escribir_json, fmt_num, leer_json  # noqa: E402
 
 import construir  # noqa: E402  (scripts/construir.py: plantilla común del sitio)
@@ -365,6 +367,117 @@ def construir_vivienda(tema, ficha, meta, cuerpo_md):
                             head_extra=cab, titulo_completo=titulo_seo)
 
 
+# ---------------------------------------------------------------- calculadoras
+def escribir_encargo_calculadora(esp, pieza, brief, f, cifras, motivo, comentarios=()):
+    """Encargo de redacción de una calculadora: fórmula, casos de prueba y cifras que el texto puede citar."""
+    casos = "\n".join(f"- Entrada {json.dumps(c['entrada'], ensure_ascii=False)} → resultado {fmt_num(c['esperado'], 2)}"
+                      + (f" ({'; '.join(f'{k}: {fmt_num(v, 2)}' if isinstance(v, (int, float)) else f'{k}: {v}' for k, v in c['esperado_detalle'].items())})"
+                         if c.get("esperado_detalle") else "") for c in f["casos_prueba"])
+    bloque_user = ""
+    if comentarios:
+        bloque_user = ("\n## Comentarios del usuario sobre la versión anterior (INSTRUCCIONES OBLIGATORIAS)\n"
+                       + "\n\n".join(f"### {c.get('fecha', '')} · {c.get('decision', '')}\n{c.get('comentario') or '(sin comentario)'}"
+                                     for c in comentarios) + "\n")
+    texto = f"""# Encargo de redacción · {pieza['slug']} (calculadora)
+
+Motivo: {motivo}
+{bloque_user}
+Escribe el fichero `fabrica/redaccion/{pieza['slug']}.md` con esta cabecera y un texto propio en español.
+
+```
+---
+tema: {pieza['tema']}
+titulo: (titular de la sección de texto, máx. 70 caracteres)
+h1: (H1 de la página, máx. 70 caracteres, con la consulta principal al principio)
+titulo_seo: (<title> completo, ENTRE 50 Y 60 caracteres)
+descripcion: (meta description, ENTRE 140 Y 160 caracteres)
+entradilla: (una o dos frases)
+periodo_datos: {brief['periodo']}
+redactado_por: IA (indica el modelo) / persona
+fecha: AAAA-MM-DD
+---
+```
+
+## Reglas (las comprueba el control de calidad, que es bloqueante)
+- Entre 300 y 500 palabras. Útil, propio, en español; explica la fórmula, un ejemplo resuelto con los números de un caso de
+  prueba y los límites de la calculadora.
+- SOLO puedes escribir cifras de la lista de abajo (casos de prueba y su resultado) o enteros pequeños (hasta
+  {esp.config['calidad']['enteros_libres_hasta']}) y años. Cualquier otro número rechaza la pieza. No inventes cifras ni afirmaciones sobre
+  normativa, porcentajes «recomendados» o rentabilidades.
+- La página ya incluye el aviso orientativo, la nota de método y la fuente; no los repitas literalmente.
+- No menciones portales inmobiliarios ni copies textos de otras webs. Texto distinto de las demás calculadoras.
+- Puedes usar párrafos, subtítulos «### », listas «- » y **negritas**.
+
+## Calculadora
+{f['descripcion']}
+
+Fórmula: {f['formula']}
+Fuente ({f['tipo_fuente']}): {f['fuente']} — {f['url_fuente']}
+
+## Casos de prueba (ya verificados; usa uno como ejemplo resuelto)
+{casos}
+
+Lista completa de valores citables (para referencia): {', '.join(fmt_num(c, 2) for c in sorted(set(cifras))[:600])}
+"""
+    esp.encargos.mkdir(parents=True, exist_ok=True)
+    (esp.encargos / f"{pieza['slug']}.md").write_text(texto, encoding="utf-8")
+
+
+def _enlazar(texto: str) -> str:
+    return re.sub(r"(https?://[^\s<)]+[^\s<).,])", r'<a href="\1" rel="noopener noreferrer">\1</a>', html.escape(texto))
+
+
+def fuentes_calculadora(f, datos):
+    n = len(f["casos_prueba"])
+    li = [f'<li><strong>{html.escape(f["fuente"])}</strong>. <a href="{html.escape(f["url_fuente"])}" rel="noopener noreferrer">Enlace a la fuente</a> '
+          f'({"fuente oficial" if f["tipo_fuente"] == "oficial" else "publicación científica, no organismo oficial"}). '
+          f'Fórmula comprobada con {n} casos de prueba el {fecha_es(f["verificado_el"])}.</li>']
+    for r in f.get("referencias") or []:
+        li.append(f"<li>{_enlazar(r)}</li>")
+    for fu in datos.get("fuentes_datos") or []:
+        li.append(f'<li><strong>{html.escape(fu["organismo"])}</strong> — {html.escape(fu["operacion"])}. {html.escape(fu["tabla"])}. '
+                  f'<a href="{html.escape(fu["url"])}" rel="noopener noreferrer">Fichero</a> · '
+                  f'<a href="{html.escape(fu["url_pagina"])}" rel="noopener noreferrer">Página</a>. '
+                  f'Actualizado por la fuente el {fecha_es(fu["ultima_actualizacion_fuente"])}; descargado el {fecha_es(fu["fecha_descarga"])}. '
+                  f'<em>{html.escape(fu["cita"])}</em>.</li>')
+    return "\n".join(li)
+
+
+def construir_calculadora(tema, f, datos, meta, cuerpo_md):
+    cdir = calc.dir_calculadora(f["id"])
+    cm = leer_json(cdir / "meta.json")
+    plantilla = (FABRICA / "plantillas" / "calculadora.html").read_text(encoding="utf-8")
+    periodo = datos.get("periodo_datos")
+    pie = ("Cálculo comprobado automáticamente con casos de prueba resueltos de forma independiente. Texto redactado con ayuda de IA "
+           "y revisado por el control de calidad automático (fuente, fórmula, cifras y originalidad).")
+    if periodo:
+        pie = f"Datos del {periodo_txt(periodo)}. " + pie
+    rep = {
+        "{{RAIZ}}": "../../", "{{NOMBRE_CORTO}}": html.escape(cm["nombre_corto"]), "{{H1}}": html.escape(meta["h1"]),
+        "{{ENTRADILLA}}": html.escape(meta["entradilla"]), "{{AVISO_TITULO}}": html.escape(cm["aviso_titulo"]),
+        "{{AVISO_TEXTO}}": html.escape(cm["aviso_texto"]), "{{FORMULARIO}}": (cdir / "formulario.html").read_text(encoding="utf-8"),
+        "{{FORMULA}}": cm["formula_html"], "{{NOTA_METODO}}": html.escape(cm["nota_metodo"]),
+        "{{TITULAR}}": html.escape(meta["titulo"]), "{{TEXTO}}": md_a_html(cuerpo_md),
+        "{{FUENTES}}": fuentes_calculadora(f, datos), "{{PIE_FUENTES}}": html.escape(pie),
+    }
+    contenido = plantilla
+    for k, v in rep.items():
+        contenido = contenido.replace(k, v)
+    comun = (FABRICA / "calculadoras" / "comun_ui.js").read_text(encoding="utf-8")
+    scripts = ""
+    if datos.get("datos_incrustados") is not None:
+        scripts += '<script id="calc-datos">var DATOS=' + construir.json_para_script(datos["datos_incrustados"]) + ";</script>\n"
+    scripts += '<script id="calc-puro">\n' + (cdir / "puro.js").read_text(encoding="utf-8") + "\n</script>\n"
+    scripts += '<script id="calc-ui">\n' + comun + "\n" + (cdir / "ui.js").read_text(encoding="utf-8") + "\n</script>"
+    base = construir.config_sitio().get("url_base", "").strip().rstrip("/")
+    url = f"{base}/{tema['categoria']}/{tema['slug']}/"
+    migas = [("Inicio", f"{base}/"), ("Calculadoras", f"{base}/calculadoras/"), (meta["h1"], url)]
+    cab = seo.cabecera(url, meta["titulo_seo"], meta["descripcion"], migas, "herramienta", cm.get("app_categoria", "FinanceApplication"))
+    act = datos.get("actualizado") or f["verificado_el"]
+    return construir.pagina(meta["h1"], meta["descripcion"], contenido, "../../", scripts, fecha_es(act), cab,
+                            titulo_completo=meta["titulo_seo"])
+
+
 ESPACIO_CFG: dict = {}
 
 
@@ -412,13 +525,21 @@ def main():
                     esp.anotar_registro(p)
                     continue
                 esp.ia_registrar(p["id"], "redaccion")
-            escribir_encargo(esp, p, brief, datos["ficha"], datos["cifras_citables"], motivo, comentarios)
+            if t["categoria"] == "calculadoras":
+                escribir_encargo_calculadora(esp, p, brief, datos["calculadora"], datos["cifras_citables"], motivo, comentarios)
+            else:
+                escribir_encargo(esp, p, brief, datos["ficha"], datos["cifras_citables"], motivo, comentarios)
             p["estado"] = "esperando_redaccion"
             p["motivo"] = f"Esperando redacción ({motivo}). Encargo en encargos/{p['slug']}.md"
             esp.log("e5", "aviso", f"{p['slug']}: {p['motivo']}")
         else:
-            meta["h1"] = seo.h1_descriptivo(datos["ficha"], ESPACIO_CFG["robot"]["seo"].get("max_h1", 70))
-            pagina = construir_vivienda(t, datos["ficha"], meta, cuerpo)
+            if t["categoria"] == "calculadoras":
+                meta["h1"] = meta.get("h1") or meta["titulo"]
+                meta.setdefault("titulo_seo", meta["titulo"])
+                pagina = construir_calculadora(t, datos["calculadora"], datos, meta, cuerpo)
+            else:
+                meta["h1"] = seo.h1_descriptivo(datos["ficha"], ESPACIO_CFG["robot"]["seo"].get("max_h1", 70))
+                pagina = construir_vivienda(t, datos["ficha"], meta, cuerpo)
             (d / p["id"] / "index.html").write_text(pagina, encoding="utf-8")
             (d / p["id"] / "texto.txt").write_text(texto_plano(cuerpo), encoding="utf-8")
             escribir_json(d / p["id"] / "redaccion_meta.json", meta)

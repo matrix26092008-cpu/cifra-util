@@ -12,6 +12,11 @@ def bloqueo(tema):
     """Motivo por el que un tema no se puede producir hoy (no gasta cupo), o None."""
     if tema["categoria"] == "vivienda":
         return None
+    if tema["categoria"] == "calculadoras":
+        # La fórmula debe estar registrada con fuente, URL y casos de prueba (el control de calidad lo comprueba entero)
+        from calculadoras import formula, validar_registro
+        fallos = validar_registro(formula(tema.get("formula")), tema.get("formula") or "?")
+        return ("bloqueado: " + fallos[0]) if fallos else None
     reg = leer_json(FABRICA / "formulas_verificadas.json", {"formulas": []})["formulas"]
     if not any(f.get("id") == tema.get("requiere_formula") for f in reg):
         return f"bloqueado: la fórmula «{tema.get('requiere_formula')}» no está verificada contra BOE/AEAT"

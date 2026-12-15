@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
+import calculadoras as calc  # noqa: E402
 import vivienda as V  # noqa: E402
 from catalogo import catalogo  # noqa: E402
 from fabrica_comun import RAIZ, activas, arrancar, escribir_json, leer_json, rechazar  # noqa: E402
@@ -59,6 +60,16 @@ def main():
         if t["categoria"] == "vivienda":
             ficha = V.ficha_zona(t["zona"])
             escribir_json(d / p["id"] / "datos.json", {"ficha": ficha, "cifras_citables": sorted(set(V.cifras_citables(ficha)))})
+            n += 1
+        elif t["categoria"] == "calculadoras":
+            f = calc.formula(t["formula"])
+            datos = {"calculadora": f, "cifras_citables": sorted(set(calc.cifras_citables(f))), "periodo_datos": None,
+                     "ficha": None, "actualizado": f["verificado_el"]}
+            if f.get("usa_datos"):
+                dv = calc.datos_vivienda()
+                datos.update({"periodo_datos": dv["periodo"], "datos_incrustados": dv["datos"], "fuentes_datos": dv["fuentes"],
+                              "actualizado": max(fu["ultima_actualizacion_fuente"] for fu in dv["fuentes"])[:10]})
+            escribir_json(d / p["id"] / "datos.json", datos)
             n += 1
         else:
             rechazar(p, "e4", "No hay cargador de datos oficiales para esta categoría todavía.")

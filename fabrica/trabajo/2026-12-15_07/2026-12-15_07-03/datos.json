@@ -1,0 +1,237 @@
+{
+ "calculadora": {
+  "id": "coche_sueldo_necesario",
+  "descripcion": "Coste mensual de un coche (cuota del préstamo + gastos) y sueldo neto necesario o precio máximo según el porcentaje de ingresos elegido.",
+  "fuente": "Banco de España, Portal del Cliente Bancario: simulador de préstamo (sistema francés)",
+  "url_fuente": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+  "tipo_fuente": "oficial",
+  "formula": "coste = cuota + seguro + combustible + mantenimiento; sueldo = coste / porcentaje. Inverso: cuota máx. = sueldo · porcentaje − gastos; precio máx. = cuota máx. · (1 − (1 + i)^−n) / i + entrada",
+  "verificado_el": "2026-12-15",
+  "modulo": "coche_sueldo_necesario",
+  "avisos_obligatorios": [
+   "Referencia orientativa"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "directo",
+     "precio": 18000,
+     "entrada": 3000,
+     "anios": 5,
+     "tin": 7,
+     "seguro": 60,
+     "combustible": 90,
+     "mantenimiento": 40,
+     "pct_ingresos": 15
+    },
+    "esperado": 3246.79,
+    "esperado_detalle": {
+     "prestamo": 15000,
+     "cuota": 297.02,
+     "coste_mensual": 487.02,
+     "sueldo_necesario": 3246.79
+    },
+    "origen": "Cuota por simulación mes a mes del préstamo (independiente de la fórmula cerrada); coste = cuota + gastos; sueldo = coste / porcentaje"
+   },
+   {
+    "entrada": {
+     "modo": "directo",
+     "precio": 25000,
+     "entrada": 5000,
+     "anios": 6,
+     "tin": 5.5,
+     "seguro": 70,
+     "combustible": 110,
+     "mantenimiento": 50,
+     "pct_ingresos": 20
+    },
+    "esperado": 2783.79,
+    "esperado_detalle": {
+     "prestamo": 20000,
+     "cuota": 326.76,
+     "coste_mensual": 556.76,
+     "sueldo_necesario": 2783.79
+    },
+    "origen": "Cuota por simulación mes a mes del préstamo (independiente de la fórmula cerrada)"
+   },
+   {
+    "entrada": {
+     "modo": "directo",
+     "precio": 12000,
+     "entrada": 0,
+     "anios": 4,
+     "tin": 0,
+     "seguro": 50,
+     "combustible": 60,
+     "mantenimiento": 30,
+     "pct_ingresos": 10
+    },
+    "esperado": 3900.0,
+    "esperado_detalle": {
+     "prestamo": 12000,
+     "cuota": 250.0,
+     "coste_mensual": 390.0,
+     "sueldo_necesario": 3900.0
+    },
+    "origen": "Sin intereses: 12.000 € / 48 cuotas + gastos, aritmética directa"
+   },
+   {
+    "entrada": {
+     "modo": "directo",
+     "precio": 30000,
+     "entrada": 10000,
+     "anios": 7,
+     "tin": 4,
+     "seguro": 80,
+     "combustible": 100,
+     "mantenimiento": 60,
+     "pct_ingresos": 25
+    },
+    "esperado": 2053.5,
+    "esperado_detalle": {
+     "prestamo": 20000,
+     "cuota": 273.38,
+     "coste_mensual": 513.38,
+     "sueldo_necesario": 2053.5
+    },
+    "origen": "Cuota por simulación mes a mes del préstamo (independiente de la fórmula cerrada)"
+   },
+   {
+    "entrada": {
+     "modo": "inverso",
+     "sueldo": 2000,
+     "entrada": 2000,
+     "anios": 5,
+     "tin": 6,
+     "seguro": 50,
+     "combustible": 80,
+     "mantenimiento": 30,
+     "pct_ingresos": 15
+    },
+    "esperado": 9241.58,
+    "esperado_detalle": {
+     "presupuesto_mensual": 300.0,
+     "cuota_maxima": 140.0,
+     "prestamo_maximo": 7241.58,
+     "precio_maximo": 9241.58
+    },
+    "origen": "Presupuesto = sueldo × porcentaje; préstamo por valor actual de las cuotas mes a mes (independiente de la fórmula cerrada)"
+   },
+   {
+    "entrada": {
+     "modo": "inverso",
+     "sueldo": 1800,
+     "entrada": 0,
+     "anios": 6,
+     "tin": 0,
+     "seguro": 40,
+     "combustible": 70,
+     "mantenimiento": 30,
+     "pct_ingresos": 20
+    },
+    "esperado": 15840.0,
+    "esperado_detalle": {
+     "presupuesto_mensual": 360.0,
+     "cuota_maxima": 220.0,
+     "prestamo_maximo": 15840.0,
+     "precio_maximo": 15840.0
+    },
+    "origen": "Sin intereses: (360 − 140) € × 72 cuotas, aritmética directa"
+   },
+   {
+    "entrada": {
+     "modo": "inverso",
+     "sueldo": 1500,
+     "entrada": 1000,
+     "anios": 5,
+     "tin": 5,
+     "seguro": 60,
+     "combustible": 70,
+     "mantenimiento": 30,
+     "pct_ingresos": 10
+    },
+    "esperado": 1000.0,
+    "esperado_detalle": {
+     "presupuesto_mensual": 150.0,
+     "cuota_maxima": 0.0,
+     "prestamo_maximo": 0.0,
+     "precio_maximo": 1000.0
+    },
+    "origen": "Los gastos superan el presupuesto: cuota máxima 0, precio máximo = entrada"
+   }
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  1.0,
+  4.0,
+  5.0,
+  5.5,
+  6.0,
+  7.0,
+  10.0,
+  15.0,
+  20.0,
+  25.0,
+  30.0,
+  40.0,
+  50.0,
+  60.0,
+  70.0,
+  80.0,
+  90.0,
+  100.0,
+  110.0,
+  140.0,
+  150.0,
+  160.0,
+  190.0,
+  220.0,
+  230.0,
+  240.0,
+  250.0,
+  273.37612672979145,
+  273.38,
+  297.01797810524204,
+  297.02,
+  300.0,
+  326.75774171122384,
+  326.76,
+  360.0,
+  390.0,
+  487.01797810524204,
+  487.02,
+  513.3761267297914,
+  513.38,
+  556.7577417112238,
+  556.76,
+  1000.0,
+  1500.0,
+  1800.0,
+  2000.0,
+  2053.5,
+  2053.5045069191656,
+  2783.788708556119,
+  2783.79,
+  3000.0,
+  3246.786520701614,
+  3246.79,
+  3900.0,
+  5000.0,
+  7241.578505158335,
+  7241.58,
+  9241.578505158335,
+  9241.58,
+  10000.0,
+  12000.0,
+  15000.0,
+  15840.0,
+  18000.0,
+  20000.0,
+  25000.0,
+  30000.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-15"
+}

@@ -1,0 +1,639 @@
+{
+ "_descripcion": "Registro de fórmulas de las CALCULADORAS (no confundir con formulas_verificadas.json, que es para pensiones e impuestos y debe seguir vacío). Cada entrada: id, descripcion, fuente, url_fuente, tipo_fuente («oficial» | «publicacion_cientifica»), formula (texto), verificado_el, modulo (fabrica/formulas/<modulo>.py con calcular(**entrada) y detalle(**entrada)), casos_prueba (≥5: entrada, esperado, origen; los esperados salen de un cálculo independiente, nunca del propio módulo). Ver fabrica/CALCULADORAS.md.",
+ "dominios_oficiales": [
+  "clientebancario.bde.es",
+  "www.bde.es",
+  "www.cnmv.es",
+  "www.finanzasparatodos.es",
+  "www.mivau.gob.es",
+  "www.ine.es",
+  "www.boe.es",
+  "sede.agenciatributaria.gob.es",
+  "www.seg-social.es"
+ ],
+ "dominios_publicacion_cientifica": [
+  "doi.org"
+ ],
+ "formulas": [
+  {
+   "id": "hipoteca_cuota_francesa",
+   "descripcion": "Cuota mensual de un préstamo por el sistema de amortización francés.",
+   "fuente": "Banco de España, Portal del Cliente Bancario: simulador de préstamo hipotecario (hipótesis: sistema francés, cuotas iguales, pagos mensuales)",
+   "url_fuente": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+   "tipo_fuente": "oficial",
+   "formula": "cuota = C · i / (1 − (1 + i)^−n), con i = TIN/12 y n = años · 12 (si i = 0, cuota = C / n)",
+   "verificado_el": "2026-12-15",
+   "modulo": "hipoteca_cuota_francesa",
+   "avisos_obligatorios": [
+    "Referencia orientativa"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "precio": 100000,
+      "ahorro": 0,
+      "anios": 25,
+      "tin": 3
+     },
+     "esperado": 474.21,
+     "esperado_detalle": {
+      "prestamo": 100000,
+      "cuota": 474.21,
+      "intereses_totales": 42263.39,
+      "total_pagado": 142263.39,
+      "pct_financiado": 100.0
+     },
+     "origen": "Valor de referencia conocido: 100.000 € a 25 años al 3 % TIN = 474,21 €/mes. Simulación mes a mes del cuadro de amortización (saldo final = 0), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 200000,
+      "ahorro": 40000,
+      "anios": 25,
+      "tin": 3
+     },
+     "esperado": 758.74,
+     "esperado_detalle": {
+      "prestamo": 160000,
+      "cuota": 758.74,
+      "intereses_totales": 67621.43,
+      "total_pagado": 227621.43,
+      "pct_financiado": 80.0
+     },
+     "origen": "Simulación mes a mes del cuadro de amortización (saldo final = 0), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 150000,
+      "ahorro": 30000,
+      "anios": 30,
+      "tin": 2.5
+     },
+     "esperado": 474.15,
+     "esperado_detalle": {
+      "prestamo": 120000,
+      "cuota": 474.15,
+      "intereses_totales": 50692.23,
+      "total_pagado": 170692.23,
+      "pct_financiado": 80.0
+     },
+     "origen": "Simulación mes a mes del cuadro de amortización (saldo final = 0), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 250000,
+      "ahorro": 50000,
+      "anios": 20,
+      "tin": 3.5
+     },
+     "esperado": 1159.92,
+     "esperado_detalle": {
+      "prestamo": 200000,
+      "cuota": 1159.92,
+      "intereses_totales": 78380.66,
+      "total_pagado": 278380.66,
+      "pct_financiado": 80.0
+     },
+     "origen": "Simulación mes a mes del cuadro de amortización (saldo final = 0), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 180000,
+      "ahorro": 18000,
+      "anios": 30,
+      "tin": 4
+     },
+     "esperado": 773.41,
+     "esperado_detalle": {
+      "prestamo": 162000,
+      "cuota": 773.41,
+      "intereses_totales": 116428.6,
+      "total_pagado": 278428.6,
+      "pct_financiado": 90.0
+     },
+     "origen": "Simulación mes a mes del cuadro de amortización (saldo final = 0), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 120000,
+      "ahorro": 20000,
+      "anios": 10,
+      "tin": 0
+     },
+     "esperado": 833.33,
+     "esperado_detalle": {
+      "prestamo": 100000,
+      "cuota": 833.33,
+      "intereses_totales": 0.0,
+      "total_pagado": 100000.0,
+      "pct_financiado": 83.3333
+     },
+     "origen": "Sin intereses (TIN 0): 100.000 € / 120 cuotas, aritmética directa"
+    }
+   ]
+  },
+  {
+   "id": "interes_compuesto_aportaciones",
+   "descripcion": "Capital final con interés compuesto mensual y aportaciones mensuales al final de cada mes.",
+   "fuente": "Plan de Educación Financiera (CNMV, Banco de España y Ministerio de Asuntos Económicos y Transformación Digital): «El poder del interés compuesto: así crece tu dinero», Finanzas para Todos",
+   "url_fuente": "https://www.finanzasparatodos.es/el-poder-del-interes-compuesto-asi-crece-tu-dinero",
+   "tipo_fuente": "oficial",
+   "formula": "C_final = C0 · (1 + r/m)^(m·t) + A · ((1 + r/m)^(m·t) − 1) / (r/m), con m = 12 (si r = 0, C0 + A · m · t)",
+   "verificado_el": "2026-12-15",
+   "modulo": "interes_compuesto_aportaciones",
+   "avisos_obligatorios": [
+    "La rentabilidad no está garantizada",
+    "no es asesoramiento"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital_inicial": 1000,
+      "aportacion_mensual": 0,
+      "rentabilidad": 10,
+      "anios": 2
+     },
+     "esperado": 1220.39,
+     "esperado_detalle": {
+      "capital_final": 1220.39,
+      "total_aportado": 1000,
+      "intereses": 220.39
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 10000,
+      "aportacion_mensual": 200,
+      "rentabilidad": 5,
+      "anios": 10
+     },
+     "esperado": 47526.55,
+     "esperado_detalle": {
+      "capital_final": 47526.55,
+      "total_aportado": 34000,
+      "intereses": 13526.55
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion_mensual": 300,
+      "rentabilidad": 7,
+      "anios": 20
+     },
+     "esperado": 156278.0,
+     "esperado_detalle": {
+      "capital_final": 156278.0,
+      "total_aportado": 72000,
+      "intereses": 84278.0
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 5000,
+      "aportacion_mensual": 100,
+      "rentabilidad": 0,
+      "anios": 5
+     },
+     "esperado": 11000.0,
+     "esperado_detalle": {
+      "capital_final": 11000.0,
+      "total_aportado": 11000,
+      "intereses": 0.0
+     },
+     "origen": "Sin rentabilidad: 5.000 € + 100 € × 60 meses, aritmética directa"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 20000,
+      "aportacion_mensual": 500,
+      "rentabilidad": 3,
+      "anios": 15
+     },
+     "esperado": 144834.98,
+     "esperado_detalle": {
+      "capital_final": 144834.98,
+      "total_aportado": 110000,
+      "intereses": 34834.98
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion_mensual": 100,
+      "rentabilidad": 4,
+      "anios": 30
+     },
+     "esperado": 69404.94,
+     "esperado_detalle": {
+      "capital_final": 69404.94,
+      "total_aportado": 36000,
+      "intereses": 33404.94
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    }
+   ]
+  },
+  {
+   "id": "coche_sueldo_necesario",
+   "descripcion": "Coste mensual de un coche (cuota del préstamo + gastos) y sueldo neto necesario o precio máximo según el porcentaje de ingresos elegido.",
+   "fuente": "Banco de España, Portal del Cliente Bancario: simulador de préstamo (sistema francés)",
+   "url_fuente": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+   "tipo_fuente": "oficial",
+   "formula": "coste = cuota + seguro + combustible + mantenimiento; sueldo = coste / porcentaje. Inverso: cuota máx. = sueldo · porcentaje − gastos; precio máx. = cuota máx. · (1 − (1 + i)^−n) / i + entrada",
+   "verificado_el": "2026-12-15",
+   "modulo": "coche_sueldo_necesario",
+   "avisos_obligatorios": [
+    "Referencia orientativa"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "directo",
+      "precio": 18000,
+      "entrada": 3000,
+      "anios": 5,
+      "tin": 7,
+      "seguro": 60,
+      "combustible": 90,
+      "mantenimiento": 40,
+      "pct_ingresos": 15
+     },
+     "esperado": 3246.79,
+     "esperado_detalle": {
+      "prestamo": 15000,
+      "cuota": 297.02,
+      "coste_mensual": 487.02,
+      "sueldo_necesario": 3246.79
+     },
+     "origen": "Cuota por simulación mes a mes del préstamo (independiente de la fórmula cerrada); coste = cuota + gastos; sueldo = coste / porcentaje"
+    },
+    {
+     "entrada": {
+      "modo": "directo",
+      "precio": 25000,
+      "entrada": 5000,
+      "anios": 6,
+      "tin": 5.5,
+      "seguro": 70,
+      "combustible": 110,
+      "mantenimiento": 50,
+      "pct_ingresos": 20
+     },
+     "esperado": 2783.79,
+     "esperado_detalle": {
+      "prestamo": 20000,
+      "cuota": 326.76,
+      "coste_mensual": 556.76,
+      "sueldo_necesario": 2783.79
+     },
+     "origen": "Cuota por simulación mes a mes del préstamo (independiente de la fórmula cerrada)"
+    },
+    {
+     "entrada": {
+      "modo": "directo",
+      "precio": 12000,
+      "entrada": 0,
+      "anios": 4,
+      "tin": 0,
+      "seguro": 50,
+      "combustible": 60,
+      "mantenimiento": 30,
+      "pct_ingresos": 10
+     },
+     "esperado": 3900.0,
+     "esperado_detalle": {
+      "prestamo": 12000,
+      "cuota": 250.0,
+      "coste_mensual": 390.0,
+      "sueldo_necesario": 3900.0
+     },
+     "origen": "Sin intereses: 12.000 € / 48 cuotas + gastos, aritmética directa"
+    },
+    {
+     "entrada": {
+      "modo": "directo",
+      "precio": 30000,
+      "entrada": 10000,
+      "anios": 7,
+      "tin": 4,
+      "seguro": 80,
+      "combustible": 100,
+      "mantenimiento": 60,
+      "pct_ingresos": 25
+     },
+     "esperado": 2053.5,
+     "esperado_detalle": {
+      "prestamo": 20000,
+      "cuota": 273.38,
+      "coste_mensual": 513.38,
+      "sueldo_necesario": 2053.5
+     },
+     "origen": "Cuota por simulación mes a mes del préstamo (independiente de la fórmula cerrada)"
+    },
+    {
+     "entrada": {
+      "modo": "inverso",
+      "sueldo": 2000,
+      "entrada": 2000,
+      "anios": 5,
+      "tin": 6,
+      "seguro": 50,
+      "combustible": 80,
+      "mantenimiento": 30,
+      "pct_ingresos": 15
+     },
+     "esperado": 9241.58,
+     "esperado_detalle": {
+      "presupuesto_mensual": 300.0,
+      "cuota_maxima": 140.0,
+      "prestamo_maximo": 7241.58,
+      "precio_maximo": 9241.58
+     },
+     "origen": "Presupuesto = sueldo × porcentaje; préstamo por valor actual de las cuotas mes a mes (independiente de la fórmula cerrada)"
+    },
+    {
+     "entrada": {
+      "modo": "inverso",
+      "sueldo": 1800,
+      "entrada": 0,
+      "anios": 6,
+      "tin": 0,
+      "seguro": 40,
+      "combustible": 70,
+      "mantenimiento": 30,
+      "pct_ingresos": 20
+     },
+     "esperado": 15840.0,
+     "esperado_detalle": {
+      "presupuesto_mensual": 360.0,
+      "cuota_maxima": 220.0,
+      "prestamo_maximo": 15840.0,
+      "precio_maximo": 15840.0
+     },
+     "origen": "Sin intereses: (360 − 140) € × 72 cuotas, aritmética directa"
+    },
+    {
+     "entrada": {
+      "modo": "inverso",
+      "sueldo": 1500,
+      "entrada": 1000,
+      "anios": 5,
+      "tin": 5,
+      "seguro": 60,
+      "combustible": 70,
+      "mantenimiento": 30,
+      "pct_ingresos": 10
+     },
+     "esperado": 1000.0,
+     "esperado_detalle": {
+      "presupuesto_mensual": 150.0,
+      "cuota_maxima": 0.0,
+      "prestamo_maximo": 0.0,
+      "precio_maximo": 1000.0
+     },
+     "origen": "Los gastos superan el presupuesto: cuota máxima 0, precio máximo = entrada"
+    }
+   ]
+  },
+  {
+   "id": "repeticion_maxima_1rm",
+   "descripcion": "Estimación de la repetición máxima (1RM) con las fórmulas de Epley y Brzycki, válidas aproximadamente hasta 10 repeticiones.",
+   "fuente": "Publicación científica (no organismo oficial): Brzycki M. (1993), J Phys Educ Rec Dance 64(1):88-90; Epley B. (1985), Poundage Chart, Boyd Epley Workout",
+   "url_fuente": "https://doi.org/10.1080/07303084.1993.10606684",
+   "referencias": [
+    "Brzycki M. (1993). Strength testing: predicting a one-rep max from reps-to-fatigue. Journal of Physical Education, Recreation & Dance 64(1):88-90. https://doi.org/10.1080/07303084.1993.10606684 (DOI comprobado en Crossref el 15/12/2026)",
+    "Epley B. (1985). Poundage Chart. Boyd Epley Workout. Lincoln, Nebraska. (Sin enlace en línea: cita bibliográfica; no se ha podido comprobar en una fuente digital)"
+   ],
+   "tipo_fuente": "publicacion_cientifica",
+   "formula": "Epley: 1RM = w · (1 + r/30); Brzycki: 1RM = w · 36 / (37 − r); resultado = media de ambas (r ≤ 10)",
+   "verificado_el": "2026-12-15",
+   "modulo": "repeticion_maxima_1rm",
+   "avisos_obligatorios": [
+    "Es una estimación"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso": 100.0,
+      "repeticiones": 5
+     },
+     "esperado": 114.5833,
+     "esperado_detalle": {
+      "epley": 116.6667,
+      "brzycki": 112.5,
+      "media": 114.5833
+     },
+     "origen": "Ejemplo a mano: Epley 100·(1+5/30) = 116,6667; Brzycki 100·36/32 = 112,5; media 114,5833"
+    },
+    {
+     "entrada": {
+      "peso": 80.0,
+      "repeticiones": 8
+     },
+     "esperado": 100.3218,
+     "esperado_detalle": {
+      "epley": 101.3333,
+      "brzycki": 99.3103,
+      "media": 100.3218
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 60.0,
+      "repeticiones": 10
+     },
+     "esperado": 80.0,
+     "esperado_detalle": {
+      "epley": 80.0,
+      "brzycki": 80.0,
+      "media": 80.0
+     },
+     "origen": "Ejemplo a mano: con 10 repeticiones ambas fórmulas dan 60 · 4/3 = 80"
+    },
+    {
+     "entrada": {
+      "peso": 140.0,
+      "repeticiones": 3
+     },
+     "esperado": 151.1176,
+     "esperado_detalle": {
+      "epley": 154.0,
+      "brzycki": 148.2353,
+      "media": 151.1176
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 45.5,
+      "repeticiones": 6
+     },
+     "esperado": 53.7194,
+     "esperado_detalle": {
+      "epley": 54.6,
+      "brzycki": 52.8387,
+      "media": 53.7194
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 100.0,
+      "repeticiones": 1
+     },
+     "esperado": 101.6667,
+     "esperado_detalle": {
+      "epley": 103.3333,
+      "brzycki": 100.0,
+      "media": 101.6667
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    }
+   ]
+  },
+  {
+   "id": "precio_vivienda_ambito",
+   "descripcion": "Precio estimado de una vivienda = m² × valor tasado medio (€/m²) del ámbito más concreto con dato (municipio, provincia, comunidad, España) en el último trimestre.",
+   "fuente": "Ministerio de Vivienda y Agenda Urbana, Estadística de Valor Tasado de Vivienda",
+   "url_fuente": "https://www.mivau.gob.es/el-ministerio/observatorios-y-estadisticas/estadisticas/valor-tasado-vivienda",
+   "tipo_fuente": "oficial",
+   "formula": "precio = m² × valor tasado medio (€/m²) del ámbito más concreto con dato en el último trimestre publicado (los municipios solo tienen dato si superan los 25.000 habitantes)",
+   "verificado_el": "2026-12-15",
+   "modulo": "precio_vivienda_ambito",
+   "usa_datos": [
+    "vivienda_valor_tasado.json",
+    "vivienda_valor_tasado_municipios.json"
+   ],
+   "avisos_obligatorios": [
+    "Referencia orientativa, no es una tasación."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "m2": 80,
+      "ccaa": "CA13",
+      "provincia": "P28",
+      "municipio": "28079",
+      "antiguedad": "total",
+      "periodo": "2026T2"
+     },
+     "esperado": 433472.0,
+     "esperado_detalle": {
+      "valor_m2": 5418.4,
+      "ambito_tipo": "municipio",
+      "ambito_id": "28079"
+     },
+     "origen": "Tabla 4 MIVAU 2026T2, Madrid (28079): 5.418,4 €/m² × 80 m²"
+    },
+    {
+     "entrada": {
+      "m2": 100,
+      "ccaa": "CA09",
+      "provincia": "P08",
+      "municipio": "08019",
+      "antiguedad": "total",
+      "periodo": "2026T2"
+     },
+     "esperado": 460180.0,
+     "esperado_detalle": {
+      "valor_m2": 4601.8,
+      "ambito_tipo": "municipio",
+      "ambito_id": "08019"
+     },
+     "origen": "Tabla 4 MIVAU 2026T2, Barcelona (08019): 4.601,8 €/m² × 100 m²"
+    },
+    {
+     "entrada": {
+      "m2": 90,
+      "ccaa": "CA01",
+      "provincia": "P04",
+      "municipio": "",
+      "antiguedad": "hasta5",
+      "periodo": "2026T2"
+     },
+     "esperado": 174429.0,
+     "esperado_detalle": {
+      "valor_m2": 1938.1,
+      "ambito_tipo": "provincia",
+      "ambito_id": "P04"
+     },
+     "origen": "Tabla 1.1 MIVAU 2026T2, provincia de Almería (hasta 5 años): 1.938,1 €/m² × 90 m²"
+    },
+    {
+     "entrada": {
+      "m2": 75,
+      "ccaa": "CA13",
+      "provincia": "P28",
+      "municipio": "28079",
+      "antiguedad": "hasta5",
+      "periodo": "2026T2"
+     },
+     "esperado": 351517.5,
+     "esperado_detalle": {
+      "valor_m2": 4686.9,
+      "ambito_tipo": "provincia",
+      "ambito_id": "CA13"
+     },
+     "origen": "Tabla 1.1 MIVAU 2026T2: sin dato municipal por antigüedad; Madrid provincia = Comunidad de Madrid (4.686,9 €/m²) × 75 m²"
+    },
+    {
+     "entrada": {
+      "m2": 120,
+      "ccaa": "CA09",
+      "provincia": "",
+      "municipio": "",
+      "antiguedad": "mas5",
+      "periodo": "2026T2"
+     },
+     "esperado": 328812.0,
+     "esperado_detalle": {
+      "valor_m2": 2740.1,
+      "ambito_tipo": "ccaa",
+      "ambito_id": "CA09"
+     },
+     "origen": "Tabla 1.2 MIVAU 2026T2, Cataluña (más de 5 años): 2.740,1 €/m² × 120 m²"
+    },
+    {
+     "entrada": {
+      "m2": 70,
+      "ccaa": "",
+      "provincia": "",
+      "municipio": "",
+      "antiguedad": "total",
+      "periodo": "2026T2"
+     },
+     "esperado": 164850.0,
+     "esperado_detalle": {
+      "valor_m2": 2355.0,
+      "ambito_tipo": "nacional",
+      "ambito_id": "ES"
+     },
+     "origen": "Tabla 1 MIVAU 2026T2, total nacional: 2.355,0 €/m² × 70 m²"
+    },
+    {
+     "entrada": {
+      "m2": 85,
+      "ccaa": "CA07",
+      "provincia": "P34",
+      "municipio": "",
+      "antiguedad": "hasta5",
+      "periodo": "2026T2"
+     },
+     "esperado": 131648.0,
+     "esperado_detalle": {
+      "valor_m2": 1548.8,
+      "ambito_tipo": "ccaa",
+      "ambito_id": "CA07"
+     },
+     "origen": "Tabla 1.1 MIVAU 2026T2: Palencia sin dato (hasta 5 años), se usa Castilla y León: 1.548,8 €/m² × 85 m²"
+    }
+   ]
+  }
+ ]
+}
