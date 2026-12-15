@@ -461,6 +461,7 @@ ol.rs-ls li .chip{margin-right:6px}
 .rs-dec{margin-top:auto;display:flex;flex-direction:column;gap:8px}
 .rs-acc{display:flex;flex-wrap:wrap;gap:6px}
 .rs-ban{border:1px solid var(--c);border-left-width:4px;border-radius:4px;padding:8px 10px;font-size:12px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.rs-copia{margin:8px 0}.rs-copia textarea{width:100%;font:12px ui-monospace,monospace;margin-top:4px}.b-ver{font-weight:600}
 .rs-ban.aprobar{--c:var(--ok)}.rs-ban.rechazar{--c:var(--err)}.rs-ban.cambios{--c:var(--aviso)}
 .rs-ban b{color:var(--c)}
 .rs-ban q{display:block;margin-top:4px;quotes:none;overflow-wrap:anywhere}
@@ -2016,7 +2017,7 @@ var ZONAS=['Adeje','Arona','Granadilla','La Laguna','Santa Cruz','Güímar','Ico
 var CMD_ON='.venv/bin/python fabrica/pausa.py publicacion on',CMD_OFF='.venv/bin/python fabrica/pausa.py publicacion off';
 function corto(t,n){t=String(t==null?'':t);return t.length>n?t.slice(0,n-1)+'…':t}
 function pz(E,id){return E.piezas.filter(function(q){return q.id===id})[0]}
-function okIds(E){var ps=E.piezas||[];return (Array.isArray(E.esperando_ok)?E.esperando_ok:[]).filter(function(id){var p=pz(E,id);return p&&(!p.semaforo||p.semaforo==='ambar')})}
+function okIds(E){var ps=E.piezas||[];return (Array.isArray(E.esperando_ok)?E.esperando_ok:[]).filter(function(id){var p=pz(E,id);return p&&p.semaforo!=='rojo'})}
 /* camión: items = [{cat,nombre}] (1–3 temas nuevos); cb(item,i) se llama cuando cada paquete toca la cinta */
 function camion(cb,items){
   var c=$('#CAM');items=(items&&items.length?items:[{cat:'vivienda',nombre:'Tema nuevo'}]).slice(0,3);
@@ -2518,8 +2519,8 @@ function tarjeta(p){
   c.appendChild(el('dl',{class:'rs-dl'},[el('dt',{text:'Fuente'}),fu,el('dt',{text:'Fecha del dato'}),el('dd',{text:dash(f.vigencia)}),el('dt',{text:'Control de calidad'}),el('dd',{text:dash(f.qc)})]));
   if(p.motivo)c.appendChild(el('p',{class:'rs-duda',text:'Motivo de la duda: '+p.motivo}));
   var ver=el('div',{class:'rs-ver'});
-  if(rutaOk(vp.ruta)){var a=el('a',{href:vp.ruta,target:'_blank',rel:'noopener',text:'Abrir página'});
-    if(esDemo()){var nt=el('span',{class:'rs-v'});a.addEventListener('click',function(e){e.preventDefault();nt.textContent='En la demo esta página no existe; con datos reales se abre el paquete.'});ver.appendChild(a);ver.appendChild(nt)}else ver.appendChild(a)}
+  if(rutaOk(vp.ruta)||esDemo()){var a=el('button',{class:'btn b-ver',type:'button',text:'👁 Ver la web','aria-label':'Ver la web '+tit(p)+' como la verá un cliente'});
+    a.onclick=function(){cerrarResumen();abrir('p',p.id,$('#btnResumen'))};ver.appendChild(a)}
   else ver.appendChild(el('span',{class:'rs-v',text:'Página no disponible.'}));
   c.appendChild(ver);
   (Array.isArray(p.comentarios_usuario)?p.comentarios_usuario:[]).forEach(function(h){c.appendChild(el('p',{class:'rs-prev',text:'Tu comentario anterior ('+rsF(h.fecha)+', '+(DECT[h.decision]||dash(h.decision)).toLowerCase()+'): '+dash(h.comentario)}))});
@@ -2578,15 +2579,40 @@ function visitaRef(){var m=modo();if(!(m in visitaIni)){var t=rsMs(lsG(KVIS[m])|
 function pie(){
   var f=$('#rsPie'),n=sinExportar(),m=decMap(),hay=Object.keys(m).length>0;
   if(!rsR.exp){
-    f.textContent='';var b=el('button',{class:'btn b-pri',type:'button',id:'rsExp',text:'Exportar decisiones'});b.onclick=exportar;rsR.exp=b;rsR.cnt=el('span',{'aria-live':'polite'});
-    f.appendChild(el('div',{class:'fila'},[b,rsR.cnt]));
+    f.textContent='';var b=el('button',{class:'btn b-pri',type:'button',id:'rsExp',text:'Enviar mis decisiones a Claude'});b.onclick=enviarDecisiones;rsR.exp=b;rsR.cnt=el('span',{'aria-live':'polite'});
+    var x=el('button',{class:'btn',type:'button',id:'rsDesc',text:'Descargar archivo'});x.onclick=exportar;if(window.claude)x.hidden=true;
+    f.appendChild(el('div',{class:'fila'},[b,x,rsR.cnt]));
     rsR.av=el('p',{class:'aviso'});f.appendChild(rsR.av);
-    f.appendChild(el('p',{text:'Guarda este archivo en la carpeta data/ del proyecto (data/aprobaciones.json). La fábrica solo empaqueta lo que apruebes ahí.'}))}
-  rsR.exp.disabled=!hay;
-  rsR.cnt.textContent=n>0?n+(n===1?' decisión sin exportar':' decisiones sin exportar'):(hay?'Todas las decisiones están exportadas':'Aún no has tomado decisiones');
-  var av=[];if(esDemo())av.push('DEMO: son datos de prueba. Se descargará aprobaciones_demo.json con "demo": true; no lo guardes en data/.');
-  if(!persistOk)av.push('Este navegador no permite guardar las decisiones: se perderán al cerrar la pestaña. Exporta antes de salir.');
+    rsR.copia=el('div',{class:'rs-copia',hidden:true});f.appendChild(rsR.copia);
+    f.appendChild(el('p',{text:'«Enviar» me deja tus decisiones como comentario y yo las aplico y publico lo aprobado. Ninguna página sale sin tu OK.'}))}
+  rsR.exp.disabled=!n;
+  rsR.cnt.textContent=n>0?n+(n===1?' decisión sin enviar':' decisiones sin enviar'):(hay?'Todas tus decisiones están enviadas':'Aún no has tomado decisiones');
+  var av=[];if(esDemo())av.push('DEMO: son datos de prueba; las decisiones de la demo no se envían.');
+  if(!persistOk)av.push('Este navegador no permite guardar las decisiones: se perderán al cerrar la pestaña. Envíalas antes de salir.');
   rsR.av.textContent=av.join(' ');rsR.av.hidden=!av.length}
+/* Texto para Claude. Si apruebas TODO lo que espera, va abreviado (el comentario admite 4 KiB). */
+function textoDecisiones(){
+  var m=decMap(),ds=Object.keys(m).map(function(k){return m[k]}).filter(function(d){return d.decision&&!d.exp}),L=[];
+  var ap=ds.filter(function(d){return d.decision==='aprobar'}),tot=(rsR.lista||[]).length,todas=tot>0&&ap.length===tot&&ds.length===ap.length;
+  if(todas)L.push('PUBLICAR TODAS: '+tot+' páginas (desde el panel, '+new Date().toISOString()+')');
+  else if(ap.length)L.push('PUBLICAR SELECCIONADAS: '+ap.length+' páginas (desde el panel): '+ap.map(function(d){return d.slug}).join(', '));
+  ds.filter(function(d){return d.decision!=='aprobar'}).forEach(function(d){L.push((d.decision==='rechazar'?'RECHAZAR ':'CAMBIOS ')+d.slug+(d.comentario?': '+d.comentario:''))});
+  return {txt:L.join('\n'),ds:ds}}
+function marcarEnviadas(ds){ds.forEach(function(d){d.exp=true});guardarDec();pie()}
+function copiaManual(txt,motivo){var c=rsR.copia;c.textContent='';c.hidden=false;
+  var ta=el('textarea',{rows:4,readonly:true,'aria-label':'Texto para pegar en el chat'});ta.value=txt;
+  c.appendChild(el('p',{text:motivo+' Copia este texto y pégalo en el chat con Claude:'}));c.appendChild(ta);ta.focus();ta.select()}
+async function enviarDecisiones(){
+  var r=textoDecisiones(),b=rsR.exp;if(!r.ds.length)return;
+  if(esDemo()){rsLive('Demo: no se envía nada.');return}
+  if(new TextEncoder().encode(r.txt).length>3900){copiaManual(r.txt,'Son demasiadas decisiones sueltas para un comentario.');return}
+  b.disabled=true;b.textContent='Enviando…';
+  try{var cm=window.claude&&await window.claude.use('comments');if(!cm)throw{code:'unavailable'};
+    var puede=await cm.canSendToClaude();if(puede!=='available')throw{code:puede};
+    await cm.sendToClaude({anchor:await cm.anchorFor(b),text:r.txt});
+    marcarEnviadas(r.ds);rsR.copia.hidden=true;rsLive('Enviado. Claude publicará lo aprobado y te contestará en un comentario.');aviso&&aviso('Decisiones enviadas a Claude ✔')}
+  catch(e){copiaManual(r.txt,'No se ha podido enviar desde aquí ('+((e&&e.code)||'error')+').')}
+  finally{b.textContent='Enviar mis decisiones a Claude';pie()}}
 function exportar(){
   var m=decMap(),out={version:1,generado:new Date().toISOString()};if(esDemo())out.demo=true;
   out.decisiones=Object.keys(m).sort().map(function(k){return m[k]}).filter(function(d){return d.decision}).map(function(d){return {id:d.id,slug:d.slug,lote:d.lote,titulo:d.titulo,decision:d.decision,comentario:d.comentario||'',fecha:d.fecha}});
