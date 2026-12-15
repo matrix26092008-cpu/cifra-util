@@ -23,7 +23,8 @@ DATA = RAIZ / "data"
 RX_PERIODO = re.compile(r"^(\d{4}T[1-4]|\d{4}-\d{2}-\d{2}|\d{4})$")
 CAMPOS_FUENTE = ("organismo", "url", "url_pagina", "licencia", "fecha_descarga")
 # Ficheros de data/ que no contienen cifras estadísticas (configuración / diagnóstico)
-EXCLUIDOS = {"alias_municipios.json"}
+EXCLUIDOS = {"alias_municipios.json",
+             "aprobaciones.json", "ordenes.json"}  # ficheros de control del titular (OK y órdenes), no contienen cifras
 
 
 def dominios_oficiales() -> set[str]:
