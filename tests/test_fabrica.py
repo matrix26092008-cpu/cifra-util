@@ -183,7 +183,8 @@ class Despacho(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
         (self.tmp / "data").mkdir()
         self.cfg = {"max_paginas_dia": 400, "robot": {"siempre_ambar": ["pensiones", "impuestos"]},
-                    "publicacion": {"escalones": [5, 20, 50, 100], "dias_por_escalon": 2, "rampa_desde": "2026-12-15"}}
+                    "publicacion": {"escalones": [5, 20, 50, 100], "dias_por_escalon": 2, "rampa_desde": "2026-12-15",
+                                    "publicacion_automatica": True}}
         self.reg = []
         for n in range(30):
             self.pagina(f"p{n:02d}", "verde")
@@ -235,6 +236,13 @@ class Despacho(unittest.TestCase):
         # página cambiada después de la revisión: fuera
         (self.tmp / "listas_para_publicar" / "p00" / "index.html").write_text("<p>otra</p>", encoding="utf-8")
         self.assertIn("p00", self.plan()["bloqueadas"])
+
+    def test_sin_publicacion_automatica_no_sale_nada_nuevo(self):
+        self.cfg["publicacion"]["publicacion_automatica"] = False
+        self.publicar(["p00"], "2026-12-14")
+        pl = self.plan()
+        self.assertEqual(pl["nuevas_hoy"], [])
+        self.assertEqual([f["slug"] for f in pl["incluir"]], ["p00"])
 
     def test_pausa(self):
         self.publicar(["p00"], "2026-12-14")
@@ -594,3 +602,13 @@ class Dashboard(EspacioDePrueba, unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PruebaQA(unittest.TestCase):
+    """Páginas estropeadas a propósito: el robot debe dar el semáforo esperado en todos los casos."""
+
+    def test_prueba_qa_todo_correcto(self):
+        r = subprocess.run([sys.executable, str(RAIZ / "scripts" / "prueba_qa.py")], capture_output=True, text=True, cwd=RAIZ,
+                           env=dict(os.environ, FABRICA_SIN_E2E="1"))
+        self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-2000:])
+        self.assertIn("TODO CORRECTO", r.stdout)

@@ -9,7 +9,8 @@ Reglas (fabrica/config.json → «robot» y «publicacion»):
        - ámbar → solo con tu aprobación registrada («por»: «titular»);
        - rojo o sin veredicto → nunca.
   2. RAMPA. Tope de hoy = min(escalón actual, max_paginas_dia). Las que no caben esperan (orden de producción).
-  3. PAUSA. Con data/PAUSA_PUBLICACION no sale ninguna página nueva (las ya publicadas siguen).
+  3. PAUSA. Con data/PAUSA_PUBLICACION, o con «publicacion_automatica»: false, no sale ninguna página nueva
+     (las ya publicadas siguen).
 """
 from __future__ import annotations
 
@@ -119,9 +120,10 @@ def plan(raiz: Path = RAIZ, hoy: str | None = None, cfg: dict | None = None, reg
         else:
             candidatas.append(ficha)
     candidatas.sort(key=lambda f: (orden.get(f.get("pieza"), 10 ** 9), f["slug"]))
-    cupo = 0 if pausa else max(0, tope - len(hoy_ya))
+    auto = bool(cfg.get("publicacion", {}).get("publicacion_automatica", False))
+    cupo = 0 if (pausa or not auto) else max(0, tope - len(hoy_ya))
     nuevas = candidatas[:cupo]
     return {"incluir": incluir + nuevas, "nuevas_hoy": [f["slug"] for f in nuevas],
             "en_espera_tope": [f["slug"] for f in candidatas[cupo:]], "bloqueadas": bloqueadas, "pausada": pausa,
             "escalones": cfg.get("publicacion", {}).get("escalones") or [], "escalon_actual": i + 1,
-            "tope_hoy": tope, "publicadas_hoy": len(hoy_ya)}
+            "tope_hoy": tope, "publicadas_hoy": len(hoy_ya), "publicacion_automatica": auto}

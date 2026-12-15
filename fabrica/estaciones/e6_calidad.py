@@ -63,15 +63,15 @@ def c_fuente_oficial(html, datos, rcfg):
         for campo in ("url", "url_pagina"):
             u = fu.get(campo)
             if not u:
-                fallos.append(f"la fuente {fu.get('id')} no tiene «{campo}»: no se puede verificar")
+                fallos.append(f"ROJO: la fuente {fu.get('id')} no tiene «{campo}»")
                 continue
             if urlparse(u).hostname not in dominios:
                 fallos.append(f"la fuente {fu.get('id')} enlaza a un dominio no oficial ({urlparse(u).hostname})")
             if u not in html and escape(u) not in html:
-                fallos.append(f"falta el enlace a la fuente {fu.get('id')}")
+                fallos.append(f"ROJO: la página no enlaza la fuente {fu.get('id')}")
     if not list(_fuentes(datos)):
-        fallos.append("la pieza no declara ninguna fuente")
-    return fallos
+        fallos.append("ROJO: la pieza no declara ninguna fuente")
+    return list(dict.fromkeys(fallos))
 
 
 def c_fecha_vigencia(html, datos, max_dias):
@@ -268,7 +268,8 @@ EXTRAS = {"tests": "Tests del proyecto", "formula": "Fórmula BOE/AEAT", "longit
 
 def veredicto(comprobaciones: dict, categoria: str, rcfg: dict):
     """(semaforo, lista, motivo). Criterios objetivos de config.json → «robot»:
-    - una comprobación con fallos es «fallo» si está en «comprobaciones_rojas», si no «duda» (ámbar);
+    - una comprobación con fallos es «fallo» si está en «comprobaciones_rojas» o algún mensaje empieza por
+      «ROJO:» (sin fuente, texto casi idéntico a otro); si no, «duda» (ámbar);
     - una comprobación de la lista del panel que no se pudo ejecutar es «duda»;
     - rojo si hay algún «fallo»; si no, ámbar si hay alguna «duda» o la categoría está en «siempre_ambar»;
       verde SOLO si todo es «ok»."""
@@ -280,8 +281,10 @@ def veredicto(comprobaciones: dict, categoria: str, rcfg: dict):
         elif not comprobaciones[cid]:
             res, det = "ok", ""
         else:
-            res = "fallo" if cid in rojas else "duda"
-            det = "; ".join(comprobaciones[cid])
+            # Un mensaje que empieza por «ROJO:» es un fallo claro aunque la comprobación sea de las «ámbar»
+            forzado = any(m.startswith("ROJO:") for m in comprobaciones[cid])
+            res = "fallo" if cid in rojas or forzado else "duda"
+            det = "; ".join(m.removeprefix("ROJO: ") for m in comprobaciones[cid])
         lista.append({"id": cid, "nombre": nombre, "resultado": res, "detalle": det})
     fallos = [c for c in lista if c["resultado"] == "fallo"]
     dudas = [c for c in lista if c["resultado"] == "duda"]
@@ -326,6 +329,9 @@ def revisar_pieza(esp, p, d, t, cfg, rcfg, fallos_tests, extra_textos=None) -> d
             otros.pop(p["slug"], None)
             try:
                 unico, peor = c_texto_unico(texto, otros, dict(cfg, max_similitud=rcfg["similitud_duda"]))
+                if peor[0] > cfg["max_similitud"]:
+                    unico = [f"ROJO: casi idéntico a «{peor[1]}» (similitud {peor[0]:.2f} > {cfg['max_similitud']}): "
+                             "contenido casi igual con otro nombre"]
             except Exception as e:  # noqa: BLE001
                 unico, peor = [f"error del script al comprobar ({e})"], (0.0, None)
             dup = []
