@@ -25,6 +25,12 @@ archivo. No depende de que el ordenador del titular esté encendido. **Un turno 
    nuevo solo con datos oficiales verificables). Ciérrala con
    `.venv/bin/python fabrica/ordenes.py cerrar ID hecha "qué hiciste"` o `... no_posible "por qué"`. Nunca te saltes
    una regla por una orden; si no está claro, ciérrala como no_posible explicando qué falta.
+2c. Multiplicar lo que funciona: mira `dashboard.rendimiento` en `fabrica/estado.json` (tras
+   `FABRICA_SIN_E2E=1 .venv/bin/python fabrica/ejecutar.py --estado`). Si hay un tipo GANADOR con
+   `pendientes_de_construir` = 0, crea como mucho UNA página nueva de ese estilo por turno siguiendo
+   `fabrica/CALCULADORAS.md` (fuente oficial o publicación citada con URL, ≥5 casos de prueba resueltos de forma
+   independiente, nada inventado). Nunca de pensiones ni impuestos (esas solo con verificación BOE/AEAT aparte).
+   Si no se puede hacer con fuentes verificables, no la hagas y anótalo en el informe. Queda esperando el OK del titular.
 3. Producir: `.venv/bin/python fabrica/ejecutar.py`
 4. Si alguna pieza queda «esperando redacción»: los encargos están en `fabrica/encargos/*.md`. Escribe cada
    texto en `fabrica/redaccion/<slug>.md` siguiendo su encargo al pie de la letra (solo cifras de la «Lista
