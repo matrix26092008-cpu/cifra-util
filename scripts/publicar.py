@@ -65,9 +65,9 @@ def comprobar_config() -> list[str]:
     return errores
 
 
-# Recursos que el navegador descargaría solo (los enlaces <a> y el <link rel="canonical"> no cargan nada)
+# Recursos que el navegador descargaría solo (los enlaces <a> y los <link rel="canonical"/"alternate"> no cargan nada)
 EXTERNO = re.compile(r"""<(?:script|img|iframe|source|video|audio|embed|object)\b[^>]*\b(?:src|data)=["']?https?://"""
-                     r"""|<link\b(?![^>]*\brel=["']?canonical)[^>]*\bhref=["']?https?://""", re.I)
+                     r"""|<link\b(?![^>]*\brel=["']?(?:canonical|alternate)\b)[^>]*\bhref=["']?https?://""", re.I)
 
 
 def comprobar_sitio() -> list[str]:
