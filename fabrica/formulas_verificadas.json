@@ -1,4 +1,148 @@
 {
  "_descripcion": "Registro de fórmulas de pensiones e impuestos verificadas a mano contra el BOE o la AEAT. Vacío a propósito: no se ha verificado ninguna, así que el control de calidad rechaza cualquier pieza de estas categorías. Cada entrada debe tener: id, descripcion, norma (texto), url_oficial (https://www.boe.es/... o https://sede.agenciatributaria.gob.es/...), articulo, vigencia_desde (AAAA-MM-DD), vigencia_hasta (AAAA-MM-DD o null), verificado_el (AAAA-MM-DD), verificado_por, modulo (fabrica/formulas/<id>.py con calcular(**entrada)) y casos_prueba [{entrada:{...}, esperado: número, origen: 'ejemplo del BOE/AEAT ...'}].",
- "formulas": []
+ "formulas": [
+  {
+   "id": "irpf_cuota_integra",
+   "descripcion": "IRPF ejercicio 2025, régimen común: base desde el sueldo (solo trabajo), mínimo personal y familiar (contribuyente y descendientes) estatal y autonómico, y cuota íntegra estatal y autonómica (escalas general y del ahorro).",
+   "norma": "Ley 35/2006, del IRPF: arts. 19.2, 20, 56, 57, 58, 61, 63, 66, 74 y 76 (texto consolidado BOE-A-2006-20764, última actualización publicada el 25/11/2026). Escalas y mínimos autonómicos 2025: normativa de cada comunidad recogida en el Manual práctico de Renta 2025 de la AEAT.",
+   "url_oficial": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+   "url_aeat": "https://sede.agenciatributaria.gob.es/static_files/Sede/Biblioteca/Manual/Practicos/IRPF/IRPF-2025/ManualRenta2025Parte1_es_es.pdf",
+   "articulo": "19.2, 20, 56, 57, 58, 61, 63, 66, 74, 76",
+   "ejercicio": "2025",
+   "vigencia_desde": "2025-01-01",
+   "vigencia_hasta": null,
+   "revisar_antes_de": "2027-04-01",
+   "_vigencia": "Normas del ejercicio 2025 (Renta 2025, declarada en 2026). La página lo dice. Revisar cuando la AEAT publique el Manual de Renta 2026.",
+   "verificado_el": "2026-12-15",
+   "verificado_por": "Claude (modelo Opus) contra el BOE consolidado y el Manual práctico de Renta 2025 de la AEAT; copia en fabrica/verificaciones/irpf_2025/",
+   "modulo": "irpf_cuota_integra",
+   "casos_prueba": [
+    {
+     "entrada": {
+      "operacion": "cuota_integra",
+      "parte": "estatal",
+      "ccaa": "aragon",
+      "base_general": 23900,
+      "base_ahorro": 2800,
+      "minimo_estatal": 5550,
+      "minimo_autonomico": 5550
+     },
+     "esperado": 2406.5,
+     "origen": "Manual práctico de Renta 2025 (AEAT), Parte 1, cap. 15, «Ejemplo práctico: cálculo de las cuotas íntegras», pág. 1132-1133: cuota íntegra estatal"
+    },
+    {
+     "entrada": {
+      "operacion": "cuota_integra",
+      "parte": "autonomica",
+      "ccaa": "aragon",
+      "base_general": 23900,
+      "base_ahorro": 2800,
+      "minimo_estatal": 5550,
+      "minimo_autonomico": 5550
+     },
+     "esperado": 2360.64,
+     "origen": "Manual práctico de Renta 2025 (AEAT), Parte 1, cap. 15, mismo ejemplo: cuota íntegra autonómica (Aragón)"
+    },
+    {
+     "entrada": {
+      "operacion": "cuota_integra",
+      "parte": "estatal",
+      "ccaa": "castilla_y_leon",
+      "base_general": 26800,
+      "base_ahorro": 0,
+      "minimo_estatal": 5550,
+      "minimo_autonomico": 5550
+     },
+     "esperado": 2575.5,
+     "origen": "Manual práctico de Renta 2025 (AEAT), Parte 1, cap. 15, ejemplo de rentas exentas con progresividad (Castilla y León), pág. 1143: cuota resultante 1"
+    },
+    {
+     "entrada": {
+      "operacion": "cuota_integra",
+      "parte": "autonomica",
+      "ccaa": "castilla_y_leon",
+      "base_general": 26800,
+      "base_ahorro": 0,
+      "minimo_estatal": 5550,
+      "minimo_autonomico": 5550
+     },
+     "esperado": 2475.0,
+     "origen": "Manual práctico de Renta 2025 (AEAT), Parte 1, mismo ejemplo: cuota resultante 2"
+    },
+    {
+     "entrada": {
+      "operacion": "escala",
+      "ambito": "estatal",
+      "base": 51000
+     },
+     "esperado": 7285.75,
+     "origen": "Manual práctico de Renta 2025 (AEAT), Parte 1, cap. 15, ejemplo de anualidades por alimentos (C. Valenciana), pág. 1140: cuota 3"
+    },
+    {
+     "entrada": {
+      "operacion": "escala",
+      "ambito": "valenciana",
+      "base": 51000
+     },
+     "esperado": 7330.0,
+     "origen": "Manual práctico de Renta 2025 (AEAT), Parte 1, mismo ejemplo: cuota 4 (escala autonómica valenciana)"
+    },
+    {
+     "entrada": {
+      "operacion": "escala",
+      "ambito": "valenciana",
+      "base": 8085
+     },
+     "esperado": 727.65,
+     "origen": "Manual práctico de Renta 2025 (AEAT), Parte 1, mismo ejemplo: cuota 8"
+    },
+    {
+     "entrada": {
+      "operacion": "escala",
+      "ambito": "ahorro",
+      "base": 5000
+     },
+     "esperado": 475.0,
+     "origen": "Manual práctico de Renta 2025 (AEAT), Parte 1, mismo ejemplo: gravamen estatal del ahorro"
+    },
+    {
+     "entrada": {
+      "operacion": "minimo",
+      "parte": "estatal",
+      "ccaa": "valenciana",
+      "edad": 40,
+      "hijos": 2,
+      "menores3": 0,
+      "hijos_compartidos": true
+     },
+     "esperado": 8100.0,
+     "origen": "Manual práctico de Renta 2025 (AEAT), Parte 1, cap. 14, Ejemplo 2 (pareja de hecho, C. Valenciana), pág. 1100: mínimo estatal en tributación individual"
+    },
+    {
+     "entrada": {
+      "operacion": "minimo",
+      "parte": "autonomica",
+      "ccaa": "valenciana",
+      "edad": 40,
+      "hijos": 2,
+      "menores3": 0,
+      "hijos_compartidos": true
+     },
+     "esperado": 8910.0,
+     "origen": "Manual práctico de Renta 2025 (AEAT), Parte 1, mismo ejemplo: mínimo autonómico"
+    },
+    {
+     "entrada": {
+      "operacion": "base_trabajo",
+      "bruto": 17240,
+      "cotizaciones": 3600
+     },
+     "esperado": 4338,
+     "origen": "Manual práctico de Renta 2025 (AEAT), Parte 1, cap. 3, caso práctico pág. 264-265: rendimiento neto previo 13.640 → reducción art. 20 de 7.302; el ejemplo resta además 3.500 € por discapacidad, que esta calculadora no aplica (838 + 3.500)"
+    }
+   ],
+   "no_incluye": "deducciones estatales y autonómicas (incluida la deducción por rendimientos del trabajo de 2025), anualidades por alimentos, rentas exentas con progresividad, mínimos por ascendientes y por discapacidad, otras rentas y reducciones (planes de pensiones, tributación conjunta), País Vasco y Navarra.",
+   "comprobaciones_extra": "Escalas: cada tramo coincide con el anterior + resto × tipo (tolerancia 0,02 €). Art. 20: los tres tramos empalman sin saltos (7.302 € en 14.852; 2.364,34 € en 17.673,52; 0 € en 19.747,5), como los define el BOE; no hay ejemplo oficial de los tramos 2.º y 3.º."
+  }
+ ]
 }
