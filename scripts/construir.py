@@ -409,7 +409,23 @@ def incorporar_fabrica(fabrica: list[dict]):
             texto = texto.replace('<section class="seccion" aria-labelledby="t-fuentes">',
                                   bloque_relacionadas(rel[f["slug"]], nombres) + '<section class="seccion" aria-labelledby="t-fuentes">', 1)
         texto = ajustar_hreflang(texto, f, fabrica)
+        texto = adaptar_contador(texto)
         destino.write_text(texto, encoding="utf-8")
+
+
+_BASE_PLANTILLA = (WEB / "plantilla" / "base.html").read_text(encoding="utf-8")
+_BEACON = re.search(r"<script>/\* contador anónimo.*?</script>\n", _BASE_PLANTILLA, re.S).group(0)
+
+
+def adaptar_contador(texto: str) -> str:
+    """Páginas empaquetadas antes del contador anónimo: mismo cambio mecánico que la plantilla
+    (CSP connect-src 'self', pie sin «sin analítica» y el beacon al mismo servidor). No toca el contenido."""
+    if "connect-src" not in texto:
+        texto = texto.replace("img-src data:; base-uri", "img-src data:; connect-src 'self'; base-uri", 1)
+    texto = texto.replace("Sin cookies, sin analítica y sin peticiones", "Sin cookies y sin peticiones")
+    if "sendBeacon('/_c'" not in texto and "</body>" in texto:
+        texto = texto.replace("</body>", _BEACON + "</body>", 1)
+    return texto
 
 
 def _idiomas():

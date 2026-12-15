@@ -15,7 +15,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://cifra-util.matrix26092008.workers.dev/"}, {"@type": "ListItem", "position": 2, "name": "Calculadoras", "item": "https://cifra-util.matrix26092008.workers.dev/calculadoras/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de 1RM (repetición máxima) para el gimnasio", "item": "https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-1rm-repeticion-maxima/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de 1RM: tu repetición máxima en el gimnasio", "url": "https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-1rm-repeticion-maxima/", "description": "Estima tu 1RM con las fórmulas de Epley y Brzycki a partir del peso y las repeticiones, y consulta una tabla de porcentajes para planificar tus series.", "applicationCategory": "HealthApplication", "operatingSystem": "Web", "inLanguage": "es", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <script>/* tema antes de pintar: evita el parpadeo. Se guarda en localStorage (no es una cookie). */
 (function(){try{var t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
@@ -310,7 +310,7 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
   <div class="contenedor">
     <p><strong>Cifra Útil</strong> · Herramientas con datos oficiales sobre vivienda, pensiones e impuestos.</p>
     <p>Origen de los datos: Ministerio de Vivienda y Agenda Urbana · Elaboración propia con datos extraídos del sitio web del INE: www.ine.es.</p>
-    <p>Esta web no está vinculada a ningún organismo público ni cuenta con su patrocinio o aprobación. Sin cookies, sin analítica y sin peticiones a otros servidores: todos los cálculos se hacen en tu navegador.</p>
+    <p>Esta web no está vinculada a ningún organismo público ni cuenta con su patrocinio o aprobación. Sin cookies y sin peticiones a otros servidores: todos los cálculos se hacen en tu navegador.</p>
     <p class="pie__meta">Datos actualizados por la fuente: 15/12/2026 · Página generada: 15/12/2026 · <a href="../../como-calculamos.html">Cómo calculamos</a> · <a href="../../fuentes-y-licencias.html">Fuentes y licencias</a> · <a href="../../aviso-legal.html">Aviso legal</a> · <a href="../../privacidad.html">Privacidad</a></p>
   </div>
 </footer>
@@ -389,5 +389,7 @@ function escapar(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').
 })();
 
 </script>
+<script>/* contador anónimo de páginas vistas: solo la ruta, al mismo servidor, sin cookies ni identificadores */
+if(!navigator.webdriver&&/^https?:$/.test(location.protocol)&&navigator.sendBeacon){try{navigator.sendBeacon('/_c',location.pathname)}catch(e){}}</script>
 </body>
 </html>
