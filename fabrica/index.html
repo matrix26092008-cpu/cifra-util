@@ -724,11 +724,42 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
 .vis-pie p{margin:0}.vis-pie b{color:var(--txt)}
 
 /* ---------- Ingresos ---------- */
-.ing{display:grid;place-items:center;text-align:center;gap:12px;padding:64px 24px;border:1px dashed var(--bd2);border-radius:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--ui) 6%,var(--panel)),var(--panel))}
-.ing .vi{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;background:color-mix(in srgb,var(--ui) 14%,var(--c2));color:var(--ui);border:1px solid color-mix(in srgb,var(--ui) 40%,transparent);box-shadow:0 14px 34px -14px rgba(255,106,26,.6)}
-.ing .vi .sic{width:34px;height:34px}
-.ing h2{margin:6px 0 0;font-size:24px}
-.ing p{margin:0;max-width:52ch;color:var(--mut);font-size:14.5px}
+.ing2{display:flex;flex-direction:column;gap:16px}
+.ing-av{border:1px solid var(--aviso);border-left-width:4px;border-radius:10px;padding:11px 14px;font-size:13.5px;line-height:1.45;background:color-mix(in srgb,var(--aviso) 11%,transparent);color:var(--txt)}
+.ing-av b{color:var(--aviso)}
+.ing-top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px}
+.ing-big{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:flex-end}
+.ing-big .kc-n{margin:12px 0 4px}
+.ing-pc{display:inline-flex;align-items:center;margin-left:10px;vertical-align:middle;font-size:13px}
+.ing-mes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ing-mes .kc-n{font-size:30px;margin:10px 0 2px}
+.ing-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ing-3 .kc-n{font-size:34px}
+.ing-3 .ing-sub{margin:2px 0 0;font-size:13px;color:var(--mut)}
+.ing-red{display:inline-block;margin-top:10px;font-size:12px;color:var(--mut);border:1px solid var(--linea);background:var(--c2);padding:2px 9px;border-radius:999px}
+.ing-gw{position:relative;min-height:220px}
+.ing-gw svg{display:block;width:100%;max-width:100%}
+.ing-gw svg:focus-visible{outline:2px solid var(--ui);outline-offset:2px;border-radius:6px}
+.ing-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--mut);margin:0 0 6px}
+.ing-leg i{display:inline-block;width:18px;height:0;border-top:3px solid var(--ui);vertical-align:middle;margin-right:6px;border-radius:2px}
+.ing-leg i.d{border-top:2px dashed var(--mut)}
+.ing-sup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0}
+.ing-sup label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:650;color:var(--mut)}
+.ing-in{min-height:38px;border-radius:9px;border:1px solid var(--bd2);background:var(--c2);color:var(--txt);padding:0 10px;font:inherit;font-size:14px;font-variant-numeric:tabular-nums;min-width:0;width:100%}
+.ing-in:focus-visible{outline:2px solid var(--ui);outline-offset:1px}
+.ing-fila{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:6px}
+.ing-uso{font-size:12.5px;color:var(--mut);margin:0}
+.ing-uso b{color:var(--txt)}
+.ing-sim{border:1px dashed var(--aviso);border-radius:12px;padding:16px 18px;background:color-mix(in srgb,var(--aviso) 7%,var(--panel))}
+.ing-sim h2{margin:0 0 4px;font-size:15px}
+.ing-sim .sello{display:inline-block;margin-left:8px;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--aviso);border:1px solid var(--aviso);border-radius:999px;padding:2px 9px;vertical-align:middle}
+.ing-sim p{margin:4px 0;font-size:13.5px;color:var(--mut)}
+.ing-sim-n{max-width:220px}
+.ing-fm td:first-child{font-weight:650}
+.ing-fm td.f{color:var(--mut)}
+.ing-fm tr.tot td{font-weight:750;border-top:2px solid var(--bd2)}
+@media (max-width:900px){.ing-top,.ing-3{grid-template-columns:minmax(0,1fr)}.ing-sup{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.ing-mes .kc-n{font-size:24px}}
 
 /* ---------- Asistente IA ---------- */
 .ia-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
@@ -1065,6 +1096,12 @@ html[data-modo=dia] .pal-fondo{background:rgba(20,25,35,.4)}
         </div>
         <span class="pill-ok" id="pillAct" role="status"><i aria-hidden="true"></i><span id="pillTxt">Actualizado</span></span>
       </div>
+      <div class="ga" id="accIng" hidden>
+        <div class="seg" role="radiogroup" aria-label="Visitas al día que se usan para estimar" id="segIngBase">
+          <button type="button" role="radio" data-b="ultimo" aria-checked="true">Último día</button>
+          <button type="button" role="radio" data-b="media7" aria-checked="false">Media 7 días</button>
+        </div>
+      </div>
       <div class="ga" id="accIA" hidden>
         <button type="button" class="btn" id="btnNuevoChat" data-ic="refresh"><span class="t">Nueva conversación</span></button>
       </div>
@@ -1183,12 +1220,7 @@ html[data-modo=dia] .pal-fondo{background:rgba(20,25,35,.4)}
 </div>
 
 <div class="vista" id="vIng" hidden>
-  <section class="ing" aria-labelledby="ingT">
-    <span class="vi" data-ic="euro" aria-hidden="true"></span>
-    <h2 id="ingT">Ingresos</h2>
-    <p>Próximamente: el titular explicará cómo se mide. Aquí no se muestran cifras hasta que haya una fuente real.</p>
-    <button type="button" class="btn" disabled aria-disabled="true" data-ic="lock"><span class="t">Conectar una fuente · no disponible aún</span></button>
-  </section>
+  <div class="ing2" id="ingCuerpo"></div>
 </div>
 
 <div class="vista" id="vIA" hidden>
@@ -2436,7 +2468,7 @@ function pintar(E,inst){
   if(E.pausado)ti.appendChild(document.createTextNode(' · fábrica en pausa'));
   var bp=E.publicacion;if(bp&&typeof bp.pausada==='boolean'&&bp.pausada!==pubSrv){pubSrv=bp.pausada;if(bp.pausada!==pubPausa)ponPubPausa(bp.pausada,true)}
   camara();robotRefrescar(E);pintarPub(E);pintarEnc(E);
-  pintarCab(E);pintarVis(E);
+  pintarCab(E);pintarVis(E);pintarIng(E);
   if(selId||selEst)refrescarFicha(true);
 }
 
@@ -2964,6 +2996,135 @@ function pintarVis(E,fuerza){
   else gw2.appendChild(visVacio('Aún no hay visitas cargadas',['Pega los datos de Search Console en ',el('code',{text:'data/visitas.csv'}),' (fecha, url, visitas, origen).'],'chart'));
   hidrata(b);
 }
+
+/* ---------------- Ingresos (estimación con supuestos; NO son ingresos reales) ---------------- */
+var KING='fab_ingresos_supuestos',KINGB='fab_ingresos_base',ingBase=(ls.get(KINGB)==='media7'?'media7':'ultimo'),ingKey='',ingSim=2534,ingRz=null;
+function nv(n){return Number(n).toLocaleString('es-ES',{maximumFractionDigits:0,useGrouping:'always'})}
+function numES(x){var n=parseFloat(String(x).replace(',','.').trim());return isFinite(n)&&n>=0?n:null}
+function usd(n,d){d=d==null?2:d;return '$'+Number(n).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'})}
+function cfgIng(E){
+  var c=E&&E.ingresos_config&&typeof E.ingresos_config==='object'?E.ingresos_config:{},a=c.anuncios||{},f=c.afiliacion||{};
+  var rpm=numES(a.rpm),ctr=numES(f.ctr),ppc=numES(f.pago_por_clic);
+  return {moneda:c.moneda||'USD',redA:a.red||'Google AdSense',redF:f.red||'LeadGid',rpm:rpm==null?3:rpm,ctr:ctr==null?.01:ctr,ppc:ppc==null?.1:ppc,activos:c.activos===true}}
+function supIng(E){
+  var f=cfgIng(E),g=null;try{g=JSON.parse(ls.get(KING)||'null')}catch(e){g=null}
+  var r=g&&numES(g.rpm),c=g&&numES(g.ctr),p=g&&numES(g.ppc),own=r!=null&&c!=null&&p!=null;
+  return {rpm:own?r:f.rpm,ctr:own?c:f.ctr,ppc:own?p:f.ppc,propios:own&&(r!==f.rpm||c!==f.ctr||p!==f.ppc),fab:f}}
+function calcIng(v,S){var a=Math.round(v*S.rpm/1000*100)/100,f=Math.round(v*S.ctr*S.ppc*100)/100,t=Math.round((a+f)*100)/100,m=Math.round(t*30);return {v:v,a:a,f:f,t:t,am:Math.round(a*30),fm:Math.round(f*30),m:m,y:m*12}}
+function datosIng(E){
+  var dm=esDemo(),S=supIng(E),serie;
+  if(dm){var n=Date.now(),vs=[1980,2050,2210,2150,2330,2290,2400,2534];serie=vs.map(function(v,i){return {f:new Date(n-(vs.length-1-i)*864e5).toISOString().slice(0,10),v:v}})}
+  else serie=normDash(E).serie;
+  var L=serie.length,hoy,ay=null,etq;
+  if(ingBase==='media7'&&L){var u=serie.slice(-7),pr=serie.slice(-14,-7);hoy=u.reduce(function(s,x){return s+x.v},0)/u.length;ay=pr.length?pr.reduce(function(s,x){return s+x.v},0)/pr.length:null;hoy=Math.round(hoy);ay=ay==null?null:Math.round(ay);etq='media de los últimos '+u.length+(u.length===1?' día':' días')}
+  else{hoy=L?serie[L-1].v:0;ay=L>1?serie[L-2].v:null;etq=L?'último día ('+fDia(serie[L-1].f,{day:'numeric',month:'long'})+')':'sin días cargados'}
+  return {dm:dm,S:S,serie:serie,v:hoy,ay:ay,etq:etq,cur:calcIng(hoy,S),prev:ay==null?null:calcIng(ay,S)}}
+function avisoIng(f,dm){return 'Estimación con tus supuestos, no ingresos reales. Ahora mismo los anuncios y la afiliación '+(f.activos?'están activados en la web: aun así estas cifras son una estimación, los ingresos reales salen de tu cuenta de la red, no de aquí.':'están desactivados en la web (activos: false), así que los ingresos reales son 0 $.')}
+function grafArea(cont,serie,S){
+  var D=serie.map(function(x){return {f:x.f,t:calcIng(x.v,S).t,v:x.v}}),n=D.length,tip=el('div',{class:'gtip',role:'tooltip',hidden:true}),sv=null,cur=-1;
+  function dib(){
+    if(sv)sv.remove();
+    var W=Math.max(260,Math.round(cont.clientWidth||520)),H=260,ml=50,mr=14,mt=14,mb=30,iw=W-ml-mr,ih=H-mt-mb,mx=0;
+    D.forEach(function(x){if(x.t>mx)mx=x.t});var nt=niceTop(mx),top=nt.top,st=nt.st,xx=function(i){return ml+i*iw/(n-1)},yy=function(v){return mt+ih-v/top*ih};
+    sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 '+W+' '+H);sv.setAttribute('width',W);sv.setAttribute('height',H);sv.setAttribute('tabindex','0');sv.setAttribute('role','group');
+    sv.setAttribute('aria-label','Gráfico de área: ingresos estimados al día, de '+fDia(D[0].f,{day:'numeric',month:'long'})+' a '+fDia(D[n-1].f,{day:'numeric',month:'long'})+'. Estimación, no ingresos reales. Usa las flechas para recorrer los días.');
+    var df=ce('defs',{},sv),lg=ce('linearGradient',{id:'gIngA',x1:0,y1:0,x2:0,y2:1},df);ce('stop',{offset:0,'stop-color':'#ff6a1a','stop-opacity':.38},lg);ce('stop',{offset:1,'stop-color':'#ff6a1a','stop-opacity':.02},lg);
+    for(var t=0;t<=top+1e-9;t+=st){var y=yy(t);ce('line',{x1:ml,x2:W-mr,y1:y,y2:y,class:'g-gl'+(t===0?' z':'')},sv);ce('text',{x:ml-8,y:y+4,'text-anchor':'end',class:'g-ax'},sv).textContent='$'+f2(Math.round(t*100)/100)}
+    var lab=Math.max(1,Math.ceil(n/Math.max(1,Math.floor(iw/70))));
+    D.forEach(function(x,i){if((n-1-i)%lab===0)ce('text',{x:xx(i),y:H-9,'text-anchor':i===0?'start':i===n-1?'end':'middle',class:'g-ax'},sv).textContent=fDia(x.f)});
+    var pts=D.map(function(x,i){return xx(i)+' '+yy(x.t)});
+    ce('path',{d:'M'+xx(0)+' '+yy(0)+'L'+pts.join('L')+'L'+xx(n-1)+' '+yy(0)+'Z',fill:'url(#gIngA)'},sv);
+    var pa=[];for(var i=1;i<n;i++)pa.push(xx(i)+' '+yy(D[i-1].t));
+    ce('path',{d:'M'+pa.join('L'),fill:'none',stroke:'var(--mut)','stroke-width':2,'stroke-dasharray':'6 5','stroke-linejoin':'round'},sv);
+    ce('path',{d:'M'+pts.join('L'),fill:'none',stroke:'var(--ui)','stroke-width':2.6,'stroke-linejoin':'round','stroke-linecap':'round'},sv);
+    var dot=ce('circle',{r:5,fill:'var(--ui)',stroke:'var(--panel)','stroke-width':2,visibility:'hidden'},sv);
+    ce('circle',{cx:xx(n-1),cy:yy(D[n-1].t),r:4,fill:'var(--ui)',stroke:'var(--panel)','stroke-width':2},sv);
+    function ver(i){i=Math.max(0,Math.min(n-1,i));cur=i;var x=D[i],cx=xx(i),cy=yy(x.t);dot.setAttribute('cx',cx);dot.setAttribute('cy',cy);dot.setAttribute('visibility','visible');
+      tip.textContent='';tip.appendChild(el('div',{},[el('b',{text:fDia(x.f,{day:'numeric',month:'long'})}),el('p',{},[el('i'),'Ingresos estimados: ',el('b',{text:usd(x.t)})]),el('p',{class:'gn',text:(i?'Día anterior: '+usd(D[i-1].t):'Primer día de la serie')+' · '+nv(x.v)+' visitas'})]));tip.hidden=false;
+      var w=tip.offsetWidth,hh=tip.offsetHeight,l=Math.max(4,Math.min(W-w-4,cx-w/2)),tp=cy-hh-14;if(tp<0)tp=cy+14;tip.style.left=l+'px';tip.style.top=tp+'px'}
+    function ocu(){cur=-1;dot.setAttribute('visibility','hidden');tip.hidden=true}
+    sv.addEventListener('pointermove',function(e){var r=sv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;ver(Math.round((x-ml)/iw*(n-1)))});
+    sv.addEventListener('pointerleave',function(){if(document.activeElement!==sv)ocu()});sv.addEventListener('focus',function(){ver(cur<0?n-1:cur)});sv.addEventListener('blur',ocu);
+    sv.addEventListener('keydown',function(e){var k=e.key,d=k==='ArrowLeft'?-1:k==='ArrowRight'?1:0;if(k==='Home')ver(0);else if(k==='End')ver(n-1);else if(d)ver((cur<0?n-1:cur)+d);else return;e.preventDefault()});
+    cont.insertBefore(sv,cont.firstChild)}
+  cont.appendChild(tip);dib();return dib}
+function pintarIng(E,fuerza){
+  if(vista!=='ing'||!E)return;
+  var Dg=datosIng(E),S=Dg.S,c=Dg.cur,dm=Dg.dm,sup=S;
+  var key=JSON.stringify([Dg.serie,ingBase,dm,S.rpm,S.ctr,S.ppc,S.fab.activos,S.fab.redA,S.fab.redF,ingSim]);
+  if(!fuerza&&key===ingKey)return;ingKey=key;
+  var b=$('#ingCuerpo'),f=S.fab;b.textContent='';
+  document.querySelectorAll('#segIngBase button').forEach(function(x){x.setAttribute('aria-checked',x.dataset.b===ingBase)});
+  if(dm)b.appendChild(el('div',{class:'rs-demo',role:'note'},[el('b',{text:'DEMO · datos de prueba'}),' · Visitas y cifras inventadas para ver cómo quedará el apartado. Nada de esto es real.']));
+  b.appendChild(el('div',{class:'ing-av',role:'note'},[el('b',{text:'Aviso · '}),avisoIng(f,dm)]));
+  /* gran cifra */
+  var vac=!c.v,pcT=null;
+  if(Dg.prev&&Dg.prev.t>0){var d=(c.t-Dg.prev.t)/Dg.prev.t*100;pcT={d:d,s:(d>=0?'▲ +':'▼ −')+Math.abs(d).toLocaleString('es-ES',{maximumFractionDigits:1})+' % frente a '+(ingBase==='media7'?'los 7 días anteriores':'ayer')}}
+  var big=el('section',{class:'kc','aria-labelledby':'ingK1'},[el('div',{class:'kc-t'},[el('span',{class:'ico','data-ic':'euro'}),el('span',{id:'ingK1',text:'Ingresos al día (estimados)'}),dm?el('span',{class:'chip',style:'--c:var(--aviso)',text:'DEMO'}):null]),
+    el('p',{class:'kc-n or'},[vac?'0 $':usd(c.t),pcT?el('span',{class:'chipv ing-pc'+(pcT.d<0?' r':''),text:pcT.s}):null]),
+    el('p',{class:'kc-s',text:vac?'Sin visitas de Google cargadas: no hay base para estimar. Carga data/visitas.csv con los datos de Search Console y aquí verás la estimación.':'con '+nv(c.v)+' visitas de Google al día · '+(Dg.prev?(ingBase==='media7'?'7 días anteriores ':'ayer ')+usd(Dg.prev.t):'sin día anterior para comparar')+' · base: '+Dg.etq})]);
+  var mes=el('section',{class:'kc ing-mes','aria-label':'Proyección mensual y anual'},[
+    el('div',{},[el('div',{class:'kc-t',text:'Al mes'}),el('p',{class:'kc-n',text:vac?'0 $':usd(c.m,0)}),el('p',{class:'kc-s',text:'día × 30'})]),
+    el('div',{},[el('div',{class:'kc-t',text:'Al año'}),el('p',{class:'kc-n',text:vac?'0 $':usd(c.y,0)}),el('p',{class:'kc-s',text:'mes × 12'})])]);
+  b.appendChild(el('div',{class:'ing-top'},[big,mes]));
+  /* gráfico */
+  var gc=el('section',{class:'gc','aria-labelledby':'ingG'}),gh=el('div',{class:'gc-h'},[el('h2',{id:'ingG',text:'Evolución de los ingresos estimados'})]);gc.appendChild(gh);
+  var gw=el('div',{class:'ing-gw'});
+  if(Dg.serie.length>1){gc.appendChild(el('p',{class:'ing-leg'},[el('span',{},[el('i'),'Cada día']),el('span',{},[el('i',{class:'d'}),'Día anterior (línea discontinua)']),el('span',{text:'Visitas de cada día × tus supuestos'})]));gc.appendChild(gw);b.appendChild(gc);var re=grafArea(gw,Dg.serie,S);ingRz=re}
+  else{ingRz=null;gc.appendChild(gw);gw.appendChild(visVacio('Aún no hay evolución que dibujar','Hacen falta al menos 2 días de visitas de Google. Cuando cargues data/visitas.csv con datos de Search Console, aquí verás cómo cambian los ingresos estimados día a día.','chart'));b.appendChild(gc)}
+  /* tres tarjetas */
+  function tj(id,ic,tit,val,mval,sub,red,ex){return el('section',{class:'kc','aria-labelledby':id},[el('div',{class:'kc-t'},[el('span',{class:'ico','data-ic':ic}),el('span',{id:id,text:tit})]),el('p',{class:'kc-n',text:val}),el('p',{class:'ing-sub',text:mval}),ex?el('p',{class:'ing-sub',text:ex}):null,red?el('span',{class:'ing-red',text:red}):null].filter(Boolean))}
+  var cl=Math.round(S.ctr*10000)/100,pc=S.ctr>0?'1 de cada '+nv(Math.round(1/S.ctr))+' hace clic':'sin clics',ppt=usd(S.ppc);
+  b.appendChild(el('div',{class:'ing-3'},[
+    tj('ingK2','euro','Anuncios',vac?'0 $':usd(c.a),(vac?'0 $':usd(c.am,0))+' al mes',usd(S.rpm)+' RPM por cada 1.000 visitas','Red: '+f.redA+(f.activos?'':' · desactivada'),null),
+    tj('ingK3','globe','Afiliación',vac?'0 $':usd(c.f),(vac?'0 $':usd(c.fm,0))+' al mes',pc+' · '+ppt,'Red: '+f.redF+(f.activos?'':' · desactivada'),null),
+    tj('ingK4','search','Visitas de Google',nv(c.v),nv(c.v*30)+' al mes','visitas al día',null,Dg.etq)]));
+  /* supuestos editables */
+  var sp=el('section',{class:'tc','aria-labelledby':'ingS'},[el('h2',{id:'ingS',text:'Tus supuestos (editables)'})]);
+  sp.appendChild(el('p',{class:'ing-uso'},[el('b',{text:S.propios?'Estás usando TUS supuestos':'Estás usando los de la fábrica'}),S.propios?' (guardados en este navegador). Los de la fábrica son: RPM '+usd(f.rpm)+', clic '+f2(f.ctr*100)+' %, pago por clic '+usd(f.ppc)+'.':' (los de data/config del estado). Cámbialos y se guardan solo en este navegador.']));
+  var iR=el('input',{class:'ing-in',id:'ingRpm',inputmode:'decimal',value:String(S.rpm).replace('.',','),'aria-describedby':'ingErr'}),iC=el('input',{class:'ing-in',id:'ingCtr',inputmode:'decimal',value:String(Math.round(S.ctr*10000)/100).replace('.',','),'aria-describedby':'ingErr'}),iP=el('input',{class:'ing-in',id:'ingPpc',inputmode:'decimal',value:String(S.ppc).replace('.',','),'aria-describedby':'ingErr'});
+  sp.appendChild(el('div',{class:'ing-sup'},[el('label',{},['RPM (USD por cada 1.000 visitas)',iR]),el('label',{},['% de visitas que hacen clic',iC]),el('label',{},['Pago por clic (USD)',iP])]));
+  var er=el('p',{class:'ing-uso',id:'ingErr',role:'status'}),bR=el('button',{type:'button',class:'btn btn-sm',id:'ingRest',text:'Volver a los de la fábrica'});bR.disabled=!S.propios;
+  sp.appendChild(el('div',{class:'ing-fila'},[bR,er]));
+  function guarda(){var r=numES(iR.value),c2=numES(iC.value),p=numES(iP.value);
+    if(r==null||c2==null||p==null||c2>100){er.textContent='Escribe números válidos (0 o más; el % de clic, hasta 100).';return}
+    er.textContent='';ls.set(KING,JSON.stringify({rpm:r,ctr:c2/100,ppc:p}));pintarIng(actual,true)}
+  [iR,iC,iP].forEach(function(i){i.addEventListener('change',function(){guarda();var q=$('#'+i.id);if(q)q.focus()})});
+  bR.onclick=function(){try{localStorage.removeItem(KING)}catch(e){}pintarIng(actual,true);aviso('Vuelves a los supuestos de la fábrica.')};
+  b.appendChild(sp);
+  /* simulador sin visitas */
+  if(vac){var sm=calcIng(ingSim,S),sc=el('section',{class:'ing-sim','aria-labelledby':'ingSm'},[el('h2',{id:'ingSm'},['Simulador de ingresos',el('span',{class:'sello',text:'SIMULACIÓN'})]),
+    el('p',{text:'No son visitas tuyas: es un «y si…» con tus supuestos.'})]);
+    var iN=el('input',{class:'ing-in ing-sim-n',id:'ingN',inputmode:'numeric',value:String(ingSim)});
+    sc.appendChild(el('label',{class:'ing-uso',for:'ingN'},['Si tuviera ',iN,' visitas al día']));
+    sc.appendChild(el('p',{},[el('b',{text:'SIMULACIÓN · '}),'Anuncios '+usd(sm.a)+' + Afiliación '+usd(sm.f)+' = '+usd(sm.t)+' al día · '+usd(sm.m,0)+' al mes · '+usd(sm.y,0)+' al año.']));
+    iN.addEventListener('change',function(){var n=numES(iN.value);if(n==null)return;ingSim=Math.round(n);pintarIng(actual,true);var q=$('#ingN');if(q)q.focus()});
+    b.appendChild(sc)}
+  /* cómo se calcula */
+  var tc=el('section',{class:'tc','aria-labelledby':'ingC'},[el('h2',{id:'ingC',text:'Cómo se calcula'})]);
+  var vv=vac?'visitas':nv(c.v)+' visitas';
+  tc.appendChild(el('div',{class:'tw'},[el('table',{class:'tb ing-fm'},[el('thead',{},[el('tr',{},[el('th',{scope:'col',text:'Concepto'}),el('th',{scope:'col',text:'Fórmula'}),el('th',{scope:'col',class:'n',text:'Al día'})])]),el('tbody',{},[
+    el('tr',{},[el('td',{text:'Anuncios'}),el('td',{class:'f',text:'visitas × '+usd(S.rpm)+' por cada 1.000 visitas'}),el('td',{class:'n',text:usd(c.a)})]),
+    el('tr',{},[el('td',{text:'Afiliación'}),el('td',{class:'f',text:'visitas × '+f2(S.ctr*100)+' % de clic × '+usd(S.ppc)+' por clic'}),el('td',{class:'n',text:usd(c.f)})]),
+    el('tr',{class:'tot'},[el('td',{text:'Total al día'}),el('td',{class:'f',text:'anuncios + afiliación (con '+vv+')'}),el('td',{class:'n',text:usd(c.t)})])])])]));
+  tc.appendChild(el('p',{class:'ing-uso',text:'Al mes = total al día × 30 (redondeado). Al año = al mes × 12. Visitas al día: '+Dg.etq+'. Es una estimación: el RPM y el % de clic reales dependen de la red y de tu tráfico.'}));
+  b.appendChild(tc);hidrata(b)}
+document.querySelectorAll('#segIngBase button').forEach(function(x){x.addEventListener('click',function(){ingBase=x.dataset.b;ls.set(KINGB,ingBase);pintarIng(actual,true)})});
+window.addEventListener('resize',function(){if(vista==='ing'&&ingRz)ingRz()});
+function respIng(E,id){
+  var Dg=datosIng(E),S=Dg.S,c=Dg.cur,f=S.fab,pre=Dg.dm?'[demo] ':'',L=[];
+  if(id==='ingcalc'){
+    L.push('Anuncios = visitas × '+usd(S.rpm)+' por cada 1.000 visitas ('+f.redA+').');
+    L.push('Afiliación = visitas × '+f2(S.ctr*100)+' % de clic × '+usd(S.ppc)+' por clic ('+f.redF+').');
+    L.push('Total al día = anuncios + afiliación. Al mes = día × 30; al año = mes × 12.');
+    L.push(S.propios?'Uso tus supuestos guardados en este navegador.':'Uso los supuestos de la fábrica.');
+    L.push(avisoIng(f,Dg.dm));return pre+L.join('\n')}
+  if(!c.v){
+    var sm=calcIng(ingSim,S);
+    L.push('Ahora mismo no hay visitas de Google cargadas, así que no puedo estimar nada con datos tuyos: 0 $. Carga data/visitas.csv con datos de Search Console.');
+    L.push('SIMULACIÓN, no es tu caso: con '+nv(ingSim)+' visitas al día y tus supuestos saldrían '+usd(sm.t)+' al día, '+usd(sm.m,0)+' al mes y '+usd(sm.y,0)+' al año.')}
+  else L.push('Estimación: con '+nv(c.v)+' visitas de Google al día ('+Dg.etq+') saldrían '+usd(c.t)+' al día ('+usd(c.a)+' de anuncios + '+usd(c.f)+' de afiliación), unos '+usd(c.m,0)+' al mes y '+usd(c.y,0)+' al año.');
+  L.push(avisoIng(f,Dg.dm));return pre+L.join('\n')}
 var rzT=null;
 window.addEventListener('resize',function(){clearTimeout(rzT);rzT=setTimeout(function(){if(vista==='vis')grafs.forEach(function(f){f()});var c=$('#fCuerpo');if(c&&c.dataset.pid)ajustaVista(c)},140)});
 /* Exportar: CSV con las series del periodo elegido */
@@ -2995,7 +3156,7 @@ function subCab(v){
   var E=actual||{};
   if(v==='fab')return 'Lote '+(E.lote||'—')+' · escena de la fábrica, control de calidad y registro';
   if(v==='vis')return 'Webs en la web y visitas de Google. Las visitas las cargas tú en data/visitas.csv.';
-  if(v==='ing')return 'Todavía sin fuente de datos.';
+  if(v==='ing')return 'Estimación con tus supuestos. Todavía no son ingresos reales.';
   return 'Pregúntale a la fábrica: responde solo con los datos del estado.'}
 function irA(v,o){
   o=o||{};if(!VISTAS[v])v='fab';
@@ -3005,9 +3166,10 @@ function irA(v,o){
   document.querySelectorAll('.nv').forEach(function(a){if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#titTxt').textContent=VISTAS[v][0];$('#migSec').textContent=VISTAS[v][0];$('#cabSub').textContent=subCab(v);
   document.title=VISTAS[v][0]+' · Fábrica de páginas';
-  $('#accFab').hidden=v!=='fab';$('#accVis').hidden=v!=='vis';$('#accIA').hidden=v!=='ia';
+  $('#accFab').hidden=v!=='fab';$('#accVis').hidden=v!=='vis';$('#accIA').hidden=v!=='ia';$('#accIng').hidden=v!=='ing';
   if(v==='fab'){arrancar();camara()}else parar();
   if(v==='vis')pintarVis(actual,true);
+  if(v==='ing')pintarIng(actual,true);
   if(v==='ia'){pintarEnc(actual);var lg=$('#chatLog');lg.scrollTop=lg.scrollHeight}
   if(!o.noHash){try{history.replaceState(null,'',VISTAS[v][1])}catch(e){}}
   cierraMenuLateral();cierraPops();
@@ -3127,7 +3289,7 @@ function buscarPieza(E,txt){
   return E.piezas.filter(function(p){var s=norm(String(p.titulo||'')+' '+String(p.slug||''));return t&&s.indexOf(t)>=0}).slice(0,5).map(function(p){
     return {titulo:p.titulo,estado:p.estado,semaforo:p.semaforo||null,motivo:p.motivo||null,comprobaciones:(Array.isArray(p.comprobaciones)?p.comprobaciones:[]).filter(function(c){return c.resultado!=='ok'}).map(function(c){return {nombre:c.nombre,resultado:c.resultado,detalle:c.detalle}})}})}
 function primeraAmbar(E){var i=okIds(E)[0];return i?pz(E,i):null}
-var ICO_CHIP={hoy:'calendar',ambar:'alert',tope:'gauge',rojo:'circlex',visitas:'chart',rend:'chart',espera:'alert',resumen:'calendar',ordenes:'doc'};
+var ICO_CHIP={hoy:'calendar',ambar:'alert',tope:'gauge',rojo:'circlex',visitas:'chart',rend:'chart',espera:'alert',resumen:'calendar',ordenes:'doc',ingresos:'euro',ingcalc:'euro'};
 function respLocal(E,id){
   var b=E.publicacion,pre=E.demo?'[demo] ':'';
   if(id==='hoy'){
@@ -3161,7 +3323,7 @@ function rendDe(E){var d=E&&E.dashboard,r=d&&d.rendimiento;return r&&typeof r===
 function ordenesDe(E){return Array.isArray(E&&E.ordenes)?E.ordenes.filter(function(o){return o&&typeof o==='object'}):null}
 function ordPend(E){var o=ordenesDe(E);return o?o.filter(function(x){return x.estado==='pendiente'}):[]}
 var EST_DESC=['Lee tus consultas de demanda (Search Console o Trends) y las agrupa por tema.','Ordena los temas por demanda y aplica los cupos diarios y por categoría; descarta los ya hechos o bloqueados.','Define el dato único de cada página.','Valida las fuentes oficiales y prepara el recorte de datos de cada pieza.','Monta la página con la plantilla común y el texto redactado; si falta el texto, deja un encargo y la pieza espera.','El robot inspector pasa las comprobaciones y da el semáforo: verde (aprobada), ámbar (necesita tu OK) o rojo (rechazada).','Aplica tus decisiones: lo aprobado se cierra en una caja y queda listo para las motos; lo rechazado vuelve a la cola.'];
-var CHIPS=[['rend','¿Qué webs funcionan mejor?'],['espera','¿Qué espera mi OK?'],['resumen','Resumen de hoy'],['ordenes','¿Qué pasó con mis órdenes?']];
+var CHIPS=[['rend','¿Qué webs funcionan mejor?'],['espera','¿Qué espera mi OK?'],['resumen','Resumen de hoy'],['ordenes','¿Qué pasó con mis órdenes?'],['ingresos','¿Cuánto gano?']];
 function chipsEnc(){return CHIPS}
 /* --- ¿es una orden? (imperativo o petición): el robot no la ejecuta, pide permiso para pasarla a la fábrica --- */
 function limpiaQ(q){var t=norm(q).replace(/[¿¡?!.,;:()«»"]/g,' ').replace(/\s+/g,' ').trim(),r=/^(por favor|oye|hola|vale|ok|entonces|claude|robot|asistente|bueno|mira|a ver|pues|y)\s+/;return t.replace(r,'').replace(r,'')}
@@ -3176,6 +3338,7 @@ function esOrden(q){
 /* --- ¿qué pregunta es? --- */
 function intentLocal(q){var t=norm(q);
   if(/^(hola|buenas|buenos dias|buenas tardes|buenas noches|hey)\b/.test(limpiaQ(q))&&t.split(' ').length<4)return 'hola';
+  if(/ingres|cuanto gano|cuanto dinero|cuanto (voy a )?ganar|\bganancias?\b|monetiz|adsense|afiliaci|\brpm\b|leadgid|cuanto cobr|cuanto facturo/.test(t))return /calcul|formula|como se|como sale|supuesto/.test(t)?'ingcalc':'ingresos';
   if(/\bordenes\b|\borden\b|peticion|encargos?\b|mis pedidos/.test(t))return 'ordenes';
   if(/funcionan|funciona mejor|rendimiento|ganador|ganan\b|estadistica|por tipo|tipos? de (web|pagina)|mas de las que|haciendo mas|que estilo|que tipo|factor|exito|visitas por pagina|ctr\b|las mejores|mejores (web|pagina)|mejor (web|pagina|tipo)/.test(t))return 'rend';
   if(/estacion|que hace|para que sirve|radar|selector|brief|construccion|calidad|inspector|capataz|incinerad|camion|tolva|\bmotos?\b|cinta|empaquet|\bdatos\b/.test(t)&&!/visita/.test(t))return 'estaciones';
@@ -3314,6 +3477,7 @@ function respuesta(E,id,q){
   if(id==='rend')return respRend(E,q);if(id==='ordenes')return respOrdenes(E);if(id==='estaciones')return respEstaciones(E,q);
   if(id==='piezas')return respPiezas(E);if(id==='semaforo'||id==='verde')return respSem(E,id);if(id==='espera')return respEspera(E);
   if(id==='visitas')return respVisitas(E);if(id==='ia')return respIA(E);if(id==='cola')return respCola(E);if(id==='avisos')return respAvisos(E);
+  if(id==='ingresos'||id==='ingcalc')return respIng(E,id);
   if(id==='pausa')return respPausa(E);if(id==='resumen')return respResumen(E);
   if(id==='ambar'||id==='rojo'||id==='hoy'||id==='tope')return respLocal(E,id);
   return 'No he entendido bien la pregunta, y prefiero no inventar. Puedo contarte: estaciones y qué hace cada una, piezas por estado, verdes/ámbar/rojas y sus motivos, qué espera tu OK, qué se publicó y cuándo, visitas, qué webs funcionan mejor, IA gastada, cola y siguiente tanda, avisos, pausa y tus órdenes.'}

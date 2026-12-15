@@ -1,92 +1,108 @@
 {
-  "_descripcion": "Parámetros de la fábrica. Cambiarlos no publica nada.",
-  "max_paginas_dia": 100000,
-  "max_fraccion_categoria": 1.0,
-  "ia": {
-    "tope_dia": 1000,
-    "tope_semana": 7000,
-    "_nota": "una tarea = un encargo de redacción a la IA"
-  },
-  "pesos_demanda": {
-    "_nota": "Puntuación interna para ordenar temas (no se publica): impresiones*w + clics*w + visitas*w + interes_trends*w",
-    "impresiones": 1,
-    "clics": 20,
-    "visitas": 5,
-    "interes_trends": 10
-  },
-  "calidad": {
-    "min_palabras_texto": 180,
-    "max_palabras_texto": 900,
-    "max_similitud": 0.3,
-    "tamano_shingle": 4,
-    "enteros_libres_hasta": 12,
-    "anyos_libres": [
-      1995,
-      2030
-    ],
-    "terminos_prohibidos": [
-      "idealista",
-      "fotocasa",
-      "booking",
-      "airbnb",
-      "habitaclia",
-      "pisos.com"
-    ],
-    "aviso_obligatorio": "Tu caso concreto puede variar."
-  },
-  "datos": {
-    "max_dias_desde_descarga": 120
-  },
-  "aprobacion": "manual",
-  "_nota_aprobacion": "«semaforo»: el robot (estación 6) decide con los criterios de «robot». VERDE se empaqueta solo; ÁMBAR espera tu decisión en el panel (data/aprobaciones.json); ROJO se rechaza. «manual»: además, las verdes también esperan tu OK. Tus decisiones mandan sobre las verdes, pero una ROJA no se puede aprobar.",
-  "sin_demanda": "poblacion",
-  "_nota_sin_demanda": "Si data/demanda.csv no tiene filas: «poblacion» ordena los municipios por población (padrón del INE); «nada» no produce.",
-  "_nota_ritmo": "Decisión del titular (15/12/2026): sin límite de volumen; se producen todas las páginas que pasen el control, pero NINGUNA se publica sin su OK («aprobacion»: «manual»).",
-  "robot": {
-    "_nota": "Criterios objetivos del robot inspector. Verde SOLO si todas las comprobaciones dan «ok». Una comprobación con fallos es ROJA si está en «comprobaciones_rojas» y ÁMBAR en cualquier otro caso (también si no se pudo ejecutar o el script falló). Las categorías de «siempre_ambar» nunca son verdes.",
-    "comprobaciones_rojas": [
-      "cifras",
-      "sin_duplicados",
-      "aviso",
-      "seo",
-      "longitud",
-      "terminos",
-      "html_seguro"
-    ],
-    "_nota_ambar": "Ámbar (dudoso o no concluyente): fuente_oficial (fuente no verificable), fecha_vigencia (fecha ausente o datos viejos), texto_unico (demasiado parecido), formula (sin verificar en BOE/AEAT), tests, construccion, error_script.",
-    "similitud_duda": 0.2,
-    "siempre_ambar": [
-      "pensiones",
-      "impuestos"
-    ],
-    "dominios_oficiales": [
-      "cdn.transportes.gob.es",
-      "www.transportes.gob.es",
-      "www.mivau.gob.es",
-      "servicios.ine.es",
-      "www.ine.es",
-      "ine.es",
-      "www.boe.es",
-      "boe.es",
-      "sede.agenciatributaria.gob.es",
-      "www.agenciatributaria.es",
-      "www.seg-social.es"
-    ],
-    "seo": {
-      "min_titulo": 50,
-      "max_titulo": 60,
-      "min_descripcion": 140,
-      "max_descripcion": 160,
-      "max_h1": 70,
-      "_nota": "Título (<title> completo) y meta description únicos, generados por script (fabrica/lib/seo.py). El H1 es el titular redactado. Además: canonical, Open Graph y JSON-LD BreadcrumbList válido; FAQPage prohibido si no hay preguntas visibles."
-    }
-  },
-  "publicacion": {
-    "_nota": "Salida a la web. Nada sale sin veredicto del robot registrado en fabrica/registro.json, con la huella sha256 intacta, y (con «aprobacion»: «manual») sin tu OK. Sin escalones: no hay tope diario de publicación. Pausa: .venv/bin/python fabrica/pausa.py publicacion on|off.",
-    "escalones": [],
-    "dias_por_escalon": 2,
-    "rampa_desde": "2026-12-15",
-    "publicacion_automatica": true,
-    "_nota_automatica": "true: lo aprobado sale en la siguiente publicación. false (lo ponen la prueba de calidad o los frenos): solo sale lo que tú hayas aprobado expresamente."
+ "_descripcion": "Parámetros de la fábrica. Cambiarlos no publica nada.",
+ "max_paginas_dia": 100000,
+ "max_fraccion_categoria": 1.0,
+ "ia": {
+  "tope_dia": 1000,
+  "tope_semana": 7000,
+  "_nota": "una tarea = un encargo de redacción a la IA"
+ },
+ "pesos_demanda": {
+  "_nota": "Puntuación interna para ordenar temas (no se publica): impresiones*w + clics*w + visitas*w + interes_trends*w",
+  "impresiones": 1,
+  "clics": 20,
+  "visitas": 5,
+  "interes_trends": 10
+ },
+ "calidad": {
+  "min_palabras_texto": 180,
+  "max_palabras_texto": 900,
+  "max_similitud": 0.3,
+  "tamano_shingle": 4,
+  "enteros_libres_hasta": 12,
+  "anyos_libres": [
+   1995,
+   2030
+  ],
+  "terminos_prohibidos": [
+   "idealista",
+   "fotocasa",
+   "booking",
+   "airbnb",
+   "habitaclia",
+   "pisos.com"
+  ],
+  "aviso_obligatorio": "Tu caso concreto puede variar."
+ },
+ "datos": {
+  "max_dias_desde_descarga": 120
+ },
+ "aprobacion": "manual",
+ "_nota_aprobacion": "«semaforo»: el robot (estación 6) decide con los criterios de «robot». VERDE se empaqueta solo; ÁMBAR espera tu decisión en el panel (data/aprobaciones.json); ROJO se rechaza. «manual»: además, las verdes también esperan tu OK. Tus decisiones mandan sobre las verdes, pero una ROJA no se puede aprobar.",
+ "sin_demanda": "poblacion",
+ "_nota_sin_demanda": "Si data/demanda.csv no tiene filas: «poblacion» ordena los municipios por población (padrón del INE); «nada» no produce.",
+ "_nota_ritmo": "Decisión del titular (15/12/2026): sin límite de volumen; se producen todas las páginas que pasen el control, pero NINGUNA se publica sin su OK («aprobacion»: «manual»).",
+ "robot": {
+  "_nota": "Criterios objetivos del robot inspector. Verde SOLO si todas las comprobaciones dan «ok». Una comprobación con fallos es ROJA si está en «comprobaciones_rojas» y ÁMBAR en cualquier otro caso (también si no se pudo ejecutar o el script falló). Las categorías de «siempre_ambar» nunca son verdes.",
+  "comprobaciones_rojas": [
+   "cifras",
+   "sin_duplicados",
+   "aviso",
+   "seo",
+   "longitud",
+   "terminos",
+   "html_seguro"
+  ],
+  "_nota_ambar": "Ámbar (dudoso o no concluyente): fuente_oficial (fuente no verificable), fecha_vigencia (fecha ausente o datos viejos), texto_unico (demasiado parecido), formula (sin verificar en BOE/AEAT), tests, construccion, error_script.",
+  "similitud_duda": 0.2,
+  "siempre_ambar": [
+   "pensiones",
+   "impuestos"
+  ],
+  "dominios_oficiales": [
+   "cdn.transportes.gob.es",
+   "www.transportes.gob.es",
+   "www.mivau.gob.es",
+   "servicios.ine.es",
+   "www.ine.es",
+   "ine.es",
+   "www.boe.es",
+   "boe.es",
+   "sede.agenciatributaria.gob.es",
+   "www.agenciatributaria.es",
+   "www.seg-social.es"
+  ],
+  "seo": {
+   "min_titulo": 50,
+   "max_titulo": 60,
+   "min_descripcion": 140,
+   "max_descripcion": 160,
+   "max_h1": 70,
+   "_nota": "Título (<title> completo) y meta description únicos, generados por script (fabrica/lib/seo.py). El H1 es el titular redactado. Además: canonical, Open Graph y JSON-LD BreadcrumbList válido; FAQPage prohibido si no hay preguntas visibles."
   }
+ },
+ "publicacion": {
+  "_nota": "Salida a la web. Nada sale sin veredicto del robot registrado en fabrica/registro.json, con la huella sha256 intacta, y (con «aprobacion»: «manual») sin tu OK. Sin escalones: no hay tope diario de publicación. Pausa: .venv/bin/python fabrica/pausa.py publicacion on|off.",
+  "escalones": [],
+  "dias_por_escalon": 2,
+  "rampa_desde": "2026-12-15",
+  "publicacion_automatica": true,
+  "_nota_automatica": "true: lo aprobado sale en la siguiente publicación. false (lo ponen la prueba de calidad o los frenos): solo sale lo que tú hayas aprobado expresamente."
+ },
+ "ingresos": {
+  "_nota": "Supuestos del titular para ESTIMAR ingresos (no son ingresos reales). Anuncios y afiliación están DESACTIVADOS en la web hasta que el titular decida activarlos.",
+  "moneda": "USD",
+  "anuncios": {
+   "red": "Google AdSense",
+   "rpm": 3.0,
+   "_rpm": "ingreso por cada 1.000 visitas"
+  },
+  "afiliacion": {
+   "red": "LeadGid",
+   "ctr": 0.01,
+   "pago_por_clic": 0.1
+  },
+  "activos": false,
+  "reales_csv": "data/ingresos.csv (fecha,fuente,importe,moneda) si algún día los pasas"
+ }
 }

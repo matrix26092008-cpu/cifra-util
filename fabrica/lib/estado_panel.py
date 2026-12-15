@@ -429,6 +429,7 @@ def completar(esp, est: dict) -> dict:
     _PUBLICADAS = {f["slug"] for f in cargar_publicadas(esp)[0]}
     est["piezas"] = [pieza_panel(esp, p) for p in piezas]
     # Solo las ÁMBAR esperan tu OK (las verdes salen solas; las rojas no admiten decisión)
+    est["ingresos_config"] = esp.config.get("ingresos")  # supuestos del titular para estimar ingresos
     _o = leer_json(RAIZ / "data" / "ordenes.json", {"ordenes": []})
     est["ordenes"] = (_o.get("ordenes") or [])[-30:]  # órdenes que diste al robot y qué se hizo con ellas
     est["esperando_ok"] = [p["id"] for p in piezas if p.get("estado") == "aprobada"
