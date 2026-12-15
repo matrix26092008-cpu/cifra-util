@@ -5,7 +5,7 @@ Regla por cada número (int/float, no booleanos):
   1. El objeto que lo contiene tiene 'periodo' o 'vigencia' (texto no vacío y con formato válido).
   2. Algún objeto antecesor tiene un bloque 'fuente' con organismo, url (https), url_pagina,
      licencia y fecha_descarga, y su url pertenece a un dominio oficial permitido.
-Además: los periodos trimestrales tienen formato AAAAT[1-4] y no hay periodos duplicados por serie.
+Además: los periodos son AAAA, AAAA-MM, AAAA-MM-DD o AAAAT[1-4] y no hay periodos duplicados por serie.
 
 Sale con código 1 si hay cualquier fallo (para que la fábrica lo use como control bloqueante).
 Uso: .venv/bin/python scripts/validar_datos.py [ficheros...]
@@ -20,8 +20,12 @@ from urllib.parse import urlparse
 
 RAIZ = Path(__file__).resolve().parent.parent
 DATA = RAIZ / "data"
-RX_PERIODO = re.compile(r"^(\d{4}T[1-4]|\d{4}-\d{2}-\d{2}|\d{4})$")
+RX_PERIODO = re.compile(r"^(\d{4}T[1-4]|\d{4}-(0[1-9]|1[0-2])-\d{2}|\d{4}-(0[1-9]|1[0-2])|\d{4})$")
 CAMPOS_FUENTE = ("organismo", "url", "url_pagina", "licencia", "fecha_descarga")
+# Organismos públicos / bancos centrales de los datos internacionales (data/intl_*.json); lista única en comun_intl.py
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from comun_intl import DOMINIOS_INTL  # noqa: E402
+
 # Ficheros de data/ que no contienen cifras estadísticas (configuración / diagnóstico)
 EXCLUIDOS = {"alias_municipios.json",
              "aprobaciones.json", "ordenes.json"}  # ficheros de control del titular (OK y órdenes), no contienen cifras
@@ -29,7 +33,8 @@ EXCLUIDOS = {"alias_municipios.json",
 
 def dominios_oficiales() -> set[str]:
     reg = json.loads((RAIZ / "fuentes" / "fuentes.json").read_text(encoding="utf-8"))
-    return set(reg["dominios_permitidos"]) | {"www.boe.es", "sede.agenciatributaria.gob.es", "www.seg-social.es"}
+    return (set(reg["dominios_permitidos"]) | {"www.boe.es", "sede.agenciatributaria.gob.es", "www.seg-social.es"}
+            | DOMINIOS_INTL)
 
 
 def fuente_valida(f, dominios) -> str | None:
