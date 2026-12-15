@@ -32,6 +32,7 @@ E6 = cargar_estacion("e6_calidad")
 REG = calc.registro()
 IDS = ["hipoteca_cuota_francesa", "interes_compuesto_aportaciones", "coche_sueldo_necesario", "repeticion_maxima_1rm",
        "precio_vivienda_ambito"]
+VARIANTES = sorted(f["id"] for f in REG["formulas"] if "__" in f["id"])  # una por país e idioma (EE. UU., Alemania, Francia, Italia)
 TEMAS = catalogo()
 R_ROBOT = json.loads((FAB / "config.json").read_text(encoding="utf-8"))["robot"]
 
@@ -46,7 +47,8 @@ def html_sintetico(f):
 
 class Registro(unittest.TestCase):
     def test_estan_las_cinco_con_fuente_url_y_casos(self):
-        self.assertEqual(sorted(f["id"] for f in REG["formulas"]), sorted(IDS))
+        self.assertEqual(sorted(f["id"] for f in REG["formulas"]), sorted(IDS + VARIANTES))
+        self.assertEqual(len(VARIANTES), 16)
         for f in REG["formulas"]:
             self.assertEqual(calc.validar_registro(f, f["id"], REG), [], f["id"])
             self.assertGreaterEqual(len(f["casos_prueba"]), 5)
@@ -55,7 +57,8 @@ class Registro(unittest.TestCase):
 
     def test_1rm_es_publicacion_cientifica_no_oficial(self):
         self.assertEqual(calc.formula("repeticion_maxima_1rm")["tipo_fuente"], "publicacion_cientifica")
-        self.assertTrue(all(calc.formula(i)["tipo_fuente"] == "oficial" for i in IDS if i != "repeticion_maxima_1rm"))
+        self.assertTrue(all(calc.formula(i)["tipo_fuente"] == "oficial" for i in IDS + VARIANTES if not i.startswith("repeticion_maxima_1rm")))
+        self.assertTrue(all(calc.formula(i)["tipo_fuente"] == "publicacion_cientifica" for i in VARIANTES if i.startswith("repeticion_maxima_1rm")))
 
     def test_no_se_mezcla_con_el_registro_de_pensiones_e_impuestos(self):
         """formulas_verificadas.json es solo para pensiones/impuestos (verificación BOE/AEAT): ninguna calculadora figura ahí."""
@@ -78,7 +81,7 @@ class Registro(unittest.TestCase):
 
 class Formulas(unittest.TestCase):
     def test_casos_de_prueba_en_python(self):
-        for i in IDS:
+        for i in IDS + VARIANTES:
             self.assertEqual(calc.probar_python(calc.formula(i)), [], i)
 
     def test_hipoteca_valor_conocido(self):
@@ -137,7 +140,7 @@ class JavaScript(unittest.TestCase):
     """El mismo cálculo escrito en JS (el que va en la página) da lo mismo que Python y que los esperados, ejecutado con node."""
 
     def test_js_igual_que_python_en_todos_los_casos(self):
-        for i in IDS:
+        for i in IDS + VARIANTES:
             f = calc.formula(i)
             self.assertEqual(calc.probar_js(html_sintetico(f), f), [], i)
 
@@ -157,7 +160,7 @@ class JavaScript(unittest.TestCase):
             {"modo": "directo", "precio": 18000, "entrada": 0, "anios": 5, "tin": 7, "seguro": 0, "combustible": 0, "mantenimiento": 0,
              "pct_ingresos": ""}])
         self.assertIsNone(res[0]["r"])  # sin porcentaje elegido no hay resultado
-        self.assertIn("porcentaje", res[0]["d"]["error"])
+        self.assertEqual(res[0]["d"]["error"], "pct_ingresos")  # los errores son códigos; el texto sale del idioma de la página
 
 
 class ControlDeCalidad(unittest.TestCase):
@@ -225,7 +228,7 @@ class ControlDeCalidad(unittest.TestCase):
 
 @unittest.skipIf(os.environ.get("FABRICA_SIN_E2E"), "se omite cuando lo lanza el propio control de calidad")
 class PuntaAPuntaCalculadoras(unittest.TestCase):
-    def test_la_fabrica_produce_las_cinco_y_esperan_el_ok(self):
+    def test_la_fabrica_produce_las_calculadoras_y_esperan_el_ok(self):
         tmp = Path(tempfile.mkdtemp())
         try:
             (tmp / "config.json").write_text(json.dumps({"max_paginas_dia": 50, "max_fraccion_categoria": 1.0, "aprobacion": "manual",
@@ -239,13 +242,111 @@ class PuntaAPuntaCalculadoras(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             est = json.loads((tmp / "estado.json").read_text(encoding="utf-8"))
             cal = [p for p in est["piezas"] if p["categoria"] == "calculadoras"]
-            self.assertEqual(len(cal), 5, [(p["slug"], p["estado"], p["motivo"]) for p in est["piezas"]])
+            self.assertEqual(len(cal), 5 + len(VARIANTES), [(p["slug"], p["estado"], p["motivo"]) for p in est["piezas"]])
             self.assertEqual({p["semaforo"] for p in cal}, {"verde"})
             self.assertEqual({p["estado"] for p in cal}, {"aprobada"})  # esperan el OK del titular, no se empaquetan solas
             self.assertEqual(est["contadores"]["empaquetadas"], 0)
             self.assertFalse((tmp / "listas_para_publicar").exists())
         finally:
             shutil.rmtree(tmp)
+
+
+E5 = cargar_estacion("e5_construccion")
+sys.path.insert(0, str(FAB / "estaciones"))
+import idiomas  # noqa: E402
+
+LOCALES = ("en-us", "de", "fr", "it")
+MONEDA = {"en-us": "$", "de": "€", "fr": "€", "it": "€"}
+
+
+def pagina_de(tema):
+    """Construye la página de una calculadora con su texto real (sin pasar por la fábrica) y devuelve (html, fórmula, meta)."""
+    f = calc.formula(tema["formula"])
+    meta, cuerpo = E5.leer_redaccion(FAB / "redaccion" / f"{tema['slug']}.md")
+    meta["h1"] = meta.get("h1") or meta["titulo"]
+    datos = {"periodo_datos": None, "actualizado": f["verificado_el"]}
+    return E5.construir_calculadora(tema, f, datos, meta, cuerpo), f, meta
+
+
+class PaisesEIdiomas(unittest.TestCase):
+    TEMAS_LOC = [t for t in TEMAS.values() if t.get("idioma", "es") != "es" and t["categoria"] == "calculadoras"]
+
+    def test_hay_cuatro_calculadoras_por_pais_y_ninguna_de_vivienda(self):
+        for loc in LOCALES:
+            self.assertEqual(sorted(t["grupo"] for t in self.TEMAS_LOC if t["idioma"] == loc), ["1rm", "coche", "hipoteca", "interes"])
+        self.assertFalse([t for t in self.TEMAS_LOC if "vivienda" in t["formula"]])
+
+    def test_hreflang_reciprocos_con_el_espanol_y_x_default(self):
+        base = "https://ejemplo.test"
+        for t in self.TEMAS_LOC:
+            alt = idiomas.alternos_de(t, TEMAS, base)
+            self.assertEqual([h for h, _ in alt], ["es-ES", "en-US", "de-DE", "fr-FR", "it-IT", "x-default"], t["id"])
+            self.assertEqual(dict(alt)["x-default"], dict(alt)["es-ES"])
+            # reciprocidad: todas las versiones declaran exactamente el mismo conjunto
+            for otro in (x for x in TEMAS.values() if x.get("grupo") == t["grupo"]):
+                self.assertEqual(idiomas.alternos_de(otro, TEMAS, base), alt)
+            self.assertIn(idiomas.url_publica(base, t["idioma"], t["slug"]), dict(alt).values())
+
+    def test_urls_por_pais(self):
+        pref = {"en-us": "/en-us/calculators/", "de": "/de/rechner/", "fr": "/fr/calculateurs/", "it": "/it/calcolatori/"}
+        for t in self.TEMAS_LOC:
+            self.assertEqual(idiomas.url_publica("https://x", t["idioma"], t["slug"]), f"https://x{pref[t['idioma']]}{t['slug']}/")
+            self.assertEqual(idiomas.ruta_publicacion("calculadoras", t["slug"], t["idioma"]),
+                             f"sitio{pref[t['idioma']]}{t['slug']}/index.html")
+
+    def test_paginas_lang_moneda_seo_y_js_igual_que_python(self):
+        cfg = json.loads((FAB / "config.json").read_text(encoding="utf-8"))["calidad"]
+        for t in self.TEMAS_LOC:
+            html, f, meta = pagina_de(t)
+            loc = t["idioma"]
+            self.assertIn(f'<html lang="{idiomas.info(loc)["lang"]}"', html, t["id"])
+            self.assertEqual(f["idioma"], loc)
+            self.assertEqual(E6.c_seo(html, meta, R_ROBOT, loc, E6._alternos(t)), [], t["id"])
+            self.assertEqual(calc.probar_js(html, f), [], t["id"])
+            self.assertEqual(E6.c_nota_metodo(html, cfg, f, loc), [], t["id"])
+            self.assertEqual(E6.c_aviso(html, cfg, loc), [], t["id"])
+            self.assertEqual(E6.c_fuente_calc(html, f, {}, loc), [], t["id"])
+            self.assertEqual(E6.c_fecha_calc(html, f, {}, loc), [], t["id"])
+            self.assertEqual(E6.c_html_seguro(html), [], t["id"])
+            self.assertIn("aviso aviso-sobrio", html)
+            self.assertIn('"priceCurrency": "' + idiomas.info(loc)["moneda"] + '"', html)
+            self.assertRegex(html, r'"locale":\s*"' + idiomas.info(loc)["js_locale"] + '"')
+            if "cuota" in f["modulo"] or "coche" in f["modulo"] or "interes" in f["modulo"]:
+                self.assertIn(f'<span class="cx-uni">{MONEDA[loc]}</span>', html, t["id"])
+            # los textos de la página no son los del español
+            self.assertNotIn("Tu caso concreto puede variar.", html)
+            # el cálculo, expuesto con el formato del país
+            self.assertEqual(E6.c_cifras(" ".join([meta["titulo"], meta["entradilla"], E5.texto_plano(E5.leer_redaccion(FAB / "redaccion" / f"{t['slug']}.md")[1])]),
+                                         calc.cifras_citables(f), cfg, loc), [], t["id"])
+
+    def test_formato_de_numeros_y_fechas_por_pais(self):
+        self.assertEqual(idiomas.numero(1234567.891, 2, "en-us"), "1,234,567.89")
+        self.assertEqual(idiomas.numero(1234567.891, 2, "de"), "1.234.567,89")
+        self.assertEqual(idiomas.numero(1234567.891, 2, "fr"), "1\u202f234\u202f567,89")
+        self.assertEqual(idiomas.fecha("2026-12-15", "en-us"), "12/15/2026")
+        self.assertEqual(idiomas.fecha("2026-12-15", "de"), "15.12.2026")
+        self.assertEqual(idiomas.fecha("2026-12-15", "es"), "15/12/2026")
+        self.assertEqual([round(v, 2) for _, v, _ in idiomas.numeros_en_texto("pagas $1,769.79 al mes", "en-us")], [1769.79])
+        self.assertEqual([v for _, v, _ in idiomas.numeros_en_texto("zahlen Sie 1.602,00 €", "de")], [1602.0])
+
+    def test_un_numero_en_formato_ajeno_o_inventado_da_rojo(self):
+        cfg = json.loads((FAB / "config.json").read_text(encoding="utf-8"))["calidad"]
+        f = calc.formula("hipoteca_cuota_francesa__en-us")
+        cit = calc.cifras_citables(f)
+        self.assertEqual(E6.c_cifras("The payment is $1,769.79 a month.", cit, cfg, "en-us"), [])
+        self.assertTrue(E6.c_cifras("The payment is $1,771.04 a month.", cit, cfg, "en-us"))
+
+    def test_los_casos_de_las_variantes_estan_en_su_moneda_y_unidades(self):
+        f = calc.formula("repeticion_maxima_1rm__en-us")
+        self.assertTrue(any(c["entrada"]["peso"] == 185.0 for c in f["casos_prueba"]))  # libras
+        for i in VARIANTES:
+            self.assertGreaterEqual(len(calc.formula(i)["casos_prueba"]), 5, i)
+
+    def test_los_dominios_de_cada_pais_son_oficiales(self):
+        for i in VARIANTES:
+            f = calc.formula(i)
+            if f["tipo_fuente"] == "oficial":
+                self.assertIn(f["url_fuente"].split("/")[2], REG["dominios_oficiales"], i)
 
 
 if __name__ == "__main__":

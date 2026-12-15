@@ -1,0 +1,186 @@
+{
+ "calculadora": {
+  "id": "coche_sueldo_necesario__de",
+  "calculadora": "coche_sueldo_necesario",
+  "idioma": "de",
+  "pais": "DE",
+  "descripcion": "Monatskosten eines Autokredits samt Betriebskosten und nötiges Einkommen oder Höchstpreis, in Euro.",
+  "fuente": "BaFin: Ratenkredit (monatlich gleiche Raten; kürzere Laufzeit, höhere Rate)",
+  "url_fuente": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/kredite-immobilienfinanzierung/kredite/ratenkredit/ratenkredit.html",
+  "tipo_fuente": "oficial",
+  "formula": "Kosten = Rate + Versicherung + Kraftstoff + Wartung; Einkommen = Kosten / Anteil; Rate = K · i / (1 − (1 + i)^−n)",
+  "verificado_el": "2026-12-15",
+  "modulo": "coche_sueldo_necesario",
+  "avisos_obligatorios": [
+   "Dies ist ein grober Richtwert, keine Empfehlung, wie viel ein Auto kosten darf."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "directo",
+     "precio": 25000,
+     "entrada": 5000,
+     "anios": 5,
+     "tin": 5.5,
+     "seguro": 90,
+     "combustible": 140,
+     "mantenimiento": 60,
+     "pct_ingresos": 15
+    },
+    "esperado": 4480.15,
+    "esperado_detalle": {
+     "prestamo": 20000,
+     "cuota": 382.02,
+     "coste_mensual": 672.02,
+     "sueldo_necesario": 4480.15
+    },
+    "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+   },
+   {
+    "entrada": {
+     "modo": "directo",
+     "precio": 38000,
+     "entrada": 8000,
+     "anios": 6,
+     "tin": 4.9,
+     "seguro": 0,
+     "combustible": 0,
+     "mantenimiento": 0,
+     "pct_ingresos": 20
+    },
+    "esperado": 2408.79,
+    "esperado_detalle": {
+     "prestamo": 30000,
+     "cuota": 481.76,
+     "coste_mensual": 481.76,
+     "sueldo_necesario": 2408.79
+    },
+    "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+   },
+   {
+    "entrada": {
+     "modo": "directo",
+     "precio": 15000,
+     "entrada": 0,
+     "anios": 3,
+     "tin": 0,
+     "seguro": 70,
+     "combustible": 100,
+     "mantenimiento": 40,
+     "pct_ingresos": 10
+    },
+    "esperado": 6266.67,
+    "esperado_detalle": {
+     "prestamo": 15000,
+     "cuota": 416.67,
+     "coste_mensual": 626.67,
+     "sueldo_necesario": 6266.67
+    },
+    "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+   },
+   {
+    "entrada": {
+     "modo": "inverso",
+     "sueldo": 3200,
+     "entrada": 5000,
+     "anios": 5,
+     "tin": 5.5,
+     "seguro": 90,
+     "combustible": 140,
+     "mantenimiento": 60,
+     "pct_ingresos": 15
+    },
+    "esperado": 14947.04,
+    "esperado_detalle": {
+     "presupuesto_mensual": 480.0,
+     "cuota_maxima": 190.0,
+     "prestamo_maximo": 9947.04,
+     "precio_maximo": 14947.04
+    },
+    "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+   },
+   {
+    "entrada": {
+     "modo": "inverso",
+     "sueldo": 4500,
+     "entrada": 2000,
+     "anios": 6,
+     "tin": 4.9,
+     "seguro": 0,
+     "combustible": 0,
+     "mantenimiento": 0,
+     "pct_ingresos": 18
+    },
+    "esperado": 52440.3,
+    "esperado_detalle": {
+     "presupuesto_mensual": 810.0,
+     "cuota_maxima": 810.0,
+     "prestamo_maximo": 50440.3,
+     "precio_maximo": 52440.3
+    },
+    "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+   }
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  1.0,
+  3.0,
+  4.9,
+  5.0,
+  5.5,
+  6.0,
+  10.0,
+  15.0,
+  18.0,
+  20.0,
+  40.0,
+  60.0,
+  70.0,
+  90.0,
+  100.0,
+  140.0,
+  190.0,
+  210.0,
+  290.0,
+  382.02,
+  382.02324343564123,
+  416.6666666666667,
+  416.67,
+  480.0,
+  481.757633967326,
+  481.76,
+  626.6666666666667,
+  626.67,
+  672.02,
+  672.0232434356412,
+  810.0,
+  2000.0,
+  2408.78816983663,
+  2408.79,
+  3200.0,
+  4480.15,
+  4480.1549562376085,
+  4500.0,
+  5000.0,
+  6266.666666666667,
+  6266.67,
+  8000.0,
+  9947.038734673692,
+  9947.04,
+  14947.038734673692,
+  14947.04,
+  15000.0,
+  20000.0,
+  25000.0,
+  30000.0,
+  38000.0,
+  50440.3,
+  50440.30086225491,
+  52440.3,
+  52440.30086225491
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-15"
+}

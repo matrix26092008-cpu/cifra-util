@@ -2,13 +2,20 @@
  "_descripcion": "Registro de fórmulas de las CALCULADORAS (no confundir con formulas_verificadas.json, que es para pensiones e impuestos y debe seguir vacío). Cada entrada: id, descripcion, fuente, url_fuente, tipo_fuente («oficial» | «publicacion_cientifica»), formula (texto), verificado_el, modulo (fabrica/formulas/<modulo>.py con calcular(**entrada) y detalle(**entrada)), casos_prueba (≥5: entrada, esperado, origen; los esperados salen de un cálculo independiente, nunca del propio módulo). Ver fabrica/CALCULADORAS.md.",
  "dominios_oficiales": [
   "clientebancario.bde.es",
-  "www.bde.es",
-  "www.cnmv.es",
-  "www.finanzasparatodos.es",
-  "www.mivau.gob.es",
-  "www.ine.es",
-  "www.boe.es",
+  "economiapertutti.bancaditalia.it",
+  "presse.economie.gouv.fr",
   "sede.agenciatributaria.gob.es",
+  "www.bafin.de",
+  "www.bde.es",
+  "www.boe.es",
+  "www.bundesbank.de",
+  "www.cnmv.es",
+  "www.consumerfinance.gov",
+  "www.finanzasparatodos.es",
+  "www.ine.es",
+  "www.investor.gov",
+  "www.mesquestionsdargent.fr",
+  "www.mivau.gob.es",
   "www.seg-social.es"
  ],
  "dominios_publicacion_cientifica": [
@@ -633,6 +640,1797 @@
      },
      "origen": "Tabla 1.1 MIVAU 2026T2: Palencia sin dato (hasta 5 años), se usa Castilla y León: 1.548,8 €/m² × 85 m²"
     }
+   ]
+  },
+  {
+   "id": "hipoteca_cuota_francesa__en-us",
+   "calculadora": "hipoteca_cuota_francesa",
+   "idioma": "en-us",
+   "pais": "US",
+   "descripcion": "Monthly payment of a fixed-rate mortgage (French amortization), in US dollars.",
+   "fuente": "Consumer Financial Protection Bureau (CFPB): «How does paying down a mortgage work?» (amortization, fixed principal-and-interest payment); «What is private mortgage insurance?»; «What is a debt-to-income ratio?»",
+   "url_fuente": "https://www.consumerfinance.gov/ask-cfpb/how-does-paying-down-a-mortgage-work-en-1943/",
+   "tipo_fuente": "oficial",
+   "formula": "payment = L · i / (1 − (1 + i)^−n), with i = rate/12 and n = years · 12 (if i = 0, payment = L / n)",
+   "verificado_el": "2026-12-15",
+   "modulo": "hipoteca_cuota_francesa",
+   "avisos_obligatorios": [
+    "A reference estimate, not a loan offer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "precio": 350000,
+      "ahorro": 70000,
+      "anios": 30,
+      "tin": 6.5,
+      "ingresos": 9000
+     },
+     "esperado": 1769.79,
+     "esperado_detalle": {
+      "prestamo": 280000,
+      "cuota": 1769.79,
+      "intereses_totales": 357124.57,
+      "total_pagado": 637124.57,
+      "pct_financiado": 80.0,
+      "esfuerzo_pct": 19.66
+     },
+     "origen": "Simulación independiente mes a mes (saldo inicial × (1 + i) − pago cada mes; pago ajustado por bisección hasta saldo final = 0), no la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 250000,
+      "ahorro": 50000,
+      "anios": 15,
+      "tin": 5.75
+     },
+     "esperado": 1660.82,
+     "esperado_detalle": {
+      "prestamo": 200000,
+      "cuota": 1660.82,
+      "intereses_totales": 98947.63,
+      "total_pagado": 298947.63,
+      "pct_financiado": 80.0
+     },
+     "origen": "Simulación independiente mes a mes (saldo inicial × (1 + i) − pago cada mes; pago ajustado por bisección hasta saldo final = 0), no la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 500000,
+      "ahorro": 100000,
+      "anios": 30,
+      "tin": 7
+     },
+     "esperado": 2661.21,
+     "esperado_detalle": {
+      "prestamo": 400000,
+      "cuota": 2661.21,
+      "intereses_totales": 558035.59,
+      "total_pagado": 958035.59,
+      "pct_financiado": 80.0
+     },
+     "origen": "Simulación independiente mes a mes (saldo inicial × (1 + i) − pago cada mes; pago ajustado por bisección hasta saldo final = 0), no la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 200000,
+      "ahorro": 0,
+      "anios": 30,
+      "tin": 6
+     },
+     "esperado": 1199.1,
+     "esperado_detalle": {
+      "prestamo": 200000,
+      "cuota": 1199.1,
+      "intereses_totales": 231676.38,
+      "total_pagado": 431676.38,
+      "pct_financiado": 100.0
+     },
+     "origen": "Simulación independiente mes a mes (saldo inicial × (1 + i) − pago cada mes; pago ajustado por bisección hasta saldo final = 0), no la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 300000,
+      "ahorro": 60000,
+      "anios": 20,
+      "tin": 0
+     },
+     "esperado": 1000.0,
+     "esperado_detalle": {
+      "prestamo": 240000,
+      "cuota": 1000.0,
+      "intereses_totales": 0.0,
+      "total_pagado": 240000.0,
+      "pct_financiado": 80.0
+     },
+     "origen": "Simulación independiente mes a mes (saldo inicial × (1 + i) − pago cada mes; pago ajustado por bisección hasta saldo final = 0), no la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 400000,
+      "ahorro": 80000,
+      "anios": 30,
+      "tin": 6.5,
+      "ingresos": 10000,
+      "otras_deudas": 500
+     },
+     "esperado": 2022.62,
+     "esperado_detalle": {
+      "prestamo": 320000,
+      "cuota": 2022.62,
+      "intereses_totales": 408142.36,
+      "total_pagado": 728142.36,
+      "pct_financiado": 80.0,
+      "esfuerzo_pct": 25.23
+     },
+     "origen": "Simulación independiente mes a mes (saldo inicial × (1 + i) − pago cada mes; pago ajustado por bisección hasta saldo final = 0), no la fórmula cerrada"
+    }
+   ],
+   "referencias": [
+    "CFPB, What is private mortgage insurance? https://www.consumerfinance.gov/ask-cfpb/what-is-private-mortgage-insurance-en-122/ (abierta el 15/12/2026: el seguro PMI puede exigirse en un préstamo convencional con entrada inferior al 20 %)",
+    "CFPB, What is a debt-to-income ratio? https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-why-is-the-43-debt-to-income-ratio-important-en-1791/ (abierta el 15/12/2026: DTI = pagos mensuales de deuda / ingreso bruto mensual; cada prestamista fija sus límites)"
+   ]
+  },
+  {
+   "id": "hipoteca_cuota_francesa__de",
+   "calculadora": "hipoteca_cuota_francesa",
+   "idioma": "de",
+   "pais": "DE",
+   "descripcion": "Monatliche Rate eines Annuitätendarlehens (französische Tilgung), in Euro.",
+   "fuente": "BaFin: Immobilienkredit (Annuitätendarlehen: gleichbleibende monatliche Rate aus Zins- und Tilgungsanteil)",
+   "url_fuente": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/kredite-immobilienfinanzierung/immobilienfinanzierung/immobilienkredit/immobilienkredit_node.html",
+   "tipo_fuente": "oficial",
+   "formula": "Rate = K · i / (1 − (1 + i)^−n), mit i = Zins/12 und n = Jahre · 12 (bei i = 0: Rate = K / n)",
+   "verificado_el": "2026-12-15",
+   "modulo": "hipoteca_cuota_francesa",
+   "avisos_obligatorios": [
+    "Orientierungswert, kein Kreditangebot."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "precio": 400000,
+      "ahorro": 80000,
+      "anios": 25,
+      "tin": 3.5
+     },
+     "esperado": 1602.0,
+     "esperado_detalle": {
+      "prestamo": 320000,
+      "cuota": 1602.0,
+      "intereses_totales": 160598.63,
+      "total_pagado": 480598.63,
+      "pct_financiado": 80.0
+     },
+     "origen": "Simulación independiente mes a mes (saldo inicial × (1 + i) − pago cada mes; pago ajustado por bisección hasta saldo final = 0), no la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 300000,
+      "ahorro": 60000,
+      "anios": 30,
+      "tin": 3.8
+     },
+     "esperado": 1118.3,
+     "esperado_detalle": {
+      "prestamo": 240000,
+      "cuota": 1118.3,
+      "intereses_totales": 162587.15,
+      "total_pagado": 402587.15,
+      "pct_financiado": 80.0
+     },
+     "origen": "Simulación independiente mes a mes (saldo inicial × (1 + i) − pago cada mes; pago ajustado por bisección hasta saldo final = 0), no la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 250000,
+      "ahorro": 0,
+      "anios": 20,
+      "tin": 4
+     },
+     "esperado": 1514.95,
+     "esperado_detalle": {
+      "prestamo": 250000,
+      "cuota": 1514.95,
+      "intereses_totales": 113588.2,
+      "total_pagado": 363588.2,
+      "pct_financiado": 100.0
+     },
+     "origen": "Simulación independiente mes a mes (saldo inicial × (1 + i) − pago cada mes; pago ajustado por bisección hasta saldo final = 0), no la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 500000,
+      "ahorro": 100000,
+      "anios": 35,
+      "tin": 3.2
+     },
+     "esperado": 1584.39,
+     "esperado_detalle": {
+      "prestamo": 400000,
+      "cuota": 1584.39,
+      "intereses_totales": 265445.24,
+      "total_pagado": 665445.24,
+      "pct_financiado": 80.0
+     },
+     "origen": "Simulación independiente mes a mes (saldo inicial × (1 + i) − pago cada mes; pago ajustado por bisección hasta saldo final = 0), no la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 180000,
+      "ahorro": 36000,
+      "anios": 15,
+      "tin": 0
+     },
+     "esperado": 800.0,
+     "esperado_detalle": {
+      "prestamo": 144000,
+      "cuota": 800.0,
+      "intereses_totales": 0.0,
+      "total_pagado": 144000.0,
+      "pct_financiado": 80.0
+     },
+     "origen": "Simulación independiente mes a mes (saldo inicial × (1 + i) − pago cada mes; pago ajustado por bisección hasta saldo final = 0), no la fórmula cerrada"
+    }
+   ]
+  },
+  {
+   "id": "hipoteca_cuota_francesa__fr",
+   "calculadora": "hipoteca_cuota_francesa",
+   "idioma": "fr",
+   "pais": "FR",
+   "descripcion": "Mensualité d'un prêt immobilier à taux fixe (amortissement français), en euros.",
+   "fuente": "Banque de France, Mes questions d'argent: «Comment estimer votre capacité d'emprunt pour acheter un bien immobilier» (mensualité ≤ 35 % du revenu net, exemple chiffré)",
+   "url_fuente": "https://www.mesquestionsdargent.fr/financer-un-projet/comment-estimer-votre-capacite-demprunt-pour-acheter-un-bien-immobilier",
+   "tipo_fuente": "oficial",
+   "formula": "mensualité = K · i / (1 − (1 + i)^−n), avec i = taux/12 et n = années · 12 (si i = 0 : K / n)",
+   "verificado_el": "2026-12-15",
+   "modulo": "hipoteca_cuota_francesa",
+   "avisos_obligatorios": [
+    "Estimation indicative, pas une offre de prêt."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "precio": 184296,
+      "ahorro": 0,
+      "anios": 20,
+      "tin": 3.3
+     },
+     "esperado": 1050.0,
+     "esperado_detalle": {
+      "prestamo": 184296,
+      "cuota": 1050.0,
+      "intereses_totales": 67703.86,
+      "total_pagado": 251999.86,
+      "pct_financiado": 100.0
+     },
+     "origen": "Ejemplo oficial de Banque de France (Mes questions d'argent, capacité d'emprunt): ingreso neto 3 000 € → mensualidad máxima 1 050 € (35 %), 20 años, 3,3 % → capital prestable 184 296 €; comprobado además con simulación mes a mes: la cuota de 184 296 € es 1 050,00 €"
+    },
+    {
+     "entrada": {
+      "precio": 250000,
+      "ahorro": 50000,
+      "anios": 20,
+      "tin": 3.5,
+      "ingresos": 4000
+     },
+     "esperado": 1159.92,
+     "esperado_detalle": {
+      "prestamo": 200000,
+      "cuota": 1159.92,
+      "intereses_totales": 78380.66,
+      "total_pagado": 278380.66,
+      "pct_financiado": 80.0,
+      "esfuerzo_pct": 29.0
+     },
+     "origen": "Simulación independiente mes a mes (saldo inicial × (1 + i) − pago cada mes; pago ajustado por bisección hasta saldo final = 0), no la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 300000,
+      "ahorro": 60000,
+      "anios": 25,
+      "tin": 3.8,
+      "ingresos": 5000,
+      "otras_deudas": 200
+     },
+     "esperado": 1240.46,
+     "esperado_detalle": {
+      "prestamo": 240000,
+      "cuota": 1240.46,
+      "intereses_totales": 132136.72,
+      "total_pagado": 372136.72,
+      "pct_financiado": 80.0,
+      "esfuerzo_pct": 28.81
+     },
+     "origen": "Simulación independiente mes a mes (saldo inicial × (1 + i) − pago cada mes; pago ajustado por bisección hasta saldo final = 0), no la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 200000,
+      "ahorro": 20000,
+      "anios": 15,
+      "tin": 3.0
+     },
+     "esperado": 1243.05,
+     "esperado_detalle": {
+      "prestamo": 180000,
+      "cuota": 1243.05,
+      "intereses_totales": 43748.45,
+      "total_pagado": 223748.45,
+      "pct_financiado": 90.0
+     },
+     "origen": "Simulación independiente mes a mes (saldo inicial × (1 + i) − pago cada mes; pago ajustado por bisección hasta saldo final = 0), no la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 150000,
+      "ahorro": 30000,
+      "anios": 10,
+      "tin": 0
+     },
+     "esperado": 1000.0,
+     "esperado_detalle": {
+      "prestamo": 120000,
+      "cuota": 1000.0,
+      "intereses_totales": 0.0,
+      "total_pagado": 120000.0,
+      "pct_financiado": 80.0
+     },
+     "origen": "Simulación independiente mes a mes (saldo inicial × (1 + i) − pago cada mes; pago ajustado por bisección hasta saldo final = 0), no la fórmula cerrada"
+    }
+   ],
+   "referencias": [
+    "Haut Conseil de stabilité financière (HCSF), Rapport annuel, mars 2026: https://presse.economie.gouv.fr/download?n=HCSF_Rapport%20annuel_2025-pdf&id=171926 (abierto y leído el 15/12/2026: desde 01/01/2022, taux d'effort ≤ 35 % y duración ≤ 25 años; los bancos pueden exceptuar hasta el 20 % de su producción trimestral; medida inalterada en 2025; decisión D-HCSF-2021-7, modificada por D-HCSF-2023-2 y D-HCSF-2023-6)",
+    "Comunicado HCSF de 3 de marzo de 2026: https://presse.economie.gouv.fr/hcsf-communique-de-presse-du-mardi-3-mars-2026/",
+    "Ejemplo de Banque de France (Mes questions d'argent, capacité d'emprunt, abierto el 15/12/2026): ingreso neto 3000 € al mes, mensualidad máxima 1050 € (35 %), 20 años, 3,3 % → capital prestable 184296 €."
+   ]
+  },
+  {
+   "id": "hipoteca_cuota_francesa__it",
+   "calculadora": "hipoteca_cuota_francesa",
+   "idioma": "it",
+   "pais": "IT",
+   "descripcion": "Rata mensile di un mutuo a rata costante (ammortamento alla francese), in euro.",
+   "fuente": "Banca d'Italia, L'economia per tutti: Calcolatore della rata del mutuo (piano di ammortamento «alla francese», rata costante; la rata non dovrebbe superare un terzo del reddito netto)",
+   "url_fuente": "https://economiapertutti.bancaditalia.it/strumenti/calcolatori/calcolatore-della-rata-del-mutuo/",
+   "tipo_fuente": "oficial",
+   "formula": "rata = F · i / (1 − (1 + i)^−n), con i = tasso/12 e n = anni · 12 (se i = 0: F / n)",
+   "verificado_el": "2026-12-15",
+   "modulo": "hipoteca_cuota_francesa",
+   "avisos_obligatorios": [
+    "Stima indicativa, non è un'offerta di finanziamento."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "precio": 220000,
+      "ahorro": 44000,
+      "anios": 25,
+      "tin": 3.5,
+      "ingresos": 2800
+     },
+     "esperado": 881.1,
+     "esperado_detalle": {
+      "prestamo": 176000,
+      "cuota": 881.1,
+      "intereses_totales": 88329.25,
+      "total_pagado": 264329.25,
+      "pct_financiado": 80.0,
+      "esfuerzo_pct": 31.47
+     },
+     "origen": "Simulación independiente mes a mes (saldo inicial × (1 + i) − pago cada mes; pago ajustado por bisección hasta saldo final = 0), no la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 150000,
+      "ahorro": 30000,
+      "anios": 20,
+      "tin": 3.9
+     },
+     "esperado": 720.87,
+     "esperado_detalle": {
+      "prestamo": 120000,
+      "cuota": 720.87,
+      "intereses_totales": 53008.51,
+      "total_pagado": 173008.51,
+      "pct_financiado": 80.0
+     },
+     "origen": "Simulación independiente mes a mes (saldo inicial × (1 + i) − pago cada mes; pago ajustado por bisección hasta saldo final = 0), no la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 300000,
+      "ahorro": 60000,
+      "anios": 30,
+      "tin": 3.0,
+      "ingresos": 4000,
+      "otras_deudas": 300
+     },
+     "esperado": 1011.85,
+     "esperado_detalle": {
+      "prestamo": 240000,
+      "cuota": 1011.85,
+      "intereses_totales": 124265.89,
+      "total_pagado": 364265.89,
+      "pct_financiado": 80.0,
+      "esfuerzo_pct": 32.8
+     },
+     "origen": "Simulación independiente mes a mes (saldo inicial × (1 + i) − pago cada mes; pago ajustado por bisección hasta saldo final = 0), no la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 120000,
+      "ahorro": 0,
+      "anios": 15,
+      "tin": 4.2
+     },
+     "esperado": 899.7,
+     "esperado_detalle": {
+      "prestamo": 120000,
+      "cuota": 899.7,
+      "intereses_totales": 41946.07,
+      "total_pagado": 161946.07,
+      "pct_financiado": 100.0
+     },
+     "origen": "Simulación independiente mes a mes (saldo inicial × (1 + i) − pago cada mes; pago ajustado por bisección hasta saldo final = 0), no la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 180000,
+      "ahorro": 36000,
+      "anios": 10,
+      "tin": 0
+     },
+     "esperado": 1200.0,
+     "esperado_detalle": {
+      "prestamo": 144000,
+      "cuota": 1200.0,
+      "intereses_totales": 0.0,
+      "total_pagado": 144000.0,
+      "pct_financiado": 80.0
+     },
+     "origen": "Simulación independiente mes a mes (saldo inicial × (1 + i) − pago cada mes; pago ajustado por bisección hasta saldo final = 0), no la fórmula cerrada"
+    }
+   ]
+  },
+  {
+   "id": "interes_compuesto_aportaciones__en-us",
+   "calculadora": "interes_compuesto_aportaciones",
+   "idioma": "en-us",
+   "pais": "US",
+   "descripcion": "Ending balance with monthly compounding and monthly contributions at month end, in US dollars.",
+   "fuente": "U.S. Securities and Exchange Commission, Investor.gov: Compound Interest Calculator (initial investment, monthly contribution, years, estimated rate)",
+   "url_fuente": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
+   "tipo_fuente": "oficial",
+   "formula": "B = P · (1 + r/m)^(m·t) + A · ((1 + r/m)^(m·t) − 1) / (r/m), m = 12 (if r = 0: P + A · m · t)",
+   "verificado_el": "2026-12-15",
+   "modulo": "interes_compuesto_aportaciones",
+   "avisos_obligatorios": [
+    "Returns are not guaranteed, and this is not investment advice."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital_inicial": 10000,
+      "aportacion_mensual": 300,
+      "rentabilidad": 6,
+      "anios": 20
+     },
+     "esperado": 171714.31,
+     "esperado_detalle": {
+      "capital_final": 171714.31,
+      "total_aportado": 82000,
+      "intereses": 89714.31
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion_mensual": 500,
+      "rentabilidad": 7,
+      "anios": 30
+     },
+     "esperado": 609985.5,
+     "esperado_detalle": {
+      "capital_final": 609985.5,
+      "total_aportado": 180000,
+      "intereses": 429985.5
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 5000,
+      "aportacion_mensual": 0,
+      "rentabilidad": 4,
+      "anios": 10
+     },
+     "esperado": 7454.16,
+     "esperado_detalle": {
+      "capital_final": 7454.16,
+      "total_aportado": 5000,
+      "intereses": 2454.16
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 20000,
+      "aportacion_mensual": 200,
+      "rentabilidad": 0,
+      "anios": 5
+     },
+     "esperado": 32000.0,
+     "esperado_detalle": {
+      "capital_final": 32000.0,
+      "total_aportado": 32000,
+      "intereses": 0.0
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 1000,
+      "aportacion_mensual": 50,
+      "rentabilidad": 8,
+      "anios": 1
+     },
+     "esperado": 1705.5,
+     "esperado_detalle": {
+      "capital_final": 1705.5,
+      "total_aportado": 1600,
+      "intereses": 105.5
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    }
+   ]
+  },
+  {
+   "id": "interes_compuesto_aportaciones__de",
+   "calculadora": "interes_compuesto_aportaciones",
+   "idioma": "de",
+   "pais": "DE",
+   "descripcion": "Endkapital mit monatlicher Verzinsung und Sparrate am Monatsende, in Euro.",
+   "fuente": "Deutsche Bundesbank, «Geld verstehen» (Zinseszinsformel K_n = K_0 · (1 + p/100)^n, Abschnitt 4.2)",
+   "url_fuente": "https://www.bundesbank.de/resource/blob/614440/e4ae5aed094f60ac21b0bed7efc668d2/mL/geld-verstehen-data.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "K_end = K_0 · (1 + r/m)^(m·t) + R · ((1 + r/m)^(m·t) − 1) / (r/m), m = 12 (bei r = 0: K_0 + R · m · t)",
+   "verificado_el": "2026-12-15",
+   "modulo": "interes_compuesto_aportaciones",
+   "avisos_obligatorios": [
+    "Die Rendite ist nicht garantiert, und dies ist keine Anlageberatung."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital_inicial": 10000,
+      "aportacion_mensual": 150,
+      "rentabilidad": 4,
+      "anios": 15
+     },
+     "esperado": 55116.59,
+     "esperado_detalle": {
+      "capital_final": 55116.59,
+      "total_aportado": 37000,
+      "intereses": 18116.59
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion_mensual": 250,
+      "rentabilidad": 3,
+      "anios": 20
+     },
+     "esperado": 82075.5,
+     "esperado_detalle": {
+      "capital_final": 82075.5,
+      "total_aportado": 60000,
+      "intereses": 22075.5
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 5000,
+      "aportacion_mensual": 0,
+      "rentabilidad": 2,
+      "anios": 10
+     },
+     "esperado": 6106.0,
+     "esperado_detalle": {
+      "capital_final": 6106.0,
+      "total_aportado": 5000,
+      "intereses": 1106.0
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 20000,
+      "aportacion_mensual": 100,
+      "rentabilidad": 0,
+      "anios": 5
+     },
+     "esperado": 26000.0,
+     "esperado_detalle": {
+      "capital_final": 26000.0,
+      "total_aportado": 26000,
+      "intereses": 0.0
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 2500,
+      "aportacion_mensual": 50,
+      "rentabilidad": 5,
+      "anios": 1
+     },
+     "esperado": 3241.85,
+     "esperado_detalle": {
+      "capital_final": 3241.85,
+      "total_aportado": 3100,
+      "intereses": 141.85
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    }
+   ],
+   "referencias": [
+    "Las aportaciones mensuales son una extensión con la suma de la serie geométrica; la Bundesbank solo explica la capitalización anual (abierto el 15/12/2026)."
+   ]
+  },
+  {
+   "id": "interes_compuesto_aportaciones__fr",
+   "calculadora": "interes_compuesto_aportaciones",
+   "idioma": "fr",
+   "pais": "FR",
+   "descripcion": "Capital final avec capitalisation mensuelle et versements en fin de mois, en euros.",
+   "fuente": "Banque de France, Mes questions d'argent: «Intérêts simples vs intérêts composés : quelle différence ?»",
+   "url_fuente": "https://www.mesquestionsdargent.fr/epargne-et-placements/interets-simples-vs-interets-composes-quelle-difference",
+   "tipo_fuente": "oficial",
+   "formula": "C_final = C_0 · (1 + r/m)^(m·t) + V · ((1 + r/m)^(m·t) − 1) / (r/m), m = 12 (si r = 0 : C_0 + V · m · t)",
+   "verificado_el": "2026-12-15",
+   "modulo": "interes_compuesto_aportaciones",
+   "avisos_obligatorios": [
+    "Le rendement n'est pas garanti et ceci n'est pas un conseil en investissement."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital_inicial": 10000,
+      "aportacion_mensual": 200,
+      "rentabilidad": 3,
+      "anios": 10
+     },
+     "esperado": 41441.82,
+     "esperado_detalle": {
+      "capital_final": 41441.82,
+      "total_aportado": 34000,
+      "intereses": 7441.82
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion_mensual": 300,
+      "rentabilidad": 4,
+      "anios": 25
+     },
+     "esperado": 154238.86,
+     "esperado_detalle": {
+      "capital_final": 154238.86,
+      "total_aportado": 90000,
+      "intereses": 64238.86
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 8000,
+      "aportacion_mensual": 0,
+      "rentabilidad": 2.5,
+      "anios": 12
+     },
+     "esperado": 10795.5,
+     "esperado_detalle": {
+      "capital_final": 10795.5,
+      "total_aportado": 8000,
+      "intereses": 2795.5
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 15000,
+      "aportacion_mensual": 100,
+      "rentabilidad": 0,
+      "anios": 4
+     },
+     "esperado": 19800.0,
+     "esperado_detalle": {
+      "capital_final": 19800.0,
+      "total_aportado": 19800,
+      "intereses": 0.0
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 1500,
+      "aportacion_mensual": 40,
+      "rentabilidad": 6,
+      "anios": 1
+     },
+     "esperado": 2085.94,
+     "esperado_detalle": {
+      "capital_final": 2085.94,
+      "total_aportado": 1980,
+      "intereses": 105.94
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    }
+   ],
+   "referencias": [
+    "Las aportaciones mensuales son una extensión con la suma de la serie geométrica; la página explica el principio con 1 000 € al 5 % (abierta el 15/12/2026)."
+   ]
+  },
+  {
+   "id": "interes_compuesto_aportaciones__it",
+   "calculadora": "interes_compuesto_aportaciones",
+   "idioma": "it",
+   "pais": "IT",
+   "descripcion": "Montante con capitalizzazione mensile e versamenti a fine mese, in euro.",
+   "fuente": "Banca d'Italia, L'economia per tutti: Calcolatore dell'interesse (capitalizzazione composta, versamenti a fine periodo)",
+   "url_fuente": "https://economiapertutti.bancaditalia.it/strumenti/calcolatori/calcolatore-dell-interesse/",
+   "tipo_fuente": "oficial",
+   "formula": "M = C_0 · (1 + r/m)^(m·t) + V · ((1 + r/m)^(m·t) − 1) / (r/m), m = 12 (se r = 0: C_0 + V · m · t)",
+   "verificado_el": "2026-12-15",
+   "modulo": "interes_compuesto_aportaciones",
+   "avisos_obligatorios": [
+    "Il rendimento non è garantito e questo non è un consiglio di investimento."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital_inicial": 5000,
+      "aportacion_mensual": 150,
+      "rentabilidad": 3,
+      "anios": 10
+     },
+     "esperado": 27707.98,
+     "esperado_detalle": {
+      "capital_final": 27707.98,
+      "total_aportado": 23000,
+      "intereses": 4707.98
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion_mensual": 200,
+      "rentabilidad": 4,
+      "anios": 20
+     },
+     "esperado": 73354.93,
+     "esperado_detalle": {
+      "capital_final": 73354.93,
+      "total_aportado": 48000,
+      "intereses": 25354.93
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 10000,
+      "aportacion_mensual": 0,
+      "rentabilidad": 2,
+      "anios": 8
+     },
+     "esperado": 11733.55,
+     "esperado_detalle": {
+      "capital_final": 11733.55,
+      "total_aportado": 10000,
+      "intereses": 1733.55
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 12000,
+      "aportacion_mensual": 100,
+      "rentabilidad": 0,
+      "anios": 5
+     },
+     "esperado": 18000.0,
+     "esperado_detalle": {
+      "capital_final": 18000.0,
+      "total_aportado": 18000,
+      "intereses": 0.0
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 2000,
+      "aportacion_mensual": 60,
+      "rentabilidad": 5,
+      "anios": 1
+     },
+     "esperado": 2839.06,
+     "esperado_detalle": {
+      "capital_final": 2839.06,
+      "total_aportado": 2720,
+      "intereses": 119.06
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    }
+   ]
+  },
+  {
+   "id": "coche_sueldo_necesario__en-us",
+   "calculadora": "coche_sueldo_necesario",
+   "idioma": "en-us",
+   "pais": "US",
+   "descripcion": "Monthly cost of a car loan plus running costs and the income needed, or maximum price, in US dollars.",
+   "fuente": "Consumer Financial Protection Bureau (CFPB): «What is amortization and how could it affect my auto loan?»",
+   "url_fuente": "https://www.consumerfinance.gov/ask-cfpb/what-is-amortization-and-how-could-it-affect-my-auto-loan-en-771/",
+   "tipo_fuente": "oficial",
+   "formula": "cost = payment + insurance + fuel + maintenance; income = cost / share; payment = L · i / (1 − (1 + i)^−n)",
+   "verificado_el": "2026-12-15",
+   "modulo": "coche_sueldo_necesario",
+   "avisos_obligatorios": [
+    "This is a rough reference, not a recommendation on how much to spend on a car."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "directo",
+      "precio": 30000,
+      "entrada": 5000,
+      "anios": 5,
+      "tin": 7,
+      "seguro": 150,
+      "combustible": 180,
+      "mantenimiento": 70,
+      "pct_ingresos": 15
+     },
+     "esperado": 5966.87,
+     "esperado_detalle": {
+      "prestamo": 25000,
+      "cuota": 495.03,
+      "coste_mensual": 895.03,
+      "sueldo_necesario": 5966.87
+     },
+     "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+    },
+    {
+     "entrada": {
+      "modo": "directo",
+      "precio": 45000,
+      "entrada": 9000,
+      "anios": 6,
+      "tin": 6.5,
+      "seguro": 0,
+      "combustible": 0,
+      "mantenimiento": 0,
+      "pct_ingresos": 20
+     },
+     "esperado": 3025.79,
+     "esperado_detalle": {
+      "prestamo": 36000,
+      "cuota": 605.16,
+      "coste_mensual": 605.16,
+      "sueldo_necesario": 3025.79
+     },
+     "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+    },
+    {
+     "entrada": {
+      "modo": "directo",
+      "precio": 20000,
+      "entrada": 0,
+      "anios": 4,
+      "tin": 0,
+      "seguro": 100,
+      "combustible": 120,
+      "mantenimiento": 50,
+      "pct_ingresos": 12
+     },
+     "esperado": 5722.22,
+     "esperado_detalle": {
+      "prestamo": 20000,
+      "cuota": 416.67,
+      "coste_mensual": 686.67,
+      "sueldo_necesario": 5722.22
+     },
+     "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+    },
+    {
+     "entrada": {
+      "modo": "inverso",
+      "sueldo": 5000,
+      "entrada": 5000,
+      "anios": 5,
+      "tin": 7,
+      "seguro": 150,
+      "combustible": 180,
+      "mantenimiento": 70,
+      "pct_ingresos": 15
+     },
+     "esperado": 22675.7,
+     "esperado_detalle": {
+      "presupuesto_mensual": 750.0,
+      "cuota_maxima": 350.0,
+      "prestamo_maximo": 17675.7,
+      "precio_maximo": 22675.7
+     },
+     "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+    },
+    {
+     "entrada": {
+      "modo": "inverso",
+      "sueldo": 7000,
+      "entrada": 0,
+      "anios": 6,
+      "tin": 6.5,
+      "seguro": 0,
+      "combustible": 0,
+      "mantenimiento": 0,
+      "pct_ingresos": 20
+     },
+     "esperado": 83284.11,
+     "esperado_detalle": {
+      "presupuesto_mensual": 1400.0,
+      "cuota_maxima": 1400.0,
+      "prestamo_maximo": 83284.11,
+      "precio_maximo": 83284.11
+     },
+     "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+    }
+   ]
+  },
+  {
+   "id": "coche_sueldo_necesario__de",
+   "calculadora": "coche_sueldo_necesario",
+   "idioma": "de",
+   "pais": "DE",
+   "descripcion": "Monatskosten eines Autokredits samt Betriebskosten und nötiges Einkommen oder Höchstpreis, in Euro.",
+   "fuente": "BaFin: Ratenkredit (monatlich gleiche Raten; kürzere Laufzeit, höhere Rate)",
+   "url_fuente": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/kredite-immobilienfinanzierung/kredite/ratenkredit/ratenkredit.html",
+   "tipo_fuente": "oficial",
+   "formula": "Kosten = Rate + Versicherung + Kraftstoff + Wartung; Einkommen = Kosten / Anteil; Rate = K · i / (1 − (1 + i)^−n)",
+   "verificado_el": "2026-12-15",
+   "modulo": "coche_sueldo_necesario",
+   "avisos_obligatorios": [
+    "Dies ist ein grober Richtwert, keine Empfehlung, wie viel ein Auto kosten darf."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "directo",
+      "precio": 25000,
+      "entrada": 5000,
+      "anios": 5,
+      "tin": 5.5,
+      "seguro": 90,
+      "combustible": 140,
+      "mantenimiento": 60,
+      "pct_ingresos": 15
+     },
+     "esperado": 4480.15,
+     "esperado_detalle": {
+      "prestamo": 20000,
+      "cuota": 382.02,
+      "coste_mensual": 672.02,
+      "sueldo_necesario": 4480.15
+     },
+     "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+    },
+    {
+     "entrada": {
+      "modo": "directo",
+      "precio": 38000,
+      "entrada": 8000,
+      "anios": 6,
+      "tin": 4.9,
+      "seguro": 0,
+      "combustible": 0,
+      "mantenimiento": 0,
+      "pct_ingresos": 20
+     },
+     "esperado": 2408.79,
+     "esperado_detalle": {
+      "prestamo": 30000,
+      "cuota": 481.76,
+      "coste_mensual": 481.76,
+      "sueldo_necesario": 2408.79
+     },
+     "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+    },
+    {
+     "entrada": {
+      "modo": "directo",
+      "precio": 15000,
+      "entrada": 0,
+      "anios": 3,
+      "tin": 0,
+      "seguro": 70,
+      "combustible": 100,
+      "mantenimiento": 40,
+      "pct_ingresos": 10
+     },
+     "esperado": 6266.67,
+     "esperado_detalle": {
+      "prestamo": 15000,
+      "cuota": 416.67,
+      "coste_mensual": 626.67,
+      "sueldo_necesario": 6266.67
+     },
+     "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+    },
+    {
+     "entrada": {
+      "modo": "inverso",
+      "sueldo": 3200,
+      "entrada": 5000,
+      "anios": 5,
+      "tin": 5.5,
+      "seguro": 90,
+      "combustible": 140,
+      "mantenimiento": 60,
+      "pct_ingresos": 15
+     },
+     "esperado": 14947.04,
+     "esperado_detalle": {
+      "presupuesto_mensual": 480.0,
+      "cuota_maxima": 190.0,
+      "prestamo_maximo": 9947.04,
+      "precio_maximo": 14947.04
+     },
+     "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+    },
+    {
+     "entrada": {
+      "modo": "inverso",
+      "sueldo": 4500,
+      "entrada": 2000,
+      "anios": 6,
+      "tin": 4.9,
+      "seguro": 0,
+      "combustible": 0,
+      "mantenimiento": 0,
+      "pct_ingresos": 18
+     },
+     "esperado": 52440.3,
+     "esperado_detalle": {
+      "presupuesto_mensual": 810.0,
+      "cuota_maxima": 810.0,
+      "prestamo_maximo": 50440.3,
+      "precio_maximo": 52440.3
+     },
+     "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+    }
+   ]
+  },
+  {
+   "id": "coche_sueldo_necesario__fr",
+   "calculadora": "coche_sueldo_necesario",
+   "idioma": "fr",
+   "pais": "FR",
+   "descripcion": "Coût mensuel d'un crédit auto avec frais et revenu nécessaire, ou prix maximal, en euros.",
+   "fuente": "Banque de France, Mes questions d'argent: «Comment financer une voiture ?»",
+   "url_fuente": "https://www.mesquestionsdargent.fr/financer-un-projet/besoin-voiture",
+   "tipo_fuente": "oficial",
+   "formula": "coût = mensualité + assurance + carburant + entretien ; revenu = coût / part ; mensualité = K · i / (1 − (1 + i)^−n)",
+   "verificado_el": "2026-12-15",
+   "modulo": "coche_sueldo_necesario",
+   "avisos_obligatorios": [
+    "Ceci est une référence indicative, pas une recommandation sur le budget à consacrer à une voiture."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "directo",
+      "precio": 20000,
+      "entrada": 4000,
+      "anios": 5,
+      "tin": 5,
+      "seguro": 60,
+      "combustible": 110,
+      "mantenimiento": 45,
+      "pct_ingresos": 15
+     },
+     "esperado": 3446.26,
+     "esperado_detalle": {
+      "prestamo": 16000,
+      "cuota": 301.94,
+      "coste_mensual": 516.94,
+      "sueldo_necesario": 3446.26
+     },
+     "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+    },
+    {
+     "entrada": {
+      "modo": "directo",
+      "precio": 32000,
+      "entrada": 6000,
+      "anios": 6,
+      "tin": 4.5,
+      "seguro": 0,
+      "combustible": 0,
+      "mantenimiento": 0,
+      "pct_ingresos": 20
+     },
+     "esperado": 2063.62,
+     "esperado_detalle": {
+      "prestamo": 26000,
+      "cuota": 412.72,
+      "coste_mensual": 412.72,
+      "sueldo_necesario": 2063.62
+     },
+     "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+    },
+    {
+     "entrada": {
+      "modo": "directo",
+      "precio": 12000,
+      "entrada": 0,
+      "anios": 4,
+      "tin": 0,
+      "seguro": 50,
+      "combustible": 90,
+      "mantenimiento": 30,
+      "pct_ingresos": 10
+     },
+     "esperado": 4200.0,
+     "esperado_detalle": {
+      "prestamo": 12000,
+      "cuota": 250.0,
+      "coste_mensual": 420.0,
+      "sueldo_necesario": 4200.0
+     },
+     "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+    },
+    {
+     "entrada": {
+      "modo": "inverso",
+      "sueldo": 2600,
+      "entrada": 4000,
+      "anios": 5,
+      "tin": 5,
+      "seguro": 60,
+      "combustible": 110,
+      "mantenimiento": 45,
+      "pct_ingresos": 15
+     },
+     "esperado": 13273.37,
+     "esperado_detalle": {
+      "presupuesto_mensual": 390.0,
+      "cuota_maxima": 175.0,
+      "prestamo_maximo": 9273.37,
+      "precio_maximo": 13273.37
+     },
+     "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+    },
+    {
+     "entrada": {
+      "modo": "inverso",
+      "sueldo": 3800,
+      "entrada": 1000,
+      "anios": 6,
+      "tin": 4.5,
+      "seguro": 0,
+      "combustible": 0,
+      "mantenimiento": 0,
+      "pct_ingresos": 18
+     },
+     "esperado": 44089.25,
+     "esperado_detalle": {
+      "presupuesto_mensual": 684.0,
+      "cuota_maxima": 684.0,
+      "prestamo_maximo": 43089.25,
+      "precio_maximo": 44089.25
+     },
+     "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+    }
+   ],
+   "referencias": [
+    "Cálculo de la mensualidad como en la página de capacidad de endeudamiento de Mes questions d'argent (abierta el 15/12/2026)."
+   ]
+  },
+  {
+   "id": "coche_sueldo_necesario__it",
+   "calculadora": "coche_sueldo_necesario",
+   "idioma": "it",
+   "pais": "IT",
+   "descripcion": "Costo mensile di un prestito auto con spese e reddito necessario, o prezzo massimo, in euro.",
+   "fuente": "Banca d'Italia, L'economia per tutti: Calcolatore del prestito personale (rata costante)",
+   "url_fuente": "https://economiapertutti.bancaditalia.it/strumenti/calcolatori/calcolatore-del-prestito-personale/",
+   "tipo_fuente": "oficial",
+   "formula": "costo = rata + assicurazione + carburante + manutenzione; reddito = costo / quota; rata = F · i / (1 − (1 + i)^−n)",
+   "verificado_el": "2026-12-15",
+   "modulo": "coche_sueldo_necesario",
+   "avisos_obligatorios": [
+    "Questo è un riferimento indicativo, non un consiglio su quanto spendere per un'auto."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "directo",
+      "precio": 18000,
+      "entrada": 3000,
+      "anios": 5,
+      "tin": 6.5,
+      "seguro": 70,
+      "combustible": 100,
+      "mantenimiento": 40,
+      "pct_ingresos": 15
+     },
+     "esperado": 3356.61,
+     "esperado_detalle": {
+      "prestamo": 15000,
+      "cuota": 293.49,
+      "coste_mensual": 503.49,
+      "sueldo_necesario": 3356.61
+     },
+     "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+    },
+    {
+     "entrada": {
+      "modo": "directo",
+      "precio": 28000,
+      "entrada": 5000,
+      "anios": 6,
+      "tin": 6,
+      "seguro": 0,
+      "combustible": 0,
+      "mantenimiento": 0,
+      "pct_ingresos": 20
+     },
+     "esperado": 1905.88,
+     "esperado_detalle": {
+      "prestamo": 23000,
+      "cuota": 381.18,
+      "coste_mensual": 381.18,
+      "sueldo_necesario": 1905.88
+     },
+     "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+    },
+    {
+     "entrada": {
+      "modo": "directo",
+      "precio": 10000,
+      "entrada": 0,
+      "anios": 3,
+      "tin": 0,
+      "seguro": 50,
+      "combustible": 80,
+      "mantenimiento": 30,
+      "pct_ingresos": 10
+     },
+     "esperado": 4377.78,
+     "esperado_detalle": {
+      "prestamo": 10000,
+      "cuota": 277.78,
+      "coste_mensual": 437.78,
+      "sueldo_necesario": 4377.78
+     },
+     "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+    },
+    {
+     "entrada": {
+      "modo": "inverso",
+      "sueldo": 2300,
+      "entrada": 3000,
+      "anios": 5,
+      "tin": 6.5,
+      "seguro": 70,
+      "combustible": 100,
+      "mantenimiento": 40,
+      "pct_ingresos": 15
+     },
+     "esperado": 9899.67,
+     "esperado_detalle": {
+      "presupuesto_mensual": 345.0,
+      "cuota_maxima": 135.0,
+      "prestamo_maximo": 6899.67,
+      "precio_maximo": 9899.67
+     },
+     "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+    },
+    {
+     "entrada": {
+      "modo": "inverso",
+      "sueldo": 3300,
+      "entrada": 1000,
+      "anios": 6,
+      "tin": 6,
+      "seguro": 0,
+      "combustible": 0,
+      "mantenimiento": 0,
+      "pct_ingresos": 18
+     },
+     "esperado": 36841.67,
+     "esperado_detalle": {
+      "presupuesto_mensual": 594.0,
+      "cuota_maxima": 594.0,
+      "prestamo_maximo": 35841.67,
+      "precio_maximo": 36841.67
+     },
+     "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+    }
+   ]
+  },
+  {
+   "id": "repeticion_maxima_1rm__en-us",
+   "descripcion": "One-rep max estimate with the Epley and Brzycki formulas, up to 10 reps, in pounds or kilograms.",
+   "fuente": "Publicación científica (no organismo oficial): Brzycki M. (1993), J Phys Educ Rec Dance 64(1):88-90; Epley B. (1985), Poundage Chart, Boyd Epley Workout",
+   "url_fuente": "https://doi.org/10.1080/07303084.1993.10606684",
+   "tipo_fuente": "publicacion_cientifica",
+   "formula": "Epley: 1RM = w · (1 + r/30); Brzycki: 1RM = w · 36 / (37 − r); result = average of both (r ≤ 10)",
+   "verificado_el": "2026-12-15",
+   "modulo": "repeticion_maxima_1rm",
+   "avisos_obligatorios": [
+    "This is an estimate, not a measure of your true strength."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso": 100.0,
+      "repeticiones": 5
+     },
+     "esperado": 114.5833,
+     "esperado_detalle": {
+      "epley": 116.6667,
+      "brzycki": 112.5,
+      "media": 114.5833
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 80.0,
+      "repeticiones": 8
+     },
+     "esperado": 100.3218,
+     "esperado_detalle": {
+      "epley": 101.3333,
+      "brzycki": 99.3103,
+      "media": 100.3218
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 60.0,
+      "repeticiones": 10
+     },
+     "esperado": 80.0,
+     "esperado_detalle": {
+      "epley": 80.0,
+      "brzycki": 80.0,
+      "media": 80.0
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 140.0,
+      "repeticiones": 3
+     },
+     "esperado": 151.1176,
+     "esperado_detalle": {
+      "epley": 154.0,
+      "brzycki": 148.2353,
+      "media": 151.1176
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 45.5,
+      "repeticiones": 6
+     },
+     "esperado": 53.7194,
+     "esperado_detalle": {
+      "epley": 54.6,
+      "brzycki": 52.8387,
+      "media": 53.7194
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 100.0,
+      "repeticiones": 1
+     },
+     "esperado": 101.6667,
+     "esperado_detalle": {
+      "epley": 103.3333,
+      "brzycki": 100.0,
+      "media": 101.6667
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 185.0,
+      "repeticiones": 5
+     },
+     "esperado": 211.9792,
+     "esperado_detalle": {
+      "epley": 215.8333,
+      "brzycki": 208.125,
+      "media": 211.9792
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones); peso en libras: la fórmula no depende de la unidad"
+    },
+    {
+     "entrada": {
+      "peso": 225.0,
+      "repeticiones": 3
+     },
+     "esperado": 242.8676,
+     "esperado_detalle": {
+      "epley": 247.5,
+      "brzycki": 238.2353,
+      "media": 242.8676
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones); peso en libras: la fórmula no depende de la unidad"
+    },
+    {
+     "entrada": {
+      "peso": 135.0,
+      "repeticiones": 10
+     },
+     "esperado": 180.0,
+     "esperado_detalle": {
+      "epley": 180.0,
+      "brzycki": 180.0,
+      "media": 180.0
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones); peso en libras: la fórmula no depende de la unidad"
+    },
+    {
+     "entrada": {
+      "peso": 315.0,
+      "repeticiones": 1
+     },
+     "esperado": 320.25,
+     "esperado_detalle": {
+      "epley": 325.5,
+      "brzycki": 315.0,
+      "media": 320.25
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones); peso en libras: la fórmula no depende de la unidad"
+    },
+    {
+     "entrada": {
+      "peso": 95.0,
+      "repeticiones": 8
+     },
+     "esperado": 119.1322,
+     "esperado_detalle": {
+      "epley": 120.3333,
+      "brzycki": 117.931,
+      "media": 119.1322
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones); peso en libras: la fórmula no depende de la unidad"
+    }
+   ],
+   "calculadora": "repeticion_maxima_1rm",
+   "idioma": "en-us",
+   "pais": "US",
+   "referencias": [
+    "Brzycki M. (1993). Strength testing: predicting a one-rep max from reps-to-fatigue. Journal of Physical Education, Recreation & Dance 64(1):88-90. https://doi.org/10.1080/07303084.1993.10606684 (DOI comprobado en Crossref el 15/12/2026)",
+    "Epley B. (1985). Poundage Chart. Boyd Epley Workout. Lincoln, Nebraska. (Sin enlace en línea: cita bibliográfica; no se ha podido comprobar en una fuente digital)"
+   ]
+  },
+  {
+   "id": "repeticion_maxima_1rm__de",
+   "descripcion": "Schätzung des Wiederholungsmaximums mit Epley und Brzycki, bis 10 Wiederholungen, in Kilogramm.",
+   "fuente": "Publicación científica (no organismo oficial): Brzycki M. (1993), J Phys Educ Rec Dance 64(1):88-90; Epley B. (1985), Poundage Chart, Boyd Epley Workout",
+   "url_fuente": "https://doi.org/10.1080/07303084.1993.10606684",
+   "tipo_fuente": "publicacion_cientifica",
+   "formula": "Epley: 1RM = w · (1 + r/30); Brzycki: 1RM = w · 36 / (37 − r); Ergebnis = Mittelwert beider (r ≤ 10)",
+   "verificado_el": "2026-12-15",
+   "modulo": "repeticion_maxima_1rm",
+   "avisos_obligatorios": [
+    "Das ist eine Schätzung, kein Maß für Ihre tatsächliche Kraft."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso": 100.0,
+      "repeticiones": 5
+     },
+     "esperado": 114.5833,
+     "esperado_detalle": {
+      "epley": 116.6667,
+      "brzycki": 112.5,
+      "media": 114.5833
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 80.0,
+      "repeticiones": 8
+     },
+     "esperado": 100.3218,
+     "esperado_detalle": {
+      "epley": 101.3333,
+      "brzycki": 99.3103,
+      "media": 100.3218
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 60.0,
+      "repeticiones": 10
+     },
+     "esperado": 80.0,
+     "esperado_detalle": {
+      "epley": 80.0,
+      "brzycki": 80.0,
+      "media": 80.0
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 140.0,
+      "repeticiones": 3
+     },
+     "esperado": 151.1176,
+     "esperado_detalle": {
+      "epley": 154.0,
+      "brzycki": 148.2353,
+      "media": 151.1176
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 45.5,
+      "repeticiones": 6
+     },
+     "esperado": 53.7194,
+     "esperado_detalle": {
+      "epley": 54.6,
+      "brzycki": 52.8387,
+      "media": 53.7194
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 100.0,
+      "repeticiones": 1
+     },
+     "esperado": 101.6667,
+     "esperado_detalle": {
+      "epley": 103.3333,
+      "brzycki": 100.0,
+      "media": 101.6667
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    }
+   ],
+   "calculadora": "repeticion_maxima_1rm",
+   "idioma": "de",
+   "pais": "DE",
+   "referencias": [
+    "Brzycki M. (1993). Strength testing: predicting a one-rep max from reps-to-fatigue. Journal of Physical Education, Recreation & Dance 64(1):88-90. https://doi.org/10.1080/07303084.1993.10606684 (DOI comprobado en Crossref el 15/12/2026)",
+    "Epley B. (1985). Poundage Chart. Boyd Epley Workout. Lincoln, Nebraska. (Sin enlace en línea: cita bibliográfica; no se ha podido comprobar en una fuente digital)"
+   ]
+  },
+  {
+   "id": "repeticion_maxima_1rm__fr",
+   "descripcion": "Estimation de la répétition maximale avec Epley et Brzycki, jusqu'à 10 répétitions, en kilogrammes.",
+   "fuente": "Publicación científica (no organismo oficial): Brzycki M. (1993), J Phys Educ Rec Dance 64(1):88-90; Epley B. (1985), Poundage Chart, Boyd Epley Workout",
+   "url_fuente": "https://doi.org/10.1080/07303084.1993.10606684",
+   "tipo_fuente": "publicacion_cientifica",
+   "formula": "Epley : 1RM = p · (1 + r/30) ; Brzycki : 1RM = p · 36 / (37 − r) ; résultat = moyenne des deux (r ≤ 10)",
+   "verificado_el": "2026-12-15",
+   "modulo": "repeticion_maxima_1rm",
+   "avisos_obligatorios": [
+    "Il s'agit d'une estimation, pas d'une mesure de votre force réelle."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso": 100.0,
+      "repeticiones": 5
+     },
+     "esperado": 114.5833,
+     "esperado_detalle": {
+      "epley": 116.6667,
+      "brzycki": 112.5,
+      "media": 114.5833
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 80.0,
+      "repeticiones": 8
+     },
+     "esperado": 100.3218,
+     "esperado_detalle": {
+      "epley": 101.3333,
+      "brzycki": 99.3103,
+      "media": 100.3218
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 60.0,
+      "repeticiones": 10
+     },
+     "esperado": 80.0,
+     "esperado_detalle": {
+      "epley": 80.0,
+      "brzycki": 80.0,
+      "media": 80.0
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 140.0,
+      "repeticiones": 3
+     },
+     "esperado": 151.1176,
+     "esperado_detalle": {
+      "epley": 154.0,
+      "brzycki": 148.2353,
+      "media": 151.1176
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 45.5,
+      "repeticiones": 6
+     },
+     "esperado": 53.7194,
+     "esperado_detalle": {
+      "epley": 54.6,
+      "brzycki": 52.8387,
+      "media": 53.7194
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 100.0,
+      "repeticiones": 1
+     },
+     "esperado": 101.6667,
+     "esperado_detalle": {
+      "epley": 103.3333,
+      "brzycki": 100.0,
+      "media": 101.6667
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    }
+   ],
+   "calculadora": "repeticion_maxima_1rm",
+   "idioma": "fr",
+   "pais": "FR",
+   "referencias": [
+    "Brzycki M. (1993). Strength testing: predicting a one-rep max from reps-to-fatigue. Journal of Physical Education, Recreation & Dance 64(1):88-90. https://doi.org/10.1080/07303084.1993.10606684 (DOI comprobado en Crossref el 15/12/2026)",
+    "Epley B. (1985). Poundage Chart. Boyd Epley Workout. Lincoln, Nebraska. (Sin enlace en línea: cita bibliográfica; no se ha podido comprobar en una fuente digital)"
+   ]
+  },
+  {
+   "id": "repeticion_maxima_1rm__it",
+   "descripcion": "Stima della ripetizione massima con Epley e Brzycki, fino a 10 ripetizioni, in chilogrammi.",
+   "fuente": "Publicación científica (no organismo oficial): Brzycki M. (1993), J Phys Educ Rec Dance 64(1):88-90; Epley B. (1985), Poundage Chart, Boyd Epley Workout",
+   "url_fuente": "https://doi.org/10.1080/07303084.1993.10606684",
+   "tipo_fuente": "publicacion_cientifica",
+   "formula": "Epley: 1RM = p · (1 + r/30); Brzycki: 1RM = p · 36 / (37 − r); risultato = media delle due (r ≤ 10)",
+   "verificado_el": "2026-12-15",
+   "modulo": "repeticion_maxima_1rm",
+   "avisos_obligatorios": [
+    "Questa è una stima, non una misura della tua forza reale."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso": 100.0,
+      "repeticiones": 5
+     },
+     "esperado": 114.5833,
+     "esperado_detalle": {
+      "epley": 116.6667,
+      "brzycki": 112.5,
+      "media": 114.5833
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 80.0,
+      "repeticiones": 8
+     },
+     "esperado": 100.3218,
+     "esperado_detalle": {
+      "epley": 101.3333,
+      "brzycki": 99.3103,
+      "media": 100.3218
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 60.0,
+      "repeticiones": 10
+     },
+     "esperado": 80.0,
+     "esperado_detalle": {
+      "epley": 80.0,
+      "brzycki": 80.0,
+      "media": 80.0
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 140.0,
+      "repeticiones": 3
+     },
+     "esperado": 151.1176,
+     "esperado_detalle": {
+      "epley": 154.0,
+      "brzycki": 148.2353,
+      "media": 151.1176
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 45.5,
+      "repeticiones": 6
+     },
+     "esperado": 53.7194,
+     "esperado_detalle": {
+      "epley": 54.6,
+      "brzycki": 52.8387,
+      "media": 53.7194
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 100.0,
+      "repeticiones": 1
+     },
+     "esperado": 101.6667,
+     "esperado_detalle": {
+      "epley": 103.3333,
+      "brzycki": 100.0,
+      "media": 101.6667
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    }
+   ],
+   "calculadora": "repeticion_maxima_1rm",
+   "idioma": "it",
+   "pais": "IT",
+   "referencias": [
+    "Brzycki M. (1993). Strength testing: predicting a one-rep max from reps-to-fatigue. Journal of Physical Education, Recreation & Dance 64(1):88-90. https://doi.org/10.1080/07303084.1993.10606684 (DOI comprobado en Crossref el 15/12/2026)",
+    "Epley B. (1985). Poundage Chart. Boyd Epley Workout. Lincoln, Nebraska. (Sin enlace en línea: cita bibliográfica; no se ha podido comprobar en una fuente digital)"
    ]
   }
  ]

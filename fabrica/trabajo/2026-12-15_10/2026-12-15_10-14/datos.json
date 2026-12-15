@@ -1,0 +1,181 @@
+{
+ "calculadora": {
+  "id": "coche_sueldo_necesario__en-us",
+  "calculadora": "coche_sueldo_necesario",
+  "idioma": "en-us",
+  "pais": "US",
+  "descripcion": "Monthly cost of a car loan plus running costs and the income needed, or maximum price, in US dollars.",
+  "fuente": "Consumer Financial Protection Bureau (CFPB): «What is amortization and how could it affect my auto loan?»",
+  "url_fuente": "https://www.consumerfinance.gov/ask-cfpb/what-is-amortization-and-how-could-it-affect-my-auto-loan-en-771/",
+  "tipo_fuente": "oficial",
+  "formula": "cost = payment + insurance + fuel + maintenance; income = cost / share; payment = L · i / (1 − (1 + i)^−n)",
+  "verificado_el": "2026-12-15",
+  "modulo": "coche_sueldo_necesario",
+  "avisos_obligatorios": [
+   "This is a rough reference, not a recommendation on how much to spend on a car."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "directo",
+     "precio": 30000,
+     "entrada": 5000,
+     "anios": 5,
+     "tin": 7,
+     "seguro": 150,
+     "combustible": 180,
+     "mantenimiento": 70,
+     "pct_ingresos": 15
+    },
+    "esperado": 5966.87,
+    "esperado_detalle": {
+     "prestamo": 25000,
+     "cuota": 495.03,
+     "coste_mensual": 895.03,
+     "sueldo_necesario": 5966.87
+    },
+    "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+   },
+   {
+    "entrada": {
+     "modo": "directo",
+     "precio": 45000,
+     "entrada": 9000,
+     "anios": 6,
+     "tin": 6.5,
+     "seguro": 0,
+     "combustible": 0,
+     "mantenimiento": 0,
+     "pct_ingresos": 20
+    },
+    "esperado": 3025.79,
+    "esperado_detalle": {
+     "prestamo": 36000,
+     "cuota": 605.16,
+     "coste_mensual": 605.16,
+     "sueldo_necesario": 3025.79
+    },
+    "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+   },
+   {
+    "entrada": {
+     "modo": "directo",
+     "precio": 20000,
+     "entrada": 0,
+     "anios": 4,
+     "tin": 0,
+     "seguro": 100,
+     "combustible": 120,
+     "mantenimiento": 50,
+     "pct_ingresos": 12
+    },
+    "esperado": 5722.22,
+    "esperado_detalle": {
+     "prestamo": 20000,
+     "cuota": 416.67,
+     "coste_mensual": 686.67,
+     "sueldo_necesario": 5722.22
+    },
+    "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+   },
+   {
+    "entrada": {
+     "modo": "inverso",
+     "sueldo": 5000,
+     "entrada": 5000,
+     "anios": 5,
+     "tin": 7,
+     "seguro": 150,
+     "combustible": 180,
+     "mantenimiento": 70,
+     "pct_ingresos": 15
+    },
+    "esperado": 22675.7,
+    "esperado_detalle": {
+     "presupuesto_mensual": 750.0,
+     "cuota_maxima": 350.0,
+     "prestamo_maximo": 17675.7,
+     "precio_maximo": 22675.7
+    },
+    "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+   },
+   {
+    "entrada": {
+     "modo": "inverso",
+     "sueldo": 7000,
+     "entrada": 0,
+     "anios": 6,
+     "tin": 6.5,
+     "seguro": 0,
+     "combustible": 0,
+     "mantenimiento": 0,
+     "pct_ingresos": 20
+    },
+    "esperado": 83284.11,
+    "esperado_detalle": {
+     "presupuesto_mensual": 1400.0,
+     "cuota_maxima": 1400.0,
+     "prestamo_maximo": 83284.11,
+     "precio_maximo": 83284.11
+    },
+    "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+   }
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  1.0,
+  4.0,
+  5.0,
+  6.0,
+  6.5,
+  7.0,
+  12.0,
+  15.0,
+  20.0,
+  50.0,
+  70.0,
+  100.0,
+  120.0,
+  150.0,
+  180.0,
+  270.0,
+  350.0,
+  400.0,
+  416.6666666666667,
+  416.67,
+  495.0299635087368,
+  495.03,
+  605.1574664561651,
+  605.16,
+  686.6666666666667,
+  686.67,
+  750.0,
+  895.0299635087367,
+  895.03,
+  1400.0,
+  3025.7873322808255,
+  3025.79,
+  5000.0,
+  5722.22,
+  5722.222222222223,
+  5966.866423391579,
+  5966.87,
+  7000.0,
+  9000.0,
+  17675.697725407626,
+  17675.7,
+  20000.0,
+  22675.697725407626,
+  22675.7,
+  25000.0,
+  30000.0,
+  36000.0,
+  45000.0,
+  83284.10834149519,
+  83284.11
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-15"
+}

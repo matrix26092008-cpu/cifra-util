@@ -157,11 +157,49 @@ def json_para_script(obj) -> str:
     return s.replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
 
 
-def pagina(titulo, descripcion, contenido, raiz, scripts="", actualizado="—", head_extra="", titulo_completo=None):
+NAV_ES = (
+    '      <a href="{{RAIZ}}vivienda/index.html">Vivienda</a>\n'
+    '      <a href="{{RAIZ}}calculadoras/index.html">Calculadoras</a>\n'
+    '      <a href="{{RAIZ}}index.html#pensiones">Pensiones</a>\n'
+    '      <a href="{{RAIZ}}index.html#impuestos">Impuestos</a>\n'
+    '      <a href="{{RAIZ}}fuentes-y-licencias.html">Fuentes</a>')
+
+
+def _chrome_pagina(loc, actualizado, generado):
+    """Textos fijos de la página (menú, pie, accesibilidad) en el idioma de la página. El español es el original."""
+    sys.path.insert(0, str(RAIZ / "fabrica" / "lib"))
+    import idiomas
+    c = idiomas.chrome(loc)
+    if loc == "es":
+        nav = NAV_ES
+        pie_extra = ('<p>' + html.escape(c["pie_texto"]) + '</p>\n    <p class="pie__meta">' + html.escape(c["pie_meta"].format(act=actualizado, gen=generado))
+                     + ' · <a href="{{RAIZ}}como-calculamos.html">Cómo calculamos</a> · <a href="{{RAIZ}}fuentes-y-licencias.html">Fuentes y licencias</a>'
+                       ' · <a href="{{RAIZ}}aviso-legal.html">Aviso legal</a> · <a href="{{RAIZ}}privacidad.html">Privacidad</a></p>')
+        inicio = "{{RAIZ}}index.html"
+    else:
+        ind = f"{idiomas.dir_indice(loc)}/index.html"
+        nav = f'      <a href="{{{{RAIZ}}}}{ind}">{html.escape(c["calculadoras"])}</a>'
+        pie_extra = ('<p>' + html.escape(c["pie_texto"]) + '</p>\n    <p class="pie__meta">' + html.escape(c["pie_meta"].format(act=actualizado, gen=generado))
+                     + ' · <a href="{{RAIZ}}aviso-legal.html" hreflang="es" lang="es">' + html.escape(c["legal"]) + '</a>'
+                       ' · <a href="{{RAIZ}}privacidad.html" hreflang="es" lang="es">' + html.escape(c["privacidad"]) + '</a></p>')
+        inicio = "{{RAIZ}}" + ind
+    return {"{{LANG}}": idiomas.info(loc)["lang"], "{{T_SALTAR}}": html.escape(c["saltar"]), "{{T_NAV_ARIA}}": html.escape(c["nav_aria"]),
+            "{{NAV}}": nav, "{{T_TEMA_ARIA}}": html.escape(c["tema_aria"]), "{{T_TEMA_TITLE}}": html.escape(c["tema_title"]),
+            "{{T_INICIO}}": html.escape(c["inicio"].lower() if loc == "es" else c["inicio"]), "{{HREF_INICIO}}": inicio,
+            "{{PIE}}": "    " + pie_extra, "{{T_COOKIES_ARIA}}": "Aviso de cookies" if loc == "es" else html.escape(c["cookies_banner"]),
+            "{{T_COOKIES}}": html.escape(c["cookies_banner"]), "{{T_ENTENDIDO}}": html.escape(c["entendido"])}
+
+
+def pagina(titulo, descripcion, contenido, raiz, scripts="", actualizado="—", head_extra="", titulo_completo=None, loc="es"):
     cfg = cargar_json(WEB / "plantilla" / "config.json")
     lic = registro_fuentes()["licencias"]
     citas = " · ".join(f"{html.escape(l['cita'])}" for l in lic.values()) + "."
     base = (WEB / "plantilla" / "base.html").read_text(encoding="utf-8")
+    generado = dt.date.today().strftime("%d/%m/%Y")
+    if loc != "es":
+        sys.path.insert(0, str(RAIZ / "fabrica" / "lib"))
+        import idiomas
+        generado = idiomas.fecha(dt.date.today().isoformat(), loc)
     reemplazos = {
         "{{CSS}}": (WEB / "plantilla" / "estilos.css").read_text(encoding="utf-8"),
         "{{JS_COMUN}}": (WEB / "plantilla" / "comun.js").read_text(encoding="utf-8"),
@@ -172,10 +210,15 @@ def pagina(titulo, descripcion, contenido, raiz, scripts="", actualizado="—", 
         "{{ANUNCIOS_ACTIVOS}}": "true" if cfg["anuncios_activos"] else "false",
         "{{BANNER_COOKIES_ACTIVO}}": "true" if cfg["banner_cookies_activo"] else "false",
         "{{CITAS}}": citas, "{{ACTUALIZADO}}": actualizado,
-        "{{GENERADO}}": dt.date.today().strftime("%d/%m/%Y"),
+        "{{GENERADO}}": generado,
         "{{SCRIPTS}}": scripts,
     }
+    reemplazos.update(_chrome_pagina(loc, actualizado, generado))
+    if loc != "es":
+        reemplazos["{{LEMA}}"] = html.escape(idiomas.chrome(loc)["lema"])
+        reemplazos["{{CITAS}}"] = html.escape(idiomas.chrome(loc)["citas"])
     out = base.replace("{{CONTENIDO}}", contenido)
+    out = out.replace("{{PIE}}", reemplazos.pop("{{PIE}}")).replace("{{NAV}}", reemplazos.pop("{{NAV}}"))
     for k, v in reemplazos.items():
         out = out.replace(k, v)
     out = out.replace("{{RAIZ}}", raiz)
@@ -356,13 +399,73 @@ def incorporar_fabrica(fabrica: list[dict]):
         if "calculadoras/index.html" not in texto:  # las páginas empaquetadas antes de existir la sección reciben su enlace
             texto = re.sub(r'(<a href="((?:\.\./)*)vivienda/index.html">Vivienda</a>)',
                            lambda m: m.group(1) + f'\n      <a href="{m.group(2)}calculadoras/index.html">Calculadoras</a>', texto, count=1)
-        if f.get("categoria") == "calculadoras" and 'class="seccion relacionadas"' not in texto:
+        if (f.get("idioma") or "es") != "es":
+            if 'class="seccion relacionadas"' not in texto:
+                texto = texto.replace('<section class="seccion" aria-labelledby="t-fuentes">',
+                                      bloque_relacionadas_idioma(f, fabrica) + '<section class="seccion" aria-labelledby="t-fuentes">', 1)
+        elif f.get("categoria") == "calculadoras" and 'class="seccion relacionadas"' not in texto:
             texto = texto.replace('<section class="seccion" aria-labelledby="t-fuentes">',
                                   bloque_relacionadas_calculadoras(f["slug"], fabrica) + '<section class="seccion" aria-labelledby="t-fuentes">', 1)
         elif rel.get(f["slug"]) and 'class="seccion relacionadas"' not in texto:
             texto = texto.replace('<section class="seccion" aria-labelledby="t-fuentes">',
                                   bloque_relacionadas(rel[f["slug"]], nombres) + '<section class="seccion" aria-labelledby="t-fuentes">', 1)
+        texto = ajustar_hreflang(texto, f, fabrica)
         destino.write_text(texto, encoding="utf-8")
+
+
+def _idiomas():
+    sys.path.insert(0, str(RAIZ / "fabrica" / "lib"))
+    import idiomas
+    return idiomas
+
+
+def versiones_presentes(f: dict, fabrica: list[dict]) -> list[tuple[str, dict]]:
+    """Versiones por país de la misma calculadora que SÍ están en el sitio (incluida la propia): [(idioma, ficha)]."""
+    temas, _ = _cat()
+    g = (temas.get(f.get("tema")) or {}).get("grupo")
+    if not g:
+        return []
+    out = []
+    for h in fabrica:
+        t = temas.get(h.get("tema")) or {}
+        if t.get("grupo") == g:
+            out.append((h.get("idioma") or "es", h))
+    orden = _idiomas().LOCS
+    return sorted(out, key=lambda x: orden.index(x[0]))
+
+
+def ajustar_hreflang(texto: str, f: dict, fabrica: list[dict]) -> str:
+    """Deja en la página SOLO los hreflang de versiones que existen en el sitio (así son recíprocos y ninguno apunta a una
+    página que no está publicada). Con una sola versión no se declara ninguno. x-default: la española, o la primera presente."""
+    texto = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", texto)
+    pres = versiones_presentes(f, fabrica)
+    if len(pres) < 2:
+        return texto
+    I = _idiomas()
+    base = config_sitio().get("url_base", "").strip().rstrip("/")
+    if not base:
+        return texto
+    lineas = [(I.info(l)["hreflang"], I.url_publica(base, l, h["slug"])) for l, h in pres]
+    lineas.append(("x-default", lineas[0][1]))
+    alt = "".join(f'<link rel="alternate" hreflang="{h}" href="{html.escape(u)}">\n' for h, u in lineas)
+    return re.sub(r'(<link rel="canonical"[^>]*>\n)', lambda m: m.group(1) + alt, texto, count=1)
+
+
+def bloque_relacionadas_idioma(f: dict, fabrica: list[dict]) -> str:
+    """Otras calculadoras del mismo país, el índice del país y las versiones de esta calculadora en otros idiomas."""
+    I = _idiomas()
+    loc = f.get("idioma") or "es"
+    c = I.chrome(loc)
+    hermanas = sorted((h for h in fabrica if (h.get("idioma") or "es") == loc and h["slug"] != f["slug"]), key=lambda h: h["titulo"])[:3]
+    enlaces = [(f"../{h['slug']}/index.html", h["titulo"], None) for h in hermanas]
+    enlaces.append(("../index.html", c["todas"], None))
+    for l, h in versiones_presentes(f, fabrica):
+        if l != loc:
+            ruta = "../../../" + (f"calculadoras/{h['slug']}/index.html" if l == "es" else f"{I.dir_pagina(l, h['slug'])}/index.html")
+            enlaces.append((ruta, f"{I.info(l)['idioma_nombre']} ({I.info(l)['pais']})", I.info(l)["lang"]))
+    li = "".join(f'<li><a href="{html.escape(h)}"' + (f' hreflang="{lg}" lang="{lg}"' if lg else "") + f'>{html.escape(n)}</a></li>' for h, n, lg in enlaces)
+    return (f'<section class="seccion relacionadas" aria-labelledby="t-rel"><h2 id="t-rel">{html.escape(c["relacionadas"])}</h2>'
+            f'<div class="tarjeta"><ul>{li}</ul></div></section>\n')
 
 
 # ------------------------------------------------------------------ SEO y navegación del sitio
@@ -458,6 +561,26 @@ def construir_indice_calculadoras(fabrica: list[dict]):
     (SITIO / "calculadoras" / "index.html").write_text(pagina(titulo, desc[:160], contenido, "../", titulo_completo=titulo), encoding="utf-8")
 
 
+def construir_indices_idioma(fabrica: list[dict]):
+    """Un índice de calculadoras por idioma/país (solo si hay al menos una página de ese país en el sitio)."""
+    I = _idiomas()
+    for loc in I.LOCS:
+        if loc == "es":
+            continue
+        cal = sorted((f for f in fabrica if (f.get("idioma") or "es") == loc and f.get("categoria") == "calculadoras"), key=lambda f: f["titulo"])
+        if not cal:
+            continue
+        c, ind = I.chrome(loc), I.INDICE[loc]
+        items = "".join(f'<a class="tarjeta tarjeta-herr" href="{html.escape(f["slug"])}/index.html"><h3>{html.escape(f["titulo"])}</h3></a>' for f in cal)
+        contenido = (f'<div class="cabeza-pagina"><div class="migas">{html.escape(c["calculadoras"])}</div>'
+                     f'<h1>{html.escape(c["idx_h1"])}</h1><p class="entradilla">{html.escape(ind["entradilla"])}</p></div>'
+                     f'<section class="seccion"><div class="tarjetas-herr">{items}</div></section>')
+        carpeta = SITIO / I.dir_indice(loc)
+        carpeta.mkdir(parents=True, exist_ok=True)
+        raiz = "../" * len(I.dir_indice(loc).split("/"))
+        (carpeta / "index.html").write_text(pagina(ind["titulo"], ind["desc"], contenido, raiz, titulo_completo=ind["titulo"], loc=loc), encoding="utf-8")
+
+
 def construir_indice_vivienda(fabrica: list[dict]):
     """Índice de la categoría: todas las páginas de vivienda agrupadas por provincia."""
     temas, nps = _cat()
@@ -531,6 +654,16 @@ def construir_como_calculamos():
     (SITIO / "como-calculamos.html").write_text(pagina(titulo, desc, contenido, "", titulo_completo=titulo), encoding="utf-8")
 
 
+def indices_idioma_presentes(base: str) -> list[tuple[str, str]]:
+    """[(hreflang, URL)] de los índices de calculadoras que existen en el sitio (el español y los de otros países) + x-default."""
+    I = _idiomas()
+    out = [(I.info(l)["hreflang"], url_publica(base, f"{I.dir_indice(l)}/index.html")) for l in I.LOCS
+           if (SITIO / I.dir_indice(l) / "index.html").exists()]
+    if len(out) < 2:
+        return []
+    return out + [("x-default", out[0][1])]
+
+
 def seo_generico(p: Path, base: str, u: str):
     """Canonical, Open Graph y BreadcrumbList para las páginas que no traen los suyos (portada, legales...)."""
     texto = p.read_text(encoding="utf-8")
@@ -539,14 +672,19 @@ def seo_generico(p: Path, base: str, u: str):
     sys.path.insert(0, str(RAIZ / "fabrica" / "lib"))
     import re as _re
     import seo
+    I = _idiomas()
+    loc = next((l for l in I.LOCS if f'<html lang="{I.info(l)["lang"]}"' in texto), "es")
+    es_indice = p.relative_to(SITIO).as_posix() in {f"{I.dir_indice(l)}/index.html" for l in I.LOCS}
     tit = html.unescape(_re.search(r"<title>([^<]*)</title>", texto).group(1))
     m = _re.search(r'<meta name="description" content="([^"]*)"', texto)
     desc = html.unescape(m.group(1)) if m else tit
     h1 = _re.search(r"<h1[^>]*>(.*?)</h1>", texto, _re.S)
     nombre = html.unescape(_re.sub(r"<[^>]+>", "", h1.group(1))).strip() if h1 else tit
     migas = [("Inicio", base + "/")] + ([] if u == base + "/" else [(nombre, u)])
+    if loc != "es":
+        migas = [(nombre, u)]
     tipo = "herramienta" if "comparador" in u else "pagina"
-    cab = seo.cabecera(u, tit, desc, migas, tipo)
+    cab = seo.cabecera(u, tit, desc, migas, tipo, loc=loc, alternos=indices_idioma_presentes(base) if es_indice else None)
     texto = _re.sub(r'<link rel="canonical"[^>]*>\n?', "", texto)
     texto = texto.replace('<meta name="color-scheme"', cab + '<meta name="color-scheme"', 1)
     p.write_text(texto, encoding="utf-8")
@@ -571,14 +709,18 @@ def construir_indexacion():
         urls = []
         for p in paginas:
             u = url_publica(base, p.relative_to(SITIO).as_posix())
-            urls.append(f"  <url><loc>{html.escape(u)}</loc><lastmod>{hoy}</lastmod></url>")
             seo_generico(p, base, u)
             texto = p.read_text(encoding="utf-8")
             if 'rel="canonical"' not in texto:
                 texto = texto.replace('<meta name="color-scheme"', f'<link rel="canonical" href="{html.escape(u)}">\n<meta name="color-scheme"', 1)
                 p.write_text(texto, encoding="utf-8")
+        for p in paginas:
+            u = url_publica(base, p.relative_to(SITIO).as_posix())
+            alt = re.findall(r'<link rel="alternate" hreflang="([^"]*)" href="([^"]*)">', p.read_text(encoding="utf-8"))
+            xh = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{u2}"/>' for h, u2 in alt)
+            urls.append(f"  <url><loc>{html.escape(u)}</loc><lastmod>{hoy}</lastmod>{xh}</url>")
         (SITIO / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
-                                           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
                                            + "\n".join(urls) + "\n</urlset>\n", encoding="utf-8")
         robots += f"Sitemap: {base}/sitemap.xml\n"
     (SITIO / "robots.txt").write_text(robots, encoding="utf-8")
@@ -592,14 +734,16 @@ def main() -> int:
         shutil.rmtree(SITIO)
     SITIO.mkdir()
     fabrica = paginas_fabrica()
+    fab_es = [f for f in fabrica if (f.get("idioma") or "es") == "es"]
     destino, datos = construir_comparador()
-    construir_portada(fabrica)
+    construir_portada(fab_es)
     construir_fuentes()
     construir_legal()
     construir_404()
     incorporar_fabrica(fabrica)
-    construir_indice_vivienda(fabrica)
-    construir_indice_calculadoras(fabrica)
+    construir_indice_vivienda(fab_es)
+    construir_indice_calculadoras(fab_es)
+    construir_indices_idioma(fabrica)
     construir_como_calculamos()
     construir_indexacion()
     for p in sorted(SITIO.rglob("*.html")):

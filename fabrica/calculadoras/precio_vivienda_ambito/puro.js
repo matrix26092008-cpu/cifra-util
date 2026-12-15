@@ -11,10 +11,10 @@ function candidatos(e){
 }
 function detalle(e){
   var m2=num(e.m2),ant=e.antiguedad||'total';
-  if(!(m2>0&&m2<=100000))return {error:'Escribe los metros cuadrados construidos (entre 1 y 100.000).'};
-  if(ant!=='total'&&ant!=='hasta5'&&ant!=='mas5')return {error:'Antigüedad no válida.'};
+  if(!(m2>0&&m2<=100000))return {error:'m2'};
+  if(ant!=='total'&&ant!=='hasta5'&&ant!=='mas5')return {error:'antiguedad'};
   var k=DATOS.periodos.indexOf(e.periodo||DATOS.ultimo);
-  if(k<0)return {error:'Periodo sin datos.'};
+  if(k<0)return {error:'periodo'};
   var cs=candidatos(e);
   for(var j=0;j<cs.length;j++){
     var c=cs[j],v;
@@ -22,6 +22,6 @@ function detalle(e){
     else v=valorEn(DATOS.vt[ant][c.serie],k);
     if(v!==null)return {precio:m2*v,valor_m2:v,ambito_tipo:c.tipo,ambito_id:(c.tipo==='municipio')?c.id:c.serie,ambito_nombre:c.nombre,periodo:DATOS.periodos[k],antiguedad_usada:ant,ambito_pedido:cs[0].tipo};
   }
-  return {error:'No hay dato para el ámbito elegido.'};
+  return {error:'sin_dato'};
 }
 function calcular(e){var d=detalle(e);return d.error?null:d.precio;}

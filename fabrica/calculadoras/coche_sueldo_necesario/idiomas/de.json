@@ -1,0 +1,125 @@
+{
+ "meta": {
+  "nombre_corto": "Autokauf-Einkommensrechner",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Dies ist ein grober Richtwert, keine Empfehlung, wie viel ein Auto kosten darf.",
+  "aviso_texto": "Welchen Anteil Ihres Einkommens Sie für das Auto einsetzen, entscheiden Sie; der vorbelegte Wert ist nur ein Beispiel und keine Regel. Gerechnet wird mit einer festen Kreditrate und den Kosten, die Sie eingeben; Steuern, Zulassung und Wertverlust sind nicht enthalten.",
+  "nota_metodo": "Gleichbleibende monatliche Rate eines Ratenkredits, wie ihn die BaFin beschreibt, plus Versicherung, Kraftstoff und Wartung. Das Einkommen ergibt sich aus den monatlichen Gesamtkosten geteilt durch den gewählten Anteil. Ihr konkreter Fall kann abweichen.",
+  "formula_html": "Kosten = Rate + Versicherung + Kraftstoff + Wartung; Einkommen = Kosten / Anteil. Rate = K · i / (1 − (1 + i)<sup>−n</sup>), mit K dem Kredit (Preis − Anzahlung), i = Sollzins/12 und n den Monaten. Umgekehrt: maximale Rate = Einkommen · Anteil − Betriebskosten."
+ },
+ "t": {
+  "titulo": "Benötigtes Einkommen für ein Auto berechnen",
+  "ejemplo": "Beispielwerte: ersetzen Sie sie durch Ihre eigenen.",
+  "modo": "Was berechnen?",
+  "modo_directo": "Nötiges Einkommen",
+  "modo_inverso": "Maximaler Preis",
+  "precio": "Kaufpreis",
+  "sueldo": "Monatliches Nettoeinkommen",
+  "pct_ingresos": "Einkommensanteil für das Auto",
+  "ayuda_pct": "Ihre Entscheidung. 15 % ist nur ein vorbelegtes Beispiel, keine Empfehlung.",
+  "entrada": "Anzahlung",
+  "anios": "Laufzeit",
+  "tin": "Sollzins",
+  "sub_gastos": "Monatliche Betriebskosten (optional)",
+  "seguro": "Versicherung",
+  "combustible": "Kraftstoff",
+  "mantenimiento": "Wartung",
+  "res_sueldo": "Nötiges monatliches Nettoeinkommen",
+  "res_gastos": "Monatliche Betriebskosten (Versicherung, Kraftstoff, Wartung)",
+  "graf_titulo": "Wie sich die Monatskosten verteilen",
+  "graf_coste": "Wie sich die Monatskosten verteilen",
+  "graf_presupuesto": "Wie sich Ihr Monatsbudget verteilt",
+  "nota_directo": "Wenn das Auto {p} % Ihres Einkommens braucht",
+  "nota_inverso": "Mit {p} % Ihres Einkommens für das Auto",
+  "res_prestamo": "Kreditbetrag",
+  "res_cuota": "Monatliche Rate",
+  "res_coste": "Monatskosten gesamt",
+  "res_precio_max": "Maximaler Kaufpreis",
+  "res_presupuesto": "Monatsbudget für das Auto",
+  "res_cuota_max": "Maximale Rate",
+  "res_prestamo_max": "Maximaler Kredit",
+  "seguro_c": "Versicherung",
+  "combustible_c": "Kraftstoff",
+  "mantenimiento_c": "Wartung",
+  "voz_directo": "Nötiges Einkommen: {s} pro Monat.",
+  "voz_inverso": "Maximaler Preis: {p}."
+ },
+ "err": {
+  "modo": "Wählen Sie eine Rechenart.",
+  "pct_ingresos": "Der Anteil muss zwischen 0 und 100 liegen.",
+  "entrada": "Die Anzahlung darf nicht negativ sein.",
+  "anios": "Die Laufzeit muss zwischen 1 und 20 Jahren liegen.",
+  "tin": "Der Zinssatz muss zwischen 0 % und 100 % liegen.",
+  "gastos": "Die Betriebskosten dürfen nicht negativ sein.",
+  "precio": "Geben Sie einen Preis größer als 0 ein.",
+  "entrada_max": "Die Anzahlung darf den Preis nicht übersteigen.",
+  "sueldo": "Geben Sie ein Einkommen größer als 0 ein."
+ },
+ "cfg": {
+  "campos": {
+   "precio": {
+    "min": 1,
+    "max": 10000000,
+    "rmin": 1000,
+    "rmax": 70000,
+    "paso_rango": 500,
+    "valor": 25000
+   },
+   "sueldo": {
+    "min": 1,
+    "max": 10000000,
+    "rmin": 500,
+    "rmax": 9000,
+    "paso_rango": 50,
+    "valor": 3200
+   },
+   "pct_ingresos": {
+    "min": 1,
+    "max": 100,
+    "rmin": 5,
+    "rmax": 40,
+    "paso_rango": 1,
+    "valor": 15
+   },
+   "entrada": {
+    "min": 0,
+    "max": 10000000,
+    "rmin": 0,
+    "rmax": 35000,
+    "paso_rango": 500,
+    "valor": 5000
+   },
+   "anios": {
+    "min": 1,
+    "max": 20,
+    "rmin": 1,
+    "rmax": 10,
+    "paso_rango": 1,
+    "valor": 5
+   },
+   "tin": {
+    "min": 0,
+    "max": 100,
+    "rmin": 0,
+    "rmax": 20,
+    "paso_rango": 0.1,
+    "valor": 5.5
+   },
+   "seguro": {
+    "min": 0,
+    "max": 10000000,
+    "valor": 0
+   },
+   "combustible": {
+    "min": 0,
+    "max": 10000000,
+    "valor": 0
+   },
+   "mantenimiento": {
+    "min": 0,
+    "max": 10000000,
+    "valor": 0
+   }
+  }
+ }
+}

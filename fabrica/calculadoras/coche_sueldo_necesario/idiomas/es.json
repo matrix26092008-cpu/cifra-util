@@ -1,0 +1,125 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora de sueldo para un coche",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Referencia orientativa, no una recomendación sobre cuánto gastar en un coche.",
+  "aviso_texto": "El porcentaje de ingresos que dedicas al coche lo eliges tú; el valor precargado es solo un ejemplo y no una norma. El cálculo usa una cuota fija de préstamo y los gastos que escribas; no incluye impuestos, matriculación ni depreciación.",
+  "nota_metodo": "Cuota de préstamo con amortización francesa (cuota fija) más seguro, combustible y mantenimiento, según el simulador de préstamos del Banco de España. El sueldo se obtiene dividiendo el coste mensual entre el porcentaje elegido. Tu caso concreto puede variar.",
+  "formula_html": "coste = cuota + seguro + combustible + mantenimiento; sueldo = coste / porcentaje. Cuota = P · i / (1 − (1 + i)<sup>−n</sup>), con P el préstamo (precio − entrada), i = TIN/12 y n los meses. Modo inverso: cuota máx. = sueldo · porcentaje − gastos."
+ },
+ "t": {
+  "titulo": "Calcula el sueldo que te hace falta",
+  "ejemplo": "Valores de ejemplo: cámbialos por los tuyos.",
+  "modo": "Qué quieres calcular",
+  "modo_directo": "Sueldo necesario",
+  "modo_inverso": "Precio máximo",
+  "precio": "Precio del coche",
+  "sueldo": "Sueldo neto mensual",
+  "pct_ingresos": "Parte de tus ingresos para el coche",
+  "ayuda_pct": "Lo eliges tú. 15 % es solo un ejemplo precargado, no una recomendación.",
+  "entrada": "Entrada",
+  "anios": "Plazo",
+  "tin": "Tipo de interés (TIN)",
+  "sub_gastos": "Gastos mensuales del coche (opcional)",
+  "seguro": "Seguro",
+  "combustible": "Combustible",
+  "mantenimiento": "Mantenimiento",
+  "res_sueldo": "Sueldo neto mensual necesario",
+  "res_gastos": "Gastos mensuales (seguro, combustible, mantenimiento)",
+  "graf_titulo": "Cómo se reparte el coste mensual",
+  "graf_coste": "Cómo se reparte el coste mensual",
+  "graf_presupuesto": "Cómo se reparte tu presupuesto mensual",
+  "nota_directo": "Si el coche ocupa el {p} % de tus ingresos",
+  "nota_inverso": "Con el {p} % de tus ingresos para el coche",
+  "res_prestamo": "Préstamo",
+  "res_cuota": "Cuota mensual",
+  "res_coste": "Coste mensual total",
+  "res_precio_max": "Precio máximo del coche",
+  "res_presupuesto": "Presupuesto mensual para el coche",
+  "res_cuota_max": "Cuota máxima",
+  "res_prestamo_max": "Préstamo máximo",
+  "seguro_c": "Seguro",
+  "combustible_c": "Combustible",
+  "mantenimiento_c": "Mantenimiento",
+  "voz_directo": "Sueldo necesario: {s} al mes.",
+  "voz_inverso": "Precio máximo: {p}."
+ },
+ "err": {
+  "modo": "Elige un modo de cálculo.",
+  "pct_ingresos": "El porcentaje debe estar entre 0 y 100.",
+  "entrada": "La entrada no puede ser negativa.",
+  "anios": "El plazo debe estar entre 1 y 20 años.",
+  "tin": "El tipo de interés debe estar entre 0 % y 100 %.",
+  "gastos": "Los gastos no pueden ser negativos.",
+  "precio": "Escribe un precio mayor que 0.",
+  "entrada_max": "La entrada no puede superar el precio.",
+  "sueldo": "Escribe un sueldo mayor que 0."
+ },
+ "cfg": {
+  "campos": {
+   "precio": {
+    "min": 1,
+    "max": 10000000,
+    "rmin": 1000,
+    "rmax": 60000,
+    "paso_rango": 500,
+    "valor": 18000
+   },
+   "sueldo": {
+    "min": 1,
+    "max": 10000000,
+    "rmin": 500,
+    "rmax": 8000,
+    "paso_rango": 50,
+    "valor": 2500
+   },
+   "pct_ingresos": {
+    "min": 1,
+    "max": 100,
+    "rmin": 5,
+    "rmax": 40,
+    "paso_rango": 1,
+    "valor": 15
+   },
+   "entrada": {
+    "min": 0,
+    "max": 10000000,
+    "rmin": 0,
+    "rmax": 30000,
+    "paso_rango": 500,
+    "valor": 3000
+   },
+   "anios": {
+    "min": 1,
+    "max": 20,
+    "rmin": 1,
+    "rmax": 10,
+    "paso_rango": 1,
+    "valor": 5
+   },
+   "tin": {
+    "min": 0,
+    "max": 100,
+    "rmin": 0,
+    "rmax": 20,
+    "paso_rango": 0.1,
+    "valor": 7
+   },
+   "seguro": {
+    "min": 0,
+    "max": 10000000,
+    "valor": 0
+   },
+   "combustible": {
+    "min": 0,
+    "max": 10000000,
+    "valor": 0
+   },
+   "mantenimiento": {
+    "min": 0,
+    "max": 10000000,
+    "valor": 0
+   }
+  }
+ }
+}

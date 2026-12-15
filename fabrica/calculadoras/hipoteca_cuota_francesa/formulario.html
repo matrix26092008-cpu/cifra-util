@@ -1,20 +1,63 @@
-<section class="seccion" aria-labelledby="t-calc">
-  <h2 id="t-calc">Calcula la cuota de tu hipoteca</h2>
-  <div class="tarjeta calc">
-    <div class="calc-fila">
-      <label class="calc-campo" for="c-precio"><span>Precio de la vivienda (€)</span><input id="c-precio" type="number" inputmode="decimal" min="1" step="any" value="200000"></label>
-      <label class="calc-campo" for="c-ahorro"><span>Ahorro que aportas (€)</span><input id="c-ahorro" type="number" inputmode="decimal" min="0" step="any" value="40000"></label>
-      <label class="calc-campo" for="c-anios"><span>Plazo (años)</span><input id="c-anios" type="number" inputmode="numeric" min="1" max="50" step="1" value="25"></label>
-      <label class="calc-campo" for="c-tin"><span>TIN, tipo de interés nominal anual (%)</span><input id="c-tin" type="number" inputmode="decimal" min="0" max="100" step="any" value="3"></label>
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <div class="cx-campo"><label for="c-precio">{{T_precio}}</label>
+          <div class="cx-entrada"><input id="c-precio" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}</span></div>
+          <input class="cx-rango" id="s-precio" type="range" aria-label="{{T_precio}}"></div>
+        <div class="cx-campo"><label for="c-ahorro">{{T_ahorro}}</label>
+          <div class="cx-entrada"><input id="c-ahorro" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}</span></div>
+          <input class="cx-rango" id="s-ahorro" type="range" aria-label="{{T_ahorro}}">
+          <p class="cx-ayuda" id="r-pct-ahorro"></p></div>
+        <div class="cx-fila2">
+          <div class="cx-campo"><label for="c-anios">{{T_anios}}</label>
+            <div class="cx-entrada"><input id="c-anios" type="number" inputmode="numeric"><span class="cx-uni">{{T_uni_anios}}</span></div>
+            <input class="cx-rango" id="s-anios" type="range" aria-label="{{T_anios}}"></div>
+          <div class="cx-campo"><label for="c-tin">{{T_tin}}</label>
+            <div class="cx-entrada"><input id="c-tin" type="number" inputmode="decimal"><span class="cx-uni">%</span></div>
+            <input class="cx-rango" id="s-tin" type="range" aria-label="{{T_tin}}"></div>
+        </div>
+        <div id="b-ingresos" class="cx-oculto">
+          <p class="cx-sub">{{T_sub_ingresos}}</p>
+          <div class="cx-campos">
+            <div class="cx-campo"><label for="c-ingresos">{{T_ingresos}}</label>
+              <div class="cx-entrada"><input id="c-ingresos" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}</span></div>
+              <input class="cx-rango" id="s-ingresos" type="range" aria-label="{{T_ingresos}}">
+              <p class="cx-ayuda">{{T_ingresos_ayuda}}</p></div>
+            <div class="cx-campo"><label for="c-otras_deudas">{{T_otras_deudas}}</label>
+              <div class="cx-entrada"><input id="c-otras_deudas" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}</span></div></div>
+          </div>
+        </div>
+      </div>
     </div>
-    <p class="ayuda">Los valores iniciales son un ejemplo: cámbialos por los tuyos.</p>
-    <p class="calc-error" id="c-error" role="alert" style="display:none"></p>
-    <div class="calc-res-grid" id="c-res" aria-live="polite">
-      <div class="principal"><div class="etiqueta">Cuota mensual</div><div class="cifra num" id="r-cuota">—</div></div>
-      <div><div class="etiqueta">Importe del préstamo</div><div class="cifra num" id="r-prestamo">—</div></div>
-      <div><div class="etiqueta">Intereses totales</div><div class="cifra num" id="r-intereses">—</div></div>
-      <div><div class="etiqueta">Total devuelto al banco</div><div class="cifra num" id="r-total">—</div></div>
-      <div><div class="etiqueta">Porcentaje financiado</div><div class="cifra num" id="r-pct">—</div></div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res_cuota}}</p>
+        <div class="cx-cifra num" id="r-cuota">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_prestamo}}</span><b id="r-prestamo">—</b></li>
+          <li><span>{{T_res_intereses}}</span><b id="r-intereses">—</b></li>
+          <li><span>{{T_res_total}}</span><b id="r-total">—</b></li>
+        </ul>
+        <div id="r-normas"></div>
+        <div class="cx-graf">
+          <h3>{{T_graf_split}}</h3>
+          <div class="cx-leyenda"><span><i class="cx-a" style="background:var(--cx-acento)"></i>{{T_leg_capital}} <b id="r-pc"></b></span><span><i style="background:var(--cx-suave);opacity:.55"></i>{{T_leg_intereses}} <b id="r-pi"></b></span></div>
+          <div class="cx-barra" id="g-split" role="img" aria-label="{{T_graf_split}}"></div>
+        </div>
+        <div class="cx-graf" id="g-saldo-cont">
+          <h3>{{T_graf_saldo}}</h3>
+          <div class="cx-leyenda"><span><i style="background:var(--cx-acento)"></i>{{T_leg_saldo}}</span><span><i style="background:var(--cx-suave);opacity:.55"></i>{{T_leg_intereses_acum}}</span></div>
+          <div id="g-saldo"></div>
+          <p class="cx-ayuda cx-leer" id="r-leer" aria-hidden="true"></p>
+        </div>
+        <details class="cx-tabla"><summary>{{T_tabla_resumen}}</summary><div class="tabla-scroll"><table><thead><tr><th>{{T_th_anio}}</th><th class="n">{{T_th_saldo}}</th><th class="n">{{T_th_intereses}}</th></tr></thead><tbody id="r-tabla"></tbody></table></div></details>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
     </div>
   </div>
 </section>

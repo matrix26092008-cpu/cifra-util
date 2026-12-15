@@ -20,6 +20,7 @@ sys.path.insert(0, str(FAB / "estaciones"))
 from e5_construccion import leer_redaccion, texto_plano  # noqa: E402
 from e6_calidad import c_cifras, c_longitud, c_terminos, shingles, similitud  # noqa: E402
 from fabrica_comun import leer_json  # noqa: E402
+from catalogo import catalogo  # noqa: E402
 
 CFG = leer_json(FAB / "config.json")["calidad"]
 
@@ -31,7 +32,7 @@ def citables(encargo: Path) -> list[float]:
         raise SystemExit(f"{encargo}: sin lista de valores citables")
     out = []
     for x in re.split(r",\s+", m.group(1).strip()):
-        out.append(float(x.replace(".", "").replace(",", ".")))
+        out.append(float(x))  # los encargos escriben los valores citables con punto decimal y sin miles, en todos los idiomas
     return out
 
 
@@ -57,9 +58,10 @@ def main() -> int:
             continue
         texto = texto_plano(cuerpo)
         total = " ".join([meta.get("titulo", ""), meta.get("descripcion", ""), meta.get("entradilla", ""), texto])
-        fallos += c_cifras(total, citables(enc), CFG)
+        loc = (catalogo().get(meta.get("tema")) or {}).get("idioma", "es")  # idioma de la página: formato de los números
+        fallos += c_cifras(total, citables(enc), CFG, loc)
         fallos += c_longitud(texto, CFG)
-        fallos += c_terminos(total, CFG)
+        fallos += c_terminos(total, CFG, loc)
         if len(meta.get("titulo", "")) > 70:
             fallos.append(f"título de {len(meta['titulo'])} caracteres (máx. 70)")
         if meta.get("titulo_seo"):  # calculadora: <title> de 50 a 60 y descripción de 140 a 160 caracteres

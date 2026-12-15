@@ -42,6 +42,7 @@ from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
 import calculadoras as calc  # noqa: E402
+import idiomas  # noqa: E402
 from catalogo import catalogo  # noqa: E402
 from fabrica_comun import (FABRICA, RAIZ, activas, ahora, arrancar, escribir_json, hoy, leer_json,  # noqa: E402
                            normaliza, numeros_en_texto, rechazar)
@@ -102,12 +103,19 @@ def c_fecha_vigencia(html, datos, max_dias):
     return fallos
 
 
-def c_seo(html, meta, rcfg):
-    """Metadatos SEO con límites objetivos (config.json → robot.seo)."""
+def c_seo(html, meta, rcfg, loc="es", alternos=None):
+    """Metadatos SEO con límites objetivos (config.json → robot.seo). `loc`: idioma de la página (lang, og:locale);
+    `alternos`: pares (hreflang, URL) que la página debe declarar (versiones por país y x-default)."""
     s = rcfg["seo"]
     fallos = []
-    if not re.search(r'<html[^>]*\blang="es"', html):
-        fallos.append('falta <html lang="es">')
+    lang = idiomas.info(loc)["lang"]
+    if not re.search(r'<html[^>]*\blang="' + re.escape(lang) + '"', html):
+        fallos.append(f'falta <html lang="{lang}">')
+    if loc != "es" and f'property="og:locale" content="{idiomas.info(loc)["og_locale"]}"' not in html:
+        fallos.append(f"falta og:locale {idiomas.info(loc)['og_locale']}")
+    for h, u in alternos or []:
+        if f'<link rel="alternate" hreflang="{h}" href="{escape(u)}">' not in html:
+            fallos.append(f"falta el hreflang «{h}» ({u})")
     m = re.search(r"<title>([^<]*)</title>", html)
     if not m:
         fallos.append("falta <title>")
@@ -148,8 +156,13 @@ def c_seo(html, meta, rcfg):
     return fallos
 
 
-def c_aviso(html, cfg):
-    return [] if cfg["aviso_obligatorio"] in html else [f"falta la nota de método («{cfg['aviso_obligatorio']}»)"]
+def frase_nota(cfg, loc="es"):
+    return cfg["aviso_obligatorio"] if loc == "es" else idiomas.info(loc)["frase_nota"]
+
+
+def c_aviso(html, cfg, loc="es"):
+    fr = frase_nota(cfg, loc)
+    return [] if fr in html else [f"falta la nota de método («{fr}»)"]
 
 
 def redondeo(x, dec):
@@ -158,10 +171,11 @@ def redondeo(x, dec):
     return float(Decimal(repr(x)).quantize(Decimal(1).scaleb(-dec), rounding=ROUND_HALF_UP))
 
 
-def c_cifras(texto, citables, cfg):
+def c_cifras(texto, citables, cfg, loc="es"):
     fallos = []
     lo, hi = cfg["anyos_libres"]
-    for lit, v, dec in numeros_en_texto(texto):
+    extraer = numeros_en_texto if loc == "es" else (lambda t: idiomas.numeros_en_texto(t, loc))
+    for lit, v, dec in extraer(texto):
         a = abs(v)
         if dec == 0 and (a <= cfg["enteros_libres_hasta"] or (lo <= a <= hi and a == int(a))):
             continue
@@ -199,9 +213,10 @@ def c_longitud(texto, cfg):
     return []
 
 
-def c_terminos(texto, cfg):
+def c_terminos(texto, cfg, loc="es"):
     t = texto.lower()
-    return [f"menciona «{x}»" for x in cfg["terminos_prohibidos"] if x in t]
+    prohibidos = list(cfg["terminos_prohibidos"]) + ([] if loc == "es" else idiomas.prohibidos(loc))
+    return [f"menciona «{x}»" for x in prohibidos if x in t]
 
 
 def c_html_seguro(html):
@@ -270,21 +285,21 @@ def c_js_calc(html, f):
     return _rojo(calc.probar_js(html, f))
 
 
-def c_fuente_calc(html, f, datos):
+def c_fuente_calc(html, f, datos, loc="es"):
     fallos = []
     urls = [f["url_fuente"]] + [fu[c] for fu in datos.get("fuentes_datos") or [] for c in ("url", "url_pagina")]
     for u in urls:
         if u not in html and escape(u) not in html:
             fallos.append(f"la página no enlaza la fuente {u}")
-    if f["tipo_fuente"] == "publicacion_cientifica" and "no organismo oficial" not in html:
+    no_of = "no organismo oficial" if loc == "es" else idiomas.info(loc)["no_oficial"]
+    if f["tipo_fuente"] == "publicacion_cientifica" and no_of not in html:
         fallos.append("la fuente es una publicación científica y la página no lo dice (no es un organismo oficial)")
     return _rojo(fallos)
 
 
-def c_fecha_calc(html, f, datos):
+def c_fecha_calc(html, f, datos, loc="es"):
     fallos = []
-    a, m, d = f["verificado_el"].split("-")
-    if f"{d}/{m}/{a}" not in html:
+    if idiomas.fecha(f["verificado_el"], loc) not in html:
         fallos.append("falta la fecha en que se comprobó la fórmula")
     for fu in datos.get("fuentes_datos") or []:
         a, m, d = fu["ultima_actualizacion_fuente"][:10].split("-")
@@ -296,18 +311,18 @@ def c_fecha_calc(html, f, datos):
     return _rojo(fallos)
 
 
-def c_nota_metodo(html, cfg, f):
+def c_nota_metodo(html, cfg, f, loc="es"):
     """Nota de método visible y avisos orientativos propios de la calculadora."""
     fallos = []
     m = re.search(r'<p class="nota-metodo">(.*?)</p>', html, re.S)
     if not m:
         fallos.append("falta la nota de método")
-    elif cfg["aviso_obligatorio"] not in m.group(1):
-        fallos.append(f"la nota de método no incluye «{cfg['aviso_obligatorio']}»")
-    if 'class="aviso"' not in html:
+    elif frase_nota(cfg, loc) not in m.group(1):
+        fallos.append(f"la nota de método no incluye «{frase_nota(cfg, loc)}»")
+    if not re.search(r'class="aviso[ "]', html):
         fallos.append("falta el aviso orientativo")
     for a in f.get("avisos_obligatorios") or []:
-        if a not in html:
+        if a not in html and escape(a) not in html:
             fallos.append(f"falta el aviso «{a}»")
     return _rojo(fallos)
 
@@ -392,12 +407,19 @@ def _seguro(fn, *args):
         return [f"error del script al comprobar ({type(e).__name__}: {e})"]
 
 
+def _alternos(t):
+    """Versiones por país que la página debe declarar con hreflang (vacío si no hay hermanas)."""
+    from construir import config_sitio
+    return idiomas.alternos_de(t, catalogo(), config_sitio().get("url_base", "").strip().rstrip("/"))
+
+
 def revisar_pieza(esp, p, d, t, cfg, rcfg, fallos_tests, extra_textos=None) -> dict:
     """Pasa el robot por una pieza construida en `d`. Devuelve el informe (no cambia la pieza)."""
     informe = {"pieza": p["id"], "fecha": hoy(), "revisado": ahora(), "comprobaciones": {}}
     if t["categoria"] in ("pensiones", "impuestos"):
         informe["comprobaciones"]["formula"] = _seguro(c_formula, t)
     es_calc = t["categoria"] == "calculadoras"
+    loc = t.get("idioma") or "es"
     html_p = d / "index.html"
     if not html_p.exists():
         informe["comprobaciones"]["construccion"] = ["no hay página construida"]
@@ -434,10 +456,10 @@ def revisar_pieza(esp, p, d, t, cfg, rcfg, fallos_tests, extra_textos=None) -> d
                 informe["comprobaciones"]["formula_calc"] = _seguro(c_formula_calc, f, t.get("formula") or "?")
                 if f:
                     informe["comprobaciones"]["js_calc"] = _seguro(c_js_calc, html, f)
-                    informe["comprobaciones"]["nota_metodo"] = _seguro(c_nota_metodo, html, cfg, f)
-                fuente_ok = _seguro(c_fuente_calc, html, f, datos) if f else ["ROJO: sin fórmula registrada"]
-                fecha_ok = _seguro(c_fecha_calc, html, f, datos) if f else ["ROJO: sin fórmula registrada"]
-                aviso_ok = _seguro(c_aviso, html, cfg)
+                    informe["comprobaciones"]["nota_metodo"] = _seguro(c_nota_metodo, html, cfg, f, loc)
+                fuente_ok = _seguro(c_fuente_calc, html, f, datos, loc) if f else ["ROJO: sin fórmula registrada"]
+                fecha_ok = _seguro(c_fecha_calc, html, f, datos, loc) if f else ["ROJO: sin fórmula registrada"]
+                aviso_ok = _seguro(c_aviso, html, cfg, loc)
                 tests_ok = _rojo(fallos_tests)
             else:
                 fuente_ok = _seguro(c_fuente_oficial, html, datos, rcfg)
@@ -447,18 +469,18 @@ def revisar_pieza(esp, p, d, t, cfg, rcfg, fallos_tests, extra_textos=None) -> d
             informe["comprobaciones"].update({
                 "fuente_oficial": fuente_ok,
                 "fecha_vigencia": fecha_ok,
-                "cifras": _seguro(c_cifras, texto_total, datos["cifras_citables"], cfg),
+                "cifras": _seguro(c_cifras, texto_total, datos["cifras_citables"], cfg, loc),
                 "texto_unico": unico,
                 "sin_duplicados": dup,
                 "aviso": aviso_ok,
-                "seo": _seguro(c_seo, html, meta, rcfg),
+                "seo": _seguro(c_seo, html, meta, rcfg, loc, _alternos(t) if es_calc else None),
                 "tests": tests_ok,
                 "longitud": _seguro(c_longitud, texto, cfg),
-                "terminos": _seguro(c_terminos, texto_total, cfg),
+                "terminos": _seguro(c_terminos, texto_total, cfg, loc),
                 "html_seguro": _seguro(c_html_seguro, html),
             })
             informe["similitud_maxima"] = {"valor": round(peor[0], 3), "con": peor[1]}
-            n_cifras = len(numeros_en_texto(texto_total))
+            n_cifras = len(numeros_en_texto(texto_total) if loc == "es" else idiomas.numeros_en_texto(texto_total, loc))
             informe["cifras_verificadas"] = {"total": n_cifras, "ok": n_cifras - len(informe["comprobaciones"]["cifras"])}
     sem, lista, motivo = veredicto(informe["comprobaciones"], t["categoria"], rcfg)
     informe.update({"semaforo": sem, "lista": lista, "motivo": motivo,

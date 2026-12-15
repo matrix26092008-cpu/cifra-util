@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="{{LANG}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,21 +15,17 @@
 </style>
 </head>
 <body>
-<a class="saltar" href="#contenido">Saltar al contenido</a>
+<a class="saltar" href="#contenido">{{T_SALTAR}}</a>
 <header class="cabecera">
   <div class="contenedor cabecera__fila">
-    <a class="marca" href="{{RAIZ}}index.html" aria-label="{{NOMBRE_SITIO}}, inicio">
+    <a class="marca" href="{{HREF_INICIO}}" aria-label="{{NOMBRE_SITIO}}, {{T_INICIO}}">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="11" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg>
       <span>{{NOMBRE_SITIO}}</span>
     </a>
-    <nav class="nav" aria-label="Secciones">
-      <a href="{{RAIZ}}vivienda/index.html">Vivienda</a>
-      <a href="{{RAIZ}}calculadoras/index.html">Calculadoras</a>
-      <a href="{{RAIZ}}index.html#pensiones">Pensiones</a>
-      <a href="{{RAIZ}}index.html#impuestos">Impuestos</a>
-      <a href="{{RAIZ}}fuentes-y-licencias.html">Fuentes</a>
+    <nav class="nav" aria-label="{{T_NAV_ARIA}}">
+{{NAV}}
     </nav>
-    <button class="boton-tema" type="button" id="boton-tema" aria-label="Cambiar tema claro u oscuro" title="Tema claro / oscuro">
+    <button class="boton-tema" type="button" id="boton-tema" aria-label="{{T_TEMA_ARIA}}" title="{{T_TEMA_TITLE}}">
       <svg class="ico-sol" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
       <svg class="ico-luna" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
     </button>
@@ -50,15 +46,14 @@
   <div class="contenedor">
     <p><strong>{{NOMBRE_SITIO}}</strong> · {{LEMA}}.</p>
     <p>{{CITAS}}</p>
-    <p>Esta web no está vinculada a ningún organismo público ni cuenta con su patrocinio o aprobación. Sin cookies, sin analítica y sin peticiones a otros servidores: todos los cálculos se hacen en tu navegador.</p>
-    <p class="pie__meta">Datos actualizados por la fuente: {{ACTUALIZADO}} · Página generada: {{GENERADO}} · <a href="{{RAIZ}}como-calculamos.html">Cómo calculamos</a> · <a href="{{RAIZ}}fuentes-y-licencias.html">Fuentes y licencias</a> · <a href="{{RAIZ}}aviso-legal.html">Aviso legal</a> · <a href="{{RAIZ}}privacidad.html">Privacidad</a></p>
+{{PIE}}
   </div>
 </footer>
 
 <!-- BANNER DE COOKIES. Desactivado: el sitio no usa cookies. Solo se mostraría si se activa en config.json. -->
-<div class="banner-cookies" id="banner-cookies" data-activo="{{BANNER_COOKIES_ACTIVO}}" role="dialog" aria-label="Aviso de cookies" hidden>
-  <p>Este sitio no utiliza cookies propias ni de terceros.</p>
-  <button type="button" data-cerrar-banner>Entendido</button>
+<div class="banner-cookies" id="banner-cookies" data-activo="{{BANNER_COOKIES_ACTIVO}}" role="dialog" aria-label="{{T_COOKIES_ARIA}}" hidden>
+  <p>{{T_COOKIES}}</p>
+  <button type="button" data-cerrar-banner>{{T_ENTENDIDO}}</button>
 </div>
 
 <script>

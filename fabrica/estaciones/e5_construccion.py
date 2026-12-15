@@ -28,6 +28,7 @@ import vivienda as V  # noqa: E402
 from catalogo import catalogo, nombre_para_slug  # noqa: E402
 import seo  # noqa: E402
 import calculadoras as calc  # noqa: E402
+import idiomas  # noqa: E402
 from fabrica_comun import FABRICA, activas, arrancar, escribir_json, fmt_num, leer_json  # noqa: E402
 
 import construir  # noqa: E402  (scripts/construir.py: plantilla común del sitio)
@@ -368,28 +369,41 @@ def construir_vivienda(tema, ficha, meta, cuerpo_md):
 
 
 # ---------------------------------------------------------------- calculadoras
+NOTAS_IDIOMA = {
+    "es": "español de España (decimales con coma, miles con punto, euros con «€»)",
+    "en-us": "inglés de EE. UU. (decimales con punto, miles con coma, dólares con «$», unidades en libras y kilos donde proceda)",
+    "de": "alemán de Alemania (Sie-Form; decimales con coma, miles con punto, euros con «€»)",
+    "fr": "francés de Francia (vouvoiement; decimales con coma, miles con espacio, euros con «€»)",
+    "it": "italiano de Italia (forma «tu»; decimales con coma, miles con punto, euros con «€»)",
+}
+
+
 def escribir_encargo_calculadora(esp, pieza, brief, f, cifras, motivo, comentarios=()):
     """Encargo de redacción de una calculadora: fórmula, casos de prueba y cifras que el texto puede citar."""
-    casos = "\n".join(f"- Entrada {json.dumps(c['entrada'], ensure_ascii=False)} → resultado {fmt_num(c['esperado'], 2)}"
-                      + (f" ({'; '.join(f'{k}: {fmt_num(v, 2)}' if isinstance(v, (int, float)) else f'{k}: {v}' for k, v in c['esperado_detalle'].items())})"
+    loc = pieza.get("idioma") or "es"
+    numf = (lambda x, d=2: fmt_num(x, d)) if loc == "es" else (lambda x, d=2: idiomas.numero(x, d, loc))
+    casos = "\n".join(f"- Entrada {json.dumps(c['entrada'], ensure_ascii=False)} → resultado {numf(c['esperado'], 2)}"
+                      + (f" ({'; '.join(f'{k}: {numf(v, 2)}' if isinstance(v, (int, float)) else f'{k}: {v}' for k, v in c['esperado_detalle'].items())})"
                          if c.get("esperado_detalle") else "") for c in f["casos_prueba"])
     bloque_user = ""
     if comentarios:
         bloque_user = ("\n## Comentarios del usuario sobre la versión anterior (INSTRUCCIONES OBLIGATORIAS)\n"
                        + "\n\n".join(f"### {c.get('fecha', '')} · {c.get('decision', '')}\n{c.get('comentario') or '(sin comentario)'}"
                                      for c in comentarios) + "\n")
+    inf = idiomas.info(loc)
     texto = f"""# Encargo de redacción · {pieza['slug']} (calculadora)
 
 Motivo: {motivo}
 {bloque_user}
-Escribe el fichero `fabrica/redaccion/{pieza['slug']}.md` con esta cabecera y un texto propio en español.
+Escribe el fichero `fabrica/redaccion/{pieza['slug']}.md` con esta cabecera y un texto propio en {NOTAS_IDIOMA[loc]}.
+País y versión: {inf['pais']} ({inf['lang']}). No es una traducción del texto español: usa los términos, unidades y normas propios de ese país.
 
 ```
 ---
 tema: {pieza['tema']}
 titulo: (titular de la sección de texto, máx. 70 caracteres)
 h1: (H1 de la página, máx. 70 caracteres, con la consulta principal al principio)
-titulo_seo: (<title> completo, ENTRE 50 Y 60 caracteres)
+titulo_seo: (<title> completo, ENTRE 50 Y 60 caracteres, natural en el idioma)
 descripcion: (meta description, ENTRE 140 Y 160 caracteres)
 entradilla: (una o dos frases)
 periodo_datos: {brief['periodo']}
@@ -399,11 +413,11 @@ fecha: AAAA-MM-DD
 ```
 
 ## Reglas (las comprueba el control de calidad, que es bloqueante)
-- Entre 300 y 500 palabras. Útil, propio, en español; explica la fórmula, un ejemplo resuelto con los números de un caso de
+- Entre 300 y 500 palabras. Útil, propio; explica la fórmula, un ejemplo resuelto con los números de un caso de
   prueba y los límites de la calculadora.
 - SOLO puedes escribir cifras de la lista de abajo (casos de prueba y su resultado) o enteros pequeños (hasta
   {esp.config['calidad']['enteros_libres_hasta']}) y años. Cualquier otro número rechaza la pieza. No inventes cifras ni afirmaciones sobre
-  normativa, porcentajes «recomendados» o rentabilidades.
+  normativa, porcentajes «recomendados» o rentabilidades. Escribe los números con el formato del idioma ({NOTAS_IDIOMA[loc].split('(')[1].rstrip(')')}).
 - La página ya incluye el aviso orientativo, la nota de método y la fuente; no los repitas literalmente.
 - No menciones portales inmobiliarios ni copies textos de otras webs. Texto distinto de las demás calculadoras.
 - Puedes usar párrafos, subtítulos «### », listas «- » y **negritas**.
@@ -417,7 +431,7 @@ Fuente ({f['tipo_fuente']}): {f['fuente']} — {f['url_fuente']}
 ## Casos de prueba (ya verificados; usa uno como ejemplo resuelto)
 {casos}
 
-Lista completa de valores citables (para referencia): {', '.join(fmt_num(c, 2) for c in sorted(set(cifras))[:600])}
+Lista completa de valores citables (para referencia): {', '.join(f'{c:.2f}'.rstrip('0').rstrip('.') for c in sorted(set(cifras))[:600])}
 """
     esp.encargos.mkdir(parents=True, exist_ok=True)
     (esp.encargos / f"{pieza['slug']}.md").write_text(texto, encoding="utf-8")
@@ -427,11 +441,12 @@ def _enlazar(texto: str) -> str:
     return re.sub(r"(https?://[^\s<)]+[^\s<).,])", r'<a href="\1" rel="noopener noreferrer">\1</a>', html.escape(texto))
 
 
-def fuentes_calculadora(f, datos):
+def fuentes_calculadora(f, datos, loc="es"):
+    c = idiomas.chrome(loc)
     n = len(f["casos_prueba"])
-    li = [f'<li><strong>{html.escape(f["fuente"])}</strong>. <a href="{html.escape(f["url_fuente"])}" rel="noopener noreferrer">Enlace a la fuente</a> '
-          f'({"fuente oficial" if f["tipo_fuente"] == "oficial" else "publicación científica, no organismo oficial"}). '
-          f'Fórmula comprobada con {n} casos de prueba el {fecha_es(f["verificado_el"])}.</li>']
+    li = [f'<li><strong>{html.escape(f["fuente"])}</strong>. <a href="{html.escape(f["url_fuente"])}" rel="noopener noreferrer">{html.escape(c["enlace_fuente"])}</a> '
+          f'({c["fuente_oficial"] if f["tipo_fuente"] == "oficial" else c["fuente_cientifica"]}). '
+          f'{html.escape(c["formula_comprobada"].format(n=n, fecha=idiomas.fecha(f["verificado_el"], loc)))}</li>']
     for r in f.get("referencias") or []:
         li.append(f"<li>{_enlazar(r)}</li>")
     for fu in datos.get("fuentes_datos") or []:
@@ -443,39 +458,71 @@ def fuentes_calculadora(f, datos):
     return "\n".join(li)
 
 
+SIMBOLOS = {"EUR": "€", "USD": "$"}
+
+
 def construir_calculadora(tema, f, datos, meta, cuerpo_md):
+    loc = tema.get("idioma") or "es"
+    inf = idiomas.info(loc)
+    c = idiomas.chrome(loc)
     cdir = calc.dir_calculadora(f["id"])
-    cm = leer_json(cdir / "meta.json")
+    idi = leer_json(cdir / "idiomas" / f"{loc}.json")
+    cm = idi["meta"]
+    com = leer_json(FABRICA / "calculadoras" / "comun_i18n.json")[loc]
+    tt = dict(idi["t"])
+    for k, v in com.items():
+        tt.setdefault(k, v)
     plantilla = (FABRICA / "plantillas" / "calculadora.html").read_text(encoding="utf-8")
     periodo = datos.get("periodo_datos")
-    pie = ("Cálculo comprobado automáticamente con casos de prueba resueltos de forma independiente. Texto redactado con ayuda de IA "
-           "y revisado por el control de calidad automático (fuente, fórmula, cifras y originalidad).")
+    pie = c["pie_fuentes"]
     if periodo:
         pie = f"Datos del {periodo_txt(periodo)}. " + pie
+    raiz = idiomas.raiz_relativa(loc)
+    base = construir.config_sitio().get("url_base", "").strip().rstrip("/")
+    url = idiomas.url_publica(base, loc, tema["slug"]) if loc != "es" else f"{base}/{tema['categoria']}/{tema['slug']}/"
+    idx_rel = f"{idiomas.dir_indice(loc)}/index.html"
+    if loc == "es":
+        migas_html = (f'<a href="{raiz}index.html">{c["inicio"]}</a> › <a href="{raiz}{idx_rel}">{c["calculadoras"]}</a> › {html.escape(cm["nombre_corto"])}')
+        migas = [(c["inicio"], f"{base}/"), (c["calculadoras"], f"{base}/{idiomas.dir_indice(loc)}/"), (meta["h1"], url)]
+        enlace_como = f' <a href="{raiz}como-calculamos.html">{c["como_calculamos"]}</a>'
+    else:
+        migas_html = f'<a href="{raiz}{idx_rel}">{html.escape(c["calculadoras"])}</a> › {html.escape(cm["nombre_corto"])}'
+        migas = [(c["calculadoras"], f"{base}/{idiomas.dir_indice(loc)}/"), (meta["h1"], url)]
+        enlace_como = ""
+    formulario = (cdir / "formulario.html").read_text(encoding="utf-8")
+    for k, v in tt.items():
+        formulario = formulario.replace("{{T_" + k + "}}", html.escape(v))
+    formulario = formulario.replace("{{MONEDA}}", SIMBOLOS.get(inf["moneda"], inf["moneda"]))
     rep = {
-        "{{RAIZ}}": "../../", "{{NOMBRE_CORTO}}": html.escape(cm["nombre_corto"]), "{{H1}}": html.escape(meta["h1"]),
+        "{{MIGAS}}": migas_html, "{{H1}}": html.escape(meta["h1"]),
         "{{ENTRADILLA}}": html.escape(meta["entradilla"]), "{{AVISO_TITULO}}": html.escape(cm["aviso_titulo"]),
-        "{{AVISO_TEXTO}}": html.escape(cm["aviso_texto"]), "{{FORMULARIO}}": (cdir / "formulario.html").read_text(encoding="utf-8"),
-        "{{FORMULA}}": cm["formula_html"], "{{NOTA_METODO}}": html.escape(cm["nota_metodo"]),
+        "{{AVISO_TEXTO}}": html.escape(cm["aviso_texto"]), "{{FORMULARIO}}": formulario,
+        "{{CSS_CALC}}": (FABRICA / "calculadoras" / "calc.css").read_text(encoding="utf-8"),
+        "{{T_COMO_SE_CALCULA}}": html.escape(c["como_se_calcula"]), "{{T_FUENTES}}": html.escape(c["fuentes"]),
+        "{{FORMULA}}": cm["formula_html"], "{{NOTA_METODO}}": html.escape(cm["nota_metodo"]), "{{ENLACE_COMO}}": enlace_como,
         "{{TITULAR}}": html.escape(meta["titulo"]), "{{TEXTO}}": md_a_html(cuerpo_md),
-        "{{FUENTES}}": fuentes_calculadora(f, datos), "{{PIE_FUENTES}}": html.escape(pie),
+        "{{FUENTES}}": fuentes_calculadora(f, datos, loc), "{{PIE_FUENTES}}": html.escape(pie),
     }
     contenido = plantilla
     for k, v in rep.items():
         contenido = contenido.replace(k, v)
     comun = (FABRICA / "calculadoras" / "comun_ui.js").read_text(encoding="utf-8")
+    cfg_js = dict(idi["cfg"])
+    cfg_js.update({"locale": inf["js_locale"], "moneda": inf["moneda"]})
     scripts = ""
     if datos.get("datos_incrustados") is not None:
         scripts += '<script id="calc-datos">var DATOS=' + construir.json_para_script(datos["datos_incrustados"]) + ";</script>\n"
     scripts += '<script id="calc-puro">\n' + (cdir / "puro.js").read_text(encoding="utf-8") + "\n</script>\n"
+    scripts += ('<script id="calc-i18n">var I18N=' + construir.json_para_script({"t": tt, "err": idi["err"], "c": com})
+                + ";var CFG=" + construir.json_para_script(cfg_js) + ";</script>\n")
     scripts += '<script id="calc-ui">\n' + comun + "\n" + (cdir / "ui.js").read_text(encoding="utf-8") + "\n</script>"
-    base = construir.config_sitio().get("url_base", "").strip().rstrip("/")
-    url = f"{base}/{tema['categoria']}/{tema['slug']}/"
-    migas = [("Inicio", f"{base}/"), ("Calculadoras", f"{base}/calculadoras/"), (meta["h1"], url)]
-    cab = seo.cabecera(url, meta["titulo_seo"], meta["descripcion"], migas, "herramienta", cm.get("app_categoria", "FinanceApplication"))
+    alternos = idiomas.alternos_de(tema, catalogo(), base)
+    cab = seo.cabecera(url, meta["titulo_seo"], meta["descripcion"], migas, "herramienta", cm.get("app_categoria", "FinanceApplication"),
+                       loc=loc, alternos=alternos)
     act = datos.get("actualizado") or f["verificado_el"]
-    return construir.pagina(meta["h1"], meta["descripcion"], contenido, "../../", scripts, fecha_es(act), cab,
-                            titulo_completo=meta["titulo_seo"])
+    return construir.pagina(meta["h1"], meta["descripcion"], contenido, raiz, scripts,
+                            fecha_es(act) if loc == "es" else idiomas.fecha(act, loc), cab,
+                            titulo_completo=meta["titulo_seo"], loc=loc)
 
 
 ESPACIO_CFG: dict = {}

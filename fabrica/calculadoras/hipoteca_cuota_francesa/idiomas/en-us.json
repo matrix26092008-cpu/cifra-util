@@ -1,0 +1,108 @@
+{
+ "meta": {
+  "nombre_corto": "Mortgage calculator",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "A reference estimate, not a loan offer.",
+  "aviso_texto": "Your real payment depends on the terms a lender offers: interest rate, fees, property taxes, homeowners insurance and mortgage insurance. Before you commit, compare the Loan Estimate that each lender gives you.",
+  "nota_metodo": "Principal-and-interest payment on a fixed-rate loan with equal monthly payments, the way the CFPB describes a typical fixed-rate mortgage. Taxes, insurance, PMI and closing costs are not included. Your own situation may differ.",
+  "formula_html": "payment = P · i / (1 − (1 + i)<sup>−n</sup>), where P is the loan amount, i = annual rate / 12 (monthly rate) and n = years × 12 (number of payments). If the rate is 0, payment = P / n."
+ },
+ "t": {
+  "titulo": "Estimate your monthly mortgage payment",
+  "ejemplo": "Example values: replace them with your own.",
+  "precio": "Home price",
+  "ahorro": "Down payment",
+  "anios": "Loan term",
+  "tin": "Interest rate (annual)",
+  "sub_ingresos": "Debt-to-income (optional)",
+  "ingresos": "Gross monthly income (before taxes)",
+  "ingresos_ayuda": "Used only to show your debt-to-income ratio. Example value.",
+  "otras_deudas": "Other monthly debt payments (car, student loans, cards)",
+  "res_cuota": "Monthly payment (principal and interest)",
+  "res_prestamo": "Loan amount",
+  "res_intereses": "Total interest",
+  "res_total": "Total paid to the lender",
+  "graf_split": "Principal and interest in everything you pay",
+  "graf_saldo": "What you still owe each year",
+  "leg_capital": "Principal",
+  "leg_intereses": "Interest",
+  "leg_saldo": "Remaining balance",
+  "leg_intereses_acum": "Interest paid so far",
+  "tabla_resumen": "See the year-by-year table",
+  "th_anio": "Year",
+  "th_saldo": "Remaining balance",
+  "th_intereses": "Interest paid so far",
+  "n_cuotas": "{n} equal monthly payments",
+  "pct_aporte": "Your down payment is {x} % of the price",
+  "aria_saldo": "Remaining balance and interest paid so far, by year",
+  "leer_saldo": "Year {a}: you owe {s} · interest paid {i}",
+  "voz": "Monthly payment {c}; total interest {i}.",
+  "ind_esfuerzo": "Your debt-to-income ratio (DTI) would be {x}: your monthly debt payments, counting only principal and interest on this loan, divided by your gross monthly income.",
+  "ind_fuente": "Source: CFPB, “What is a debt-to-income ratio?” (page last reviewed Nov. 9, 2026). Different loan products and lenders have different DTI limits, so this page shows no pass/fail line.",
+  "ind_pmi": "Your down payment is {x} % of the price, below {l} %. With a conventional loan, a down payment under {l} % may mean you have to buy private mortgage insurance (PMI), which is not in this payment.",
+  "ind_fuente_pmi": "Source: CFPB, “What is private mortgage insurance?” (page last reviewed Nov. 9, 2026)."
+ },
+ "err": {
+  "precio": "Enter the home price (greater than 0).",
+  "ahorro": "Enter your down payment (0 if none).",
+  "ahorro_max": "The down payment cannot exceed the home price.",
+  "anios": "The loan term must be between 1 and 50 years.",
+  "tin": "The rate must be between 0 and 100 %.",
+  "ingresos": "Income must be greater than 0.",
+  "otras_deudas": "Other debt payments cannot be negative."
+ },
+ "cfg": {
+  "campos": {
+   "precio": {
+    "min": 1,
+    "max": 50000000,
+    "rmin": 50000,
+    "rmax": 2000000,
+    "paso_rango": 5000,
+    "valor": 350000
+   },
+   "ahorro": {
+    "min": 0,
+    "max": 50000000,
+    "rmin": 0,
+    "rmax": 350000,
+    "paso_rango": 1000,
+    "valor": 70000
+   },
+   "anios": {
+    "min": 1,
+    "max": 50,
+    "rmin": 5,
+    "rmax": 40,
+    "paso_rango": 1,
+    "valor": 30
+   },
+   "tin": {
+    "min": 0,
+    "max": 100,
+    "rmin": 0,
+    "rmax": 12,
+    "paso_rango": 0.05,
+    "valor": 6.5
+   },
+   "otras_deudas": {
+    "min": 0,
+    "max": 10000000,
+    "valor": 0
+   },
+   "ingresos": {
+    "min": 1,
+    "max": 100000000,
+    "rmin": 1500,
+    "rmax": 30000,
+    "paso_rango": 100,
+    "valor": 9000
+   }
+  },
+  "norma": {
+   "pmi_pct": 20,
+   "limite": null
+  },
+  "locale": null
+ }
+}

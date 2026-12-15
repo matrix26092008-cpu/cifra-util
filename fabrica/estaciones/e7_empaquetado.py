@@ -32,6 +32,11 @@ from fabrica_comun import arrancar, escribir_json, leer_json  # noqa: E402
 DECISIONES = ("aprobar", "rechazar", "cambios")
 
 
+def ruta_publicacion(p) -> str:
+    import idiomas
+    return idiomas.ruta_publicacion(p["categoria"], p["slug"], p.get("idioma") or "es")
+
+
 def parsear_fecha(s) -> dt.datetime:
     d = dt.datetime.fromisoformat(str(s).strip())
     return (d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)).astimezone(dt.timezone.utc)
@@ -102,7 +107,8 @@ def ficha_paquete(esp, p, d, dec):
         fuentes = sorted({f[k]["url"] for k in f if k.startswith("fuente_") and isinstance(f[k], dict)})
     return {
         "pieza": p["id"], "tema": p["tema"], "categoria": p["categoria"], "slug": p["slug"], "titulo": p["titulo"],
-        "ruta_publicacion": f"sitio/{p['categoria']}/{p['slug']}/index.html",
+        "idioma": p.get("idioma", "es"), "pais": p.get("pais", "ES"),
+        "ruta_publicacion": ruta_publicacion(p),
         "periodo_datos": periodo,
         "fuentes": fuentes,
         "redaccion": leer_json(d / "redaccion_meta.json"),

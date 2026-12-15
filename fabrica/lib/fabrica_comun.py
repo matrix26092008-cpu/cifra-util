@@ -147,7 +147,7 @@ class Espacio:
         return leer_json(self.registro_p, [])
 
     CAMPOS_REGISTRO = ("id", "tema", "slug", "categoria", "titulo", "estado", "motivo", "lote", "fecha",
-                       "fecha_qc", "aprobada_qc", "decision", "comentarios_usuario", "semaforo")
+                       "fecha_qc", "aprobada_qc", "decision", "comentarios_usuario", "semaforo", "idioma", "pais")
 
     def anotar_registro(self, pieza: dict, evento: dict | None = None) -> None:
         """Guarda el estado actual de la pieza y, si se da, añade `evento` a su historial (auditoría:

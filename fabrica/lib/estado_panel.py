@@ -125,7 +125,9 @@ def pieza_panel(esp, p: dict) -> dict:
     if pag.exists():
         vp["extracto"] = extracto(pag.read_text(encoding="utf-8"))
         vp["ruta"] = Path(os.path.relpath(pag, FABRICA)).as_posix()
-    out = {k: p.get(k) for k in ("id", "slug", "titulo", "categoria", "estacion", "estado", "motivo", "lote")}
+    out = {k: p.get(k) for k in ("id", "slug", "titulo", "categoria", "estacion", "estado", "motivo", "lote", "idioma", "pais")}
+    out["idioma"] = p.get("idioma") or "es"
+    out["pais"] = p.get("pais") or "ES"
     out["fecha_qc"] = p.get("fecha_qc")
     # Robot inspector: semáforo y lista de comprobaciones (calidad.json de la estación 6)
     cal = leer_json(d / "calidad.json", None) or {}

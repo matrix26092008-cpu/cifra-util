@@ -2562,6 +2562,9 @@ function arrancar(){if(modoDemo&&!pausado&&!oculto){programar();inspArranca()}}
 /* ---------------- Ficha lateral ---------------- */
 var panel=$('#ficha'),previo=null;
 function fila(dl,k,v){var dt=document.createElement('dt');dt.textContent=k;var dd=document.createElement('dd');dd.textContent=v;dl.appendChild(dt);dl.appendChild(dd)}
+var PAISES={ES:'España','US':'EE. UU.',DE:'Alemania',FR:'Francia',IT:'Italia'},PREF={'en-us':'en-us/calculators','de':'de/rechner','fr':'fr/calculateurs','it':'it/calcolatori'};
+function rutaPub(p){return p.idioma&&PREF[p.idioma]?PREF[p.idioma]+'/'+p.slug:p.categoria+'/'+p.slug}
+function chipPais(p){return p.idioma&&p.idioma!=='es'?(PAISES[p.pais]||p.pais)+' · '+p.idioma:''}
 var WEB='https://cifra-util.matrix26092008.workers.dev',DEMOURL=WEB+'/vivienda/precio-vivienda-municipio-adeje/',DEMOLOCAL='demo/ejemplo_cliente.html';
 /* Vista de cliente. La web publicada no se deja meter en un marco (X-Frame-Options: DENY, por seguridad), así que
    el marco muestra la COPIA idéntica que guarda la fábrica: 1) vista_previa.ruta (listas_para_publicar o trabajo),
@@ -2569,7 +2572,7 @@ var WEB='https://cifra-util.matrix26092008.workers.dev',DEMOURL=WEB+'/vivienda/p
 function urlPieza(E,p){
   var rc=E.publicacion&&Array.isArray(E.publicacion.recientes)?E.publicacion.recientes:[];
   var r=rc.filter(function(x){return x&&x.slug===p.slug&&/^https:\/\//i.test(x.url||'')})[0];
-  var pub=r?r.url:(p.estado==='publicada'&&p.slug&&CLS[p.categoria]?WEB+'/'+p.categoria+'/'+p.slug+'/':null);
+  var pub=r?r.url:(p.estado==='publicada'&&p.slug&&CLS[p.categoria]?WEB+'/'+rutaPub(p)+'/':null);
   var vp=p.vista_previa||{};
   if(!E.demo&&rutaOk(vp.ruta))return {url:vp.ruta,abrir:pub||vp.ruta,tipo:pub?'publica':'local'};
   if(E.demo)return {url:DEMOLOCAL,abrir:DEMOURL,tipo:'demo'};
@@ -2600,7 +2603,7 @@ function construyeVista(c,p,E){
   setTimeout(function(){ajustaVista(c)},0)}
 function rellenaInfo(box,p,E){
   box.textContent='';
-  var cat=el('span',{class:'chip '+(CLS[p.categoria]||''),text:p.categoria}),s=p.semaforo&&SEM[p.semaforo];
+  var cat=el('span',{class:'chip '+(CLS[p.categoria]||''),text:p.categoria+(chipPais(p)?' · '+chipPais(p):'')}),s=p.semaforo&&SEM[p.semaforo];
   box.appendChild(el('div',{class:'cv-chips'},[cat,s?el('span',{class:'chip cv-sem',style:'--c:'+s[2],text:s[0]+' · '+s[1]}):null,E.demo?el('span',{class:'chip',text:'[demo]'}):null]));
   var f=p.ficha||{},dl=document.createElement('dl');
   fila(dl,'Estado',p.estado.replace('_',' ')+' · estación '+(kEst(p.estacion)+1)+' ('+nomEst(p.estacion,E)+')');
@@ -2742,7 +2745,7 @@ function rutaOk(r){return typeof r==='string'&&r&&!/^[a-z][a-z0-9+.-]*:/i.test(r
 function tarjeta(p){
   var f=p.ficha||{},vp=p.vista_previa||{},cat=CLS[p.categoria]||'';
   var c=el('article',{class:'rs-pz '+cat,'data-id':p.id,'aria-label':'Página «'+(p.titulo||'sin título')+'»'});
-  c.appendChild(el('div',{class:'rs-pzh'},[el('span',{class:'chip '+cat,text:p.categoria||'—'}),el('h4',{text:p.titulo||'Sin título'})]));
+  c.appendChild(el('div',{class:'rs-pzh'},[el('span',{class:'chip '+cat,text:(p.categoria||'—')+(chipPais(p)?' · '+chipPais(p):'')}),el('h4',{text:p.titulo||'Sin título'})]));
   c.appendChild(el('p',{class:'rs-mini',text:vp.extracto||'Vista previa no disponible.'}));
   var fu=el('dd',{},[dash(f.fuente)]);
   if(/^https?:\/\//i.test(f.url_fuente||''))fu.appendChild(el('span',{},[' · ',el('a',{href:f.url_fuente,target:'_blank',rel:'noopener',text:'ver fuente'})]));

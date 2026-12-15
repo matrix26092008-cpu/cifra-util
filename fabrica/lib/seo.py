@@ -116,20 +116,23 @@ def descripcion_seo(ficha: dict, s: dict) -> str:
 
 
 def cabecera(url: str, titulo: str, descripcion: str, migas: list[tuple[str, str]], tipo: str = "articulo",
-             app_categoria: str = "FinanceApplication") -> str:
+             app_categoria: str = "FinanceApplication", loc: str = "es", alternos: list[tuple[str, str]] | None = None) -> str:
     """<link rel=canonical>, Open Graph y JSON-LD (BreadcrumbList; WebApplication solo si tipo == «herramienta»)."""
+    import idiomas
     e = html.escape
+    inf = idiomas.info(loc)
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList",
            "itemListElement": [{"@type": "ListItem", "position": i, "name": nombre, "item": u}
                                for i, (nombre, u) in enumerate(migas, 1)]}]
     if tipo == "herramienta":
         ld.append({"@context": "https://schema.org", "@type": "WebApplication", "name": titulo, "url": url,
                    "description": descripcion, "applicationCategory": app_categoria, "operatingSystem": "Web",
-                   "inLanguage": "es", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}})
+                   "inLanguage": inf["lang"], "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": inf["moneda"]}})
     js = "\n".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
                    for x in ld)
-    return (f'<link rel="canonical" href="{e(url)}">\n'
+    alt = "".join(f'<link rel="alternate" hreflang="{e(h)}" href="{e(u)}">\n' for h, u in (alternos or []))
+    return (f'<link rel="canonical" href="{e(url)}">\n' + alt +
             f'<meta property="og:type" content="{"website" if tipo == "herramienta" else "article"}">\n'
-            f'<meta property="og:locale" content="es_ES">\n<meta property="og:site_name" content="Cifra Útil">\n'
+            f'<meta property="og:locale" content="{inf["og_locale"]}">\n<meta property="og:site_name" content="Cifra Útil">\n'
             f'<meta property="og:title" content="{e(titulo)}">\n<meta property="og:description" content="{e(descripcion)}">\n'
             f'<meta property="og:url" content="{e(url)}">\n' + js + "\n")

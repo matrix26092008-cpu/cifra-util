@@ -1,0 +1,109 @@
+{
+ "meta": {
+  "nombre_corto": "Simulateur de prêt immobilier",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Estimation indicative, pas une offre de prêt.",
+  "aviso_texto": "La mensualité réelle dépend des conditions de votre banque : taux, frais de dossier, garantie et assurance emprunteur. Avant de signer, comparez toujours le TAEG des offres que vous recevez.",
+  "nota_metodo": "Mensualité d'un prêt à taux fixe et à mensualités constantes, avec le taux et la durée que vous saisissez. Elle n'inclut ni l'assurance emprunteur, ni les frais de dossier, ni les frais de notaire. Votre situation personnelle peut différer.",
+  "formula_html": "mensualité = C · i / (1 − (1 + i)<sup>−n</sup>), avec C le capital emprunté, i = taux annuel / 12 (taux mensuel) et n = années × 12 (nombre de mensualités). Si le taux est nul, mensualité = C / n."
+ },
+ "t": {
+  "titulo": "Calculez la mensualité de votre prêt immobilier",
+  "ejemplo": "Valeurs d'exemple : remplacez-les par les vôtres.",
+  "precio": "Prix du bien",
+  "ahorro": "Apport personnel",
+  "anios": "Durée",
+  "tin": "Taux nominal annuel",
+  "sub_ingresos": "Taux d'effort (facultatif)",
+  "ingresos": "Revenus mensuels",
+  "ingresos_ayuda": "Sert uniquement à calculer votre taux d'effort. Valeur d'exemple.",
+  "otras_deudas": "Autres mensualités de crédit",
+  "res_cuota": "Mensualité",
+  "res_prestamo": "Capital emprunté",
+  "res_intereses": "Intérêts totaux",
+  "res_total": "Total remboursé à la banque",
+  "graf_split": "Capital et intérêts dans le total remboursé",
+  "graf_saldo": "Ce qu'il vous reste à rembourser, année après année",
+  "leg_capital": "Capital",
+  "leg_intereses": "Intérêts",
+  "leg_saldo": "Capital restant dû",
+  "leg_intereses_acum": "Intérêts déjà payés",
+  "tabla_resumen": "Voir le tableau année par année",
+  "th_anio": "Année",
+  "th_saldo": "Capital restant dû",
+  "th_intereses": "Intérêts déjà payés",
+  "n_cuotas": "{n} mensualités constantes",
+  "pct_aporte": "Votre apport représente {x} % du prix",
+  "aria_saldo": "Capital restant dû et intérêts déjà payés, par année",
+  "leer_saldo": "Année {a} : il reste {s} · intérêts payés {i}",
+  "voz": "Mensualité de {c} ; intérêts totaux de {i}.",
+  "ind_esfuerzo": "Votre taux d'effort serait de {x} (mensualités ÷ revenus mensuels, hors assurance emprunteur).",
+  "ind_dentro": "C'est en dessous du plafond de {l} % que le HCSF impose aux banques : elles peuvent y déroger pour 20 % de leur production trimestrielle.",
+  "ind_supera": "C'est au-dessus du plafond de {l} % que le HCSF impose aux banques : elles ne peuvent y déroger que pour 20 % de leur production trimestrielle.",
+  "ind_anios": "Cette durée dépasse les {a} ans, maximum fixé par le HCSF pour la maturité d'un crédit immobilier à l'octroi (avec la même marge de flexibilité de 20 %).",
+  "ind_fuente": "Source : HCSF, rapport annuel de mars 2026, décision D-HCSF-2021-7, en vigueur depuis le 1er janvier 2022 (mesure inchangée en 2025)."
+ },
+ "err": {
+  "precio": "Saisissez le prix du bien (supérieur à 0).",
+  "ahorro": "Saisissez votre apport (0 s'il n'y en a pas).",
+  "ahorro_max": "L'apport ne peut pas dépasser le prix du bien.",
+  "anios": "La durée doit être comprise entre 1 et 50 ans.",
+  "tin": "Le taux doit être compris entre 0 et 100 %.",
+  "ingresos": "Les revenus doivent être supérieurs à 0.",
+  "otras_deudas": "Les autres mensualités ne peuvent pas être négatives."
+ },
+ "cfg": {
+  "campos": {
+   "precio": {
+    "min": 1,
+    "max": 50000000,
+    "rmin": 50000,
+    "rmax": 1000000,
+    "paso_rango": 5000,
+    "valor": 250000
+   },
+   "ahorro": {
+    "min": 0,
+    "max": 50000000,
+    "rmin": 0,
+    "rmax": 250000,
+    "paso_rango": 1000,
+    "valor": 50000
+   },
+   "anios": {
+    "min": 1,
+    "max": 50,
+    "rmin": 5,
+    "rmax": 40,
+    "paso_rango": 1,
+    "valor": 20
+   },
+   "tin": {
+    "min": 0,
+    "max": 100,
+    "rmin": 0,
+    "rmax": 12,
+    "paso_rango": 0.05,
+    "valor": 3.5
+   },
+   "otras_deudas": {
+    "min": 0,
+    "max": 10000000,
+    "valor": 0
+   },
+   "ingresos": {
+    "min": 1,
+    "max": 100000000,
+    "rmin": 1000,
+    "rmax": 15000,
+    "paso_rango": 100,
+    "valor": 4000
+   }
+  },
+  "norma": {
+   "limite": 35,
+   "anios_max": 25
+  },
+  "locale": null
+ }
+}

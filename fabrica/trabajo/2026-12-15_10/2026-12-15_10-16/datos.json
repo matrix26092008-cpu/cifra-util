@@ -1,0 +1,187 @@
+{
+ "calculadora": {
+  "id": "coche_sueldo_necesario__fr",
+  "calculadora": "coche_sueldo_necesario",
+  "idioma": "fr",
+  "pais": "FR",
+  "descripcion": "Coût mensuel d'un crédit auto avec frais et revenu nécessaire, ou prix maximal, en euros.",
+  "fuente": "Banque de France, Mes questions d'argent: «Comment financer une voiture ?»",
+  "url_fuente": "https://www.mesquestionsdargent.fr/financer-un-projet/besoin-voiture",
+  "tipo_fuente": "oficial",
+  "formula": "coût = mensualité + assurance + carburant + entretien ; revenu = coût / part ; mensualité = K · i / (1 − (1 + i)^−n)",
+  "verificado_el": "2026-12-15",
+  "modulo": "coche_sueldo_necesario",
+  "avisos_obligatorios": [
+   "Ceci est une référence indicative, pas une recommandation sur le budget à consacrer à une voiture."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "directo",
+     "precio": 20000,
+     "entrada": 4000,
+     "anios": 5,
+     "tin": 5,
+     "seguro": 60,
+     "combustible": 110,
+     "mantenimiento": 45,
+     "pct_ingresos": 15
+    },
+    "esperado": 3446.26,
+    "esperado_detalle": {
+     "prestamo": 16000,
+     "cuota": 301.94,
+     "coste_mensual": 516.94,
+     "sueldo_necesario": 3446.26
+    },
+    "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+   },
+   {
+    "entrada": {
+     "modo": "directo",
+     "precio": 32000,
+     "entrada": 6000,
+     "anios": 6,
+     "tin": 4.5,
+     "seguro": 0,
+     "combustible": 0,
+     "mantenimiento": 0,
+     "pct_ingresos": 20
+    },
+    "esperado": 2063.62,
+    "esperado_detalle": {
+     "prestamo": 26000,
+     "cuota": 412.72,
+     "coste_mensual": 412.72,
+     "sueldo_necesario": 2063.62
+    },
+    "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+   },
+   {
+    "entrada": {
+     "modo": "directo",
+     "precio": 12000,
+     "entrada": 0,
+     "anios": 4,
+     "tin": 0,
+     "seguro": 50,
+     "combustible": 90,
+     "mantenimiento": 30,
+     "pct_ingresos": 10
+    },
+    "esperado": 4200.0,
+    "esperado_detalle": {
+     "prestamo": 12000,
+     "cuota": 250.0,
+     "coste_mensual": 420.0,
+     "sueldo_necesario": 4200.0
+    },
+    "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+   },
+   {
+    "entrada": {
+     "modo": "inverso",
+     "sueldo": 2600,
+     "entrada": 4000,
+     "anios": 5,
+     "tin": 5,
+     "seguro": 60,
+     "combustible": 110,
+     "mantenimiento": 45,
+     "pct_ingresos": 15
+    },
+    "esperado": 13273.37,
+    "esperado_detalle": {
+     "presupuesto_mensual": 390.0,
+     "cuota_maxima": 175.0,
+     "prestamo_maximo": 9273.37,
+     "precio_maximo": 13273.37
+    },
+    "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+   },
+   {
+    "entrada": {
+     "modo": "inverso",
+     "sueldo": 3800,
+     "entrada": 1000,
+     "anios": 6,
+     "tin": 4.5,
+     "seguro": 0,
+     "combustible": 0,
+     "mantenimiento": 0,
+     "pct_ingresos": 18
+    },
+    "esperado": 44089.25,
+    "esperado_detalle": {
+     "presupuesto_mensual": 684.0,
+     "cuota_maxima": 684.0,
+     "prestamo_maximo": 43089.25,
+     "precio_maximo": 44089.25
+    },
+    "origen": "Cuota por simulación mes a mes (saldo × (1 + i) − cuota, bisección hasta saldo 0; modo inverso: recorrido hacia atrás mes a mes desde saldo 0); coste = cuota + gastos; ingreso = coste / porcentaje"
+   }
+  ],
+  "referencias": [
+   "Cálculo de la mensualidad como en la página de capacidad de endeudamiento de Mes questions d'argent (abierta el 15/12/2026)."
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  1.0,
+  4.0,
+  4.5,
+  5.0,
+  6.0,
+  10.0,
+  12.0,
+  15.0,
+  18.0,
+  20.0,
+  30.0,
+  45.0,
+  50.0,
+  60.0,
+  90.0,
+  110.0,
+  170.0,
+  175.0,
+  215.0,
+  250.0,
+  301.9397383041759,
+  301.94,
+  390.0,
+  412.72,
+  412.7247731283676,
+  420.0,
+  516.9397383041759,
+  516.94,
+  684.0,
+  1000.0,
+  2026.0,
+  2063.62,
+  2063.6238656418377,
+  2600.0,
+  3446.26,
+  3446.2649220278395,
+  3800.0,
+  4000.0,
+  4200.0,
+  6000.0,
+  9273.37,
+  9273.373606687252,
+  12000.0,
+  13273.37,
+  13273.373606687252,
+  16000.0,
+  20000.0,
+  26000.0,
+  32000.0,
+  43089.247745418805,
+  43089.25,
+  44089.247745418805,
+  44089.25
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-15"
+}

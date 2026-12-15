@@ -32,8 +32,13 @@ def formula(fid: str, reg: dict | None = None) -> dict | None:
     return next((f for f in (reg or registro())["formulas"] if f.get("id") == fid), None)
 
 
+def base_de(fid: str) -> str:
+    """Las variantes por país/idioma se registran como «<calculadora>__<idioma>» y comparten carpeta y módulo."""
+    return fid.split("__")[0]
+
+
 def dir_calculadora(fid: str):
-    return FABRICA / "calculadoras" / fid
+    return FABRICA / "calculadoras" / base_de(fid)
 
 
 def cargar_modulo(f: dict):
@@ -72,10 +77,14 @@ def validar_registro(f: dict | None, fid: str, reg: dict | None = None) -> list[
     for n, c in enumerate(casos, 1):
         if not isinstance(c.get("entrada"), dict) or not isinstance(c.get("esperado"), (int, float)) or not c.get("origen"):
             fallos.append(f"fórmula «{fid}»: el caso {n} necesita «entrada», «esperado» numérico y «origen»")
+    if "__" in fid:
+        for c in ("idioma", "pais"):
+            if not f.get(c):
+                fallos.append(f"fórmula «{fid}»: una variante por país necesita «{c}»")
     if f.get("modulo") and not (FABRICA / "formulas" / f"{f['modulo']}.py").exists():
         fallos.append(f"fórmula «{fid}»: no existe fabrica/formulas/{f['modulo']}.py")
     if not (dir_calculadora(fid) / "puro.js").exists():
-        fallos.append(f"fórmula «{fid}»: falta fabrica/calculadoras/{fid}/puro.js")
+        fallos.append(f"fórmula «{fid}»: falta fabrica/calculadoras/{base_de(fid)}/puro.js")
     return fallos
 
 

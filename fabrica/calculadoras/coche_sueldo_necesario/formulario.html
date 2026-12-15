@@ -1,31 +1,60 @@
-<section class="seccion" aria-labelledby="t-calc">
-  <h2 id="t-calc">Calcula el sueldo que necesitas para tu coche</h2>
-  <div class="tarjeta calc">
-    <fieldset class="calc-modo"><legend>¿Qué quieres saber?</legend>
-      <label for="c-modo-directo"><input type="radio" name="c-modo" id="c-modo-directo" value="directo" checked> Cuánto tengo que ganar para este coche</label>
-      <label for="c-modo-inverso"><input type="radio" name="c-modo" id="c-modo-inverso" value="inverso"> Qué coche puedo pagar con mi sueldo</label>
-    </fieldset>
-    <div class="calc-fila">
-      <label class="calc-campo" id="f-precio" for="c-precio"><span>Precio del coche (€)</span><input id="c-precio" type="number" inputmode="decimal" min="1" step="any"></label>
-      <label class="calc-campo oculto" id="f-sueldo" for="c-sueldo"><span>Tu sueldo neto mensual (€)</span><input id="c-sueldo" type="number" inputmode="decimal" min="1" step="any"></label>
-      <label class="calc-campo" for="c-pct_ingresos"><span>Porcentaje de tus ingresos que quieres dedicar al coche (%)</span><input id="c-pct_ingresos" type="number" inputmode="decimal" min="1" max="100" step="any"></label>
-      <label class="calc-campo" for="c-entrada"><span>Entrada que pones (€)</span><input id="c-entrada" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
-      <label class="calc-campo" for="c-anios"><span>Plazo del préstamo (años)</span><input id="c-anios" type="number" inputmode="numeric" min="1" max="20" step="1"></label>
-      <label class="calc-campo" for="c-tin"><span>TIN, tipo de interés nominal anual (%)</span><input id="c-tin" type="number" inputmode="decimal" min="0" max="100" step="any"></label>
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <fieldset class="cx-modo"><legend>{{T_modo}}</legend>
+        <div class="cx-seg"><label for="c-modo-directo"><input type="radio" name="modo" id="c-modo-directo" value="directo" checked><span>{{T_modo_directo}}</span></label><label for="c-modo-inverso"><input type="radio" name="modo" id="c-modo-inverso" value="inverso"><span>{{T_modo_inverso}}</span></label></div>
+      </fieldset>
+      <div class="cx-campos">
+        <div class="cx-campo" id="f-precio"><label for="c-precio">{{T_precio}}</label>
+          <div class="cx-entrada"><input id="c-precio" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}</span></div>
+          <input class="cx-rango" id="s-precio" type="range" aria-label="{{T_precio}}"></div>
+        <div class="cx-campo cx-oculto" id="f-sueldo"><label for="c-sueldo">{{T_sueldo}}</label>
+          <div class="cx-entrada"><input id="c-sueldo" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}</span></div>
+          <input class="cx-rango" id="s-sueldo" type="range" aria-label="{{T_sueldo}}"></div>
+        <div class="cx-campo"><label for="c-pct_ingresos">{{T_pct_ingresos}}</label>
+          <div class="cx-entrada"><input id="c-pct_ingresos" type="number" inputmode="decimal"><span class="cx-uni">%</span></div>
+          <input class="cx-rango" id="s-pct_ingresos" type="range" aria-label="{{T_pct_ingresos}}">
+          <p class="cx-ayuda">{{T_ayuda_pct}}</p></div>
+        <div class="cx-campo"><label for="c-entrada">{{T_entrada}}</label>
+          <div class="cx-entrada"><input id="c-entrada" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}</span></div>
+          <input class="cx-rango" id="s-entrada" type="range" aria-label="{{T_entrada}}"></div>
+        <div class="cx-fila2">
+          <div class="cx-campo"><label for="c-anios">{{T_anios}}</label>
+            <div class="cx-entrada"><input id="c-anios" type="number" inputmode="numeric"><span class="cx-uni">{{T_uni_anios}}</span></div>
+            <input class="cx-rango" id="s-anios" type="range" aria-label="{{T_anios}}"></div>
+          <div class="cx-campo"><label for="c-tin">{{T_tin}}</label>
+            <div class="cx-entrada"><input id="c-tin" type="number" inputmode="decimal"><span class="cx-uni">%</span></div>
+            <input class="cx-rango" id="s-tin" type="range" aria-label="{{T_tin}}"></div>
+        </div>
+        <p class="cx-sub">{{T_sub_gastos}}</p>
+        <div class="cx-fila2">
+          <div class="cx-campo"><label for="c-seguro">{{T_seguro}}</label><div class="cx-entrada"><input id="c-seguro" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}</span></div></div>
+          <div class="cx-campo"><label for="c-combustible">{{T_combustible}}</label><div class="cx-entrada"><input id="c-combustible" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}</span></div></div>
+        </div>
+        <div class="cx-campo"><label for="c-mantenimiento">{{T_mantenimiento}}</label><div class="cx-entrada"><input id="c-mantenimiento" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}</span></div></div>
+      </div>
     </div>
-    <h3 class="peq" style="margin-top:1rem">Gastos mensuales (los escribes tú; 0 si no los cuentas)</h3>
-    <div class="calc-fila">
-      <label class="calc-campo" for="c-seguro"><span>Seguro (€/mes)</span><input id="c-seguro" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
-      <label class="calc-campo" for="c-combustible"><span>Combustible o carga (€/mes)</span><input id="c-combustible" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
-      <label class="calc-campo" for="c-mantenimiento"><span>Mantenimiento (€/mes)</span><input id="c-mantenimiento" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
-    </div>
-    <p class="calc-error" id="c-error" role="alert" style="display:none"></p>
-    <div class="calc-res-grid" id="c-res" aria-live="polite">
-      <div class="principal"><div class="etiqueta" id="r-etq">Sueldo neto mensual necesario</div><div class="cifra num" id="r-principal">—</div></div>
-      <div id="b-prestamo"><div class="etiqueta" id="r-etq1">Importe del préstamo</div><div class="cifra num" id="r-1">—</div></div>
-      <div><div class="etiqueta" id="r-etq2">Cuota mensual</div><div class="cifra num" id="r-2">—</div></div>
-      <div><div class="etiqueta">Gastos mensuales</div><div class="cifra num" id="r-3">—</div></div>
-      <div><div class="etiqueta" id="r-etq4">Coste mensual total</div><div class="cifra num" id="r-4">—</div></div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res" id="r-etq">{{T_res_sueldo}}</p>
+        <div class="cx-cifra num" id="r-principal">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span id="r-etq1">—</span><b id="r-1">—</b></li>
+          <li><span id="r-etq2">—</span><b id="r-2">—</b></li>
+          <li><span>{{T_res_gastos}}</span><b id="r-3">—</b></li>
+          <li><span id="r-etq4">—</span><b id="r-4">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3 id="g-titulo">{{T_graf_titulo}}</h3>
+          <div class="cx-leyenda" id="g-leyenda"></div>
+          <div class="cx-barra" id="g-barra" role="img" aria-label="{{T_graf_titulo}}"></div>
+        </div>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
     </div>
   </div>
 </section>

@@ -1,24 +1,45 @@
-<section class="seccion" aria-labelledby="t-calc">
-  <h2 id="t-calc">Simula tu inversión</h2>
-  <div class="tarjeta calc">
-    <div class="calc-fila">
-      <label class="calc-campo" for="c-capital_inicial"><span>Capital inicial (€)</span><input id="c-capital_inicial" type="number" inputmode="decimal" min="0" step="any" value="10000"></label>
-      <label class="calc-campo" for="c-aportacion_mensual"><span>Aportación mensual (€)</span><input id="c-aportacion_mensual" type="number" inputmode="decimal" min="0" step="any" value="200"></label>
-      <label class="calc-campo" for="c-rentabilidad"><span>Rentabilidad anual supuesta (%)</span><input id="c-rentabilidad" type="number" inputmode="decimal" min="-50" max="100" step="any" value="5"></label>
-      <label class="calc-campo" for="c-anios"><span>Años</span><input id="c-anios" type="number" inputmode="numeric" min="1" max="80" step="1" value="10"></label>
-    </div>
-    <p class="ayuda">Los valores iniciales son un ejemplo: cámbialos por los tuyos. La rentabilidad es una suposición tuya, no un dato.</p>
-    <p class="calc-error" id="c-error" role="alert" style="display:none"></p>
-    <div id="c-res" aria-live="polite">
-      <div class="calc-res-grid">
-        <div class="principal"><div class="etiqueta">Capital final</div><div class="cifra num" id="r-final">—</div></div>
-        <div><div class="etiqueta">Total aportado (capital inicial + aportaciones)</div><div class="cifra num" id="r-aportado">—</div></div>
-        <div><div class="etiqueta">Intereses generados</div><div class="cifra num" id="r-intereses">—</div></div>
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <div class="cx-campo"><label for="c-capital_inicial">{{T_capital_inicial}}</label>
+          <div class="cx-entrada"><input id="c-capital_inicial" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}</span></div>
+          <input class="cx-rango" id="s-capital_inicial" type="range" aria-label="{{T_capital_inicial}}"></div>
+        <div class="cx-campo"><label for="c-aportacion_mensual">{{T_aportacion_mensual}}</label>
+          <div class="cx-entrada"><input id="c-aportacion_mensual" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}</span></div>
+          <input class="cx-rango" id="s-aportacion_mensual" type="range" aria-label="{{T_aportacion_mensual}}"></div>
+        <div class="cx-fila2">
+          <div class="cx-campo"><label for="c-rentabilidad">{{T_rentabilidad}}</label>
+            <div class="cx-entrada"><input id="c-rentabilidad" type="number" inputmode="decimal"><span class="cx-uni">%</span></div>
+            <input class="cx-rango" id="s-rentabilidad" type="range" aria-label="{{T_rentabilidad}}"></div>
+          <div class="cx-campo"><label for="c-anios">{{T_anios}}</label>
+            <div class="cx-entrada"><input id="c-anios" type="number" inputmode="numeric"><span class="cx-uni">{{T_uni_anios}}</span></div>
+            <input class="cx-rango" id="s-anios" type="range" aria-label="{{T_anios}}"></div>
+        </div>
+        <p class="cx-ayuda">{{T_ayuda_rentabilidad}}</p>
       </div>
-      <h3 class="peq" style="margin-top:1.4rem">Evolución año a año</h3>
-      <div class="leyenda"><span><i style="background:var(--serie-1)"></i>Capital acumulado</span><span><i style="background:var(--serie-2)"></i>Total aportado</span></div>
-      <div class="grafico" id="r-grafico"></div>
-      <details class="tabla-calc"><summary>Ver la tabla por año</summary><div class="tabla-scroll"><table><thead><tr><th>Año</th><th class="n">Total aportado</th><th class="n">Capital acumulado</th><th class="n">Intereses</th></tr></thead><tbody id="r-tabla"></tbody></table></div></details>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res_final}}</p>
+        <div class="cx-cifra num" id="r-final">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_aportado}}</span><b id="r-aportado">—</b></li>
+          <li><span>{{T_res_intereses}}</span><b id="r-intereses">—</b></li>
+        </ul>
+        <div class="cx-graf" id="g-cont">
+          <h3>{{T_graf_titulo}}</h3>
+          <div class="cx-leyenda"><span><i style="background:var(--cx-suave);opacity:.55"></i>{{T_leg_aportado}}</span><span><i style="background:var(--cx-acento)"></i>{{T_leg_intereses}}</span></div>
+          <div id="g-barras"></div>
+          <p class="cx-ayuda cx-leer" id="r-leer" aria-hidden="true"></p>
+        </div>
+        <details class="cx-tabla"><summary>{{T_tabla_resumen}}</summary><div class="tabla-scroll"><table><thead><tr><th>{{T_th_anio}}</th><th class="n">{{T_th_aportado}}</th><th class="n">{{T_th_capital}}</th><th class="n">{{T_th_intereses}}</th></tr></thead><tbody id="r-tabla"></tbody></table></div></details>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
     </div>
   </div>
 </section>

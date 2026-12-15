@@ -1,0 +1,125 @@
+{
+ "meta": {
+  "nombre_corto": "Car affordability income calculator",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "This is a rough reference, not a recommendation on how much to spend on a car.",
+  "aviso_texto": "The share of income you put toward the car is your choice; the preloaded value is only an example, not a rule. The math uses a fixed-payment loan plus the running costs you enter; it leaves out sales tax, registration and depreciation.",
+  "nota_metodo": "Monthly payment on a fixed-rate amortizing loan, as the CFPB describes auto loan amortization, plus insurance, fuel and maintenance. Income is the total monthly cost divided by the share you choose. Your own situation may differ.",
+  "formula_html": "cost = payment + insurance + fuel + maintenance; income = cost / share. Payment = L · i / (1 − (1 + i)<sup>−n</sup>), where L is the loan (price − down payment), i = APR/12 and n the number of months. Reverse mode: max payment = income · share − running costs."
+ },
+ "t": {
+  "titulo": "Find the income a car calls for",
+  "ejemplo": "Example values: replace them with your own.",
+  "modo": "What to calculate",
+  "modo_directo": "Income needed",
+  "modo_inverso": "Maximum price",
+  "precio": "Car price",
+  "sueldo": "Monthly take-home pay",
+  "pct_ingresos": "Share of income for the car",
+  "ayuda_pct": "Your choice. 15% is only a preloaded example, not a recommendation.",
+  "entrada": "Down payment",
+  "anios": "Loan term",
+  "tin": "Interest rate (APR)",
+  "sub_gastos": "Monthly running costs (optional)",
+  "seguro": "Insurance",
+  "combustible": "Fuel",
+  "mantenimiento": "Maintenance",
+  "res_sueldo": "Monthly take-home pay needed",
+  "res_gastos": "Monthly running costs (insurance, fuel, maintenance)",
+  "graf_titulo": "How the monthly cost splits",
+  "graf_coste": "How the monthly cost splits",
+  "graf_presupuesto": "How your monthly budget splits",
+  "nota_directo": "If the car takes {p}% of your income",
+  "nota_inverso": "With {p}% of your income for the car",
+  "res_prestamo": "Loan amount",
+  "res_cuota": "Monthly payment",
+  "res_coste": "Total monthly cost",
+  "res_precio_max": "Maximum car price",
+  "res_presupuesto": "Monthly budget for the car",
+  "res_cuota_max": "Maximum payment",
+  "res_prestamo_max": "Maximum loan",
+  "seguro_c": "Insurance",
+  "combustible_c": "Fuel",
+  "mantenimiento_c": "Maintenance",
+  "voz_directo": "Income needed: {s} a month.",
+  "voz_inverso": "Maximum price: {p}."
+ },
+ "err": {
+  "modo": "Choose a calculation mode.",
+  "pct_ingresos": "The share must be between 0 and 100.",
+  "entrada": "The down payment cannot be negative.",
+  "anios": "The term must be between 1 and 20 years.",
+  "tin": "The rate must be between 0% and 100%.",
+  "gastos": "Running costs cannot be negative.",
+  "precio": "Enter a price greater than 0.",
+  "entrada_max": "The down payment cannot exceed the price.",
+  "sueldo": "Enter an income greater than 0."
+ },
+ "cfg": {
+  "campos": {
+   "precio": {
+    "min": 1,
+    "max": 10000000,
+    "rmin": 1000,
+    "rmax": 80000,
+    "paso_rango": 500,
+    "valor": 30000
+   },
+   "sueldo": {
+    "min": 1,
+    "max": 10000000,
+    "rmin": 500,
+    "rmax": 12000,
+    "paso_rango": 100,
+    "valor": 5000
+   },
+   "pct_ingresos": {
+    "min": 1,
+    "max": 100,
+    "rmin": 5,
+    "rmax": 40,
+    "paso_rango": 1,
+    "valor": 15
+   },
+   "entrada": {
+    "min": 0,
+    "max": 10000000,
+    "rmin": 0,
+    "rmax": 40000,
+    "paso_rango": 500,
+    "valor": 5000
+   },
+   "anios": {
+    "min": 1,
+    "max": 20,
+    "rmin": 1,
+    "rmax": 10,
+    "paso_rango": 1,
+    "valor": 5
+   },
+   "tin": {
+    "min": 0,
+    "max": 100,
+    "rmin": 0,
+    "rmax": 20,
+    "paso_rango": 0.1,
+    "valor": 7
+   },
+   "seguro": {
+    "min": 0,
+    "max": 10000000,
+    "valor": 0
+   },
+   "combustible": {
+    "min": 0,
+    "max": 10000000,
+    "valor": 0
+   },
+   "mantenimiento": {
+    "min": 0,
+    "max": 10000000,
+    "valor": 0
+   }
+  }
+ }
+}
