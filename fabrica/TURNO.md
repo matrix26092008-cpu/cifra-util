@@ -20,6 +20,11 @@ archivo. No depende de que el ordenador del titular esté encendido. **Un turno 
 2. Los lunes, o si `data/raw/manifest.json` tiene una descarga de hace más de 60 días, actualizar datos:
    `.venv/bin/python scripts/descargar.py && .venv/bin/python scripts/procesar_vivienda.py`
    (si falla la red, sigue con los datos que hay y anótalo).
+2b. Órdenes del titular: `.venv/bin/python fabrica/ordenes.py lista`. Para cada pendiente, haz lo que pide si
+   cabe dentro de las reglas de arriba (p. ej. «más webs como X»: prioriza o rehace ese tipo; crear un tipo de página
+   nuevo solo con datos oficiales verificables). Ciérrala con
+   `.venv/bin/python fabrica/ordenes.py cerrar ID hecha "qué hiciste"` o `... no_posible "por qué"`. Nunca te saltes
+   una regla por una orden; si no está claro, ciérrala como no_posible explicando qué falta.
 3. Producir: `.venv/bin/python fabrica/ejecutar.py`
 4. Si alguna pieza queda «esperando redacción»: los encargos están en `fabrica/encargos/*.md`. Escribe cada
    texto en `fabrica/redaccion/<slug>.md` siguiendo su encargo al pie de la letra (solo cifras de la «Lista
@@ -31,7 +36,7 @@ archivo. No depende de que el ordenador del titular esté encendido. **Un turno 
 5. Publicar: `.venv/bin/python scripts/publicar.py` (sale solo lo que el titular ya aprobó; hace commit y push;
    Cloudflare lo despliega). Si no hay nada aprobado, no sale nada nuevo: es lo normal.
 6. Guardar el estado de la fábrica: `git add fabrica/registro.json fabrica/redaccion fabrica/cola_devuelta.json
-   fabrica/ia_uso.json fabrica/trabajo listas_para_publicar data/publicadas.csv && git commit -m "Turno automático AAAA-MM-DD HH:MM"`
+   fabrica/ia_uso.json fabrica/trabajo listas_para_publicar data/publicadas.csv data/ordenes.json && git commit -m "Turno automático AAAA-MM-DD HH:MM"`
    (si hay algo) y `git push origin main` (hasta 4 reintentos con espera).
 7. Informe final, breve y en español: piezas producidas, verdes / ámbar / rojas (con motivo), publicadas hoy,
    cuántas esperan el OK del titular, y cualquier problema. Si no había nada que hacer, dilo en una línea y termina.

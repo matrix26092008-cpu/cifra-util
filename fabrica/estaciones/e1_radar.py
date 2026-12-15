@@ -98,9 +98,22 @@ def main():
                 # Las provincias van detrás de los municipios (sin población propia en el catálogo)
                 por_tema[t["id"]] = {"tema": t["id"], "categoria": "vivienda", "puntuacion": 1.0,
                                      "consultas": [], "criterio": criterio}
+    # Multiplicar lo que funciona: los temas de un tipo GANADOR (lib/rendimiento.py) suben de prioridad
+    fac = {}
+    try:
+        from estado_panel import dashboard as _dash
+        import rendimiento
+        fac = rendimiento.factores(_dash(esp, esp.registro())[0].get("rendimiento") or {})
+    except Exception as ex:  # sin datos o sin registro: sin factores
+        esp.log("e1", "aviso", f"Rendimiento por tipo no disponible: {ex}")
+    for e in por_tema.values():
+        f_ = fac.get(temas[e["tema"]].get("tipo"), 1.0)
+        if f_ != 1.0:
+            e["puntuacion"] *= f_
+            e["factor_tipo_ganador"] = f_
     lote = esp.nuevo_lote()
     salida = {
-        "lote": lote, "criterio": criterio, "fichero_demanda": str(ruta.relative_to(RAIZ)) if ruta.is_relative_to(RAIZ) else str(ruta),
+        "lote": lote, "criterio": criterio, "factores_tipo_ganador": fac, "fichero_demanda": str(ruta.relative_to(RAIZ)) if ruta.is_relative_to(RAIZ) else str(ruta),
         "filas_leidas": len(filas), "filas_descartadas": descartes,
         "temas": sorted(por_tema.values(), key=lambda x: -x["puntuacion"]),
         "consultas_sin_tema": [{"consulta": k, "puntuacion": v} for k, v in sorted(sin_tema.items(), key=lambda x: -x[1])],

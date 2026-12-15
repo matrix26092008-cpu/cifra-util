@@ -21,7 +21,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from catalogo import catalogo
-from fabrica_comun import CATEGORIAS, FABRICA, ahora, hoy, leer_json
+from fabrica_comun import CATEGORIAS, FABRICA, RAIZ, ahora, hoy, leer_json
 from seleccion import ESTADOS_QUE_CUENTAN, bloqueo, seleccionar
 
 FUENTE_VISITAS = ("Las cargas tú a mano en data/visitas.csv (clics de Search Console o estadísticas SIN cookies de tu "
@@ -286,6 +286,32 @@ def serie_webs(publicadas: list[dict], h: dt.date) -> list[dict]:
     return out
 
 
+def rendimiento_tipos(temas, publicadas, paginas, reg):
+    """Rendimiento por tipo de página (lib/rendimiento.py): mismo cálculo que usa el radar para priorizar."""
+    import rendimiento
+    from catalogo import asignar_tema
+    vis = {}
+    for e in paginas.values():
+        if e.get("slug"):
+            vis[e["slug"]] = vis.get(e["slug"], 0) + e["visitas"]
+    dem = {}
+    try:
+        import csv
+        with open(RAIZ / "data" / "demanda.csv", encoding="utf-8-sig", newline="") as fh:
+            for fila in csv.DictReader(fh):
+                c = (fila.get("consulta") or fila.get("Consultas principales") or "").strip()
+                t = asignar_tema(c, temas) if c else None
+                if not t:
+                    continue
+                d = dem.setdefault(t, {"impresiones": 0, "clics": 0})
+                for k, alt in (("impresiones", "Impresiones"), ("clics", "Clics")):
+                    v = (fila.get(k) or fila.get(alt) or "0").replace(".", "").strip() or "0"
+                    d[k] += int(v) if v.isdigit() else 0
+    except FileNotFoundError:
+        pass
+    return rendimiento.calcular(temas, {p["slug"] for p in publicadas}, vis, dem, {r["slug"] for r in reg if r.get("slug")})
+
+
 def dashboard(esp, reg: list[dict]):
     temas = catalogo_cache()
     h = dt.date.fromisoformat(hoy())
@@ -357,6 +383,7 @@ def dashboard(esp, reg: list[dict]):
         # Webs en la web por día (data/publicadas.csv): nuevas ese día y total acumulado al acabar el día
         "serie_webs": serie_webs(publicadas, h),
         "top_paginas": top_paginas,
+        "rendimiento": rendimiento_tipos(temas, publicadas, paginas, reg),
         "fuente_visitas": FUENTE_VISITAS,
         "actualizado": ahora(),
     }
@@ -402,6 +429,8 @@ def completar(esp, est: dict) -> dict:
     _PUBLICADAS = {f["slug"] for f in cargar_publicadas(esp)[0]}
     est["piezas"] = [pieza_panel(esp, p) for p in piezas]
     # Solo las ÁMBAR esperan tu OK (las verdes salen solas; las rojas no admiten decisión)
+    _o = leer_json(RAIZ / "data" / "ordenes.json", {"ordenes": []})
+    est["ordenes"] = (_o.get("ordenes") or [])[-30:]  # órdenes que diste al robot y qué se hizo con ellas
     est["esperando_ok"] = [p["id"] for p in piezas if p.get("estado") == "aprobada"
                            and (p.get("semaforo") == "ambar" or esp.config.get("aprobacion") == "manual")]
     est["publicacion"] = publicacion(esp)
