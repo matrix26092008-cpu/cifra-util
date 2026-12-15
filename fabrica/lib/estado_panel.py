@@ -117,6 +117,14 @@ def pieza_panel(esp, p: dict) -> dict:
         vp["ruta"] = Path(os.path.relpath(pag, FABRICA)).as_posix()
     out = {k: p.get(k) for k in ("id", "slug", "titulo", "categoria", "estacion", "estado", "motivo", "lote")}
     out["fecha_qc"] = p.get("fecha_qc")
+    # Robot inspector: semáforo y lista de comprobaciones (calidad.json de la estación 6)
+    cal = leer_json(d / "calidad.json", None) or {}
+    out["semaforo"] = p.get("semaforo") or cal.get("semaforo")
+    out["comprobaciones"] = cal.get("lista") or []
+    if p.get("estado") == "en_proceso" and p.get("estacion") == "e6":
+        out["estado"] = "pendiente_revision"  # construida, esperando su turno con el robot
+    elif p.get("estado") == "empaquetada" and p.get("slug") in _PUBLICADAS:
+        out["estado"] = "publicada"
     out["ficha"] = ficha_pieza(esp, p, d)
     out["vista_previa"] = vp
     out["comentarios_usuario"] = p.get("comentarios_usuario") or []
@@ -334,12 +342,45 @@ def dashboard(esp, reg: list[dict]):
 
 
 # ------------------------------------------------------------------ punto de entrada
+_PUBLICADAS: set = set()
+
+
+def publicacion(esp) -> dict:
+    """Rampa, tope, pausa y últimas publicaciones reales (para las motos del panel)."""
+    import despacho
+    raiz = esp.datos.parent
+    try:
+        pl = despacho.plan(raiz, hoy(), esp.config, esp.registro_p)
+    except SystemExit as e:
+        pl = {"pausada": despacho.pausada(raiz), "escalones": [], "escalon_actual": None, "tope_hoy": None,
+              "publicadas_hoy": None, "en_espera_tope": [], "bloqueadas": {"?": str(e)}}
+    pubs, _ = cargar_publicadas(esp)
+    info = {r["slug"]: r for r in esp.registro()}
+    recientes = [{"slug": f["slug"], "url": f["url"], "fecha": f["fecha_publicacion"],
+                  "titulo": (info.get(f["slug"]) or {}).get("titulo") or f["slug"],
+                  "categoria": (info.get(f["slug"]) or {}).get("categoria")} for f in pubs[-50:]]
+    por_dia = {}
+    for f in pubs:
+        por_dia[f["fecha_publicacion"]] = por_dia.get(f["fecha_publicacion"], 0) + 1
+    record = max(por_dia.items(), key=lambda kv: (kv[1], kv[0]), default=(None, 0))
+    return {"total": len(pubs), "por_dia": [{"fecha": k, "publicadas": por_dia[k]} for k in sorted(por_dia)],
+            "record_dia": {"fecha": record[0], "publicadas": record[1]},
+            "pausada": pl["pausada"], "escalones": pl["escalones"], "escalon_actual": pl["escalon_actual"],
+            "tope_hoy": pl["tope_hoy"], "publicadas_hoy": pl["publicadas_hoy"],
+            "en_espera_tope": len(pl["en_espera_tope"]), "bloqueadas": len(pl["bloqueadas"]), "recientes": recientes}
+
+
 def completar(esp, est: dict) -> dict:
     """Rellena en `est` todo lo que el panel lee (se llama justo antes de escribir estado.json / estado.js)."""
+    global _PUBLICADAS
     reg = esp.registro()
     piezas = esp.piezas_visibles()
+    _PUBLICADAS = {f["slug"] for f in cargar_publicadas(esp)[0]}
     est["piezas"] = [pieza_panel(esp, p) for p in piezas]
-    est["esperando_ok"] = [p["id"] for p in piezas if p.get("estado") == "aprobada"]
+    # Solo las ÁMBAR esperan tu OK (las verdes salen solas; las rojas no admiten decisión)
+    est["esperando_ok"] = [p["id"] for p in piezas if p.get("estado") == "aprobada"
+                           and (p.get("semaforo") == "ambar" or esp.config.get("aprobacion") == "manual")]
+    est["publicacion"] = publicacion(esp)
     est["ia"] = esp.ia_conteo()
     est["cola"], est["siguiente_tanda"] = cola_y_tanda(esp, reg)
     est["dashboard"], derivados = dashboard(esp, reg)
