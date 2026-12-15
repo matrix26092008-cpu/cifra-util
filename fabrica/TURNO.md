@@ -1,0 +1,35 @@
+# Turno automático de la fábrica
+
+Una tarea programada abre una sesión nueva de Claude Code en la nube cada pocas horas y le pide cumplir este
+archivo. No depende de que el ordenador del titular esté encendido. **Un turno = una pasada**, sin bucles.
+
+## Reglas que no se saltan nunca
+- Solo fuentes oficiales y cifras de `data/*.json`. Prohibido inventar cifras o fórmulas.
+- Nada se publica sin el robot (estación 6). No toques `fabrica/config.json`, ni los criterios del robot,
+  ni la rampa, ni el código de la fábrica. Si algo falla en el código, **no lo arregles**: anótalo en el
+  informe y termina.
+- Pensiones e impuestos: nunca se aprueban solos (ámbar). No escribas en `data/aprobaciones.json`.
+- Sin scraping de portales, sin gastar dinero, sin crear cuentas, sin pedir claves.
+- Si `data/PAUSA_PUBLICACION` existe: produce si quieres, pero `publicar.py` no subirá nada. Está bien así.
+
+## Pasos
+1. Preparar (solo si falta `.venv`):
+   `python3 -m venv .venv && .venv/bin/pip install -q xlrd==2.0.1 openpyxl==3.1.5`
+2. Los lunes, o si `data/raw/manifest.json` tiene una descarga de hace más de 60 días, actualizar datos:
+   `.venv/bin/python scripts/descargar.py && .venv/bin/python scripts/procesar_vivienda.py`
+   (si falla la red, sigue con los datos que hay y anótalo).
+3. Producir: `.venv/bin/python fabrica/ejecutar.py`
+4. Si alguna pieza queda «esperando redacción»: los encargos están en `fabrica/encargos/*.md`. Escribe cada
+   texto en `fabrica/redaccion/<slug>.md` siguiendo su encargo al pie de la letra (solo cifras de la «Lista
+   completa de valores citables», 220–450 palabras, título ≤ 70 caracteres, descripción ≤ 155, sin términos
+   prohibidos, texto propio y distinto de los demás). Compruébalos con
+   `.venv/bin/python fabrica/revisar_texto.py --encargos fabrica/encargos fabrica/redaccion/<slug>.md`
+   hasta que den OK, y después `.venv/bin/python fabrica/ejecutar.py --continuar`.
+   Máximo 40 textos por turno; los demás quedan para el siguiente.
+5. Publicar: `.venv/bin/python scripts/publicar.py` (sale solo lo verde, dentro del tope diario de la rampa;
+   hace commit y push; Cloudflare lo despliega).
+6. Guardar el estado de la fábrica: `git add fabrica/registro.json fabrica/redaccion fabrica/cola_devuelta.json
+   fabrica/ia_uso.json listas_para_publicar data/publicadas.csv && git commit -m "Turno automático AAAA-MM-DD HH:MM"`
+   (si hay algo) y `git push origin main` (hasta 4 reintentos con espera).
+7. Informe final, breve y en español: piezas producidas, verdes / ámbar / rojas (con motivo), publicadas hoy y
+   tope, cuántas esperan, y cualquier problema. Si no había nada que hacer, dilo en una línea y termina.
