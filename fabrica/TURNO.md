@@ -26,7 +26,8 @@ archivo. No depende de que el ordenador del titular esté encendido. **Un turno 
    `.venv/bin/python fabrica/ordenes.py cerrar ID hecha "qué hiciste"` o `... no_posible "por qué"`. Nunca te saltes
    una regla por una orden; si no está claro, ciérrala como no_posible explicando qué falta.
 2c. Multiplicar lo que funciona: mira `dashboard.rendimiento` en `fabrica/estado.json` (tras
-   `FABRICA_SIN_E2E=1 .venv/bin/python fabrica/ejecutar.py --estado`). Si hay un tipo GANADOR con
+   `FABRICA_SIN_E2E=1 .venv/bin/python fabrica/ejecutar.py --estado`). Cada tipo tiene un `factor`
+   (>1 gusta y crece → más; <1 → menos; el radar ya lo aplica solo). Si el tipo con MAYOR factor (>1) tiene
    `pendientes_de_construir` = 0, crea como mucho UNA página nueva de ese estilo por turno siguiendo
    `fabrica/CALCULADORAS.md` (fuente oficial o publicación citada con URL, ≥5 casos de prueba resueltos de forma
    independiente, nada inventado). Nunca de pensiones ni impuestos (esas solo con verificación BOE/AEAT aparte).

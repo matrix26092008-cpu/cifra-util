@@ -293,7 +293,7 @@ def serie_webs(publicadas: list[dict], h: dt.date) -> list[dict]:
     return out
 
 
-def rendimiento_tipos(temas, publicadas, paginas, reg):
+def rendimiento_tipos(temas, publicadas, paginas, reg, serie=None):
     """Rendimiento por tipo de página (lib/rendimiento.py): mismo cálculo que usa el radar para priorizar."""
     import rendimiento
     from catalogo import asignar_tema
@@ -316,7 +316,8 @@ def rendimiento_tipos(temas, publicadas, paginas, reg):
                     d[k] += int(v) if v.isdigit() else 0
     except FileNotFoundError:
         pass
-    return rendimiento.calcular(temas, {p["slug"] for p in publicadas}, vis, dem, {r["slug"] for r in reg if r.get("slug")})
+    return rendimiento.calcular(temas, {p["slug"] for p in publicadas}, vis, dem, {r["slug"] for r in reg if r.get("slug")},
+                                serie_por_slug=serie, hoy=hoy())
 
 
 def dashboard(esp, reg: list[dict]):
@@ -355,7 +356,7 @@ def dashboard(esp, reg: list[dict]):
         if c in por_cat:
             por_cat[c]["publicadas"] += 1
 
-    serie, paginas = {}, {}
+    serie, paginas, serie_slug = {}, {}, {}
     total = v30 = 0
     ini30 = h - dt.timedelta(days=29)  # «30 días» = los últimos 30 días naturales incluyendo hoy
     for f in visitas:
@@ -365,6 +366,9 @@ def dashboard(esp, reg: list[dict]):
             v30 += n
         serie[f["fecha"]] = serie.get(f["fecha"], 0) + n
         clave, slug, url = resolver(f["url_o_slug"])
+        if slug:
+            serie_slug.setdefault(slug, {})
+            serie_slug[slug][f["fecha"]] = serie_slug[slug].get(f["fecha"], 0) + n
         e = paginas.setdefault(clave, {"slug": slug or "", "visitas": 0, "url": ""})
         e["visitas"] += n
         e["url"] = url_de.get(slug) or e["url"] or url or ""
@@ -390,7 +394,7 @@ def dashboard(esp, reg: list[dict]):
         # Webs en la web por día (data/publicadas.csv): nuevas ese día y total acumulado al acabar el día
         "serie_webs": serie_webs(publicadas, h),
         "top_paginas": top_paginas,
-        "rendimiento": rendimiento_tipos(temas, publicadas, paginas, reg),
+        "rendimiento": rendimiento_tipos(temas, publicadas, paginas, reg, serie_slug),
         "fuente_visitas": FUENTE_VISITAS,
         "actualizado": ahora(),
     }
