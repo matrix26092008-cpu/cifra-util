@@ -367,6 +367,8 @@ def relacionadas(fabrica: list[dict]) -> dict[str, list[tuple[str, str]]]:
     por_slug = {f["slug"]: f for f in fabrica}
     t_por_slug = {t["slug"]: t for t in temas.values() if t["slug"] in por_slug}
     prov_pag = {t["zona"]: t["slug"] for t in t_por_slug.values() if t["tipo"] == "vivienda_provincia"}
+    zonas = {z["id"]: z for z in cargar_json(DATA / "territorio.json")["zonas"]}
+    ccaa_pag = {t["zona"]: t["slug"] for t in t_por_slug.values() if t["tipo"] == "vivienda_ccaa"}
     munis = {}
     for t in t_por_slug.values():
         if t["tipo"] == "vivienda_municipio":
@@ -376,7 +378,15 @@ def relacionadas(fabrica: list[dict]) -> dict[str, list[tuple[str, str]]]:
     out = {}
     for slug, t in t_por_slug.items():
         rel = []
+        if t["tipo"] == "vivienda_ccaa":  # sus provincias, y después otras comunidades
+            rel = [prov_pag[f"P{c}"] for c in zonas[t["zona"]].get("provincias", []) if f"P{c}" in prov_pag][:5]
+            rel += [s for s in sorted(ccaa_pag.values()) if s != slug and s not in rel][:3 - len(rel)]
+            out[slug] = [(s, por_slug[s]["titulo"]) for s in rel[:5]]
+            continue
         prov = t.get("provincia") if t["tipo"] == "vivienda_municipio" else t["zona"]
+        ca = zonas.get(prov, {}).get("ccaa")
+        if t["tipo"] == "vivienda_provincia" and ca in ccaa_pag:
+            rel.append(ccaa_pag[ca])
         if t["tipo"] == "vivienda_municipio" and prov in prov_pag:
             rel.append(prov_pag[prov])
         rel += [m["slug"] for m in munis.get(prov, []) if m["slug"] != slug][:5 - len(rel)]
@@ -400,6 +410,8 @@ def nombres_cortos(fabrica: list[dict]) -> dict[str, str]:
             out[t["slug"]] = f"Precio de la vivienda en {nps(t['nombre_zona'])}"
         elif t["tipo"] == "vivienda_provincia":
             out[t["slug"]] = f"Vivienda y suelo en la provincia de {nps(t['nombre_zona'])}"
+        elif t["tipo"] == "vivienda_ccaa":
+            out[t["slug"]] = f"Precio de la vivienda en {t['nombre_zona']} (comunidad)"
     return out
 
 
@@ -408,10 +420,13 @@ def construir_indice_vivienda(fabrica: list[dict]):
     temas, nps = _cat()
     zonas = {z["id"]: z for z in cargar_json(DATA / "territorio.json")["zonas"]}
     por_slug = {t["slug"]: t for t in temas.values()}
-    grupos = {}
+    grupos, comunidades = {}, []
     for f in fabrica:
         t = por_slug.get(f["slug"])
         if not t or f.get("categoria") != "vivienda":
+            continue
+        if t["tipo"] == "vivienda_ccaa":
+            comunidades.append(t)
             continue
         prov = t.get("provincia") if t["tipo"] == "vivienda_municipio" else t["zona"]
         grupos.setdefault(prov, []).append(t)
@@ -423,7 +438,12 @@ def construir_indice_vivienda(fabrica: list[dict]):
                         else html.escape(nps(t["nombre_zona"]))) + "</a></li>" for t in ts)
         secciones.append(f'<section class="seccion"><h2>{html.escape(nps(zonas[prov]["nombre"]))}</h2>'
                          f'<div class="tarjeta"><ul class="lista-analisis">{li}</ul></div></section>')
-    n = sum(len(v) for v in grupos.values())
+    if comunidades:
+        li = "".join(f'<li><a href="{t["slug"]}/index.html">{html.escape(t["nombre_zona"])}</a></li>'
+                     for t in sorted(comunidades, key=lambda t: nps(t["nombre_zona"])))
+        secciones.insert(0, '<section class="seccion"><h2>Comunidades autónomas</h2>'
+                            f'<div class="tarjeta"><ul class="lista-analisis">{li}</ul></div></section>')
+    n = sum(len(v) for v in grupos.values()) + len(comunidades)
     contenido = ('<div class="cabeza-pagina"><div class="migas"><a href="../index.html">Inicio</a> › Vivienda</div>'
                  f'<h1>Precio de la vivienda por municipio y provincia</h1><p class="entradilla">{n} páginas con el valor '
                  'tasado de la vivienda y el precio del suelo urbano, con datos oficiales del Ministerio de Vivienda y Agenda '

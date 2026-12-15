@@ -24,6 +24,12 @@ def rasgos_vivienda(f):
     nom = f["nombre"]
     if f.get("posicion_provincias", {}).get("valor"):
         r.append(f"{nom} ocupa el puesto {f['posicion_provincias']['valor']} de {f['posicion_provincias']['de']} provincias por valor tasado.")
+    if f.get("posicion_ccaa", {}).get("valor"):
+        r.append(f"{nom} ocupa el puesto {f['posicion_ccaa']['valor']} de {f['posicion_ccaa']['de']} comunidades y ciudades autónomas por valor tasado.")
+    lp = [x for x in (f.get("provincias_ccaa") or {}).get("lista", []) if x["valor"] is not None]
+    if len(lp) >= 2:
+        r.append(f"Su provincia con mayor valor tasado es {lp[0]['nombre']} ({fmt_num(lp[0]['valor'], 1)} €/m²) y la de menor, "
+                 f"{lp[-1]['nombre']} ({fmt_num(lp[-1]['valor'], 1)} €/m²).")
     if f.get("posicion_municipios", {}).get("valor"):
         r.append(f"{nom} ocupa el puesto {f['posicion_municipios']['valor']} de {f['posicion_municipios']['de']} municipios de más de 25.000 habitantes con dato.")
     if f.get("posicion_en_provincia", {}).get("de", 0) > 1:
@@ -69,7 +75,9 @@ def main():
                         "dato_unico": rasgos,
                         "periodo": f["periodo"],
                         "angulo": "Explicar con cifras oficiales cómo está el valor por m² en la zona frente a España"
-                                  + (" y su provincia" if t["tipo"] == "vivienda_municipio" else "") + ", cómo ha evolucionado y qué indica el suelo urbano.",
+                                  + (" y su provincia" if t["tipo"] == "vivienda_municipio" else "")
+                                  + (" y cómo se reparte entre sus provincias" if t["tipo"] == "vivienda_ccaa" else "")
+                                  + ", cómo ha evolucionado y qué indica el suelo urbano.",
                     }
                     escribir_json(d / p["id"] / "brief.json", brief)
                     p["titulo"] = brief["titulo_provisional"]

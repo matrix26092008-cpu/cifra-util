@@ -142,6 +142,26 @@ def ficha_zona(zona: str) -> dict:
         ficha["valor_provincia"] = {"periodo": p, "valor": valor(D["vt"]["total"][id_vt(prov)], p)}
         ficha["diferencia_provincia_pct"] = {"periodo": p, "valor": None if actual is None or ficha["valor_provincia"]["valor"] is None
                                              else round((actual / ficha["valor_provincia"]["valor"] - 1) * 100, 1)}
+    elif zona.startswith("CA"):
+        # Comunidad autónoma con varias provincias: posición entre comunidades y sus provincias una a una
+        ficha["es_ccaa"] = True
+        ficha["nombre_provincia"] = None
+        vals_ca = {z: valor(D["vt"]["total"].get(z), p) for z, zz in D["zonas"].items() if zz["tipo"] == "ccaa"}
+        rk_ca = ranking(vals_ca)
+        ficha["posicion_ccaa"] = {"periodo": p, "valor": rk_ca.get(zona), "de": len(rk_ca)}
+        provs = []
+        for c in D["zonas"][zona]["provincias"]:
+            pz = f"P{c}"
+            sp = D["vt"]["total"].get(id_vt(pz), {})
+            provs.append({"zona": pz, "nombre": D["zonas"][pz]["nombre"], "valor": valor(sp, p), "var_anual": var(sp, p, 4),
+                          "posicion_provincias": rk_prov.get(id_vt(pz))})
+        ficha["provincias_ccaa"] = {"periodo": p, "de_provincias": len(rk_prov),
+                                    "lista": sorted(provs, key=lambda x: -(x["valor"] or 0))}
+        cods = set(D["zonas"][zona]["provincias"])
+        ficha["municipios_con_dato"] = {"periodo": p, "valor": sum(1 for c, v in vals_muni.items() if c[:2] in cods and v is not None)}
+        for k in ("hasta5", "mas5"):
+            ficha[f"valor_{k}"] = {"periodo": p, "valor": valor(D["vt"][k].get(zona), p)}
+        ficha["fuente_vt_antiguedad"] = [D["vt_fuente"]["hasta5"], D["vt_fuente"]["mas5"]]
     else:
         ficha["posicion_provincias"] = {"periodo": p, "valor": rk_prov.get(id_vt(zona)), "de": len(rk_prov)}
         ficha["municipios_con_dato"] = {"periodo": p, "valor": len(vals_muni_prov)}
@@ -196,4 +216,7 @@ def cifras_citables(ficha: dict) -> list[float]:
             out.append(abs(v))
     if ficha.get("poblacion"):
         out.append(float(ficha["poblacion"]["periodo"][:4]))
+    for pr in (ficha.get("provincias_ccaa") or {}).get("lista", []):
+        if pr.get("var_anual") is not None:
+            out.append(abs(pr["var_anual"]))
     return out

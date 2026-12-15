@@ -197,7 +197,7 @@ def main():
         esp.log("e7", "info", f"{ya_aplicadas} decisiones ya aplicadas antes: se ignoran")
     esperando = [p for ps in por_lote.values() for p in ps if p["estado"] == "aprobada"]
     if esperando:
-        esp.log("e7", "info", f"{len(esperando)} páginas en ámbar esperan tu decisión: abre fabrica/index.html")
+        esp.log("e7", "info", f"{len(esperando)} páginas esperan tu OK (fabrica/aprobar.py lista)")
     esp.estacion("e7", "ok", n_empaq)
     return 0
 

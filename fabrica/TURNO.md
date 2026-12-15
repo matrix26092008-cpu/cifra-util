@@ -8,7 +8,9 @@ archivo. No depende de que el ordenador del titular esté encendido. **Un turno 
 - Nada se publica sin el robot (estación 6). No toques `fabrica/config.json`, ni los criterios del robot,
   ni la rampa, ni el código de la fábrica. Si algo falla en el código, **no lo arregles**: anótalo en el
   informe y termina.
-- Pensiones e impuestos: nunca se aprueban solos (ámbar). No escribas en `data/aprobaciones.json`.
+- **Ninguna página se publica sin el OK del titular** («aprobacion»: «manual»). No escribas en
+  `data/aprobaciones.json` ni uses `fabrica/aprobar.py`: eso solo lo hace el titular (o Claude cuando él lo pide
+  en el chat). Tu trabajo es producir todas las páginas que puedas y dejarlas listas para su revisión.
 - Sin scraping de portales, sin gastar dinero, sin crear cuentas, sin pedir claves.
 - Si `data/PAUSA_PUBLICACION` existe: produce si quieres, pero `publicar.py` no subirá nada. Está bien así.
 
@@ -26,10 +28,10 @@ archivo. No depende de que el ordenador del titular esté encendido. **Un turno 
    `.venv/bin/python fabrica/revisar_texto.py --encargos fabrica/encargos fabrica/redaccion/<slug>.md`
    hasta que den OK, y después `.venv/bin/python fabrica/ejecutar.py --continuar`.
    Máximo 40 textos por turno; los demás quedan para el siguiente.
-5. Publicar: `.venv/bin/python scripts/publicar.py` (sale solo lo verde, dentro del tope diario de la rampa;
-   hace commit y push; Cloudflare lo despliega).
+5. Publicar: `.venv/bin/python scripts/publicar.py` (sale solo lo que el titular ya aprobó; hace commit y push;
+   Cloudflare lo despliega). Si no hay nada aprobado, no sale nada nuevo: es lo normal.
 6. Guardar el estado de la fábrica: `git add fabrica/registro.json fabrica/redaccion fabrica/cola_devuelta.json
-   fabrica/ia_uso.json listas_para_publicar data/publicadas.csv && git commit -m "Turno automático AAAA-MM-DD HH:MM"`
+   fabrica/ia_uso.json fabrica/trabajo listas_para_publicar data/publicadas.csv && git commit -m "Turno automático AAAA-MM-DD HH:MM"`
    (si hay algo) y `git push origin main` (hasta 4 reintentos con espera).
-7. Informe final, breve y en español: piezas producidas, verdes / ámbar / rojas (con motivo), publicadas hoy y
-   tope, cuántas esperan, y cualquier problema. Si no había nada que hacer, dilo en una línea y termina.
+7. Informe final, breve y en español: piezas producidas, verdes / ámbar / rojas (con motivo), publicadas hoy,
+   cuántas esperan el OK del titular, y cualquier problema. Si no había nada que hacer, dilo en una línea y termina.

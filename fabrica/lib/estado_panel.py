@@ -142,6 +142,8 @@ def titulo_tema(t: dict) -> str:
         return f"Precio de la vivienda en {t['nombre_zona']}"
     if t.get("tipo") == "vivienda_provincia":
         return f"Precio de la vivienda y del suelo en la provincia de {t['nombre_zona']}"
+    if t.get("tipo") == "vivienda_ccaa":
+        return f"Precio de la vivienda en la comunidad: {t['nombre_zona']}"
     return t.get("nombre_zona") or t["id"]
 
 

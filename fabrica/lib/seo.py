@@ -37,8 +37,8 @@ def titulo_seo(ficha: dict, s: dict) -> str:
     v = _num(ficha["valor_tasado"]["valor"])
     p = ficha["periodo"]
     y, t = p[:4], f"{p[-1]}.º trim. {p[:4]}"
-    zona = n if ficha.get("es_municipio") else f"provincia de {n}"
-    zona_c = n if ficha.get("es_municipio") else f"provincia {n}"
+    zona = n if (ficha.get("es_municipio") or ficha.get("es_ccaa")) else f"provincia de {n}"
+    zona_c = n if (ficha.get("es_municipio") or ficha.get("es_ccaa")) else f"provincia {n}"
     base = [f"Precio de la vivienda en {zona} ({t}): {v} €/m²",
             f"Precio de la vivienda en {zona}: {v} €/m² en {y}",
             f"Precio vivienda {zona}: {v} €/m² ({t})",
@@ -56,7 +56,7 @@ def _sube(x: float, que: str) -> str:
 
 def descripcion_seo(ficha: dict, s: dict) -> str:
     n = nombre_visible(ficha)
-    zona = n if ficha.get("es_municipio") else f"la provincia de {n}"
+    zona = n if (ficha.get("es_municipio") or ficha.get("es_ccaa")) else f"la provincia de {n}"
     v = _num(ficha["valor_tasado"]["valor"], 1)
     p = ficha["periodo"]
     tl = f"{p[-1]}.º trimestre de {p[:4]}"

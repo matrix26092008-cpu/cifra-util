@@ -1,6 +1,6 @@
 """Catálogo de temas que la fábrica puede producir.
 
-- Vivienda: uno por provincia y uno por municipio con dato propio (>25.000 hab.), generados
+- Vivienda: uno por comunidad autónoma con varias provincias, uno por provincia y uno por municipio con dato propio (>25.000 hab.), generados
   automáticamente desde data/territorio.json (códigos INE).
 - Pensiones e impuestos: temas declarados a mano en fabrica/temas_manuales.json. Cada uno exige
   una fórmula verificada contra BOE/AEAT (fabrica/formulas_verificadas.json) y sus datos oficiales.
@@ -14,6 +14,8 @@ from fabrica_comun import FABRICA, RAIZ, leer_json, normaliza
 PALABRAS_VIVIENDA = {"precio", "precios", "vivienda", "viviendas", "piso", "pisos", "casa", "casas", "m2", "metro",
                      "metros", "suelo", "solar", "solares", "terreno", "terrenos", "parcela", "tasacion", "tasado",
                      "valor", "inmobiliario", "comprar", "venta"}
+# Nombres con los que se buscan algunas comunidades (además del oficial del INE)
+ALIAS_CCAA = {"CA10": ["Comunidad Valenciana"], "CA16": ["Euskadi"], "CA09": ["Catalunya"]}
 ARTICULOS = r"^(el|la|los|las|l|es|sa|a|o|os|as|els|les) "
 
 
@@ -64,6 +66,16 @@ def catalogo() -> dict[str, dict]:
             "nombre_zona": nombre, "slug": f"precio-vivienda-suelo-provincia-{slug(nombre_para_slug(nombre))}",
             "terminos_zona": sorted(variantes_zona(nombre)),
         }
+    for z in te["zonas"]:
+        # Comunidades con varias provincias (las uniprovinciales ya tienen su página de provincia con el mismo dato)
+        if z["tipo"] != "ccaa" or len(z.get("provincias", [])) < 2:
+            continue
+        temas[f"viv-{z['id']}"] = {
+            "id": f"viv-{z['id']}", "categoria": "vivienda", "tipo": "vivienda_ccaa", "zona": z["id"],
+            "nombre_zona": z["nombre"],
+            "slug": "precio-vivienda-comunidad-" + slug(z["nombre"]).replace("comunitat-valenciana", "valenciana"),
+            "terminos_zona": sorted(set().union(*(variantes_zona(n) for n in [z["nombre"]] + ALIAS_CCAA.get(z["id"], [])))),
+        }
     from collections import Counter
     repetidos = Counter(slug(nombre_para_slug(m["nombre"])) for m in te["tablas"]["poblacion"]["municipios"])
     for m in te["tablas"]["poblacion"]["municipios"]:
@@ -102,9 +114,11 @@ def asignar_tema(consulta: str, temas: dict[str, dict]) -> str | None:
             continue
         for v in t["terminos_zona"]:
             if f" {v} " in c:
-                # Municipio si empata, salvo que la consulta diga «provincia»
-                prefiere_muni = "provincia" not in palabras
+                # Municipio si empata, salvo que la consulta diga «provincia» (o «comunidad»)
+                prefiere_muni = "provincia" not in palabras and "comunidad" not in palabras
                 l = len(v) + (0.5 if (t["tipo"] == "vivienda_municipio") == prefiere_muni else 0)
+                if t["tipo"] == "vivienda_ccaa":
+                    l += 0.25 if "comunidad" in palabras else -0.25
                 if l > largo:
                     mejor, largo = t["id"], l
     return mejor

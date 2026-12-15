@@ -24,7 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
 import vivienda as V  # noqa: E402
-from catalogo import catalogo  # noqa: E402
+from catalogo import catalogo, nombre_para_slug  # noqa: E402
 import seo  # noqa: E402
 from fabrica_comun import FABRICA, activas, arrancar, escribir_json, fmt_num, leer_json  # noqa: E402
 
@@ -89,6 +89,13 @@ def escribir_encargo(esp, pieza, brief, ficha, cifras, motivo, comentarios=()):
         ("Variación desde " + f["var_10_anos"]["desde"] + " (%)", f["var_10_anos"]["valor"], 1),
         ("Variación interanual de España (%)", f["espana_var_anual"]["valor"], 1),
     ]
+    if f.get("posicion_ccaa"):
+        claves.append((f"Puesto entre {f['posicion_ccaa']['de']} comunidades y ciudades autónomas", f["posicion_ccaa"]["valor"], 0))
+        claves.append(("Municipios de más de 25.000 habitantes con dato en la comunidad", f["municipios_con_dato"]["valor"], 0))
+        for pr in f["provincias_ccaa"]["lista"]:
+            claves.append((f"Provincia de {pr['nombre']}: valor tasado (€/m²)", pr["valor"], 1))
+            claves.append((f"Provincia de {pr['nombre']}: variación interanual (%)", pr["var_anual"], 1))
+            claves.append((f"Provincia de {pr['nombre']}: puesto entre {f['provincias_ccaa']['de_provincias']} provincias", pr["posicion_provincias"], 0))
     if f.get("valor_provincia"):
         claves += [("Valor de su provincia (€/m²)", f["valor_provincia"]["valor"], 1),
                    ("Diferencia con su provincia (%)", f["diferencia_provincia_pct"]["valor"], 1),
@@ -103,7 +110,8 @@ def escribir_encargo(esp, pieza, brief, ficha, cifras, motivo, comentarios=()):
             nz = "Ceuta y Melilla" if s["zona"] == "CEML" else V.cargar()["zonas"][s["zona"]]["nombre"]
             claves.append((f"Suelo urbano ({s['nombre_tramo'].lower()}) en {nz} (€/m², {s['periodo']})", s["valor"], 2))
             claves.append((f"Variación interanual de ese suelo (%)", s["var_anual"], 1))
-    claves.append(("Compraventas de suelo en el trimestre (provincia)", f["transacciones_suelo"]["valor"], 0))
+    claves.append((f"Compraventas de suelo en el trimestre ({'comunidad' if f.get('es_ccaa') else 'provincia'})",
+                   f["transacciones_suelo"]["valor"], 0))
     tabla = "\n".join(f"- {k}: {'sin dato' if v is None else fmt_num(v, d)}" for k, v, d in claves)
     bloque_user = ""
     if comentarios:
@@ -246,6 +254,8 @@ def construir_vivienda(tema, ficha, meta, cuerpo_md):
     tarjetas = []
     lin = [f"{pct(f['var_anual']['valor'])} en un año · {pct(f['var_trimestral']['valor'])} en el último trimestre",
            f"España: {euros(f['espana']['valor'], 1)} €/m² ({pct(f['diferencia_espana_pct']['valor'])} de diferencia)"]
+    if f.get("posicion_ccaa"):
+        lin.append(f"Puesto {f['posicion_ccaa']['valor']} de {f['posicion_ccaa']['de']} comunidades y ciudades autónomas")
     if f.get("posicion_provincias"):
         lin.append(f"Puesto {f['posicion_provincias']['valor']} de {f['posicion_provincias']['de']} provincias")
     if f.get("posicion_municipios"):
@@ -257,8 +267,10 @@ def construir_vivienda(tema, ficha, meta, cuerpo_md):
     s = f.get("suelo_tramo") or f.get("suelo_total")
     clave = "fuente_suelo_tramo" if f.get("suelo_tramo") else "fuente_suelo_total"
     if s:
-        lin_s = [f"{pct(s['var_anual'])} en un año · {html.escape(s['nombre_tramo'])} de la provincia de {html.escape(f['nombre_provincia'])}",
-                 f"{euros(f['transacciones_suelo']['valor'])} compraventas de suelo en la provincia en el trimestre"]
+        ambito = (f"de la comunidad ({html.escape(f['nombre'])})" if f.get("es_ccaa")
+                  else f"de la provincia de {html.escape(f['nombre_provincia'])}")
+        lin_s = [f"{pct(s['var_anual'])} en un año · {html.escape(s['nombre_tramo'])} {ambito}",
+                 f"{euros(f['transacciones_suelo']['valor'])} compraventas de suelo en {'la comunidad' if f.get('es_ccaa') else 'la provincia'} en el trimestre"]
         if s["periodo"] != s["ultimo_publicado"]:
             lin_s.append(f"<span class='chip alerta'>Sin dato en {periodo_txt(s['ultimo_publicado'])}: último disponible</span>")
         tarjetas.append(tarjeta("Precio medio del suelo urbano · terreno sin edificar", euros(s["valor"], 2), "€/m² de terreno", lin_s,
@@ -284,6 +296,17 @@ def construir_vivienda(tema, ficha, meta, cuerpo_md):
             orgs.append(fu["organismo"])
     nota = (f"Estimación calculada con datos oficiales de {html.escape(' y '.join(orgs))}, vigentes a "
             f"{fecha_es(f['fuente_vt']['ultima_actualizacion_fuente'])} ({periodo_txt(p)}). Tu caso concreto puede variar.")
+    extra = ""
+    if f.get("provincias_ccaa"):
+        filas = "".join(
+            f'<tr><td>{html.escape(nombre_para_slug(pr["nombre"]))}</td><td class="n">{euros(pr["valor"], 1)}</td>'
+            f'<td class="n">{pct(pr["var_anual"])}</td><td class="n">{pr["posicion_provincias"] or "—"}</td></tr>'
+            for pr in f["provincias_ccaa"]["lista"])
+        extra = (f'<section class="seccion" aria-labelledby="t-provs">\n  <h2 id="t-provs">Sus provincias, una a una '
+                 f'<span class="sub">{periodo_txt(p)}</span></h2>\n  <div class="tarjeta"><div class="tabla-scroll"><table>'
+                 f"<thead><tr><th>Provincia</th><th class='n'>€/m²</th><th class='n'>En un año</th>"
+                 f"<th class='n'>Puesto de {f['provincias_ccaa']['de_provincias']}</th></tr></thead><tbody>{filas}</tbody></table></div>"
+                 f'<p class="dato-meta">{cita_fuente(f["fuente_vt"], p)}</p></div>\n</section>\n')
     zona_q = f"zona={f['provincia']}" + (f"&amp;muni={f['zona'][1:]}" if f["es_municipio"] else "") + "&amp;comp=ES"
     contenido = (FABRICA / "plantillas" / "vivienda_zona.html").read_text(encoding="utf-8")
     rep = {
@@ -292,7 +315,7 @@ def construir_vivienda(tema, ficha, meta, cuerpo_md):
         "{{TARJETAS}}": "\n".join(tarjetas), "{{GRAFICO}}": grafico_svg(f["serie"], f["serie_espana"], f["nombre"]),
         "{{TABLA}}": tabla_html(f["serie"], f["serie_espana"]), "{{TEXTO}}": md_a_html(cuerpo_md),
         "{{ENLACE_COMPARADOR}}": "../comparador-precio-m2/index.html#" + zona_q, "{{FUENTES}}": "\n".join(fuentes),
-        "{{NOTA_METODO}}": nota, "{{RAIZ}}": "../../",
+        "{{NOTA_METODO}}": nota, "{{EXTRA}}": extra, "{{RAIZ}}": "../../",
     }
     for k, v in rep.items():
         contenido = contenido.replace(k, v)

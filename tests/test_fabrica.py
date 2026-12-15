@@ -242,12 +242,19 @@ class Despacho(unittest.TestCase):
         (self.tmp / "listas_para_publicar" / "p00" / "index.html").write_text("<p>otra</p>", encoding="utf-8")
         self.assertIn("p00", self.plan()["bloqueadas"])
 
-    def test_sin_publicacion_automatica_no_sale_nada_nuevo(self):
+    def test_sin_publicacion_automatica_solo_sale_lo_que_apruebas_tu(self):
         self.cfg["publicacion"]["publicacion_automatica"] = False
         self.publicar(["p00"], "2026-12-14")
         pl = self.plan()
         self.assertEqual(pl["nuevas_hoy"], [])
         self.assertEqual([f["slug"] for f in pl["incluir"]], ["p00"])
+        self.pagina("con-tu-ok", "verde", por="titular", decision_por="titular")
+        self.assertEqual(self.plan()["nuevas_hoy"], ["con-tu-ok"])
+
+    def test_sin_escalones_no_hay_tope(self):
+        self.cfg["publicacion"]["escalones"] = []
+        pl = self.plan()
+        self.assertEqual((len(pl["nuevas_hoy"]), pl["en_espera_tope"]), (30, []))
 
     def test_pausa(self):
         self.publicar(["p00"], "2026-12-14")

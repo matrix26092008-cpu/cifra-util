@@ -90,6 +90,10 @@ def main():
             if t.get("tipo") == "vivienda_municipio" and t.get("poblacion"):
                 por_tema[t["id"]] = {"tema": t["id"], "categoria": "vivienda", "puntuacion": float(t["poblacion"]),
                                      "consultas": [], "criterio": criterio}
+            elif t.get("tipo") == "vivienda_ccaa":
+                # Comunidades: por delante de las provincias (resumen de varias provincias)
+                por_tema[t["id"]] = {"tema": t["id"], "categoria": "vivienda", "puntuacion": 2.0,
+                                     "consultas": [], "criterio": criterio}
             elif t.get("tipo") == "vivienda_provincia":
                 # Las provincias van detrás de los municipios (sin población propia en el catálogo)
                 por_tema[t["id"]] = {"tema": t["id"], "categoria": "vivienda", "puntuacion": 1.0,

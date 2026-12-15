@@ -8,9 +8,10 @@ Reglas (fabrica/config.json → «robot» y «publicacion»):
        - verde → vale (salvo categorías de «siempre_ambar», que necesitan siempre tu OK);
        - ámbar → solo con tu aprobación registrada («por»: «titular»);
        - rojo o sin veredicto → nunca.
-  2. RAMPA. Tope de hoy = min(escalón actual, max_paginas_dia). Las que no caben esperan (orden de producción).
-  3. PAUSA. Con data/PAUSA_PUBLICACION, o con «publicacion_automatica»: false, no sale ninguna página nueva
-     (las ya publicadas siguen).
+  2. RAMPA (opcional). Con «escalones», tope de hoy = min(escalón actual, max_paginas_dia); sin escalones no hay
+     tope. Las que no caben esperan (orden de producción).
+  3. PAUSA. Con data/PAUSA_PUBLICACION no sale ninguna página nueva (las ya publicadas siguen). Con
+     «publicacion_automatica»: false solo salen las que aprobaste tú («por»: «titular»).
 """
 from __future__ import annotations
 
@@ -78,7 +79,9 @@ def puerta_robot(ficha: dict, html_p: Path, registro: dict, cfg: dict) -> str | 
 def escalon(cfg: dict, pubs: dict[str, str], hoy: str) -> tuple[int, int]:
     """(índice del escalón 0.., tope de hoy)."""
     p = cfg.get("publicacion", {})
-    esc = p.get("escalones") or [5]
+    esc = p.get("escalones") or []
+    if not esc:  # sin escalones: sin tope diario de publicación
+        return 0, int(cfg.get("max_paginas_dia", 10 ** 9))
     desde = p.get("rampa_desde") or hoy
     dias = sorted({f for f in pubs.values() if desde <= f < hoy})
     i = min(len(esc) - 1, len(dias) // max(1, int(p.get("dias_por_escalon", 1))))
@@ -121,7 +124,9 @@ def plan(raiz: Path = RAIZ, hoy: str | None = None, cfg: dict | None = None, reg
             candidatas.append(ficha)
     candidatas.sort(key=lambda f: (orden.get(f.get("pieza"), 10 ** 9), f["slug"]))
     auto = bool(cfg.get("publicacion", {}).get("publicacion_automatica", False))
-    cupo = 0 if (pausa or not auto) else max(0, tope - len(hoy_ya))
+    if not auto:  # frenos o prueba de calidad: solo sale lo que aprobaste tú expresamente
+        candidatas = [f for f in candidatas if (f.get("aprobacion") or {}).get("por") == "titular"]
+    cupo = 0 if pausa else max(0, tope - len(hoy_ya))
     nuevas = candidatas[:cupo]
     return {"incluir": incluir + nuevas, "nuevas_hoy": [f["slug"] for f in nuevas],
             "en_espera_tope": [f["slug"] for f in candidatas[cupo:]], "bloqueadas": bloqueadas, "pausada": pausa,
