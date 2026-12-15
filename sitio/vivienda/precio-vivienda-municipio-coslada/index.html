@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Precio de la vivienda en Coslada (2.º trim. 2026): 3299 €/m²</title>
+<title>Precio vivienda Coslada 2026: 3299 €/m² y calculadora</title>
 <meta name="description" content="Valor tasado medio de la vivienda libre en Coslada en el 2.º trimestre de 2026: 3299,3 €/m²; un 40,1 % por encima de la media de España. Datos oficiales.">
 <link rel="canonical" href="https://cifra-util.matrix26092008.workers.dev/vivienda/precio-vivienda-municipio-coslada/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Cifra Útil">
-<meta property="og:title" content="Precio de la vivienda en Coslada (2.º trim. 2026): 3299 €/m²">
+<meta property="og:title" content="Precio vivienda Coslada 2026: 3299 €/m² y calculadora">
 <meta property="og:description" content="Valor tasado medio de la vivienda libre en Coslada en el 2.º trimestre de 2026: 3299,3 €/m²; un 40,1 % por encima de la media de España. Datos oficiales.">
 <meta property="og:url" content="https://cifra-util.matrix26092008.workers.dev/vivienda/precio-vivienda-municipio-coslada/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://cifra-util.matrix26092008.workers.dev/"}, {"@type": "ListItem", "position": 2, "name": "Vivienda", "item": "https://cifra-util.matrix26092008.workers.dev/vivienda/"}, {"@type": "ListItem", "position": 3, "name": "Coslada", "item": "https://cifra-util.matrix26092008.workers.dev/vivienda/precio-vivienda-municipio-coslada/"}]}</script>
@@ -180,6 +180,13 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
 .nota-metodo a{color:inherit}
 .relacionadas ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))}
 
+/* Calculadora de las páginas de zona */
+.calc-fila{display:flex;flex-wrap:wrap;gap:1rem}
+.calc-campo{display:flex;flex-direction:column;gap:.35rem;flex:1 1 14rem;font-size:.9rem;color:var(--texto-2)}
+.calc-campo input,.calc-campo select{font:inherit;font-size:1rem;padding:.6rem .7rem;border:1px solid var(--borde);border-radius:.5rem;background:var(--superficie);color:var(--texto)}
+.calc-res{margin:1rem 0 .2rem;font-size:1rem}
+.calc-res strong{display:block;font-size:2rem;line-height:1.15;color:var(--texto)}
+
 </style>
 </head>
 <body>
@@ -209,7 +216,7 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
 <main id="contenido" class="contenedor">
 <div class="cabeza-pagina">
   <div class="migas"><a href="../../index.html">Inicio</a> › <a href="../../vivienda/index.html">Vivienda</a> › Coslada</div>
-  <h1>Coslada se enfría un 0,8 % en el trimestre tras su récord</h1>
+  <h1>Precio de la vivienda en Coslada (2026): m² y calculadora</h1>
   <p class="entradilla">Coslada acaba de pasar por su máximo y el segundo trimestre de 2026 la deja en 3299,3 euros por metro cuadrado, una variación trimestral de -0,8 %.</p>
 </div>
 
@@ -227,6 +234,21 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
   </div>
   <p class="nota-metodo">Estimación calculada con datos oficiales de Ministerio de Vivienda y Agenda Urbana y Instituto Nacional de Estadística, vigentes a 09/10/2026 (2.º trimestre de 2026). Tu caso concreto puede variar. <a href="../../como-calculamos.html">Cómo calculamos</a></p>
 </section>
+<section class="seccion" aria-labelledby="t-calc">
+  <h2 id="t-calc">Calculadora: ¿cuánto vale una vivienda en Coslada?</h2>
+  <div class="tarjeta calc">
+    <div class="calc-fila">
+      <label class="calc-campo"><span>Superficie construida (m²)</span><input id="calc-m2" type="number" inputmode="decimal" min="1" max="100000" step="1" value="80"></label>
+      <select id="calc-ant" hidden><option value="3299.3" data-etiqueta="Cualquier antigüedad (valor medio)">Cualquier antigüedad (valor medio) · 3299,3 €/m²</option></select>
+    </div>
+    <p class="calc-res" aria-live="polite"><span class="etiqueta">Valor estimado</span> <strong id="calc-total" class="num">—</strong></p>
+    <p class="dato-meta" id="calc-expl">Superficie × valor tasado medio de Coslada (2.º trimestre de 2026). Es una estimación orientativa con la media oficial, no una tasación de tu vivienda.</p>
+  </div>
+</section>
+<script>(function(){var m=document.getElementById('calc-m2'),a=document.getElementById('calc-ant'),t=document.getElementById('calc-total');
+function f(){var x=Number(m.value),v=Number(a.value);if(!isFinite(x)||x<1||x>100000||!isFinite(v)){t.textContent='Introduce entre 1 y 100.000 m²';return;}
+t.textContent=Math.round(x*v).toLocaleString('es-ES')+' €';}m.addEventListener('input',f);a.addEventListener('change',f);f();})();</script>
+
 
 <section class="seccion" aria-labelledby="t-evo">
   <h2 id="t-evo">Evolución del valor tasado frente a España</h2>
@@ -237,7 +259,7 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
 </section>
 
 <section class="seccion" aria-labelledby="t-texto">
-  <h2 id="t-texto">Qué dicen estos datos</h2>
+  <h2 id="t-texto">Coslada se enfría un 0,8 % en el trimestre tras su récord</h2>
   <div class="tarjeta texto-redactado">
 <h3>Un leve descenso desde el techo</h3>
 <p>El primer trimestre de 2026 fijó el máximo de Coslada: 3326,2 €/m². Tres meses más tarde, el valor tasado es de <strong>3299,3 €/m² construido</strong>, un -0,8 % de variación trimestral. Es una corrección pequeña en una serie que sigue en niveles muy altos.</p>

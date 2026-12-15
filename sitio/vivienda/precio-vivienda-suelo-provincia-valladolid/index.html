@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Precio vivienda provincia de Valladolid 2026: 1658 €/m²</title>
+<title>Calculadora precio vivienda provincia Valladolid: 1658 €/m²</title>
 <meta name="description" content="Valor tasado medio de la vivienda libre en la provincia de Valladolid en el 2.º trimestre de 2026: 1658,4 €/m²; un 29,6 % por debajo de la media de España.">
 <link rel="canonical" href="https://cifra-util.matrix26092008.workers.dev/vivienda/precio-vivienda-suelo-provincia-valladolid/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Cifra Útil">
-<meta property="og:title" content="Precio vivienda provincia de Valladolid 2026: 1658 €/m²">
+<meta property="og:title" content="Calculadora precio vivienda provincia Valladolid: 1658 €/m²">
 <meta property="og:description" content="Valor tasado medio de la vivienda libre en la provincia de Valladolid en el 2.º trimestre de 2026: 1658,4 €/m²; un 29,6 % por debajo de la media de España.">
 <meta property="og:url" content="https://cifra-util.matrix26092008.workers.dev/vivienda/precio-vivienda-suelo-provincia-valladolid/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://cifra-util.matrix26092008.workers.dev/"}, {"@type": "ListItem", "position": 2, "name": "Vivienda", "item": "https://cifra-util.matrix26092008.workers.dev/vivienda/"}, {"@type": "ListItem", "position": 3, "name": "Valladolid", "item": "https://cifra-util.matrix26092008.workers.dev/vivienda/precio-vivienda-suelo-provincia-valladolid/"}]}</script>
@@ -180,6 +180,13 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
 .nota-metodo a{color:inherit}
 .relacionadas ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))}
 
+/* Calculadora de las páginas de zona */
+.calc-fila{display:flex;flex-wrap:wrap;gap:1rem}
+.calc-campo{display:flex;flex-direction:column;gap:.35rem;flex:1 1 14rem;font-size:.9rem;color:var(--texto-2)}
+.calc-campo input,.calc-campo select{font:inherit;font-size:1rem;padding:.6rem .7rem;border:1px solid var(--borde);border-radius:.5rem;background:var(--superficie);color:var(--texto)}
+.calc-res{margin:1rem 0 .2rem;font-size:1rem}
+.calc-res strong{display:block;font-size:2rem;line-height:1.15;color:var(--texto)}
+
 </style>
 </head>
 <body>
@@ -209,7 +216,7 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
 <main id="contenido" class="contenedor">
 <div class="cabeza-pagina">
   <div class="migas"><a href="../../index.html">Inicio</a> › <a href="../../vivienda/index.html">Vivienda</a> › Valladolid</div>
-  <h1>Valladolid sube un 15,6 % en un año y el suelo urbano, un 33,5 %</h1>
+  <h1>Precio de la vivienda en la provincia de Valladolid y calculadora</h1>
   <p class="entradilla">Valladolid se acerca al máximo de 2007, con una vivienda a 1658,4 €/m² que sube con más fuerza que la media española.</p>
 </div>
 
@@ -227,6 +234,21 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
   </div>
   <p class="nota-metodo">Estimación calculada con datos oficiales de Ministerio de Vivienda y Agenda Urbana, vigentes a 09/10/2026 (2.º trimestre de 2026). Tu caso concreto puede variar. <a href="../../como-calculamos.html">Cómo calculamos</a></p>
 </section>
+<section class="seccion" aria-labelledby="t-calc">
+  <h2 id="t-calc">Calculadora: ¿cuánto vale una vivienda en Valladolid?</h2>
+  <div class="tarjeta calc">
+    <div class="calc-fila">
+      <label class="calc-campo"><span>Superficie construida (m²)</span><input id="calc-m2" type="number" inputmode="decimal" min="1" max="100000" step="1" value="80"></label>
+      <label class="calc-campo"><span>Antigüedad</span><select id="calc-ant"><option value="1658.4" data-etiqueta="Cualquier antigüedad (valor medio)">Cualquier antigüedad (valor medio) · 1658,4 €/m²</option><option value="1964.3" data-etiqueta="Vivienda de hasta 5 años">Vivienda de hasta 5 años · 1964,3 €/m²</option><option value="1647.6" data-etiqueta="Vivienda de más de 5 años">Vivienda de más de 5 años · 1647,6 €/m²</option></select></label>
+    </div>
+    <p class="calc-res" aria-live="polite"><span class="etiqueta">Valor estimado</span> <strong id="calc-total" class="num">—</strong></p>
+    <p class="dato-meta" id="calc-expl">Superficie × valor tasado medio de Valladolid (2.º trimestre de 2026). Es una estimación orientativa con la media oficial, no una tasación de tu vivienda.</p>
+  </div>
+</section>
+<script>(function(){var m=document.getElementById('calc-m2'),a=document.getElementById('calc-ant'),t=document.getElementById('calc-total');
+function f(){var x=Number(m.value),v=Number(a.value);if(!isFinite(x)||x<1||x>100000||!isFinite(v)){t.textContent='Introduce entre 1 y 100.000 m²';return;}
+t.textContent=Math.round(x*v).toLocaleString('es-ES')+' €';}m.addEventListener('input',f);a.addEventListener('change',f);f();})();</script>
+
 
 <section class="seccion" aria-labelledby="t-evo">
   <h2 id="t-evo">Evolución del valor tasado frente a España</h2>
@@ -237,7 +259,7 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
 </section>
 
 <section class="seccion" aria-labelledby="t-texto">
-  <h2 id="t-texto">Qué dicen estos datos</h2>
+  <h2 id="t-texto">Valladolid sube un 15,6 % en un año y el suelo urbano, un 33,5 %</h2>
   <div class="tarjeta texto-redactado">
 <h3>Casi de vuelta al pico</h3>
 <p>El mejor dato de la serie de Valladolid es 1691,6 €/m², del primer trimestre de 2007. La cifra actual es <strong>1658,4 €/m²</strong>, apenas por debajo. El trimestre aportó una variación de 4,2 %, de modo que la distancia se está acortando.</p>
@@ -262,7 +284,7 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
   </div>
 </section>
 
-<section class="seccion relacionadas" aria-labelledby="t-rel"><h2 id="t-rel">Páginas relacionadas</h2><div class="tarjeta"><ul><li><a href="../precio-vivienda-municipio-valladolid/index.html">Precio de la vivienda en Valladolid</a></li><li><a href="../precio-vivienda-suelo-provincia-a-coruna/index.html">Vivienda y suelo en la provincia de A Coruña</a></li><li><a href="../precio-vivienda-suelo-provincia-alava/index.html">Vivienda y suelo en la provincia de Álava</a></li></ul></div></section>
+<section class="seccion relacionadas" aria-labelledby="t-rel"><h2 id="t-rel">Páginas relacionadas</h2><div class="tarjeta"><ul><li><a href="../precio-vivienda-comunidad-castilla-y-leon/index.html">Precio de la vivienda en Castilla y León (comunidad)</a></li><li><a href="../precio-vivienda-municipio-valladolid/index.html">Precio de la vivienda en Valladolid</a></li><li><a href="../precio-vivienda-suelo-provincia-a-coruna/index.html">Vivienda y suelo en la provincia de A Coruña</a></li></ul></div></section>
 <section class="seccion" aria-labelledby="t-fuentes">
   <h2 id="t-fuentes">Fuentes</h2>
   <div class="tarjeta"><ul class="lista-fuentes">

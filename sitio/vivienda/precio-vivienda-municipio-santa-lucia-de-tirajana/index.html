@@ -180,6 +180,13 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
 .nota-metodo a{color:inherit}
 .relacionadas ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))}
 
+/* Calculadora de las páginas de zona */
+.calc-fila{display:flex;flex-wrap:wrap;gap:1rem}
+.calc-campo{display:flex;flex-direction:column;gap:.35rem;flex:1 1 14rem;font-size:.9rem;color:var(--texto-2)}
+.calc-campo input,.calc-campo select{font:inherit;font-size:1rem;padding:.6rem .7rem;border:1px solid var(--borde);border-radius:.5rem;background:var(--superficie);color:var(--texto)}
+.calc-res{margin:1rem 0 .2rem;font-size:1rem}
+.calc-res strong{display:block;font-size:2rem;line-height:1.15;color:var(--texto)}
+
 </style>
 </head>
 <body>
@@ -209,7 +216,7 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
 <main id="contenido" class="contenedor">
 <div class="cabeza-pagina">
   <div class="migas"><a href="../../index.html">Inicio</a> › <a href="../../vivienda/index.html">Vivienda</a> › Santa Lucía de Tirajana</div>
-  <h1>Santa Lucía de Tirajana: 1761,4 €/m², un 25,2 % bajo España</h1>
+  <h1>Precio de la vivienda en Santa Lucía de Tirajana: m² y calculadora</h1>
   <p class="entradilla">Entre los municipios grandes de Las Palmas, Santa Lucía de Tirajana figura casi al final de la lista, con un valor un 22,2 % inferior a la media provincial.</p>
 </div>
 
@@ -227,6 +234,21 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
   </div>
   <p class="nota-metodo">Estimación calculada con datos oficiales de Ministerio de Vivienda y Agenda Urbana y Instituto Nacional de Estadística, vigentes a 09/10/2026 (2.º trimestre de 2026). Tu caso concreto puede variar. <a href="../../como-calculamos.html">Cómo calculamos</a></p>
 </section>
+<section class="seccion" aria-labelledby="t-calc">
+  <h2 id="t-calc">Calculadora: ¿cuánto vale una vivienda en Santa Lucía de Tirajana?</h2>
+  <div class="tarjeta calc">
+    <div class="calc-fila">
+      <label class="calc-campo"><span>Superficie construida (m²)</span><input id="calc-m2" type="number" inputmode="decimal" min="1" max="100000" step="1" value="80"></label>
+      <select id="calc-ant" hidden><option value="1761.4" data-etiqueta="Cualquier antigüedad (valor medio)">Cualquier antigüedad (valor medio) · 1761,4 €/m²</option></select>
+    </div>
+    <p class="calc-res" aria-live="polite"><span class="etiqueta">Valor estimado</span> <strong id="calc-total" class="num">—</strong></p>
+    <p class="dato-meta" id="calc-expl">Superficie × valor tasado medio de Santa Lucía de Tirajana (2.º trimestre de 2026). Es una estimación orientativa con la media oficial, no una tasación de tu vivienda.</p>
+  </div>
+</section>
+<script>(function(){var m=document.getElementById('calc-m2'),a=document.getElementById('calc-ant'),t=document.getElementById('calc-total');
+function f(){var x=Number(m.value),v=Number(a.value);if(!isFinite(x)||x<1||x>100000||!isFinite(v)){t.textContent='Introduce entre 1 y 100.000 m²';return;}
+t.textContent=Math.round(x*v).toLocaleString('es-ES')+' €';}m.addEventListener('input',f);a.addEventListener('change',f);f();})();</script>
+
 
 <section class="seccion" aria-labelledby="t-evo">
   <h2 id="t-evo">Evolución del valor tasado frente a España</h2>
@@ -237,7 +259,7 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
 </section>
 
 <section class="seccion" aria-labelledby="t-texto">
-  <h2 id="t-texto">Qué dicen estos datos</h2>
+  <h2 id="t-texto">Santa Lucía de Tirajana: 1761,4 €/m², un 25,2 % bajo España</h2>
   <div class="tarjeta texto-redactado">
 <h3>Un precio por debajo de la media</h3>
 <p>El valor tasado de la vivienda libre en Santa Lucía de Tirajana fue de <strong>1761,4 €/m² construido</strong> en el segundo trimestre de 2026. Eso supone un 25,2 % menos que los 2355 €/m² de España y un 22,2 % menos que la media de la provincia de Las Palmas. En los listados ocupa el puesto 190 de 306 en el país y el 8.º de 10 en su provincia.</p>

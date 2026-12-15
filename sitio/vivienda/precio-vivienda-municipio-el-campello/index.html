@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Precio vivienda El Campello 2026: 2836 €/m² · Cifra Útil</title>
-<meta name="description" content="Valor tasado medio de la vivienda libre en El Campello en el 2.º trimestre de 2026: 2836,1 €/m², sube un 11,6 % en un año. Fuente: Ministerio de Vivienda.">
+<title>Precio vivienda El Campello 2026: 2836 €/m² y calculadora</title>
+<meta name="description" content="Valor tasado medio de la vivienda libre en El Campello en el 2.º trimestre de 2026: 2836,1 €/m², sube un 11,6 % en un año. Calculadora por m² y evolución.">
 <link rel="canonical" href="https://cifra-util.matrix26092008.workers.dev/vivienda/precio-vivienda-municipio-el-campello/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Cifra Útil">
-<meta property="og:title" content="Precio vivienda El Campello 2026: 2836 €/m² · Cifra Útil">
-<meta property="og:description" content="Valor tasado medio de la vivienda libre en El Campello en el 2.º trimestre de 2026: 2836,1 €/m², sube un 11,6 % en un año. Fuente: Ministerio de Vivienda.">
+<meta property="og:title" content="Precio vivienda El Campello 2026: 2836 €/m² y calculadora">
+<meta property="og:description" content="Valor tasado medio de la vivienda libre en El Campello en el 2.º trimestre de 2026: 2836,1 €/m², sube un 11,6 % en un año. Calculadora por m² y evolución.">
 <meta property="og:url" content="https://cifra-util.matrix26092008.workers.dev/vivienda/precio-vivienda-municipio-el-campello/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://cifra-util.matrix26092008.workers.dev/"}, {"@type": "ListItem", "position": 2, "name": "Vivienda", "item": "https://cifra-util.matrix26092008.workers.dev/vivienda/"}, {"@type": "ListItem", "position": 3, "name": "El Campello", "item": "https://cifra-util.matrix26092008.workers.dev/vivienda/precio-vivienda-municipio-el-campello/"}]}</script>
 <meta name="color-scheme" content="light dark">
@@ -180,6 +180,13 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
 .nota-metodo a{color:inherit}
 .relacionadas ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))}
 
+/* Calculadora de las páginas de zona */
+.calc-fila{display:flex;flex-wrap:wrap;gap:1rem}
+.calc-campo{display:flex;flex-direction:column;gap:.35rem;flex:1 1 14rem;font-size:.9rem;color:var(--texto-2)}
+.calc-campo input,.calc-campo select{font:inherit;font-size:1rem;padding:.6rem .7rem;border:1px solid var(--borde);border-radius:.5rem;background:var(--superficie);color:var(--texto)}
+.calc-res{margin:1rem 0 .2rem;font-size:1rem}
+.calc-res strong{display:block;font-size:2rem;line-height:1.15;color:var(--texto)}
+
 </style>
 </head>
 <body>
@@ -209,7 +216,7 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
 <main id="contenido" class="contenedor">
 <div class="cabeza-pagina">
   <div class="migas"><a href="../../index.html">Inicio</a> › <a href="../../vivienda/index.html">Vivienda</a> › Campello, el</div>
-  <h1>El Campello retrocede un 2,5 % desde su máximo de 2026</h1>
+  <h1>Precio de la vivienda en El Campello (2026): m² y calculadora</h1>
   <p class="entradilla">El Campello marcó máximo en el primer trimestre de 2026 y en el segundo se queda en 2836,1 euros por metro cuadrado, con una variación trimestral de -2,5 %.</p>
 </div>
 
@@ -227,6 +234,21 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
   </div>
   <p class="nota-metodo">Estimación calculada con datos oficiales de Ministerio de Vivienda y Agenda Urbana y Instituto Nacional de Estadística, vigentes a 09/10/2026 (2.º trimestre de 2026). Tu caso concreto puede variar. <a href="../../como-calculamos.html">Cómo calculamos</a></p>
 </section>
+<section class="seccion" aria-labelledby="t-calc">
+  <h2 id="t-calc">Calculadora: ¿cuánto vale una vivienda en Campello, el?</h2>
+  <div class="tarjeta calc">
+    <div class="calc-fila">
+      <label class="calc-campo"><span>Superficie construida (m²)</span><input id="calc-m2" type="number" inputmode="decimal" min="1" max="100000" step="1" value="80"></label>
+      <select id="calc-ant" hidden><option value="2836.1" data-etiqueta="Cualquier antigüedad (valor medio)">Cualquier antigüedad (valor medio) · 2836,1 €/m²</option></select>
+    </div>
+    <p class="calc-res" aria-live="polite"><span class="etiqueta">Valor estimado</span> <strong id="calc-total" class="num">—</strong></p>
+    <p class="dato-meta" id="calc-expl">Superficie × valor tasado medio de Campello, el (2.º trimestre de 2026). Es una estimación orientativa con la media oficial, no una tasación de tu vivienda.</p>
+  </div>
+</section>
+<script>(function(){var m=document.getElementById('calc-m2'),a=document.getElementById('calc-ant'),t=document.getElementById('calc-total');
+function f(){var x=Number(m.value),v=Number(a.value);if(!isFinite(x)||x<1||x>100000||!isFinite(v)){t.textContent='Introduce entre 1 y 100.000 m²';return;}
+t.textContent=Math.round(x*v).toLocaleString('es-ES')+' €';}m.addEventListener('input',f);a.addEventListener('change',f);f();})();</script>
+
 
 <section class="seccion" aria-labelledby="t-evo">
   <h2 id="t-evo">Evolución del valor tasado frente a España</h2>
@@ -237,7 +259,7 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
 </section>
 
 <section class="seccion" aria-labelledby="t-texto">
-  <h2 id="t-texto">Qué dicen estos datos</h2>
+  <h2 id="t-texto">El Campello retrocede un 2,5 % desde su máximo de 2026</h2>
   <div class="tarjeta texto-redactado">
 <h3>Un ajuste pequeño</h3>
 <p>Tras un máximo de 2908,8 €/m² en el primer trimestre de 2026, el valor tasado de El Campello pasa a <strong>2836,1 €/m² construido</strong> en el segundo. La variación trimestral es de -2,5 %, mientras que la interanual sigue siendo del 11,6 %, cerca del 12,5 % de España.</p>

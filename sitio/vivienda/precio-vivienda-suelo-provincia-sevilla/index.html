@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Precio vivienda provincia Sevilla: 1890 €/m² · Cifra Útil</title>
+<title>Precio vivienda provincia Sevilla: 1890 €/m² y calculadora</title>
 <meta name="description" content="Vivienda en la provincia de Sevilla: 1889,8 €/m² de valor tasado en el 2.º trimestre de 2026; un 19,8 % por debajo de la media de España. Datos oficiales.">
 <link rel="canonical" href="https://cifra-util.matrix26092008.workers.dev/vivienda/precio-vivienda-suelo-provincia-sevilla/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Cifra Útil">
-<meta property="og:title" content="Precio vivienda provincia Sevilla: 1890 €/m² · Cifra Útil">
+<meta property="og:title" content="Precio vivienda provincia Sevilla: 1890 €/m² y calculadora">
 <meta property="og:description" content="Vivienda en la provincia de Sevilla: 1889,8 €/m² de valor tasado en el 2.º trimestre de 2026; un 19,8 % por debajo de la media de España. Datos oficiales.">
 <meta property="og:url" content="https://cifra-util.matrix26092008.workers.dev/vivienda/precio-vivienda-suelo-provincia-sevilla/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://cifra-util.matrix26092008.workers.dev/"}, {"@type": "ListItem", "position": 2, "name": "Vivienda", "item": "https://cifra-util.matrix26092008.workers.dev/vivienda/"}, {"@type": "ListItem", "position": 3, "name": "Sevilla", "item": "https://cifra-util.matrix26092008.workers.dev/vivienda/precio-vivienda-suelo-provincia-sevilla/"}]}</script>
@@ -180,6 +180,13 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
 .nota-metodo a{color:inherit}
 .relacionadas ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))}
 
+/* Calculadora de las páginas de zona */
+.calc-fila{display:flex;flex-wrap:wrap;gap:1rem}
+.calc-campo{display:flex;flex-direction:column;gap:.35rem;flex:1 1 14rem;font-size:.9rem;color:var(--texto-2)}
+.calc-campo input,.calc-campo select{font:inherit;font-size:1rem;padding:.6rem .7rem;border:1px solid var(--borde);border-radius:.5rem;background:var(--superficie);color:var(--texto)}
+.calc-res{margin:1rem 0 .2rem;font-size:1rem}
+.calc-res strong{display:block;font-size:2rem;line-height:1.15;color:var(--texto)}
+
 </style>
 </head>
 <body>
@@ -209,7 +216,7 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
 <main id="contenido" class="contenedor">
 <div class="cabeza-pagina">
   <div class="migas"><a href="../../index.html">Inicio</a> › <a href="../../vivienda/index.html">Vivienda</a> › Sevilla</div>
-  <h1>Sevilla suma un 52,0 % en diez años y marca récord: 1889,8 €/m²</h1>
+  <h1>Precio de la vivienda en la provincia de Sevilla (2026) y calculadora</h1>
   <p class="entradilla">La provincia de Sevilla alcanza su valor tasado más alto con 1889,8 €/m² y acumula un 52,0 % en una década.</p>
 </div>
 
@@ -227,6 +234,21 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
   </div>
   <p class="nota-metodo">Estimación calculada con datos oficiales de Ministerio de Vivienda y Agenda Urbana, vigentes a 09/10/2026 (2.º trimestre de 2026). Tu caso concreto puede variar. <a href="../../como-calculamos.html">Cómo calculamos</a></p>
 </section>
+<section class="seccion" aria-labelledby="t-calc">
+  <h2 id="t-calc">Calculadora: ¿cuánto vale una vivienda en Sevilla?</h2>
+  <div class="tarjeta calc">
+    <div class="calc-fila">
+      <label class="calc-campo"><span>Superficie construida (m²)</span><input id="calc-m2" type="number" inputmode="decimal" min="1" max="100000" step="1" value="80"></label>
+      <label class="calc-campo"><span>Antigüedad</span><select id="calc-ant"><option value="1889.8" data-etiqueta="Cualquier antigüedad (valor medio)">Cualquier antigüedad (valor medio) · 1889,8 €/m²</option><option value="2219.4" data-etiqueta="Vivienda de hasta 5 años">Vivienda de hasta 5 años · 2219,4 €/m²</option><option value="1876.3" data-etiqueta="Vivienda de más de 5 años">Vivienda de más de 5 años · 1876,3 €/m²</option></select></label>
+    </div>
+    <p class="calc-res" aria-live="polite"><span class="etiqueta">Valor estimado</span> <strong id="calc-total" class="num">—</strong></p>
+    <p class="dato-meta" id="calc-expl">Superficie × valor tasado medio de Sevilla (2.º trimestre de 2026). Es una estimación orientativa con la media oficial, no una tasación de tu vivienda.</p>
+  </div>
+</section>
+<script>(function(){var m=document.getElementById('calc-m2'),a=document.getElementById('calc-ant'),t=document.getElementById('calc-total');
+function f(){var x=Number(m.value),v=Number(a.value);if(!isFinite(x)||x<1||x>100000||!isFinite(v)){t.textContent='Introduce entre 1 y 100.000 m²';return;}
+t.textContent=Math.round(x*v).toLocaleString('es-ES')+' €';}m.addEventListener('input',f);a.addEventListener('change',f);f();})();</script>
+
 
 <section class="seccion" aria-labelledby="t-evo">
   <h2 id="t-evo">Evolución del valor tasado frente a España</h2>
@@ -237,7 +259,7 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
 </section>
 
 <section class="seccion" aria-labelledby="t-texto">
-  <h2 id="t-texto">Qué dicen estos datos</h2>
+  <h2 id="t-texto">Sevilla suma un 52,0 % en diez años y marca récord: 1889,8 €/m²</h2>
   <div class="tarjeta texto-redactado">
 <h3>Sevilla en cifras</h3>
 <p>Valor tasado medio: <strong>1889,8 €/m² construido</strong>. Posición: 19 de 52. Frente a la media nacional (2355 €/m²): un 19,8 % por debajo. Y una nota: es el valor más alto de toda su serie.</p>
@@ -261,7 +283,7 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
   </div>
 </section>
 
-<section class="seccion relacionadas" aria-labelledby="t-rel"><h2 id="t-rel">Páginas relacionadas</h2><div class="tarjeta"><ul><li><a href="../precio-vivienda-municipio-sevilla/index.html">Precio de la vivienda en Sevilla</a></li><li><a href="../precio-vivienda-municipio-dos-hermanas/index.html">Precio de la vivienda en Dos Hermanas</a></li><li><a href="../precio-vivienda-municipio-alcala-de-guadaira/index.html">Precio de la vivienda en Alcalá de Guadaíra</a></li><li><a href="../precio-vivienda-municipio-utrera/index.html">Precio de la vivienda en Utrera</a></li><li><a href="../precio-vivienda-municipio-mairena-del-aljarafe/index.html">Precio de la vivienda en Mairena del Aljarafe</a></li></ul></div></section>
+<section class="seccion relacionadas" aria-labelledby="t-rel"><h2 id="t-rel">Páginas relacionadas</h2><div class="tarjeta"><ul><li><a href="../precio-vivienda-comunidad-andalucia/index.html">Precio de la vivienda en Andalucía (comunidad)</a></li><li><a href="../precio-vivienda-municipio-sevilla/index.html">Precio de la vivienda en Sevilla</a></li><li><a href="../precio-vivienda-municipio-dos-hermanas/index.html">Precio de la vivienda en Dos Hermanas</a></li><li><a href="../precio-vivienda-municipio-alcala-de-guadaira/index.html">Precio de la vivienda en Alcalá de Guadaíra</a></li><li><a href="../precio-vivienda-municipio-utrera/index.html">Precio de la vivienda en Utrera</a></li></ul></div></section>
 <section class="seccion" aria-labelledby="t-fuentes">
   <h2 id="t-fuentes">Fuentes</h2>
   <div class="tarjeta"><ul class="lista-fuentes">
