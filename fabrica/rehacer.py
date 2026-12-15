@@ -32,11 +32,12 @@ def main() -> int:
     reg = esp.registro()
     elegir = []
     for r in reg:
-        if r.get("estado") != "empaquetada":
+        # empaquetadas (publicadas o listas) y las que aún esperan tu OK (aprobadas por el robot)
+        if r.get("estado") not in ("empaquetada", "aprobada"):
             continue
         if a.slug and r["slug"] not in a.slug:
             continue
-        if a.periodo_distinto:
+        if a.periodo_distinto and r.get("estado") == "empaquetada":
             ficha = leer_json(esp.listas / r["slug"] / "ficha.json", {})
             if ficha.get("periodo_datos") == a.periodo_distinto:
                 continue

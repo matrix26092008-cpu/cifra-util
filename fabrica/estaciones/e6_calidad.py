@@ -112,7 +112,7 @@ def c_seo(html, meta, rcfg):
         n = len(unescape(m.group(1)))
         if not s["min_titulo"] <= n <= s["max_titulo"]:
             fallos.append(f"<title> de {n} caracteres (entre {s['min_titulo']} y {s['max_titulo']})")
-    tit = (meta.get("titulo") or "").strip()
+    tit = (meta.get("h1") or meta.get("titulo") or "").strip()
     if not tit:
         fallos.append("la redacción no tiene titular (H1)")
     elif len(tit) > s.get("max_h1", 70):
@@ -361,7 +361,7 @@ def revisar_pieza(esp, p, d, t, cfg, rcfg, fallos_tests, extra_textos=None) -> d
                     continue
                 if r["tema"] == p["tema"] or r["slug"] == p["slug"]:
                     dup.append(f"el tema ya está producido en la pieza {r['id']}")
-                elif r.get("titulo") and normaliza(r["titulo"]) == normaliza(meta.get("titulo", "")):
+                elif r.get("titulo") and normaliza(r["titulo"]) == normaliza(meta.get("h1") or meta.get("titulo", "")):
                     dup.append(f"título idéntico al de la pieza {r['id']}")
             informe["comprobaciones"].update({
                 "fuente_oficial": _seguro(c_fuente_oficial, html, datos, rcfg),

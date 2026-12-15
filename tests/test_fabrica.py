@@ -591,7 +591,7 @@ class Dashboard(EspacioDePrueba, unittest.TestCase):
         self.assertEqual(d["por_categoria"]["pensiones"], {"creadas": 0, "publicadas": 0, "visitas": 0})
         self.assertEqual(d["serie_visitas"], [{"fecha": "2026-11-01", "visitas": 100}, {"fecha": "2026-12-12", "visitas": 10},
                                               {"fecha": "2026-12-13", "visitas": 12}])
-        self.assertEqual(d["top_paginas"][0], {"slug": MADRID, "titulo": "Madrid capital: el m² tasado más que duplica la media española",
+        self.assertEqual(d["top_paginas"][0], {"slug": MADRID, "titulo": "Precio de la vivienda en Madrid (2026): m² y calculadora",
                                                "url": url, "visitas": 115})
         self.assertEqual(d["top_paginas"][1]["visitas"], 7)
         self.assertIn("sin cookies", d["fuente_visitas"].lower())

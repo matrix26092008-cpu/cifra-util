@@ -248,6 +248,38 @@ def tabla_html(serie, serie_es):
     return f"<table><thead><tr><th>Trimestre</th><th class='n'>Zona €/m²</th><th class='n'>España €/m²</th></tr></thead><tbody>{filas}</tbody></table>"
 
 
+def calculadora_html(f):
+    """Calculadora orientativa: superficie construida × valor tasado medio oficial de la zona (€/m²)."""
+    p = f["periodo"]
+    opciones = [("media", "Cualquier antigüedad (valor medio)", f["valor_tasado"]["valor"])]
+    if (f.get("valor_hasta5") or {}).get("valor") is not None:
+        opciones.append(("hasta5", "Vivienda de hasta 5 años", f["valor_hasta5"]["valor"]))
+    if (f.get("valor_mas5") or {}).get("valor") is not None:
+        opciones.append(("mas5", "Vivienda de más de 5 años", f["valor_mas5"]["valor"]))
+    if opciones[0][2] is None:
+        return ""
+    nom = html.escape(f["nombre"])
+    sel = "".join(f'<option value="{v}" data-etiqueta="{html.escape(t)}">{html.escape(t)} · {euros(v, 1)} €/m²</option>'
+                  for _, t, v in opciones)
+    campo_ant = (f'<label class="calc-campo"><span>Antigüedad</span><select id="calc-ant">{sel}</select></label>'
+                 if len(opciones) > 1 else f'<select id="calc-ant" hidden>{sel}</select>')
+    return f"""<section class="seccion" aria-labelledby="t-calc">
+  <h2 id="t-calc">Calculadora: ¿cuánto vale una vivienda en {nom}?</h2>
+  <div class="tarjeta calc">
+    <div class="calc-fila">
+      <label class="calc-campo"><span>Superficie construida (m²)</span><input id="calc-m2" type="number" inputmode="decimal" min="1" max="100000" step="1" value="80"></label>
+      {campo_ant}
+    </div>
+    <p class="calc-res" aria-live="polite"><span class="etiqueta">Valor estimado</span> <strong id="calc-total" class="num">—</strong></p>
+    <p class="dato-meta" id="calc-expl">Superficie × valor tasado medio de {nom} ({periodo_txt(p)}). Es una estimación orientativa con la media oficial, no una tasación de tu vivienda.</p>
+  </div>
+</section>
+<script>(function(){{var m=document.getElementById('calc-m2'),a=document.getElementById('calc-ant'),t=document.getElementById('calc-total');
+function f(){{var x=Number(m.value),v=Number(a.value);if(!isFinite(x)||x<1||x>100000||!isFinite(v)){{t.textContent='Introduce entre 1 y 100.000 m²';return;}}
+t.textContent=Math.round(x*v).toLocaleString('es-ES')+' €';}}m.addEventListener('input',f);a.addEventListener('change',f);f();}})();</script>
+"""
+
+
 def construir_vivienda(tema, ficha, meta, cuerpo_md):
     f = ficha
     p = f["periodo"]
@@ -310,7 +342,8 @@ def construir_vivienda(tema, ficha, meta, cuerpo_md):
     zona_q = f"zona={f['provincia']}" + (f"&amp;muni={f['zona'][1:]}" if f["es_municipio"] else "") + "&amp;comp=ES"
     contenido = (FABRICA / "plantillas" / "vivienda_zona.html").read_text(encoding="utf-8")
     rep = {
-        "{{H1}}": html.escape(meta["titulo"]), "{{ENTRADILLA}}": html.escape(meta["entradilla"]),
+        "{{H1}}": html.escape(meta.get("h1") or meta["titulo"]), "{{TITULAR}}": html.escape(meta["titulo"]),
+        "{{CALCULADORA}}": calculadora_html(f), "{{ENTRADILLA}}": html.escape(meta["entradilla"]),
         "{{NOMBRE}}": html.escape(f["nombre"]), "{{PERIODO}}": periodo_txt(p),
         "{{TARJETAS}}": "\n".join(tarjetas), "{{GRAFICO}}": grafico_svg(f["serie"], f["serie_espana"], f["nombre"]),
         "{{TABLA}}": tabla_html(f["serie"], f["serie_espana"]), "{{TEXTO}}": md_a_html(cuerpo_md),
@@ -327,7 +360,7 @@ def construir_vivienda(tema, ficha, meta, cuerpo_md):
     url = f"{base}/{tema['categoria']}/{tema['slug']}/"
     migas = [("Inicio", f"{base}/"), ("Vivienda", f"{base}/vivienda/"), (seo.nombre_visible(f), url)]
     cab = seo.cabecera(url, titulo_seo, desc_seo, migas)
-    return construir.pagina(meta["titulo"], desc_seo, contenido, "../../",
+    return construir.pagina(meta.get("h1") or meta["titulo"], desc_seo, contenido, "../../",
                             actualizado=fecha_es(f["fuente_vt"]["ultima_actualizacion_fuente"]),
                             head_extra=cab, titulo_completo=titulo_seo)
 
@@ -384,11 +417,13 @@ def main():
             p["motivo"] = f"Esperando redacción ({motivo}). Encargo en encargos/{p['slug']}.md"
             esp.log("e5", "aviso", f"{p['slug']}: {p['motivo']}")
         else:
+            meta["h1"] = seo.h1_descriptivo(datos["ficha"], ESPACIO_CFG["robot"]["seo"].get("max_h1", 70))
             pagina = construir_vivienda(t, datos["ficha"], meta, cuerpo)
             (d / p["id"] / "index.html").write_text(pagina, encoding="utf-8")
             (d / p["id"] / "texto.txt").write_text(texto_plano(cuerpo), encoding="utf-8")
             escribir_json(d / p["id"] / "redaccion_meta.json", meta)
-            p["titulo"] = meta["titulo"]
+            p["titulo"] = meta["h1"]
+            p["titular"] = meta["titulo"]
             p["motivo"] = None
             n += 1
             esp.log("e5", "info", f"{p['slug']}: página construida ({len(pagina) // 1024} KB)")

@@ -31,6 +31,28 @@ def nombre_visible(ficha: dict) -> str:
     return nombre_para_slug(ficha["nombre"])
 
 
+def h1_descriptivo(ficha: dict, maximo: int = 70) -> str:
+    """Titular H1 que dice qué hay en la página (sin cifras salvo el año): consulta principal + contenido."""
+    n = nombre_visible(ficha)
+    y = ficha["periodo"][:4]
+    if ficha.get("es_ccaa"):
+        cands = [f"Precio de la vivienda en {n} por provincias ({y}) y calculadora",
+                 f"Precio de la vivienda en {n} por provincias y calculadora",
+                 f"Precio de la vivienda en {n} ({y}) y calculadora",
+                 f"Precio del m² en {n} y calculadora"]
+    elif ficha.get("es_municipio"):
+        cands = [f"Precio de la vivienda en {n} ({y}): m² y calculadora",
+                 f"Precio de la vivienda en {n}: m² y calculadora",
+                 f"Precio del m² en {n} y calculadora",
+                 f"Precio del m² en {n}"]
+    else:
+        cands = [f"Precio de la vivienda en la provincia de {n} ({y}) y calculadora",
+                 f"Precio de la vivienda en la provincia de {n} y calculadora",
+                 f"Precio del m² en la provincia de {n} y calculadora",
+                 f"Precio del m² en la provincia de {n}"]
+    return next((c for c in cands if len(c) <= maximo), cands[-1][:maximo])
+
+
 def titulo_seo(ficha: dict, s: dict) -> str:
     """Consulta principal primero: «Precio vivienda <zona>»."""
     n = nombre_visible(ficha)
@@ -46,8 +68,18 @@ def titulo_seo(ficha: dict, s: dict) -> str:
             f"Precio vivienda {zona_c} {y}: {v} €/m²",
             f"Precio vivienda {zona_c}: {v} €/m²",
             f"Precio m² vivienda {zona_c}: {v} €"]
+    calc = [f"Precio vivienda {zona} {y}: {v} €/m² y calculadora",
+            f"Precio vivienda {zona_c} {y}: {v} €/m² y calculadora",
+            f"Precio vivienda {zona}: {v} €/m² y calculadora",
+            f"Precio vivienda {zona_c}: {v} €/m² y calculadora",
+            f"Precio vivienda {zona_c} {y} y calculadora por m²",
+            f"Calculadora precio vivienda {zona_c}: {v} €/m²"]
+    lo, hi = s["min_titulo"], s["max_titulo"]
+    con_calc = [c for c in calc + [b + MARCA for b in calc] if lo <= len(c) <= hi]
+    if con_calc:  # primero los que dicen que hay calculadora
+        return con_calc[0]
     cands = [b + MARCA for b in base] + base
-    return _elige(cands, s["min_titulo"], s["max_titulo"], (s["min_titulo"] + s["max_titulo"]) // 2 + 2)
+    return _elige(cands, lo, hi, (lo + hi) // 2 + 2)
 
 
 def _sube(x: float, que: str) -> str:
@@ -76,7 +108,8 @@ def descripcion_seo(ficha: dict, s: dict) -> str:
     elif va is not None:
         medios += [f", {_sube(va, 'en un año')}."]
     medios.append(".")
-    extras = ["", " Datos oficiales del Ministerio de Vivienda.", " Evolución y suelo urbano.",
+    extras = [" Con calculadora por m².", " Calculadora por m² y evolución.", " Con calculadora por m² y datos oficiales.",
+              "", " Datos oficiales del Ministerio de Vivienda.", " Evolución y suelo urbano.",
               " Datos oficiales, evolución y suelo urbano.", " Fuente: Ministerio de Vivienda.", " Datos oficiales."]
     cands = [b + m + e for b in bases for m in medios for e in extras]
     return _elige(cands, s["min_descripcion"], s["max_descripcion"], s["max_descripcion"] - 5)

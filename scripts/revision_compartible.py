@@ -7,6 +7,7 @@ Uso: .venv/bin/python scripts/revision_compartible.py
 """
 import html
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -105,12 +106,17 @@ Me llega el aviso y las publico; te contesto en un comentario de esta página. P
 <dialog id="conf" aria-labelledby="confT"><h2 id="confT">¿Publicar?</h2><p id="confP"></p><ul id="confL"></ul>
 <div class="acc"><button class="btn" id="confNo">Cancelar</button><button class="btn pri" id="confSi">Sí, publicar</button></div></dialog>
 <script>
-var D=@@DATOS@@, LOTE="@@LOTE@@";
+var D=@@DATOS@@, LOTE="@@LOTE@@", GEN="@@GEN@@";
 var OJO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 var L=document.getElementById('lista'),V=document.getElementById('vista'),C=document.getElementById('checks');
 var sel=new Set(), enviando=false, pendiente=null, actual=0, BASE="@@BASE@@";
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function ver(i){actual=i;var d=D[i];V.src='paginas/'+encodeURIComponent(d.slug)+'.html';
+var cargadas={};
+function cargar(src){if(!cargadas[src])cargadas[src]=new Promise(function(ok,ko){var e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=ko;document.head.appendChild(e)});return cargadas[src];}
+function mostrar(fr,d){Promise.all([cargar('paginas/estilos.js'),cargar('paginas/parte'+d.parte+'.js')]).then(function(){
+ var h=(window.__P||{})[d.slug];if(!h){fr.srcdoc='<p>No se ha podido cargar la página.</p>';return;}
+ fr.srcdoc=h.replace('<!--CSS-->','<style>'+(window.__CSS||'')+'</style>');}).catch(function(){fr.srcdoc='<p style="font-family:sans-serif">No se ha podido cargar la página.</p>'});}
+function ver(i){actual=i;var d=D[i];mostrar(V,d);
  C.innerHTML=d.checks.map(function(c){return '<span class="'+esc(c.r)+'">'+esc(c.n)+'</span>'}).join('')
   +(d.cifras?'<span class="ok">'+d.cifras.ok+' de '+d.cifras.total+' cifras iguales a las oficiales</span>':'')
   +(d.similitud!=null?'<span class="ok">parecido máx. con otra página: '+Math.round(d.similitud*100)+' %</span>':'');
@@ -127,11 +133,11 @@ D.forEach(function(d,i){var li=document.createElement('li'),lb=document.createEl
  o.setAttribute('aria-label','Visualizar web: '+d.titulo);o.title='Visualizar web';o.onclick=function(){ver(i);abrirVisor(i)};
  li.appendChild(lb);li.appendChild(b);li.appendChild(o);L.appendChild(li)});
 var VZ=document.getElementById('visor'),VF=document.getElementById('visorF'),volver=null;
-function abrirVisor(i){actual=i;var d=D[i];volver=document.activeElement;VF.src='paginas/'+encodeURIComponent(d.slug)+'.html';
+function abrirVisor(i){actual=i;var d=D[i];volver=document.activeElement;mostrar(VF,d);
  document.getElementById('visorT').textContent=d.titulo+'  ·  '+(i+1)+' de '+D.length;
  document.getElementById('visorU').textContent=BASE+'/'+(d.categoria||'vivienda')+'/'+d.slug+'/';
  VZ.classList.add('abierto');document.getElementById('vCerrar').focus();}
-function cerrarVisor(){VZ.classList.remove('abierto');VF.src='about:blank';if(volver)volver.focus();}
+function cerrarVisor(){VZ.classList.remove('abierto');VF.srcdoc='';if(volver)volver.focus();}
 function disp(m){VZ.classList.toggle('movil',m);document.getElementById('dMov').setAttribute('aria-pressed',m);document.getElementById('dOrd').setAttribute('aria-pressed',!m);}
 document.getElementById('btnVer').onclick=function(){if(D.length)abrirVisor(actual)};
 document.getElementById('vCerrar').onclick=cerrarVisor;
@@ -142,8 +148,12 @@ document.addEventListener('keydown',function(e){if(!VZ.classList.contains('abier
  if(e.key==='Escape'){e.preventDefault();cerrarVisor()}else if(e.key==='ArrowRight')document.getElementById('vSig').click();else if(e.key==='ArrowLeft')document.getElementById('vAnt').click();});
 document.getElementById('todas').onchange=function(e){sel=new Set(e.target.checked?D.map(function(d){return d.slug}):[]);
  L.querySelectorAll('input[type=checkbox]').forEach(function(c){c.checked=e.target.checked});pintar()};
-function texto(slugs){var todas=slugs.length===D.length;
- return 'PUBLICAR '+(todas?'TODAS':'SELECCIONADAS')+' ('+slugs.length+' páginas, lote '+LOTE+'): '+slugs.join(', ');}
+function bytes(t){return new TextEncoder().encode(t).length}
+function texto(slugs){var cab=' (lista generada '+GEN+', '+D.length+' en la lista)';
+ if(slugs.length===D.length)return 'PUBLICAR TODAS: '+slugs.length+' páginas'+cab;
+ var t='PUBLICAR SELECCIONADAS: '+slugs.length+' páginas'+cab+': '+slugs.join(', ');if(bytes(t)<=3900)return t;
+ var resto=D.map(function(d){return d.slug}).filter(function(s){return slugs.indexOf(s)<0});
+ t='PUBLICAR TODAS MENOS '+resto.length+': '+slugs.length+' páginas'+cab+'. Excluidas: '+resto.join(', ');return bytes(t)<=3900?t:null;}
 function aviso(cls,html){var e=document.getElementById('estado');e.className='estado '+cls;e.innerHTML=html;}
 function pedir(slugs,btn){if(!slugs.length)return;pendiente={slugs:slugs,btn:btn};
  document.getElementById('confT').textContent=slugs.length===D.length?'¿Publicar las '+slugs.length+' páginas?':'¿Publicar '+slugs.length+(slugs.length===1?' página?':' páginas?');
@@ -152,7 +162,9 @@ function pedir(slugs,btn){if(!slugs.length)return;pendiente={slugs:slugs,btn:btn
  document.getElementById('conf').showModal();}
 document.getElementById('confNo').onclick=function(){document.getElementById('conf').close();pendiente=null};
 document.getElementById('confSi').onclick=async function(){var p=pendiente;document.getElementById('conf').close();if(!p)return;
- var txt=texto(p.slugs);enviando=true;pintar();aviso('ok','Enviando…');
+ var txt=texto(p.slugs);
+ if(!txt){aviso('error','<strong>No se ha enviado.</strong> Son demasiadas páginas sueltas para un solo aviso: usa «Publicar todas» o marca menos (hasta unas 90).');return;}
+ enviando=true;pintar();aviso('ok','Enviando…');
  try{var cm=window.claude&&await window.claude.use('comments');
   if(!cm)throw{code:'unavailable'};
   var puede=await cm.canSendToClaude();if(puede!=='available')throw{code:puede};
@@ -196,19 +208,37 @@ def main() -> int:
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "paginas").mkdir(parents=True)
-    items = []
-    for p, d in pend:
-        shutil.copy2(d / "index.html", OUT / "paginas" / f"{p['slug']}.html")
+    # Las páginas van empaquetadas en pocos ficheros (paginas/parteN.js) con la hoja de estilos común aparte:
+    # así el artifact tiene ~10 ficheros aunque haya cientos de páginas (límite de 256 por publicación).
+    items, partes, css = [], [], None
+    POR_PARTE = 40
+    for k, (p, d) in enumerate(pend):
+        h = (d / "index.html").read_text(encoding="utf-8")
+        m = re.search(r"<style>(.*?)</style>", h, re.S)
+        if m and (css is None or m.group(1) == css):
+            css = m.group(1)
+            h = h[:m.start()] + "<!--CSS-->" + h[m.end():]
+        if k % POR_PARTE == 0:
+            partes.append({})
+        partes[-1][p["slug"]] = h
         cal = leer_json(d / "calidad.json", {}) or {}
-        items.append({"slug": p["slug"], "titulo": p.get("titulo", ""), "semaforo": p["semaforo"],
+        items.append({"slug": p["slug"], "parte": len(partes) - 1, "titulo": p.get("titulo", ""), "semaforo": p["semaforo"],
                       "categoria": p.get("categoria", ""),
                       "checks": [{"n": c.get("nombre", c.get("id")), "r": c.get("resultado")} for c in cal.get("lista", [])],
                       "cifras": cal.get("cifras_verificadas"), "similitud": (cal.get("similitud_maxima") or {}).get("valor")})
+    def js(x):
+        return json.dumps(x, ensure_ascii=False).replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+    (OUT / "paginas" / "estilos.js").write_text("window.__CSS=" + js(css or "") + ";", encoding="utf-8")
+    for i, parte in enumerate(partes):
+        (OUT / "paginas" / f"parte{i}.js").write_text("window.__P=window.__P||{};Object.assign(window.__P," + js(parte) + ");",
+                                                      encoding="utf-8")
     datos = json.dumps(items, ensure_ascii=False).replace("<", "\\u003c")
     n = len(items)
+    generado = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    (OUT / "lista.json").write_text(json.dumps({"generado": generado, "slugs": [p["slug"] for p, _ in pend]}, ensure_ascii=False), encoding="utf-8")
     lote_ref = max((p.get("lote") or p["id"].rsplit("-", 1)[0] for p, _ in pend), default="")
     pagina = (PLANTILLA.replace("@@CSS@@", CSS).replace("@@N@@", str(n)).replace("@@DATOS@@", datos)
-              .replace("@@LOTE@@", html.escape(lote_ref)).replace("@@OJO@@", OJO_SVG)
+              .replace("@@LOTE@@", html.escape(lote_ref)).replace("@@GEN@@", generado).replace("@@OJO@@", OJO_SVG)
               .replace("@@BASE@@", html.escape(base_url())))
     (OUT / "index.html").write_text(pagina, encoding="utf-8")
     print(f"{OUT.relative_to(RAIZ)}: {n} páginas para revisar")
