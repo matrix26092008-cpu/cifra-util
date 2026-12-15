@@ -37,9 +37,56 @@
  "datos": {
   "max_dias_desde_descarga": 120
  },
- "aprobacion": "automatica",
- "_nota_aprobacion": "«automatica»: lo que supera el control de calidad se empaqueta y se publica sin esperar tu OK (tus decisiones en data/aprobaciones.json mandan si existen). «manual»: espera tu decisión en el panel.",
+ "aprobacion": "semaforo",
+ "_nota_aprobacion": "«semaforo»: el robot (estación 6) decide con los criterios de «robot». VERDE se empaqueta solo; ÁMBAR espera tu decisión en el panel (data/aprobaciones.json); ROJO se rechaza. «manual»: además, las verdes también esperan tu OK. Tus decisiones mandan sobre las verdes, pero una ROJA no se puede aprobar.",
  "sin_demanda": "poblacion",
  "_nota_sin_demanda": "Si data/demanda.csv no tiene filas: «poblacion» ordena los municipios por población (padrón del INE); «nada» no produce.",
- "_nota_ritmo": "Decisión del titular (14/12/2026): publicar al día todas las páginas que superen el control de calidad. El control de calidad sigue siendo bloqueante."
+ "_nota_ritmo": "Decisión del titular (14/12/2026): publicar al día todas las páginas que superen el control de calidad. El control de calidad sigue siendo bloqueante.",
+ "robot": {
+  "_nota": "Criterios objetivos del robot inspector. Verde SOLO si todas las comprobaciones dan «ok». Una comprobación con fallos es ROJA si está en «comprobaciones_rojas» y ÁMBAR en cualquier otro caso (también si no se pudo ejecutar o el script falló). Las categorías de «siempre_ambar» nunca son verdes.",
+  "comprobaciones_rojas": [
+   "cifras",
+   "sin_duplicados",
+   "aviso",
+   "seo",
+   "longitud",
+   "terminos",
+   "html_seguro"
+  ],
+  "_nota_ambar": "Ámbar (dudoso o no concluyente): fuente_oficial (fuente no verificable), fecha_vigencia (fecha ausente o datos viejos), texto_unico (demasiado parecido), formula (sin verificar en BOE/AEAT), tests, construccion, error_script.",
+  "similitud_duda": 0.2,
+  "siempre_ambar": [
+   "pensiones",
+   "impuestos"
+  ],
+  "dominios_oficiales": [
+   "cdn.transportes.gob.es",
+   "www.transportes.gob.es",
+   "www.mivau.gob.es",
+   "servicios.ine.es",
+   "www.ine.es",
+   "ine.es",
+   "www.boe.es",
+   "boe.es",
+   "sede.agenciatributaria.gob.es",
+   "www.agenciatributaria.es",
+   "www.seg-social.es"
+  ],
+  "seo": {
+   "max_titulo": 70,
+   "min_descripcion": 50,
+   "max_descripcion": 155
+  }
+ },
+ "publicacion": {
+  "_nota": "Salida a la web. Nada sale sin veredicto del robot (verde, o ámbar con tu OK) registrado en fabrica/registro.json y con la huella sha256 de la página intacta. Tope de hoy = min(escalón, max_paginas_dia). Escalón: empieza en el primero el día «rampa_desde» y sube uno cada «dias_por_escalon» días en los que se publicó algo. Las verdes que no caben esperan al día siguiente. Pausa: .venv/bin/python fabrica/pausa.py publicacion on|off.",
+  "escalones": [
+   5,
+   20,
+   50,
+   100
+  ],
+  "dias_por_escalon": 2,
+  "rampa_desde": "2026-12-15"
+ }
 }

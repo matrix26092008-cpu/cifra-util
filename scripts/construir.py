@@ -33,21 +33,21 @@ def config_sitio() -> dict:
 
 
 def paginas_fabrica() -> list[dict]:
-    """Fichas de las páginas aprobadas que hay en listas_para_publicar/<slug>/ (ficha.json + index.html)."""
-    out = []
-    if not LISTAS.exists():
-        return out
-    for f in sorted(LISTAS.glob("*/ficha.json")):
-        ficha = cargar_json(f)
-        ruta = ficha.get("ruta_publicacion", "")
-        partes = Path(ruta).parts
-        if (len(partes) < 3 or partes[0] != "sitio" or ".." in partes or ficha.get("categoria") not in CATEGORIAS
-                or not (f.parent / "index.html").exists()):
-            raise SystemExit(f"Ficha no válida en {f.relative_to(RAIZ)} (ruta «{ruta}»)")
-        ficha["_origen"] = f.parent / "index.html"
-        ficha["_href"] = "/".join(partes[1:])
-        out.append(ficha)
-    return out
+    """Páginas de listas_para_publicar/ que pueden estar hoy en la web según fabrica/lib/despacho.py:
+    solo las que pasaron el robot (verde, o ámbar con tu OK), ya publicadas o dentro del tope de hoy."""
+    sys.path.insert(0, str(RAIZ / "fabrica" / "lib"))
+    import despacho
+    pl = despacho.plan(RAIZ)
+    for f in pl["incluir"]:
+        if f.get("categoria") not in CATEGORIAS:
+            raise SystemExit(f"Ficha con categoría desconocida: {f.get('slug')}")
+    print(f"Despacho: {len(pl['incluir']) - len(pl['nuevas_hoy'])} ya publicadas + {len(pl['nuevas_hoy'])} nuevas hoy "
+          f"(escalón {pl['escalon_actual']}, tope {pl['tope_hoy']}, ya hoy {pl['publicadas_hoy']}"
+          f"{', PUBLICACIÓN EN PAUSA' if pl['pausada'] else ''}); {len(pl['en_espera_tope'])} esperan al tope; "
+          f"{len(pl['bloqueadas'])} bloqueadas por la puerta del robot")
+    for slug, motivo in list(pl["bloqueadas"].items())[:20]:
+        print(f"  · bloqueada {slug}: {motivo}")
+    return pl["incluir"]
 
 
 def orden_p(p: str):

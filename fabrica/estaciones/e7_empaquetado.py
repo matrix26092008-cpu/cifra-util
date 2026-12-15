@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Estación 7 · Aprobación humana y empaquetado.
+"""Estación 7 · Aprobación y empaquetado.
 
-Una pieza que pasa el control de calidad (estación 6) NO se empaqueta sola: queda «aprobada» (por la máquina)
-esperando TU decisión. Esta estación lee data/aprobaciones.json (el fichero que exporta el panel,
+Las piezas VERDES del robot (estación 6) se empaquetan solas (salvo pensiones/impuestos y salvo modo «manual»).
+Las ÁMBAR quedan «aprobadas» por la máquina pero esperando TU decisión. Una ROJA ya salió rechazada y no admite
+decisión. Cada decisión (tuya o del robot) queda en el historial de fabrica/registro.json. Esta estación lee data/aprobaciones.json (el fichero que exporta el panel,
 fabrica/index.html → «Exportar decisiones») y aplica lo que hayas decidido:
 
   aprobar   copia la página y su ficha de fuentes a listas_para_publicar/<slug>/ (estado «empaquetada»).
@@ -100,7 +101,9 @@ def ficha_paquete(esp, p, d, dec):
         "redaccion": leer_json(d / "redaccion_meta.json"),
         "calidad": leer_json(d / "calidad.json"),
         "sha256": hashlib.sha256(html).hexdigest(),
-        "aprobacion": {"fecha": dec["fecha"], "comentario": dec["comentario"]},
+        "semaforo": p.get("semaforo"),
+        "aprobacion": {"fecha": dec["fecha"], "comentario": dec["comentario"],
+                       "por": "robot" if dec.get("automatica") else "titular"},
         "publicado": False,
     }
 
@@ -123,16 +126,17 @@ def main():
                                + ", ".join(f"{l}/{s}" for l, s in desconocidas[:5]))
         esp.aviso("info", f"{len(desconocidas)} decisiones de data/aprobaciones.json se refieren a lotes o páginas que "
                           "no existen aquí y se han ignorado.")
-    # Modo automático (config "aprobacion": "automatica"): lo que superó el control de calidad se aprueba solo,
-    # salvo que data/aprobaciones.json tenga una decisión tuya para esa pieza (la tuya manda siempre).
-    automatica = esp.config.get("aprobacion") == "automatica"
-    if automatica:
+    # Semáforo del robot (config "aprobacion": "semaforo"): SOLO las piezas VERDES se aprueban solas, y nunca las de
+    # una categoría que exige tu OK (pensiones, impuestos). Las ÁMBAR esperan tu decisión. Tu decisión manda.
+    siempre_ambar = set(esp.config.get("robot", {}).get("siempre_ambar", ["pensiones", "impuestos"]))
+    if esp.config.get("aprobacion") in ("semaforo", "automatica"):
         ahora = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         for lote, piezas in por_lote.items():
             for p in piezas:
-                if p["estado"] == "aprobada" and (lote, p["slug"]) not in ganadoras:
+                if (p["estado"] == "aprobada" and (lote, p["slug"]) not in ganadoras and p.get("semaforo") == "verde"
+                        and p.get("categoria") not in siempre_ambar):
                     ganadoras[(lote, p["slug"])] = {"lote": lote, "slug": p["slug"], "decision": "aprobar", "fecha": ahora,
-                                                    "comentario": "Aprobación automática: superó el control de calidad",
+                                                    "comentario": "Aprobada por el robot: todas las comprobaciones en verde",
                                                     "automatica": True}
     cola = leer_json(esp.cola_p, [])
     n_empaq = n_dev = 0
@@ -147,6 +151,10 @@ def main():
                 ya_aplicadas += 1  # ya empaquetada/devuelta (decisión aplicada en una pasada anterior) u otro estado
                 continue
             d = esp.trabajo / lote / p["id"]
+            if not p.get("semaforo") or p["semaforo"] == "rojo":
+                # Sin veredicto del robot no hay decisión posible (nada se publica sin pasar por él)
+                esp.log("e7", "error", f"{p['slug']}: sin veredicto del robot; se ignora la decisión")
+                continue
             entrada = {"fecha": dec["fecha"], "decision": dec["decision"], "comentario": dec["comentario"]}
             p["comentarios_usuario"] = (p.get("comentarios_usuario") or []) + [entrada]
             p["decision"] = dec["decision"]
@@ -158,7 +166,7 @@ def main():
                 escribir_json(dst / "ficha.json", ficha_paquete(esp, p, d, dec))
                 p["estado"], p["estacion"] = "empaquetada", "e7"
                 n_empaq += 1
-                quien = "automáticamente" if dec.get("automatica") else "por ti"
+                quien = "por el robot (verde)" if dec.get("automatica") else "por ti"
                 esp.log("e7", "ok", f"{p['slug']} aprobada {quien}: copiada a {dst.relative_to(esp.listas.parent)} (sin publicar)")
             else:
                 huella = None
@@ -178,7 +186,9 @@ def main():
                 piezas.remove(p)  # sale del lote; el tema vuelve a la cola
                 n_dev += 1
                 esp.log("e7", "aviso", f"{p['slug']} devuelta ({dec['decision']}): el tema vuelve a la cola con tu comentario")
-            esp.anotar_registro(p)
+            esp.anotar_registro(p, {"fecha": dec["fecha"], "evento": "decision",
+                                    "por": "robot" if dec.get("automatica") else "titular", "decision": dec["decision"],
+                                    "semaforo": p.get("semaforo"), "comentario": dec["comentario"]})
         if cambios_lote:
             esp.guardar_piezas(piezas, lote)
     if n_dev:
@@ -187,7 +197,7 @@ def main():
         esp.log("e7", "info", f"{ya_aplicadas} decisiones ya aplicadas antes: se ignoran")
     esperando = [p for ps in por_lote.values() for p in ps if p["estado"] == "aprobada"]
     if esperando:
-        esp.log("e7", "info", f"{len(esperando)} páginas esperan tu decisión: abre fabrica/index.html")
+        esp.log("e7", "info", f"{len(esperando)} páginas en ámbar esperan tu decisión: abre fabrica/index.html")
     esp.estacion("e7", "ok", n_empaq)
     return 0
 

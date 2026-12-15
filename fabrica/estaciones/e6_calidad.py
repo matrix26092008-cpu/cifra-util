@@ -1,22 +1,35 @@
 #!/usr/bin/env python3
-"""Estación 6 · Control de calidad BLOQUEANTE.
+"""Estación 6 · ROBOT INSPECTOR (control de calidad bloqueante con semáforo).
 
-Una pieza solo se aprueba si pasa TODAS las comprobaciones; si falla alguna se rechaza y se anotan
-todos los motivos (trabajo/<lote>/<pieza>/calidad.json y registro.json).
+Cada pieza recibe un veredicto con criterios objetivos escritos en fabrica/config.json → «robot»:
+  VERDE  todas las comprobaciones pasan con resultado claro → se empaqueta y sale sola (con el tope diario).
+  ÁMBAR  alguna comprobación es dudosa o no concluyente (fuente no verificable, fecha ausente, fórmula sin
+         verificar, texto demasiado parecido, fallo de un script…) o la categoría exige tu OK (pensiones,
+         impuestos) → espera TU decisión en el panel. No se publica sin ella.
+  ROJO   alguna comprobación falla con claridad (cifra que no está en los datos oficiales, duplicado, falta el
+         aviso, SEO incorrecto…) → rechazada, con el motivo anotado. Si hay rojo y ámbar a la vez, manda el rojo.
+Todo queda en trabajo/<lote>/<pieza>/calidad.json y en el historial de fabrica/registro.json (auditoría).
 
-  1. fuente_y_fecha   La página enlaza cada fuente usada, con su fecha de actualización y el trimestre.
+Comprobaciones (las 7 primeras son las que el panel enseña en la lista del robot):
+  fuente_oficial  Cada fuente usada está enlazada y su dominio está en «robot.dominios_oficiales».
+  fecha_vigencia  Cada fuente tiene fecha de actualización o referencia, la página la muestra y dice el
+                  trimestre; la descarga no tiene más de «datos.max_dias_desde_descarga» días.
+
+  (antes «fuente_y_fecha»: ahora son las dos anteriores)
   2. aviso            Contiene «Referencia orientativa, no es una tasación.» (vivienda).
   3. tests            Pasan los tests del proyecto (Python + Node). Se ejecutan una vez por lote.
   4. cifras           Cada número del texto redactado existe en los datos oficiales de la pieza.
-  5. texto_unico      Similitud (shingles de palabras) con cualquier otra página ≤ umbral.
+  5. texto_unico      Similitud (shingles de palabras) con cualquier otra página ≤ «robot.similitud_duda».
   6. sin_duplicados   Ni el tema, ni el slug, ni el título están ya aprobados/empaquetados.
   7. longitud         Texto dentro de los límites de palabras.
   8. terminos         No menciona portales inmobiliarios.
   9. html_seguro      Sin recursos externos, sin cookies; anuncios y banner desactivados.
  10. formula          Pensiones/impuestos: fórmula registrada en formulas_verificadas.json con
                       URL del BOE/AEAT, artículo, vigencia en curso y casos de prueba que pasan.
+ 11. seo              <html lang="es">, <title>, título ≤ máx., meta description dentro de límites, un solo <h1>.
 """
-from html import escape
+import datetime as dt
+from html import escape, unescape
 import importlib.util
 import re
 import subprocess
@@ -33,15 +46,40 @@ DOMINIOS_FORMULA = {"www.boe.es", "boe.es", "sede.agenciatributaria.gob.es", "ww
 
 
 # ------------------------------------------------------------------ comprobaciones
-def c_fuente_y_fecha(html, datos):
+def _fuentes(datos):
     f = datos["ficha"]
-    fallos = []
     for k in ("fuente_vt", "fuente_suelo_total", "fuente_suelo_tramo", "fuente_poblacion"):
         fu = f.get(k)
         if not fu or (k.startswith("fuente_suelo") and not f.get(k.replace("fuente_", ""))):
             continue
-        if not all(u in html or escape(u) in html for u in (fu["url"], fu["url_pagina"])):
-            fallos.append(f"falta el enlace a la fuente {fu['id']}")
+        yield k, fu
+
+
+def c_fuente_oficial(html, datos, rcfg):
+    """Cada fuente está enlazada en la página y su dominio es oficial (lista cerrada en config.json)."""
+    fallos = []
+    dominios = set(rcfg["dominios_oficiales"])
+    for _, fu in _fuentes(datos):
+        for campo in ("url", "url_pagina"):
+            u = fu.get(campo)
+            if not u:
+                fallos.append(f"la fuente {fu.get('id')} no tiene «{campo}»: no se puede verificar")
+                continue
+            if urlparse(u).hostname not in dominios:
+                fallos.append(f"la fuente {fu.get('id')} enlaza a un dominio no oficial ({urlparse(u).hostname})")
+            if u not in html and escape(u) not in html:
+                fallos.append(f"falta el enlace a la fuente {fu.get('id')}")
+    if not list(_fuentes(datos)):
+        fallos.append("la pieza no declara ninguna fuente")
+    return fallos
+
+
+def c_fecha_vigencia(html, datos, max_dias):
+    """Fecha de actualización (o de referencia) de cada fuente visible en la página, trimestre indicado y
+    datos descargados hace no más de `max_dias` días."""
+    f = datos["ficha"]
+    fallos = []
+    for k, fu in _fuentes(datos):
         fecha = fu.get("ultima_actualizacion_fuente") or (f["poblacion"]["periodo"] if k == "fuente_poblacion" else None)
         if not fecha:
             fallos.append(f"la fuente {fu['id']} no tiene fecha de actualización ni de referencia")
@@ -49,9 +87,40 @@ def c_fuente_y_fecha(html, datos):
         a, m, d = fecha[:10].split("-")
         if f"{d}/{m}/{a}" not in html:
             fallos.append(f"falta la fecha de actualización o referencia de {fu['id']}")
-    p = f["periodo"]
-    if f"{p[-1]}.º trimestre de {p[:4]}" not in html:
+        desc = fu.get("fecha_descarga")
+        if not desc:
+            fallos.append(f"la fuente {fu['id']} no tiene fecha de descarga")
+        elif (dt.date.fromisoformat(hoy()) - dt.date.fromisoformat(desc[:10])).days > max_dias:
+            fallos.append(f"datos de {fu['id']} descargados hace más de {max_dias} días ({desc[:10]})")
+    p = f.get("periodo")
+    if not p or f"{p[-1]}.º trimestre de {p[:4]}" not in html:
         fallos.append("no se indica el trimestre de los datos")
+    return fallos
+
+
+def c_seo(html, meta, rcfg):
+    """Metadatos SEO con límites objetivos."""
+    s = rcfg["seo"]
+    fallos = []
+    if not re.search(r'<html[^>]*\blang="es"', html):
+        fallos.append('falta <html lang="es">')
+    if not re.search(r"<title>[^<]{5,}</title>", html):
+        fallos.append("falta <title>")
+    tit = (meta.get("titulo") or "").strip()
+    if not tit:
+        fallos.append("la redacción no tiene título")
+    elif len(tit) > s["max_titulo"]:
+        fallos.append(f"título de {len(tit)} caracteres (máximo {s['max_titulo']})")
+    m = re.search(r'<meta name="description" content="([^"]*)"', html)
+    if not m:
+        fallos.append("falta la meta description")
+    else:
+        n = len(unescape(m.group(1)))
+        if not s["min_descripcion"] <= n <= s["max_descripcion"]:
+            fallos.append(f"meta description de {n} caracteres (entre {s['min_descripcion']} y {s['max_descripcion']})")
+    h1 = len(re.findall(r"<h1\b", html))
+    if h1 != 1:
+        fallos.append(f"la página tiene {h1} <h1> (debe tener uno)")
     return fallos
 
 
@@ -188,42 +257,79 @@ def textos_existentes(esp, excluir_slug):
     return otros
 
 
-# ------------------------------------------------------------------ estación
-def main():
-    esp, a = arrancar("e6")
-    d = esp.dir_lote(a.lote)
-    piezas = esp.piezas(d.name)
-    temas = catalogo()
-    cfg = esp.config["calidad"]
-    pendientes = activas(piezas)
-    fallos_tests = ejecutar_tests() if pendientes else []
-    if pendientes:
-        esp.log("e6", "info" if not fallos_tests else "error", "Tests del proyecto: " + ("OK" if not fallos_tests else "; ".join(fallos_tests)))
-    else:
-        esp.log("e6", "info", "No hay piezas que revisar en este lote.")
-    aprobadas_lote = {}
-    n_ok = 0
-    for p in pendientes:
-        p["estacion"] = "e6"
-        t = temas[p["tema"]]
-        informe = {"pieza": p["id"], "fecha": hoy(), "comprobaciones": {}}
-        if t["categoria"] in ("pensiones", "impuestos"):
-            informe["comprobaciones"]["formula"] = c_formula(t)
-        html_p = d / p["id"] / "index.html"
-        if not html_p.exists():
-            informe["comprobaciones"]["construccion"] = ["no hay página construida"]
+# ------------------------------------------------------------------ veredicto del robot
+LISTA_ROBOT = [("fuente_oficial", "Fuente oficial"), ("fecha_vigencia", "Fecha de vigencia"),
+               ("cifras", "Cifras iguales a las oficiales"), ("texto_unico", "Texto único"),
+               ("sin_duplicados", "Sin duplicados"), ("aviso", "Aviso orientativo"), ("seo", "Metadatos SEO")]
+EXTRAS = {"tests": "Tests del proyecto", "formula": "Fórmula BOE/AEAT", "longitud": "Longitud del texto",
+          "terminos": "Términos prohibidos", "html_seguro": "HTML seguro", "construccion": "Construcción",
+          "error_script": "Error de un script"}
+
+
+def veredicto(comprobaciones: dict, categoria: str, rcfg: dict):
+    """(semaforo, lista, motivo). Criterios objetivos de config.json → «robot»:
+    - una comprobación con fallos es «fallo» si está en «comprobaciones_rojas», si no «duda» (ámbar);
+    - una comprobación de la lista del panel que no se pudo ejecutar es «duda»;
+    - rojo si hay algún «fallo»; si no, ámbar si hay alguna «duda» o la categoría está en «siempre_ambar»;
+      verde SOLO si todo es «ok»."""
+    rojas = set(rcfg["comprobaciones_rojas"])
+    lista = []
+    for cid, nombre in LISTA_ROBOT + [(k, v) for k, v in EXTRAS.items() if k in comprobaciones]:
+        if cid not in comprobaciones:
+            res, det = "duda", "no se pudo comprobar"
+        elif not comprobaciones[cid]:
+            res, det = "ok", ""
         else:
+            res = "fallo" if cid in rojas else "duda"
+            det = "; ".join(comprobaciones[cid])
+        lista.append({"id": cid, "nombre": nombre, "resultado": res, "detalle": det})
+    fallos = [c for c in lista if c["resultado"] == "fallo"]
+    dudas = [c for c in lista if c["resultado"] == "duda"]
+    if fallos:
+        return "rojo", lista, " | ".join(f"{c['nombre']}: {c['detalle']}" for c in fallos)
+    motivos = [f"{c['nombre']}: {c['detalle']}" for c in dudas]
+    if categoria in rcfg["siempre_ambar"]:
+        motivos.append(f"{categoria.capitalize()}: tu OK es obligatorio aunque todo salga bien")
+    if motivos:
+        return "ambar", lista, " | ".join(motivos)
+    return "verde", lista, None
+
+
+def _seguro(fn, *args):
+    """Ejecuta una comprobación; si el script falla, el resultado es dudoso (ámbar), nunca verde."""
+    try:
+        return fn(*args)
+    except Exception as e:  # noqa: BLE001
+        return [f"error del script al comprobar ({type(e).__name__}: {e})"]
+
+
+def revisar_pieza(esp, p, d, t, cfg, rcfg, fallos_tests, extra_textos=None) -> dict:
+    """Pasa el robot por una pieza construida en `d`. Devuelve el informe (no cambia la pieza)."""
+    informe = {"pieza": p["id"], "fecha": hoy(), "revisado": ahora(), "comprobaciones": {}}
+    if t["categoria"] in ("pensiones", "impuestos"):
+        informe["comprobaciones"]["formula"] = _seguro(c_formula, t)
+    html_p = d / "index.html"
+    if not html_p.exists():
+        informe["comprobaciones"]["construccion"] = ["no hay página construida"]
+    else:
+        try:
             html = html_p.read_text(encoding="utf-8")
-            texto = (d / p["id"] / "texto.txt").read_text(encoding="utf-8")
-            datos = leer_json(d / p["id"] / "datos.json")
-            meta = leer_json(d / p["id"] / "redaccion_meta.json", {})
+            texto = (d / "texto.txt").read_text(encoding="utf-8")
+            datos = leer_json(d / "datos.json")
+            meta = leer_json(d / "redaccion_meta.json", {})
+        except Exception as e:  # noqa: BLE001
+            informe["comprobaciones"]["error_script"] = [f"no se pudieron leer los ficheros de la pieza ({e})"]
+        else:
             texto_total = " ".join([meta.get("titulo", ""), meta.get("descripcion", ""), meta.get("entradilla", ""), texto])
             otros = textos_existentes(esp, p["slug"])
-            otros.update(aprobadas_lote)
-            unico, peor = c_texto_unico(texto, otros, cfg)
-            reg = esp.registro()
+            otros.update(extra_textos or {})
+            otros.pop(p["slug"], None)
+            try:
+                unico, peor = c_texto_unico(texto, otros, dict(cfg, max_similitud=rcfg["similitud_duda"]))
+            except Exception as e:  # noqa: BLE001
+                unico, peor = [f"error del script al comprobar ({e})"], (0.0, None)
             dup = []
-            for r in reg:
+            for r in esp.registro():
                 if r["id"] == p["id"] or r["estado"] not in ("aprobada", "empaquetada"):
                     continue
                 if r["tema"] == p["tema"] or r["slug"] == p["slug"]:
@@ -231,38 +337,81 @@ def main():
                 elif r.get("titulo") and normaliza(r["titulo"]) == normaliza(meta.get("titulo", "")):
                     dup.append(f"título idéntico al de la pieza {r['id']}")
             informe["comprobaciones"].update({
-                "fuente_y_fecha": c_fuente_y_fecha(html, datos),
-                "aviso": c_aviso(html, cfg),
-                "tests": fallos_tests,
-                "cifras": c_cifras(texto_total, datos["cifras_citables"], cfg),
+                "fuente_oficial": _seguro(c_fuente_oficial, html, datos, rcfg),
+                "fecha_vigencia": _seguro(c_fecha_vigencia, html, datos, esp.config["datos"]["max_dias_desde_descarga"]),
+                "cifras": _seguro(c_cifras, texto_total, datos["cifras_citables"], cfg),
                 "texto_unico": unico,
                 "sin_duplicados": dup,
-                "longitud": c_longitud(texto, cfg),
-                "terminos": c_terminos(texto_total, cfg),
-                "html_seguro": c_html_seguro(html),
+                "aviso": _seguro(c_aviso, html, cfg),
+                "seo": _seguro(c_seo, html, meta, rcfg),
+                "tests": fallos_tests,
+                "longitud": _seguro(c_longitud, texto, cfg),
+                "terminos": _seguro(c_terminos, texto_total, cfg),
+                "html_seguro": _seguro(c_html_seguro, html),
             })
             informe["similitud_maxima"] = {"valor": round(peor[0], 3), "con": peor[1]}
             n_cifras = len(numeros_en_texto(texto_total))
             informe["cifras_verificadas"] = {"total": n_cifras, "ok": n_cifras - len(informe["comprobaciones"]["cifras"])}
-        fallos = [f"{k}: {m}" for k, ms in informe["comprobaciones"].items() for m in ms]
-        informe["resultado"] = "rechazada" if fallos else "aprobada"
-        escribir_json(d / p["id"] / "calidad.json", informe)
-        p["fecha_qc"] = ahora()  # momento del veredicto (aprobada o rechazada)
-        if fallos:
-            rechazar(p, "e6", " | ".join(fallos))
-            esp.log("e6", "error", f"{p['slug']} RECHAZADA: {p['motivo']}")
+    sem, lista, motivo = veredicto(informe["comprobaciones"], t["categoria"], rcfg)
+    informe.update({"semaforo": sem, "lista": lista, "motivo": motivo,
+                    "resultado": "rechazada" if sem == "rojo" else "aprobada"})
+    return informe
+
+
+def evento_robot(informe: dict) -> dict:
+    """Entrada de auditoría para el historial de registro.json."""
+    return {"fecha": informe["revisado"], "evento": "revision_robot", "semaforo": informe["semaforo"],
+            "comprobaciones": {c["id"]: c["resultado"] for c in informe["lista"]},
+            "motivo": informe["motivo"], "similitud_maxima": (informe.get("similitud_maxima") or {}).get("valor")}
+
+
+# ------------------------------------------------------------------ estación
+def main():
+    esp, a = arrancar("e6")
+    d = esp.dir_lote(a.lote)
+    piezas = esp.piezas(d.name)
+    temas = catalogo()
+    cfg = esp.config["calidad"]
+    rcfg = esp.config["robot"]
+    pendientes = activas(piezas)
+    try:
+        fallos_tests = ejecutar_tests() if pendientes else []
+    except Exception as e:  # noqa: BLE001
+        fallos_tests = [f"no se pudieron ejecutar los tests ({e})"]
+    if pendientes:
+        esp.log("e6", "info" if not fallos_tests else "error", "Tests del proyecto: " + ("OK" if not fallos_tests else "; ".join(fallos_tests)))
+    else:
+        esp.log("e6", "info", "No hay piezas que revisar en este lote.")
+    aprobadas_lote = {}
+    n = {"verde": 0, "ambar": 0, "rojo": 0}
+    for p in pendientes:
+        p["estacion"] = "e6"
+        dp = d / p["id"]
+        informe = revisar_pieza(esp, p, dp, temas[p["tema"]], cfg, rcfg, fallos_tests, aprobadas_lote)
+        escribir_json(dp / "calidad.json", informe)
+        p["fecha_qc"] = ahora()  # momento del veredicto
+        p["semaforo"] = informe["semaforo"]
+        n[informe["semaforo"]] += 1
+        if informe["semaforo"] == "rojo":
+            rechazar(p, "e6", informe["motivo"])
+            esp.log("e6", "error", f"{p['slug']} ROJO (rechazada): {p['motivo']}")
         else:
-            # Aprobada por el control de calidad, pero NO se empaqueta: espera tu decisión (estación 7)
+            # Verde: el empaquetado (estación 7) la aprueba sola. Ámbar: espera TU decisión.
             p["estado"] = "aprobada"
             p["estacion"] = "e7"
-            p["aprobada_qc"] = True
-            p["motivo"] = None
-            aprobadas_lote[p["slug"]] = texto
-            n_ok += 1
-            esp.log("e6", "ok", f"{p['slug']} aprobada (similitud máx. {informe['similitud_maxima']['valor']}); espera tu decisión")
-        esp.anotar_registro(p)
+            p["aprobada_qc"] = informe["semaforo"] == "verde"
+            p["motivo"] = informe["motivo"]
+            if (dp / "texto.txt").exists():
+                aprobadas_lote[p["slug"]] = (dp / "texto.txt").read_text(encoding="utf-8")
+            sim = (informe.get("similitud_maxima") or {}).get("valor")
+            if informe["semaforo"] == "verde":
+                esp.log("e6", "ok", f"{p['slug']} VERDE (similitud máx. {sim})")
+            else:
+                esp.log("e6", "aviso", f"{p['slug']} ÁMBAR, espera tu OK: {p['motivo']}")
+        esp.anotar_registro(p, evento_robot(informe))
     esp.guardar_piezas(piezas, d.name)
-    esp.estacion("e6", "ok", n_ok)
+    esp.log("e6", "info", f"Robot: {n['verde']} verdes, {n['ambar']} ámbar, {n['rojo']} rojas")
+    esp.estacion("e6", "ok", n["verde"] + n["ambar"])
     return 0
 
 

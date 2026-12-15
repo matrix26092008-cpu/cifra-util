@@ -147,12 +147,15 @@ class Espacio:
         return leer_json(self.registro_p, [])
 
     CAMPOS_REGISTRO = ("id", "tema", "slug", "categoria", "titulo", "estado", "motivo", "lote", "fecha",
-                       "fecha_qc", "aprobada_qc", "decision", "comentarios_usuario")
+                       "fecha_qc", "aprobada_qc", "decision", "comentarios_usuario", "semaforo")
 
-    def anotar_registro(self, pieza: dict) -> None:
+    def anotar_registro(self, pieza: dict, evento: dict | None = None) -> None:
+        """Guarda el estado actual de la pieza y, si se da, añade `evento` a su historial (auditoría:
+        revisiones del robot, decisiones tuyas o automáticas, publicación). El historial nunca se borra."""
         reg = self.registro()
         previo = next((r for r in reg if r["id"] == pieza["id"]), {})
         nuevo = {k: pieza.get(k, previo.get(k)) for k in self.CAMPOS_REGISTRO}
+        nuevo["historial"] = list(previo.get("historial") or []) + ([evento] if evento else [])
         # «aprobada_qc» no se pierde nunca: es el histórico de piezas que pasaron el control de calidad
         nuevo["aprobada_qc"] = bool(nuevo.get("aprobada_qc") or previo.get("aprobada_qc"))
         reg = [r for r in reg if r["id"] != pieza["id"]] + [nuevo]

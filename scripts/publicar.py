@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Publica la web con un solo comando: fábrica → sitio → comprobaciones → git commit → git push.
 
-La web se sirve desde Cloudflare Pages (o GitHub Pages), que publica sola la carpeta sitio/ cada vez que
-llega un commit nuevo a la rama del repositorio. Este script NO sube nada si falla cualquier comprobación.
+La web se sirve desde Cloudflare Workers (wrangler.jsonc), que publica sola la carpeta sitio/ cada vez que
+llega un commit nuevo a la rama main. Este script NO sube nada si falla cualquier comprobación.
+Solo salen páginas que pasaron el robot (verde, o ámbar con tu OK), con el tope diario de la rampa
+(fabrica/lib/despacho.py). Con la publicación en pausa (fabrica/pausa.py publicacion on) no se sube nada.
 
 Uso:
   .venv/bin/python scripts/publicar.py                 # fábrica + construir + comprobar + commit + push
@@ -33,8 +35,8 @@ PY = sys.executable
 SITIO = RAIZ / "sitio"
 CONFIG = RAIZ / "web" / "plantilla" / "config.json"
 # Qué se versiona en cada publicación (el resto del proyecto se commitea a mano)
-RUTAS_PUBLICACION = ["sitio", "listas_para_publicar", "fabrica/redaccion", "data/aprobaciones.json",
-                     "data/publicadas.csv", "data/visitas.csv"]
+RUTAS_PUBLICACION = ["sitio", "listas_para_publicar", "fabrica/redaccion", "fabrica/registro.json",
+                     "data/aprobaciones.json", "data/publicadas.csv", "data/visitas.csv"]
 
 
 def paso(titulo: str):
@@ -91,29 +93,44 @@ def comprobar_sitio() -> list[str]:
 
 
 def anotar_publicadas() -> int:
-    """Añade a data/publicadas.csv las páginas de la fábrica que aún no figuran (para el dashboard)."""
+    """Anota en data/publicadas.csv las páginas nuevas de hoy según el despacho (puerta del robot + tope del día)
+    y añade el evento «publicada» a su historial en fabrica/registro.json."""
     import csv
+    sys.path.insert(0, str(RAIZ / "fabrica" / "lib"))
+    import despacho
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
     base = cfg["url_base"].strip().rstrip("/")
     ruta = RAIZ / "data" / "publicadas.csv"
-    ya = set()
-    if ruta.exists():
-        with ruta.open(encoding="utf-8", newline="") as f:
-            ya = {fila.get("slug", "") for fila in csv.DictReader(f)}
-    else:
+    if not ruta.exists():
         ruta.write_text("slug,url,fecha_publicacion\n", encoding="utf-8")
+    pl = despacho.plan(RAIZ)
+    hoy = dt.date.today().isoformat()
+    por_slug = {f["slug"]: f for f in pl["incluir"]}
     nuevas = []
-    for ficha_p in sorted((RAIZ / "listas_para_publicar").glob("*/ficha.json")):
-        ficha = json.loads(ficha_p.read_text(encoding="utf-8"))
-        if ficha["slug"] in ya:
-            continue
-        rel = Path(ficha["ruta_publicacion"]).relative_to("sitio").as_posix()
+    for slug in pl["nuevas_hoy"]:
+        rel = Path(por_slug[slug]["ruta_publicacion"]).relative_to("sitio").as_posix()
         url = f"{base}/{rel[:-len('index.html')]}" if rel.endswith("index.html") else f"{base}/{rel}"
-        nuevas.append([ficha["slug"], url, dt.date.today().isoformat()])
+        nuevas.append([slug, url, hoy])
     if nuevas:
         with ruta.open("a", encoding="utf-8", newline="") as f:
             csv.writer(f).writerows(nuevas)
+        reg_p = RAIZ / "fabrica" / "registro.json"
+        reg = json.loads(reg_p.read_text(encoding="utf-8"))
+        piezas = {por_slug[s]["pieza"]: u for s, u, _ in nuevas}
+        ahora = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        for r in reg:
+            if r.get("id") in piezas:
+                r.setdefault("historial", []).append({"fecha": ahora, "evento": "publicada", "url": piezas[r["id"]]})
+        reg_p.write_text(json.dumps(reg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if pl["en_espera_tope"]:
+        print(f"  · {len(pl['en_espera_tope'])} páginas aprobadas esperan al tope de mañana")
+    if pl["bloqueadas"]:
+        print(f"  · {len(pl['bloqueadas'])} páginas bloqueadas por la puerta del robot (ver construir)")
     return len(nuevas)
+
+
+def publicacion_pausada() -> bool:
+    return (RAIZ / "data" / "PAUSA_PUBLICACION").exists()
 
 
 def git(*args, check=True) -> subprocess.CompletedProcess:
@@ -193,11 +210,14 @@ def main() -> int:
     if git("remote", "get-url", "origin", check=False).returncode != 0:
         print("  · No hay repositorio remoto «origin»: queda guardado en local, sin publicar.")
         return 0
+    if publicacion_pausada():
+        print("  · PUBLICACIÓN EN PAUSA (data/PAUSA_PUBLICACION): el commit queda en local y no se sube.")
+        return 0
     rama = git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
     for intento in range(4):
         r = git("push", "-u", "origin", rama, check=False)
         if r.returncode == 0:
-            print(f"  ✓ subido a origin/{rama}: Cloudflare Pages lo publicará en un minuto")
+            print(f"  ✓ subido a origin/{rama}: Cloudflare lo publicará en un minuto")
             return 0
         print(f"  · push falló (intento {intento + 1}/4): {r.stderr.strip()[:200]}")
         time.sleep(2 ** (intento + 1))

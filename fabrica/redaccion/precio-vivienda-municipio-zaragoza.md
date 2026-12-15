@@ -1,6 +1,6 @@
 ---
 tema: viv-M50297
-titulo: Zaragoza, por debajo de la media española pero lejos de su pico de 2007
+titulo: Zaragoza, bajo la media española y lejos de su pico de 2007
 descripcion: Valor tasado de la vivienda libre en Zaragoza en el 2.º trimestre de 2026: 2240,3 €/m², un 4,9 % bajo la media de España. Evolución y suelo urbano.
 entradilla: Zaragoza tasa su vivienda libre en 2240,3 euros por metro cuadrado, todavía por debajo del máximo que alcanzó en 2007.
 periodo_datos: 2026T2

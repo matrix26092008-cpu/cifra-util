@@ -27,6 +27,12 @@ def cargar_estacion(nombre):
 
 E1, E2, E6 = cargar_estacion("e1_radar"), cargar_estacion("e2_selector"), cargar_estacion("e6_calidad")
 CFG = json.loads((FAB / "config.json").read_text(encoding="utf-8"))["calidad"]
+# Los tests fijan su propio ritmo (el real lo decide el titular en fabrica/config.json)
+RITMO = {"max_paginas_dia": 5, "max_fraccion_categoria": 0.4}
+
+
+def cfg_prueba(**extra) -> str:
+    return json.dumps(dict(RITMO, **extra))
 TEMAS = catalogo()
 
 
@@ -120,6 +126,125 @@ DEMO = str(FAB / "demo" / "demanda_demo.csv")
 MADRID, MALAGA = "precio-vivienda-municipio-madrid", "precio-vivienda-municipio-malaga"
 
 
+class Robot(unittest.TestCase):
+    """Semáforo del robot inspector con los criterios de config.json → «robot»."""
+    R = json.loads((FAB / "config.json").read_text(encoding="utf-8"))["robot"]
+    TODO_OK = {k: [] for k in ("fuente_oficial", "fecha_vigencia", "cifras", "texto_unico", "sin_duplicados", "aviso", "seo",
+                               "tests", "longitud", "terminos", "html_seguro")}
+
+    def test_verde_solo_si_todo_ok(self):
+        sem, lista, motivo = E6.veredicto(dict(self.TODO_OK), "vivienda", self.R)
+        self.assertEqual(sem, "verde")
+        self.assertIsNone(motivo)
+        self.assertEqual([c["id"] for c in lista[:7]], ["fuente_oficial", "fecha_vigencia", "cifras", "texto_unico",
+                                                       "sin_duplicados", "aviso", "seo"])
+
+    def test_dudas_dan_ambar(self):
+        for cid in ("fuente_oficial", "fecha_vigencia", "texto_unico", "tests"):
+            sem, _, motivo = E6.veredicto(dict(self.TODO_OK, **{cid: ["algo dudoso"]}), "vivienda", self.R)
+            self.assertEqual(sem, "ambar", cid)
+            self.assertIn("algo dudoso", motivo)
+        c = dict(self.TODO_OK)
+        del c["seo"]  # comprobación que no se pudo ejecutar: nunca verde
+        self.assertEqual(E6.veredicto(c, "vivienda", self.R)[0], "ambar")
+
+    def test_fallos_claros_dan_rojo_y_mandan_sobre_ambar(self):
+        for cid in ("cifras", "sin_duplicados", "aviso", "seo"):
+            self.assertEqual(E6.veredicto(dict(self.TODO_OK, **{cid: ["mal"]}), "vivienda", self.R)[0], "rojo", cid)
+        self.assertEqual(E6.veredicto(dict(self.TODO_OK, cifras=["x"], texto_unico=["y"]), "vivienda", self.R)[0], "rojo")
+
+    def test_pensiones_e_impuestos_siempre_ambar(self):
+        for cat in ("pensiones", "impuestos"):
+            sem, _, motivo = E6.veredicto(dict(self.TODO_OK, formula=[]), cat, self.R)
+            self.assertEqual(sem, "ambar")
+            self.assertIn("OK es obligatorio", motivo)
+
+    def test_error_del_script_es_ambar(self):
+        def revienta(*_):
+            raise ValueError("roto")
+        self.assertTrue(E6._seguro(revienta)[0].startswith("error del script"))
+
+    def test_seo(self):
+        html = '<html lang="es"><title>Un título correcto</title><meta name="description" content="' + "d" * 80 + '"><h1>x</h1>'
+        self.assertEqual(E6.c_seo(html, {"titulo": "Título"}, self.R), [])
+        self.assertTrue(E6.c_seo(html, {"titulo": "t" * 71}, self.R))
+        self.assertTrue(E6.c_seo(html.replace("<h1>x</h1>", ""), {"titulo": "Título"}, self.R))
+        self.assertTrue(E6.c_seo(html.replace('lang="es"', ""), {"titulo": "Título"}, self.R))
+
+
+class Despacho(unittest.TestCase):
+    """Puerta del robot, rampa 5 → 20 → 50 → 100 y pausa de la publicación."""
+
+    def setUp(self):
+        import hashlib
+        import despacho
+        self.D = despacho
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+        (self.tmp / "data").mkdir()
+        self.cfg = {"max_paginas_dia": 400, "robot": {"siempre_ambar": ["pensiones", "impuestos"]},
+                    "publicacion": {"escalones": [5, 20, 50, 100], "dias_por_escalon": 2, "rampa_desde": "2026-12-15"}}
+        self.reg = []
+        for n in range(30):
+            self.pagina(f"p{n:02d}", "verde")
+
+    def pagina(self, slug, sem, cat="vivienda", por="robot", reg_sem=None, decision_por="robot"):
+        import hashlib
+        d = self.tmp / "listas_para_publicar" / slug
+        d.mkdir(parents=True)
+        (d / "index.html").write_text(f"<p>{slug}</p>", encoding="utf-8")
+        sha = hashlib.sha256((d / "index.html").read_bytes()).hexdigest()
+        ficha = {"pieza": slug, "slug": slug, "categoria": cat, "semaforo": sem, "sha256": sha,
+                 "ruta_publicacion": f"sitio/{cat}/{slug}/index.html", "aprobacion": {"por": por}}
+        (d / "ficha.json").write_text(json.dumps(ficha), encoding="utf-8")
+        self.reg.append({"id": slug, "historial": [{"evento": "revision_robot", "semaforo": reg_sem or sem},
+                                                   {"evento": "decision", "por": decision_por, "decision": "aprobar"}]})
+
+    def plan(self, hoy="2026-12-15"):
+        rp = self.tmp / "registro.json"
+        rp.write_text(json.dumps(self.reg), encoding="utf-8")
+        return self.D.plan(self.tmp, hoy, self.cfg, rp)
+
+    def publicar(self, slugs, fecha):
+        p = self.tmp / "data" / "publicadas.csv"
+        filas = p.read_text(encoding="utf-8") if p.exists() else "slug,url,fecha_publicacion\n"
+        p.write_text(filas + "".join(f"{s},https://x/{s}/,{fecha}\n" for s in slugs), encoding="utf-8")
+
+    def test_rampa(self):
+        pl = self.plan()
+        self.assertEqual((pl["escalon_actual"], pl["tope_hoy"], len(pl["nuevas_hoy"]), len(pl["en_espera_tope"])), (1, 5, 5, 25))
+        self.publicar(pl["nuevas_hoy"], "2026-12-15")
+        pl = self.plan("2026-12-15")  # mismo día: el cupo ya está gastado
+        self.assertEqual((len(pl["incluir"]), pl["nuevas_hoy"]), (5, []))
+        pl = self.plan("2026-12-16")  # segundo día del primer escalón
+        self.assertEqual(pl["tope_hoy"], 5)
+        self.publicar(pl["nuevas_hoy"], "2026-12-16")
+        pl = self.plan("2026-12-17")  # dos días con publicaciones: sube a 20
+        self.assertEqual((pl["escalon_actual"], pl["tope_hoy"], len(pl["nuevas_hoy"])), (2, 20, 20))
+
+    def test_puerta_del_robot(self):
+        self.pagina("roja", "rojo")
+        self.pagina("ambar-sin-ok", "ambar")
+        self.pagina("ambar-con-ok", "ambar", por="titular", decision_por="titular")
+        self.pagina("pension-verde", "verde", cat="pensiones")
+        self.pagina("ficha-falsa", "verde", reg_sem="rojo")
+        self.cfg["publicacion"]["escalones"] = [100]
+        pl = self.plan()
+        self.assertEqual(set(pl["bloqueadas"]), {"roja", "ambar-sin-ok", "pension-verde", "ficha-falsa"})
+        self.assertIn("ambar-con-ok", pl["nuevas_hoy"])
+        # página cambiada después de la revisión: fuera
+        (self.tmp / "listas_para_publicar" / "p00" / "index.html").write_text("<p>otra</p>", encoding="utf-8")
+        self.assertIn("p00", self.plan()["bloqueadas"])
+
+    def test_pausa(self):
+        self.publicar(["p00"], "2026-12-14")
+        (self.tmp / "data" / "PAUSA_PUBLICACION").write_text("pausa", encoding="utf-8")
+        pl = self.plan()
+        self.assertTrue(pl["pausada"])
+        self.assertEqual(pl["nuevas_hoy"], [])
+        self.assertEqual([f["slug"] for f in pl["incluir"]], ["p00"])  # lo ya publicado sigue
+
+
 class EspacioDePrueba:
     """Ayudante: un espacio temporal aislado (sus data/, listas_para_publicar/, estado... viven dentro)."""
 
@@ -127,7 +252,7 @@ class EspacioDePrueba:
         self.tmp = Path(tempfile.mkdtemp())
         self.env = dict(os.environ, FABRICA_HOY="2026-12-14")
         # Los tests del flujo de aprobación usan el modo manual; el automático tiene su propio test
-        (self.tmp / "config.json").write_text(json.dumps({"aprobacion": "manual"}), encoding="utf-8")
+        (self.tmp / "config.json").write_text(cfg_prueba(aprobacion="manual"), encoding="utf-8")
 
     def tearDown(self):
         shutil.rmtree(self.tmp)
@@ -245,7 +370,7 @@ class EstadoJs(EspacioDePrueba, unittest.TestCase):
 @SIN_E2E
 class TopesIA(EspacioDePrueba, unittest.TestCase):
     def test_tope_diario_no_crea_encargo_y_avisa(self):
-        (self.tmp / "config.json").write_text(json.dumps({"aprobacion": "manual", "ia": {"tope_dia": 1, "tope_semana": 40}}), encoding="utf-8")
+        (self.tmp / "config.json").write_text(cfg_prueba(aprobacion="manual", ia={"tope_dia": 1, "tope_semana": 40}), encoding="utf-8")
         env = dict(self.env, FABRICA_REDACCION=str(self.tmp / "redaccion_vacia"))
         est = self.demo(env)
         self.assertEqual(len(list((self.tmp / "encargos").glob("*.md"))), 1)  # solo UN encargo: el segundo choca con el tope
@@ -271,7 +396,7 @@ class TopesIA(EspacioDePrueba, unittest.TestCase):
     def test_semana_es_ventana_de_7_dias_incluyendo_hoy(self):
         from unittest import mock
         from fabrica_comun import Espacio, escribir_json
-        (self.tmp / "config.json").write_text(json.dumps({"aprobacion": "manual", "ia": {"tope_dia": 10, "tope_semana": 3}}), encoding="utf-8")
+        (self.tmp / "config.json").write_text(cfg_prueba(aprobacion="manual", ia={"tope_dia": 10, "tope_semana": 3}), encoding="utf-8")
         esp = Espacio(self.tmp)
         usos = [{"fecha": f, "pieza": f"p{i}", "tipo": "redaccion"}
                 for i, f in enumerate(["2026-12-07", "2026-12-08", "2026-12-10", "2026-12-14"])]
@@ -400,7 +525,7 @@ class Aprobacion(EspacioDePrueba, unittest.TestCase):
 @SIN_E2E
 class AprobacionAutomatica(EspacioDePrueba, unittest.TestCase):
     def test_lo_que_supera_calidad_se_empaqueta_salvo_decision_tuya(self):
-        (self.tmp / "config.json").write_text(json.dumps({"aprobacion": "automatica"}), encoding="utf-8")
+        (self.tmp / "config.json").write_text(cfg_prueba(aprobacion="semaforo"), encoding="utf-8")
         datos = self.tmp / "data"
         datos.mkdir(exist_ok=True)
         (datos / "aprobaciones.json").write_text(json.dumps({"version": 1, "generado": "2026-12-14T10:00:00Z", "decisiones": [
@@ -411,7 +536,8 @@ class AprobacionAutomatica(EspacioDePrueba, unittest.TestCase):
         self.assertTrue((listas / MADRID / "index.html").exists())
         self.assertFalse((listas / MALAGA).exists())  # tu decisión manda sobre la automática
         ficha = json.loads((listas / MADRID / "ficha.json").read_text(encoding="utf-8"))
-        self.assertIn("automática", ficha["aprobacion"]["comentario"])
+        self.assertEqual(ficha["aprobacion"]["por"], "robot")
+        self.assertEqual(ficha["semaforo"], "verde")
 
 
 class Dashboard(EspacioDePrueba, unittest.TestCase):
