@@ -269,6 +269,23 @@ def cargar_visitas(esp):
 
 
 # ------------------------------------------------------------------ dashboard
+def serie_webs(publicadas: list[dict], h: dt.date) -> list[dict]:
+    por_dia = {}
+    for p in publicadas:
+        f = (p.get("fecha_publicacion") or "")[:10]
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", f):
+            por_dia[f] = por_dia.get(f, 0) + 1
+    if not por_dia:
+        return []
+    d, fin, total, out = dt.date.fromisoformat(min(por_dia)) - dt.timedelta(days=1), h, 0, []
+    while d <= fin:
+        k = d.isoformat()
+        total += por_dia.get(k, 0)
+        out.append({"fecha": k, "nuevas": por_dia.get(k, 0), "total": total})
+        d += dt.timedelta(days=1)
+    return out
+
+
 def dashboard(esp, reg: list[dict]):
     temas = catalogo_cache()
     h = dt.date.fromisoformat(hoy())
@@ -337,6 +354,8 @@ def dashboard(esp, reg: list[dict]):
         "visitas_30d": v30,
         "por_categoria": por_cat,
         "serie_visitas": [{"fecha": k, "visitas": serie[k]} for k in sorted(serie)],
+        # Webs en la web por día (data/publicadas.csv): nuevas ese día y total acumulado al acabar el día
+        "serie_webs": serie_webs(publicadas, h),
         "top_paginas": top_paginas,
         "fuente_visitas": FUENTE_VISITAS,
         "actualizado": ahora(),
