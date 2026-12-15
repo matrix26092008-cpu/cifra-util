@@ -41,5 +41,12 @@ archivo. No depende de que el ordenador del titular esté encendido. **Un turno 
 6. Guardar el estado de la fábrica: `git add fabrica/registro.json fabrica/redaccion fabrica/cola_devuelta.json
    fabrica/ia_uso.json fabrica/trabajo listas_para_publicar data/publicadas.csv data/ordenes.json && git commit -m "Turno automático AAAA-MM-DD HH:MM"`
    (si hay algo) y `git push origin main` (hasta 4 reintentos con espera).
+6b. Actualizar el panel del titular en claude.ai (SIEMPRE, aunque no haya cambios: así el panel nunca se queda atrás):
+   `FABRICA_SIN_E2E=1 .venv/bin/python fabrica/ejecutar.py --estado && .venv/bin/python scripts/panel_compartible.py`
+   y publícalo con la herramienta de artifacts `publish_files`: slug `13cadaca-be07-4e2f-a777-396f0db79779`,
+   `base_version` = la versión que devuelva `get_artifact` de ese slug, `mode` "replace", y en `files` TODOS los ficheros
+   de `fabrica/panel_publicado/` (cada uno con `as` = su ruta relativa dentro de esa carpeta, p. ej. `index.html`,
+   `paginas/parte0.js`, y `path` = su ruta absoluta). No cambies el título ni las capacidades. Si la herramienta no está
+   disponible o falla, dilo en el informe y sigue.
 7. Informe final, breve y en español: piezas producidas, verdes / ámbar / rojas (con motivo), publicadas hoy,
    cuántas esperan el OK del titular, y cualquier problema. Si no había nada que hacer, dilo en una línea y termina.
