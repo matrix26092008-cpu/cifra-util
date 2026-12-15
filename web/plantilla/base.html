@@ -6,7 +6,7 @@
 <title>{{TITULO_COMPLETO}}</title>
 <meta name="description" content="{{DESCRIPCION}}">
 {{HEAD_EXTRA}}<meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <script>/* tema antes de pintar: evita el parpadeo. Se guarda en localStorage (no es una cookie). */
 (function(){try{var t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
@@ -60,5 +60,7 @@
 {{JS_COMUN}}
 </script>
 {{SCRIPTS}}
+<script>/* contador anónimo de páginas vistas: solo la ruta, al mismo servidor, sin cookies ni identificadores */
+if(!navigator.webdriver&&/^https?:$/.test(location.protocol)&&navigator.sendBeacon){try{navigator.sendBeacon('/_c',location.pathname)}catch(e){}}</script>
 </body>
 </html>

@@ -29,7 +29,7 @@ web/herramientas/           código de cada herramienta
 tests/                      tests con celdas reales de la fuente (Python) y del cálculo (Node)
 ejemplos/ejemplos.csv       plantilla vacía para tus anotaciones manuales. NO se publica.
 data/publicadas.csv         lo que HAS publicado (slug,url,fecha_publicacion): lo rellenas tú
-data/visitas.csv            visitas por página (fecha,url_o_slug,visitas,origen): lo rellenas tú, SIN analítica con cookies
+data/visitas.csv            visitas por página (fecha,url_o_slug,visitas,origen): lo rellena scripts/leer_visitas.py con el contador propio y anónimo de la web (worker/), sin cookies
 data/aprobaciones.json      tus decisiones exportadas del panel (no se crea solo)
 listas_para_publicar/       páginas aprobadas (automática o manualmente); forman parte de la web publicada
 fabrica/                    la fábrica de páginas y su panel (fabrica/index.html); ver fabrica/LEEME.md

@@ -317,7 +317,7 @@ def construir_fuentes():
 <tbody>{''.join(filas)}</tbody></table></div>
 <p class="ayuda">«Actualizado por la fuente» es la fecha de última modificación que devuelve el servidor oficial al descargar el fichero.</p></section>
 {''.join(bloques)}
-<section class="tarjeta seccion"><h2>Privacidad</h2><p>Sin cookies, sin analítica y sin peticiones a otros servidores. Solo se guarda en tu navegador (localStorage) tu preferencia de tema claro u oscuro.</p></section>
+<section class="tarjeta seccion"><h2>Privacidad</h2><p>Sin cookies y sin peticiones a otros servidores. Solo se guarda en tu navegador (localStorage) tu preferencia de tema claro u oscuro.</p></section>
 """
     (SITIO / "fuentes-y-licencias.html").write_text(pagina("Fuentes y licencias", "Fuentes oficiales y condiciones de reutilización de los datos.", contenido, ""), encoding="utf-8")
 
@@ -353,13 +353,12 @@ def construir_legal():
 """
     privacidad = f"""
 <div class="cabeza-pagina"><h1>Privacidad y cookies</h1>
-<p class="entradilla">Esta web no usa cookies, no tiene analítica y no tiene formularios.</p></div>
+<p class="entradilla">Esta web no usa cookies ni formularios.</p></div>
 <section class="tarjeta seccion"><h2>Responsable</h2>
 <p>{dato(t.get("nombre"))} · {email_html}</p></section>
 <section class="tarjeta seccion"><h2>Qué datos se tratan</h2>
 <ul>
 <li><strong>Cookies:</strong> ninguna, ni propias ni de terceros.</li>
-<li><strong>Analítica:</strong> ninguna.</li>
 <li><strong>En tu navegador:</strong> solo se guarda tu preferencia de tema claro u oscuro (localStorage). No sale de tu dispositivo y puedes borrarla desde tu navegador.</li>
 <li><strong>Alojamiento:</strong> el proveedor que sirve la web puede registrar datos técnicos de conexión (como la dirección IP) para entregar las páginas y por seguridad.</li>
 <li><strong>Correo:</strong> si nos escribes, usaremos tu dirección solo para responderte.</li>
@@ -368,7 +367,7 @@ def construir_legal():
 <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a {email_html}. También puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener noreferrer">www.aepd.es</a>).</p></section>
 """
     (SITIO / "aviso-legal.html").write_text(pagina("Aviso legal", "Titular de la web, condiciones de uso y origen de los datos.", aviso, ""), encoding="utf-8")
-    (SITIO / "privacidad.html").write_text(pagina("Privacidad y cookies", "Esta web no usa cookies ni analítica.", privacidad, ""), encoding="utf-8")
+    (SITIO / "privacidad.html").write_text(pagina("Privacidad y cookies", "Esta web no usa cookies ni formularios.", privacidad, ""), encoding="utf-8")
 
 
 def construir_404():

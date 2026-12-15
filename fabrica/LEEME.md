@@ -92,7 +92,7 @@ La fábrica no publica ni mide nada. Para que el dashboard del panel tenga datos
 slug,url,fecha_publicacion
 precio-vivienda-municipio-madrid,https://tu-dominio.es/vivienda/precio-vivienda-municipio-madrid/,2026-12-20
 
-# data/visitas.csv  — visitas diarias por página (clics de Search Console o estadísticas SIN cookies de tu alojamiento)
+# data/visitas.csv  — visitas diarias por página (contador propio y anónimo de la web, que descarga scripts/leer_visitas.py; o clics de Search Console)
 fecha,url_o_slug,visitas,origen
 2026-12-21,https://tu-dominio.es/vivienda/precio-vivienda-municipio-madrid/,14,search_console
 2026-12-21,precio-vivienda-municipio-madrid,3,alojamiento
@@ -100,7 +100,7 @@ fecha,url_o_slug,visitas,origen
 
 Validación: se **ignoran** las filas con fecha mal formada (se espera `AAAA-MM-DD`), visitas que no sean un entero ≥ 0 o
 una URL que no sea `https`; cada una genera un aviso «error» con el número de línea. `visitas_30d` cuenta los últimos 30
-días naturales incluyendo hoy (`FABRICA_HOY` si está definida). `url_o_slug` se cruza con `publicadas.csv` y con los slugs
+días naturales incluyendo hoy (`FABRICA_HOY` si está definida). `url_o_slug` puede ser una URL https, un slug o una ruta del contador (`/vivienda/x/`; el primer segmento `en-us`, `de`, `fr` o `it` da el país/idioma). Se cruza con `publicadas.csv` y con los slugs
 conocidos para poner título y categoría. Tras editar los CSV: `.venv/bin/python fabrica/ejecutar.py --estado`.
 **Nunca analítica con cookies.**
 

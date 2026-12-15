@@ -219,11 +219,20 @@ def c_terminos(texto, cfg, loc="es"):
     return [f"menciona «{x}»" for x in prohibidos if x in t]
 
 
+BEACON_PERMITIDO = "navigator.sendBeacon){try{navigator.sendBeacon('/_c',location.pathname)}"
+
+
 def c_html_seguro(html):
     fallos = []
     for patron in ('src="http', "src='http", '<link rel="stylesheet"', "fetch(", "XMLHttpRequest", "document.cookie", "<iframe"):
         if patron in html:
             fallos.append(f"HTML contiene {patron}")
+    # Único acceso a red permitido: el contador anónimo de visitas, al mismo servidor (ver web/plantilla/base.html).
+    if "sendBeacon" in html.replace(BEACON_PERMITIDO, ""):
+        fallos.append("HTML contiene un sendBeacon distinto del contador permitido")
+    csp = re.findall(r"connect-src([^;\"]*)", html)
+    if any(c.split() != ["'self'"] for c in csp) or (BEACON_PERMITIDO in html and not csp):
+        fallos.append("la Content-Security-Policy debe permitir solo connect-src 'self' (necesario para el contador)")
     if 'data-hueco="cabecera" data-activo="false"' not in html or 'id="banner-cookies" data-activo="false"' not in html:
         fallos.append("los huecos de anuncio o el banner de cookies no están desactivados")
     if "{{" in html:

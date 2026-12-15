@@ -5,7 +5,7 @@ Lo llama Espacio._guardar_estado cada vez que se escribe estado.json (y por tant
 
 Entradas manuales (las rellenas tú; la fábrica nunca las escribe ni mide nada por su cuenta):
   data/publicadas.csv   slug,url,fecha_publicacion
-  data/visitas.csv      fecha,url_o_slug,visitas,origen      (Search Console «clics» o estadísticas SIN cookies)
+  data/visitas.csv      fecha,url_o_slug,visitas,origen      (contador propio y anónimo de la web — scripts/leer_visitas.py —, o clics de Search Console)
 Las filas inválidas (fecha mal formada, visitas no entera o negativa, URL que no sea https) se IGNORAN y
 generan un aviso de tipo «error» con el número de línea.
 """
@@ -24,8 +24,11 @@ from catalogo import catalogo
 from fabrica_comun import CATEGORIAS, FABRICA, RAIZ, ahora, hoy, leer_json
 from seleccion import ESTADOS_QUE_CUENTAN, bloqueo, seleccionar
 
-FUENTE_VISITAS = ("Las cargas tú a mano en data/visitas.csv (clics de Search Console o estadísticas SIN cookies de tu "
-                  "alojamiento). La fábrica no mide visitas ni usa analítica con cookies.")
+FUENTE_VISITAS = ("Contador propio de páginas vistas de la web, anónimo y sin cookies (lo descarga scripts/leer_visitas.py a "
+                  "data/visitas.csv); también puedes añadir a mano clics de Search Console con otro origen.")
+LOCS_PREFIJO = {"en-us": "en-us", "de": "de", "fr": "fr", "it": "it"}  # primer segmento de la URL → idioma/país
+NOMBRE_LOC = {"es": "España · español", "en-us": "EE. UU. · inglés", "de": "Alemania · alemán", "fr": "Francia · francés",
+              "it": "Italia · italiano"}
 _CATALOGO = None
 
 
@@ -240,6 +243,17 @@ def url_normal(s: str) -> str:
     return f"{u.netloc.lower()}{path}"
 
 
+def loc_de_ruta(valor: str) -> str | None:
+    """Idioma/país por el primer segmento de la ruta (/en-us/…, /de/…, /fr/…, /it/…; el resto de rutas son «es»).
+    Un slug suelto no dice nada (None)."""
+    if "://" in valor:
+        valor = urlparse(valor).path or "/"
+    if not valor.startswith("/"):
+        return None
+    seg = valor.strip("/").split("/")[0]
+    return LOCS_PREFIJO.get(seg, "es")
+
+
 def cargar_publicadas(esp):
     filas, errores = leer_csv(esp.publicadas_p, ("slug", "url", "fecha_publicacion"))
     ok = []
@@ -270,7 +284,7 @@ def cargar_visitas(esp):
             errores.append(f"{rel}: url_o_slug vacío; fila ignorada")
         elif "://" in v and not es_https(v):
             errores.append(f"{rel}: la URL debe ser https «{v}»; fila ignorada")
-        elif "://" not in v and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]*", v):
+        elif "://" not in v and not re.fullmatch(r"/?[A-Za-z0-9][A-Za-z0-9._/%~-]*|/", v):
             errores.append(f"{rel}: url_o_slug no es una URL https ni un slug «{v}»; fila ignorada")
         else:
             ok.append(dict(f, visitas=int(f["visitas"])))
@@ -328,10 +342,12 @@ def dashboard(esp, reg: list[dict]):
     publicadas, err_p = cargar_publicadas(esp)
     visitas, err_v = cargar_visitas(esp)
 
-    info = {t["slug"]: {"titulo": titulo_tema(t), "categoria": t["categoria"]} for t in temas.values()}
+    info = {t["slug"]: {"titulo": titulo_tema(t), "categoria": t["categoria"], "idioma": t.get("idioma") or "es"}
+            for t in temas.values()}
     for r in reg:  # lo producido por la fábrica manda sobre el catálogo (título real de la pieza)
         info[r["slug"]] = {"titulo": r.get("titulo") or info.get(r["slug"], {}).get("titulo") or r["slug"],
-                           "categoria": r.get("categoria") or info.get(r["slug"], {}).get("categoria")}
+                           "categoria": r.get("categoria") or info.get(r["slug"], {}).get("categoria"),
+                           "idioma": r.get("idioma") or info.get(r["slug"], {}).get("idioma") or "es"}
     url_de = {p["slug"]: p["url"] for p in publicadas}
     por_url = {url_normal(p["url"]): p["slug"] for p in publicadas}
 
@@ -345,8 +361,13 @@ def dashboard(esp, reg: list[dict]):
                 if seg in info or seg in url_de:
                     return seg, seg, valor
             return n, None, valor
-        slug = valor.strip("/").split("/")[-1]
-        return slug, (slug if slug in info or slug in url_de else None), None
+        segs = [x for x in valor.split("/") if x and not x.startswith("index.")]
+        if not segs:  # portada «/»
+            return "/", None, None
+        slug = segs[-1]
+        if slug in info or slug in url_de:
+            return slug, slug, None
+        return (valor if valor.startswith("/") else slug), None, None  # p. ej. /calculadoras/ (índices, páginas sin ficha)
 
     creadas = [r for r in reg if r.get("aprobada_qc") or r["estado"] in ("aprobada", "empaquetada")]
     por_cat = {c: {"creadas": 0, "publicadas": 0, "visitas": 0} for c in CATEGORIAS}
@@ -359,6 +380,7 @@ def dashboard(esp, reg: list[dict]):
             por_cat[c]["publicadas"] += 1
 
     serie, paginas, serie_slug = {}, {}, {}
+    por_idioma = {k: {"visitas": 0, "paginas": set()} for k in NOMBRE_LOC}
     total = v30 = 0
     ini30 = h - dt.timedelta(days=29)  # «30 días» = los últimos 30 días naturales incluyendo hoy
     for f in visitas:
@@ -377,8 +399,12 @@ def dashboard(esp, reg: list[dict]):
         c = info.get(slug, {}).get("categoria") if slug else None
         if c in por_cat:
             por_cat[c]["visitas"] += n
+        loc = loc_de_ruta(f["url_o_slug"]) or (info.get(slug, {}).get("idioma") if slug else None) or "es"
+        loc = loc if loc in por_idioma else "es"
+        por_idioma[loc]["visitas"] += n
+        por_idioma[loc]["paginas"].add(clave)
     top = sorted(paginas.items(), key=lambda kv: (-kv[1]["visitas"], kv[0]))[:10]
-    top_paginas = [{"slug": e["slug"], "titulo": info.get(e["slug"], {}).get("titulo") or e["slug"] or clave,
+    top_paginas = [{"slug": e["slug"], "titulo": info.get(e["slug"], {}).get("titulo") or ("Portada" if clave == "/" else e["slug"] or clave),
                     "url": e["url"], "visitas": e["visitas"]} for clave, e in top]
     listas = sum(1 for x in esp.listas.iterdir() if x.is_dir()) if esp.listas.exists() else 0
     dec = [r.get("decision") for r in reg]
@@ -392,6 +418,8 @@ def dashboard(esp, reg: list[dict]):
         "visitas_total": total,
         "visitas_30d": v30,
         "por_categoria": por_cat,
+        "por_idioma": [{"idioma": k, "nombre": NOMBRE_LOC[k], "visitas": v["visitas"], "paginas": len(v["paginas"])}
+                       for k, v in por_idioma.items()],
         "serie_visitas": [{"fecha": k, "visitas": serie[k]} for k in sorted(serie)],
         # Webs en la web por día (data/publicadas.csv): nuevas ese día y total acumulado al acabar el día
         "serie_webs": serie_webs(publicadas, h),

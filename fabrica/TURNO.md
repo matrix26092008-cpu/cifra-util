@@ -17,6 +17,9 @@ archivo. No depende de que el ordenador del titular esté encendido. **Un turno 
 ## Pasos
 1. Preparar (solo si falta `.venv`):
    `python3 -m venv .venv && .venv/bin/pip install -q xlrd==2.0.1 openpyxl==3.1.5`
+1b. Visitas reales (siempre, antes de cualquier otro paso): `.venv/bin/python scripts/leer_visitas.py`
+   (descarga el contador propio de la web y reescribe `data/visitas.csv`; conserva las filas de otros orígenes). Si
+   falla la red o la web aún no responde, el script no toca el fichero y sale con un mensaje: anótalo en el informe y sigue.
 2. Los lunes, o si `data/raw/manifest.json` tiene una descarga de hace más de 60 días, actualizar datos:
    `.venv/bin/python scripts/descargar.py && .venv/bin/python scripts/procesar_vivienda.py`
    (si falla la red, sigue con los datos que hay y anótalo).
@@ -46,7 +49,7 @@ archivo. No depende de que el ordenador del titular esté encendido. **Un turno 
 5. Publicar: `.venv/bin/python scripts/publicar.py` (sale solo lo que el titular ya aprobó; hace commit y push;
    Cloudflare lo despliega). Si no hay nada aprobado, no sale nada nuevo: es lo normal.
 6. Guardar el estado de la fábrica: `git add fabrica/registro.json fabrica/redaccion fabrica/cola_devuelta.json
-   fabrica/ia_uso.json fabrica/trabajo listas_para_publicar data/publicadas.csv data/ordenes.json && git commit -m "Turno automático AAAA-MM-DD HH:MM"`
+   fabrica/ia_uso.json fabrica/trabajo listas_para_publicar data/publicadas.csv data/ordenes.json data/visitas.csv && git commit -m "Turno automático AAAA-MM-DD HH:MM"`
    (si hay algo) y `git push origin main` (hasta 4 reintentos con espera).
 6b. Actualizar el panel del titular en claude.ai (SIEMPRE, aunque no haya cambios: así el panel nunca se queda atrás):
    `FABRICA_SIN_E2E=1 .venv/bin/python fabrica/ejecutar.py --estado && .venv/bin/python scripts/panel_compartible.py`
