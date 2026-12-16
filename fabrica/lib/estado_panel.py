@@ -434,11 +434,143 @@ def dashboard(esp, reg: list[dict]):
         "top_paginas": top_paginas,
         "rendimiento": rendimiento_tipos(temas, publicadas, paginas, reg, serie_slug),
         "fuente_visitas": FUENTE_VISITAS,
+        "visitas_paises": visitas_paises(h),
         "actualizado": ahora(),
     }
     t = ahora()
     avisos = [{"tipo": "error", "texto": e, "fecha": t} for e in (err_p + err_v)[:30]]
     return dash, avisos
+
+
+# ------------------------------------------------------------------ visitas por país (últimos 7 días)
+NOMBRES_PAIS = {
+    "ES": "España", "MX": "México", "AR": "Argentina", "CO": "Colombia", "CL": "Chile", "PE": "Perú", "VE": "Venezuela",
+    "EC": "Ecuador", "GT": "Guatemala", "CU": "Cuba", "BO": "Bolivia", "DO": "República Dominicana", "HN": "Honduras",
+    "PY": "Paraguay", "SV": "El Salvador", "NI": "Nicaragua", "CR": "Costa Rica", "PA": "Panamá", "UY": "Uruguay",
+    "PR": "Puerto Rico", "GQ": "Guinea Ecuatorial", "US": "Estados Unidos", "GB": "Reino Unido", "IE": "Irlanda",
+    "CA": "Canadá", "AU": "Australia", "NZ": "Nueva Zelanda", "IN": "India", "ZA": "Sudáfrica", "PH": "Filipinas",
+    "NG": "Nigeria", "SG": "Singapur", "DE": "Alemania", "AT": "Austria", "CH": "Suiza", "LI": "Liechtenstein",
+    "LU": "Luxemburgo", "FR": "Francia", "BE": "Bélgica", "MC": "Mónaco", "SN": "Senegal", "CI": "Costa de Marfil",
+    "MA": "Marruecos", "TN": "Túnez", "DZ": "Argelia", "IT": "Italia", "SM": "San Marino", "VA": "Ciudad del Vaticano",
+    "PT": "Portugal", "BR": "Brasil", "NL": "Países Bajos", "SE": "Suecia", "NO": "Noruega", "DK": "Dinamarca",
+    "FI": "Finlandia", "PL": "Polonia", "RO": "Rumanía", "RU": "Rusia", "UA": "Ucrania", "TR": "Turquía", "CN": "China",
+    "JP": "Japón", "KR": "Corea del Sur", "ID": "Indonesia", "PK": "Pakistán", "BD": "Bangladés", "EG": "Egipto",
+    "GR": "Grecia", "CZ": "Chequia", "HU": "Hungría", "AE": "Emiratos Árabes Unidos", "SA": "Arabia Saudí",
+    "IL": "Israel", "XX": "Desconocido",
+}
+FECHA_INICIO_PAISES = "2026-12-16"  # día en que empezó el contador por país (commit «Visitas por país»)
+
+
+def visitas_paises(h: dt.date) -> dict:
+    """Visitas de los últimos 7 días por país (data/visitas_paises.csv) y lo que el plan de producción
+    (fabrica/plan_produccion.json, lo genera scripts/plan_produccion.py) va a fabricar a continuación."""
+    import plan_produccion as PP
+    filas, ini = {}, None
+    for f in PP.leer_csv(RAIZ / "data" / "visitas_paises.csv"):
+        fe, n = (f.get("fecha") or "").strip(), (f.get("visitas") or "").strip()
+        if not fecha_valida(fe) or not n.isdigit():
+            continue
+        ini = fe if ini is None or fe < ini else ini
+        d = (h - dt.date.fromisoformat(fe)).days
+        if not (0 <= d < 7) or (fe, f.get("ruta")) in PP.PRUEBAS:
+            continue
+        pais = (f.get("pais") or "XX").strip().upper()
+        pais = pais if re.fullmatch(r"[A-Z]{2}", pais) else "XX"
+        filas[pais] = filas.get(pais, 0) + int(n)
+    total = sum(filas.values())
+    out = [{"pais": p, "nombre": NOMBRES_PAIS.get(p, p), "visitas": n,
+            "idioma": PP.IDIOMA_DE_PAIS.get(p, "otros"), "pct": round(100 * n / total, 1) if total else 0}
+           for p, n in sorted(filas.items(), key=lambda kv: (-kv[1], kv[0]))]
+    plan = leer_json(FABRICA / "plan_produccion.json", None) or {}
+    return {"desde": (h - dt.timedelta(days=6)).isoformat(), "hasta": h.isoformat(), "total_7d": total,
+            "hay_datos": total > 0, "inicio_contador": ini or FECHA_INICIO_PAISES, "filas": out[:30],
+            "con_pais_conocido": sum(f["visitas"] for f in out if f["pais"] != "XX"),
+            "idiomas": plan.get("idiomas") or [], "acciones": (plan.get("acciones") or [])[:8],
+            "plan_generado": plan.get("generado")}
+
+
+# ------------------------------------------------------------------ actividad reciente (para la animación del panel)
+VENTANA_H = 24
+
+
+def _ts(s) -> dt.datetime | None:
+    """ISO 8601 (con o sin zona) → datetime con zona UTC; None si no se entiende."""
+    try:
+        d = dt.datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
+
+
+def calcular_actividad(reg: list[dict], pubs: list[dict], aprobaciones: list[dict], manifiesto: dict,
+                       en_curso: dict, esperan_ok: int, ahora_dt: dt.datetime, hoy_iso: str) -> dict:
+    """Actividad REAL de las últimas 24 h, solo con cuentas sobre lo que ya está en disco (nada inventado).
+    `en_curso` = {"calculadoras_nuevas": n, "encargos_sin_texto": n}."""
+    corte = ahora_dt - dt.timedelta(hours=VENTANA_H)
+    ayer = corte.date().isoformat()
+    eventos = []  # (instante, qué) de todo lo que cuenta como «hubo actividad»
+
+    prod24, prod_hoy, por_cat, ultimas = 0, 0, {}, []
+    for r in reg:
+        t = _ts(r.get("fecha_qc")) if r.get("fecha_qc") else None
+        if (r.get("fecha") or "") == hoy_iso:
+            prod_hoy += 1
+        if t:
+            eventos.append((t, "pieza"))
+            if t >= corte:
+                prod24 += 1
+                por_cat[r.get("categoria") or "otros"] = por_cat.get(r.get("categoria") or "otros", 0) + 1
+                ultimas.append((t, {"categoria": r.get("categoria"), "titulo": r.get("titulo") or r.get("slug") or "",
+                                    "idioma": r.get("idioma") or "es"}))
+    ultimas.sort(key=lambda x: x[0], reverse=True)
+
+    apr24 = 0
+    for a in aprobaciones:
+        t = _ts(a.get("fecha"))
+        if t and a.get("decision") == "aprobar":
+            eventos.append((t, "aprobacion"))
+            apr24 += t >= corte
+
+    pub_hoy = sum(1 for p in pubs if (p.get("fecha_publicacion") or "")[:10] == hoy_iso)
+    # publicadas.csv solo trae el día: «en 24 h» = hoy y, si el reloj lo permite, ayer a partir de la misma hora
+    pub24 = sum(1 for p in pubs if (p.get("fecha_publicacion") or "")[:10] in (hoy_iso, ayer))
+    for p in pubs:
+        f = (p.get("fecha_publicacion") or "")[:10]
+        if fecha_valida(f):
+            eventos.append((dt.datetime.fromisoformat(f).replace(tzinfo=dt.timezone.utc), "publicacion"))
+
+    desc24, desc_ult = 0, None
+    for v in (manifiesto or {}).values():
+        t = _ts(v.get("fecha_descarga")) if isinstance(v, dict) else None
+        if t:
+            eventos.append((t, "descarga"))
+            if t >= corte:
+                desc24 += 1
+
+    ultima = max((e for e in eventos if e[0] <= ahora_dt), key=lambda e: e[0], default=None)
+    return {
+        "ventana_h": VENTANA_H, "calculado": ahora_dt.strftime("%Y-%m-%dT%H:%M:%SZ"), "hoy": hoy_iso,
+        "producidas_hoy": prod_hoy, "producidas_24h": prod24, "producidas_24h_por_categoria": por_cat,
+        "ultimas_producidas": [u[1] for u in ultimas[:3]],
+        "esperan_ok": esperan_ok, "aprobadas_24h": apr24,
+        "publicadas_hoy": pub_hoy, "publicadas_24h": pub24,
+        "descargas_24h": desc24,
+        "en_curso": {"calculadoras_nuevas": en_curso.get("calculadoras_nuevas", 0),
+                     "encargos_sin_texto": en_curso.get("encargos_sin_texto", 0)},
+        "ultima_actividad": ultima[0].strftime("%Y-%m-%dT%H:%M:%SZ") if ultima else None,
+        "ultima_actividad_tipo": ultima[1] if ultima else None,
+    }
+
+
+def actividad(esp, reg: list[dict], pubs: list[dict], esperan_ok: int) -> dict:
+    manifiesto = leer_json(RAIZ / "data" / "raw" / "manifest.json", {}) or {}
+    aprob = (leer_json(esp.aprobaciones_p, {}) or {}).get("decisiones") or []
+    nuevas = sorted((FABRICA / "nuevas").glob("*.json")) if (FABRICA / "nuevas").exists() else []
+    sin_texto = 0
+    if esp.encargos.exists():
+        sin_texto = sum(1 for e in esp.encargos.glob("*.md") if not (esp.redaccion / e.name).exists())
+    return calcular_actividad(reg, pubs, aprob, manifiesto, {"calculadoras_nuevas": len(nuevas), "encargos_sin_texto": sin_texto},
+                              esperan_ok, dt.datetime.now(dt.timezone.utc), hoy())
 
 
 # ------------------------------------------------------------------ punto de entrada
@@ -484,6 +616,7 @@ def completar(esp, est: dict) -> dict:
     est["esperando_ok"] = [p["id"] for p in piezas if p.get("estado") == "aprobada"
                            and (p.get("semaforo") == "ambar" or esp.config.get("aprobacion") == "manual")]
     est["publicacion"] = publicacion(esp)
+    est["actividad"] = actividad(esp, reg, cargar_publicadas(esp)[0], len(est["esperando_ok"]))
     est["ia"] = esp.ia_conteo()
     est["cola"], est["siguiente_tanda"] = cola_y_tanda(esp, reg)
     est["dashboard"], derivados = dashboard(esp, reg)
