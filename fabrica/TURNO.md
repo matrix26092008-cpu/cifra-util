@@ -68,3 +68,7 @@ publicar, panel, commit) y termina con una línea `RESUMEN {json}`. La IA solo s
    disponible o falla, dilo en el informe y sigue.
 7. Informe final, breve y en español: piezas producidas, verdes / ámbar / rojas (con motivo), publicadas hoy,
    cuántas esperan el OK del titular, y cualquier problema. Si no había nada que hacer, dilo en una línea y termina.
+
+
+## Quién da el OK (desde el 16/12/2026)
+El robot aprobador (fabrica/robot_aprobador.py) decide todas las piezas en nombre del titular: verde sin fallos → OK, empaquetado y publicación; ámbar o cualquier fallo → incineradora. El titular solo interviene en pensiones e impuestos.

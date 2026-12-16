@@ -129,7 +129,7 @@ def motivos_navegador(v: dict) -> list[str]:
     return m
 
 
-ESPERAN = ("ámbar", "pensiones", "impuestos", "tope diario")
+ESPERAN = ("pensiones", "impuestos", "tope diario")
 
 
 def a_incinerar(motivos: list[str]) -> bool:
@@ -198,7 +198,10 @@ def main() -> int:
         carpeta = FAB / "trabajo" / p["_lote"] / p["id"]
         html = carpeta / "index.html"
         if p.get("semaforo") != "verde":
-            motivos.append("ámbar: la decide el titular")
+            # Decisión del titular (16/12/2026): «que yo no tenga que dar mi ok, que lo dé el robot». Un ÁMBAR es un
+            # aviso del control de calidad: el robot no publica nada con avisos, así que la desecha (el tema vuelve a la cola).
+            motivo_cal = leer_json(carpeta / "calidad.json", {}).get("motivo") if (carpeta / "calidad.json").exists() else ""
+            motivos.append("ámbar: el control de calidad dio un aviso: " + str(p.get("motivo") or motivo_cal or "sin detalle")[:200])
         if p.get("categoria") in CATEGORIAS_MANUALES:
             motivos.append(f"{p.get('categoria')}: por regla, solo con el OK del titular")
         if not html.exists():
@@ -248,11 +251,17 @@ def main() -> int:
     ahora = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     previo = leer_json(INFORME, {}) if INFORME.exists() else {}
     historial = [h for h in (previo.get("incineradas") or []) if str(h.get("fecha", ""))[:10] >= (dt.date.today() - dt.timedelta(days=7)).isoformat()]
+    revisadas = [h for h in (previo.get("revisadas") or []) if str(h.get("fecha", "")) >= (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")]
     if not a.simular:
         historial += [{"slug": f["slug"], "titulo": f["titulo"], "motivos": f["motivos"], "fecha": ahora} for f in desechadas]
-    escribir_json(INFORME, {"generado": ahora, "aprobadas": len(elegidas), "desechadas": len(desechadas),
+        revisadas += [{"slug": f["slug"], "titulo": f["titulo"], "fecha": ahora,
+                       "veredicto": "ok" if f.get("aprobada") else "incinerada",
+                       "motivo": "" if f.get("aprobada") else "; ".join(f["motivos"][:2])}
+                      for f in informe if f.get("aprobada") or f in desechadas]
+    if not a.simular:
+      escribir_json(INFORME, {"generado": ahora, "aprobadas": len(elegidas), "desechadas": len(desechadas),
                             "esperan_titular": [f for f in informe if not f.get("aprobada") and f not in desechadas],
-                            "incineradas": historial})
+                            "incineradas": historial, "revisadas": revisadas[-2000:]})
     if a.simular or not (elegidas or desechadas):
         print(f"robot_aprobador: {len(elegidas)} aprobaría, {len(desechadas)} desecharía, "
               f"{len(informe) - len(elegidas) - len(desechadas)} esperan al titular"
