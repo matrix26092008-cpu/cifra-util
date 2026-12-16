@@ -233,7 +233,12 @@ def pagina(titulo, descripcion, contenido, raiz, scripts="", actualizado="—", 
 def fecha_es(iso):
     if not iso:
         return "—"
-    a, m, d = iso[:10].split("-")
+    partes = str(iso)[:10].split("-")
+    if len(partes) == 2:  # mes (AAAA-MM), p. ej. series mensuales del Banco de España
+        return f"{partes[1]}/{partes[0]}"
+    if len(partes) == 1:
+        return partes[0]
+    a, m, d = partes
     return f"{d}/{m}/{a}"
 
 
