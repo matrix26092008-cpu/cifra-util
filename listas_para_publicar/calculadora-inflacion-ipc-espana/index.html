@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de inflación IPC España: actualiza tu dinero</title>
+<meta name="description" content="Calcula cuánto equivale hoy una cantidad de otro mes con el IPC general nacional del INE. Índices mensuales reales, fórmula explicada y ejemplo resuelto.">
+<link rel="canonical" href="https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-inflacion-ipc-espana/">
+<link rel="alternate" hreflang="es-ES" href="https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-ahorro-objetivo-cuanto-ahorrar-al-mes/">
+<link rel="alternate" hreflang="es-ES" href="https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-deposito-plazo-fijo-intereses/">
+<link rel="alternate" hreflang="es-ES" href="https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-inflacion-ipc-espana/">
+<link rel="alternate" hreflang="x-default" href="https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-ahorro-objetivo-cuanto-ahorrar-al-mes/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Cifra Útil">
+<meta property="og:title" content="Calculadora de inflación IPC España: actualiza tu dinero">
+<meta property="og:description" content="Calcula cuánto equivale hoy una cantidad de otro mes con el IPC general nacional del INE. Índices mensuales reales, fórmula explicada y ejemplo resuelto.">
+<meta property="og:url" content="https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-inflacion-ipc-espana/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://cifra-util.matrix26092008.workers.dev/"}, {"@type": "ListItem", "position": 2, "name": "Calculadoras", "item": "https://cifra-util.matrix26092008.workers.dev/calculadoras/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de inflación: cuánto valdría hoy tu dinero", "item": "https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-inflacion-ipc-espana/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de inflación IPC España: actualiza tu dinero", "url": "https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-inflacion-ipc-espana/", "description": "Calcula cuánto equivale hoy una cantidad de otro mes con el IPC general nacional del INE. Índices mensuales reales, fórmula explicada y ejemplo resuelto.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "es", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<script>/* tema antes de pintar: evita el parpadeo. Se guarda en localStorage (no es una cookie). */
+(function(){try{var t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<style>
+/* ===== Tokens ===== */
+:root{
+  color-scheme: light;
+  --fondo:#f6f7f9; --superficie:#ffffff; --superficie-2:#f0f2f5; --borde:#dfe3e8; --borde-fuerte:#c5ccd5;
+  --texto:#191919; --texto-2:#555b63; --texto-3:#737a83;
+  --acento:#1b64be; --acento-suave:#e6f0fc; --acento-texto:#ffffff;
+  --aviso-fondo:#fff6db; --aviso-borde:#e0a800; --aviso-texto:#4d3800;
+  --ok:#0a7a28; --mal:#b42318;
+  --serie-1:#257de0; --serie-2:#f47230; --serie-3:#00b894; --serie-4:#f2a600;
+  --barra:#c9d1db; --rejilla:#e9ecf0;
+  --radio:12px; --radio-s:8px; --sombra:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+  --fuente: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --fondo:#121416; --superficie:#191b1e; --superficie-2:#22252a; --borde:#2f343a; --borde-fuerte:#444b53;
+    --texto:#efefef; --texto-2:#b4bac2; --texto-3:#9c9c9c;
+    --acento:#5aa2f2; --acento-suave:#17304f; --acento-texto:#0b1420;
+    --aviso-fondo:#2e2507; --aviso-borde:#d29b00; --aviso-texto:#ffe39a;
+    --ok:#4cc26a; --mal:#ff8a80;
+    --serie-1:#338ced; --serie-2:#e76624; --serie-3:#00a888; --serie-4:#d28e05;
+    --barra:#3a4048; --rejilla:#262a2f;
+    --sombra:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --fondo:#121416; --superficie:#191b1e; --superficie-2:#22252a; --borde:#2f343a; --borde-fuerte:#444b53;
+  --texto:#efefef; --texto-2:#b4bac2; --texto-3:#9c9c9c;
+  --acento:#5aa2f2; --acento-suave:#17304f; --acento-texto:#0b1420;
+  --aviso-fondo:#2e2507; --aviso-borde:#d29b00; --aviso-texto:#ffe39a;
+  --ok:#4cc26a; --mal:#ff8a80;
+  --serie-1:#338ced; --serie-2:#e76624; --serie-3:#00a888; --serie-4:#d28e05;
+  --barra:#3a4048; --rejilla:#262a2f;
+  --sombra:0 1px 2px rgba(0,0,0,.4);
+}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.55 var(--fuente)}
+a{color:var(--acento)}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(1.6rem,1.1rem + 2vw,2.3rem);letter-spacing:-.01em}
+h2{font-size:1.3rem}
+h3{font-size:1.05rem}
+p{margin:0 0 .8em}
+small,.peq{font-size:.85rem}
+.contenedor{width:min(1120px,100% - 2rem);margin-inline:auto}
+.saltar{position:absolute;left:-999px;top:0;background:var(--acento);color:var(--acento-texto);padding:.5rem 1rem;z-index:10}
+.saltar:focus{left:1rem}
+:focus-visible{outline:3px solid var(--acento);outline-offset:2px;border-radius:4px}
+.oculto-visual{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+
+/* ===== Cabecera / pie ===== */
+.cabecera{background:var(--superficie);border-bottom:1px solid var(--borde);position:sticky;top:0;z-index:5}
+.cabecera__fila{display:flex;align-items:center;gap:1rem;min-height:56px}
+.marca{display:flex;align-items:center;gap:.5rem;font-weight:700;color:var(--texto);text-decoration:none;font-size:1.05rem}
+.marca svg{fill:var(--acento)}
+.nav{display:flex;gap:1rem;margin-left:auto;flex-wrap:wrap}
+.nav a{color:var(--texto-2);text-decoration:none;font-size:.95rem}
+.nav a:hover{color:var(--texto)}
+.boton-tema{border:1px solid var(--borde);background:var(--superficie-2);color:var(--texto);border-radius:999px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer}
+.boton-tema svg{fill:currentColor;stroke:currentColor}
+.ico-luna{display:none}
+:root[data-theme="dark"] .ico-sol{display:none} :root[data-theme="dark"] .ico-luna{display:block}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ico-sol{display:none}:root:not([data-theme="light"]) .ico-luna{display:block}}
+@media (max-width:640px){.nav{display:none}.boton-tema{margin-left:auto}}
+.pie{margin-top:3rem;border-top:1px solid var(--borde);background:var(--superficie);color:var(--texto-2);font-size:.9rem;padding:1.5rem 0}
+.pie__meta{color:var(--texto-3)}
+.hueco-anuncio[hidden],.banner-cookies[hidden]{display:none!important}
+.hueco-anuncio{min-height:90px;margin:1rem auto;width:min(1120px,100% - 2rem);border:1px dashed var(--borde-fuerte);border-radius:var(--radio-s)}
+.banner-cookies{position:fixed;inset:auto 1rem 1rem 1rem;background:var(--superficie);border:1px solid var(--borde);padding:1rem;border-radius:var(--radio);box-shadow:var(--sombra);display:flex;gap:1rem;align-items:center}
+
+/* ===== Componentes ===== */
+.cabeza-pagina{padding:2rem 0 1rem}
+.cabeza-pagina .entradilla{color:var(--texto-2);font-size:1.08rem;max-width:62ch}
+.migas{font-size:.85rem;color:var(--texto-3);margin-bottom:.6rem}
+.migas a{color:var(--texto-3)}
+.aviso{display:flex;gap:.8rem;align-items:flex-start;background:var(--aviso-fondo);border:1px solid var(--aviso-borde);border-left-width:6px;color:var(--aviso-texto);border-radius:var(--radio-s);padding:.9rem 1rem;margin:1rem 0}
+.aviso svg{flex:none;fill:currentColor;margin-top:2px}
+.aviso strong{font-size:1.05rem}
+.aviso p{margin:.2rem 0 0}
+.tarjeta{background:var(--superficie);border:1px solid var(--borde);border-radius:var(--radio);padding:1.25rem;box-shadow:var(--sombra)}
+.seccion{margin-top:1.5rem}
+.seccion > h2{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.seccion > h2 .sub{font-size:.9rem;font-weight:400;color:var(--texto-3)}
+.rejilla{display:grid;gap:1rem}
+.rejilla-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.rejilla-4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+label,.etiqueta{display:block;font-size:.85rem;font-weight:600;color:var(--texto-2);margin-bottom:.3rem}
+select,input[type="number"]{width:100%;font:inherit;color:var(--texto);background:var(--superficie);border:1px solid var(--borde-fuerte);border-radius:var(--radio-s);padding:.55rem .7rem;min-height:44px}
+select:disabled{opacity:.6}
+.ayuda{font-size:.8rem;color:var(--texto-3);margin-top:.3rem}
+.segmentado{display:inline-flex;border:1px solid var(--borde-fuerte);border-radius:var(--radio-s);overflow:hidden;flex-wrap:wrap}
+.segmentado button{font:inherit;font-size:.9rem;border:0;background:var(--superficie);color:var(--texto-2);padding:.45rem .8rem;cursor:pointer;min-height:38px}
+.segmentado button+button{border-left:1px solid var(--borde-fuerte)}
+.segmentado button[aria-pressed="true"]{background:var(--acento);color:var(--acento-texto)}
+.boton{font:inherit;border:1px solid var(--borde-fuerte);background:var(--superficie-2);color:var(--texto);border-radius:var(--radio-s);padding:.5rem .9rem;cursor:pointer;min-height:40px}
+.boton:hover{border-color:var(--acento)}
+.cifra{font-size:clamp(1.8rem,1.3rem + 1.6vw,2.4rem);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.cifra .ud{font-size:.5em;font-weight:600;color:var(--texto-2);margin-left:.2rem}
+.dato-meta{font-size:.82rem;color:var(--texto-3);margin-top:.5rem}
+.dato-meta a{color:var(--texto-3)}
+.cambio{display:inline-block;font-weight:600;font-size:.9rem;margin-top:.4rem}
+.cambio.sube{color:var(--ok)} .cambio.baja{color:var(--mal)}
+.chip{display:inline-block;font-size:.75rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;background:var(--superficie-2);color:var(--texto-2);border:1px solid var(--borde)}
+.chip.alerta{background:var(--aviso-fondo);color:var(--aviso-texto);border-color:var(--aviso-borde)}
+.estimacion{border:2px solid var(--aviso-borde)}
+.estimacion .resultado{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.1rem);font-weight:700}
+.formula{font-family:var(--mono);font-size:.85rem;background:var(--superficie-2);border-radius:6px;padding:.4rem .6rem;display:inline-block;margin-top:.4rem;color:var(--texto-2)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--borde);vertical-align:top}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:var(--texto-3);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.mia td{background:var(--acento-suave);font-weight:600}
+.tabla-scroll{overflow-x:auto}
+details{margin-top:.8rem}
+summary{cursor:pointer;color:var(--acento);font-weight:600}
+.leyenda{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.88rem;color:var(--texto-2);margin:.2rem 0 .6rem}
+.leyenda span{display:inline-flex;align-items:center;gap:.4rem}
+.leyenda i{display:inline-block;width:14px;height:3px;border-radius:2px}
+.grafico{position:relative}
+.grafico svg{display:block;width:100%;height:auto;overflow:visible}
+.grafico .eje text{fill:var(--texto-3);font-size:11px}
+.grafico .rejilla-l{stroke:var(--rejilla);stroke-width:1}
+.grafico .linea{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.grafico .etq-fin{font-size:11px;font-weight:600;fill:var(--texto-2)}
+.grafico .cruz{stroke:var(--texto-3);stroke-width:1;stroke-dasharray:3 3}
+.tooltip{position:absolute;pointer-events:none;background:var(--superficie);border:1px solid var(--borde-fuerte);border-radius:var(--radio-s);box-shadow:var(--sombra);padding:.5rem .65rem;font-size:.82rem;min-width:160px;z-index:3}
+.tooltip[hidden]{display:none}
+.tooltip b{display:block;margin-bottom:.2rem}
+.tooltip .fila{display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.tooltip .fila i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:.35rem;vertical-align:middle}
+.ranking{list-style:none;margin:0;padding:0;columns:2 320px;column-gap:2rem}
+.ranking li{display:grid;grid-template-columns:1.6rem minmax(7rem,9.5rem) 1fr auto;align-items:center;gap:.5rem;padding:.18rem 0;font-size:.86rem;break-inside:avoid}
+.ranking .pos{color:var(--texto-3);text-align:right;font-variant-numeric:tabular-nums}
+.ranking .nom{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ranking .barra{height:10px;border-radius:0 4px 4px 0;background:var(--barra);min-width:2px}
+.ranking li.mia .barra{background:var(--serie-1)}
+.ranking li.mia{font-weight:700}
+.ranking .val{font-variant-numeric:tabular-nums;color:var(--texto-2)}
+.lista-fuentes li{margin-bottom:.6rem}
+.tarjetas-herr{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.tarjeta-herr{display:block;text-decoration:none;color:inherit}
+.tarjeta-herr:hover{border-color:var(--acento)}
+.pronto{opacity:.65}
+@media print{.cabecera,.boton-tema,.pie,.hueco-anuncio{display:none}.tarjeta{box-shadow:none}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.lista-analisis{columns:2 260px;column-gap:2rem;padding-left:1.1rem;margin:.4rem 0 0}
+.lista-analisis li{break-inside:avoid;margin:.2rem 0}
+
+/* Nota de método: discreta, pequeña y en color neutro (sin iconos ni alarmas) */
+.nota-metodo{font-size:.82rem;color:var(--texto-suave,#667);margin:.7rem 0 0;line-height:1.45}
+.nota-metodo a{color:inherit}
+.relacionadas ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))}
+
+/* Calculadora de las páginas de zona */
+.calc-fila{display:flex;flex-wrap:wrap;gap:1rem}
+.calc-campo{display:flex;flex-direction:column;gap:.35rem;flex:1 1 14rem;font-size:.9rem;color:var(--texto-2)}
+.calc-campo input,.calc-campo select{font:inherit;font-size:1rem;padding:.6rem .7rem;border:1px solid var(--borde);border-radius:.5rem;background:var(--superficie);color:var(--texto)}
+.calc-res{margin:1rem 0 .2rem;font-size:1rem}
+.calc-res strong{display:block;font-size:2rem;line-height:1.15;color:var(--texto)}
+
+/* Calculadoras de la fábrica (fabrica/calculadoras/) */
+.calc-error{margin:1rem 0 0;padding:.7rem .9rem;border-radius:var(--radio-s);background:var(--aviso-fondo);border:1px solid var(--aviso-borde);color:var(--aviso-texto);font-size:.95rem}
+.calc-res-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-top:1.2rem}
+.calc-res-grid .cifra{font-size:1.45rem;overflow-wrap:anywhere}
+.calc-res-grid .principal{grid-column:1/-1}
+.calc-res-grid .principal .cifra{font-size:clamp(1.9rem,1.4rem + 2vw,2.6rem)}
+.calc-res-grid>div{padding:.2rem 0}
+.calc-modo{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin:0 0 1rem;padding:0;border:0}
+.calc-modo legend{font-size:.85rem;font-weight:600;color:var(--texto-2);margin-bottom:.4rem;padding:0}
+.calc-modo label{display:inline-flex;align-items:center;gap:.5rem;font-weight:500;color:var(--texto);margin:0;min-height:44px}
+.calc-modo input{width:auto;min-height:0;margin:0}
+.calc-campo.oculto{display:none}
+.grafico text{font-family:inherit}
+.tabla-calc{margin-top:1rem}
+.formula-calc{font-size:1.05rem;line-height:1.7;margin:.2rem 0 .4rem}
+.lista-fuentes li{overflow-wrap:anywhere}
+
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a class="marca" href="../../index.html" aria-label="Cifra Útil, inicio">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="11" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg>
+      <span>Cifra Útil</span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="../../vivienda/index.html">Vivienda</a>
+      <a href="../../calculadoras/index.html">Calculadoras</a>
+      <a href="../../index.html#pensiones">Pensiones</a>
+      <a href="../../index.html#impuestos">Impuestos</a>
+      <a href="../../fuentes-y-licencias.html">Fuentes</a>
+    </nav>
+    <button class="boton-tema" type="button" id="boton-tema" aria-label="Cambiar tema claro u oscuro" title="Tema claro / oscuro">
+      <svg class="ico-sol" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+      <svg class="ico-luna" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- HUECO DE ANUNCIO (cabecera). Desactivado: se activa en web/plantilla/config.json -->
+<aside class="hueco-anuncio" data-hueco="cabecera" data-activo="false" hidden aria-hidden="true"></aside>
+
+<main id="contenido" class="contenedor">
+<div class="cabeza-pagina">
+  <div class="migas"><a href="../../index.html">Inicio</a> › <a href="../../calculadoras/index.html">Calculadoras</a> › Calculadora de inflación (IPC de España)</div>
+  <h1>Calculadora de inflación: cuánto valdría hoy tu dinero</h1>
+  <p class="entradilla">Indica una cantidad y dos meses y la calculadora la actualiza con el índice de precios de consumo general de España que publica el INE.</p>
+  <div class="aviso aviso-sobrio" role="note">
+    <div><strong>Cálculo orientativo con el IPC general de España.</strong>
+      <p>Usa el IPC general nacional del INE (índice mensual, base 2021). Tu inflación personal puede ser distinta de la media, porque depende de en qué gastas. El IPC de cada mes se publica a mediados del mes siguiente: no hay datos más allá del último mes publicado.</p></div>
+  </div>
+</div>
+
+<style>
+/* Calculadoras de la fábrica · diseño minimalista de tres colores: tinta/gris (neutro), un acento y un color de alerta.
+   Usa las variables del sitio (claro y oscuro). Sin fuentes web ni recursos externos. */
+.cx{--cx-tinta:var(--texto);--cx-gris:var(--texto-2);--cx-suave:var(--texto-3);--cx-linea:var(--borde);--cx-acento:var(--acento);--cx-alerta:var(--mal);
+  --cx-fondo:var(--superficie);--cx-sub:var(--superficie-2);margin-top:1.5rem}
+.cx *{box-sizing:border-box}
+.cx-cab{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.cx-cab h2{margin:0;font-size:1.25rem;font-weight:650;letter-spacing:-.01em}
+.cx-ejemplo{margin:0;font-size:.82rem;color:var(--cx-suave)}
+.cx-grid{display:grid;gap:1.25rem;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}
+@media (max-width:820px){.cx-grid{grid-template-columns:minmax(0,1fr)}}
+.cx-panel,.cx-resultado{background:var(--cx-fondo);border:1px solid var(--cx-linea);border-radius:16px;padding:1.5rem}
+@media (max-width:520px){.cx-panel,.cx-resultado{padding:1.1rem;border-radius:14px}}
+.cx-resultado{position:sticky;top:72px}
+@media (max-width:820px){.cx-resultado{position:static}}
+.cx-campos{display:grid;gap:1.35rem}
+.cx-fila2{display:grid;gap:1.35rem;grid-template-columns:1fr 1fr}
+@media (max-width:520px){.cx-fila2{grid-template-columns:1fr}}
+.cx-campo label,.cx-campo .cx-etq{display:block;font-size:.86rem;font-weight:600;color:var(--cx-gris);margin:0 0 .4rem}
+.cx-entrada{display:flex;align-items:center;border:1px solid var(--borde-fuerte);border-radius:10px;background:var(--cx-fondo);padding:0 .8rem;transition:border-color .15s,box-shadow .15s}
+.cx-entrada:focus-within{border-color:var(--cx-acento);box-shadow:0 0 0 3px var(--acento-suave)}
+.cx-entrada input{flex:1;min-width:0;border:0;background:transparent;color:var(--cx-tinta);font:inherit;font-size:1.15rem;font-weight:600;padding:.6rem 0;min-height:46px;outline:0;font-variant-numeric:tabular-nums;width:100%}
+.cx-entrada input::-webkit-inner-spin-button{opacity:.4}
+.cx-uni{color:var(--cx-suave);font-weight:600;margin-left:.5rem;white-space:nowrap}
+.cx-campo select{width:100%;font:inherit;font-size:1rem;color:var(--cx-tinta);background:var(--cx-fondo);border:1px solid var(--borde-fuerte);border-radius:10px;padding:.6rem .8rem;min-height:46px}
+.cx-campo select:focus-visible,.cx-campo select:focus{border-color:var(--cx-acento);outline:3px solid var(--acento-suave)}
+.cx-rango{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:.35rem 0 0;cursor:pointer;display:block}
+.cx-rango::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--cx-acento) var(--cx-p,0%),var(--cx-linea) var(--cx-p,0%))}
+.cx-rango::-moz-range-track{height:4px;border-radius:2px;background:var(--cx-linea)}
+.cx-rango::-moz-range-progress{height:4px;border-radius:2px;background:var(--cx-acento)}
+.cx-rango::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--cx-fondo);border:2px solid var(--cx-acento);margin-top:-9px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.cx-rango::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--cx-fondo);border:2px solid var(--cx-acento)}
+.cx-rango:focus-visible{outline:3px solid var(--acento-suave);outline-offset:2px;border-radius:6px}
+.cx-rango:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--acento-suave)}
+.cx-ayuda{font-size:.8rem;color:var(--cx-suave);margin:.35rem 0 0}
+.cx-sub{margin:1.6rem 0 .9rem;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cx-suave);font-weight:700}
+.cx-seg{display:inline-flex;border:1px solid var(--borde-fuerte);border-radius:10px;padding:3px;gap:2px;background:var(--cx-sub);flex-wrap:wrap}
+.cx-seg label{margin:0;cursor:pointer}
+.cx-seg input{position:absolute;opacity:0;pointer-events:none}
+.cx-seg span{display:block;padding:.45rem .9rem;border-radius:7px;font-size:.9rem;font-weight:600;color:var(--cx-gris);min-height:36px;display:flex;align-items:center}
+.cx-seg input:checked+span{background:var(--cx-fondo);color:var(--cx-acento);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.cx-seg input:focus-visible+span{outline:3px solid var(--cx-acento);outline-offset:1px}
+.cx-modo{margin:0 0 1.35rem;padding:0;border:0}
+.cx-modo legend{font-size:.86rem;font-weight:600;color:var(--cx-gris);padding:0;margin-bottom:.45rem}
+/* resultado */
+.cx-etq-res{font-size:.86rem;font-weight:600;color:var(--cx-gris);margin:0}
+.cx-cifra{font-size:clamp(2.5rem,1.6rem + 4vw,3.6rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:.25rem 0 .2rem;color:var(--cx-acento);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cx-cifra small{font-size:.38em;font-weight:600;color:var(--cx-gris);letter-spacing:0;margin-left:.3rem}
+.cx-nota-cifra{margin:0;font-size:.86rem;color:var(--cx-suave)}
+.cx-desglose{margin:1.3rem 0 0;padding:0;list-style:none;border-top:1px solid var(--cx-linea)}
+.cx-desglose li{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--cx-linea);font-size:.95rem}
+.cx-desglose span{color:var(--cx-gris)}
+.cx-desglose b{font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
+.cx-error{margin:0;padding:.8rem 1rem;border-radius:10px;border:1px solid var(--cx-alerta);color:var(--cx-alerta);font-size:.95rem;background:transparent}
+.cx-indicador{margin:1.2rem 0 0;padding:.85rem 1rem;border-radius:12px;background:var(--cx-sub);border-left:4px solid var(--cx-acento);font-size:.92rem}
+.cx-indicador.fuera{border-left-color:var(--cx-alerta)}
+.cx-indicador b{font-variant-numeric:tabular-nums}
+.cx-indicador p{margin:0}
+.cx-indicador p+p{margin-top:.4rem}
+.cx-indicador small{display:block;margin-top:.45rem;color:var(--cx-suave);font-size:.78rem;line-height:1.4}
+/* gráficos */
+.cx-graf{margin-top:1.5rem}
+.cx-graf h3{margin:0 0 .6rem;font-size:.95rem;font-weight:650}
+.cx-graf svg{display:block;width:100%;height:auto;overflow:visible}
+.cx-leyenda{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin:0 0 .6rem;font-size:.84rem;color:var(--cx-gris)}
+.cx-leyenda span{display:inline-flex;align-items:center;gap:.4rem}
+.cx-leyenda i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.cx-a{fill:var(--cx-acento)}.cx-b{fill:var(--cx-suave);opacity:.55}.cx-c{fill:var(--cx-tinta);opacity:.8}
+.cx-la{stroke:var(--cx-acento);fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.cx-lb{stroke:var(--cx-suave);fill:none;stroke-width:2;stroke-dasharray:5 4}
+.cx-eje{stroke:var(--cx-linea);stroke-width:1}
+.cx-txt{fill:var(--cx-suave);font-size:11px;font-family:inherit}
+.cx-txt-f{fill:var(--cx-tinta);font-size:12px;font-weight:600;font-family:inherit}
+.cx-barra{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--cx-linea)}
+.cx-barra i{display:block;height:100%}
+.cx-tabla{margin-top:1.2rem}
+.cx-tabla summary{cursor:pointer;color:var(--cx-acento);font-weight:600;font-size:.92rem}
+.cx-tabla table{margin-top:.6rem;font-size:.88rem}
+.cx-acciones{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.cx-boton{font:inherit;font-size:.9rem;font-weight:600;color:var(--cx-acento);background:transparent;border:1px solid var(--cx-acento);border-radius:10px;padding:.5rem 1rem;min-height:42px;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem}
+.cx-boton:hover{background:var(--acento-suave)}
+.cx-boton:focus-visible{outline:3px solid var(--acento-suave);outline-offset:2px}
+.cx-estado{font-size:.86rem;color:var(--cx-gris)}
+.cx-oculto{display:none!important}
+/* aviso sobrio (sustituye al recuadro amarillo) */
+.aviso.aviso-sobrio{background:transparent;border:0;border-left:3px solid var(--acento);border-radius:0;color:var(--texto-2);padding:.2rem 0 .2rem 1rem;margin:1.2rem 0}
+.aviso.aviso-sobrio svg{display:none}
+.aviso.aviso-sobrio strong{display:block;color:var(--texto);font-size:1rem;font-weight:650}
+.aviso.aviso-sobrio p{font-size:.92rem;margin:.25rem 0 0;max-width:70ch}
+.cx-seccion{margin-top:2.2rem}
+.cx-seccion .tarjeta{border-radius:16px;box-shadow:none}
+.cx .num{font-variant-numeric:tabular-nums}
+.cx-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
+.cx-chip{font-size:.78rem;font-weight:600;padding:.2rem .6rem;border-radius:999px;background:var(--acento-suave);color:var(--cx-acento)}
+@media print{.cx-boton,.cx-rango{display:none}}
+
+</style>
+
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">Actualiza una cantidad con el IPC</h2><p class="cx-ejemplo">Valores de ejemplo: cámbialos por los tuyos.</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <div class="cx-campo"><label for="c-cantidad">Cantidad</label>
+          <div class="cx-entrada"><input id="c-cantidad" type="number" inputmode="decimal"><span class="cx-uni">€</span></div>
+          <input class="cx-rango" id="s-cantidad" type="range" aria-label="Cantidad"></div>
+        <div class="cx-campo"><span class="cx-etq" id="e-desde">Mes de la cantidad</span>
+            <input type="hidden" id="c-desde"><input type="hidden" id="c-hasta">
+            <div class="cx-fila2"><select id="m-desde" aria-labelledby="e-desde"></select><select id="a-desde" aria-labelledby="e-desde"></select></div></div>
+        <div class="cx-campo"><span class="cx-etq" id="e-hasta">Actualizar hasta</span>
+            <div class="cx-fila2"><select id="m-hasta" aria-labelledby="e-hasta"></select><select id="a-hasta" aria-labelledby="e-hasta"></select></div></div>
+        <p class="cx-ayuda" id="r-rango"></p>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res" id="r-etq">Cantidad actualizada</p>
+        <div class="cx-cifra num" id="r-final">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>Variación del IPC entre ambos meses</span><b id="r-var">—</b></li>
+          <li><span>Diferencia con la cantidad inicial</span><b id="r-dif">—</b></li>
+          <li><span>Índice IPC (inicial → final)</span><b id="r-ind">—</b></li>
+        </ul>
+        <div class="cx-graf" id="g-cont">
+          <h3>Lo que vale esa cantidad, año a año</h3>
+          <div class="cx-leyenda"><span><i style="background:var(--cx-acento)"></i>Valor actualizado</span></div>
+          <div id="g-linea"></div>
+          <p class="cx-ayuda cx-leer" id="r-leer" aria-hidden="true"></p>
+        </div>
+        <details class="cx-tabla"><summary>Ver la tabla año a año</summary><div class="tabla-scroll"><table><thead><tr><th>Mes</th><th class="n">Índice IPC</th><th class="n">Valor equivalente</th></tr></thead><tbody id="r-tabla"></tbody></table></div></details>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">Copiar enlace con mis datos</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="seccion" aria-labelledby="t-metodo">
+  <h2 id="t-metodo">Cómo se calcula</h2>
+  <div class="tarjeta">
+    <p class="formula-calc">Cantidad actualizada = Cantidad · IPC<sub>final</sub> / IPC<sub>inicial</sub>. Variación (%) = (IPC<sub>final</sub> / IPC<sub>inicial</sub> − 1) · 100. IPC es el índice general nacional mensual del INE (base 2021 = 100).</p>
+    <p class="nota-metodo">Se multiplica la cantidad por el cociente entre el índice del IPC general nacional del mes final y el del mes inicial (INE, base 2021 = 100). Vale también hacia atrás en el tiempo. Tu caso concreto puede variar. <a href="../../como-calculamos.html">Cómo calculamos</a></p>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="t-texto">
+  <h2 id="t-texto">Cómo se actualiza una cantidad con el IPC</h2>
+  <div class="tarjeta texto-redactado">
+<p>Con el paso del tiempo, un euro compra cada vez menos cosas. La calculadora responde a una pregunta muy concreta: si hoy tienes una cantidad, o la tuviste en un mes anterior, ¿cuánto sería esa misma cantidad en otro mes distinto manteniendo el poder adquisitivo? Para ello usa el índice de precios de consumo (IPC) general nacional del Instituto Nacional de Estadística, en su serie mensual con base 2021 igual a 100.</p>
+<h3>La fórmula</h3>
+<p>El IPC no es un precio, sino un índice: lo que importa es el cociente entre dos meses. La cantidad actualizada es la cantidad inicial multiplicada por el índice del mes final y dividida por el índice del mes inicial. La variación en porcentaje sale de restar uno a ese cociente y multiplicar por 100.</p>
+<p>Lo mismo funciona hacia atrás: si eliges como mes final uno anterior al mes inicial, la calculadora te dice cuánto equivalía antes una cantidad de hoy, y la variación sale negativa.</p>
+<h3>Un ejemplo resuelto</h3>
+<p>Supón que tenías 1.000 € en enero de 2021 y quieres saber cuánto serían en diciembre de 2025. El índice de enero de 2021 es 97,58 y el de diciembre de 2025 es 119,94. El cálculo es 1.000 × 119,94 / 97,58, que da aproximadamente 1.229,13 €. Es decir, la variación acumulada entre ambos meses es del 22,91 %: hacen falta 1.229,13 € para comprar lo que entonces costaba 1.000 €.</p>
+<p>Otro caso más corto: 100 € de diciembre de 2024 equivalen a 102,92 € en diciembre de 2025, una variación del 2,92 %. Es la forma de calcular la inflación interanual a partir de los índices.</p>
+<h3>Qué tener en cuenta</h3>
+<ul><li><strong>Es una media nacional.</strong> El índice general mide la cesta media de consumo de los hogares españoles. Tu inflación personal puede ser mayor o menor según en qué gastes: alquiler, energía, alimentos, transporte o ocio pesan distinto en cada familia.</li><li><strong>Solo hay datos publicados.</strong> La calculadora trabaja con los meses ya publicados por el INE, desde enero de 2002 hasta diciembre de 2025, y no hace previsiones.</li><li><strong>No es una cifra legal por sí sola.</strong> Para actualizar un alquiler, un contrato o una pensión, comprueba qué índice y qué mes de referencia fija la norma o el contrato aplicable, porque pueden diferir del índice general.</li><li><strong>El mismo mes no cambia nada.</strong> Si el mes inicial y el final coinciden, la cantidad queda igual y la variación es cero.</li></ul>
+<p>Los índices se descargan del INE y se incrustan en la página: el cálculo se hace en tu navegador, sin enviar tus cantidades a ningún servidor. En la parte inferior tienes los enlaces a la fuente y la fecha en que se comprobó la fórmula.</p>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="t-fuentes">
+  <h2 id="t-fuentes">Fuentes</h2>
+  <div class="tarjeta"><ul class="lista-fuentes">
+<li><strong>Instituto Nacional de Estadística (INE), Índice de Precios de Consumo (IPC), índice general nacional, base 2021 (serie IPC251852)</strong>. <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=50902" rel="noopener noreferrer">Enlace a la fuente</a> (fuente oficial). Fórmula comprobada con 7 casos de prueba el 16/12/2026.</li>
+<li><strong>Instituto Nacional de Estadística (INE)</strong> — Índice de Precios de Consumo (IPC), base 2021. Serie IPC251852: «Nacional. Índice general. Índice», índice (base 2021 = 100). <a href="https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC251852?date=19920101:20991231" rel="noopener noreferrer">Fichero</a> · <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=50902" rel="noopener noreferrer">Página</a>. Actualizado por la fuente el 16/12/2026; descargado el 16/12/2026. <em>Fuente: Instituto Nacional de Estadística (INE), IPC general nacional, base 2021</em>.</li>
+  </ul>
+  <p class="ayuda">Datos de diciembre de 2025. Cálculo comprobado automáticamente con casos de prueba resueltos de forma independiente. Texto redactado con ayuda de IA y revisado por el control de calidad automático (fuente, fórmula, cifras y originalidad).</p></div>
+</section>
+
+</main>
+
+<!-- HUECO DE ANUNCIO (pie). Desactivado. -->
+<aside class="hueco-anuncio" data-hueco="pie" data-activo="false" hidden aria-hidden="true"></aside>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p><strong>Cifra Útil</strong> · Herramientas con datos oficiales sobre vivienda, pensiones e impuestos.</p>
+    <p>Origen de los datos: Ministerio de Vivienda y Agenda Urbana · Elaboración propia con datos extraídos del sitio web del INE: www.ine.es.</p>
+    <p>Esta web no está vinculada a ningún organismo público ni cuenta con su patrocinio o aprobación. Sin cookies y sin peticiones a otros servidores: todos los cálculos se hacen en tu navegador.</p>
+    <p class="pie__meta">Datos actualizados por la fuente: 16/12/2026 · Página generada: 16/12/2026 · <a href="../../como-calculamos.html">Cómo calculamos</a> · <a href="../../fuentes-y-licencias.html">Fuentes y licencias</a> · <a href="../../aviso-legal.html">Aviso legal</a> · <a href="../../privacidad.html">Privacidad</a></p>
+  </div>
+</footer>
+
+<!-- BANNER DE COOKIES. Desactivado: el sitio no usa cookies. Solo se mostraría si se activa en config.json. -->
+<div class="banner-cookies" id="banner-cookies" data-activo="false" role="dialog" aria-label="Aviso de cookies" hidden>
+  <p>Este sitio no utiliza cookies propias ni de terceros.</p>
+  <button type="button" data-cerrar-banner>Entendido</button>
+</div>
+
+<script>
+/* JS común a todas las páginas. Sin red, sin cookies. */
+(function () {
+  var raiz = document.documentElement;
+  var boton = document.getElementById('boton-tema');
+  function temaEfectivo() {
+    if (raiz.dataset.theme) return raiz.dataset.theme;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  if (boton) {
+    boton.addEventListener('click', function () {
+      var nuevo = temaEfectivo() === 'dark' ? 'light' : 'dark';
+      raiz.dataset.theme = nuevo;
+      try { localStorage.setItem('tema', nuevo); } catch (e) { /* modo privado: sin persistencia */ }
+      document.dispatchEvent(new CustomEvent('tema-cambiado'));
+    });
+  }
+  // Huecos de anuncio y banner de cookies: solo se muestran si la plantilla los activa.
+  document.querySelectorAll('.hueco-anuncio').forEach(function (h) {
+    if (h.dataset.activo === 'true') { h.hidden = false; h.removeAttribute('aria-hidden'); }
+  });
+  var banner = document.getElementById('banner-cookies');
+  if (banner && banner.dataset.activo === 'true') {
+    banner.hidden = false;
+    banner.querySelector('[data-cerrar-banner]').addEventListener('click', function () { banner.hidden = true; });
+  }
+})();
+
+</script>
+<script id="calc-datos">var DATOS={"primero":"2002-01","ultimo":"2025-12","v":[69.53,69.59,70.165,71.118,71.374,71.377,70.882,71.085,71.351,72.058,72.169,72.409,72.111,72.264,72.765,73.357,73.289,73.338,72.878,73.213,73.431,73.926,74.167,74.294,73.773,73.807,74.322,75.34,75.784,75.904,75.328,75.661,75.796,76.575,76.767,76.692,76.046,76.243,76.846,77.953,78.102,78.284,77.805,78.147,78.627,79.266,79.386,79.557,79.234,79.272,79.833,80.959,81.251,81.374,80.89,81.055,80.922,81.254,81.455,81.678,81.129,81.184,81.8,82.93,83.158,83.311,82.704,82.818,83.09,84.167,84.77,85.125,84.598,84.73,85.482,86.402,86.985,87.486,87.066,86.879,86.861,87.16,86.79,86.345,85.281,85.29,85.43,86.264,86.234,86.614,85.874,86.174,85.971,86.584,87.053,87.031,86.158,86.001,86.639,87.562,87.756,87.913,87.519,87.74,87.801,88.603,89.084,89.631,88.975,89.088,89.754,90.871,90.841,90.713,90.226,90.338,90.559,91.273,91.643,91.762,90.753,90.847,91.458,92.743,92.606,92.433,92.217,92.736,93.649,94.445,94.328,94.394,93.188,93.349,93.678,94.028,94.201,94.34,93.853,94.145,93.969,94.351,94.547,94.632,93.373,93.333,93.541,94.373,94.395,94.421,93.533,93.681,93.824,94.261,94.195,93.646,92.141,92.331,92.92,93.774,94.222,94.474,93.597,93.286,92.999,93.595,93.937,93.663,91.876,91.552,92.139,92.785,93.292,93.723,93.041,93.161,93.165,94.23,94.572,95.132,94.609,94.269,94.249,95.154,95.097,95.138,94.482,94.67,94.835,95.71,96.147,96.19,95.153,95.281,95.393,96.181,97.048,97.302,96.604,96.742,96.978,97.875,97.768,97.329,96.085,96.32,96.669,97.644,97.834,97.719,97.113,97.059,97.059,98.001,98.167,98.096,97.139,97.024,96.652,96.944,96.938,97.385,96.511,96.555,96.7,97.208,97.367,97.574,97.583,97.008,97.949,99.105,99.572,100.046,99.292,99.743,100.575,102.425,102.738,103.965,103.567,104.403,107.566,107.375,108.262,110.267,109.986,110.265,109.498,109.866,109.734,109.899,109.668,110.703,111.111,111.773,111.719,112.354,112.544,113.149,113.348,113.676,113.28,113.308,113.404,113.807,114.674,115.472,115.776,116.212,115.66,115.707,115.009,115.726,116.01,116.534,116.733,117.191,117.26,117.997,118.077,118.867,118.777,118.824,118.485,119.301,119.532,119.942]};</script>
+<script id="calc-puro">
+/* Cálculo puro (sin DOM). Misma lógica que fabrica/formulas/inflacion_ipc.py. Usa la variable global DATOS:
+   {primero:"AAAA-MM", ultimo:"AAAA-MM", v:[índices mensuales consecutivos desde «primero»]} (INE, IPC general nacional, base 2021). */
+function num(x){return (x===''||x===null||x===undefined)?NaN:Number(x);}
+function ordinal(p){
+  if(typeof p!=='string'||!/^\d{4}-(0[1-9]|1[0-2])$/.test(p))return null;
+  return parseInt(p.slice(0,4),10)*12+parseInt(p.slice(5),10)-1;
+}
+function textoMes(o){var a=Math.floor(o/12),m=o%12+1;return a+'-'+(m<10?'0':'')+m;}
+function indiceDe(p){
+  var o=ordinal(p),o0=ordinal(DATOS.primero);
+  if(o===null)return null;
+  var k=o-o0;
+  if(k<0||k>=DATOS.v.length)return null;
+  return DATOS.v[k];
+}
+function detalle(e){
+  var c=num(e.cantidad);
+  if(!(c>0&&c<=1e12))return {error:'cantidad'};
+  var iD=indiceDe(e.desde),iH=indiceDe(e.hasta);
+  if(iD===null)return {error:'desde'};
+  if(iH===null)return {error:'hasta'};
+  var o=ordinal(e.desde),oh=ordinal(e.hasta),paso=oh>=o?12:-12,pts=[],p=o;
+  while(paso>0?p<=oh:p>=oh){pts.push(p);p+=paso;}
+  if(pts[pts.length-1]!==oh)pts.push(oh);
+  var tabla=pts.map(function(q){var t=textoMes(q),ix=indiceDe(t);return {periodo:t,indice:ix,valor:c*ix/iD};});
+  return {cantidad_actualizada:c*iH/iD,variacion_pct:(iH/iD-1)*100,indice_desde:iD,indice_hasta:iH,diferencia:c*(iH/iD-1),tabla:tabla};
+}
+function calcular(e){var d=detalle(e);return d.error?null:d.cantidad_actualizada;}
+
+</script>
+<script id="calc-i18n">var I18N={"t":{"titulo":"Actualiza una cantidad con el IPC","ejemplo":"Valores de ejemplo: cámbialos por los tuyos.","cantidad":"Cantidad","desde":"Mes de la cantidad","hasta":"Actualizar hasta","meses":"enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre","rango":"Hay datos desde {a} hasta {b} (último mes publicado por el INE).","res_actualizada":"Cantidad actualizada","res_variacion":"Variación del IPC entre ambos meses","res_diferencia":"Diferencia con la cantidad inicial","res_indices":"Índice IPC (inicial → final)","graf_titulo":"Lo que vale esa cantidad, año a año","leg_valor":"Valor actualizado","tabla_resumen":"Ver la tabla año a año","th_mes":"Mes","th_indice":"Índice IPC","th_valor":"Valor equivalente","nota_cifra":"Equivale a {c} de {d}, en precios de {h}","aria_graf":"Valor equivalente de la cantidad a lo largo del tiempo según el IPC","leer":"{m}: {v}","voz":"Cantidad actualizada de {f}; variación del IPC {v}.","copiar":"Copiar enlace con mis datos","enlace_copiado":"Enlace copiado. Los datos van solo en la dirección, no se envían a ningún sitio.","uni_anios":"años","por_mes":"/mes"},"err":{"cantidad":"Escribe una cantidad mayor que 0.","desde":"El mes inicial debe estar dentro del periodo con datos.","hasta":"El mes final debe estar dentro del periodo con datos."},"c":{"copiar":"Copiar enlace con mis datos","enlace_copiado":"Enlace copiado. Los datos van solo en la dirección, no se envían a ningún sitio.","ejemplo":"Valores de ejemplo: cámbialos por los tuyos.","uni_anios":"años","por_mes":"/mes"}};var CFG={"campos":{"cantidad":{"min":0.01,"max":1000000000000,"rmin":0,"rmax":10000,"paso_rango":50,"valor":1000}},"locale":"es-ES","moneda":"EUR"};</script>
+<script id="calc-ui">
+/* Ayudas de interfaz comunes a las calculadoras (sin red, sin cookies, sin fetch).
+   Necesita las variables I18N (textos del idioma) y CFG (locale, moneda, campos, norma) que incrusta la página. */
+function $(id){return document.getElementById(id);}
+var _nf={};
+function _formato(o){var k=JSON.stringify(o);return _nf[k]||(_nf[k]=new Intl.NumberFormat(CFG.locale,o));}
+function fmt(x,d){d=d===undefined?0:d;return _formato({minimumFractionDigits:d,maximumFractionDigits:d}).format(x);}
+function dinero(x,d){d=d===undefined?2:d;return _formato({style:'currency',currency:CFG.moneda,minimumFractionDigits:d,maximumFractionDigits:d}).format(x);}
+function corto(x){return _formato({notation:'compact',maximumFractionDigits:1}).format(x);}
+function pct(x,d){return fmt(x,d===undefined?1:d)+' %';}
+function escapar(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function T(k,v){var s=(I18N.t&&I18N.t[k]!==undefined)?I18N.t[k]:(I18N.c&&I18N.c[k]!==undefined?I18N.c[k]:k);if(v)for(var n in v)s=s.split('{'+n+'}').join(v[n]);return s;}
+function nodo(id){return $(id);}
+
+/* Campos numéricos con deslizador sincronizado: #c-<id> (número) y #s-<id> (deslizador, opcional). Los rangos salen de CFG.campos. */
+function conf(id){return (CFG.campos&&CFG.campos[id])||{};}
+function pintarRango(s){var mn=+s.min,mx=+s.max,v=+s.value;s.style.setProperty('--cx-p',(mx>mn?Math.max(0,Math.min(100,(v-mn)/(mx-mn)*100)):0)+'%');}
+function iniciarCampo(id){
+  var n=$('c-'+id),s=$('s-'+id),c=conf(id);if(!n)return;
+  if(c.min!==undefined)n.min=c.min;if(c.max!==undefined)n.max=c.max;n.step=c.step||'any';
+  if(c.valor!==undefined&&n.value==='')n.value=c.valor;
+  if(s){s.min=c.rmin!==undefined?c.rmin:c.min;s.max=c.rmax!==undefined?c.rmax:c.max;s.step=c.paso_rango||1;s.value=n.value;pintarRango(s);}
+}
+function ligarCampo(id,alCambiar){
+  var n=$('c-'+id),s=$('s-'+id);if(!n)return;
+  n.addEventListener('input',function(){if(s){s.value=n.value;pintarRango(s);}alCambiar();});
+  n.addEventListener('change',alCambiar);
+  if(s)s.addEventListener('input',function(){n.value=s.value;pintarRango(s);alCambiar();});
+}
+function sincronizar(id){var n=$('c-'+id),s=$('s-'+id);if(n&&s){s.value=n.value;pintarRango(s);}}
+function leerCampos(prefijo,ids){var e={};ids.forEach(function(k){var el=$(prefijo+k);if(el)e[k]=el.value;});return e;}
+function escuchar(prefijo,ids,fn){ids.forEach(function(k){var el=$(prefijo+k);if(el){el.addEventListener('input',fn);el.addEventListener('change',fn);}});}
+
+/* Errores: puro.js devuelve un código (el nombre del campo); el texto sale de I18N.err */
+function mostrarError(cod){
+  var er=$('c-error'),rs=$('c-res');
+  if(cod){er.textContent=(I18N.err&&I18N.err[cod])||cod;er.classList.remove('cx-oculto');rs.classList.add('cx-oculto');}
+  else{er.classList.add('cx-oculto');rs.classList.remove('cx-oculto');}
+}
+
+/* Enlace con tus datos: los parámetros van en la URL (?precio=...), se leen y se escriben solo en el navegador. */
+function parametrosUrl(ids,radios){
+  var p;try{p=new URLSearchParams(location.search);}catch(e){return;}
+  ids.forEach(function(k){if(p.has(k)){var el=$('c-'+k);if(el){el.value=p.get(k);}}});
+  (radios||[]).forEach(function(r){if(p.has(r)){var el=document.querySelector('input[name="'+r+'"][value="'+p.get(r)+'"]');if(el)el.checked=true;}});
+}
+function enlaceActual(ids,radios){
+  var q=[];ids.forEach(function(k){var el=$('c-'+k);if(el&&el.value!=='')q.push(k+'='+encodeURIComponent(el.value));});
+  (radios||[]).forEach(function(r){var el=document.querySelector('input[name="'+r+'"]:checked');if(el)q.push(r+'='+encodeURIComponent(el.value));});
+  return location.origin+location.pathname+(q.length?'?'+q.join('&'):'');
+}
+function iniciarCopiar(ids,radios){
+  var b=$('c-copiar'),est=$('c-copiado');if(!b)return;
+  b.addEventListener('click',function(){
+    var u=enlaceActual(ids,radios),ok=function(){est.textContent=T('enlace_copiado');setTimeout(function(){est.textContent='';},3500);};
+    function respaldo(){var t=document.createElement('textarea');t.value=u;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var r=false;try{r=document.execCommand('copy');}catch(e){}document.body.removeChild(t);if(r)ok();else est.textContent=u;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,respaldo);}else respaldo();
+  });
+}
+
+/* Gráficos SVG propios */
+function escala(max){if(!(max>0))return {paso:1,tope:1};var paso=Math.pow(10,Math.floor(Math.log(max/4)/Math.LN10)),m=[1,2,2.5,5,10];for(var i=0;i<m.length;i++){if(max/(paso*m[i])<=5){paso*=m[i];break;}}return {paso:paso,tope:Math.ceil(max/paso-1e-9)*paso};}
+function ejeY(W,H,ml,mr,mt,mb,tope,paso,Y){var h='';for(var v=0;v<=tope+1e-9;v+=paso){h+='<line class="cx-eje" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'"/><text class="cx-txt" x="'+(ml-8)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end">'+corto(v)+'</text>';}return h;}
+/* Lectura al pasar el ratón o al tocar: llama a cb(indice) que devuelve {x, texto}; mueve la guía vertical y escribe la lectura */
+function interactivo(cont,svgW,n,xDe,cb){
+  var svg=cont.querySelector('svg'),guia=cont.querySelector('.cx-guia'),leer=cont.querySelector('.cx-leer');if(!svg||!guia||!leer)return;
+  function ir(ev){var r=svg.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*svgW,best=0,bd=1e9;for(var i=0;i<n;i++){var d=Math.abs(xDe(i)-x);if(d<bd){bd=d;best=i;}}
+    var o=cb(best);guia.setAttribute('x1',o.x);guia.setAttribute('x2',o.x);guia.style.display='';leer.textContent=o.texto;}
+  svg.addEventListener('pointermove',ir);svg.addEventListener('pointerdown',ir);
+  svg.addEventListener('pointerleave',function(){guia.style.display='none';leer.textContent=leer.getAttribute('data-defecto')||'';});
+}
+
+(function(){
+  var ids=['cantidad','desde','hasta'],MESES=T('meses').split(','),voz=null;
+  var A0=+DATOS.primero.slice(0,4),A1=+DATOS.ultimo.slice(0,4),M1=+DATOS.ultimo.slice(5);
+  iniciarCampo('cantidad');parametrosUrl(ids);sincronizar('cantidad');
+  function mm(n){return (n<10?'0':'')+n;}
+  function llenar(que){
+    var sm=$('m-'+que),sa=$('a-'+que),h='';
+    for(var m=1;m<=12;m++)h+='<option value="'+mm(m)+'">'+escapar(MESES[m-1])+'</option>';
+    sm.innerHTML=h;h='';
+    for(var a=A1;a>=A0;a--)h+='<option value="'+a+'">'+a+'</option>';
+    sa.innerHTML=h;
+  }
+  function fijar(que,p){if(typeof p!=='string'||!/^\d{4}-\d{2}$/.test(p))return false;$('a-'+que).value=p.slice(0,4);$('m-'+que).value=p.slice(5);return $('a-'+que).value===p.slice(0,4);}
+  function leerSel(que){var p=$('a-'+que).value+'-'+$('m-'+que).value;$('c-'+que).value=p;return p;}
+  llenar('desde');llenar('hasta');
+  var prev=(A1-5)+'-'+mm(M1);
+  if(!fijar('hasta',$('c-hasta').value||DATOS.ultimo))fijar('hasta',DATOS.ultimo);
+  if(!fijar('desde',$('c-desde').value||prev))fijar('desde',prev);
+  $('r-rango').textContent=T('rango',{a:MESES[+DATOS.primero.slice(5)-1]+' '+A0,b:MESES[M1-1]+' '+A1});
+  function linea(d){
+    var pts=d.tabla,n=pts.length,W=640,H=250,ml=52,mr=14,mt=10,mb=28,max=0;
+    pts.forEach(function(p){max=Math.max(max,p.valor);});
+    var top=escala(max||1),X=function(i){return n===1?ml+(W-ml-mr)/2:ml+i/(n-1)*(W-ml-mr);},Y=function(v){return mt+(1-v/top.tope)*(H-mt-mb);};
+    var h='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+escapar(T('aria_graf'))+'">'+ejeY(W,H,ml,mr,mt,mb,top.tope,top.paso,Y);
+    var cada=Math.max(1,Math.ceil(n/8)),l='';
+    pts.forEach(function(p,i){
+      l+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.valor).toFixed(1);
+      if(i%cada===0||i===n-1)h+='<text class="cx-txt" x="'+X(i).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle">'+p.periodo.slice(0,4)+'</text>';
+    });
+    h+='<path class="cx-la" d="'+l+'"/>';
+    pts.forEach(function(p,i){h+='<circle class="cx-a" cx="'+X(i).toFixed(1)+'" cy="'+Y(p.valor).toFixed(1)+'" r="3.5"/>';});
+    h+='<line class="cx-guia cx-eje" y1="'+mt+'" y2="'+(H-mb)+'" style="display:none;stroke:var(--cx-gris)"/></svg>';
+    $('g-linea').innerHTML=h;
+    var leer=$('r-leer');leer.textContent='';
+    interactivo($('g-cont'),W,n,X,function(i){var p=pts[i];return {x:X(i),texto:T('leer',{m:nombreMes(p.periodo),v:dinero(p.valor,2)})};});
+  }
+  function nombreMes(p){return MESES[+p.slice(5)-1]+' '+p.slice(0,4);}
+  function pintar(){
+    var e={cantidad:$('c-cantidad').value,desde:leerSel('desde'),hasta:leerSel('hasta')};
+    var d=detalle(e);
+    if(d.error){mostrarError(d.error);return;}
+    mostrarError('');
+    $('r-final').textContent=dinero(d.cantidad_actualizada,2);
+    $('r-nota').textContent=T('nota_cifra',{c:dinero(+e.cantidad,2),d:nombreMes(e.desde),h:nombreMes(e.hasta)});
+    $('r-var').textContent=pct(d.variacion_pct,2);
+    $('r-dif').textContent=dinero(d.diferencia,2);
+    $('r-ind').textContent=fmt(d.indice_desde,3)+' → '+fmt(d.indice_hasta,3);
+    linea(d);
+    $('r-tabla').innerHTML=d.tabla.map(function(r){return '<tr><td>'+escapar(nombreMes(r.periodo))+'</td><td class="n">'+fmt(r.indice,3)+'</td><td class="n">'+dinero(r.valor,2)+'</td></tr>';}).join('');
+    clearTimeout(voz);voz=setTimeout(function(){$('r-voz').textContent=T('voz',{f:dinero(d.cantidad_actualizada,2),v:pct(d.variacion_pct,2)});},700);
+  }
+  ligarCampo('cantidad',pintar);
+  ['m-desde','a-desde','m-hasta','a-hasta'].forEach(function(k){$(k).addEventListener('change',pintar);});
+  iniciarCopiar(ids);pintar();
+})();
+
+</script>
+<script>/* contador anónimo de páginas vistas: solo la ruta, al mismo servidor, sin cookies ni identificadores */
+if(!navigator.webdriver&&/^https?:$/.test(location.protocol)&&navigator.sendBeacon){try{navigator.sendBeacon('/_c',location.pathname)}catch(e){}}</script>
+</body>
+</html>
