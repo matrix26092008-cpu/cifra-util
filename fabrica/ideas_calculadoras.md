@@ -56,10 +56,10 @@ Cada una solo si hay fuente oficial o DOI verificable; si no, `[descartada: moti
 ### Salud y deporte
 - [ ] peso_ideal (fórmulas publicadas con DOI) · grasa_corporal_navy [descartada: no se pudo abrir la fuente primaria (informes NHRC 84-11/84-29 de Hodgdon y Beckett, sin DOI; DTIC devuelve 403) y los coeficientes solo constan en webs secundarias]  · cintura_altura (NICE)
 - [ ] semanas_embarazo y fecha probable de parto (regla de Naegele, SEGO/ACOG) — solo informativa
-- [ ] pasos_a_km · calorias_caminar (Compendium 2024)
-- [ ] vo2max_estimado (Cooper, DOI) · zonas_frecuencia_cardiaca (Karvonen, DOI)
+- [ ] pasos_a_km · calorias_caminar (Compendium 2024) [descartada: calorías al caminar ya las cubre calorias_actividad (códigos de caminar); el Compendium no trae longitud de paso ni pasos por km, y convertir pasos a km exigiría una longitud de paso sin fuente oficial o DOI abierto]
+- [ ] vo2max_estimado (Cooper, DOI) [descartada: Cooper 1968 (JAMA 203:201-204, DOI 10.1001/jama.1968.03140030033008) no se puede abrir (JAMA devuelve 403) y la fórmula (distancia − 504,9)/44,73 solo se ha visto citada en artículos secundarios] · zonas_frecuencia_cardiaca (Karvonen) [descartada: duplicado de frecuencia_cardiaca_maxima, que ya da los latidos al 50-90 % de la reserva con Karvonen; el artículo de 1957 no tiene DOI]
 - [ ] sueño_ciclos (solo con fuente sanitaria oficial)
-- [ ] proteina_diaria (EFSA) · [x] alcohol_unidades (Ministerio de Sanidad: 1 UBE = 10 g, límites 20 g/día hombres y 10 g/día mujeres, informe 2020 abierto; densidad del etanol 0,7893 g/cm³ de PubChem/NIH): hecha (fabrica/nuevas/alcohol_unidades.json; necesita el dominio www.sanidad.gob.es)
+- [x] proteina_diaria (EFSA, tabla 3 del Summary report abierto: PRI 0,83 y AR 0,66 g/kg, embarazo y lactancia): hecha (fabrica/nuevas/proteina_diaria.json; necesita el dominio www.efsa.europa.eu) · [x] alcohol_unidades (Ministerio de Sanidad: 1 UBE = 10 g, límites 20 g/día hombres y 10 g/día mujeres, informe 2020 abierto; densidad del etanol 0,7893 g/cm³ de PubChem/NIH): hecha (fabrica/nuevas/alcohol_unidades.json; necesita el dominio www.sanidad.gob.es)
 - [ ] peso_discos_barra [descartada: la fuente de pesos de barra y discos (IWF, iwf.sport) devuelve 403 y no se pudo abrir ni comprobar] · 1rm variantes de fórmula (Epley, Brzycki con DOI)
 ### Trabajo y estudios
 - [x] nota_media_ponderada · nota_necesaria_examen (RD 1125/2003 art. 5.3, BOE): hecha (fabrica/nuevas/nota_media_ponderada.json)
@@ -76,4 +76,7 @@ Cada una solo si hay fuente oficial o DOI verificable; si no, `[descartada: moti
 - [ ] dias_hasta_fecha [descartada: duplicado de dias_entre_fechas, que ya calcula los días entre cualquier par de fechas, incluida «hoy → fecha» si el usuario pone hoy, y figura con la búsqueda «cuántos días faltan para una fecha»] · [x] semana_del_año como semana_del_anio (ISO 8601, texto reproducido en NIST FIPS PUB 4-1, cláusula 3.17, PDF abierto y comprobado; la norma ISO original es de pago y devuelve 403): hecha (fabrica/nuevas/semana_del_anio.json; necesita el dominio nvlpubs.nist.gov)
 - [x] numeros_romanos (RD 126/2014, BOE: «La numeración romana»; reglas de escritura = convención estándar, no del BOE): hecha (fabrica/nuevas/numeros_romanos.json) · [ ] base_binaria_hex
 ### Por país (variantes)
+- [x] Variantes en-us, de, fr, it de calorias_actividad (libras/kg en en-us): hechas (fabrica/nuevas/calorias_actividad__<loc>.json); ya existían las de imc, 1rm, ritmo_carrera, frecuencia_cardiaca_maxima y calorias_diarias; agua_diaria y proteina_diaria aún sin variantes
 - [ ] Cada calculadora verde → en-us, de, fr, it con la fuente oficial del país (unidades imperiales en en-us).
+
+- [ ] tiempo_carrera_prediccion (Riegel) [descartada: duplicado de ritmo_carrera, que ya predice el tiempo en otra distancia con Riegel T2 = T1·(D2/D1)^1,06]

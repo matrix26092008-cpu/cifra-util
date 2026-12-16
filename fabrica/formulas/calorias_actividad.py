@@ -60,10 +60,20 @@ ACTIVIDADES = (  # (grupo, código del Compendium, MET)
 MET = {c: m for _, c, m in ACTIVIDADES}
 
 
-def detalle(actividad, peso_kg, minutos):
+LB_A_KG = 0.45359237  # definición exacta de la libra avoirdupois (NIST SP 811 / Handbook 44), para las variantes en libras
+
+
+def detalle(actividad, peso_kg=None, minutos=None, peso_lb=None):
+    """El peso se da en kg (peso_kg) o, en las variantes de EE. UU., en libras (peso_lb)."""
     actividad = str(actividad)
     if actividad not in MET:
         raise ValueError("actividad")
+    if peso_kg is None:
+        if peso_lb is None:
+            raise ValueError("peso_kg")
+        peso_kg = peso_lb * LB_A_KG
+    if minutos is None:
+        raise ValueError("minutos")
     if not (20 <= peso_kg <= 300):
         raise ValueError("peso_kg")
     if not (1 <= minutos <= 1440):
@@ -74,6 +84,6 @@ def detalle(actividad, peso_kg, minutos):
     return {"kcal": kcal, "met": met, "kcal_hora": met * peso_kg, "horas": horas}
 
 
-def calcular(actividad, peso_kg, minutos):
+def calcular(actividad, peso_kg=None, minutos=None, peso_lb=None):
     """Kilocalorías gastadas."""
-    return detalle(actividad, peso_kg, minutos)["kcal"]
+    return detalle(actividad, peso_kg, minutos, peso_lb)["kcal"]

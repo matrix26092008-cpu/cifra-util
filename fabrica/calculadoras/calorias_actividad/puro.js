@@ -51,7 +51,7 @@ var ACTIVIDADES=[
 ];
 function metDe(c){for(var i=0;i<ACTIVIDADES.length;i++)if(ACTIVIDADES[i][1]===String(c))return ACTIVIDADES[i][2];return null;}
 function detalle(e){
-  var met=metDe(e.actividad),peso=num(e.peso_kg),min=num(e.minutos);
+  var met=metDe(e.actividad),peso=(e.peso_kg===undefined&&e.peso_lb!==undefined)?num(e.peso_lb)*0.45359237:num(e.peso_kg),min=num(e.minutos);
   if(met===null)return {error:'actividad'};
   if(!(peso>=20&&peso<=300))return {error:'peso_kg'};
   if(!(min>=1&&min<=1440))return {error:'minutos'};

@@ -1,0 +1,140 @@
+{
+ "formula": {
+  "id": "proteina_diaria",
+  "descripcion": "Proteína diaria de referencia para adultos (PRI y necesidad media) según el peso, con los suplementos de embarazo y lactancia, según la EFSA.",
+  "fuente": "EFSA (2017), Dietary Reference Values for nutrients: Summary report, tabla 3 (ARs y PRIs de proteína); basado en EFSA Journal 2012;10(2):2557",
+  "url_fuente": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "EFSA (2017). Dietary Reference Values for nutrients: Summary report. EFSA supporting publication 2017:e15121. https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf (PDF abierto el 16/12/2026; la tabla 3 da, para adultos de 18 años o más, AR 0,66 y PRI 0,83 g/kg de peso y día, y para embarazo +1, +9 y +28 g/d y lactancia +19 y +13 g/d de PRI, +0,52, +7,2, +23, +15 y +10 g/d de AR). Opinión original: EFSA NDA Panel (2012), Scientific Opinion on Dietary Reference Values for protein, EFSA Journal 10(2):2557, https://doi.org/10.2903/j.efsa.2012.2557 (DOI comprobado en Crossref)"
+  ],
+  "formula": "PRI (g/día) = 0,83 × peso (kg) + suplemento; AR (g/día) = 0,66 × peso (kg) + suplemento; suplemento PRI: embarazo +1, +9, +28 g, lactancia +19 g (0-6 meses) o +13 g (después)",
+  "verificado_el": "2026-12-16",
+  "modulo": "proteina_diaria",
+  "avisos_obligatorios": [
+   "No sustituye a un profesional sanitario"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "peso_kg": 70,
+     "situacion": "ninguna"
+    },
+    "esperado": 58.1,
+    "esperado_detalle": {
+     "pri_g": 58.1,
+     "ar_g": 46.2
+    },
+    "origen": "Adulto: PRI 0,83 g/kg y AR 0,66 g/kg (EFSA, tabla 3); 0,83 · 70 = 58,1 g y 0,66 · 70 = 46,2 g, a mano"
+   },
+   {
+    "entrada": {
+     "peso_kg": 60,
+     "situacion": "embarazo_3"
+    },
+    "esperado": 77.8,
+    "esperado_detalle": {
+     "pri_g": 77.8,
+     "ar_g": 62.6
+    },
+    "origen": "0,83 · 60 = 49,8 + 28 g (3.er trimestre) = 77,8 g; AR 0,66 · 60 = 39,6 + 23 = 62,6 g, a mano (tabla 3)"
+   },
+   {
+    "entrada": {
+     "peso_kg": 80,
+     "situacion": "lactancia_0_6"
+    },
+    "esperado": 85.4,
+    "esperado_detalle": {
+     "pri_g": 85.4,
+     "ar_g": 67.8
+    },
+    "origen": "0,83 · 80 = 66,4 + 19 g (0-6 meses) = 85,4 g; AR 52,8 + 15 = 67,8 g, a mano (tabla 3)"
+   },
+   {
+    "entrada": {
+     "peso_kg": 45,
+     "situacion": "embarazo_1"
+    },
+    "esperado": 38.35,
+    "esperado_detalle": {
+     "pri_g": 38.35,
+     "ar_g": 30.22
+    },
+    "origen": "0,83 · 45 = 37,35 + 1 g = 38,35 g; AR 0,66 · 45 = 29,7 + 0,52 = 30,22 g, a mano (tabla 3)"
+   },
+   {
+    "entrada": {
+     "peso_kg": 70,
+     "situacion": "embarazo_2"
+    },
+    "esperado": 67.1,
+    "esperado_detalle": {
+     "pri_g": 67.1,
+     "ar_g": 53.4
+    },
+    "origen": "0,83 · 70 = 58,1 + 9 g = 67,1 g; AR 46,2 + 7,2 = 53,4 g, a mano (tabla 3)"
+   },
+   {
+    "entrada": {
+     "peso_kg": 65,
+     "situacion": "lactancia_6_mas"
+    },
+    "esperado": 66.95,
+    "esperado_detalle": {
+     "pri_g": 66.95,
+     "ar_g": 52.9
+    },
+    "origen": "0,83 · 65 = 53,95 + 13 g = 66,95 g; AR 42,9 + 10 = 52,9 g, a mano (tabla 3)"
+   },
+   {
+    "entrada": {
+     "peso_kg": 30,
+     "situacion": "ninguna"
+    },
+    "esperado": 24.9,
+    "esperado_detalle": {
+     "pri_g": 24.9,
+     "ar_g": 19.8
+    },
+    "origen": "Caso límite (peso mínimo): 0,83 · 30 = 24,9 g y 0,66 · 30 = 19,8 g, a mano"
+   },
+   {
+    "entrada": {
+     "peso_kg": 300,
+     "situacion": "ninguna"
+    },
+    "esperado": 249.0,
+    "esperado_detalle": {
+     "pri_g": 249.0,
+     "ar_g": 198.0
+    },
+    "origen": "Caso límite (peso máximo): 0,83 · 300 = 249 g y 0,66 · 300 = 198 g, a mano"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-proteina-diaria",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "proteina_diaria",
+  "slug": "calculadora-proteina-diaria-gramos-al-dia",
+  "titulo_provisional": "Calculadora de proteína diaria: cuántos gramos necesitas según la EFSA",
+  "palabras_clave": [
+   "calculadora proteina diaria",
+   "cuanta proteina necesito al dia",
+   "gramos de proteina al dia",
+   "proteina diaria recomendada",
+   "calcular proteinas segun peso",
+   "proteina por kilo de peso",
+   "cuantas proteinas debo comer",
+   "proteina embarazo lactancia"
+  ],
+  "grupo": "gimnasio",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": [
+  "www.efsa.europa.eu"
+ ]
+}
