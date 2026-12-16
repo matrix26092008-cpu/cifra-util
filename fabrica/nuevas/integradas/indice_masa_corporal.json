@@ -1,0 +1,144 @@
+{
+ "formula": {
+  "id": "indice_masa_corporal",
+  "descripcion": "Índice de masa corporal de adultos y categoría de la OMS (bajo peso, normal, sobrepeso, obesidad).",
+  "fuente": "Organización Mundial de la Salud (OMS/WHO): ficha «Obesity and overweight» y Observatorio Mundial de la Salud (IMC en adultos)",
+  "url_fuente": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "OMS. Obesity and overweight (ficha descriptiva): IMC = peso (kg)/altura² (m²); sobrepeso: IMC ≥ 25; obesidad: IMC ≥ 30. https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight (comprobada el 16/12/2026)",
+   "OMS. Observatorio Mundial de la Salud, índice de masa corporal: bajo peso en adultos IMC < 18,5; sobrepeso ≥ 25; obesidad ≥ 30. https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/body-mass-index (comprobada el 16/12/2026)"
+  ],
+  "formula": "IMC = peso (kg) / altura (m)²; adultos (≥ 18 años): bajo peso < 18,5; normal 18,5 a < 25; sobrepeso 25 a < 30; obesidad ≥ 30",
+  "verificado_el": "2026-12-16",
+  "modulo": "indice_masa_corporal",
+  "avisos_obligatorios": [
+   "No sustituye a un profesional sanitario"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "peso": 70,
+     "altura": 170,
+     "edad": 30
+    },
+    "esperado": 24.2215,
+    "esperado_detalle": {
+     "imc": 24.2215,
+     "categoria": 1,
+     "peso_min": 53.465,
+     "peso_max": 72.25
+    },
+    "origen": "A mano: 70 / 1,70² = 70 / 2,89 = 24,2215 (18,5 ≤ IMC < 25: normal); 18,5·2,89 = 53,465 y 25·2,89 = 72,25"
+   },
+   {
+    "entrada": {
+     "peso": 50,
+     "altura": 170,
+     "edad": 25
+    },
+    "esperado": 17.301,
+    "esperado_detalle": {
+     "categoria": 0
+    },
+    "origen": "A mano: 50 / 2,89 = 17,3010, por debajo de 18,5 (bajo peso, OMS)"
+   },
+   {
+    "entrada": {
+     "peso": 74,
+     "altura": 200,
+     "edad": 40
+    },
+    "esperado": 18.5,
+    "esperado_detalle": {
+     "categoria": 1
+    },
+    "origen": "Caso límite a mano: 74 / 4 = 18,5 exacto; la OMS define bajo peso como IMC < 18,5, así que 18,5 es normal"
+   },
+   {
+    "entrada": {
+     "peso": 64,
+     "altura": 160,
+     "edad": 35
+    },
+    "esperado": 25.0,
+    "esperado_detalle": {
+     "categoria": 2
+    },
+    "origen": "Caso límite a mano: 64 / 2,56 = 25 exacto; la OMS define sobrepeso desde IMC ≥ 25"
+   },
+   {
+    "entrada": {
+     "peso": 90,
+     "altura": 180,
+     "edad": 40
+    },
+    "esperado": 27.7778,
+    "esperado_detalle": {
+     "categoria": 2
+    },
+    "origen": "A mano: 90 / 3,24 = 27,7778 (sobrepeso, 25 a < 30)"
+   },
+   {
+    "entrada": {
+     "peso": 120,
+     "altura": 200,
+     "edad": 50
+    },
+    "esperado": 30.0,
+    "esperado_detalle": {
+     "categoria": 3
+    },
+    "origen": "Caso límite a mano: 120 / 4 = 30 exacto; la OMS define obesidad desde IMC ≥ 30"
+   },
+   {
+    "entrada": {
+     "peso": 100,
+     "altura": 170,
+     "edad": 50
+    },
+    "esperado": 34.6021,
+    "esperado_detalle": {
+     "categoria": 3
+    },
+    "origen": "A mano: 100 / 2,89 = 34,6021 (obesidad, ≥ 30)"
+   },
+   {
+    "entrada": {
+     "peso": 55,
+     "altura": 160,
+     "edad": 18
+    },
+    "esperado": 21.4844,
+    "esperado_detalle": {
+     "categoria": 1
+    },
+    "origen": "A mano (edad mínima admitida): 55 / 2,56 = 21,4844"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-imc",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "indice_masa_corporal",
+  "slug": "calculadora-imc-indice-masa-corporal",
+  "titulo_provisional": "Calculadora de IMC: índice de masa corporal según la OMS",
+  "palabras_clave": [
+   "calculadora imc",
+   "calcular imc",
+   "indice de masa corporal",
+   "calculadora indice de masa corporal",
+   "imc oms",
+   "peso ideal segun altura",
+   "imc adultos",
+   "como calcular el imc"
+  ],
+  "grupo": "salud",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": [
+  "www.who.int"
+ ]
+}

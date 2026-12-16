@@ -1,0 +1,177 @@
+{
+ "calculadora": {
+  "id": "frecuencia_cardiaca_maxima",
+  "descripcion": "Frecuencia cardiaca máxima estimada (Tanaka) y pulsaciones por porcentaje de la reserva cardiaca (método de Karvonen).",
+  "fuente": "Publicación científica (no organismo oficial): Tanaka, Monahan y Seals (2001), J Am Coll Cardiol 37(1):153-156; Karvonen, Kentala y Mustala (1957), Ann Med Exp Biol Fenn 35(3):307-315",
+  "url_fuente": "https://doi.org/10.1016/S0735-1097(00)01054-8",
+  "tipo_fuente": "publicacion_cientifica",
+  "referencias": [
+   "Tanaka H, Monahan KD, Seals DR (2001). Age-predicted maximal heart rate revisited. Journal of the American College of Cardiology 37(1):153-156. https://doi.org/10.1016/S0735-1097(00)01054-8 (DOI y ecuación 208 − 0,7 × edad comprobados en Crossref y Europe PMC el 16/12/2026)",
+   "Karvonen MJ, Kentala E, Mustala O (1957). The effects of training on heart rate; a longitudinal study. Annales Medicinae Experimentalis et Biologiae Fenniae 35(3):307-315, PMID 13470504 (cita comprobada en Europe PMC el 16/12/2026; sin DOI ni enlace al texto completo: la fórmula de la reserva cardiaca se ha contrastado con fuentes secundarias, no con el original)"
+  ],
+  "formula": "FCmáx = 208 − 0,7 × edad; reserva = FCmáx − pulso en reposo; pulsaciones al p % = reposo + p × reserva",
+  "verificado_el": "2026-12-16",
+  "modulo": "frecuencia_cardiaca_maxima",
+  "avisos_obligatorios": [
+   "No sustituye a un profesional sanitario"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "edad": 40,
+     "fc_reposo": 60
+    },
+    "esperado": 180.0,
+    "esperado_detalle": {
+     "fcmax": 180.0,
+     "reserva": 120.0,
+     "p50": 120.0,
+     "p60": 132.0,
+     "p70": 144.0,
+     "p80": 156.0,
+     "p90": 168.0
+    },
+    "origen": "A mano: 208 − 0,7·40 = 180; reserva 180 − 60 = 120; reposo + p·120 = 120, 132, 144, 156, 168"
+   },
+   {
+    "entrada": {
+     "edad": 20,
+     "fc_reposo": 50
+    },
+    "esperado": 194.0,
+    "esperado_detalle": {
+     "fcmax": 194.0,
+     "reserva": 144.0,
+     "p50": 122.0,
+     "p90": 179.6
+    },
+    "origen": "A mano: 208 − 14 = 194; reserva 144; 50 + 0,5·144 = 122; 50 + 0,9·144 = 179,6"
+   },
+   {
+    "entrada": {
+     "edad": 65,
+     "fc_reposo": 70
+    },
+    "esperado": 162.5,
+    "esperado_detalle": {
+     "fcmax": 162.5,
+     "reserva": 92.5,
+     "p70": 134.75
+    },
+    "origen": "A mano: 208 − 45,5 = 162,5; reserva 92,5; 70 + 0,7·92,5 = 134,75"
+   },
+   {
+    "entrada": {
+     "edad": 18,
+     "fc_reposo": 45
+    },
+    "esperado": 195.4,
+    "esperado_detalle": {
+     "fcmax": 195.4,
+     "reserva": 150.4,
+     "p80": 165.32
+    },
+    "origen": "Caso límite (edad mínima) a mano: 208 − 12,6 = 195,4; reserva 150,4; 45 + 0,8·150,4 = 165,32"
+   },
+   {
+    "entrada": {
+     "edad": 90,
+     "fc_reposo": 80
+    },
+    "esperado": 145.0,
+    "esperado_detalle": {
+     "fcmax": 145.0,
+     "reserva": 65.0,
+     "p50": 112.5,
+     "p90": 138.5
+    },
+    "origen": "Caso límite (edad máxima) a mano: 208 − 63 = 145; reserva 65; 80 + 0,5·65 = 112,5; 80 + 0,9·65 = 138,5"
+   },
+   {
+    "entrada": {
+     "edad": 30,
+     "fc_reposo": 120
+    },
+    "esperado": 187.0,
+    "esperado_detalle": {
+     "fcmax": 187.0,
+     "reserva": 67.0,
+     "p60": 160.2
+    },
+    "origen": "Caso límite (pulso en reposo máximo) a mano: 208 − 21 = 187; reserva 67; 120 + 0,6·67 = 160,2"
+   }
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  0.7,
+  1.0,
+  3.0,
+  8.0,
+  10.0,
+  12.0,
+  16.0,
+  18.0,
+  20.0,
+  30.0,
+  35.0,
+  37.0,
+  40.0,
+  45.0,
+  50.0,
+  60.0,
+  65.0,
+  67.0,
+  70.0,
+  80.0,
+  90.0,
+  92.5,
+  112.5,
+  116.25,
+  119.0,
+  120.0,
+  120.2,
+  122.0,
+  125.5,
+  132.0,
+  134.75,
+  135.24,
+  136.39999999999998,
+  138.5,
+  144.0,
+  145.0,
+  150.28,
+  150.4,
+  150.8,
+  153.0,
+  153.25,
+  153.5,
+  156.0,
+  160.2,
+  162.5,
+  165.2,
+  165.32,
+  166.9,
+  168.0,
+  173.6,
+  179.6,
+  180.0,
+  180.3,
+  180.36,
+  187.0,
+  194.0,
+  195.4,
+  208.0,
+  307.0,
+  315.0,
+  1054.0,
+  1097.0,
+  1957.0,
+  2001.0,
+  2026.0,
+  13470504.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-16"
+}

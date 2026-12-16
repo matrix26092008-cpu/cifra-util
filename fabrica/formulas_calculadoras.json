@@ -16,7 +16,8 @@
   "www.investor.gov",
   "www.mesquestionsdargent.fr",
   "www.mivau.gob.es",
-  "www.seg-social.es"
+  "www.seg-social.es",
+  "www.who.int"
  ],
  "dominios_publicacion_cientifica": [
   "doi.org"
@@ -2431,6 +2432,968 @@
    "referencias": [
     "Brzycki M. (1993). Strength testing: predicting a one-rep max from reps-to-fatigue. Journal of Physical Education, Recreation & Dance 64(1):88-90. https://doi.org/10.1080/07303084.1993.10606684 (DOI comprobado en Crossref el 15/12/2026)",
     "Epley B. (1985). Poundage Chart. Boyd Epley Workout. Lincoln, Nebraska. (Sin enlace en línea: cita bibliográfica; no se ha podido comprobar en una fuente digital)"
+   ]
+  },
+  {
+   "id": "agua_diaria",
+   "descripcion": "Ingesta adecuada de agua total por edad y sexo, y en la lactancia, según la EFSA.",
+   "fuente": "Publicación científica (no organismo oficial): EFSA Panel on Dietetic Products, Nutrition and Allergies (2010), Scientific Opinion on Dietary Reference Values for water, EFSA Journal 8(3):1459",
+   "url_fuente": "https://doi.org/10.2903/j.efsa.2010.1459",
+   "tipo_fuente": "publicacion_cientifica",
+   "referencias": [
+    "EFSA Panel on Dietetic Products, Nutrition, and Allergies (NDA) (2010). Scientific Opinion on Dietary Reference Values for water. EFSA Journal 8(3):1459. https://doi.org/10.2903/j.efsa.2010.1459 (DOI comprobado en Crossref el 16/12/2026; las cifras se han contrastado con el resumen de la opinión publicado en un repositorio institucional (air.unimi.it) y con la nota de prensa de la EFSA, porque la web de la EFSA y de Wiley bloquean la descarga automática: 1 año 1100-1200 mL; 2-3 años 1300 mL; 4-8 años 1600 mL; 9-13 años 2100 mL niños y 1900 mL niñas; adultos 2,0 L mujeres y 2,5 L hombres; lactancia +700 mL)"
+   ],
+   "formula": "Agua total adecuada (mL/día): 1 año 1100-1200; 2-3 años 1300; 4-8 años 1600; 9-13 años 2100 (niños) y 1900 (niñas); desde 14 años 2500 (hombres) y 2000 (mujeres); lactancia +700",
+   "verificado_el": "2026-12-16",
+   "modulo": "agua_diaria",
+   "avisos_obligatorios": [
+    "No sustituye a un profesional sanitario"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "edad": 30,
+      "sexo": "hombre"
+     },
+     "esperado": 2500.0,
+     "esperado_detalle": {
+      "ml_min": 2500.0,
+      "ml_max": 2500.0
+     },
+     "origen": "Cifra de la opinión de la EFSA (2010): AI de agua total 2,5 L/día para varones adultos"
+    },
+    {
+     "entrada": {
+      "edad": 30,
+      "sexo": "mujer"
+     },
+     "esperado": 2000.0,
+     "esperado_detalle": {
+      "ml_min": 2000.0,
+      "ml_max": 2000.0
+     },
+     "origen": "Cifra de la opinión de la EFSA (2010): AI de agua total 2,0 L/día para mujeres adultas"
+    },
+    {
+     "entrada": {
+      "edad": 30,
+      "sexo": "mujer",
+      "situacion": "lactancia"
+     },
+     "esperado": 2700.0,
+     "esperado_detalle": {
+      "ml_min": 2700.0,
+      "ml_max": 2700.0
+     },
+     "origen": "EFSA (2010): lactancia, unos 700 mL/día por encima de la AI de mujeres no lactantes: 2000 + 700 = 2700"
+    },
+    {
+     "entrada": {
+      "edad": 1,
+      "sexo": "hombre"
+     },
+     "esperado": 1100.0,
+     "esperado_detalle": {
+      "ml_min": 1100.0,
+      "ml_max": 1200.0
+     },
+     "origen": "Caso límite, EFSA (2010): segundo año de vida, 1100-1200 mL/día (se muestra el intervalo)"
+    },
+    {
+     "entrada": {
+      "edad": 3,
+      "sexo": "mujer"
+     },
+     "esperado": 1300.0,
+     "esperado_detalle": {
+      "ml_min": 1300.0,
+      "ml_max": 1300.0
+     },
+     "origen": "EFSA (2010): 1300 mL/día para niños y niñas de 2-3 años"
+    },
+    {
+     "entrada": {
+      "edad": 8,
+      "sexo": "hombre"
+     },
+     "esperado": 1600.0,
+     "esperado_detalle": {
+      "ml_min": 1600.0,
+      "ml_max": 1600.0
+     },
+     "origen": "Caso límite, EFSA (2010): 1600 mL/día para niños y niñas de 4-8 años"
+    },
+    {
+     "entrada": {
+      "edad": 13,
+      "sexo": "hombre"
+     },
+     "esperado": 2100.0,
+     "esperado_detalle": {
+      "ml_min": 2100.0,
+      "ml_max": 2100.0
+     },
+     "origen": "Caso límite, EFSA (2010): 2100 mL/día para niños de 9-13 años"
+    },
+    {
+     "entrada": {
+      "edad": 9,
+      "sexo": "mujer"
+     },
+     "esperado": 1900.0,
+     "esperado_detalle": {
+      "ml_min": 1900.0,
+      "ml_max": 1900.0
+     },
+     "origen": "Caso límite, EFSA (2010): 1900 mL/día para niñas de 9-13 años"
+    },
+    {
+     "entrada": {
+      "edad": 14,
+      "sexo": "hombre"
+     },
+     "esperado": 2500.0,
+     "esperado_detalle": {
+      "ml_min": 2500.0,
+      "ml_max": 2500.0
+     },
+     "origen": "Caso límite, EFSA (2010): desde los 14 años se consideran adultos para la AI de agua"
+    }
+   ]
+  },
+  {
+   "id": "calorias_diarias",
+   "descripcion": "Metabolismo basal con la ecuación de Mifflin-St Jeor y gasto energético total orientativo por nivel de actividad.",
+   "fuente": "Publicación científica (no organismo oficial): Mifflin et al. (1990), Am J Clin Nutr 51(2):241-247; factores de actividad: FAO/WHO/UNU (2001), Human energy requirements, tabla 5.3",
+   "url_fuente": "https://doi.org/10.1093/ajcn/51.2.241",
+   "tipo_fuente": "publicacion_cientifica",
+   "referencias": [
+    "Mifflin MD, St Jeor ST, Hill LA, Scott BJ, Daugherty SA, Koh YO (1990). A new predictive equation for resting energy expenditure in healthy individuals. The American Journal of Clinical Nutrition 51(2):241-247. https://doi.org/10.1093/ajcn/51.2.241 (DOI y fórmula comprobados en Crossref y Europe PMC el 16/12/2026; muestra de 498 adultos de 19 a 78 años)",
+    "FAO/WHO/UNU (2001). Human energy requirements: report of a Joint FAO/WHO/UNU Expert Consultation, capítulo 5, tabla 5.3 (PAL: sedentario o ligero 1,40-1,69; activo o moderado 1,70-1,99; vigoroso 2,00-2,40; TEE = BMR × PAL). https://www.fao.org/4/y5686e/y5686e07.htm (comprobada el 16/12/2026)"
+   ],
+   "formula": "Hombres: TMB = 10·kg + 6,25·cm − 5·edad + 5; mujeres: TMB = 10·kg + 6,25·cm − 5·edad − 161; gasto total = TMB × PAL (sedentario o ligero 1,40-1,69; activo o moderado 1,70-1,99; vigoroso 2,00-2,40)",
+   "verificado_el": "2026-12-16",
+   "modulo": "calorias_diarias",
+   "avisos_obligatorios": [
+    "No sustituye a un profesional sanitario"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso": 80,
+      "altura": 180,
+      "edad": 30,
+      "sexo": "hombre"
+     },
+     "esperado": 1780.0,
+     "esperado_detalle": {
+      "tmb": 1780.0,
+      "sed_min": 2492.0,
+      "sed_max": 3008.2,
+      "act_min": 3026.0,
+      "act_max": 3542.2,
+      "vig_min": 3560.0,
+      "vig_max": 4272.0
+     },
+     "origen": "A mano (Mifflin-St Jeor): 800 + 1125 − 150 + 5 = 1780; ×1,40 = 2492; ×1,69 = 3008,2; ×1,70 = 3026; ×1,99 = 3542,2; ×2,00 = 3560; ×2,40 = 4272 (intervalos PAL de FAO/OMS/UNU 2001)"
+    },
+    {
+     "entrada": {
+      "peso": 60,
+      "altura": 165,
+      "edad": 25,
+      "sexo": "mujer"
+     },
+     "esperado": 1345.25,
+     "esperado_detalle": {
+      "tmb": 1345.25
+     },
+     "origen": "A mano: 600 + 1031,25 − 125 − 161 = 1345,25"
+    },
+    {
+     "entrada": {
+      "peso": 70,
+      "altura": 175,
+      "edad": 40,
+      "sexo": "hombre"
+     },
+     "esperado": 1598.75,
+     "esperado_detalle": {
+      "tmb": 1598.75
+     },
+     "origen": "A mano: 700 + 1093,75 − 200 + 5 = 1598,75"
+    },
+    {
+     "entrada": {
+      "peso": 90,
+      "altura": 160,
+      "edad": 78,
+      "sexo": "mujer"
+     },
+     "esperado": 1349.0,
+     "esperado_detalle": {
+      "tmb": 1349.0,
+      "sed_min": 1888.6
+     },
+     "origen": "Caso límite (edad máxima del estudio) a mano: 900 + 1000 − 390 − 161 = 1349; ×1,40 = 1888,6"
+    },
+    {
+     "entrada": {
+      "peso": 55,
+      "altura": 160,
+      "edad": 19,
+      "sexo": "hombre"
+     },
+     "esperado": 1460.0,
+     "esperado_detalle": {
+      "tmb": 1460.0
+     },
+     "origen": "Caso límite (edad mínima del estudio) a mano: 550 + 1000 − 95 + 5 = 1460"
+    },
+    {
+     "entrada": {
+      "peso": 50,
+      "altura": 150,
+      "edad": 50,
+      "sexo": "mujer"
+     },
+     "esperado": 1026.5,
+     "esperado_detalle": {
+      "tmb": 1026.5,
+      "vig_max": 2463.6
+     },
+     "origen": "A mano: 500 + 937,5 − 250 − 161 = 1026,5; ×2,40 = 2463,6"
+    }
+   ]
+  },
+  {
+   "id": "frecuencia_cardiaca_maxima",
+   "descripcion": "Frecuencia cardiaca máxima estimada (Tanaka) y pulsaciones por porcentaje de la reserva cardiaca (método de Karvonen).",
+   "fuente": "Publicación científica (no organismo oficial): Tanaka, Monahan y Seals (2001), J Am Coll Cardiol 37(1):153-156; Karvonen, Kentala y Mustala (1957), Ann Med Exp Biol Fenn 35(3):307-315",
+   "url_fuente": "https://doi.org/10.1016/S0735-1097(00)01054-8",
+   "tipo_fuente": "publicacion_cientifica",
+   "referencias": [
+    "Tanaka H, Monahan KD, Seals DR (2001). Age-predicted maximal heart rate revisited. Journal of the American College of Cardiology 37(1):153-156. https://doi.org/10.1016/S0735-1097(00)01054-8 (DOI y ecuación 208 − 0,7 × edad comprobados en Crossref y Europe PMC el 16/12/2026)",
+    "Karvonen MJ, Kentala E, Mustala O (1957). The effects of training on heart rate; a longitudinal study. Annales Medicinae Experimentalis et Biologiae Fenniae 35(3):307-315, PMID 13470504 (cita comprobada en Europe PMC el 16/12/2026; sin DOI ni enlace al texto completo: la fórmula de la reserva cardiaca se ha contrastado con fuentes secundarias, no con el original)"
+   ],
+   "formula": "FCmáx = 208 − 0,7 × edad; reserva = FCmáx − pulso en reposo; pulsaciones al p % = reposo + p × reserva",
+   "verificado_el": "2026-12-16",
+   "modulo": "frecuencia_cardiaca_maxima",
+   "avisos_obligatorios": [
+    "No sustituye a un profesional sanitario"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "edad": 40,
+      "fc_reposo": 60
+     },
+     "esperado": 180.0,
+     "esperado_detalle": {
+      "fcmax": 180.0,
+      "reserva": 120.0,
+      "p50": 120.0,
+      "p60": 132.0,
+      "p70": 144.0,
+      "p80": 156.0,
+      "p90": 168.0
+     },
+     "origen": "A mano: 208 − 0,7·40 = 180; reserva 180 − 60 = 120; reposo + p·120 = 120, 132, 144, 156, 168"
+    },
+    {
+     "entrada": {
+      "edad": 20,
+      "fc_reposo": 50
+     },
+     "esperado": 194.0,
+     "esperado_detalle": {
+      "fcmax": 194.0,
+      "reserva": 144.0,
+      "p50": 122.0,
+      "p90": 179.6
+     },
+     "origen": "A mano: 208 − 14 = 194; reserva 144; 50 + 0,5·144 = 122; 50 + 0,9·144 = 179,6"
+    },
+    {
+     "entrada": {
+      "edad": 65,
+      "fc_reposo": 70
+     },
+     "esperado": 162.5,
+     "esperado_detalle": {
+      "fcmax": 162.5,
+      "reserva": 92.5,
+      "p70": 134.75
+     },
+     "origen": "A mano: 208 − 45,5 = 162,5; reserva 92,5; 70 + 0,7·92,5 = 134,75"
+    },
+    {
+     "entrada": {
+      "edad": 18,
+      "fc_reposo": 45
+     },
+     "esperado": 195.4,
+     "esperado_detalle": {
+      "fcmax": 195.4,
+      "reserva": 150.4,
+      "p80": 165.32
+     },
+     "origen": "Caso límite (edad mínima) a mano: 208 − 12,6 = 195,4; reserva 150,4; 45 + 0,8·150,4 = 165,32"
+    },
+    {
+     "entrada": {
+      "edad": 90,
+      "fc_reposo": 80
+     },
+     "esperado": 145.0,
+     "esperado_detalle": {
+      "fcmax": 145.0,
+      "reserva": 65.0,
+      "p50": 112.5,
+      "p90": 138.5
+     },
+     "origen": "Caso límite (edad máxima) a mano: 208 − 63 = 145; reserva 65; 80 + 0,5·65 = 112,5; 80 + 0,9·65 = 138,5"
+    },
+    {
+     "entrada": {
+      "edad": 30,
+      "fc_reposo": 120
+     },
+     "esperado": 187.0,
+     "esperado_detalle": {
+      "fcmax": 187.0,
+      "reserva": 67.0,
+      "p60": 160.2
+     },
+     "origen": "Caso límite (pulso en reposo máximo) a mano: 208 − 21 = 187; reserva 67; 120 + 0,6·67 = 160,2"
+    }
+   ]
+  },
+  {
+   "id": "indice_masa_corporal",
+   "descripcion": "Índice de masa corporal de adultos y categoría de la OMS (bajo peso, normal, sobrepeso, obesidad).",
+   "fuente": "Organización Mundial de la Salud (OMS/WHO): ficha «Obesity and overweight» y Observatorio Mundial de la Salud (IMC en adultos)",
+   "url_fuente": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "OMS. Obesity and overweight (ficha descriptiva): IMC = peso (kg)/altura² (m²); sobrepeso: IMC ≥ 25; obesidad: IMC ≥ 30. https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight (comprobada el 16/12/2026)",
+    "OMS. Observatorio Mundial de la Salud, índice de masa corporal: bajo peso en adultos IMC < 18,5; sobrepeso ≥ 25; obesidad ≥ 30. https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/body-mass-index (comprobada el 16/12/2026)"
+   ],
+   "formula": "IMC = peso (kg) / altura (m)²; adultos (≥ 18 años): bajo peso < 18,5; normal 18,5 a < 25; sobrepeso 25 a < 30; obesidad ≥ 30",
+   "verificado_el": "2026-12-16",
+   "modulo": "indice_masa_corporal",
+   "avisos_obligatorios": [
+    "No sustituye a un profesional sanitario"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso": 70,
+      "altura": 170,
+      "edad": 30
+     },
+     "esperado": 24.2215,
+     "esperado_detalle": {
+      "imc": 24.2215,
+      "categoria": 1,
+      "peso_min": 53.465,
+      "peso_max": 72.25
+     },
+     "origen": "A mano: 70 / 1,70² = 70 / 2,89 = 24,2215 (18,5 ≤ IMC < 25: normal); 18,5·2,89 = 53,465 y 25·2,89 = 72,25"
+    },
+    {
+     "entrada": {
+      "peso": 50,
+      "altura": 170,
+      "edad": 25
+     },
+     "esperado": 17.301,
+     "esperado_detalle": {
+      "categoria": 0
+     },
+     "origen": "A mano: 50 / 2,89 = 17,3010, por debajo de 18,5 (bajo peso, OMS)"
+    },
+    {
+     "entrada": {
+      "peso": 74,
+      "altura": 200,
+      "edad": 40
+     },
+     "esperado": 18.5,
+     "esperado_detalle": {
+      "categoria": 1
+     },
+     "origen": "Caso límite a mano: 74 / 4 = 18,5 exacto; la OMS define bajo peso como IMC < 18,5, así que 18,5 es normal"
+    },
+    {
+     "entrada": {
+      "peso": 64,
+      "altura": 160,
+      "edad": 35
+     },
+     "esperado": 25.0,
+     "esperado_detalle": {
+      "categoria": 2
+     },
+     "origen": "Caso límite a mano: 64 / 2,56 = 25 exacto; la OMS define sobrepeso desde IMC ≥ 25"
+    },
+    {
+     "entrada": {
+      "peso": 90,
+      "altura": 180,
+      "edad": 40
+     },
+     "esperado": 27.7778,
+     "esperado_detalle": {
+      "categoria": 2
+     },
+     "origen": "A mano: 90 / 3,24 = 27,7778 (sobrepeso, 25 a < 30)"
+    },
+    {
+     "entrada": {
+      "peso": 120,
+      "altura": 200,
+      "edad": 50
+     },
+     "esperado": 30.0,
+     "esperado_detalle": {
+      "categoria": 3
+     },
+     "origen": "Caso límite a mano: 120 / 4 = 30 exacto; la OMS define obesidad desde IMC ≥ 30"
+    },
+    {
+     "entrada": {
+      "peso": 100,
+      "altura": 170,
+      "edad": 50
+     },
+     "esperado": 34.6021,
+     "esperado_detalle": {
+      "categoria": 3
+     },
+     "origen": "A mano: 100 / 2,89 = 34,6021 (obesidad, ≥ 30)"
+    },
+    {
+     "entrada": {
+      "peso": 55,
+      "altura": 160,
+      "edad": 18
+     },
+     "esperado": 21.4844,
+     "esperado_detalle": {
+      "categoria": 1
+     },
+     "origen": "A mano (edad mínima admitida): 55 / 2,56 = 21,4844"
+    }
+   ]
+  },
+  {
+   "id": "amortizacion_anticipada",
+   "descripcion": "Comparación entre reducir la cuota y reducir el plazo al amortizar anticipadamente una parte de un préstamo, con el ahorro de intereses de cada opción.",
+   "fuente": "Banco de España, Portal del Cliente Bancario: simulador de préstamo hipotecario o personal con amortización anticipada (sistema francés, cuotas iguales, pagos mensuales; devuelve la nueva cuota manteniendo el plazo o el número de plazos manteniendo la cuota)",
+   "url_fuente": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_amortizacion_anticipada_prestamo.html",
+   "tipo_fuente": "oficial",
+   "formula": "cuota = C·i/(1 − (1+i)^−n), i = TIN/12. Reducir cuota: mismo n con capital C − X. Reducir plazo: misma cuota con capital C − X, pagando hasta saldar. Ahorro = intereses sin amortizar − intereses de la opción",
+   "verificado_el": "2026-12-16",
+   "modulo": "amortizacion_anticipada",
+   "avisos_obligatorios": [
+    "Referencia orientativa"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital": 100000,
+      "meses": 240,
+      "tin": 3,
+      "amortiza": 20000
+     },
+     "esperado": 13759.83,
+     "esperado_detalle": {
+      "cuota_nueva": 443.68,
+      "meses_nuevos": 180,
+      "ahorro_cuota": 6620.68,
+      "ahorro_plazo": 13759.83
+     },
+     "origen": "Reducir cuota/plazo: la nueva cuota sale de C−X con el mismo plazo; los meses de la otra opción se despejan con n' = −ln(1 − (C−X)·i/cuota)/ln(1+i) y los intereses de pagos totales menos capital (Decimal de 50 dígitos, método cerrado independiente de la simulación mes a mes)"
+    },
+    {
+     "entrada": {
+      "capital": 150000,
+      "meses": 300,
+      "tin": 2.5,
+      "amortiza": 30000
+     },
+     "esperado": 21705.57,
+     "esperado_detalle": {
+      "cuota_nueva": 538.34,
+      "meses_nuevos": 224,
+      "ahorro_cuota": 10375.51,
+      "ahorro_plazo": 21705.57
+     },
+     "origen": "Mismo método cerrado en Decimal de 50 dígitos (n' por logaritmos, intereses = pagos − capital)"
+    },
+    {
+     "entrada": {
+      "capital": 80000,
+      "meses": 120,
+      "tin": 0,
+      "amortiza": 16000
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "cuota_nueva": 533.33,
+      "meses_nuevos": 96,
+      "ahorro_cuota": 0.0,
+      "ahorro_plazo": 0.0
+     },
+     "origen": "TIN 0: cuota 666,67 €; reduciendo cuota 64.000/120 = 533,33 €; reduciendo plazo 64.000/666,67 = 96 meses; ahorro de intereses 0 en ambas (aritmética directa)"
+    },
+    {
+     "entrada": {
+      "capital": 60000,
+      "meses": 180,
+      "tin": 4,
+      "amortiza": 60000
+     },
+     "esperado": 19886.3,
+     "esperado_detalle": {
+      "cuota_nueva": 0,
+      "meses_nuevos": 0,
+      "ahorro_cuota": 19886.3,
+      "ahorro_plazo": 19886.3
+     },
+     "origen": "Caso límite: se amortiza todo el capital; sin pagos futuros, el ahorro es todo el interés restante (cuota·n − C) en ambas opciones"
+    },
+    {
+     "entrada": {
+      "capital": 120000,
+      "meses": 360,
+      "tin": 3.5,
+      "amortiza": 0
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "cuota_nueva": 538.85,
+      "meses_nuevos": 360,
+      "ahorro_cuota": 0.0,
+      "ahorro_plazo": 0.0
+     },
+     "origen": "Caso límite: amortizar 0 € no cambia nada, ahorro 0 en ambas opciones"
+    },
+    {
+     "entrada": {
+      "capital": 200000,
+      "meses": 300,
+      "tin": 5,
+      "amortiza": 10000
+     },
+     "esperado": 22884.92,
+     "esperado_detalle": {
+      "cuota_nueva": 1110.72,
+      "meses_nuevos": 272,
+      "ahorro_cuota": 7537.7,
+      "ahorro_plazo": 22884.92
+     },
+     "origen": "Método cerrado en Decimal de 50 dígitos (n' por logaritmos, intereses = pagos − capital)"
+    },
+    {
+     "entrada": {
+      "capital": 50000,
+      "meses": 60,
+      "tin": 6,
+      "amortiza": 25000
+     },
+     "esperado": 6160.24,
+     "esperado_detalle": {
+      "cuota_nueva": 483.32,
+      "meses_nuevos": 28,
+      "ahorro_cuota": 3999.2,
+      "ahorro_plazo": 6160.24
+     },
+     "origen": "Se amortiza la mitad del capital: la cuota baja exactamente a la mitad (483,32 €); n' por logaritmos"
+    }
+   ]
+  },
+  {
+   "id": "prestamo_personal",
+   "descripcion": "Cuota mensual, intereses y coste total de un préstamo personal o de coche por el sistema francés.",
+   "fuente": "Banco de España, Portal del Cliente Bancario: simulador de préstamo (hipótesis: sistema francés, cuotas mensuales iguales, interés mensual = capital pendiente · TIN / 1200)",
+   "url_fuente": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+   "tipo_fuente": "oficial",
+   "formula": "cuota = C·i/(1 − (1+i)^−n), con i = TIN/12 y n = meses (si i = 0, cuota = C/n); coste total = intereses + comisión de apertura",
+   "verificado_el": "2026-12-16",
+   "modulo": "prestamo_personal",
+   "avisos_obligatorios": [
+    "Referencia orientativa"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "importe": 10000,
+      "meses": 36,
+      "tin": 6,
+      "comision": 0
+     },
+     "esperado": 304.22,
+     "esperado_detalle": {
+      "intereses_totales": 951.9,
+      "coste_total": 951.9,
+      "total_pagado": 10951.9
+     },
+     "origen": "Cuota hallada por bisección sobre el saldo mes a mes en Decimal de 50 dígitos (saldo final = 0), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "importe": 15000,
+      "meses": 60,
+      "tin": 7.5,
+      "comision": 150
+     },
+     "esperado": 300.57,
+     "esperado_detalle": {
+      "intereses_totales": 3034.15,
+      "coste_total": 3184.15,
+      "total_pagado": 18184.15
+     },
+     "origen": "Cuota por bisección sobre el saldo mes a mes (saldo final = 0); la comisión de 150 € se suma al coste: intereses + 150"
+    },
+    {
+     "entrada": {
+      "importe": 6000,
+      "meses": 24,
+      "tin": 0,
+      "comision": 0
+     },
+     "esperado": 250.0,
+     "esperado_detalle": {
+      "intereses_totales": 0.0,
+      "coste_total": 0.0,
+      "total_pagado": 6000.0
+     },
+     "origen": "TIN 0: 6.000 € / 24 cuotas = 250 € (aritmética directa); intereses 0"
+    },
+    {
+     "entrada": {
+      "importe": 25000,
+      "meses": 84,
+      "tin": 5.2,
+      "comision": 300
+     },
+     "esperado": 355.7,
+     "esperado_detalle": {
+      "intereses_totales": 4878.96,
+      "coste_total": 5178.96,
+      "total_pagado": 30178.96
+     },
+     "origen": "Cuota por bisección sobre el saldo mes a mes (saldo final = 0) más 300 € de comisión"
+    },
+    {
+     "entrada": {
+      "importe": 3000,
+      "meses": 6,
+      "tin": 12,
+      "comision": 0
+     },
+     "esperado": 517.65,
+     "esperado_detalle": {
+      "intereses_totales": 105.87,
+      "coste_total": 105.87,
+      "total_pagado": 3105.87
+     },
+     "origen": "Plazo corto: cuota por bisección sobre el saldo mes a mes (saldo final = 0)"
+    },
+    {
+     "entrada": {
+      "importe": 12000,
+      "meses": 1,
+      "tin": 9,
+      "comision": 0
+     },
+     "esperado": 12090.0,
+     "esperado_detalle": {
+      "intereses_totales": 90.0,
+      "coste_total": 90.0,
+      "total_pagado": 12090.0
+     },
+     "origen": "Caso límite de una sola cuota: 12.000 · (1 + 0,09/12) = 12.090 € (a mano); intereses 90 €"
+    }
+   ]
+  },
+  {
+   "id": "ratio_endeudamiento",
+   "descripcion": "Porcentaje de los ingresos netos mensuales que se dedica al pago de deudas, comparado con el máximo recomendado por el Banco de España.",
+   "fuente": "Banco de España, Portal del Cliente Bancario, Consultas frecuentes, «Capacidad de endeudamiento»: porcentaje de ingresos netos destinado al pago de deudas, que no debería sobrepasar el 40 % de los ingresos netos mensuales (endeudamiento total, incluidas hipoteca, préstamos, compras a plazos y tarjetas)",
+   "url_fuente": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/consultasreclama/consultasreclama/",
+   "tipo_fuente": "oficial",
+   "formula": "ratio = (cuota de hipoteca + cuotas de préstamos + cuotas de tarjetas y compras a plazos) / ingresos netos mensuales · 100; referencia del Banco de España: no sobrepasar el 40 %",
+   "verificado_el": "2026-12-16",
+   "modulo": "ratio_endeudamiento",
+   "avisos_obligatorios": [
+    "Referencia orientativa"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "ingresos": 2500,
+      "hipoteca": 900,
+      "prestamos": 150,
+      "tarjetas": 50
+     },
+     "esperado": 44.0,
+     "esperado_detalle": {
+      "cuotas_totales": 1100,
+      "libre": 1400,
+      "margen_hasta_limite": -100.0,
+      "supera_limite": true
+     },
+     "origen": "Aritmética a mano: (900+150+50)/2.500 = 1.100/2.500 = 44 %"
+    },
+    {
+     "entrada": {
+      "ingresos": 3000,
+      "hipoteca": 800,
+      "prestamos": 200,
+      "tarjetas": 100
+     },
+     "esperado": 36.67,
+     "esperado_detalle": {
+      "cuotas_totales": 1100,
+      "libre": 1900,
+      "margen_hasta_limite": 100.0,
+      "supera_limite": false
+     },
+     "origen": "Aritmética a mano: 1.100/3.000 = 36,67 %"
+    },
+    {
+     "entrada": {
+      "ingresos": 2000,
+      "hipoteca": 0,
+      "prestamos": 0,
+      "tarjetas": 0
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "cuotas_totales": 0,
+      "libre": 2000,
+      "margen_hasta_limite": 800.0,
+      "supera_limite": false
+     },
+     "origen": "Caso límite sin deudas: 0/2.000 = 0 %"
+    },
+    {
+     "entrada": {
+      "ingresos": 1500,
+      "hipoteca": 300,
+      "prestamos": 300,
+      "tarjetas": 0
+     },
+     "esperado": 40.0,
+     "esperado_detalle": {
+      "cuotas_totales": 600,
+      "libre": 900,
+      "margen_hasta_limite": 0.0,
+      "supera_limite": false
+     },
+     "origen": "Aritmética a mano: 600/1.500 = 40 % exacto (el límite del Banco de España es «no sobrepasar» el 40 %, no se supera)"
+    },
+    {
+     "entrada": {
+      "ingresos": 4000,
+      "hipoteca": 1000,
+      "prestamos": 500,
+      "tarjetas": 100
+     },
+     "esperado": 40.0,
+     "esperado_detalle": {
+      "cuotas_totales": 1600,
+      "libre": 2400,
+      "margen_hasta_limite": 0.0,
+      "supera_limite": false
+     },
+     "origen": "Aritmética a mano: 1.600/4.000 = 40 %"
+    },
+    {
+     "entrada": {
+      "ingresos": 1800,
+      "hipoteca": 1000,
+      "prestamos": 400,
+      "tarjetas": 200
+     },
+     "esperado": 88.89,
+     "esperado_detalle": {
+      "cuotas_totales": 1600,
+      "libre": 200,
+      "margen_hasta_limite": -880.0,
+      "supera_limite": true
+     },
+     "origen": "Aritmética a mano: 1.600/1.800 = 88,89 %"
+    },
+    {
+     "entrada": {
+      "ingresos": 2200,
+      "hipoteca": 500,
+      "prestamos": 0,
+      "tarjetas": 0
+     },
+     "esperado": 22.73,
+     "esperado_detalle": {
+      "cuotas_totales": 500,
+      "libre": 1700,
+      "margen_hasta_limite": 380.0,
+      "supera_limite": false
+     },
+     "origen": "Aritmética a mano: 500/2.200 = 22,73 %"
+    }
+   ]
+  },
+  {
+   "id": "tae_desde_tin",
+   "descripcion": "TAE de un préstamo a partir del TIN, la frecuencia de pago y las comisiones iniciales (sistema francés).",
+   "fuente": "Banco de España, Circular 5/2012 (BOE-A-2012-9058), norma decimotercera y anejo 7 (cálculo de la TAE); hipótesis del simulador de cálculo de la TAE de préstamo del Portal del Cliente Bancario (sistema francés, cuotas iguales, primer pago un período después de la firma, gastos pagados en la firma)",
+   "url_fuente": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2012-9058",
+   "tipo_fuente": "oficial",
+   "formula": "cuota = C·i/(1 − (1+i)^−n), con i = TIN/p y n = años·p; la TAE X cumple C = comisiones + Σ_{k=1..n} cuota·(1+X)^(−k/p). Sin comisiones X = (1+i)^p − 1; con comisiones se resuelve por bisección numérica (200 pasos)",
+   "verificado_el": "2026-12-16",
+   "modulo": "tae_desde_tin",
+   "avisos_obligatorios": [
+    "Referencia orientativa"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "importe": 1000,
+      "anios": 1,
+      "tin": 12,
+      "comisiones": 0,
+      "pagos_anio": 12
+     },
+     "esperado": 12.68,
+     "esperado_detalle": {
+      "cuota": 88.85,
+      "tae": 12.68
+     },
+     "origen": "Sin comisiones la TAE tiene solución cerrada (1+TIN/12)^12−1: 1,01^12−1 = 12,6825 %. Comprobado además con Newton en precisión de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "importe": 1000,
+      "anios": 1,
+      "tin": 0,
+      "comisiones": 50,
+      "pagos_anio": 12
+     },
+     "esperado": 10.01,
+     "esperado_detalle": {
+      "cuota": 83.33,
+      "tae": 10.01
+     },
+     "origen": "Caso límite TIN 0 con 50 € de comisión: 12 cuotas de 83,33 €; la TAE (10,0088 %) se obtiene con Newton en aritmética Decimal de 50 dígitos y el valor actual de las cuotas descontado a esa TAE coincide con 950 € (residuo < 1e-40)"
+    },
+    {
+     "entrada": {
+      "importe": 5000,
+      "anios": 10,
+      "tin": 5,
+      "comisiones": 0,
+      "pagos_anio": 1
+     },
+     "esperado": 5.0,
+     "esperado_detalle": {
+      "cuota": 647.52,
+      "tae": 5.0
+     },
+     "origen": "Pagos anuales sin comisiones: TAE = TIN = 5 % (a mano: (1+0,05/1)^1 − 1)"
+    },
+    {
+     "entrada": {
+      "importe": 3000,
+      "anios": 3,
+      "tin": 8,
+      "comisiones": 0,
+      "pagos_anio": 4
+     },
+     "esperado": 8.24,
+     "esperado_detalle": {
+      "cuota": 283.68,
+      "tae": 8.24
+     },
+     "origen": "Pagos trimestrales sin comisiones: (1+0,08/4)^4 − 1 = 1,02^4 − 1 = 8,2432 % (a mano)"
+    },
+    {
+     "entrada": {
+      "importe": 10000,
+      "anios": 5,
+      "tin": 6,
+      "comisiones": 300,
+      "pagos_anio": 12
+     },
+     "esperado": 7.52,
+     "esperado_detalle": {
+      "cuota": 193.33,
+      "tae": 7.52
+     },
+     "origen": "Con 300 € de comisión inicial: TAE por Newton en Decimal de 50 dígitos; el VAN de las cuotas a esa TAE iguala 9.700 € (residuo < 1e-40)"
+    },
+    {
+     "entrada": {
+      "importe": 20000,
+      "anios": 8,
+      "tin": 4,
+      "comisiones": 200,
+      "pagos_anio": 12
+     },
+     "esperado": 4.35,
+     "esperado_detalle": {
+      "cuota": 243.79,
+      "tae": 4.35
+     },
+     "origen": "Con 200 € de comisión (1 %): TAE por Newton en Decimal de 50 dígitos con comprobación del VAN = 19.800 €"
+    },
+    {
+     "entrada": {
+      "importe": 15000,
+      "anios": 4,
+      "tin": 9.5,
+      "comisiones": 450,
+      "pagos_anio": 12
+     },
+     "esperado": 11.7,
+     "esperado_detalle": {
+      "cuota": 376.85,
+      "tae": 11.7
+     },
+     "origen": "Con 450 € de comisión (3 %): TAE por Newton en Decimal de 50 dígitos con comprobación del VAN = 14.550 €"
+    },
+    {
+     "entrada": {
+      "importe": 2000,
+      "anios": 2,
+      "tin": 0,
+      "comisiones": 0,
+      "pagos_anio": 2
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "cuota": 500.0,
+      "tae": 0.0
+     },
+     "origen": "Caso límite TIN 0 sin comisiones: TAE 0 % (devuelves exactamente lo recibido)"
+    },
+    {
+     "entrada": {
+      "importe": 8000,
+      "anios": 6,
+      "tin": 7,
+      "comisiones": 160,
+      "pagos_anio": 4
+     },
+     "esperado": 7.93,
+     "esperado_detalle": {
+      "cuota": 411.09,
+      "tae": 7.93
+     },
+     "origen": "Pagos trimestrales con 160 € de comisión: TAE por Newton en Decimal de 50 dígitos con comprobación del VAN = 7.840 €"
+    }
    ]
   }
  ]

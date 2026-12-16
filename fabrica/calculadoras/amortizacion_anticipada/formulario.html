@@ -1,0 +1,49 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <div class="cx-campo"><label for="c-capital">{{T_capital}}</label>
+          <div class="cx-entrada"><input id="c-capital" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}</span></div>
+          <input class="cx-rango" id="s-capital" type="range" aria-label="{{T_capital}}"></div>
+        <div class="cx-fila2">
+          <div class="cx-campo"><label for="c-meses">{{T_meses}}</label>
+            <div class="cx-entrada"><input id="c-meses" type="number" inputmode="numeric"><span class="cx-uni">{{T_uni_meses}}</span></div>
+            <input class="cx-rango" id="s-meses" type="range" aria-label="{{T_meses}}">
+            <p class="cx-ayuda" id="r-anios"></p></div>
+          <div class="cx-campo"><label for="c-tin">{{T_tin}}</label>
+            <div class="cx-entrada"><input id="c-tin" type="number" inputmode="decimal"><span class="cx-uni">%</span></div>
+            <input class="cx-rango" id="s-tin" type="range" aria-label="{{T_tin}}"></div>
+        </div>
+        <div class="cx-campo"><label for="c-amortiza">{{T_amortiza}}</label>
+          <div class="cx-entrada"><input id="c-amortiza" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}</span></div>
+          <input class="cx-rango" id="s-amortiza" type="range" aria-label="{{T_amortiza}}">
+          <p class="cx-ayuda" id="r-pct">{{T_amortiza_ayuda}}</p></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res_ahorro}}</p>
+        <div class="cx-cifra num" id="r-ahorro">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <div class="cx-indicador"><p><b>{{T_op_cuota}}</b></p>
+          <p id="r-cuota"></p><p id="r-cuota-ahorro"></p></div>
+        <div class="cx-indicador"><p><b>{{T_op_plazo}}</b></p>
+          <p id="r-plazo"></p><p id="r-plazo-ahorro"></p></div>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_cuota_actual}}</span><b id="r-actual">—</b></li>
+          <li><span>{{T_res_int_actual}}</span><b id="r-int-actual">—</b></li>
+        </ul>
+        <div class="cx-graf" id="g-saldo-cont">
+          <h3>{{T_graf_titulo}}</h3>
+          <div class="cx-leyenda"><span><i style="background:var(--cx-suave);opacity:.55"></i>{{T_leg_actual}}</span><span><i style="background:var(--cx-acento)"></i>{{T_leg_cuota}}</span><span><i style="background:var(--cx-tinta)"></i>{{T_leg_plazo}}</span></div>
+          <div id="g-saldo"></div>
+          <p class="cx-ayuda cx-leer" id="r-leer" aria-hidden="true"></p>
+        </div>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

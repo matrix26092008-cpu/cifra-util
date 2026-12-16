@@ -1,0 +1,176 @@
+{
+ "calculadora": {
+  "id": "ratio_endeudamiento",
+  "descripcion": "Porcentaje de los ingresos netos mensuales que se dedica al pago de deudas, comparado con el máximo recomendado por el Banco de España.",
+  "fuente": "Banco de España, Portal del Cliente Bancario, Consultas frecuentes, «Capacidad de endeudamiento»: porcentaje de ingresos netos destinado al pago de deudas, que no debería sobrepasar el 40 % de los ingresos netos mensuales (endeudamiento total, incluidas hipoteca, préstamos, compras a plazos y tarjetas)",
+  "url_fuente": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/consultasreclama/consultasreclama/",
+  "tipo_fuente": "oficial",
+  "formula": "ratio = (cuota de hipoteca + cuotas de préstamos + cuotas de tarjetas y compras a plazos) / ingresos netos mensuales · 100; referencia del Banco de España: no sobrepasar el 40 %",
+  "verificado_el": "2026-12-16",
+  "modulo": "ratio_endeudamiento",
+  "avisos_obligatorios": [
+   "Referencia orientativa"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "ingresos": 2500,
+     "hipoteca": 900,
+     "prestamos": 150,
+     "tarjetas": 50
+    },
+    "esperado": 44.0,
+    "esperado_detalle": {
+     "cuotas_totales": 1100,
+     "libre": 1400,
+     "margen_hasta_limite": -100.0,
+     "supera_limite": true
+    },
+    "origen": "Aritmética a mano: (900+150+50)/2.500 = 1.100/2.500 = 44 %"
+   },
+   {
+    "entrada": {
+     "ingresos": 3000,
+     "hipoteca": 800,
+     "prestamos": 200,
+     "tarjetas": 100
+    },
+    "esperado": 36.67,
+    "esperado_detalle": {
+     "cuotas_totales": 1100,
+     "libre": 1900,
+     "margen_hasta_limite": 100.0,
+     "supera_limite": false
+    },
+    "origen": "Aritmética a mano: 1.100/3.000 = 36,67 %"
+   },
+   {
+    "entrada": {
+     "ingresos": 2000,
+     "hipoteca": 0,
+     "prestamos": 0,
+     "tarjetas": 0
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "cuotas_totales": 0,
+     "libre": 2000,
+     "margen_hasta_limite": 800.0,
+     "supera_limite": false
+    },
+    "origen": "Caso límite sin deudas: 0/2.000 = 0 %"
+   },
+   {
+    "entrada": {
+     "ingresos": 1500,
+     "hipoteca": 300,
+     "prestamos": 300,
+     "tarjetas": 0
+    },
+    "esperado": 40.0,
+    "esperado_detalle": {
+     "cuotas_totales": 600,
+     "libre": 900,
+     "margen_hasta_limite": 0.0,
+     "supera_limite": false
+    },
+    "origen": "Aritmética a mano: 600/1.500 = 40 % exacto (el límite del Banco de España es «no sobrepasar» el 40 %, no se supera)"
+   },
+   {
+    "entrada": {
+     "ingresos": 4000,
+     "hipoteca": 1000,
+     "prestamos": 500,
+     "tarjetas": 100
+    },
+    "esperado": 40.0,
+    "esperado_detalle": {
+     "cuotas_totales": 1600,
+     "libre": 2400,
+     "margen_hasta_limite": 0.0,
+     "supera_limite": false
+    },
+    "origen": "Aritmética a mano: 1.600/4.000 = 40 %"
+   },
+   {
+    "entrada": {
+     "ingresos": 1800,
+     "hipoteca": 1000,
+     "prestamos": 400,
+     "tarjetas": 200
+    },
+    "esperado": 88.89,
+    "esperado_detalle": {
+     "cuotas_totales": 1600,
+     "libre": 200,
+     "margen_hasta_limite": -880.0,
+     "supera_limite": true
+    },
+    "origen": "Aritmética a mano: 1.600/1.800 = 88,89 %"
+   },
+   {
+    "entrada": {
+     "ingresos": 2200,
+     "hipoteca": 500,
+     "prestamos": 0,
+     "tarjetas": 0
+    },
+    "esperado": 22.73,
+    "esperado_detalle": {
+     "cuotas_totales": 500,
+     "libre": 1700,
+     "margen_hasta_limite": 380.0,
+     "supera_limite": false
+    },
+    "origen": "Aritmética a mano: 500/2.200 = 22,73 %"
+   }
+  ]
+ },
+ "cifras_citables": [
+  -880.0,
+  -100.0,
+  0.0,
+  11.111111111111114,
+  22.727272727272727,
+  22.73,
+  36.666666666666664,
+  36.67,
+  40.0,
+  44.0,
+  50.0,
+  56.0,
+  60.0,
+  63.333333333333336,
+  77.27272727272728,
+  88.88888888888889,
+  88.89,
+  100.0,
+  150.0,
+  200.0,
+  300.0,
+  380.0,
+  400.0,
+  500.0,
+  600.0,
+  800.0,
+  880.0,
+  900.0,
+  1000.0,
+  1100.0,
+  1400.0,
+  1500.0,
+  1600.0,
+  1700.0,
+  1800.0,
+  1900.0,
+  2000.0,
+  2200.0,
+  2400.0,
+  2500.0,
+  3000.0,
+  4000.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-16"
+}

@@ -1,0 +1,151 @@
+{
+ "formula": {
+  "id": "amortizacion_anticipada",
+  "descripcion": "Comparación entre reducir la cuota y reducir el plazo al amortizar anticipadamente una parte de un préstamo, con el ahorro de intereses de cada opción.",
+  "fuente": "Banco de España, Portal del Cliente Bancario: simulador de préstamo hipotecario o personal con amortización anticipada (sistema francés, cuotas iguales, pagos mensuales; devuelve la nueva cuota manteniendo el plazo o el número de plazos manteniendo la cuota)",
+  "url_fuente": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_amortizacion_anticipada_prestamo.html",
+  "tipo_fuente": "oficial",
+  "formula": "cuota = C·i/(1 − (1+i)^−n), i = TIN/12. Reducir cuota: mismo n con capital C − X. Reducir plazo: misma cuota con capital C − X, pagando hasta saldar. Ahorro = intereses sin amortizar − intereses de la opción",
+  "verificado_el": "2026-12-16",
+  "modulo": "amortizacion_anticipada",
+  "avisos_obligatorios": [
+   "Referencia orientativa"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "capital": 100000,
+     "meses": 240,
+     "tin": 3,
+     "amortiza": 20000
+    },
+    "esperado": 13759.83,
+    "esperado_detalle": {
+     "cuota_nueva": 443.68,
+     "meses_nuevos": 180,
+     "ahorro_cuota": 6620.68,
+     "ahorro_plazo": 13759.83
+    },
+    "origen": "Reducir cuota/plazo: la nueva cuota sale de C−X con el mismo plazo; los meses de la otra opción se despejan con n' = −ln(1 − (C−X)·i/cuota)/ln(1+i) y los intereses de pagos totales menos capital (Decimal de 50 dígitos, método cerrado independiente de la simulación mes a mes)"
+   },
+   {
+    "entrada": {
+     "capital": 150000,
+     "meses": 300,
+     "tin": 2.5,
+     "amortiza": 30000
+    },
+    "esperado": 21705.57,
+    "esperado_detalle": {
+     "cuota_nueva": 538.34,
+     "meses_nuevos": 224,
+     "ahorro_cuota": 10375.51,
+     "ahorro_plazo": 21705.57
+    },
+    "origen": "Mismo método cerrado en Decimal de 50 dígitos (n' por logaritmos, intereses = pagos − capital)"
+   },
+   {
+    "entrada": {
+     "capital": 80000,
+     "meses": 120,
+     "tin": 0,
+     "amortiza": 16000
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "cuota_nueva": 533.33,
+     "meses_nuevos": 96,
+     "ahorro_cuota": 0.0,
+     "ahorro_plazo": 0.0
+    },
+    "origen": "TIN 0: cuota 666,67 €; reduciendo cuota 64.000/120 = 533,33 €; reduciendo plazo 64.000/666,67 = 96 meses; ahorro de intereses 0 en ambas (aritmética directa)"
+   },
+   {
+    "entrada": {
+     "capital": 60000,
+     "meses": 180,
+     "tin": 4,
+     "amortiza": 60000
+    },
+    "esperado": 19886.3,
+    "esperado_detalle": {
+     "cuota_nueva": 0,
+     "meses_nuevos": 0,
+     "ahorro_cuota": 19886.3,
+     "ahorro_plazo": 19886.3
+    },
+    "origen": "Caso límite: se amortiza todo el capital; sin pagos futuros, el ahorro es todo el interés restante (cuota·n − C) en ambas opciones"
+   },
+   {
+    "entrada": {
+     "capital": 120000,
+     "meses": 360,
+     "tin": 3.5,
+     "amortiza": 0
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "cuota_nueva": 538.85,
+     "meses_nuevos": 360,
+     "ahorro_cuota": 0.0,
+     "ahorro_plazo": 0.0
+    },
+    "origen": "Caso límite: amortizar 0 € no cambia nada, ahorro 0 en ambas opciones"
+   },
+   {
+    "entrada": {
+     "capital": 200000,
+     "meses": 300,
+     "tin": 5,
+     "amortiza": 10000
+    },
+    "esperado": 22884.92,
+    "esperado_detalle": {
+     "cuota_nueva": 1110.72,
+     "meses_nuevos": 272,
+     "ahorro_cuota": 7537.7,
+     "ahorro_plazo": 22884.92
+    },
+    "origen": "Método cerrado en Decimal de 50 dígitos (n' por logaritmos, intereses = pagos − capital)"
+   },
+   {
+    "entrada": {
+     "capital": 50000,
+     "meses": 60,
+     "tin": 6,
+     "amortiza": 25000
+    },
+    "esperado": 6160.24,
+    "esperado_detalle": {
+     "cuota_nueva": 483.32,
+     "meses_nuevos": 28,
+     "ahorro_cuota": 3999.2,
+     "ahorro_plazo": 6160.24
+    },
+    "origen": "Se amortiza la mitad del capital: la cuota baja exactamente a la mitad (483,32 €); n' por logaritmos"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-amortizacion-anticipada",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "amortizacion_anticipada",
+  "slug": "calculadora-amortizacion-anticipada-hipoteca",
+  "titulo_provisional": "Amortización anticipada de hipoteca: ¿reducir cuota o reducir plazo?",
+  "palabras_clave": [
+   "amortizacion anticipada hipoteca",
+   "calculadora amortizacion anticipada",
+   "reducir cuota o plazo hipoteca",
+   "amortizar hipoteca cuota o plazo",
+   "simulador amortizacion anticipada",
+   "amortizar parte de la hipoteca",
+   "cuanto ahorro amortizando hipoteca",
+   "calcular amortizacion parcial hipoteca"
+  ],
+  "grupo": "prestamos",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

@@ -1,0 +1,128 @@
+{
+ "formula": {
+  "id": "calorias_diarias",
+  "descripcion": "Metabolismo basal con la ecuación de Mifflin-St Jeor y gasto energético total orientativo por nivel de actividad.",
+  "fuente": "Publicación científica (no organismo oficial): Mifflin et al. (1990), Am J Clin Nutr 51(2):241-247; factores de actividad: FAO/WHO/UNU (2001), Human energy requirements, tabla 5.3",
+  "url_fuente": "https://doi.org/10.1093/ajcn/51.2.241",
+  "tipo_fuente": "publicacion_cientifica",
+  "referencias": [
+   "Mifflin MD, St Jeor ST, Hill LA, Scott BJ, Daugherty SA, Koh YO (1990). A new predictive equation for resting energy expenditure in healthy individuals. The American Journal of Clinical Nutrition 51(2):241-247. https://doi.org/10.1093/ajcn/51.2.241 (DOI y fórmula comprobados en Crossref y Europe PMC el 16/12/2026; muestra de 498 adultos de 19 a 78 años)",
+   "FAO/WHO/UNU (2001). Human energy requirements: report of a Joint FAO/WHO/UNU Expert Consultation, capítulo 5, tabla 5.3 (PAL: sedentario o ligero 1,40-1,69; activo o moderado 1,70-1,99; vigoroso 2,00-2,40; TEE = BMR × PAL). https://www.fao.org/4/y5686e/y5686e07.htm (comprobada el 16/12/2026)"
+  ],
+  "formula": "Hombres: TMB = 10·kg + 6,25·cm − 5·edad + 5; mujeres: TMB = 10·kg + 6,25·cm − 5·edad − 161; gasto total = TMB × PAL (sedentario o ligero 1,40-1,69; activo o moderado 1,70-1,99; vigoroso 2,00-2,40)",
+  "verificado_el": "2026-12-16",
+  "modulo": "calorias_diarias",
+  "avisos_obligatorios": [
+   "No sustituye a un profesional sanitario"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "peso": 80,
+     "altura": 180,
+     "edad": 30,
+     "sexo": "hombre"
+    },
+    "esperado": 1780.0,
+    "esperado_detalle": {
+     "tmb": 1780.0,
+     "sed_min": 2492.0,
+     "sed_max": 3008.2,
+     "act_min": 3026.0,
+     "act_max": 3542.2,
+     "vig_min": 3560.0,
+     "vig_max": 4272.0
+    },
+    "origen": "A mano (Mifflin-St Jeor): 800 + 1125 − 150 + 5 = 1780; ×1,40 = 2492; ×1,69 = 3008,2; ×1,70 = 3026; ×1,99 = 3542,2; ×2,00 = 3560; ×2,40 = 4272 (intervalos PAL de FAO/OMS/UNU 2001)"
+   },
+   {
+    "entrada": {
+     "peso": 60,
+     "altura": 165,
+     "edad": 25,
+     "sexo": "mujer"
+    },
+    "esperado": 1345.25,
+    "esperado_detalle": {
+     "tmb": 1345.25
+    },
+    "origen": "A mano: 600 + 1031,25 − 125 − 161 = 1345,25"
+   },
+   {
+    "entrada": {
+     "peso": 70,
+     "altura": 175,
+     "edad": 40,
+     "sexo": "hombre"
+    },
+    "esperado": 1598.75,
+    "esperado_detalle": {
+     "tmb": 1598.75
+    },
+    "origen": "A mano: 700 + 1093,75 − 200 + 5 = 1598,75"
+   },
+   {
+    "entrada": {
+     "peso": 90,
+     "altura": 160,
+     "edad": 78,
+     "sexo": "mujer"
+    },
+    "esperado": 1349.0,
+    "esperado_detalle": {
+     "tmb": 1349.0,
+     "sed_min": 1888.6
+    },
+    "origen": "Caso límite (edad máxima del estudio) a mano: 900 + 1000 − 390 − 161 = 1349; ×1,40 = 1888,6"
+   },
+   {
+    "entrada": {
+     "peso": 55,
+     "altura": 160,
+     "edad": 19,
+     "sexo": "hombre"
+    },
+    "esperado": 1460.0,
+    "esperado_detalle": {
+     "tmb": 1460.0
+    },
+    "origen": "Caso límite (edad mínima del estudio) a mano: 550 + 1000 − 95 + 5 = 1460"
+   },
+   {
+    "entrada": {
+     "peso": 50,
+     "altura": 150,
+     "edad": 50,
+     "sexo": "mujer"
+    },
+    "esperado": 1026.5,
+    "esperado_detalle": {
+     "tmb": 1026.5,
+     "vig_max": 2463.6
+    },
+    "origen": "A mano: 500 + 937,5 − 250 − 161 = 1026,5; ×2,40 = 2463,6"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-calorias-diarias",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "calorias_diarias",
+  "slug": "calculadora-calorias-diarias-metabolismo-basal",
+  "titulo_provisional": "Calculadora de calorías diarias y metabolismo basal",
+  "palabras_clave": [
+   "calculadora calorias diarias",
+   "calcular calorias diarias",
+   "calculadora metabolismo basal",
+   "metabolismo basal",
+   "calcular metabolismo basal",
+   "gasto energetico total",
+   "cuantas calorias necesito al dia",
+   "mifflin st jeor"
+  ],
+  "grupo": "salud",
+  "idioma": "es",
+  "pais": "ES"
+ }
+}

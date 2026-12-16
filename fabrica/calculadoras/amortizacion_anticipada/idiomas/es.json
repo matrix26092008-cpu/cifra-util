@@ -1,0 +1,87 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora de amortización anticipada",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Referencia orientativa, no es asesoramiento.",
+  "aviso_texto": "No se descuentan las comisiones por amortización anticipada que pueda cobrar tu entidad ni se aplican cambios de tipo de interés. Comprueba en tu contrato qué opciones tienes y cuánto cuesta amortizar, y consulta a tu entidad antes de decidir.",
+  "nota_metodo": "Sistema de amortización francés con cuotas mensuales iguales, como en el simulador de amortización anticipada del Banco de España. Se compara reducir la cuota (mismo plazo) frente a reducir el plazo (misma cuota); el ahorro es la diferencia de intereses frente a no amortizar. Tu caso concreto puede variar.",
+  "formula_html": "cuota = C · i / (1 − (1 + i)<sup>−n</sup>), con i = TIN / 12. Reducir cuota: misma n, capital C − X. Reducir plazo: misma cuota, capital C − X, se pagan cuotas hasta saldar la deuda. Ahorro = intereses sin amortizar − intereses de la opción."
+ },
+ "t": {
+  "titulo": "¿Reducir cuota o reducir plazo al amortizar?",
+  "ejemplo": "Valores de ejemplo: cámbialos por los tuyos.",
+  "capital": "Capital pendiente",
+  "meses": "Meses que te quedan",
+  "uni_meses": "meses",
+  "tin": "TIN, tipo de interés nominal anual",
+  "amortiza": "Importe que amortizas ahora",
+  "amortiza_ayuda": "Cantidad que devuelves de golpe.",
+  "pct_amort": "Amortizas el {x} % del capital pendiente",
+  "en_anios": "Son {x} años",
+  "res_ahorro": "Ahorro de intereses reduciendo plazo",
+  "max_ahorro": "ahorro máximo",
+  "nota": "Reduciendo cuota ahorras {c}",
+  "op_cuota": "Reducir la cuota (mismo plazo)",
+  "op_plazo": "Reducir el plazo (misma cuota)",
+  "nueva_cuota": "Nueva cuota: {c} al mes ({r} menos)",
+  "nuevo_plazo": "Te quedan {p} (te ahorras {a}) con la cuota de {c}",
+  "ahorro_int": "Ahorro de intereses: {x}",
+  "res_cuota_actual": "Cuota actual",
+  "res_int_actual": "Intereses que te quedan sin amortizar",
+  "graf_titulo": "Lo que debes cada año en cada opción",
+  "leg_actual": "Sin amortizar",
+  "leg_cuota": "Reducir cuota",
+  "leg_plazo": "Reducir plazo",
+  "aria_graf": "Capital pendiente por año sin amortizar, reduciendo la cuota y reduciendo el plazo",
+  "leer": "Año {a}: sin amortizar {s0} · reducir cuota {s1} · reducir plazo {s2}",
+  "anios_n": "{a} años",
+  "meses_n": "{m} meses",
+  "voz": "Reduciendo el plazo ahorras {p} de intereses; reduciendo la cuota, {c}.",
+  "anio_1": "1 año",
+  "mes_1": "1 mes"
+ },
+ "err": {
+  "capital": "Escribe el capital pendiente (mayor que 0).",
+  "meses": "Los meses que quedan deben estar entre 1 y 600.",
+  "tin": "El TIN debe estar entre 0 y 100 %.",
+  "amortiza": "El importe a amortizar no puede ser negativo.",
+  "amortiza_max": "No puedes amortizar más que el capital pendiente."
+ },
+ "cfg": {
+  "campos": {
+   "capital": {
+    "min": 1,
+    "max": 50000000,
+    "rmin": 10000,
+    "rmax": 500000,
+    "paso_rango": 1000,
+    "valor": 100000
+   },
+   "meses": {
+    "min": 1,
+    "max": 600,
+    "rmin": 12,
+    "rmax": 420,
+    "paso_rango": 1,
+    "valor": 240
+   },
+   "tin": {
+    "min": 0,
+    "max": 100,
+    "rmin": 0,
+    "rmax": 12,
+    "paso_rango": 0.05,
+    "valor": 3
+   },
+   "amortiza": {
+    "min": 0,
+    "max": 50000000,
+    "rmin": 0,
+    "rmax": 100000,
+    "paso_rango": 500,
+    "valor": 20000
+   }
+  },
+  "locale": null
+ }
+}

@@ -1,0 +1,47 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <div class="cx-campo"><label for="c-importe">{{T_importe}}</label>
+          <div class="cx-entrada"><input id="c-importe" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}</span></div>
+          <input class="cx-rango" id="s-importe" type="range" aria-label="{{T_importe}}"></div>
+        <div class="cx-fila2">
+          <div class="cx-campo"><label for="c-anios">{{T_anios}}</label>
+            <div class="cx-entrada"><input id="c-anios" type="number" inputmode="decimal"><span class="cx-uni">{{T_uni_anios}}</span></div>
+            <input class="cx-rango" id="s-anios" type="range" aria-label="{{T_anios}}"></div>
+          <div class="cx-campo"><label for="c-tin">{{T_tin}}</label>
+            <div class="cx-entrada"><input id="c-tin" type="number" inputmode="decimal"><span class="cx-uni">%</span></div>
+            <input class="cx-rango" id="s-tin" type="range" aria-label="{{T_tin}}"></div>
+        </div>
+        <div class="cx-campo"><label for="c-comisiones">{{T_comisiones}}</label>
+          <div class="cx-entrada"><input id="c-comisiones" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}</span></div>
+          <input class="cx-rango" id="s-comisiones" type="range" aria-label="{{T_comisiones}}">
+          <p class="cx-ayuda">{{T_comisiones_ayuda}}</p></div>
+        <fieldset class="cx-modo"><legend>{{T_frecuencia}}</legend>
+          <div class="cx-seg"><label><input type="radio" name="pagos_anio" value="12" checked><span>{{T_f12}}</span></label><label><input type="radio" name="pagos_anio" value="4"><span>{{T_f4}}</span></label><label><input type="radio" name="pagos_anio" value="2"><span>{{T_f2}}</span></label><label><input type="radio" name="pagos_anio" value="1"><span>{{T_f1}}</span></label></div>
+        </fieldset>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res_tae}}</p>
+        <div class="cx-cifra num" id="r-tae">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_tin}}</span><b id="r-tin">—</b></li>
+          <li><span id="e-cuota">{{T_res_cuota}}</span><b id="r-cuota">—</b></li>
+          <li><span>{{T_res_intereses}}</span><b id="r-intereses">—</b></li>
+          <li><span>{{T_res_coste}}</span><b id="r-coste">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-tae"></div>
+        </div>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

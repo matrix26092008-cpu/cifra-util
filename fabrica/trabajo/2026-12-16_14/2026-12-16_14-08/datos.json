@@ -1,0 +1,248 @@
+{
+ "calculadora": {
+  "id": "tae_desde_tin",
+  "descripcion": "TAE de un préstamo a partir del TIN, la frecuencia de pago y las comisiones iniciales (sistema francés).",
+  "fuente": "Banco de España, Circular 5/2012 (BOE-A-2012-9058), norma decimotercera y anejo 7 (cálculo de la TAE); hipótesis del simulador de cálculo de la TAE de préstamo del Portal del Cliente Bancario (sistema francés, cuotas iguales, primer pago un período después de la firma, gastos pagados en la firma)",
+  "url_fuente": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2012-9058",
+  "tipo_fuente": "oficial",
+  "formula": "cuota = C·i/(1 − (1+i)^−n), con i = TIN/p y n = años·p; la TAE X cumple C = comisiones + Σ_{k=1..n} cuota·(1+X)^(−k/p). Sin comisiones X = (1+i)^p − 1; con comisiones se resuelve por bisección numérica (200 pasos)",
+  "verificado_el": "2026-12-16",
+  "modulo": "tae_desde_tin",
+  "avisos_obligatorios": [
+   "Referencia orientativa"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "importe": 1000,
+     "anios": 1,
+     "tin": 12,
+     "comisiones": 0,
+     "pagos_anio": 12
+    },
+    "esperado": 12.68,
+    "esperado_detalle": {
+     "cuota": 88.85,
+     "tae": 12.68
+    },
+    "origen": "Sin comisiones la TAE tiene solución cerrada (1+TIN/12)^12−1: 1,01^12−1 = 12,6825 %. Comprobado además con Newton en precisión de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "importe": 1000,
+     "anios": 1,
+     "tin": 0,
+     "comisiones": 50,
+     "pagos_anio": 12
+    },
+    "esperado": 10.01,
+    "esperado_detalle": {
+     "cuota": 83.33,
+     "tae": 10.01
+    },
+    "origen": "Caso límite TIN 0 con 50 € de comisión: 12 cuotas de 83,33 €; la TAE (10,0088 %) se obtiene con Newton en aritmética Decimal de 50 dígitos y el valor actual de las cuotas descontado a esa TAE coincide con 950 € (residuo < 1e-40)"
+   },
+   {
+    "entrada": {
+     "importe": 5000,
+     "anios": 10,
+     "tin": 5,
+     "comisiones": 0,
+     "pagos_anio": 1
+    },
+    "esperado": 5.0,
+    "esperado_detalle": {
+     "cuota": 647.52,
+     "tae": 5.0
+    },
+    "origen": "Pagos anuales sin comisiones: TAE = TIN = 5 % (a mano: (1+0,05/1)^1 − 1)"
+   },
+   {
+    "entrada": {
+     "importe": 3000,
+     "anios": 3,
+     "tin": 8,
+     "comisiones": 0,
+     "pagos_anio": 4
+    },
+    "esperado": 8.24,
+    "esperado_detalle": {
+     "cuota": 283.68,
+     "tae": 8.24
+    },
+    "origen": "Pagos trimestrales sin comisiones: (1+0,08/4)^4 − 1 = 1,02^4 − 1 = 8,2432 % (a mano)"
+   },
+   {
+    "entrada": {
+     "importe": 10000,
+     "anios": 5,
+     "tin": 6,
+     "comisiones": 300,
+     "pagos_anio": 12
+    },
+    "esperado": 7.52,
+    "esperado_detalle": {
+     "cuota": 193.33,
+     "tae": 7.52
+    },
+    "origen": "Con 300 € de comisión inicial: TAE por Newton en Decimal de 50 dígitos; el VAN de las cuotas a esa TAE iguala 9.700 € (residuo < 1e-40)"
+   },
+   {
+    "entrada": {
+     "importe": 20000,
+     "anios": 8,
+     "tin": 4,
+     "comisiones": 200,
+     "pagos_anio": 12
+    },
+    "esperado": 4.35,
+    "esperado_detalle": {
+     "cuota": 243.79,
+     "tae": 4.35
+    },
+    "origen": "Con 200 € de comisión (1 %): TAE por Newton en Decimal de 50 dígitos con comprobación del VAN = 19.800 €"
+   },
+   {
+    "entrada": {
+     "importe": 15000,
+     "anios": 4,
+     "tin": 9.5,
+     "comisiones": 450,
+     "pagos_anio": 12
+    },
+    "esperado": 11.7,
+    "esperado_detalle": {
+     "cuota": 376.85,
+     "tae": 11.7
+    },
+    "origen": "Con 450 € de comisión (3 %): TAE por Newton en Decimal de 50 dígitos con comprobación del VAN = 14.550 €"
+   },
+   {
+    "entrada": {
+     "importe": 2000,
+     "anios": 2,
+     "tin": 0,
+     "comisiones": 0,
+     "pagos_anio": 2
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "cuota": 500.0,
+     "tae": 0.0
+    },
+    "origen": "Caso límite TIN 0 sin comisiones: TAE 0 % (devuelves exactamente lo recibido)"
+   },
+   {
+    "entrada": {
+     "importe": 8000,
+     "anios": 6,
+     "tin": 7,
+     "comisiones": 160,
+     "pagos_anio": 4
+    },
+    "esperado": 7.93,
+    "esperado_detalle": {
+     "cuota": 411.09,
+     "tae": 7.93
+    },
+    "origen": "Pagos trimestrales con 160 € de comisión: TAE por Newton en Decimal de 50 dígitos con comprobación del VAN = 7.840 €"
+   }
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  1.0,
+  2.0,
+  3.0,
+  4.0,
+  4.07415429197906,
+  4.348180885008823,
+  4.35,
+  5.0,
+  5.000000000000004,
+  6.0,
+  6.167781186449828,
+  7.0,
+  7.185903128906279,
+  7.52,
+  7.5214673773004055,
+  7.93,
+  7.933284123274687,
+  8.0,
+  8.24,
+  8.243215999999997,
+  9.5,
+  9.924758408100764,
+  10.0,
+  10.008818685277598,
+  10.01,
+  11.69621364184742,
+  11.7,
+  12.0,
+  12.68,
+  12.682503013196978,
+  24.0,
+  48.0,
+  50.0,
+  60.0,
+  66.18546414009916,
+  83.33,
+  83.33333333333333,
+  88.8487886783416,
+  88.85,
+  96.0,
+  160.0,
+  193.32801529428275,
+  193.33,
+  200.0,
+  243.7855060461327,
+  243.79,
+  283.67878986885427,
+  283.68,
+  300.0,
+  376.84705006403937,
+  376.85,
+  404.14547842625143,
+  411.0852076725804,
+  411.09,
+  450.0,
+  500.0,
+  647.52,
+  647.522874827283,
+  950.0,
+  1000.0,
+  1050.0,
+  1066.1854641400992,
+  1475.2287482728298,
+  1599.680917656966,
+  1866.0449841419286,
+  1899.680917656966,
+  2000.0,
+  2012.0,
+  2026.0449841419286,
+  3000.0,
+  3088.6584030738886,
+  3403.408580428739,
+  3404.1454784262514,
+  3538.6584030738886,
+  3603.408580428739,
+  5000.0,
+  6475.22874827283,
+  7840.0,
+  8000.0,
+  9058.0,
+  9700.0,
+  10000.0,
+  10026.044984141929,
+  11899.680917656966,
+  14550.0,
+  15000.0,
+  18538.65840307389,
+  19800.0,
+  20000.0,
+  23603.40858042874
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-16"
+}

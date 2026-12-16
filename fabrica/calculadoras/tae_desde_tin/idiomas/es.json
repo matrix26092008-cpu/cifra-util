@@ -1,0 +1,57 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora de TAE",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Referencia orientativa, no es una oferta de préstamo.",
+  "aviso_texto": "La TAE que figura en tu contrato puede diferir de esta estimación si incluye seguros, tipos variables u otros gastos. Compara siempre con la Ficha Europea de Información Normalizada (FEIN) de la entidad.",
+  "nota_metodo": "La TAE es la tasa que iguala el valor actual de lo recibido y de lo pagado, según el anejo 7 de la Circular 5/2012 del Banco de España. Se supone sistema francés (cuotas iguales), primer pago un período después de la firma y comisiones pagadas en la firma. Sin comisiones la TAE tiene fórmula cerrada; con comisiones se resuelve por bisección numérica. Tu caso concreto puede variar.",
+  "formula_html": "Con i = TIN / p (p = pagos al año) y n = años × p: cuota = C · i / (1 − (1 + i)<sup>−n</sup>). La TAE es la X que cumple C = comisiones + Σ cuota · (1 + X)<sup>−k/p</sup>, con k = 1…n. Sin comisiones, X = (1 + i)<sup>p</sup> − 1."
+ },
+ "t": {
+  "titulo": "Calcula la TAE a partir del TIN",
+  "ejemplo": "Valores de ejemplo: cámbialos por los tuyos.",
+  "importe": "Importe del préstamo",
+  "anios": "Plazo",
+  "tin": "TIN, tipo de interés nominal anual",
+  "comisiones": "Comisiones iniciales (apertura, estudio...)",
+  "comisiones_ayuda": "Se pagan el día de la firma. Pon 0 si no hay.",
+  "frecuencia": "Frecuencia de pago de las cuotas",
+  "f12": "Mensual",
+  "f4": "Trimestral",
+  "f2": "Semestral",
+  "f1": "Anual",
+  "res_tae": "TAE",
+  "res_tin": "TIN",
+  "res_cuota": "Cuota",
+  "cuota_12": "Cuota mensual",
+  "cuota_4": "Cuota trimestral",
+  "cuota_2": "Cuota semestral",
+  "cuota_1": "Cuota anual",
+  "res_intereses": "Intereses totales",
+  "res_coste": "Coste total (intereses y comisiones)",
+  "graf_titulo": "TIN frente a TAE",
+  "b_tin": "TIN",
+  "b_sin": "TAE sin comisiones",
+  "b_tae": "TAE",
+  "aria_graf": "Comparación del TIN, la TAE sin comisiones y la TAE con comisiones",
+  "n_dif": "La TAE es {x} puntos mayor que el TIN",
+  "n_igual": "Sin comisiones y con pagos anuales, TAE y TIN coinciden",
+  "voz": "TAE de {t} por ciento."
+ },
+ "err": {
+  "importe": "Escribe el importe del préstamo (mayor que 0).",
+  "anios": "El plazo debe ser mayor que 0 y como máximo 50 años.",
+  "tin": "El TIN debe estar entre 0 y 100 %.",
+  "comisiones": "Las comisiones no pueden ser negativas ni iguales o mayores que el importe.",
+  "pagos_anio": "Elige una frecuencia de pago."
+ },
+ "cfg": {
+  "campos": {
+   "importe": {"min": 1, "max": 50000000, "rmin": 1000, "rmax": 100000, "paso_rango": 500, "valor": 10000},
+   "anios": {"min": 0.25, "max": 50, "rmin": 1, "rmax": 30, "paso_rango": 1, "valor": 5},
+   "tin": {"min": 0, "max": 100, "rmin": 0, "rmax": 20, "paso_rango": 0.05, "valor": 6},
+   "comisiones": {"min": 0, "max": 50000000, "rmin": 0, "rmax": 5000, "paso_rango": 25, "valor": 300}
+  },
+  "locale": null
+ }
+}

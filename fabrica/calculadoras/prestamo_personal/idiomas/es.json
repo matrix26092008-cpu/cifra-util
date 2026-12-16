@@ -1,0 +1,54 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora de préstamo personal",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Referencia orientativa, no es una oferta de préstamo.",
+  "aviso_texto": "La cuota real depende de las condiciones de cada entidad (tipo de interés, comisiones, seguros vinculados). Antes de firmar, pide siempre la Ficha Europea de Información Normalizada (FEIN) de la entidad.",
+  "nota_metodo": "Cuota calculada con el sistema de amortización francés (cuotas mensuales iguales) descrito por el Banco de España. La comisión de apertura se suma al coste total pero no a la cuota; no incluye seguros ni otros gastos. Tu caso concreto puede variar.",
+  "formula_html": "cuota = C · i / (1 − (1 + i)<sup>−n</sup>), con C el importe, i = TIN / 12 (tipo mensual) y n = número de cuotas mensuales. Si el TIN es 0, cuota = C / n. Coste total = intereses + comisión."
+ },
+ "t": {
+  "titulo": "Calcula la cuota de tu préstamo personal o de coche",
+  "ejemplo": "Valores de ejemplo: cámbialos por los tuyos.",
+  "importe": "Importe del préstamo",
+  "meses": "Plazo",
+  "uni_meses": "meses",
+  "tin": "TIN, tipo de interés nominal anual",
+  "comision": "Comisión de apertura",
+  "comision_ayuda": "Importe en euros, no porcentaje. Pon 0 si no hay.",
+  "res_cuota": "Cuota mensual",
+  "res_importe": "Importe prestado",
+  "res_intereses": "Intereses totales",
+  "res_comision": "Comisión de apertura",
+  "res_coste": "Coste total del préstamo",
+  "res_total": "Total que pagas",
+  "graf_titulo": "Capital e intereses que pagas cada año",
+  "leg_capital": "Capital",
+  "leg_intereses": "Intereses",
+  "aria_graf": "Capital e intereses pagados en cada año del préstamo",
+  "leer": "Año {a}: capital {c} · intereses {i} · debes {s}",
+  "tabla_resumen": "Ver la tabla por año",
+  "th_anio": "Año",
+  "th_capital": "Capital pagado",
+  "th_intereses": "Intereses pagados",
+  "th_saldo": "Debes al final",
+  "n_cuotas": "{n} cuotas mensuales iguales",
+  "en_anios": "Son {x} años",
+  "voz": "Cuota mensual de {c}; intereses totales de {i}."
+ },
+ "err": {
+  "importe": "Escribe el importe del préstamo (mayor que 0).",
+  "meses": "El plazo debe estar entre 1 y 600 meses.",
+  "tin": "El TIN debe estar entre 0 y 100 %.",
+  "comision": "La comisión no puede ser negativa."
+ },
+ "cfg": {
+  "campos": {
+   "importe": {"min": 1, "max": 50000000, "rmin": 1000, "rmax": 60000, "paso_rango": 500, "valor": 10000},
+   "meses": {"min": 1, "max": 600, "rmin": 6, "rmax": 120, "paso_rango": 1, "valor": 36},
+   "tin": {"min": 0, "max": 100, "rmin": 0, "rmax": 20, "paso_rango": 0.05, "valor": 6},
+   "comision": {"min": 0, "max": 50000000, "rmin": 0, "rmax": 2000, "paso_rango": 10, "valor": 0}
+  },
+  "locale": null
+ }
+}

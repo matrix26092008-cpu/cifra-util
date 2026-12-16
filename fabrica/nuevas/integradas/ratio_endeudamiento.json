@@ -1,0 +1,151 @@
+{
+ "formula": {
+  "id": "ratio_endeudamiento",
+  "descripcion": "Porcentaje de los ingresos netos mensuales que se dedica al pago de deudas, comparado con el máximo recomendado por el Banco de España.",
+  "fuente": "Banco de España, Portal del Cliente Bancario, Consultas frecuentes, «Capacidad de endeudamiento»: porcentaje de ingresos netos destinado al pago de deudas, que no debería sobrepasar el 40 % de los ingresos netos mensuales (endeudamiento total, incluidas hipoteca, préstamos, compras a plazos y tarjetas)",
+  "url_fuente": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/consultasreclama/consultasreclama/",
+  "tipo_fuente": "oficial",
+  "formula": "ratio = (cuota de hipoteca + cuotas de préstamos + cuotas de tarjetas y compras a plazos) / ingresos netos mensuales · 100; referencia del Banco de España: no sobrepasar el 40 %",
+  "verificado_el": "2026-12-16",
+  "modulo": "ratio_endeudamiento",
+  "avisos_obligatorios": [
+   "Referencia orientativa"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "ingresos": 2500,
+     "hipoteca": 900,
+     "prestamos": 150,
+     "tarjetas": 50
+    },
+    "esperado": 44.0,
+    "esperado_detalle": {
+     "cuotas_totales": 1100,
+     "libre": 1400,
+     "margen_hasta_limite": -100.0,
+     "supera_limite": true
+    },
+    "origen": "Aritmética a mano: (900+150+50)/2.500 = 1.100/2.500 = 44 %"
+   },
+   {
+    "entrada": {
+     "ingresos": 3000,
+     "hipoteca": 800,
+     "prestamos": 200,
+     "tarjetas": 100
+    },
+    "esperado": 36.67,
+    "esperado_detalle": {
+     "cuotas_totales": 1100,
+     "libre": 1900,
+     "margen_hasta_limite": 100.0,
+     "supera_limite": false
+    },
+    "origen": "Aritmética a mano: 1.100/3.000 = 36,67 %"
+   },
+   {
+    "entrada": {
+     "ingresos": 2000,
+     "hipoteca": 0,
+     "prestamos": 0,
+     "tarjetas": 0
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "cuotas_totales": 0,
+     "libre": 2000,
+     "margen_hasta_limite": 800.0,
+     "supera_limite": false
+    },
+    "origen": "Caso límite sin deudas: 0/2.000 = 0 %"
+   },
+   {
+    "entrada": {
+     "ingresos": 1500,
+     "hipoteca": 300,
+     "prestamos": 300,
+     "tarjetas": 0
+    },
+    "esperado": 40.0,
+    "esperado_detalle": {
+     "cuotas_totales": 600,
+     "libre": 900,
+     "margen_hasta_limite": 0.0,
+     "supera_limite": false
+    },
+    "origen": "Aritmética a mano: 600/1.500 = 40 % exacto (el límite del Banco de España es «no sobrepasar» el 40 %, no se supera)"
+   },
+   {
+    "entrada": {
+     "ingresos": 4000,
+     "hipoteca": 1000,
+     "prestamos": 500,
+     "tarjetas": 100
+    },
+    "esperado": 40.0,
+    "esperado_detalle": {
+     "cuotas_totales": 1600,
+     "libre": 2400,
+     "margen_hasta_limite": 0.0,
+     "supera_limite": false
+    },
+    "origen": "Aritmética a mano: 1.600/4.000 = 40 %"
+   },
+   {
+    "entrada": {
+     "ingresos": 1800,
+     "hipoteca": 1000,
+     "prestamos": 400,
+     "tarjetas": 200
+    },
+    "esperado": 88.89,
+    "esperado_detalle": {
+     "cuotas_totales": 1600,
+     "libre": 200,
+     "margen_hasta_limite": -880.0,
+     "supera_limite": true
+    },
+    "origen": "Aritmética a mano: 1.600/1.800 = 88,89 %"
+   },
+   {
+    "entrada": {
+     "ingresos": 2200,
+     "hipoteca": 500,
+     "prestamos": 0,
+     "tarjetas": 0
+    },
+    "esperado": 22.73,
+    "esperado_detalle": {
+     "cuotas_totales": 500,
+     "libre": 1700,
+     "margen_hasta_limite": 380.0,
+     "supera_limite": false
+    },
+    "origen": "Aritmética a mano: 500/2.200 = 22,73 %"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-ratio-endeudamiento",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "ratio_endeudamiento",
+  "slug": "calculadora-ratio-endeudamiento",
+  "titulo_provisional": "Calculadora de endeudamiento: ¿qué porcentaje de tus ingresos van a deudas?",
+  "palabras_clave": [
+   "calculadora endeudamiento",
+   "capacidad de endeudamiento",
+   "calcular nivel de endeudamiento",
+   "ratio de endeudamiento personal",
+   "porcentaje maximo endeudamiento",
+   "cuanto puedo endeudarme",
+   "calcular capacidad de endeudamiento",
+   "endeudamiento maximo 40 por ciento"
+  ],
+  "grupo": "prestamos",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

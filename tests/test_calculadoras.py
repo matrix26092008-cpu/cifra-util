@@ -47,7 +47,8 @@ def html_sintetico(f):
 
 class Registro(unittest.TestCase):
     def test_estan_las_cinco_con_fuente_url_y_casos(self):
-        self.assertEqual(sorted(f["id"] for f in REG["formulas"]), sorted(IDS + VARIANTES))
+        # Las cinco originales y sus variantes siguen; las nuevas (fabrica/nuevas/integradas) se validan igual abajo.
+        self.assertTrue(set(IDS + VARIANTES) <= {f["id"] for f in REG["formulas"]})
         self.assertEqual(len(VARIANTES), 16)
         for f in REG["formulas"]:
             self.assertEqual(calc.validar_registro(f, f["id"], REG), [], f["id"])

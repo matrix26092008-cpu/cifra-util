@@ -1,0 +1,220 @@
+{
+ "calculadora": {
+  "id": "prestamo_personal",
+  "descripcion": "Cuota mensual, intereses y coste total de un préstamo personal o de coche por el sistema francés.",
+  "fuente": "Banco de España, Portal del Cliente Bancario: simulador de préstamo (hipótesis: sistema francés, cuotas mensuales iguales, interés mensual = capital pendiente · TIN / 1200)",
+  "url_fuente": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html",
+  "tipo_fuente": "oficial",
+  "formula": "cuota = C·i/(1 − (1+i)^−n), con i = TIN/12 y n = meses (si i = 0, cuota = C/n); coste total = intereses + comisión de apertura",
+  "verificado_el": "2026-12-16",
+  "modulo": "prestamo_personal",
+  "avisos_obligatorios": [
+   "Referencia orientativa"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "importe": 10000,
+     "meses": 36,
+     "tin": 6,
+     "comision": 0
+    },
+    "esperado": 304.22,
+    "esperado_detalle": {
+     "intereses_totales": 951.9,
+     "coste_total": 951.9,
+     "total_pagado": 10951.9
+    },
+    "origen": "Cuota hallada por bisección sobre el saldo mes a mes en Decimal de 50 dígitos (saldo final = 0), independiente de la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "importe": 15000,
+     "meses": 60,
+     "tin": 7.5,
+     "comision": 150
+    },
+    "esperado": 300.57,
+    "esperado_detalle": {
+     "intereses_totales": 3034.15,
+     "coste_total": 3184.15,
+     "total_pagado": 18184.15
+    },
+    "origen": "Cuota por bisección sobre el saldo mes a mes (saldo final = 0); la comisión de 150 € se suma al coste: intereses + 150"
+   },
+   {
+    "entrada": {
+     "importe": 6000,
+     "meses": 24,
+     "tin": 0,
+     "comision": 0
+    },
+    "esperado": 250.0,
+    "esperado_detalle": {
+     "intereses_totales": 0.0,
+     "coste_total": 0.0,
+     "total_pagado": 6000.0
+    },
+    "origen": "TIN 0: 6.000 € / 24 cuotas = 250 € (aritmética directa); intereses 0"
+   },
+   {
+    "entrada": {
+     "importe": 25000,
+     "meses": 84,
+     "tin": 5.2,
+     "comision": 300
+    },
+    "esperado": 355.7,
+    "esperado_detalle": {
+     "intereses_totales": 4878.96,
+     "coste_total": 5178.96,
+     "total_pagado": 30178.96
+    },
+    "origen": "Cuota por bisección sobre el saldo mes a mes (saldo final = 0) más 300 € de comisión"
+   },
+   {
+    "entrada": {
+     "importe": 3000,
+     "meses": 6,
+     "tin": 12,
+     "comision": 0
+    },
+    "esperado": 517.65,
+    "esperado_detalle": {
+     "intereses_totales": 105.87,
+     "coste_total": 105.87,
+     "total_pagado": 3105.87
+    },
+    "origen": "Plazo corto: cuota por bisección sobre el saldo mes a mes (saldo final = 0)"
+   },
+   {
+    "entrada": {
+     "importe": 12000,
+     "meses": 1,
+     "tin": 9,
+     "comision": 0
+    },
+    "esperado": 12090.0,
+    "esperado_detalle": {
+     "intereses_totales": 90.0,
+     "coste_total": 90.0,
+     "total_pagado": 12090.0
+    },
+    "origen": "Caso límite de una sola cuota: 12.000 · (1 + 0,09/12) = 12.090 € (a mano); intereses 90 €"
+   }
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  1.7053025658242404e-12,
+  1.1459633242338896e-10,
+  2.6005864128819667e-10,
+  1.0,
+  2.0,
+  3.0,
+  4.0,
+  5.0,
+  5.2,
+  6.0,
+  7.0,
+  7.5,
+  9.0,
+  12.0,
+  24.0,
+  36.0,
+  60.0,
+  84.0,
+  89.9999999998854,
+  90.0,
+  105.87,
+  105.87060079586354,
+  105.87060079586558,
+  115.9282482810344,
+  117.83495212178215,
+  142.35197727195924,
+  150.0,
+  250.0,
+  300.0,
+  300.56922893435296,
+  300.57,
+  304.2193745155571,
+  304.22,
+  321.27569082836084,
+  327.7072670691903,
+  355.7,
+  355.7019154413677,
+  391.9328556506561,
+  514.6935434504278,
+  517.645100132644,
+  517.65,
+  526.9674980831095,
+  623.5339399567931,
+  716.152239642138,
+  838.4504936616412,
+  895.7709536054692,
+  951.8974825600562,
+  951.9,
+  1037.8844695203843,
+  1066.3073411596126,
+  1200.0,
+  1228.2206453933468,
+  2568.9462776918517,
+  2768.3802535505947,
+  2983.296807255442,
+  2999.999999999998,
+  3000.0,
+  3034.15,
+  3034.1537360611765,
+  3040.202339903065,
+  3105.87,
+  3105.8706007958635,
+  3135.9389507362575,
+  3184.15,
+  3184.1537360611765,
+  3202.1156441368003,
+  3214.89789156158,
+  3329.3568033583238,
+  3372.652031690943,
+  3464.4787699402764,
+  3464.478769940536,
+  3534.7042459054196,
+  3534.7042459056515,
+  3552.270745654274,
+  3741.455487213303,
+  3940.715718227222,
+  4150.588033174382,
+  4150.58803317463,
+  4878.96,
+  4878.960897074889,
+  5178.96,
+  5178.960897074889,
+  6000.0,
+  6679.376661502115,
+  6864.061049263743,
+  8091.303751401605,
+  9662.673468757557,
+  10000.0,
+  10951.897482560056,
+  10951.9,
+  11832.75923861491,
+  11999.999999999885,
+  12000.0,
+  12089.999999999885,
+  12090.0,
+  12431.053722308152,
+  15000.0,
+  15385.029984269187,
+  18034.153736061176,
+  18184.15,
+  18184.153736061176,
+  18757.682015960134,
+  21959.797660096938,
+  25000.0,
+  29878.96089707489,
+  30178.96,
+  30178.96089707489
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-16"
+}
