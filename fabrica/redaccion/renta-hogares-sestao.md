@@ -22,4 +22,4 @@ Laukiz ocupa el primer lugar en ambas medidas, con 31.175 € por persona y 94.0
 
 ### Bruta y mediana
 
-Renta bruta: 17.681 € por persona y 41.418 € por hogar. La mediana por unidad de consumo (20.650 €) queda un 5,3 % por debajo de la media (21.812 €). Son datos medios del municipio.
+La renta bruta de Sestao es de 17.681 € por persona y 41.418 € por hogar. La media por unidad de consumo es 21.812 € y la mediana 20.650 €, solo un 5,3 % menos. Datos medios del municipio.

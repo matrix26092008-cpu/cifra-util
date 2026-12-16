@@ -22,4 +22,4 @@ Algeciras (35.315 €) queda por encima y Tarifa (34.201 €) por debajo. Rota s
 
 ### Cifras de apoyo
 
-Renta bruta: 16.384 € por persona y 41.080 € por hogar. La mediana por unidad de consumo (17.850 €) está un 12,1 % por debajo de la media (20.297 €). Se trata de promedios de todo el municipio.
+En cifras brutas: 16.384 € por persona, 41.080 € por hogar. Por unidad de consumo, la media (20.297 €) y la mediana (17.850 €) distan un 12,1 %. Son promedios de todo el término.

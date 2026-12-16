@@ -22,4 +22,4 @@ Por persona, Benijófar (12.523 €) está por encima y Benferri (12.482 €) po
 
 ### Más cifras
 
-Renta bruta: 15.101 € por persona y 39.646 € por hogar. La mediana por unidad de consumo (15.750 €) está un 14,4 % por debajo de la media (18.389 €). Medias municipales, no individuales.
+En bruto, Calp suma 15.101 € por persona y 39.646 € por hogar. La mediana por unidad de consumo es de 15.750 €, un 14,4 % por debajo de la media de 18.389 €. Cifras medias, no individuales.

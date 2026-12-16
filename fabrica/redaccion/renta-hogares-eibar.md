@@ -22,4 +22,4 @@ Los 45.551 € por hogar la colocan en el puesto 69 de 88, entre Berrobi (45.648
 
 ### Otras cifras
 
-La renta bruta es de 23.836 € por persona y 54.342 € por hogar. La mediana por unidad de consumo (26.250 €) está un 7,9 % por debajo de la media (28.490 €). Son datos medios, no ingresos de hogares concretos.
+Ingresos brutos de 23.836 € por persona y 54.342 € por hogar. La media por unidad de consumo (28.490 €) supera a la mediana (26.250 €) en un 7,9 % de su valor. Son datos medios, no ingresos de hogares concretos.

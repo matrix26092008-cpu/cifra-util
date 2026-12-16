@@ -22,4 +22,4 @@ La distancia con la provincia (36.173 €) se reduce al 7,0 %; con la Comunitat 
 
 ### Complemento
 
-La renta bruta es de 15.157 € por persona y 39.953 € por hogar. La mediana por unidad de consumo (16.450 €) queda un 12,8 % bajo la media (18.872 €). Son valores medios del municipio.
+La renta bruta de Benicarló suma 15.157 € por persona y 39.953 € por hogar. Por unidad de consumo, la media de 18.872 € es un 12,8 % mayor que la mediana de 16.450 €. Valores medios del conjunto.

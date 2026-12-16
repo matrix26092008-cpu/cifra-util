@@ -22,4 +22,4 @@ Los 34.083 € están un 5,8 % bajo Castellón (36.173 €), un 6,3 % bajo la Co
 
 ### Detalle
 
-Renta bruta: 16.612 € por persona y 40.794 € por hogar. Mediana por unidad de consumo: 17.850 €, un 11,7 % menos que la media (20.207 €).
+Brutos: 16.612 € por persona, 40.794 € por hogar. Por unidad de consumo, una media de 20.207 € y una mediana de 17.850 € que queda un 11,7 % por debajo.

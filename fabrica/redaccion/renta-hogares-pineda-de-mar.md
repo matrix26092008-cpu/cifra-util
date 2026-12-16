@@ -29,4 +29,4 @@ Es el puesto 4832 de 8052 por persona y el 2763 por hogar. Barcelona es la quint
 
 ### Complementos
 
-Renta bruta: 17.518 € por persona y 43.342 € por hogar. La mediana por unidad de consumo (19.250 €) está un 9,2 % bajo la media (21.190 €).
+Antes de impuestos: 17.518 € por persona y 43.342 € por hogar. En la unidad de consumo, la mediana (19.250 €) cae un 9,2 % respecto a la media (21.190 €).

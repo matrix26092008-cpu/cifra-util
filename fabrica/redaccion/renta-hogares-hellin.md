@@ -18,4 +18,4 @@ Por hogar son 30.398 €. Respecto a Albacete (34.479 €) la diferencia es de u
 
 ### Datos de apoyo
 
-Renta bruta: 13.619 € por persona y 35.431 € por hogar. La mediana por unidad de consumo, 15.750 €, queda un 9,5 % bajo la media (17.399 €). Son promedios del municipio y no describen a ningún hogar en particular.
+En bruto, Hellín alcanza 13.619 € por persona y 35.431 € por hogar. De la media por unidad de consumo (17.399 €) a su mediana (15.750 €) se pierde un 9,5 %. Son promedios y no hablan de ningún hogar en concreto.

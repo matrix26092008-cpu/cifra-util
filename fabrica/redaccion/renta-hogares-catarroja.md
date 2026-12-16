@@ -18,8 +18,7 @@ Los hogares de Catarroja suman 37.950 € netos de media. Eso es un 1,5 % menos 
 
 ### Para completar
 
-- Renta bruta: 16.940 € por persona y 45.973 € por hogar.
-- Mediana por unidad de consumo: 19.250 €, un 8,7 % inferior a la media de 21.085 €.
+- Antes de impuestos: 16.940 € por persona y 45.973 € por hogar. Por unidad de consumo, la mediana de 19.250 € queda un 8,7 % por debajo de la media de 21.085 €.
 - Puesto de la provincia entre las 52: el 27 por persona y el 21 por hogar.
 
 Son medias municipales, no los ingresos de nadie en concreto.

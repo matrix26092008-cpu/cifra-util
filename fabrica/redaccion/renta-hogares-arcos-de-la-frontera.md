@@ -22,4 +22,4 @@ Cada hogar de Arcos suma de media 28.704 € netos. La provincia tiene 33.964 �
 
 ### Detalle adicional
 
-La renta bruta es de 12.990 € por persona y 32.984 € por hogar. La mediana por unidad de consumo (15.050 €) está un 10,3 % por debajo de la media (16.769 €). Son cifras agregadas del municipio, no ingresos de un hogar en particular.
+En términos brutos, los importes son 12.990 € por persona y 32.984 € por hogar. Entre la media por unidad de consumo (16.769 €) y su mediana (15.050 €) hay un 10,3 % de distancia. Hablamos de cifras agregadas, no de un hogar en particular.

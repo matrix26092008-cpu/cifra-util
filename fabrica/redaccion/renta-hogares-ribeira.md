@@ -22,4 +22,4 @@ A Coruña es la provincia 13 de 52 por persona y la 17 por hogar. Oleiros encabe
 
 ### Datos adicionales
 
-La renta bruta es de 16.699 € por persona y 43.924 € por hogar. La mediana por unidad de consumo (18.550 €) está un 10,3 % por debajo de la media (20.684 €). Son promedios municipales.
+La renta antes de impuestos de Ribeira es de 16.699 € por persona y 43.924 € por hogar. Por unidad de consumo, la media (20.684 €) y la mediana (18.550 €) se separan un 10,3 %. Son promedios municipales.

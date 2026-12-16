@@ -22,4 +22,4 @@ La renta neta por hogar de 35.829 € queda un 7,0 % bajo la provincia (38.545 �
 
 ### Otras medidas
 
-La renta bruta es de 17.734 € por persona y 43.653 € por hogar. La mediana por unidad de consumo, 18.550 €, queda un 13,2 % por debajo de la media (21.370 €). Todo son promedios municipales.
+La renta antes de impuestos llega a 17.734 € por persona y 43.653 € por hogar. Por unidad de consumo, la media es 21.370 € y la mediana 18.550 €, un 13,2 % menos. Todo ello son promedios del municipio.

@@ -21,4 +21,4 @@ La provincia de A Coruña ocupa el lugar 13 de las 52 por persona y el 17 por ho
 
 ### Cifras complementarias
 
-La renta bruta es de 19.891 € por persona y 47.934 € por hogar. La mediana por unidad de consumo (21.350 €) queda un 9,2 % bajo la media (23.521 €). Son promedios del municipio, no ingresos de una persona o de un hogar determinado.
+Brutos, los ingresos medios son 19.891 € por persona y 47.934 € por hogar. Si miramos la unidad de consumo, 23.521 € de media frente a 21.350 € de mediana: un 9,2 % menos. Ninguna cifra describe a una persona o a un hogar determinado.

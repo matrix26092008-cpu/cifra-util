@@ -27,4 +27,4 @@ Es el 1972 de 8052 por persona y el 763 por hogar. Baleares es la séptima provi
 
 ### Más cifras
 
-La renta bruta es de 21.585 € por persona y 57.262 € por hogar. La mediana por unidad de consumo (22.050 €) queda un 14,4 % bajo la media (25.751 €). Son promedios municipales.
+Bruta, la renta de Maó es de 21.585 € por persona y 57.262 € por hogar. Una mediana de 22.050 € por unidad de consumo frente a una media de 25.751 € supone un 14,4 % menos. Son promedios del municipio.

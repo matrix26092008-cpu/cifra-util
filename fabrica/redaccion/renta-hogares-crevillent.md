@@ -26,4 +26,4 @@ Un hogar de Crevillent dispone de 30.139 € netos. Es un 9,6 % menos que la pro
 
 ### Más datos
 
-La renta bruta es de 12.908 € por persona y 35.063 € por hogar. La mediana por unidad de consumo (15.050 €) está un 9,8 % por debajo de la media (16.681 €). Se trata de promedios del municipio.
+Antes de impuestos, 12.908 € por persona y 35.063 € por hogar. La media por unidad de consumo es de 16.681 € y la mediana, de 15.050 €, un 9,8 % por debajo. Se trata de cifras del municipio en su conjunto.

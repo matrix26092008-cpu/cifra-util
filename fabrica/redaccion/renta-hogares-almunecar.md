@@ -30,4 +30,4 @@ Nacional: 6001; también 42 para la provincia. El máximo provincial es Villa de
 
 ### Cifras de apoyo
 
-Renta bruta de 14.103 € por persona y 34.214 € por hogar. La mediana por unidad de consumo (15.050 €) queda un 13,7 % por debajo de la media (17.445 €). Son valores medios del municipio.
+Sin descontar impuestos, 14.103 € por persona y 34.214 € por hogar. Por unidad de consumo, la media de 17.445 € contrasta con una mediana de 15.050 €, un 13,7 % inferior. Valores medios de todo el municipio.

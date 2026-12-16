@@ -23,4 +23,4 @@ Nacional: 7131 por persona y 5262 por hogar, de 8052. Sevilla es la provincia 38
 
 ### Complementos
 
-La renta bruta es de 14.220 € por persona y 36.077 € por hogar. La mediana por unidad de consumo (16.450 €) queda un 9,0 % por debajo de la media (18.085 €). Se trata de promedios del municipio, no de los ingresos de ningún hogar concreto.
+Brutos, los importes son 14.220 € por persona y 36.077 € por hogar. Por unidad de consumo, de una media de 18.085 € a una mediana de 16.450 € hay un 9,0 % de caída. Promedios del municipio, no de ningún hogar concreto.

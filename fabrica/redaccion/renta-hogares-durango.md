@@ -25,4 +25,4 @@ De 8052 municipios españoles, Durango es el 272 por persona y el 376 por hogar.
 
 ### Datos adicionales
 
-La renta bruta es de 25.203 € por persona y 61.601 € por hogar. La mediana por unidad de consumo (27.650 €) queda un 8,6 % por debajo de la media (30.255 €). Todo son promedios municipales, no ingresos individuales.
+Brutos, 25.203 € por persona y 61.601 € por hogar. La media por unidad de consumo alcanza 30.255 € y su mediana 27.650 €, un 8,6 % menos. Son promedios del municipio y no ingresos individuales.

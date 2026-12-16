@@ -30,4 +30,4 @@ Castillo de Villamalefa (20.832 €) y Santa Magdalena de Pulpis (11.929 €) po
 
 ### Bruta y mediana
 
-La renta bruta es de 16.433 € por persona y 41.468 € por hogar. La mediana por unidad de consumo (18.550 €) está un 7,9 % por debajo de la media (20.140 €). Promedios del municipio, sin referirse a hogares concretos.
+En bruto, Almassora declara 16.433 € por persona y 41.468 € por hogar. La mediana por unidad de consumo es 18.550 € y la media 20.140 €; la primera es un 7,9 % menor. Son promedios y no se refieren a hogares concretos.

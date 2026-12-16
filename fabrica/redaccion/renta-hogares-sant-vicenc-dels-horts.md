@@ -26,4 +26,4 @@ Matadepera marca el máximo (28.607 € por persona; 90.206 € por hogar), Sant
 
 ### Más medidas
 
-Renta bruta: 19.617 € por persona y 54.749 € por hogar. La mediana por unidad de consumo (22.750 €) queda un 6,4 % bajo la media (24.296 €). Datos medios del municipio.
+Brutos, 19.617 € por persona y 54.749 € por hogar. La mediana por unidad de consumo (22.750 €) y la media (24.296 €) difieren un 6,4 %.

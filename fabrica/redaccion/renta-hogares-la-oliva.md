@@ -22,4 +22,4 @@ La provincia tiene 39.533 € (un 10,2 % más), Canarias 38.787 € (un 8,4 % m�
 
 ### Para terminar
 
-La renta bruta es de 16.008 € por persona y 42.898 € por hogar. La mediana por unidad de consumo (17.150 €) queda un 14,0 % por debajo de la media (19.943 €). Cifras medias del municipio, no ingresos de un hogar concreto.
+Las rentas brutas son 16.008 € por persona y 42.898 € por hogar. La media por unidad de consumo (19.943 €) y la mediana (17.150 €) se separan un 14,0 %. Cifras medias del municipio, no de un hogar determinado.

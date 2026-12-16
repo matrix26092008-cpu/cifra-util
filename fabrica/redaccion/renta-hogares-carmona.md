@@ -22,4 +22,4 @@ La diferencia con la provincia es casi la misma, un 8,5 %; con Andalucía (34.30
 
 ### Datos de apoyo
 
-La renta bruta es de 14.866 € por persona y 39.113 € por hogar. La mediana por unidad de consumo (17.150 €) queda un 9,2 % bajo la media (18.883 €). Promedios del municipio, no de un hogar en concreto.
+La renta antes de impuestos se queda en 14.866 € por persona y 39.113 € por hogar. Por unidad de consumo, la mediana es 17.150 € y la media 18.883 €, con un 9,2 % de brecha. Medias del municipio, no de un hogar en concreto.

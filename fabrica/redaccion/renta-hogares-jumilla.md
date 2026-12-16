@@ -22,4 +22,4 @@ El puesto es el 25, entre Águilas (33.107 €) y San Pedro del Pinatar (32.369 
 
 ### Datos de apoyo
 
-Renta bruta: 13.238 € por persona y 38.245 € por hogar. La mediana por unidad de consumo (15.750 €) queda un 9,7 % bajo la media (17.450 €). Son promedios del municipio, sin describir hogares concretos.
+Brutos: 13.238 € por persona y 38.245 € por hogar. Con la unidad de consumo como medida, la mediana (15.750 €) queda un 9,7 % bajo la media (17.450 €). Promedios del municipio, sin describir hogares concretos.

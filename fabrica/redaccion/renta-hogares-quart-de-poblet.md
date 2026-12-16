@@ -26,4 +26,4 @@ Valencia es la provincia 27 de 52 por persona y la 21 por hogar. Rocafort tiene 
 
 ### Datos adicionales
 
-Renta bruta: 16.263 € por persona y 40.388 € por hogar. La mediana por unidad de consumo (18.550 €) queda un 7,9 % bajo la media (20.144 €). Promedios municipales, no de un hogar concreto.
+Bruta: 16.263 € por persona, 40.388 € por hogar. La mediana por unidad de consumo, 18.550 €, queda a un 7,9 % de la media, 20.144 €. Promedios, no de un hogar concreto.

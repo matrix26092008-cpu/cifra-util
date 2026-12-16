@@ -26,4 +26,4 @@ Por persona, L'Argentera llega a 24.005 € y La Galera se queda en 12.038 €. 
 
 ### Media y mediana
 
-La mediana por unidad de consumo (18.550 €) queda un 15,3 % por debajo de la media (21.896 €). Son medias municipales de la renta tributaria del INE, no lo que gana un hogar concreto.
+Antes de los impuestos, la renta de Salou es de 18.600 € por persona y 46.929 € por hogar. Si se ordena a todas las personas por su renta, la mitad queda bajo 18.550 €; la media, 21.896 €, es un 15,3 % mayor. Nada de esto retrata a un hogar concreto.

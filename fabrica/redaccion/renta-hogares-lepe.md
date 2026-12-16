@@ -22,4 +22,4 @@ Huelva suma 32.836 € de media, Andalucía 34.302 € y España 40.605 €: Lep
 
 ### Información adicional
 
-La renta bruta es de 13.134 € por persona y 36.452 € por hogar. La mediana por unidad de consumo (15.750 €) queda un 8,2 % por debajo de la media (17.151 €). Todos son datos medios del municipio.
+Sin descontar impuestos, 13.134 € por persona y 36.452 € por hogar. Con la unidad de consumo como base, una media de 17.151 € y una mediana de 15.750 €, que es un 8,2 % inferior. Datos medios del municipio.

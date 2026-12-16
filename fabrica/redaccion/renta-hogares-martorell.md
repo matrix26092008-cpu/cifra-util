@@ -29,4 +29,4 @@ Matadepera lidera ambas listas (28.607 € por persona; 90.206 € por hogar). S
 
 ### Más cifras
 
-La renta bruta es de 19.380 € por persona y 54.180 € por hogar. La mediana por unidad de consumo (21.350 €) queda un 9,1 % bajo la media (23.498 €).
+Sin deducir impuestos, la renta es de 19.380 € por persona y 54.180 € por hogar. La mediana por unidad de consumo, 21.350 €, es un 9,1 % más baja que la media, 23.498 €.

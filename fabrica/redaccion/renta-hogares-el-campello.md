@@ -22,4 +22,4 @@ Por hogar, la renta neta es de 36.871 €: un 10,6 % más que la provincia (33.3
 
 ### Una nota sobre la mediana
 
-La mediana por unidad de consumo es de 19.250 €, un 13,0 % menos que la media (22.125 €). Todas las cifras son promedios municipales de la renta tributaria del INE, no el ingreso de una persona concreta.
+Bruto, cada persona de El Campello suma 19.162 € y cada hogar 46.062 €. Por unidad de consumo, el punto medio de la distribución (19.250 €) se queda un 13,0 % por debajo del promedio (22.125 €). Son cifras del conjunto del municipio, no de una persona.

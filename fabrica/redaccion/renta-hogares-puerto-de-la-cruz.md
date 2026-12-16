@@ -21,4 +21,4 @@ El Rosario ocupa la cima en ambas (18.370 € por persona; 49.898 € por hogar)
 
 ### Otras cifras
 
-La renta bruta es de 17.928 € por persona y 40.966 € por hogar. La mediana por unidad de consumo (17.850 €) cae un 16,1 % respecto a la media (21.263 €). Son datos medios de todo el municipio.
+La renta bruta asciende a 17.928 € por persona y 40.966 € por hogar. La media por unidad de consumo es 21.263 €; la mediana, 17.850 €, cae un 16,1 % respecto a ella. Promedios de todo el municipio.

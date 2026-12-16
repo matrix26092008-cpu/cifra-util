@@ -22,4 +22,4 @@ Nigrán lidera las dos listas (17.703 € por persona; 46.949 € por hogar). A 
 
 ### Cifras complementarias
 
-La renta bruta es de 17.572 € por persona y 47.233 € por hogar. La mediana por unidad de consumo (20.650 €) queda un 7,3 % por debajo de la media (22.269 €). Son promedios municipales, no los ingresos de un hogar determinado.
+Si no se descuentan impuestos, la renta de Redondela es de 17.572 € por persona y 47.233 € por hogar. Por unidad de consumo, la mediana (20.650 €) no alcanza la media (22.269 €) por un 7,3 %. Son promedios, no los ingresos de un hogar determinado.

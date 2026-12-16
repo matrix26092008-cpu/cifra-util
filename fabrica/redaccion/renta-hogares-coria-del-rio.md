@@ -22,4 +22,4 @@ Un hogar de Coria suma 30.516 € netos de media. Respecto a Sevilla (36.331 €
 
 ### Bruta y mediana
 
-La renta bruta es de 13.139 € por persona y 35.415 € por hogar. La mediana por unidad de consumo (15.750 €) está un 7,9 % bajo la media (17.096 €). Son datos agregados, no los de un hogar concreto.
+Sin descontar impuestos, Coria del Río registra 13.139 € por persona y 35.415 € por hogar. La mediana por unidad de consumo, de 15.750 €, queda un 7,9 % bajo una media de 17.096 €. Son datos agregados del municipio.

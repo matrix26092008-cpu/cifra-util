@@ -29,4 +29,4 @@ Tomares es el máximo provincial por persona (18.019 €) y El Palmar de Troya e
 
 ### Información complementaria
 
-La renta bruta es de 14.850 € por persona y 37.403 € por hogar. La mediana por unidad de consumo (16.450 €) queda un 11,2 % por debajo de la media (18.535 €). Promedios del municipio, no de un hogar determinado.
+Antes de impuestos, 14.850 € por persona y 37.403 € por hogar. La media por unidad de consumo es 18.535 € y la mediana 16.450 €, con un 11,2 % de diferencia. Promedios del municipio, no de un hogar determinado.

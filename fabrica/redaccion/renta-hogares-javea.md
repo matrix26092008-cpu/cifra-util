@@ -22,4 +22,4 @@ Los 35.946 € superan en un 7,8 % a los 33.350 € de la provincia. Quedan un 1
 
 ### La mediana
 
-La renta bruta es de 16.899 € por persona y 44.997 € por hogar. La mediana por unidad de consumo (16.450 €) cae un 17,8 % respecto a la media (20.024 €). Son promedios del municipio, no cifras individuales.
+Los datos brutos suben a 16.899 € por persona y 44.997 € por hogar. Una media de 20.024 € por unidad de consumo convive con una mediana de 16.450 €, que es un 17,8 % inferior. Los promedios no dicen nada de personas concretas.

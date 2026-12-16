@@ -26,4 +26,4 @@ San Sebastián de los Ballesteros tiene el valor más alto en las dos listas (16
 
 ### Detalle
 
-Renta bruta: 14.128 € por persona y 35.785 € por hogar. La mediana por unidad de consumo (15.750 €) queda un 11,9 % bajo la media (17.875 €). Son promedios municipales.
+La renta bruta: 14.128 € por persona y 35.785 € por hogar. Medida por unidad de consumo, la mediana (15.750 €) queda un 11,9 % por debajo de la media (17.875 €). Son promedios del municipio.

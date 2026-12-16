@@ -26,4 +26,4 @@ Tomares lidera por persona (18.019 €) y Espartinas por hogar (51.089 €). Cie
 
 ### Complementos
 
-Renta bruta: 13.641 € por persona y 35.857 € por hogar. La mediana por unidad de consumo (15.750 €) queda un 10,3 % bajo la media (17.564 €). Son promedios municipales.
+La renta antes de impuestos: 13.641 € por persona y 35.857 € por hogar. Por unidad de consumo, la media es de 17.564 € y la mediana de 15.750 €, un 10,3 % menos. Son medias municipales.

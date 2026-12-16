@@ -26,4 +26,4 @@ Rocafort lidera las dos listas, con 22.778 € por persona y 65.680 € por hoga
 
 ### Detalle
 
-Renta bruta: 16.255 € por persona y 40.851 € por hogar. Mediana por unidad de consumo: 18.550 €, un 8,1 % menos que la media (20.177 €). Valores medios del municipio.
+Ingresos brutos: 16.255 € por persona, 40.851 € por hogar. Y por unidad de consumo, mediana de 18.550 € frente a una media de 20.177 €, un 8,1 % de diferencia. Valores medios de todo el municipio.

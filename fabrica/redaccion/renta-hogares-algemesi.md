@@ -32,4 +32,4 @@ Nacional: 5736 por persona y 3250 por hogar, de 8052. Valencia es la provincia 2
 
 ### Bruta y mediana
 
-La renta bruta es de 16.503 € por persona y 41.632 € por hogar. La mediana por unidad de consumo, 18.550 €, queda un 9,0 % por debajo de la media (20.395 €). Son promedios del municipio.
+Antes de impuestos: 16.503 € por persona, 41.632 € por hogar. Por unidad de consumo, 20.395 € de media frente a 18.550 € de mediana, un 9,0 % menos. Son promedios.

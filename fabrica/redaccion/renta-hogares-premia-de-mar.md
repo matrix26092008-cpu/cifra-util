@@ -26,4 +26,4 @@ Matadepera ocupa la cima en ambas listas (28.607 € por persona; 90.206 € por
 
 ### Datos complementarios
 
-Renta bruta: 21.780 € por persona y 56.117 € por hogar. La mediana por unidad de consumo (22.750 €) queda un 11,4 % por debajo de la media (25.676 €). Son medias municipales.
+La renta bruta de Premià de Mar alcanza 21.780 € por persona y 56.117 € por hogar. En la unidad de consumo, la mediana (22.750 €) se queda un 11,4 % por debajo de la media (25.676 €). Medias municipales.

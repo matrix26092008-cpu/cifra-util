@@ -30,4 +30,4 @@ Rocafort es el máximo en las dos medidas (22.778 € por persona; 65.680 € po
 
 ### Datos adicionales
 
-Renta bruta: 17.478 € por persona y 42.471 € por hogar. La mediana por unidad de consumo (18.550 €) queda un 11,9 % bajo la media (21.061 €).
+Bruto: 17.478 € por persona y 42.471 € por hogar. Y si se mira cada unidad de consumo, la mediana de 18.550 € queda un 11,9 % bajo la media de 21.061 €.

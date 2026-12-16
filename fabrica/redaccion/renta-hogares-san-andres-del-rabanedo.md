@@ -22,4 +22,4 @@ Castilla y León marca 36.254 € (un 4,5 % más) y España 40.605 € (un 14,8 
 
 ### Cifras de apoyo
 
-Renta bruta: 18.052 € por persona y 41.562 € por hogar. La mediana por unidad de consumo (19.950 €) queda un 7,5 % por debajo de la media (21.561 €). Son medias de todo el municipio.
+Antes de impuestos suman 18.052 € por persona y 41.562 € por hogar. Por unidad de consumo, 21.561 € de media y 19.950 € de mediana, un 7,5 % menos. Medias de todo el municipio.

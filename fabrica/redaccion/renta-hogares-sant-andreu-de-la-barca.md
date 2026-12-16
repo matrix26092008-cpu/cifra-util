@@ -26,4 +26,4 @@ Matadepera marca el máximo (28.607 € por persona; 90.206 € por hogar). El m
 
 ### Datos de apoyo
 
-Renta bruta: 20.399 € por persona y 55.561 € por hogar. La mediana por unidad de consumo (23.450 €) queda un 5,7 % bajo la media (24.880 €). Son valores medios del municipio.
+Antes de impuestos, cada persona suma 20.399 € y cada hogar 55.561 €. En la unidad de consumo, la mediana (23.450 €) queda un 5,7 % bajo la media (24.880 €). Valores medios del municipio.

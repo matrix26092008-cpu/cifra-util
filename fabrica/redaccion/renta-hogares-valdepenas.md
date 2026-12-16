@@ -18,4 +18,4 @@ La renta neta por hogar de Valdepeñas es 32.722 €. Está un 1,2 % por debajo 
 
 ### Bruta y mediana
 
-La renta bruta es de 15.738 € por persona y 39.130 € por hogar. La mediana por unidad de consumo (17.150 €) queda un 11,4 % por debajo de la media (19.346 €). Son cifras agregadas del municipio.
+Con los impuestos incluidos, la renta es de 15.738 € por persona y 39.130 € por hogar. La mediana por unidad de consumo (17.150 €) no llega a la media (19.346 €): le falta un 11,4 %. Son cifras agregadas del municipio.

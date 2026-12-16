@@ -34,4 +34,4 @@ Rocafort lidera las dos listas (22.778 € por persona; 65.680 € por hogar). C
 
 ### Para completar
 
-La renta bruta es de 16.332 € por persona y 39.897 € por hogar. La mediana por unidad de consumo (17.150 €) queda un 12,8 % por debajo de la media (19.663 €). Son medias municipales.
+La renta bruta de Oliva es de 16.332 € por persona y 39.897 € por hogar. Por unidad de consumo la media es 19.663 € y la mediana 17.150 €, un 12,8 % menos. Medias del municipio entero.

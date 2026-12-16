@@ -23,4 +23,4 @@ La provincia de Madrid es la tercera de las 52 por persona y la primera por hoga
 
 ### Bruta y mediana
 
-La renta bruta media es de 32.117 € por persona y 98.260 € por hogar. La mediana por unidad de consumo (31.850 €) está un 15,9 % por debajo de la media (37.855 €). Son promedios municipales; no hablan de ningún hogar concreto.
+Brutos, los hogares suman 98.260 € y cada persona 32.117 €. Por unidad de consumo, la media sube a 37.855 € y la mediana se queda en 31.850 €, un 15,9 % menos. Son promedios municipales sin referencia a ningún hogar concreto.

@@ -22,4 +22,4 @@ El puesto sube al 16 de 100 en Cantabria y al 1592 de 8052 en España; la provin
 
 ### Otras medidas
 
-Renta bruta: 18.831 € por persona y 48.800 € por hogar. La mediana por unidad de consumo (21.350 €) está un 8,0 % por debajo de la media (23.198 €). Son promedios del municipio.
+Con carácter bruto, 18.831 € por persona y 48.800 € por hogar. La media por unidad de consumo (23.198 €) supera en un 8,0 % a la mediana (21.350 €). Datos medios del municipio.
