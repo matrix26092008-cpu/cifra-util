@@ -1,0 +1,139 @@
+{
+ "formula": {
+  "id": "salario_hora_anual",
+  "descripcion": "Convierte un salario bruto entre por hora, por paga y anual con las horas a la semana y las pagas que escribe el usuario (sin impuestos).",
+  "fuente": "BOE, Estatuto de los Trabajadores (Real Decreto Legislativo 2/2015): art. 34.1 (jornada ordinaria de 40 horas semanales de promedio en cómputo anual) y art. 31 (dos gratificaciones extraordinarias al año, prorrateables en doce mensualidades). La conversión es aritmética",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430",
+  "referencias": [
+   "BOE-A-2015-11430, texto consolidado, abierto y leído el 16/12/2026: art. 34.1 «cuarenta horas semanales de trabajo efectivo de promedio en cómputo anual»; art. 31 «dos gratificaciones extraordinarias al año... podrá acordarse en convenio colectivo que las gratificaciones extraordinarias se prorrateen en las doce mensualidades». La convención de 52 semanas al año es de la calculadora, no de la norma"
+  ],
+  "tipo_fuente": "oficial",
+  "formula": "anual = hora × horas/semana × 52 = importe de cada paga × pagas; hora = anual / (horas/semana × 52); paga = anual / pagas; mensualidad prorrateada = anual / 12",
+  "verificado_el": "2026-12-16",
+  "modulo": "salario_hora_anual",
+  "avisos_obligatorios": [
+   "Referencia orientativa"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "unidad": "hora",
+     "importe": 10,
+     "horas_semana": 40,
+     "pagas": 14
+    },
+    "esperado": 20800,
+    "esperado_detalle": {
+     "anual": 20800,
+     "hora": 10,
+     "paga": 1485.71,
+     "mensual_prorrateado": 1733.33
+    },
+    "origen": "Aritmética a mano: 40 h × 52 semanas = 2.080 h; 10 €/h × 2.080 = 20.800 €; /14 pagas = 1.485,71 €; /12 = 1.733,33 €"
+   },
+   {
+    "entrada": {
+     "unidad": "anio",
+     "importe": 24000,
+     "horas_semana": 40,
+     "pagas": 12
+    },
+    "esperado": 24000,
+    "esperado_detalle": {
+     "anual": 24000,
+     "hora": 11.54,
+     "paga": 2000,
+     "mensual_prorrateado": 2000
+    },
+    "origen": "Aritmética a mano: 24.000 € / 2.080 h = 11,54 €/h; /12 pagas = 2.000 €"
+   },
+   {
+    "entrada": {
+     "unidad": "mes",
+     "importe": 1500,
+     "horas_semana": 40,
+     "pagas": 14
+    },
+    "esperado": 21000,
+    "esperado_detalle": {
+     "anual": 21000,
+     "hora": 10.1,
+     "paga": 1500,
+     "mensual_prorrateado": 1750
+    },
+    "origen": "Aritmética a mano: 1.500 € × 14 pagas = 21.000 €; /2.080 h = 10,10 €/h; /12 = 1.750 €"
+   },
+   {
+    "entrada": {
+     "unidad": "hora",
+     "importe": 15,
+     "horas_semana": 20,
+     "pagas": 12
+    },
+    "esperado": 15600,
+    "esperado_detalle": {
+     "anual": 15600,
+     "hora": 15,
+     "paga": 1300,
+     "mensual_prorrateado": 1300
+    },
+    "origen": "Aritmética a mano (media jornada): 20 h × 52 = 1.040 h; 15 × 1.040 = 15.600 €; /12 = 1.300 €"
+   },
+   {
+    "entrada": {
+     "unidad": "anio",
+     "importe": 18000,
+     "horas_semana": 37.5,
+     "pagas": 15
+    },
+    "esperado": 18000,
+    "esperado_detalle": {
+     "anual": 18000,
+     "hora": 9.23,
+     "paga": 1200,
+     "mensual_prorrateado": 1500
+    },
+    "origen": "Aritmética a mano: 37,5 h × 52 = 1.950 h; 18.000 / 1.950 = 9,23 €/h; /15 pagas = 1.200 €; /12 = 1.500 €"
+   },
+   {
+    "entrada": {
+     "unidad": "hora",
+     "importe": 1,
+     "horas_semana": 1,
+     "pagas": 12
+    },
+    "esperado": 52,
+    "esperado_detalle": {
+     "anual": 52,
+     "hora": 1,
+     "paga": 4.33,
+     "mensual_prorrateado": 4.33
+    },
+    "origen": "Caso límite: 1 h/semana × 52 = 52 h; 1 €/h → 52 €/año; /12 = 4,33 €"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-salario-hora-anual",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "salario_hora_anual",
+  "slug": "calculadora-salario-por-hora-mes-anual",
+  "titulo_provisional": "Calculadora de salario por hora, mes y año (bruto)",
+  "palabras_clave": [
+   "calculadora salario por hora",
+   "pasar sueldo anual a hora",
+   "cuanto cobro por hora",
+   "de sueldo bruto anual a hora",
+   "calcular sueldo por hora",
+   "sueldo por hora a mensual",
+   "salario hora a anual",
+   "convertir salario mensual a hora",
+   "calculadora sueldo hora bruto"
+  ],
+  "grupo": "trabajo",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

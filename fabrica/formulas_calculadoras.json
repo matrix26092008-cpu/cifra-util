@@ -8,6 +8,7 @@
   "sede.agenciatributaria.gob.es",
   "www.bafin.de",
   "www.bde.es",
+  "www.bipm.org",
   "www.boe.es",
   "www.bundesbank.de",
   "www.cdc.gov",
@@ -20,6 +21,7 @@
   "www.investor.gov",
   "www.mesquestionsdargent.fr",
   "www.mivau.gob.es",
+  "www.nist.gov",
   "www.seg-social.es",
   "www.who.int"
  ],
@@ -7223,6 +7225,649 @@
       "diferencia": 1000
      },
      "origen": "Caso límite: el 0 % de cualquier cantidad es 0"
+    }
+   ]
+  },
+  {
+   "id": "consumo_combustible_conversion",
+   "descripcion": "Convierte el consumo de combustible entre litros a los 100 km, kilómetros por litro y millas por galón de EE. UU. (mpg) con factores exactos.",
+   "fuente": "NIST SP 811, apéndice B.8: 1 mi = 1,609 344 km (exacto), 1 mpg (EE. UU.) = 0,425 143 7 km/L y «L/100 km: dividir 235,215 entre las millas por galón»; galón de EE. UU. = 231 in³ = 3,785 411 784 L (NIST Handbook 44, apéndice C)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, apéndice B.8: «mile per gallon (U.S.) (mpg) → kilometer per liter (km/L) 4,251 437 E−01»; «liter per 100 kilometer (L/100 km): divide 235,215 by number of miles per gallon» (comprobado el 16/12/2026)",
+    "NIST Handbook 44 (2023), apéndice C, https://www.nist.gov/system/files/documents/2023/01/30/appc-23-HB44.pdf: 1 gal = 231 in³ = 3,785 411 784 L (comprobado el 16/12/2026)"
+   ],
+   "formula": "km/l = 100 / (l/100 km); mpg = (km/l) · 3,785411784 / 1,609344 = (km/l) / 0,4251437…; l/100 km = 100 / (km/l) = 235,2145833… / mpg",
+   "verificado_el": "2026-12-16",
+   "modulo": "consumo_combustible_conversion",
+   "avisos_obligatorios": [
+    "galón de EE. UU."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "de": "l100",
+      "valor": 8,
+      "a": "mpg"
+     },
+     "esperado": 29.401822916666667,
+     "esperado_detalle": {
+      "kml": 12.5,
+      "l100": 8.0
+     },
+     "origen": "mpg = 100·3,785411784/(1,609344·8) = 29,4018… (aritmética decimal a mano; NIST da 235,215/8 = 29,4019)"
+    },
+    {
+     "entrada": {
+      "de": "mpg",
+      "valor": 30,
+      "a": "l100"
+     },
+     "esperado": 7.840486111111111,
+     "origen": "100·3,785411784/(1,609344·30) = 7,8405 (NIST: 235,215/30 = 7,8405)"
+    },
+    {
+     "entrada": {
+      "de": "kml",
+      "valor": 12.5,
+      "a": "l100"
+     },
+     "esperado": 8,
+     "origen": "100/12,5 = 8 (definición de litros a los 100 km)"
+    },
+    {
+     "entrada": {
+      "de": "kml",
+      "valor": 12.5,
+      "a": "mpg"
+     },
+     "esperado": 29.401822916666667,
+     "origen": "12,5 km/l = 8 l/100 km, que equivalen a 29,4018 mpg (misma cuenta que arriba)"
+    },
+    {
+     "entrada": {
+      "de": "mpg",
+      "valor": 50,
+      "a": "l100"
+     },
+     "esperado": 4.704291666666667,
+     "origen": "100·3,785411784/(1,609344·50) = 4,7043"
+    },
+    {
+     "entrada": {
+      "de": "l100",
+      "valor": 4,
+      "a": "mpg"
+     },
+     "esperado": 58.80364583333333,
+     "origen": "Caso límite de consumo bajo: 235,2145833/4 = 58,8036"
+    },
+    {
+     "entrada": {
+      "de": "mpg",
+      "valor": 1,
+      "a": "kml"
+     },
+     "esperado": 0.4251437075,
+     "origen": "Valor tabulado NIST SP 811 B.8: 1 mpg = 0,425 143 7 km/L (1,609344/3,785411784 = 0,4251437…)"
+    },
+    {
+     "entrada": {
+      "de": "l100",
+      "valor": 8,
+      "a": "l100"
+     },
+     "esperado": 8,
+     "origen": "Caso límite: misma unidad de origen y destino"
+    }
+   ]
+  },
+  {
+   "id": "conversor_unidades",
+   "descripcion": "Convierte longitud, masa, volumen y temperatura entre unidades del SI y usuales (pulgada, pie, milla, libra, onza, galón de EE. UU., grados Celsius, kelvin y Fahrenheit) con factores exactos.",
+   "fuente": "Oficina Internacional de Pesas y Medidas (BIPM), «El Sistema Internacional de Unidades (SI)», 9.ª edición: metro, kilogramo y kelvin definidos por constantes exactas y t/°C = T/K − 273,15; equivalencias exactas de las unidades usuales según NIST Handbook 44, apéndice C, y NIST SP 811, apéndices B.8 y B.9",
+   "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BIPM, The International System of Units (SI), 9th edition (2019), https://doi.org/10.59161/AUEZ1291: c = 299 792 458 m/s, h = 6,626 070 15·10⁻³⁴ J s, k = 1,380 649·10⁻²³ J/K, t/°C = T/K − 273,15 (comprobado en el PDF el 16/12/2026)",
+    "NIST Handbook 44 (2023), apéndice C, https://www.nist.gov/system/files/documents/2023/01/30/appc-23-HB44.pdf: 1 gal = 231 in³ = 3,785 411 784 L; 1 lb = 0,453 592 37 kg; 1 in = 0,0254 m (comprobado el 16/12/2026)",
+    "NIST SP 811, apéndices B.8 y B.9: 1 mi = 1609,344 m (exacto), 1 yd = 0,9144 m, 1 ft = 0,3048 m, t/°C = (t/°F − 32)/1,8 (comprobado el 16/12/2026)"
+   ],
+   "formula": "Longitud: 1 in = 0,0254 m, 1 ft = 0,3048 m, 1 yd = 0,9144 m, 1 mi = 1609,344 m. Masa: 1 lb = 0,453 592 37 kg, 1 oz = 1/16 lb. Volumen: 1 gal EE. UU. = 3,785 411 784 L, 1 qt = 1/4 gal, 1 fl oz = 1/128 gal. Temperatura: T/K = t/°C + 273,15; t/°F = 1,8·t/°C + 32. Valor en destino = valor · factor(origen) / factor(destino)",
+   "verificado_el": "2026-12-16",
+   "modulo": "conversor_unidades",
+   "avisos_obligatorios": [
+    "factores exactos"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "magnitud": "longitud",
+      "valor": 1,
+      "de": "km",
+      "a": "in"
+     },
+     "esperado": 39370.07874015748,
+     "origen": "1 km = 1000 m y 1 in = 0,0254 m exactos: 1000/0,0254 = 39 370,07874… (aritmética decimal a mano)"
+    },
+    {
+     "entrada": {
+      "magnitud": "longitud",
+      "valor": 26.2,
+      "de": "mi",
+      "a": "m"
+     },
+     "esperado": 42164.8128,
+     "origen": "26,2 · 1609,344 = 42 164,8128 (milla exacta, NIST SP 811 B.8)"
+    },
+    {
+     "entrada": {
+      "magnitud": "masa",
+      "valor": 100,
+      "de": "kg",
+      "a": "lb"
+     },
+     "esperado": 220.46226218487757,
+     "origen": "100 / 0,453 592 37 = 220,462 262 18… (libra exacta, NIST HB 44)"
+    },
+    {
+     "entrada": {
+      "magnitud": "volumen",
+      "valor": 2.5,
+      "de": "gal",
+      "a": "L"
+     },
+     "esperado": 9.46352946,
+     "origen": "2,5 · 3,785 411 784 = 9,463 529 46 (galón EE. UU. = 231 in³, NIST HB 44)"
+    },
+    {
+     "entrada": {
+      "magnitud": "volumen",
+      "valor": 10,
+      "de": "L",
+      "a": "floz"
+     },
+     "esperado": 338.14022701843,
+     "origen": "1 fl oz = 3,785 411 784/128 L = 0,029 573 529 562 5 L; 10/0,029 573 529 562 5 = 338,140 227…"
+    },
+    {
+     "entrada": {
+      "magnitud": "masa",
+      "valor": 1,
+      "de": "lb",
+      "a": "oz"
+     },
+     "esperado": 16,
+     "origen": "1 lb = 16 oz (onza avoirdupois, NIST SP 811)"
+    },
+    {
+     "entrada": {
+      "magnitud": "longitud",
+      "valor": 72,
+      "de": "in",
+      "a": "ft"
+     },
+     "esperado": 6,
+     "origen": "72 · 0,0254 / 0,3048 = 6 (12 in = 1 ft exacto)"
+    },
+    {
+     "entrada": {
+      "magnitud": "temperatura",
+      "valor": 100,
+      "de": "C",
+      "a": "F"
+     },
+     "esperado": 212,
+     "origen": "1,8 · 100 + 32 = 212 (punto de ebullición del agua a 1 atm en la escala Fahrenheit)"
+    },
+    {
+     "entrada": {
+      "magnitud": "temperatura",
+      "valor": 0,
+      "de": "K",
+      "a": "C"
+     },
+     "esperado": -273.15,
+     "origen": "Caso límite, BIPM: t/°C = T/K − 273,15 con T = 0 K (cero absoluto)"
+    },
+    {
+     "entrada": {
+      "magnitud": "temperatura",
+      "valor": -40,
+      "de": "C",
+      "a": "F"
+     },
+     "esperado": -40,
+     "origen": "Caso límite: −40 es el punto en que ambas escalas coinciden: 1,8·(−40) + 32 = −40"
+    },
+    {
+     "entrada": {
+      "magnitud": "temperatura",
+      "valor": 98.6,
+      "de": "F",
+      "a": "C"
+     },
+     "esperado": 37,
+     "origen": "(98,6 − 32)/1,8 = 37 (NIST SP 811 B.9)"
+    },
+    {
+     "entrada": {
+      "magnitud": "longitud",
+      "valor": 0,
+      "de": "m",
+      "a": "ft"
+     },
+     "esperado": 0,
+     "origen": "Caso límite: 0 m = 0 ft"
+    }
+   ]
+  },
+  {
+   "id": "edad_exacta",
+   "descripcion": "Edad exacta en años, meses y días entre una fecha de nacimiento y una fecha de referencia, con los días totales y los que faltan para el próximo cumpleaños.",
+   "fuente": "Código Civil, artículo 5.1 (BOE-A-1889-4763): «si los plazos estuviesen fijados por meses o años, se computarán de fecha a fecha»",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763",
+   "tipo_fuente": "oficial",
+   "formula": "años = años completos de fecha a fecha; meses = meses completos de fecha a fecha tras los años; días = días naturales sobrantes; si el mes de destino no tiene ese día se toma su último día",
+   "verificado_el": "2026-12-16",
+   "modulo": "edad_exacta",
+   "avisos_obligatorios": [
+    "de fecha a fecha"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "fecha_nacimiento": "2000-01-01",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 26,
+     "esperado_detalle": {
+      "meses": 11,
+      "dias": 15,
+      "dias_totales": 9846,
+      "dias_hasta_cumple": 16
+     },
+     "origen": "26 años (2026-01-01), 11 meses (2026-12-01) y 15 días; 9846 días y 16 hasta el 1-1-2027 (comprobado con GNU date)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1985-06-15",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 41,
+     "esperado_detalle": {
+      "meses": 6,
+      "dias": 1,
+      "dias_totales": 15159
+     },
+     "origen": "41 años (2026-06-15), 6 meses (2026-12-15) y 1 día; 15159 días (GNU date)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2025-12-17",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "meses": 11,
+      "dias": 29,
+      "dias_totales": 364
+     },
+     "origen": "Un día antes del primer cumpleaños: 11 meses (hasta 2026-11-17) y 29 días; 364 días (GNU date)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2000-02-29",
+      "fecha_referencia": "2004-02-29"
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "meses": 0,
+      "dias": 0,
+      "dias_totales": 1461
+     },
+     "origen": "Caso límite: nacido en 29 de febrero, cumple 4 años exactos en 29-2-2004; 1461 días = 4·365 + 1 (GNU date)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2026-01-31",
+      "fecha_referencia": "2026-03-31"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "meses": 2,
+      "dias": 0,
+      "dias_totales": 59
+     },
+     "origen": "Mismo día del mes: 2 meses exactos; 31 + 28 = 59 días"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2026-12-16",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "meses": 0,
+      "dias": 0,
+      "dias_totales": 0,
+      "dias_hasta_cumple": 365
+     },
+     "origen": "Caso límite: nacimiento el mismo día de referencia (0 años, 0 meses, 0 días); faltan 365 días para el primer cumpleaños"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1990-03-10",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 36,
+     "esperado_detalle": {
+      "meses": 9,
+      "dias": 6,
+      "dias_totales": 13430
+     },
+     "origen": "36 años (2026-03-10), 9 meses (2026-12-10) y 6 días; 13430 días (GNU date)"
+    }
+   ]
+  },
+  {
+   "id": "nota_media_ponderada",
+   "descripcion": "Media ponderada de calificaciones (0 a 10) según los pesos o créditos de cada una y nota que hace falta en el examen final para alcanzar una media objetivo.",
+   "fuente": "Real Decreto 1125/2003, artículo 5.3 (BOE-A-2003-17643): la media es «suma de los créditos [...] multiplicados cada uno de ellos por el valor de las calificaciones que correspondan, y dividida por el número de créditos totales», con escala numérica de 0 a 10",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-17643",
+   "tipo_fuente": "oficial",
+   "formula": "media = Σ(nota·peso) / Σ(peso); nota necesaria x en un examen de peso p para una media objetivo M: x = (M·(Σpeso + p) − Σ(nota·peso)) / p",
+   "verificado_el": "2026-12-16",
+   "modulo": "nota_media_ponderada",
+   "avisos_obligatorios": [
+    "escala de 0 a 10"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "media",
+      "notas": [
+       6,
+       8,
+       5
+      ],
+      "pesos": [
+       2,
+       3,
+       5
+      ]
+     },
+     "esperado": 6.1,
+     "origen": "(6·2 + 8·3 + 5·5)/10 = (12 + 24 + 25)/10 = 6,1"
+    },
+    {
+     "entrada": {
+      "modo": "media",
+      "notas": [
+       7,
+       5,
+       9,
+       4
+      ],
+      "pesos": [
+       30,
+       20,
+       25,
+       25
+      ]
+     },
+     "esperado": 6.35,
+     "origen": "(210 + 100 + 225 + 100)/100 = 6,35"
+    },
+    {
+     "entrada": {
+      "modo": "media",
+      "notas": [
+       4,
+       10
+      ],
+      "pesos": [
+       1,
+       3
+      ]
+     },
+     "esperado": 8.5,
+     "origen": "(4 + 30)/4 = 8,5"
+    },
+    {
+     "entrada": {
+      "modo": "media",
+      "notas": [
+       0,
+       10
+      ],
+      "pesos": [
+       1,
+       1
+      ]
+     },
+     "esperado": 5,
+     "origen": "Caso límite: dos notas extremas con el mismo peso dan la media aritmética 5"
+    },
+    {
+     "entrada": {
+      "modo": "media",
+      "notas": [
+       10
+      ],
+      "pesos": [
+       1
+      ]
+     },
+     "esperado": 10,
+     "origen": "Caso límite: una sola nota es su propia media"
+    },
+    {
+     "entrada": {
+      "modo": "necesaria",
+      "notas": [
+       6,
+       7
+      ],
+      "pesos": [
+       30,
+       30
+      ],
+      "peso_examen": 40,
+      "objetivo": 5
+     },
+     "esperado": 2.75,
+     "origen": "(5·100 − (6·30 + 7·30))/40 = (500 − 390)/40 = 2,75"
+    },
+    {
+     "entrada": {
+      "modo": "necesaria",
+      "notas": [
+       4,
+       5
+      ],
+      "pesos": [
+       30,
+       30
+      ],
+      "peso_examen": 40,
+      "objetivo": 5
+     },
+     "esperado": 5.75,
+     "esperado_detalle": {
+      "media": 4.5
+     },
+     "origen": "(500 − 270)/40 = 5,75"
+    },
+    {
+     "entrada": {
+      "modo": "necesaria",
+      "notas": [
+       2,
+       3
+      ],
+      "pesos": [
+       30,
+       30
+      ],
+      "peso_examen": 40,
+      "objetivo": 9
+     },
+     "esperado": 18.75,
+     "esperado_detalle": {
+      "alcanzable": false
+     },
+     "origen": "(9·100 − 150)/40 = 18,75: supera 10, no es alcanzable (caso límite)"
+    },
+    {
+     "entrada": {
+      "modo": "necesaria",
+      "notas": [
+       10,
+       10
+      ],
+      "pesos": [
+       50,
+       30
+      ],
+      "peso_examen": 20,
+      "objetivo": 5
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "ya_conseguido": true
+     },
+     "origen": "(5·100 − 800)/20 = −15: ya superado, la nota necesaria se muestra como 0 (caso límite)"
+    },
+    {
+     "entrada": {
+      "modo": "necesaria",
+      "notas": [
+       5
+      ],
+      "pesos": [
+       60
+      ],
+      "peso_examen": 40,
+      "objetivo": 5
+     },
+     "esperado": 5,
+     "origen": "(5·100 − 300)/40 = 5: con otra nota de 5 se queda justo en el objetivo"
+    }
+   ]
+  },
+  {
+   "id": "salario_hora_anual",
+   "descripcion": "Convierte un salario bruto entre por hora, por paga y anual con las horas a la semana y las pagas que escribe el usuario (sin impuestos).",
+   "fuente": "BOE, Estatuto de los Trabajadores (Real Decreto Legislativo 2/2015): art. 34.1 (jornada ordinaria de 40 horas semanales de promedio en cómputo anual) y art. 31 (dos gratificaciones extraordinarias al año, prorrateables en doce mensualidades). La conversión es aritmética",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430",
+   "referencias": [
+    "BOE-A-2015-11430, texto consolidado, abierto y leído el 16/12/2026: art. 34.1 «cuarenta horas semanales de trabajo efectivo de promedio en cómputo anual»; art. 31 «dos gratificaciones extraordinarias al año... podrá acordarse en convenio colectivo que las gratificaciones extraordinarias se prorrateen en las doce mensualidades». La convención de 52 semanas al año es de la calculadora, no de la norma"
+   ],
+   "tipo_fuente": "oficial",
+   "formula": "anual = hora × horas/semana × 52 = importe de cada paga × pagas; hora = anual / (horas/semana × 52); paga = anual / pagas; mensualidad prorrateada = anual / 12",
+   "verificado_el": "2026-12-16",
+   "modulo": "salario_hora_anual",
+   "avisos_obligatorios": [
+    "Referencia orientativa"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "unidad": "hora",
+      "importe": 10,
+      "horas_semana": 40,
+      "pagas": 14
+     },
+     "esperado": 20800,
+     "esperado_detalle": {
+      "anual": 20800,
+      "hora": 10,
+      "paga": 1485.71,
+      "mensual_prorrateado": 1733.33
+     },
+     "origen": "Aritmética a mano: 40 h × 52 semanas = 2.080 h; 10 €/h × 2.080 = 20.800 €; /14 pagas = 1.485,71 €; /12 = 1.733,33 €"
+    },
+    {
+     "entrada": {
+      "unidad": "anio",
+      "importe": 24000,
+      "horas_semana": 40,
+      "pagas": 12
+     },
+     "esperado": 24000,
+     "esperado_detalle": {
+      "anual": 24000,
+      "hora": 11.54,
+      "paga": 2000,
+      "mensual_prorrateado": 2000
+     },
+     "origen": "Aritmética a mano: 24.000 € / 2.080 h = 11,54 €/h; /12 pagas = 2.000 €"
+    },
+    {
+     "entrada": {
+      "unidad": "mes",
+      "importe": 1500,
+      "horas_semana": 40,
+      "pagas": 14
+     },
+     "esperado": 21000,
+     "esperado_detalle": {
+      "anual": 21000,
+      "hora": 10.1,
+      "paga": 1500,
+      "mensual_prorrateado": 1750
+     },
+     "origen": "Aritmética a mano: 1.500 € × 14 pagas = 21.000 €; /2.080 h = 10,10 €/h; /12 = 1.750 €"
+    },
+    {
+     "entrada": {
+      "unidad": "hora",
+      "importe": 15,
+      "horas_semana": 20,
+      "pagas": 12
+     },
+     "esperado": 15600,
+     "esperado_detalle": {
+      "anual": 15600,
+      "hora": 15,
+      "paga": 1300,
+      "mensual_prorrateado": 1300
+     },
+     "origen": "Aritmética a mano (media jornada): 20 h × 52 = 1.040 h; 15 × 1.040 = 15.600 €; /12 = 1.300 €"
+    },
+    {
+     "entrada": {
+      "unidad": "anio",
+      "importe": 18000,
+      "horas_semana": 37.5,
+      "pagas": 15
+     },
+     "esperado": 18000,
+     "esperado_detalle": {
+      "anual": 18000,
+      "hora": 9.23,
+      "paga": 1200,
+      "mensual_prorrateado": 1500
+     },
+     "origen": "Aritmética a mano: 37,5 h × 52 = 1.950 h; 18.000 / 1.950 = 9,23 €/h; /15 pagas = 1.200 €; /12 = 1.500 €"
+    },
+    {
+     "entrada": {
+      "unidad": "hora",
+      "importe": 1,
+      "horas_semana": 1,
+      "pagas": 12
+     },
+     "esperado": 52,
+     "esperado_detalle": {
+      "anual": 52,
+      "hora": 1,
+      "paga": 4.33,
+      "mensual_prorrateado": 4.33
+     },
+     "origen": "Caso límite: 1 h/semana × 52 = 52 h; 1 €/h → 52 €/año; /12 = 4,33 €"
     }
    ]
   }

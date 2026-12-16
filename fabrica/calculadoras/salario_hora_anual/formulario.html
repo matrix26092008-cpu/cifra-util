@@ -1,0 +1,44 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <fieldset class="cx-modo"><legend>{{T_unidad}}</legend>
+          <div class="cx-seg"><label><input type="radio" name="unidad" value="hora" checked><span>{{T_u_hora}}</span></label><label><input type="radio" name="unidad" value="mes"><span>{{T_u_mes}}</span></label><label><input type="radio" name="unidad" value="anio"><span>{{T_u_anio}}</span></label></div>
+        </fieldset>
+        <div class="cx-campo"><label for="c-importe" id="l-importe">{{T_importe}}</label>
+          <div class="cx-entrada"><input id="c-importe" type="number" inputmode="decimal"><span class="cx-uni" id="u-importe">{{MONEDA}}</span></div>
+          <input class="cx-rango" id="s-importe" type="range" aria-label="{{T_importe}}">
+          <p class="cx-ayuda" id="a-importe"></p></div>
+        <div class="cx-campo"><label for="c-horas_semana">{{T_horas}}</label>
+          <div class="cx-entrada"><input id="c-horas_semana" type="number" inputmode="decimal"><span class="cx-uni">{{T_uni_horas}}</span></div>
+          <input class="cx-rango" id="s-horas_semana" type="range" aria-label="{{T_horas}}"></div>
+        <div class="cx-campo"><label for="c-pagas">{{T_pagas}}</label>
+          <div class="cx-entrada"><input id="c-pagas" type="number" inputmode="numeric"><span class="cx-uni">{{T_uni_pagas}}</span></div>
+          <input class="cx-rango" id="s-pagas" type="range" aria-label="{{T_pagas}}">
+          <p class="cx-ayuda">{{T_ayuda_pagas}}</p></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res_anual}}</p>
+        <div class="cx-cifra num" id="r-anual">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_hora}}</span><b id="r-hora">—</b></li>
+          <li><span>{{T_res_paga}}</span><b id="r-paga">—</b></li>
+          <li><span>{{T_res_prorrateado}}</span><b id="r-prorrateado">—</b></li>
+          <li><span>{{T_res_semana}}</span><b id="r-semana">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-per"></div>
+        </div>
+        <details class="cx-tabla"><summary>{{T_tabla_resumen}}</summary><div class="tabla-scroll"><table><thead><tr><th>{{T_th_periodo}}</th><th class="n">{{T_th_importe}}</th></tr></thead><tbody id="r-tabla"></tbody></table></div></details>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

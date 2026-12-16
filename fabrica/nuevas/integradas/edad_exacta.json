@@ -1,0 +1,132 @@
+{
+ "formula": {
+  "id": "edad_exacta",
+  "descripcion": "Edad exacta en años, meses y días entre una fecha de nacimiento y una fecha de referencia, con los días totales y los que faltan para el próximo cumpleaños.",
+  "fuente": "Código Civil, artículo 5.1 (BOE-A-1889-4763): «si los plazos estuviesen fijados por meses o años, se computarán de fecha a fecha»",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763",
+  "tipo_fuente": "oficial",
+  "formula": "años = años completos de fecha a fecha; meses = meses completos de fecha a fecha tras los años; días = días naturales sobrantes; si el mes de destino no tiene ese día se toma su último día",
+  "verificado_el": "2026-12-16",
+  "modulo": "edad_exacta",
+  "avisos_obligatorios": [
+   "de fecha a fecha"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "fecha_nacimiento": "2000-01-01",
+     "fecha_referencia": "2026-12-16"
+    },
+    "esperado": 26,
+    "esperado_detalle": {
+     "meses": 11,
+     "dias": 15,
+     "dias_totales": 9846,
+     "dias_hasta_cumple": 16
+    },
+    "origen": "26 años (2026-01-01), 11 meses (2026-12-01) y 15 días; 9846 días y 16 hasta el 1-1-2027 (comprobado con GNU date)"
+   },
+   {
+    "entrada": {
+     "fecha_nacimiento": "1985-06-15",
+     "fecha_referencia": "2026-12-16"
+    },
+    "esperado": 41,
+    "esperado_detalle": {
+     "meses": 6,
+     "dias": 1,
+     "dias_totales": 15159
+    },
+    "origen": "41 años (2026-06-15), 6 meses (2026-12-15) y 1 día; 15159 días (GNU date)"
+   },
+   {
+    "entrada": {
+     "fecha_nacimiento": "2025-12-17",
+     "fecha_referencia": "2026-12-16"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "meses": 11,
+     "dias": 29,
+     "dias_totales": 364
+    },
+    "origen": "Un día antes del primer cumpleaños: 11 meses (hasta 2026-11-17) y 29 días; 364 días (GNU date)"
+   },
+   {
+    "entrada": {
+     "fecha_nacimiento": "2000-02-29",
+     "fecha_referencia": "2004-02-29"
+    },
+    "esperado": 4,
+    "esperado_detalle": {
+     "meses": 0,
+     "dias": 0,
+     "dias_totales": 1461
+    },
+    "origen": "Caso límite: nacido en 29 de febrero, cumple 4 años exactos en 29-2-2004; 1461 días = 4·365 + 1 (GNU date)"
+   },
+   {
+    "entrada": {
+     "fecha_nacimiento": "2026-01-31",
+     "fecha_referencia": "2026-03-31"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "meses": 2,
+     "dias": 0,
+     "dias_totales": 59
+    },
+    "origen": "Mismo día del mes: 2 meses exactos; 31 + 28 = 59 días"
+   },
+   {
+    "entrada": {
+     "fecha_nacimiento": "2026-12-16",
+     "fecha_referencia": "2026-12-16"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "meses": 0,
+     "dias": 0,
+     "dias_totales": 0,
+     "dias_hasta_cumple": 365
+    },
+    "origen": "Caso límite: nacimiento el mismo día de referencia (0 años, 0 meses, 0 días); faltan 365 días para el primer cumpleaños"
+   },
+   {
+    "entrada": {
+     "fecha_nacimiento": "1990-03-10",
+     "fecha_referencia": "2026-12-16"
+    },
+    "esperado": 36,
+    "esperado_detalle": {
+     "meses": 9,
+     "dias": 6,
+     "dias_totales": 13430
+    },
+    "origen": "36 años (2026-03-10), 9 meses (2026-12-10) y 6 días; 13430 días (GNU date)"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-edad-exacta",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "edad_exacta",
+  "slug": "calculadora-edad-exacta",
+  "titulo_provisional": "Calculadora de edad exacta en años, meses y días",
+  "palabras_clave": [
+   "calculadora de edad",
+   "calcular edad exacta",
+   "cuantos años tengo",
+   "calcular edad en años meses y dias",
+   "calculadora de edad exacta",
+   "cuantos dias llevo vivo",
+   "calcular edad a una fecha",
+   "cuantos dias faltan para mi cumpleaños"
+  ],
+  "grupo": "edad_exacta",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

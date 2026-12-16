@@ -34,7 +34,7 @@ Claude), la siguiente tanda es de ese grupo: variantes por país/idioma, por com
 ## Ampliación (16/12/2026: «cada día exponencialmente más, de todos los tipos que se te ocurran»)
 Cada una solo si hay fuente oficial o DOI verificable; si no, `[descartada: motivo]`.
 ### Dinero y hogar
-- [ ] coste_luz_electrodomestico (potencia × horas × precio; IDAE)
+- [ ] coste_luz_electrodomestico [descartada: duplicado exacto de consumo_electrico (misma fórmula, misma fuente IDAE y mismos datos de entrada)]
 - [ ] consumo_calefaccion / bomba de calor (IDAE)
 - [ ] placas_solares_ahorro (IDAE / PVGIS de la Comisión Europea)
 - [ ] gasto_agua_hogar (litros/persona/día: INE Encuesta del agua)
@@ -47,32 +47,33 @@ Cada una solo si hay fuente oficial o DOI verificable; si no, `[descartada: moti
 - [ ] coste_oportunidad_alquiler_vs_inversion (CNMV)
 - [ ] ahorro_cambio_tarifa_movil (aritmética)
 ### Coche y viajes
-- [ ] consumo_l_100km y km/l ↔ mpg (conversión exacta; EE. UU.: fueleconomy.gov)
+- [x] consumo_l_100km y km/l ↔ mpg (NIST SP 811 B.8 y HB 44; fueleconomy.gov no respondía): hecha como consumo_combustible_conversion (fabrica/nuevas/consumo_combustible_conversion.json; necesita el dominio www.nist.gov)
 - [ ] coste_kilometro_coche (combustible + mantenimiento declarados por el usuario)
 - [ ] coche_electrico_coste_carga (IDAE)
 - [ ] distancia_frenado (DGT)
 - [ ] emisiones_co2_trayecto (MITECO factores de emisión)
 - [ ] cambio_horario_jet_lag / diferencia horaria (IANA tz)
 ### Salud y deporte
-- [ ] peso_ideal (fórmulas publicadas con DOI) · grasa_corporal_navy (US Navy, DOI) · cintura_altura (NICE)
+- [ ] peso_ideal (fórmulas publicadas con DOI) · grasa_corporal_navy [descartada: no se pudo abrir la fuente primaria (informes NHRC 84-11/84-29 de Hodgdon y Beckett, sin DOI; DTIC devuelve 403) y los coeficientes solo constan en webs secundarias]  · cintura_altura (NICE)
 - [ ] semanas_embarazo y fecha probable de parto (regla de Naegele, SEGO/ACOG) — solo informativa
 - [ ] pasos_a_km · calorias_caminar (Compendium 2024)
 - [ ] vo2max_estimado (Cooper, DOI) · zonas_frecuencia_cardiaca (Karvonen, DOI)
 - [ ] sueño_ciclos (solo con fuente sanitaria oficial)
 - [ ] proteina_diaria (EFSA) · alcohol_unidades (Ministerio de Sanidad UBE)
-- [ ] peso_discos_barra (aritmética) · 1rm variantes de fórmula (Epley, Brzycki con DOI)
+- [ ] peso_discos_barra [descartada: la fuente de pesos de barra y discos (IWF, iwf.sport) devuelve 403 y no se pudo abrir ni comprobar] · 1rm variantes de fórmula (Epley, Brzycki con DOI)
 ### Trabajo y estudios
-- [ ] nota_media_ponderada · nota_necesaria_examen (aritmética)
+- [x] nota_media_ponderada · nota_necesaria_examen (RD 1125/2003 art. 5.3, BOE): hecha (fabrica/nuevas/nota_media_ponderada.json)
 - [ ] nota_selectividad_pau (fórmula oficial del Ministerio/BOE)
 - [ ] horas_trabajadas y horas extra (aritmética; límites ET art. 35 BOE)
-- [ ] salario_por_hora ↔ anual (aritmética)
+- [x] salario_hora_anual (ET arts. 34 y 31, BOE, abiertos y comprobados): hecha (fabrica/nuevas/salario_hora_anual.json)
 - [ ] preaviso_y_finiquito_dias (solo días, ET BOE; sin impuestos)
 - [ ] dias_habiles (calendario laboral oficial BOE)
 ### Matemáticas y conversiones
-- [ ] conversor_unidades (SI, BIPM) · temperatura · longitud · peso · volumen · cocina
+- [x] conversor_unidades (SI, BIPM + NIST) · temperatura · longitud · peso · volumen: hecha (fabrica/nuevas/conversor_unidades.json; necesita los dominios www.bipm.org y www.nist.gov); cocina pendiente
 - [ ] porcentaje_de_un_numero · aumento_porcentual · media_mediana_moda (INE)
 - [ ] area_y_perimetro · volumen_figuras · teorema_pitagoras
-- [ ] edad_exacta · dias_hasta_fecha · semana_del_año (ISO 8601)
+- [x] edad_exacta (Código Civil art. 5.1, de fecha a fecha): hecha (fabrica/nuevas/edad_exacta.json)
+- [ ] dias_hasta_fecha · semana_del_año (ISO 8601)
 - [ ] numeros_romanos · base_binaria_hex
 ### Por país (variantes)
 - [ ] Cada calculadora verde → en-us, de, fr, it con la fuente oficial del país (unidades imperiales en en-us).

@@ -1,0 +1,210 @@
+{
+ "formula": {
+  "id": "nota_media_ponderada",
+  "descripcion": "Media ponderada de calificaciones (0 a 10) según los pesos o créditos de cada una y nota que hace falta en el examen final para alcanzar una media objetivo.",
+  "fuente": "Real Decreto 1125/2003, artículo 5.3 (BOE-A-2003-17643): la media es «suma de los créditos [...] multiplicados cada uno de ellos por el valor de las calificaciones que correspondan, y dividida por el número de créditos totales», con escala numérica de 0 a 10",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-17643",
+  "tipo_fuente": "oficial",
+  "formula": "media = Σ(nota·peso) / Σ(peso); nota necesaria x en un examen de peso p para una media objetivo M: x = (M·(Σpeso + p) − Σ(nota·peso)) / p",
+  "verificado_el": "2026-12-16",
+  "modulo": "nota_media_ponderada",
+  "avisos_obligatorios": [
+   "escala de 0 a 10"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "media",
+     "notas": [
+      6,
+      8,
+      5
+     ],
+     "pesos": [
+      2,
+      3,
+      5
+     ]
+    },
+    "esperado": 6.1,
+    "origen": "(6·2 + 8·3 + 5·5)/10 = (12 + 24 + 25)/10 = 6,1"
+   },
+   {
+    "entrada": {
+     "modo": "media",
+     "notas": [
+      7,
+      5,
+      9,
+      4
+     ],
+     "pesos": [
+      30,
+      20,
+      25,
+      25
+     ]
+    },
+    "esperado": 6.35,
+    "origen": "(210 + 100 + 225 + 100)/100 = 6,35"
+   },
+   {
+    "entrada": {
+     "modo": "media",
+     "notas": [
+      4,
+      10
+     ],
+     "pesos": [
+      1,
+      3
+     ]
+    },
+    "esperado": 8.5,
+    "origen": "(4 + 30)/4 = 8,5"
+   },
+   {
+    "entrada": {
+     "modo": "media",
+     "notas": [
+      0,
+      10
+     ],
+     "pesos": [
+      1,
+      1
+     ]
+    },
+    "esperado": 5,
+    "origen": "Caso límite: dos notas extremas con el mismo peso dan la media aritmética 5"
+   },
+   {
+    "entrada": {
+     "modo": "media",
+     "notas": [
+      10
+     ],
+     "pesos": [
+      1
+     ]
+    },
+    "esperado": 10,
+    "origen": "Caso límite: una sola nota es su propia media"
+   },
+   {
+    "entrada": {
+     "modo": "necesaria",
+     "notas": [
+      6,
+      7
+     ],
+     "pesos": [
+      30,
+      30
+     ],
+     "peso_examen": 40,
+     "objetivo": 5
+    },
+    "esperado": 2.75,
+    "origen": "(5·100 − (6·30 + 7·30))/40 = (500 − 390)/40 = 2,75"
+   },
+   {
+    "entrada": {
+     "modo": "necesaria",
+     "notas": [
+      4,
+      5
+     ],
+     "pesos": [
+      30,
+      30
+     ],
+     "peso_examen": 40,
+     "objetivo": 5
+    },
+    "esperado": 5.75,
+    "esperado_detalle": {
+     "media": 4.5
+    },
+    "origen": "(500 − 270)/40 = 5,75"
+   },
+   {
+    "entrada": {
+     "modo": "necesaria",
+     "notas": [
+      2,
+      3
+     ],
+     "pesos": [
+      30,
+      30
+     ],
+     "peso_examen": 40,
+     "objetivo": 9
+    },
+    "esperado": 18.75,
+    "esperado_detalle": {
+     "alcanzable": false
+    },
+    "origen": "(9·100 − 150)/40 = 18,75: supera 10, no es alcanzable (caso límite)"
+   },
+   {
+    "entrada": {
+     "modo": "necesaria",
+     "notas": [
+      10,
+      10
+     ],
+     "pesos": [
+      50,
+      30
+     ],
+     "peso_examen": 20,
+     "objetivo": 5
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "ya_conseguido": true
+    },
+    "origen": "(5·100 − 800)/20 = −15: ya superado, la nota necesaria se muestra como 0 (caso límite)"
+   },
+   {
+    "entrada": {
+     "modo": "necesaria",
+     "notas": [
+      5
+     ],
+     "pesos": [
+      60
+     ],
+     "peso_examen": 40,
+     "objetivo": 5
+    },
+    "esperado": 5,
+    "origen": "(5·100 − 300)/40 = 5: con otra nota de 5 se queda justo en el objetivo"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-nota-media-ponderada",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "nota_media_ponderada",
+  "slug": "calculadora-nota-media-ponderada-examen-final",
+  "titulo_provisional": "Calculadora de nota media ponderada y nota del examen final",
+  "palabras_clave": [
+   "calculadora nota media ponderada",
+   "calcular nota media con porcentajes",
+   "que nota necesito en el examen final",
+   "calcular nota final de la asignatura",
+   "media ponderada de notas",
+   "nota media del curso calculadora",
+   "cuanto necesito sacar en el examen para aprobar",
+   "calcular media con creditos"
+  ],
+  "grupo": "nota_media_ponderada",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

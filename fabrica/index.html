@@ -3936,7 +3936,7 @@ function actPintar(E){
   if(!items.length)items=[{cat:'vivienda',nombre:'Datos oficiales'}];
   var up=a.ultima_publicacion,rk=up&&up.n?up.fecha+'|'+up.hora+'|'+up.n:'';
   if(up&&up.n>0){var vt=vehTipo(up.n),vtx=vt==='moto'?'motos':VEH[vt].nom.toLowerCase();actRotulo('plMotos','REPARTO · '+f0(up.n)+(up.n===1?' página':' páginas')+' · '+vtx+(vehNum(up.n)>1?' ×'+vehNum(up.n):''),true)}
-  if(rk&&rk!==repKey){repKey=rk;if(vehTipo(up.n)!=='moto')setTimeout(function(){repartoLanza(up.n,up.por_idioma)},2500)}
+  if(rk&&rk!==repKey){repKey=rk;if(window.__repTimer)clearInterval(window.__repTimer);if(vehTipo(up.n)!=='moto'){var rl=function(){if(!vehBusy&&!vehQ.length)repartoLanza(up.n,up.por_idioma)};setTimeout(rl,1500);window.__repTimer=setInterval(rl,4000)}}
   var pls=Array.isArray(a.placas)?a.placas.filter(function(x){return x&&typeof x==='object'&&PEST[x.estado]}):[],plKey=pls.map(function(x){return (x.slug||'')+x.estado}).join('|'),ao=a;a={placas:pls,robot:ao.robot,grande:!!(up&&vehTipo(up.n)!=='moto')};
   var key=JSON.stringify([nBelt,pubN,desc>0||prod>0,cats[0],reduce,plKey,incN,a.robot]);
   if(key===actKey)return;
