@@ -3780,6 +3780,236 @@
      "origen": "Con segundos: 8 km en 41:20 = 2.480 s → 310 s/km a mano. Distancia nueva más corta: 2.480·exp(1,06·ln(5/8)) = 1.506,9 s (logaritmos)"
     }
    ]
+  },
+  {
+   "id": "ahorro_objetivo",
+   "descripcion": "Ahorro mensual necesario para llegar a una cantidad objetivo en N años con una rentabilidad anual supuesta (anualidad, aportación al final de cada mes).",
+   "fuente": "Plan de Educación Financiera (CNMV y Banco de España), Finanzas para Todos: «Calculadora ahorrar para un objetivo» y «El poder del interés compuesto: así crece tu dinero»",
+   "url_fuente": "https://www.finanzasparatodos.es/herramientas/calculadora-ahorrar-para-un-objetivo",
+   "tipo_fuente": "oficial",
+   "formula": "A = (Objetivo − C0 · (1 + i)^n) · i / ((1 + i)^n − 1), con i = rentabilidad anual / 12 y n = 12 · años (si i = 0, A = (Objetivo − C0) / n; si C0 · (1 + i)^n ya alcanza el objetivo, A = 0)",
+   "verificado_el": "2026-12-16",
+   "modulo": "ahorro_objetivo",
+   "avisos_obligatorios": [
+    "La rentabilidad no está garantizada"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "objetivo": 12000,
+      "capital_actual": 0,
+      "rentabilidad": 0,
+      "anios": 5
+     },
+     "esperado": 200.0,
+     "esperado_detalle": {
+      "total_aportado": 12000.0,
+      "intereses": 0.0,
+      "capital_final": 12000.0,
+      "ya_alcanzado": false
+     },
+     "origen": "Sin rentabilidad: 12.000 € / 60 meses = 200 €, aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 12000,
+      "capital_actual": 2000,
+      "rentabilidad": 0,
+      "anios": 5
+     },
+     "esperado": 166.67,
+     "origen": "Sin rentabilidad: (12.000 − 2.000) / 60 meses = 166,67 €, aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 10000,
+      "capital_actual": 0,
+      "rentabilidad": 3,
+      "anios": 10
+     },
+     "esperado": 71.56,
+     "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "objetivo": 30000,
+      "capital_actual": 5000,
+      "rentabilidad": 4,
+      "anios": 8
+     },
+     "esperado": 204.73,
+     "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "objetivo": 100000,
+      "capital_actual": 0,
+      "rentabilidad": 5,
+      "anios": 20
+     },
+     "esperado": 243.29,
+     "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "objetivo": 10000,
+      "capital_actual": 20000,
+      "rentabilidad": 2,
+      "anios": 3
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "ya_alcanzado": true,
+      "total_aportado": 20000.0
+     },
+     "origen": "Caso límite: 20.000 € ya superan el objetivo de 10.000 € sin aportar nada (con rentabilidad 2 % positiva)"
+    },
+    {
+     "entrada": {
+      "objetivo": 47526.55,
+      "capital_actual": 10000,
+      "rentabilidad": 5,
+      "anios": 10
+     },
+     "esperado": 200.0,
+     "origen": "Inverso del caso verificado de la calculadora de interés compuesto (10.000 € iniciales, 200 €/mes, 5 %, 10 años dan 47.526,55 € por simulación mes a mes)"
+    },
+    {
+     "entrada": {
+      "objetivo": 25000,
+      "capital_actual": 1000,
+      "rentabilidad": -2,
+      "anios": 6
+     },
+     "esperado": 355.12,
+     "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada (rentabilidad negativa)"
+    }
+   ]
+  },
+  {
+   "id": "deposito_plazo_fijo",
+   "descripcion": "Intereses brutos (antes de impuestos) de un depósito a plazo fijo según TAE o TIN y plazo en meses.",
+   "fuente": "Banco de España, Portal del Cliente Bancario: «TAE de un depósito o producto de ahorro» (la TAE se basa en el interés compuesto con reinversión al mismo tipo) y Finanzas para Todos: «TIN y TAE ¿qué son y por qué debo conocerlos?»",
+   "url_fuente": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/tiposinteres/guia_textual/latae/tae_deposito.html",
+   "tipo_fuente": "oficial",
+   "formula": "Con TAE: intereses = C · ((1 + TAE)^(meses/12) − 1). Con TIN (intereses al vencimiento): intereses = C · TIN · meses/12. TAE equivalente con TIN = (1 + TIN · meses/12)^(12/meses) − 1. Resultado bruto: sin impuestos ni retenciones",
+   "verificado_el": "2026-12-16",
+   "modulo": "deposito_plazo_fijo",
+   "avisos_obligatorios": [
+    "antes de impuestos"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital": 10000,
+      "tipo": 3,
+      "clase": "tae",
+      "plazo_meses": 12
+     },
+     "esperado": 300.0,
+     "esperado_detalle": {
+      "intereses_brutos": 300.0,
+      "total_bruto": 10300.0,
+      "rentabilidad_total": 3.0,
+      "tae_equivalente": 3.0
+     },
+     "origen": "Definición de TAE (Banco de España): rentabilidad anual con interés compuesto; a un año, 10.000 € × 3 % = 300 €, aritmética directa"
+    },
+    {
+     "entrada": {
+      "capital": 10000,
+      "tipo": 3,
+      "clase": "tae",
+      "plazo_meses": 24
+     },
+     "esperado": 609.0,
+     "esperado_detalle": {
+      "total_bruto": 10609.0
+     },
+     "origen": "Aritmética a mano: 10.000 × (1,03 × 1,03 − 1) = 10.000 × 0,0609 = 609 € (dos años de interés compuesto a TAE 3 %)"
+    },
+    {
+     "entrada": {
+      "capital": 1000,
+      "tipo": 10,
+      "clase": "tae",
+      "plazo_meses": 6
+     },
+     "esperado": 48.81,
+     "origen": "Aritmética a mano: raíz cuadrada de 1,10 = 1,0488088; medio año a TAE 10 % = 1.000 × 0,0488088 = 48,81 €"
+    },
+    {
+     "entrada": {
+      "capital": 20000,
+      "tipo": 0,
+      "clase": "tae",
+      "plazo_meses": 36
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "total_bruto": 20000.0
+     },
+     "origen": "Caso límite: tipo 0 %, sin intereses"
+    },
+    {
+     "entrada": {
+      "capital": 1000000,
+      "tipo": 4,
+      "clase": "tae",
+      "plazo_meses": 120
+     },
+     "esperado": 480244.28,
+     "origen": "Aritmética a mano: 1,04^10 = 1,48024428 (potencia repetida); 1.000.000 × 0,48024428 = 480.244,28 €"
+    },
+    {
+     "entrada": {
+      "capital": 8000,
+      "tipo": 3.5,
+      "clase": "tin",
+      "plazo_meses": 1
+     },
+     "esperado": 23.33,
+     "origen": "Aritmética a mano: 8.000 × 0,035 / 12 = 23,333 € (un mes de interés a TIN 3,5 %)"
+    },
+    {
+     "entrada": {
+      "capital": 5000,
+      "tipo": 2.4,
+      "clase": "tin",
+      "plazo_meses": 18
+     },
+     "esperado": 180.0,
+     "origen": "Aritmética a mano: 5.000 × 0,024 × 1,5 años = 180 € (TIN, intereses al vencimiento)"
+    },
+    {
+     "entrada": {
+      "capital": 10000,
+      "tipo": 4,
+      "clase": "tin",
+      "plazo_meses": 6
+     },
+     "esperado": 200.0,
+     "esperado_detalle": {
+      "total_bruto": 10200.0,
+      "rentabilidad_total": 2.0,
+      "tae_equivalente": 4.04
+     },
+     "origen": "Aritmética a mano: 10.000 × 0,04 × 6/12 = 200 €; TAE equivalente = 1,02² − 1 = 4,04 %"
+    },
+    {
+     "entrada": {
+      "capital": 10000,
+      "tipo": 2.4,
+      "clase": "tin",
+      "plazo_meses": 12
+     },
+     "esperado": 240.0,
+     "esperado_detalle": {
+      "tae_equivalente": 2.4
+     },
+     "origen": "Aritmética a mano: a un año, 10.000 × 0,024 = 240 € y TAE equivalente = TIN = 2,4 %"
+    }
+   ]
   }
  ]
 }

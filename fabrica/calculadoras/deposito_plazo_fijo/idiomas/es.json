@@ -1,0 +1,54 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora de depósito a plazo fijo",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Intereses brutos, antes de impuestos.",
+  "aviso_texto": "El resultado no descuenta impuestos ni retenciones, y tampoco comisiones ni gastos. Es una simulación orientativa con el tipo y el plazo que tú indicas, no una oferta de ninguna entidad.",
+  "nota_metodo": "Con la TAE se aplica interés compuesto durante el plazo, que es la base de su cálculo según el Banco de España (los intereses se reinvierten al mismo tipo). Con el TIN se aplica el tipo sobre el capital durante el plazo y se cobra al vencimiento, sin reinvertir. Resultado bruto: sin impuestos ni retenciones. Tu caso concreto puede variar.",
+  "formula_html": "Con TAE: Intereses = C · ((1 + TAE)<sup>meses/12</sup> − 1). Con TIN (intereses al vencimiento): Intereses = C · TIN · meses/12. TAE equivalente con TIN = (1 + TIN · meses/12)<sup>12/meses</sup> − 1. C es el capital depositado."
+ },
+ "t": {
+  "titulo": "Calcula los intereses de tu depósito",
+  "ejemplo": "Valores de ejemplo: cámbialos por los de tu depósito.",
+  "capital": "Capital depositado",
+  "clase": "El tipo que conoces es",
+  "clase_tae": "TAE",
+  "clase_tin": "TIN",
+  "tipo": "Tipo anual",
+  "tipo_tae": "TAE (tasa anual equivalente)",
+  "tipo_tin": "TIN (tipo de interés nominal anual)",
+  "plazo_meses": "Plazo",
+  "uni_meses": "meses",
+  "ayuda_tae": "Con la TAE se supone que los intereses se reinvierten al mismo tipo, como explica el Banco de España.",
+  "ayuda_tin": "Con el TIN se calculan los intereses sobre el capital durante el plazo, cobrados al vencimiento.",
+  "ayuda_impuestos": "El resultado es antes de impuestos: no se descuenta ninguna retención.",
+  "res_intereses": "Intereses brutos (antes de impuestos)",
+  "res_total": "Capital más intereses brutos",
+  "res_rentab": "Rentabilidad bruta en el plazo",
+  "res_tae": "TAE (la que has indicado)",
+  "res_tae_eq": "TAE equivalente (sin gastos)",
+  "graf_titulo": "Intereses brutos acumulados, mes a mes",
+    "leg_intereses": "Intereses brutos acumulados",
+  "tabla_resumen": "Ver la tabla por mes",
+  "th_mes": "Mes",
+  "th_intereses": "Intereses brutos acumulados",
+  "th_total": "Capital más intereses",
+  "nota_cifra": "Al cabo de {m} meses, antes de impuestos",
+  "aria_graf": "Intereses brutos acumulados por mes",
+  "leer": "Mes {m}: intereses brutos {i} · total {t}",
+  "voz": "Intereses brutos de {i}; capital más intereses brutos {t}."
+ },
+ "err": {
+  "capital": "El capital debe ser mayor que 0.",
+  "tipo": "El tipo debe estar entre 0 % y 100 %.",
+  "clase": "Elige si el tipo que conoces es la TAE o el TIN.",
+  "plazo_meses": "El plazo debe ser un número entero de meses entre 1 y 120."
+ },
+ "cfg": {
+  "campos": {
+   "capital": {"min": 1, "max": 1000000000, "rmin": 500, "rmax": 200000, "paso_rango": 500, "valor": 10000},
+   "tipo": {"min": 0, "max": 100, "rmin": 0, "rmax": 10, "paso_rango": 0.05, "valor": 3},
+   "plazo_meses": {"min": 1, "max": 120, "rmin": 1, "rmax": 60, "paso_rango": 1, "valor": 12}
+  }
+ }
+}

@@ -31,7 +31,7 @@ def comprobar(f):
     ruta = FAB / "formulas" / f"{mod}.py"
     if not ruta.exists():
         return f"falta {ruta}"
-    if not (FAB / "calculadoras" / f["id"] / "puro.js").exists():
+    if not (FAB / "calculadoras" / f.get("calculadora", f["id"]) / "puro.js").exists():
         return "falta la carpeta de la calculadora"
     if len(f.get("casos_prueba", [])) < 5:
         return "menos de 5 casos de prueba"
