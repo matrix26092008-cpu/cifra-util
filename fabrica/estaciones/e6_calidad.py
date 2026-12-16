@@ -90,8 +90,7 @@ def c_fecha_vigencia(html, datos, max_dias):
         if not fecha:
             fallos.append(f"la fuente {fu['id']} no tiene fecha de actualización ni de referencia")
             continue
-        a, m, d = fecha[:10].split("-")
-        if f"{d}/{m}/{a}" not in html:
+        if _fecha_es(fecha) not in html:
             fallos.append(f"falta la fecha de actualización o referencia de {fu['id']}")
         desc = fu.get("fecha_descarga")
         if not desc:
@@ -355,13 +354,23 @@ def c_fuente_calc(html, f, datos, loc="es"):
     return _rojo(fallos)
 
 
+def _fecha_es(iso):
+    """Como construir.fecha_es: AAAA-MM-DD -> DD/MM/AAAA, AAAA-MM -> MM/AAAA, AAAA -> AAAA."""
+    partes = str(iso)[:10].split("-")
+    if len(partes) == 2:
+        return f"{partes[1]}/{partes[0]}"
+    if len(partes) == 1:
+        return partes[0]
+    a, m, d = partes
+    return f"{d}/{m}/{a}"
+
+
 def c_fecha_calc(html, f, datos, loc="es"):
     fallos = []
     if idiomas.fecha(f["verificado_el"], loc) not in html:
         fallos.append("falta la fecha en que se comprobó la fórmula")
     for fu in datos.get("fuentes_datos") or []:
-        a, m, d = fu["ultima_actualizacion_fuente"][:10].split("-")
-        if f"{d}/{m}/{a}" not in html:
+        if _fecha_es(fu["ultima_actualizacion_fuente"]) not in html:
             fallos.append(f"falta la fecha de actualización de {fu['id']}")
     p = datos.get("periodo_datos")
     if p and calc.periodo_txt(p) not in html:
