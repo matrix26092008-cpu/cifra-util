@@ -4,7 +4,7 @@ Entrenador personal con IA convertido en videojuego competitivo: gimnasio + alim
 
 - Esquema completo de la base de datos: [`supabase/migrations/0001_init.sql`](supabase/migrations/0001_init.sql) (probado en Postgres 16: se aplica sin errores, las 29 tablas tienen RLS, la compra en la tienda descuenta bien y rechaza saldo insuficiente, y las monedas no se pueden cobrar dos veces).
 - Variables de entorno: [`.env.example`](.env.example).
-- Logo (propuesta 1): [`public/brand/`](public/brand/). Z negra, angular, con un corte en diagonal tipo hoja. Es un diseño propio: no copia ningún logo existente.
+- Logo (propuesta 2): [`public/brand/`](public/brand/). Z negra mate y maciza, afilada como un cuchillo: las barras terminan en punta, como hojas, y no tiene brillos ni degradados. Es un diseño propio: no copia ningún logo existente.
 
 ---
 
@@ -111,4 +111,4 @@ Pruebas automáticas (Vitest): macros, días cumplidos, rachas, bajadas, ascenso
 1. **¿Dónde vive el código?** Este repositorio es *Cifra Útil*, que es otro proyecto. Recomiendo un repositorio nuevo, `zetta`, para desplegarlo limpio en Vercel. Mientras decides, el plan está en la carpeta `zetta/`.
 2. **Días prometidos.** ¿El usuario elige días concretos (por ejemplo, L-X-V-S) o solo un número por semana? Recomiendo días concretos: así la regla de «a las 23:59 se rompe la racha» queda clara. Se podrían cambiar una vez al mes, junto con el número.
 3. **¿Monedas solo ganadas jugando** (recomendado) o también de pago?
-4. **Logo:** ¿te vale esta Z o quieres otra variante (más fina, en cursiva o con el corte en otro sitio)?
+4. **Logo:** propuesta 2, la Z cuchillo negra mate (en revisión).
