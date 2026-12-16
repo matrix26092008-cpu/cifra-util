@@ -601,10 +601,20 @@ def calcular_actividad(reg: list[dict], pubs: list[dict], aprobaciones: list[dic
     eventos = []  # (instante, qué) de todo lo que cuenta como «hubo actividad»
 
     prod24, prod_hoy, por_cat, ultimas, por_idioma = 0, 0, {}, [], {}
+    hoy_d = {"ok_robot": 0, "en_cola": 0, "desechadas": 0, "en_cinta": 0}
     for r in reg:
         t = _ts(r.get("fecha_qc")) if r.get("fecha_qc") else None
-        if (r.get("fecha") or "") == hoy_iso:
-            prod_hoy += 1
+        e = r.get("estado")
+        if (r.get("fecha") or "") == hoy_iso and e in ("en_proceso", "esperando_redaccion"):
+            hoy_d["en_cinta"] += 1
+        if t and t.astimezone(dt.timezone.utc).date().isoformat() == hoy_iso:
+            prod_hoy += 1  # terminadas hoy (han pasado el control de calidad)
+            if e in ("aprobada", "empaquetada", "publicada"):
+                hoy_d["ok_robot"] += 1
+            if e == "aprobada":
+                hoy_d["en_cola"] += 1
+            elif e in ("devuelta", "rechazada", "incinerada"):
+                hoy_d["desechadas"] += 1
         if t:
             eventos.append((t, "pieza"))
             if t >= corte:
@@ -641,7 +651,7 @@ def calcular_actividad(reg: list[dict], pubs: list[dict], aprobaciones: list[dic
     ultima = max((e for e in eventos if e[0] <= ahora_dt), key=lambda e: e[0], default=None)
     return {
         "ventana_h": VENTANA_H, "calculado": ahora_dt.strftime("%Y-%m-%dT%H:%M:%SZ"), "hoy": hoy_iso,
-        "producidas_hoy": prod_hoy, "producidas_24h": prod24, "producidas_24h_por_categoria": por_cat, "producidas_24h_por_idioma": por_idioma,
+        "producidas_hoy": prod_hoy, "hoy_desglose": hoy_d, "producidas_24h": prod24, "producidas_24h_por_categoria": por_cat, "producidas_24h_por_idioma": por_idioma,
         "ultimas_producidas": [u[1] for u in ultimas[:3]],
         "esperan_ok": esperan_ok, "aprobadas_24h": apr24,
         "publicadas_hoy": pub_hoy, "publicadas_24h": pub24,

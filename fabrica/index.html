@@ -3755,8 +3755,12 @@ function actBarra(){var a=actDe(actual),bar=$('#actBar');if(!a){bar.hidden=true;
   bar.hidden=false;var u=$('#abUlt'),t=$('#abUltT'),h=a.ultima_actividad?actHace(a.ultima_actividad):null,m=a.ultima_actividad?(Date.now()-Date.parse(a.ultima_actividad))/6e4:1e9;
   u.classList.toggle('vivo',m<60);t.textContent='Última actividad: '+(h||'sin registro');
   var hh=$('#abHoy');hh.textContent='';
-  [['Hoy: ',aN(a.producidas_hoy),' producidas'],[' · ',aN(a.robot&&a.robot.ok_24h),' OK del robot'],[' · ',aN(a.publicadas_hoy),' publicadas']].forEach(function(x){hh.appendChild(document.createTextNode(x[0]));hh.appendChild(el('b',{text:f0(x[1])}));hh.appendChild(document.createTextNode(x[2]))});
-  hh.setAttribute('aria-label','Hoy: '+aN(a.producidas_hoy)+' producidas, '+aN(a.robot&&a.robot.ok_24h)+' OK del robot, '+aN(a.publicadas_hoy)+' publicadas')}
+  var hd=a.hoy_desglose||{},partes=[['Hoy: ',aN(a.producidas_hoy),' fabricadas'],[' · ',aN(hd.ok_robot),' OK del robot'],[' · ',aN(a.publicadas_hoy),' publicadas']];
+  if(aN(hd.en_cola))partes.push([' · ',aN(hd.en_cola),' en cola para mañana (tope diario)']);
+  if(aN(hd.desechadas))partes.push([' · ',aN(hd.desechadas),' desechadas']);
+  if(aN(hd.en_cinta))partes.push([' · ',aN(hd.en_cinta),' aún en la cinta']);
+  partes.forEach(function(x){hh.appendChild(document.createTextNode(x[0]));hh.appendChild(el('b',{text:f0(x[1])}));hh.appendChild(document.createTextNode(x[2]))});
+  hh.setAttribute('aria-label',partes.map(function(x){return x[0]+f0(x[1])+x[2]}).join(''))}
 function actRotulo(id,txt,vivo){var g=$('#'+id);if(!g)return;g.removeAttribute('hidden');setPill(g,txt,vivo?'var(--neon1)':'var(--mut)');g.classList.toggle('reposo',!vivo);g.classList.toggle('vivo',!!vivo)}
 /* empaquetado: una caja por página que espera el OK sale de la máquina de empaquetado, cruza la cinta corta y entra en el contenedor */
 function actEmpaca(gen,n,cat,tits,idis){
