@@ -502,15 +502,75 @@ def _ts(s) -> dt.datetime | None:
     return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
 
 
+def _corto(t, n: int = 48) -> str:
+    t = " ".join(str(t or "").split())
+    return t if len(t) <= n else t[: n - 1].rstrip() + "…"
+
+
+def calcular_incineradas(informe: dict | None, rechazadas: list[dict], ahora_dt: dt.datetime, max_lista: int = 40) -> dict:
+    """Piezas desechadas (a la incineradora) en las últimas 24 h: las del robot aprobador (aprobador_informe.json,
+    «incineradas») + las ROJAS del robot de calidad (estado «rechazada»). Cada una cuenta una sola vez (por slug).
+    `rechazadas` = [{slug, titulo, motivo, fecha}] con fecha ISO completa (o solo día, que cuenta si es de hoy o ayer)."""
+    corte = ahora_dt - dt.timedelta(hours=VENTANA_H)
+    dias_ok = {ahora_dt.date().isoformat(), corte.date().isoformat()}
+    vistas, filas = set(), []
+
+    def dentro(f) -> dt.datetime | None:
+        f = str(f or "")
+        if len(f) <= 10:
+            return dt.datetime.fromisoformat(f).replace(tzinfo=dt.timezone.utc) if fecha_valida(f) and f in dias_ok else None
+        t = _ts(f)
+        return t if t and corte <= t <= ahora_dt else None
+
+    for h in (informe or {}).get("incineradas") or []:
+        t = dentro(h.get("fecha"))
+        clave = h.get("slug") or h.get("titulo")
+        if t is None or clave in vistas:
+            continue
+        vistas.add(clave)
+        mot = h.get("motivos") or h.get("motivo") or []
+        mot = "; ".join(str(m) for m in mot) if isinstance(mot, list) else str(mot)
+        filas.append((t, {"slug": h.get("slug") or "", "titulo": _corto(h.get("titulo") or h.get("slug")),
+                          "motivo": _corto(mot or "sin motivo anotado", 140), "origen": "robot aprobador"}))
+    for r in rechazadas:
+        t = dentro(r.get("fecha"))
+        clave = r.get("slug") or r.get("titulo")
+        if t is None or clave in vistas:
+            continue
+        vistas.add(clave)
+        filas.append((t, {"slug": r.get("slug") or "", "titulo": _corto(r.get("titulo") or r.get("slug")),
+                          "motivo": _corto(r.get("motivo") or "rechazada por el control de calidad (ROJO)", 140),
+                          "origen": "robot de calidad"}))
+    filas.sort(key=lambda x: x[0], reverse=True)
+    return {"incineradas_24h": len(filas), "incineradas": [f[1] for f in filas[:max_lista]]}
+
+
+def _rechazadas_calidad(esp, reg: list[dict]) -> list[dict]:
+    """Piezas en estado «rechazada» (registro.json y fabrica/trabajo/*/piezas.json) con la fecha más precisa disponible."""
+    out = []
+    for r in reg:
+        if r.get("estado") == "rechazada":
+            hist = [h.get("fecha") for h in (r.get("historial") or []) if h.get("fecha")]
+            out.append({"slug": r.get("slug"), "titulo": r.get("titulo"), "motivo": r.get("motivo"),
+                        "fecha": r.get("fecha_qc") or (hist[-1] if hist else r.get("fecha"))})
+    for f in sorted((FABRICA / "trabajo").glob("*/piezas.json")) if (FABRICA / "trabajo").exists() else []:
+        for r in leer_json(f, []) or []:
+            if isinstance(r, dict) and r.get("estado") == "rechazada":
+                out.append({"slug": r.get("slug"), "titulo": r.get("titulo"), "motivo": r.get("motivo"),
+                            "fecha": r.get("fecha_qc") or f.parent.name[:10]})
+    return out
+
+
 def calcular_actividad(reg: list[dict], pubs: list[dict], aprobaciones: list[dict], manifiesto: dict,
-                       en_curso: dict, esperan_ok: int, ahora_dt: dt.datetime, hoy_iso: str) -> dict:
+                       en_curso: dict, esperan_ok: int, ahora_dt: dt.datetime, hoy_iso: str,
+                       incineradas: dict | None = None) -> dict:
     """Actividad REAL de las últimas 24 h, solo con cuentas sobre lo que ya está en disco (nada inventado).
     `en_curso` = {"calculadoras_nuevas": n, "encargos_sin_texto": n}."""
     corte = ahora_dt - dt.timedelta(hours=VENTANA_H)
     ayer = corte.date().isoformat()
     eventos = []  # (instante, qué) de todo lo que cuenta como «hubo actividad»
 
-    prod24, prod_hoy, por_cat, ultimas = 0, 0, {}, []
+    prod24, prod_hoy, por_cat, ultimas, por_idioma = 0, 0, {}, [], {}
     for r in reg:
         t = _ts(r.get("fecha_qc")) if r.get("fecha_qc") else None
         if (r.get("fecha") or "") == hoy_iso:
@@ -520,6 +580,7 @@ def calcular_actividad(reg: list[dict], pubs: list[dict], aprobaciones: list[dic
             if t >= corte:
                 prod24 += 1
                 por_cat[r.get("categoria") or "otros"] = por_cat.get(r.get("categoria") or "otros", 0) + 1
+                por_idioma[r.get("idioma") or "es"] = por_idioma.get(r.get("idioma") or "es", 0) + 1
                 ultimas.append((t, {"categoria": r.get("categoria"), "titulo": r.get("titulo") or r.get("slug") or "",
                                     "idioma": r.get("idioma") or "es"}))
     ultimas.sort(key=lambda x: x[0], reverse=True)
@@ -550,7 +611,7 @@ def calcular_actividad(reg: list[dict], pubs: list[dict], aprobaciones: list[dic
     ultima = max((e for e in eventos if e[0] <= ahora_dt), key=lambda e: e[0], default=None)
     return {
         "ventana_h": VENTANA_H, "calculado": ahora_dt.strftime("%Y-%m-%dT%H:%M:%SZ"), "hoy": hoy_iso,
-        "producidas_hoy": prod_hoy, "producidas_24h": prod24, "producidas_24h_por_categoria": por_cat,
+        "producidas_hoy": prod_hoy, "producidas_24h": prod24, "producidas_24h_por_categoria": por_cat, "producidas_24h_por_idioma": por_idioma,
         "ultimas_producidas": [u[1] for u in ultimas[:3]],
         "esperan_ok": esperan_ok, "aprobadas_24h": apr24,
         "publicadas_hoy": pub_hoy, "publicadas_24h": pub24,
@@ -559,6 +620,7 @@ def calcular_actividad(reg: list[dict], pubs: list[dict], aprobaciones: list[dic
                      "encargos_sin_texto": en_curso.get("encargos_sin_texto", 0)},
         "ultima_actividad": ultima[0].strftime("%Y-%m-%dT%H:%M:%SZ") if ultima else None,
         "ultima_actividad_tipo": ultima[1] if ultima else None,
+        **(incineradas or {"incineradas_24h": 0, "incineradas": []}),
     }
 
 
@@ -569,8 +631,10 @@ def actividad(esp, reg: list[dict], pubs: list[dict], esperan_ok: int) -> dict:
     sin_texto = 0
     if esp.encargos.exists():
         sin_texto = sum(1 for e in esp.encargos.glob("*.md") if not (esp.redaccion / e.name).exists())
+    ahora_dt = dt.datetime.now(dt.timezone.utc)
+    inc = calcular_incineradas(leer_json(FABRICA / "aprobador_informe.json", {}) or {}, _rechazadas_calidad(esp, reg), ahora_dt)
     return calcular_actividad(reg, pubs, aprob, manifiesto, {"calculadoras_nuevas": len(nuevas), "encargos_sin_texto": sin_texto},
-                              esperan_ok, dt.datetime.now(dt.timezone.utc), hoy())
+                              esperan_ok, ahora_dt, hoy(), inc)
 
 
 # ------------------------------------------------------------------ punto de entrada
@@ -590,7 +654,8 @@ def publicacion(esp) -> dict:
     info = {r["slug"]: r for r in esp.registro()}
     recientes = [{"slug": f["slug"], "url": f["url"], "fecha": f["fecha_publicacion"],
                   "titulo": (info.get(f["slug"]) or {}).get("titulo") or f["slug"],
-                  "categoria": (info.get(f["slug"]) or {}).get("categoria")} for f in pubs[-50:]]
+                  "categoria": (info.get(f["slug"]) or {}).get("categoria"),
+                  "idioma": loc_de_ruta(f["url"]) or (info.get(f["slug"]) or {}).get("idioma") or "es"} for f in pubs[-50:]]
     por_dia = {}
     for f in pubs:
         por_dia[f["fecha_publicacion"]] = por_dia.get(f["fecha_publicacion"], 0) + 1

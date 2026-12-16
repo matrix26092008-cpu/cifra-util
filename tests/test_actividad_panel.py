@@ -47,6 +47,44 @@ class Actividad(unittest.TestCase):
         self.assertEqual(a["ultima_actividad"], "2026-12-16T11:00:00Z")
 
 
+class DestinoPais(unittest.TestCase):
+    def test_producidas_por_idioma_solo_24h(self):
+        r = [dict(pieza("2026-12-16T10:00:00Z"), idioma="fr"), dict(pieza("2026-12-16T09:00:00Z"), idioma="fr"),
+             dict(pieza("2026-12-16T08:00:00Z"), idioma="en-us"), pieza("2026-12-16T07:00:00Z"),
+             dict(pieza("2026-12-10T07:00:00Z"), idioma="de")]
+        a = EP.calcular_actividad(r, [], [], {}, {}, 0, AHORA, "2026-12-16")
+        self.assertEqual(a["producidas_24h_por_idioma"], {"fr": 2, "en-us": 1, "es": 1})
+
+    def test_idioma_por_prefijo_de_url(self):
+        self.assertEqual(EP.loc_de_ruta("https://x.es/fr/precio/"), "fr")
+        self.assertEqual(EP.loc_de_ruta("/en-us/home/"), "en-us")
+        self.assertEqual(EP.loc_de_ruta("/calculadoras/irpf/"), "es")
+
+
+class Incineradas(unittest.TestCase):
+    def test_suma_aprobador_y_rojas_sin_duplicar_y_solo_24h(self):
+        inf = {"incineradas": [
+            {"slug": "a", "titulo": "Pagina A", "motivos": ["sin fuente", "cifra rara"], "fecha": "2026-12-16T10:00:00Z"},
+            {"slug": "vieja", "titulo": "Vieja", "motivos": ["x"], "fecha": "2026-12-14T10:00:00Z"},   # hace más de 24 h
+        ]}
+        roj = [{"slug": "a", "titulo": "Pagina A", "motivo": "dup", "fecha": "2026-12-16T11:00:00Z"},   # ya contada
+               {"slug": "b", "titulo": "Pagina B", "motivo": "similitud 0,9", "fecha": "2026-12-16T11:30:00Z"},
+               {"slug": "c", "titulo": "Pagina C", "motivo": None, "fecha": "2026-12-15T09:00:00Z"},   # hace 27 h
+               {"slug": "d", "titulo": "Pagina D", "motivo": "m", "fecha": "2026-12-15"}]              # solo día: ayer cuenta
+        r = EP.calcular_incineradas(inf, roj, AHORA)
+        self.assertEqual(r["incineradas_24h"], 3)
+        self.assertEqual([x["slug"] for x in r["incineradas"]], ["b", "a", "d"])      # la más reciente primero
+        self.assertEqual(r["incineradas"][1]["motivo"], "sin fuente; cifra rara")
+        self.assertEqual(r["incineradas"][0]["origen"], "robot de calidad")
+
+    def test_sin_nada_es_cero_y_va_en_actividad(self):
+        self.assertEqual(EP.calcular_incineradas(None, [], AHORA), {"incineradas_24h": 0, "incineradas": []})
+        a = EP.calcular_actividad([], [], [], {}, {}, 0, AHORA, "2026-12-16",
+                                  EP.calcular_incineradas({"incineradas": [{"slug": "z", "titulo": "Z", "motivos": ["m"], "fecha": "2026-12-16T01:00:00Z"}]}, [], AHORA))
+        self.assertEqual(a["incineradas_24h"], 1)
+        self.assertEqual(EP.calcular_actividad([], [], [], {}, {}, 0, AHORA, "2026-12-16")["incineradas_24h"], 0)
+
+
 class VisitasPaises(unittest.TestCase):
     def test_estructura_sin_datos_o_con_ellos(self):
         v = EP.visitas_paises(dt.date(2026, 12, 16))
