@@ -3797,12 +3797,13 @@ function websReparto(n,por,pags){
   var ks=Object.keys(por||{}),m=0;
   while(l.length<n){l.push({titulo:'',idioma:m<rest.length?rest[m++]:(ks[0]||'es')})}
   return l}
+function repHora(h){var t=Date.parse(h||'');if(!isFinite(t))return h||'';try{return new Date(t).toLocaleString('es-ES',{timeZone:'Europe/Madrid',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}catch(e){return h}}
+var REP_VIVO_MIN=60;  /* los vehículos solo salen si la publicación real es de hace menos de 60 min, y una sola vez */
 function repEtiqueta(){
-  if(!rep||!rep.n)return;
-  var vieja='',t=rep.hora?Date.parse(rep.hora):NaN;
-  if(isFinite(t)&&Date.now()-t>30*6e4){var hh;try{hh=new Date(t).toLocaleString('es-ES',{timeZone:'Europe/Madrid',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}catch(e){hh=rep.hora}
-    vieja='REPETICIÓN de la última publicación ('+hh+') · '}
-  actRotulo('plMotos',vieja+(reduce?'REPARTO · '+f0(rep.n)+(rep.n===1?' web publicada':' webs publicadas')+' (1 caja = 1 web)':'REPARTO · Repartidas: '+f0(rep.cont)+' de '+f0(rep.n)+(rep.n===1?' web':' webs')),true)}
+  if(!rep||!rep.n)return;var w=function(n){return f0(n)+(n===1?' web':' webs')};
+  if(rep.parado){actRotulo('plMotos','REPARTO · parado · última publicación: '+w(rep.n)+' el '+repHora(rep.hora),false);return}
+  if(rep.hecho){actRotulo('plMotos','REPARTO · terminado: '+w(rep.n)+' publicadas el '+repHora(rep.hora),false);return}
+  actRotulo('plMotos',reduce?'REPARTO · '+w(rep.n)+' publicadas el '+repHora(rep.hora)+' (1 caja = 1 web)':'REPARTO · publicando ahora · Repartidas: '+f0(rep.cont)+' de '+w(rep.n),true)}
 /* una caja por web, como pieza 3D a ESC_PZ (la misma escala que en la cinta) */
 function vehCaja(o,x,q,d){
   var c=nuevaPieza({id:'~v'+(++actN),categoria:'vivienda',titulo:x.titulo,estado:'en_proceso',idioma:x.idioma});
@@ -3865,11 +3866,11 @@ function vehSig(){
   if(vehBusy||!vehQ.length)return;var it=vehQ.shift(),cfg=VEH[it.t];vehBusy=true;
   var g=vehDibuja(it.t,cfg,it.webs);g.style.setProperty('--vd',cfg.vd+'s');void g.getBoundingClientRect();g.classList.add('go');
   g.addEventListener('animationend',function(e){if(e.target!==g)return;g.remove();vehBusy=false;if(rep===it.rep){rep.cont+=it.webs.length;rep.veh.push(it.t+':'+it.webs.length);repEtiqueta()}vehSig()})}
-/* un paso del reparto: si no hay vehículo en marcha, sale el siguiente; al repartir las N webs, pausa corta y vuelta a empezar con el contador a 0 */
+/* un paso del reparto: si no hay vehículo en marcha, sale el siguiente; al repartir las N webs se para (no se repite) */
 function repPaso(){
   if(!rep||!rep.n||reduce||vista!=='fab'||pausado||oculto||vehBusy||vehQ.length)return;
   if(rep.i>=rep.plan.length){if(!rep.fin){rep.fin=Date.now();return}if(Date.now()-rep.fin<2500)return;
-    rep.i=0;rep.cont=0;rep.fin=0;rep.ciclo++;rep.veh=[];repEtiqueta()}
+    rep.hecho=true;if(window.__repTimer){clearInterval(window.__repTimer);window.__repTimer=null}repEtiqueta();return}
   var p=rep.plan[rep.i++],ini=rep.pos;rep.pos+=p.n;
   vehQ.push({t:p.t,webs:rep.webs.slice(ini,rep.pos),rep:rep});if(rep.i>=rep.plan.length)rep.pos=0;
   vehSig()}
@@ -4019,7 +4020,9 @@ function actPintar(E){
   var cats=actCats(a),items=(a.ultimas_producidas||[]).slice(0,3).map(function(u){return {cat:u.categoria,nombre:u.titulo}});
   if(!items.length)items=[{cat:'vivienda',nombre:'Datos oficiales'}];
   var up=a.ultima_publicacion,rk=up&&up.n?up.fecha+'|'+up.hora+'|'+up.n:'';
-  if(rk&&rk!==repKey){repKey=rk;repartoLanza(up.n,up.por_idioma,up.paginas);if(rep){rep.hora=up.hora;repEtiqueta()}}
+  if(rk&&rk!==repKey){repKey=rk;var tU=Date.parse(up.hora||'');
+    if(isFinite(tU)&&Date.now()-tU<REP_VIVO_MIN*6e4){repartoLanza(up.n,up.por_idioma,up.paginas);if(rep){rep.hora=up.hora;repEtiqueta()}}
+    else{if(window.__repTimer){clearInterval(window.__repTimer);window.__repTimer=null}rep={n:aN(up.n),hora:up.hora,parado:true,cont:aN(up.n)};repEtiqueta()}}
   else if(up&&up.n>0)repEtiqueta();
   var pls=Array.isArray(a.placas)?a.placas.filter(function(x){return x&&typeof x==='object'&&PEST[x.estado]}):[],plKey=pls.map(function(x){return (x.slug||'')+x.estado}).join('|'),ao=a;a={placas:pls,robot:ao.robot,grande:!!(up&&aN(up.n)>0)};
   var key=JSON.stringify([nBelt,pubN,desc>0||prod>0,cats[0],reduce,plKey,incN,a.robot]);
