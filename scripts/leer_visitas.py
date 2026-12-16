@@ -114,11 +114,42 @@ def escribir(ruta: Path, otros: list[list[str]], nuevas: list[list[str]]) -> Non
         raise
 
 
+def filas_paises(datos: dict) -> list[list[str]]:
+    """{paises:{fecha:{pais:{ruta:n}}}} → filas [fecha, pais, ruta, n]. País = código de 2 letras de Cloudflare
+    («XX» = desconocido). Las respuestas antiguas sin «paises» dan una lista vacía."""
+    filas = []
+    for fecha, paises in (datos.get("paises") or {}).items():
+        if not fecha_valida(str(fecha)) or not isinstance(paises, dict):
+            continue
+        for pais, rutas in paises.items():
+            if not (isinstance(pais, str) and re.fullmatch(r"[A-Z][A-Z0-9]", pais)) or not isinstance(rutas, dict):
+                continue
+            for ruta, n in rutas.items():
+                if isinstance(n, bool) or not isinstance(n, int) or n < 0 or not isinstance(ruta, str) or not RE_RUTA.match(ruta):
+                    continue
+                filas.append([fecha, pais, ruta, str(n)])
+    filas.sort()
+    return filas
+
+
+def escribir_paises(ruta: Path, filas: list[list[str]]) -> None:
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    tmp = ruta.with_suffix(".tmp")
+    with open(tmp, "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(["fecha", "pais", "ruta", "visitas"])
+        w.writerows(filas)
+    os.replace(tmp, ruta)
+
+
 def actualizar(url: str, ruta_csv: Path, **kw) -> tuple[int, int]:
-    """(filas del contador escritas, filas de otros orígenes conservadas)."""
-    nuevas = filas_contador(descargar(url, **kw))
+    """(filas del contador escritas, filas de otros orígenes conservadas). Escribe también visitas_paises.csv
+    al lado del CSV principal."""
+    datos = descargar(url, **kw)
+    nuevas = filas_contador(datos)
     otros = leer_otros(ruta_csv)
     escribir(ruta_csv, otros, nuevas)
+    escribir_paises(ruta_csv.with_name(ruta_csv.stem + "_paises.csv"), filas_paises(datos))
     return len(nuevas), len(otros)
 
 

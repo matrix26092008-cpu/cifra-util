@@ -1,9 +1,11 @@
 // Cifra Útil: Worker mínimo que sirve sitio/ como assets y cuenta páginas vistas de forma anónima.
 //
 //   POST /_c                  cuerpo = ruta de la página; suma +1 a (día UTC, ruta); responde 204
-//   GET  /_estadisticas.json  {generado, dias:{"AAAA-MM-DD":{"/ruta/":n}}} de los últimos 400 días
+//   GET  /_estadisticas.json  {generado, dias:{"AAAA-MM-DD":{"/ruta/":n}}, paises:{"AAAA-MM-DD":{"ES":{"/ruta/":n}}}}
+//                             de los últimos 400 días
 //
-// Solo se guarda (día, ruta, n). Nada de IP, user-agent, cookies, referer ni identificadores.
+// Solo se guarda (día, ruta, n) y (día, país, ruta, n). El país es el código de 2 letras que da Cloudflare
+// (request.cf.country); no se guarda IP, user-agent, cookies, referer ni identificadores.
 // El resto de peticiones (las páginas) las sirve Cloudflare directamente desde los assets: el Worker
 // solo se ejecuta para las dos rutas de arriba (assets.run_worker_first en wrangler.jsonc).
 import { DurableObject } from "cloudflare:workers";
@@ -21,10 +23,13 @@ export class Contador extends DurableObject {
     this.sql.exec(
       "CREATE TABLE IF NOT EXISTS visitas (dia TEXT NOT NULL, ruta TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (dia, ruta)) WITHOUT ROWID"
     );
+    this.sql.exec(
+      "CREATE TABLE IF NOT EXISTS paises (dia TEXT NOT NULL, pais TEXT NOT NULL, ruta TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (dia, pais, ruta)) WITHOUT ROWID"
+    );
     this.ultimaPoda = "";
   }
 
-  sumar(dia, ruta) {
+  sumar(dia, ruta, pais) {
     const existe = this.sql.exec("SELECT 1 FROM visitas WHERE dia = ? AND ruta = ?", dia, ruta).toArray().length > 0;
     if (!existe) {
       const [{ c }] = this.sql.exec("SELECT COUNT(*) AS c FROM visitas WHERE dia = ?", dia).toArray();
@@ -35,9 +40,18 @@ export class Contador extends DurableObject {
       dia,
       ruta
     );
+    if (pais) {
+      this.sql.exec(
+        "INSERT INTO paises (dia, pais, ruta, n) VALUES (?, ?, ?, 1) ON CONFLICT (dia, pais, ruta) DO UPDATE SET n = n + 1",
+        dia,
+        pais,
+        ruta
+      );
+    }
     if (this.ultimaPoda !== dia) {
       this.ultimaPoda = dia;
       this.sql.exec("DELETE FROM visitas WHERE dia < ?", diaLimite(DIAS_HISTORIAL + 5));
+      this.sql.exec("DELETE FROM paises WHERE dia < ?", diaLimite(DIAS_HISTORIAL + 5));
     }
     return true;
   }
@@ -48,7 +62,11 @@ export class Contador extends DurableObject {
     for (const f of this.sql.exec("SELECT dia, ruta, n FROM visitas WHERE dia >= ? ORDER BY dia, ruta", desde)) {
       (dias[f.dia] ||= {})[f.ruta] = f.n;
     }
-    return { generado: new Date().toISOString(), dias };
+    const paises = {};
+    for (const f of this.sql.exec("SELECT dia, pais, ruta, n FROM paises WHERE dia >= ? ORDER BY dia, pais, ruta", desde)) {
+      ((paises[f.dia] ||= {})[f.pais] ||= {})[f.ruta] = f.n;
+    }
+    return { generado: new Date().toISOString(), dias, paises };
   }
 }
 
@@ -88,7 +106,8 @@ export default {
         ruta = null;
       }
       if (ruta && (await esPaginaReal(env, request, ruta))) {
-        ctx.waitUntil(stub().sumar(diaUTC(), ruta));
+        const pais = /^[A-Z][A-Z0-9]$/.test(request.cf?.country || "") ? request.cf.country : "XX";
+        ctx.waitUntil(stub().sumar(diaUTC(), ruta, pais));
       }
       return SIN_CONTENIDO();
     }
