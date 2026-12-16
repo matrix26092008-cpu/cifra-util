@@ -59,3 +59,12 @@ class TestTextosEnSerie(unittest.TestCase):
             s = r.textos_en_serie(Path(d))
             self.assertGreater(s["serie-0"], r.MAX_FRASES_EN_SERIE)
             self.assertEqual(s["propio"], 0.0)
+
+
+class TestTopeCreciente(unittest.TestCase):
+    def test_crece_cada_dia_con_techo(self):
+        import robot_aprobador as r
+        cfg = {"auto_max_dia": 500, "auto_crecimiento": 1.25, "auto_techo_dia": 5000}
+        self.assertEqual(r.tope_de_hoy(cfg, {}, "2026-12-17"), 500)
+        self.assertEqual(r.tope_de_hoy(cfg, {"2026-12-16": 800}, "2026-12-17"), 1000)
+        self.assertEqual(r.tope_de_hoy(cfg, {"2026-12-16": 4800, "2026-12-17": 10}, "2026-12-17"), 5000)

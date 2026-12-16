@@ -158,19 +158,31 @@ def textos_en_serie(dir_redaccion: Path | None = None) -> dict[str, float]:
     return {s: (sum(1 for f in fs if cuenta[f] >= 4) / len(fs) if fs else 0.0) for s, fs in frases.items()}
 
 
+def tope_de_hoy(cfg: dict, por_dia: dict[str, int], hoy: str) -> int:
+    """Tope que CRECE cada día (decisión del titular, 16/12/2026: «cada día más que el anterior»): el mayor de
+    «auto_max_dia» y lo aprobado el mejor día anterior × «auto_crecimiento» (1.25 = +25 %), sin pasar de «auto_techo_dia»."""
+    base = int(cfg.get("auto_max_dia", 500))
+    crec = float(cfg.get("auto_crecimiento", 1.25))
+    techo = int(cfg.get("auto_techo_dia", 5000))
+    anterior = max([n for d, n in por_dia.items() if d < hoy] or [0])
+    return min(techo, max(base, int(anterior * crec)))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--simular", action="store_true", help="revisa y escribe el informe, pero no aprueba nada")
     a = ap.parse_args()
     esp = Espacio(None)
     cfg = leer_json(FAB / "config.json", {})
-    tope = int(cfg.get("auto_max_dia", 500))
     hoy = dt.date.today().isoformat()
-    ya_hoy = 0
     aprob = leer_json(esp.aprobaciones_p, {}) if esp.aprobaciones_p.exists() else {}
+    por_dia = {}
     for d in (aprob.get("decisiones") or []):
-        if str(d.get("comentario", "")).startswith("Robot aprobador") and str(d.get("fecha", "")).startswith(hoy):
-            ya_hoy += 1
+        if str(d.get("comentario", "")).startswith("Robot aprobador") and d.get("decision") == "aprobar":
+            dia = str(d.get("fecha", ""))[:10]
+            por_dia[dia] = por_dia.get(dia, 0) + 1
+    ya_hoy = por_dia.get(hoy, 0)
+    tope = tope_de_hoy(cfg, por_dia, hoy)
     publicadas = {}
     pub_csv = RAIZ / "data" / "publicadas.csv"
     if pub_csv.exists():
