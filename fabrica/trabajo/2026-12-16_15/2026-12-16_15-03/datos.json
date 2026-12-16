@@ -1,0 +1,252 @@
+{
+ "calculadora": {
+  "id": "ritmo_carrera",
+  "descripcion": "Ritmo, velocidad y tiempo de una carrera, y predicción del tiempo en otra distancia con la fórmula de Riegel (T2 = T1·(D2/D1)^1,06).",
+  "fuente": "Publicación científica (no organismo oficial): Riegel PS (1981), Athletic records and human endurance, American Scientist 69(3):285-290; exponente 1,06 según Blythe DAJ y Király FJ (2016), PLoS ONE 11(6):e0157257",
+  "url_fuente": "https://doi.org/10.1371/journal.pone.0157257",
+  "referencias": [
+   "Riegel PS (1981). Athletic records and human endurance. American Scientist 69(3):285-290. PMID 7235349, https://pubmed.ncbi.nlm.nih.gov/7235349 (cita comprobada en PubMed/NCBI E-utilities el 16/12/2026: Am Sci, vol. 69, n.º 3, pp. 285-290, mayo-junio de 1981). Esta publicación no tiene DOI en Crossref ni en OpenAlex; el artículo de JSTOR no se puede abrir de forma automática",
+   "Blythe DAJ, Király FJ (2016). Prediction and Quantification of Individual Athletic Performance of Runners. PLoS ONE 11(6):e0157257. https://doi.org/10.1371/journal.pone.0157257 (DOI comprobado en Europe PMC el 16/12/2026; en su texto completo abierto se lee que la fórmula de Riegel fija el exponente en 1,06 (log t = 1,06·log s + c) y que Riegel estimó 1,06 con récords de corredores veteranos y 1,08 con los de élite)"
+  ],
+  "tipo_fuente": "publicacion_cientifica",
+  "formula": "Ritmo = tiempo / distancia; velocidad = distancia / tiempo; Riegel: T2 = T1 · (D2 / D1)^1,06",
+  "verificado_el": "2026-12-16",
+  "modulo": "ritmo_carrera",
+  "avisos_obligatorios": [
+   "Es una estimación"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "distancia_km": 10,
+     "horas": 0,
+     "minutos": 50,
+     "segundos": 0,
+     "distancia_objetivo_km": 21.0975
+    },
+    "esperado": 110.3202,
+    "esperado_detalle": {
+     "tiempo_s": 3000,
+     "ritmo_s_km": 300.0,
+     "velocidad_kmh": 12.0,
+     "pred_tiempo_s": 6619.2092,
+     "pred_ritmo_s_km": 313.7438,
+     "pred_velocidad_kmh": 11.4743
+    },
+    "origen": "10 km en 50:00 = 3.000 s → ritmo 300 s/km (5:00 min/km), 12 km/h a mano. Predicción calculada con logaritmos: 3.000·exp(1,06·(ln 21,0975 − ln 10)) = 6.619,2 s"
+   },
+   {
+    "entrada": {
+     "distancia_km": 5,
+     "horas": 0,
+     "minutos": 25,
+     "segundos": 0,
+     "distancia_objetivo_km": 10
+    },
+    "esperado": 52.1233,
+    "esperado_detalle": {
+     "tiempo_s": 1500,
+     "ritmo_s_km": 300.0,
+     "velocidad_kmh": 12.0,
+     "pred_tiempo_s": 3127.3973,
+     "pred_ritmo_s_km": 312.7397,
+     "pred_velocidad_kmh": 11.5112
+    },
+    "origen": "5 km en 25:00 = 1.500 s → 300 s/km, 12 km/h a mano. Duplicar la distancia multiplica el tiempo por 2^1,06 = 2,0849: 1.500·2,0849 ≈ 3.127,4 s (logaritmos: exp(1,06·ln 2))"
+   },
+   {
+    "entrada": {
+     "distancia_km": 42.195,
+     "horas": 3,
+     "minutos": 30,
+     "segundos": 0,
+     "distancia_objetivo_km": 42.195
+    },
+    "esperado": 210.0,
+    "esperado_detalle": {
+     "tiempo_s": 12600,
+     "ritmo_s_km": 298.6136,
+     "velocidad_kmh": 12.0557,
+     "pred_tiempo_s": 12600.0,
+     "pred_ritmo_s_km": 298.6136,
+     "pred_velocidad_kmh": 12.0557
+    },
+    "origen": "Caso límite: misma distancia que la corrida, el tiempo previsto es igual al real (D2/D1 = 1): 12.600 s = 210 min"
+   },
+   {
+    "entrada": {
+     "distancia_km": 1,
+     "horas": 0,
+     "minutos": 4,
+     "segundos": 0,
+     "distancia_objetivo_km": 5
+    },
+    "esperado": 22.0277,
+    "esperado_detalle": {
+     "tiempo_s": 240,
+     "ritmo_s_km": 240.0,
+     "velocidad_kmh": 15.0,
+     "pred_tiempo_s": 1321.6591,
+     "pred_ritmo_s_km": 264.3318,
+     "pred_velocidad_kmh": 13.6192
+    },
+    "origen": "1 km en 4:00 = 240 s → ritmo 240 s/km (4:00 min/km), 15 km/h a mano. Predicción con logaritmos: 240·exp(1,06·ln 5) = 1.321,7 s"
+   },
+   {
+    "entrada": {
+     "distancia_km": 21.0975,
+     "horas": 1,
+     "minutos": 45,
+     "segundos": 0,
+     "distancia_objetivo_km": 42.195
+    },
+    "esperado": 218.9178,
+    "esperado_detalle": {
+     "tiempo_s": 6300,
+     "ritmo_s_km": 298.6136,
+     "velocidad_kmh": 12.0557,
+     "pred_tiempo_s": 13135.0686,
+     "pred_ritmo_s_km": 311.2944,
+     "pred_velocidad_kmh": 11.5646
+    },
+    "origen": "Media maratón en 1:45:00 = 6.300 s; el maratón es exactamente el doble (42,195 = 2·21,0975): 6.300·2^1,06 = 13.135,1 s (logaritmos)"
+   },
+   {
+    "entrada": {
+     "distancia_km": 8,
+     "horas": 0,
+     "minutos": 41,
+     "segundos": 20,
+     "distancia_objetivo_km": 5
+    },
+    "esperado": 25.115,
+    "esperado_detalle": {
+     "tiempo_s": 2480,
+     "ritmo_s_km": 310.0,
+     "velocidad_kmh": 11.6129,
+     "pred_tiempo_s": 1506.9002,
+     "pred_ritmo_s_km": 301.38,
+     "pred_velocidad_kmh": 11.9451
+    },
+    "origen": "Con segundos: 8 km en 41:20 = 2.480 s → 310 s/km a mano. Distancia nueva más corta: 2.480·exp(1,06·ln(5/8)) = 1.506,9 s (logaritmos)"
+   }
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  1.0,
+  1.06,
+  1.08,
+  3.0,
+  4.0,
+  5.0,
+  6.0,
+  8.0,
+  10.0,
+  11.0,
+  11.4743,
+  11.474331330130036,
+  11.511169431903173,
+  11.5112,
+  11.5646,
+  11.564614147122722,
+  11.6129,
+  11.612903225806452,
+  11.945050932895546,
+  11.9451,
+  12.0,
+  12.0557,
+  12.055714285714286,
+  13.6192,
+  13.619245822027201,
+  15.0,
+  16.0,
+  20.0,
+  21.0975,
+  22.027651451506404,
+  22.0277,
+  25.0,
+  25.115,
+  25.11500383592574,
+  30.0,
+  41.0,
+  42.195,
+  45.0,
+  50.0,
+  52.12328804205607,
+  52.1233,
+  69.0,
+  110.32015405342617,
+  110.3202,
+  210.0,
+  218.9178,
+  218.9178097766355,
+  240.0,
+  262.7435688736092,
+  264.3318,
+  264.33181741807687,
+  273.90117443193867,
+  275.5568691592519,
+  285.0,
+  285.5325961994676,
+  286.4492926531184,
+  287.7792357975793,
+  288.18083902005895,
+  290.0,
+  298.6135798080341,
+  298.6136,
+  300.0,
+  300.4186576088785,
+  301.38,
+  301.3800460311089,
+  310.0,
+  311.2944,
+  311.29443267207324,
+  312.7397,
+  312.7397282523364,
+  313.7437726368323,
+  313.7438,
+  314.1783789881521,
+  327.06714065101926,
+  328.5716996822245,
+  340.95629562489484,
+  342.5247469000906,
+  1313.7178443680461,
+  1321.6590870903842,
+  1321.6591,
+  1369.5058721596934,
+  1438.8961789878965,
+  1500.0,
+  1506.9002,
+  1506.9002301555445,
+  1981.0,
+  2016.0,
+  2026.0,
+  2480.0,
+  2739.0117443193867,
+  2755.568691592519,
+  2855.325961994676,
+  3000.0,
+  3127.397282523364,
+  3127.3973,
+  3141.783789881521,
+  6043.363951749166,
+  6079.895251225694,
+  6300.0,
+  6619.2092,
+  6619.20924320557,
+  6900.298999884879,
+  6932.041434045731,
+  12600.0,
+  12676.165257806628,
+  13135.06858659813,
+  13135.0686,
+  13800.597999769758,
+  14386.650893892438,
+  14452.831695449322,
+  7235349.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-16"
+}

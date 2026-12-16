@@ -28,4 +28,5 @@ Claude), la siguiente tanda es de ese grupo: variantes por país/idioma, por com
 - [ ] interés de una tarjeta revolving (BdE)
 - [ ] coste real de un préstamo con comisiones (TAE, BdE)
 - [ ] crecimiento de un fondo indexado con inflación (CNMV)
+- [ ] rentabilidad_bruta_alquiler (solo bruta: alquiler anual / precio, definición del Banco de España, Documentos Ocasionales 2432)
 - [ ] cuánto cuesta un hijo (solo con estudio oficial verificable)

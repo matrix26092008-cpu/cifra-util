@@ -12,6 +12,7 @@
   "www.cnmv.es",
   "www.consumerfinance.gov",
   "www.finanzasparatodos.es",
+  "www.idae.es",
   "www.ine.es",
   "www.investor.gov",
   "www.mesquestionsdargent.fr",
@@ -3393,6 +3394,390 @@
       "tae": 7.93
      },
      "origen": "Pagos trimestrales con 160 € de comisión: TAE por Newton en Decimal de 50 dígitos con comprobación del VAN = 7.840 €"
+    }
+   ]
+  },
+  {
+   "id": "consumo_electrico",
+   "descripcion": "kWh y coste de un aparato eléctrico: potencia × horas de uso, por el precio del kWh que escribe el usuario.",
+   "fuente": "IDAE (Instituto para la Diversificación y Ahorro de la Energía, organismo oficial), Guía Práctica de la Energía. Consumo eficiente y responsable (ejemplo de cálculo de la bombilla: W × horas × días = Wh; el recibo factura por kWh; coste = kWh × €/kWh)",
+   "url_fuente": "https://www.idae.es/sites/default/files/documentos/publicaciones_idae/documentos_11046_Guia_Practica_Energia_3_Ed.rev_y_actualizada_A2011_01c2c901.pdf",
+   "referencias": [
+    "IDAE. Guía Práctica de la Energía. Consumo eficiente y responsable (3.ª edición revisada y actualizada, 2011). PDF abierto y leído el 16/12/2026: el apartado de iluminación calcula «100 W x 5 horas/día x 365 días = 182.500 Wh», explica que «en el recibo eléctrico nos facturan por kilovatios hora (kWh)» y multiplica los Wh por el precio supuesto de 0,14 euros/kWh (25,6 euros; 5,11 euros con 20 W; 112 y 22,4 euros en 8.000 horas)"
+   ],
+   "tipo_fuente": "oficial",
+   "formula": "kWh = potencia (W) × horas de uso / 1.000; coste = kWh × precio del kWh",
+   "verificado_el": "2026-12-16",
+   "modulo": "consumo_electrico",
+   "avisos_obligatorios": [
+    "Referencia orientativa"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "potencia_w": 100,
+      "horas_dia": 5,
+      "dias": 365,
+      "precio_kwh": 0.14
+     },
+     "esperado": 182.5,
+     "esperado_detalle": {
+      "kwh": 182.5,
+      "coste": 25.55,
+      "kwh_dia": 0.5,
+      "coste_dia": 0.07,
+      "coste_hora": 0.014
+     },
+     "origen": "Ejemplo del IDAE (Guía Práctica de la Energía): bombilla de 100 W × 5 h/día × 365 días = 182.500 Wh = 182,5 kWh; × 0,14 €/kWh = 25,55 € (el IDAE redondea a 25,6 €)"
+    },
+    {
+     "entrada": {
+      "potencia_w": 20,
+      "horas_dia": 5,
+      "dias": 365,
+      "precio_kwh": 0.14
+     },
+     "esperado": 36.5,
+     "esperado_detalle": {
+      "kwh": 36.5,
+      "coste": 5.11,
+      "kwh_dia": 0.1,
+      "coste_dia": 0.014,
+      "coste_hora": 0.0028
+     },
+     "origen": "Ejemplo del IDAE: lámpara de bajo consumo de 20 W × 5 h/día × 365 días = 36.500 Wh = 36,5 kWh; × 0,14 €/kWh = 5,11 € (IDAE: 5,11 €)"
+    },
+    {
+     "entrada": {
+      "potencia_w": 100,
+      "horas_dia": 8,
+      "dias": 1000,
+      "precio_kwh": 0.14
+     },
+     "esperado": 800.0,
+     "esperado_detalle": {
+      "kwh": 800.0,
+      "coste": 112.0,
+      "kwh_dia": 0.8,
+      "coste_dia": 0.112,
+      "coste_hora": 0.014
+     },
+     "origen": "Ejemplo del IDAE: 100 W durante 8.000 h de vida útil (8 h/día × 1.000 días) = 800 kWh; × 0,14 €/kWh = 112 € (IDAE: 112 €)"
+    },
+    {
+     "entrada": {
+      "potencia_w": 20,
+      "horas_dia": 8,
+      "dias": 1000,
+      "precio_kwh": 0.14
+     },
+     "esperado": 160.0,
+     "esperado_detalle": {
+      "kwh": 160.0,
+      "coste": 22.4,
+      "kwh_dia": 0.16,
+      "coste_dia": 0.0224,
+      "coste_hora": 0.0028
+     },
+     "origen": "Ejemplo del IDAE: 20 W durante 8.000 h = 160 kWh; × 0,14 €/kWh = 22,4 € (IDAE: 22,4 €)"
+    },
+    {
+     "entrada": {
+      "potencia_w": 2000,
+      "horas_dia": 0.5,
+      "dias": 1,
+      "precio_kwh": 0.2
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {
+      "kwh": 1.0,
+      "coste": 0.2,
+      "kwh_dia": 1.0,
+      "coste_dia": 0.2,
+      "coste_hora": 0.4
+     },
+     "origen": "Aritmética a mano: 2.000 W = 2 kW durante media hora = 1 kWh; × 0,20 €/kWh = 0,20 €"
+    },
+    {
+     "entrada": {
+      "potencia_w": 750,
+      "horas_dia": 0,
+      "dias": 30,
+      "precio_kwh": 0.14
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "kwh": 0.0,
+      "coste": 0.0,
+      "kwh_dia": 0.0,
+      "coste_dia": 0.0,
+      "coste_hora": 0.105
+     },
+     "origen": "Caso límite: 0 horas de uso → 0 kWh y 0 €"
+    },
+    {
+     "entrada": {
+      "potencia_w": 1500,
+      "horas_dia": 3,
+      "dias": 10,
+      "precio_kwh": 0
+     },
+     "esperado": 45.0,
+     "esperado_detalle": {
+      "kwh": 45.0,
+      "coste": 0.0,
+      "kwh_dia": 4.5,
+      "coste_dia": 0.0,
+      "coste_hora": 0.0
+     },
+     "origen": "Caso límite: precio del kWh = 0 → 1,5 kW × 3 h × 10 días = 45 kWh y coste 0 €"
+    }
+   ]
+  },
+  {
+   "id": "coste_combustible_viaje",
+   "descripcion": "Litros y coste de combustible de un viaje a partir de la distancia, el consumo en l/100 km y el precio por litro del usuario; opcionalmente por persona.",
+   "fuente": "Real Decreto 837/2002, de 2 de agosto, por el que se regula la información relativa al consumo de combustible y a las emisiones de CO2 de los turismos nuevos (BOE núm. 185, de 3-8-2002): el consumo oficial se expresa en litros por cada 100 kilómetros (l/100 km)",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-15766",
+   "referencias": [
+    "BOE-A-2002-15766, Real Decreto 837/2002 (ficha comprobada en boe.es el 16/12/2026; texto leído en la copia en PDF que publica el IDAE en coches.idae.es/pdf/Real_Decreto_837-2002.pdf: «El valor del consumo oficial de carburante deberá expresarse en litros por cada 100 kilómetros (l/100 km)»). Con esa definición, litros = km × consumo / 100; el coste y el reparto por persona son productos y divisiones directas"
+   ],
+   "tipo_fuente": "oficial",
+   "formula": "litros = distancia (km) × consumo (l/100 km) / 100; coste = litros × precio por litro; por persona = coste / personas",
+   "verificado_el": "2026-12-16",
+   "modulo": "coste_combustible_viaje",
+   "avisos_obligatorios": [
+    "Referencia orientativa"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "distancia_km": 100,
+      "consumo_l100": 6,
+      "precio_litro": 1.5,
+      "personas": 1
+     },
+     "esperado": 9.0,
+     "esperado_detalle": {
+      "litros": 6.0,
+      "coste": 9.0,
+      "coste_persona": 9.0,
+      "coste_km": 0.09
+     },
+     "origen": "Aritmética a mano: 6 l/100 km en 100 km = 6 l; 6 l × 1,50 €/l = 9,00 €; 0,09 €/km"
+    },
+    {
+     "entrada": {
+      "distancia_km": 450,
+      "consumo_l100": 5.5,
+      "precio_litro": 1.6,
+      "personas": 1
+     },
+     "esperado": 39.6,
+     "esperado_detalle": {
+      "litros": 24.75,
+      "coste": 39.6,
+      "coste_persona": 39.6,
+      "coste_km": 0.088
+     },
+     "origen": "Aritmética a mano: 450/100 × 5,5 = 24,75 l; 24,75 × 1,60 = 39,60 €"
+    },
+    {
+     "entrada": {
+      "distancia_km": 600,
+      "consumo_l100": 7.2,
+      "precio_litro": 1.55,
+      "personas": 4
+     },
+     "esperado": 66.96,
+     "esperado_detalle": {
+      "litros": 43.2,
+      "coste": 66.96,
+      "coste_persona": 16.74,
+      "coste_km": 0.1116
+     },
+     "origen": "Aritmética a mano: 6 × 7,2 = 43,2 l; × 1,55 = 66,96 €; entre 4 personas = 16,74 €"
+    },
+    {
+     "entrada": {
+      "distancia_km": 1000,
+      "consumo_l100": 4.5,
+      "precio_litro": 1.4,
+      "personas": 3
+     },
+     "esperado": 63.0,
+     "esperado_detalle": {
+      "litros": 45.0,
+      "coste": 63.0,
+      "coste_persona": 21.0,
+      "coste_km": 0.063
+     },
+     "origen": "Aritmética a mano: 10 × 4,5 = 45 l; × 1,40 = 63,00 €; entre 3 personas = 21,00 €"
+    },
+    {
+     "entrada": {
+      "distancia_km": 0.1,
+      "consumo_l100": 8,
+      "precio_litro": 1.5,
+      "personas": 1
+     },
+     "esperado": 0.012,
+     "esperado_detalle": {
+      "litros": 0.008,
+      "coste": 0.012,
+      "coste_persona": 0.012,
+      "coste_km": 0.12
+     },
+     "origen": "Caso límite, distancia mínima: 0,1 km × 8 l/100 km = 0,008 l; × 1,50 = 0,012 €"
+    },
+    {
+     "entrada": {
+      "distancia_km": 250,
+      "consumo_l100": 6.4,
+      "precio_litro": 0,
+      "personas": 2
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "litros": 16.0,
+      "coste": 0.0,
+      "coste_persona": 0.0,
+      "coste_km": 0.0
+     },
+     "origen": "Caso límite, precio 0: 250/100 × 6,4 = 16 l; coste 0 €"
+    }
+   ]
+  },
+  {
+   "id": "ritmo_carrera",
+   "descripcion": "Ritmo, velocidad y tiempo de una carrera, y predicción del tiempo en otra distancia con la fórmula de Riegel (T2 = T1·(D2/D1)^1,06).",
+   "fuente": "Publicación científica (no organismo oficial): Riegel PS (1981), Athletic records and human endurance, American Scientist 69(3):285-290; exponente 1,06 según Blythe DAJ y Király FJ (2016), PLoS ONE 11(6):e0157257",
+   "url_fuente": "https://doi.org/10.1371/journal.pone.0157257",
+   "referencias": [
+    "Riegel PS (1981). Athletic records and human endurance. American Scientist 69(3):285-290. PMID 7235349, https://pubmed.ncbi.nlm.nih.gov/7235349 (cita comprobada en PubMed/NCBI E-utilities el 16/12/2026: Am Sci, vol. 69, n.º 3, pp. 285-290, mayo-junio de 1981). Esta publicación no tiene DOI en Crossref ni en OpenAlex; el artículo de JSTOR no se puede abrir de forma automática",
+    "Blythe DAJ, Király FJ (2016). Prediction and Quantification of Individual Athletic Performance of Runners. PLoS ONE 11(6):e0157257. https://doi.org/10.1371/journal.pone.0157257 (DOI comprobado en Europe PMC el 16/12/2026; en su texto completo abierto se lee que la fórmula de Riegel fija el exponente en 1,06 (log t = 1,06·log s + c) y que Riegel estimó 1,06 con récords de corredores veteranos y 1,08 con los de élite)"
+   ],
+   "tipo_fuente": "publicacion_cientifica",
+   "formula": "Ritmo = tiempo / distancia; velocidad = distancia / tiempo; Riegel: T2 = T1 · (D2 / D1)^1,06",
+   "verificado_el": "2026-12-16",
+   "modulo": "ritmo_carrera",
+   "avisos_obligatorios": [
+    "Es una estimación"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "distancia_km": 10,
+      "horas": 0,
+      "minutos": 50,
+      "segundos": 0,
+      "distancia_objetivo_km": 21.0975
+     },
+     "esperado": 110.3202,
+     "esperado_detalle": {
+      "tiempo_s": 3000,
+      "ritmo_s_km": 300.0,
+      "velocidad_kmh": 12.0,
+      "pred_tiempo_s": 6619.2092,
+      "pred_ritmo_s_km": 313.7438,
+      "pred_velocidad_kmh": 11.4743
+     },
+     "origen": "10 km en 50:00 = 3.000 s → ritmo 300 s/km (5:00 min/km), 12 km/h a mano. Predicción calculada con logaritmos: 3.000·exp(1,06·(ln 21,0975 − ln 10)) = 6.619,2 s"
+    },
+    {
+     "entrada": {
+      "distancia_km": 5,
+      "horas": 0,
+      "minutos": 25,
+      "segundos": 0,
+      "distancia_objetivo_km": 10
+     },
+     "esperado": 52.1233,
+     "esperado_detalle": {
+      "tiempo_s": 1500,
+      "ritmo_s_km": 300.0,
+      "velocidad_kmh": 12.0,
+      "pred_tiempo_s": 3127.3973,
+      "pred_ritmo_s_km": 312.7397,
+      "pred_velocidad_kmh": 11.5112
+     },
+     "origen": "5 km en 25:00 = 1.500 s → 300 s/km, 12 km/h a mano. Duplicar la distancia multiplica el tiempo por 2^1,06 = 2,0849: 1.500·2,0849 ≈ 3.127,4 s (logaritmos: exp(1,06·ln 2))"
+    },
+    {
+     "entrada": {
+      "distancia_km": 42.195,
+      "horas": 3,
+      "minutos": 30,
+      "segundos": 0,
+      "distancia_objetivo_km": 42.195
+     },
+     "esperado": 210.0,
+     "esperado_detalle": {
+      "tiempo_s": 12600,
+      "ritmo_s_km": 298.6136,
+      "velocidad_kmh": 12.0557,
+      "pred_tiempo_s": 12600.0,
+      "pred_ritmo_s_km": 298.6136,
+      "pred_velocidad_kmh": 12.0557
+     },
+     "origen": "Caso límite: misma distancia que la corrida, el tiempo previsto es igual al real (D2/D1 = 1): 12.600 s = 210 min"
+    },
+    {
+     "entrada": {
+      "distancia_km": 1,
+      "horas": 0,
+      "minutos": 4,
+      "segundos": 0,
+      "distancia_objetivo_km": 5
+     },
+     "esperado": 22.0277,
+     "esperado_detalle": {
+      "tiempo_s": 240,
+      "ritmo_s_km": 240.0,
+      "velocidad_kmh": 15.0,
+      "pred_tiempo_s": 1321.6591,
+      "pred_ritmo_s_km": 264.3318,
+      "pred_velocidad_kmh": 13.6192
+     },
+     "origen": "1 km en 4:00 = 240 s → ritmo 240 s/km (4:00 min/km), 15 km/h a mano. Predicción con logaritmos: 240·exp(1,06·ln 5) = 1.321,7 s"
+    },
+    {
+     "entrada": {
+      "distancia_km": 21.0975,
+      "horas": 1,
+      "minutos": 45,
+      "segundos": 0,
+      "distancia_objetivo_km": 42.195
+     },
+     "esperado": 218.9178,
+     "esperado_detalle": {
+      "tiempo_s": 6300,
+      "ritmo_s_km": 298.6136,
+      "velocidad_kmh": 12.0557,
+      "pred_tiempo_s": 13135.0686,
+      "pred_ritmo_s_km": 311.2944,
+      "pred_velocidad_kmh": 11.5646
+     },
+     "origen": "Media maratón en 1:45:00 = 6.300 s; el maratón es exactamente el doble (42,195 = 2·21,0975): 6.300·2^1,06 = 13.135,1 s (logaritmos)"
+    },
+    {
+     "entrada": {
+      "distancia_km": 8,
+      "horas": 0,
+      "minutos": 41,
+      "segundos": 20,
+      "distancia_objetivo_km": 5
+     },
+     "esperado": 25.115,
+     "esperado_detalle": {
+      "tiempo_s": 2480,
+      "ritmo_s_km": 310.0,
+      "velocidad_kmh": 11.6129,
+      "pred_tiempo_s": 1506.9002,
+      "pred_ritmo_s_km": 301.38,
+      "pred_velocidad_kmh": 11.9451
+     },
+     "origen": "Con segundos: 8 km en 41:20 = 2.480 s → 310 s/km a mano. Distancia nueva más corta: 2.480·exp(1,06·ln(5/8)) = 1.506,9 s (logaritmos)"
     }
    ]
   }

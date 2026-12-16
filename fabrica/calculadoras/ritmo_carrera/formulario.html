@@ -1,0 +1,54 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <div class="cx-campo"><label for="c-distancia_km">{{T_distancia}}</label>
+          <div class="cx-entrada"><input id="c-distancia_km" type="number" inputmode="decimal"><span class="cx-uni">km</span></div>
+          <input class="cx-rango" id="s-distancia_km" type="range" aria-label="{{T_distancia}}"></div>
+        <div class="cx-fila2">
+          <div class="cx-campo"><label for="c-horas">{{T_horas}}</label>
+            <div class="cx-entrada"><input id="c-horas" type="number" inputmode="numeric"><span class="cx-uni">h</span></div></div>
+          <div class="cx-campo"><label for="c-minutos">{{T_minutos}}</label>
+            <div class="cx-entrada"><input id="c-minutos" type="number" inputmode="numeric"><span class="cx-uni">min</span></div></div>
+        </div>
+        <div class="cx-campo"><label for="c-segundos">{{T_segundos}}</label>
+          <div class="cx-entrada"><input id="c-segundos" type="number" inputmode="decimal"><span class="cx-uni">s</span></div>
+          <input class="cx-rango" id="s-segundos" type="range" aria-label="{{T_segundos}}"></div>
+        <p class="cx-sub">{{T_sub_pred}}</p>
+        <fieldset class="cx-modo" id="b-preset"><legend>{{T_preset}}</legend>
+          <div class="cx-seg">
+            <label><input type="radio" name="preset" value="5"><span>5 km</span></label>
+            <label><input type="radio" name="preset" value="10"><span>10 km</span></label>
+            <label><input type="radio" name="preset" value="21.0975"><span>{{T_media}}</span></label>
+            <label><input type="radio" name="preset" value="42.195"><span>{{T_maraton}}</span></label>
+          </div>
+        </fieldset>
+        <div class="cx-campo"><label for="c-distancia_objetivo_km">{{T_objetivo}}</label>
+          <div class="cx-entrada"><input id="c-distancia_objetivo_km" type="number" inputmode="decimal"><span class="cx-uni">km</span></div>
+          <input class="cx-rango" id="s-distancia_objetivo_km" type="range" aria-label="{{T_objetivo}}"></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res_ritmo}}</p>
+        <div class="cx-cifra num" id="r-ritmo">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_velocidad}}</span><b id="r-vel">—</b></li>
+          <li><span>{{T_res_tiempo}}</span><b id="r-tiempo">—</b></li>
+          <li><span id="r-etq-pred">{{T_res_pred}}</span><b id="r-pred">—</b></li>
+          <li><span>{{T_res_pred_ritmo}}</span><b id="r-pred-ritmo">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-dist"></div>
+        </div>
+        <details class="cx-tabla"><summary>{{T_tabla_resumen}}</summary><div class="tabla-scroll"><table><thead><tr><th>{{T_th_dist}}</th><th class="n">{{T_th_tiempo}}</th><th class="n">{{T_th_ritmo}}</th></tr></thead><tbody id="r-tabla"></tbody></table></div></details>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

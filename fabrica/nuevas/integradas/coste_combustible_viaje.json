@@ -1,0 +1,139 @@
+{
+ "formula": {
+  "id": "coste_combustible_viaje",
+  "descripcion": "Litros y coste de combustible de un viaje a partir de la distancia, el consumo en l/100 km y el precio por litro del usuario; opcionalmente por persona.",
+  "fuente": "Real Decreto 837/2002, de 2 de agosto, por el que se regula la información relativa al consumo de combustible y a las emisiones de CO2 de los turismos nuevos (BOE núm. 185, de 3-8-2002): el consumo oficial se expresa en litros por cada 100 kilómetros (l/100 km)",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-15766",
+  "referencias": [
+   "BOE-A-2002-15766, Real Decreto 837/2002 (ficha comprobada en boe.es el 16/12/2026; texto leído en la copia en PDF que publica el IDAE en coches.idae.es/pdf/Real_Decreto_837-2002.pdf: «El valor del consumo oficial de carburante deberá expresarse en litros por cada 100 kilómetros (l/100 km)»). Con esa definición, litros = km × consumo / 100; el coste y el reparto por persona son productos y divisiones directas"
+  ],
+  "tipo_fuente": "oficial",
+  "formula": "litros = distancia (km) × consumo (l/100 km) / 100; coste = litros × precio por litro; por persona = coste / personas",
+  "verificado_el": "2026-12-16",
+  "modulo": "coste_combustible_viaje",
+  "avisos_obligatorios": [
+   "Referencia orientativa"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "distancia_km": 100,
+     "consumo_l100": 6,
+     "precio_litro": 1.5,
+     "personas": 1
+    },
+    "esperado": 9.0,
+    "esperado_detalle": {
+     "litros": 6.0,
+     "coste": 9.0,
+     "coste_persona": 9.0,
+     "coste_km": 0.09
+    },
+    "origen": "Aritmética a mano: 6 l/100 km en 100 km = 6 l; 6 l × 1,50 €/l = 9,00 €; 0,09 €/km"
+   },
+   {
+    "entrada": {
+     "distancia_km": 450,
+     "consumo_l100": 5.5,
+     "precio_litro": 1.6,
+     "personas": 1
+    },
+    "esperado": 39.6,
+    "esperado_detalle": {
+     "litros": 24.75,
+     "coste": 39.6,
+     "coste_persona": 39.6,
+     "coste_km": 0.088
+    },
+    "origen": "Aritmética a mano: 450/100 × 5,5 = 24,75 l; 24,75 × 1,60 = 39,60 €"
+   },
+   {
+    "entrada": {
+     "distancia_km": 600,
+     "consumo_l100": 7.2,
+     "precio_litro": 1.55,
+     "personas": 4
+    },
+    "esperado": 66.96,
+    "esperado_detalle": {
+     "litros": 43.2,
+     "coste": 66.96,
+     "coste_persona": 16.74,
+     "coste_km": 0.1116
+    },
+    "origen": "Aritmética a mano: 6 × 7,2 = 43,2 l; × 1,55 = 66,96 €; entre 4 personas = 16,74 €"
+   },
+   {
+    "entrada": {
+     "distancia_km": 1000,
+     "consumo_l100": 4.5,
+     "precio_litro": 1.4,
+     "personas": 3
+    },
+    "esperado": 63.0,
+    "esperado_detalle": {
+     "litros": 45.0,
+     "coste": 63.0,
+     "coste_persona": 21.0,
+     "coste_km": 0.063
+    },
+    "origen": "Aritmética a mano: 10 × 4,5 = 45 l; × 1,40 = 63,00 €; entre 3 personas = 21,00 €"
+   },
+   {
+    "entrada": {
+     "distancia_km": 0.1,
+     "consumo_l100": 8,
+     "precio_litro": 1.5,
+     "personas": 1
+    },
+    "esperado": 0.012,
+    "esperado_detalle": {
+     "litros": 0.008,
+     "coste": 0.012,
+     "coste_persona": 0.012,
+     "coste_km": 0.12
+    },
+    "origen": "Caso límite, distancia mínima: 0,1 km × 8 l/100 km = 0,008 l; × 1,50 = 0,012 €"
+   },
+   {
+    "entrada": {
+     "distancia_km": 250,
+     "consumo_l100": 6.4,
+     "precio_litro": 0,
+     "personas": 2
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "litros": 16.0,
+     "coste": 0.0,
+     "coste_persona": 0.0,
+     "coste_km": 0.0
+    },
+    "origen": "Caso límite, precio 0: 250/100 × 6,4 = 16 l; coste 0 €"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-coste-combustible-viaje",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "coste_combustible_viaje",
+  "slug": "calculadora-coste-combustible-viaje",
+  "titulo_provisional": "Calculadora de coste de combustible de un viaje en coche",
+  "palabras_clave": [
+   "calculadora gasolina viaje",
+   "calcular coste combustible viaje",
+   "cuanto gasolina necesito para un viaje",
+   "calculadora consumo coche viaje",
+   "calcular litros viaje",
+   "calculadora gasto gasolina",
+   "coste gasolina por kilometro",
+   "calcular gasolina por persona",
+   "calculadora consumo l 100 km"
+  ],
+  "grupo": "hogar",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

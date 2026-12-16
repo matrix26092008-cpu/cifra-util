@@ -1,0 +1,221 @@
+{
+ "calculadora": {
+  "id": "consumo_electrico",
+  "descripcion": "kWh y coste de un aparato eléctrico: potencia × horas de uso, por el precio del kWh que escribe el usuario.",
+  "fuente": "IDAE (Instituto para la Diversificación y Ahorro de la Energía, organismo oficial), Guía Práctica de la Energía. Consumo eficiente y responsable (ejemplo de cálculo de la bombilla: W × horas × días = Wh; el recibo factura por kWh; coste = kWh × €/kWh)",
+  "url_fuente": "https://www.idae.es/sites/default/files/documentos/publicaciones_idae/documentos_11046_Guia_Practica_Energia_3_Ed.rev_y_actualizada_A2011_01c2c901.pdf",
+  "referencias": [
+   "IDAE. Guía Práctica de la Energía. Consumo eficiente y responsable (3.ª edición revisada y actualizada, 2011). PDF abierto y leído el 16/12/2026: el apartado de iluminación calcula «100 W x 5 horas/día x 365 días = 182.500 Wh», explica que «en el recibo eléctrico nos facturan por kilovatios hora (kWh)» y multiplica los Wh por el precio supuesto de 0,14 euros/kWh (25,6 euros; 5,11 euros con 20 W; 112 y 22,4 euros en 8.000 horas)"
+  ],
+  "tipo_fuente": "oficial",
+  "formula": "kWh = potencia (W) × horas de uso / 1.000; coste = kWh × precio del kWh",
+  "verificado_el": "2026-12-16",
+  "modulo": "consumo_electrico",
+  "avisos_obligatorios": [
+   "Referencia orientativa"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "potencia_w": 100,
+     "horas_dia": 5,
+     "dias": 365,
+     "precio_kwh": 0.14
+    },
+    "esperado": 182.5,
+    "esperado_detalle": {
+     "kwh": 182.5,
+     "coste": 25.55,
+     "kwh_dia": 0.5,
+     "coste_dia": 0.07,
+     "coste_hora": 0.014
+    },
+    "origen": "Ejemplo del IDAE (Guía Práctica de la Energía): bombilla de 100 W × 5 h/día × 365 días = 182.500 Wh = 182,5 kWh; × 0,14 €/kWh = 25,55 € (el IDAE redondea a 25,6 €)"
+   },
+   {
+    "entrada": {
+     "potencia_w": 20,
+     "horas_dia": 5,
+     "dias": 365,
+     "precio_kwh": 0.14
+    },
+    "esperado": 36.5,
+    "esperado_detalle": {
+     "kwh": 36.5,
+     "coste": 5.11,
+     "kwh_dia": 0.1,
+     "coste_dia": 0.014,
+     "coste_hora": 0.0028
+    },
+    "origen": "Ejemplo del IDAE: lámpara de bajo consumo de 20 W × 5 h/día × 365 días = 36.500 Wh = 36,5 kWh; × 0,14 €/kWh = 5,11 € (IDAE: 5,11 €)"
+   },
+   {
+    "entrada": {
+     "potencia_w": 100,
+     "horas_dia": 8,
+     "dias": 1000,
+     "precio_kwh": 0.14
+    },
+    "esperado": 800.0,
+    "esperado_detalle": {
+     "kwh": 800.0,
+     "coste": 112.0,
+     "kwh_dia": 0.8,
+     "coste_dia": 0.112,
+     "coste_hora": 0.014
+    },
+    "origen": "Ejemplo del IDAE: 100 W durante 8.000 h de vida útil (8 h/día × 1.000 días) = 800 kWh; × 0,14 €/kWh = 112 € (IDAE: 112 €)"
+   },
+   {
+    "entrada": {
+     "potencia_w": 20,
+     "horas_dia": 8,
+     "dias": 1000,
+     "precio_kwh": 0.14
+    },
+    "esperado": 160.0,
+    "esperado_detalle": {
+     "kwh": 160.0,
+     "coste": 22.4,
+     "kwh_dia": 0.16,
+     "coste_dia": 0.0224,
+     "coste_hora": 0.0028
+    },
+    "origen": "Ejemplo del IDAE: 20 W durante 8.000 h = 160 kWh; × 0,14 €/kWh = 22,4 € (IDAE: 22,4 €)"
+   },
+   {
+    "entrada": {
+     "potencia_w": 2000,
+     "horas_dia": 0.5,
+     "dias": 1,
+     "precio_kwh": 0.2
+    },
+    "esperado": 1.0,
+    "esperado_detalle": {
+     "kwh": 1.0,
+     "coste": 0.2,
+     "kwh_dia": 1.0,
+     "coste_dia": 0.2,
+     "coste_hora": 0.4
+    },
+    "origen": "Aritmética a mano: 2.000 W = 2 kW durante media hora = 1 kWh; × 0,20 €/kWh = 0,20 €"
+   },
+   {
+    "entrada": {
+     "potencia_w": 750,
+     "horas_dia": 0,
+     "dias": 30,
+     "precio_kwh": 0.14
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "kwh": 0.0,
+     "coste": 0.0,
+     "kwh_dia": 0.0,
+     "coste_dia": 0.0,
+     "coste_hora": 0.105
+    },
+    "origen": "Caso límite: 0 horas de uso → 0 kWh y 0 €"
+   },
+   {
+    "entrada": {
+     "potencia_w": 1500,
+     "horas_dia": 3,
+     "dias": 10,
+     "precio_kwh": 0
+    },
+    "esperado": 45.0,
+    "esperado_detalle": {
+     "kwh": 45.0,
+     "coste": 0.0,
+     "kwh_dia": 4.5,
+     "coste_dia": 0.0,
+     "coste_hora": 0.0
+    },
+    "origen": "Caso límite: precio del kWh = 0 → 1,5 kW × 3 h × 10 días = 45 kWh y coste 0 €"
+   }
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  0.0028,
+  0.0028000000000000004,
+  0.014,
+  0.014000000000000002,
+  0.0224,
+  0.022400000000000003,
+  0.07,
+  0.09800000000000002,
+  0.1,
+  0.105,
+  0.10500000000000001,
+  0.112,
+  0.11200000000000002,
+  0.14,
+  0.15680000000000002,
+  0.16,
+  0.2,
+  0.4,
+  0.42000000000000004,
+  0.49000000000000005,
+  0.5,
+  0.672,
+  0.7000000000000001,
+  0.7840000000000001,
+  0.8,
+  1.0,
+  1.12,
+  1.4000000000000001,
+  2.1,
+  3.0,
+  3.3600000000000003,
+  3.5,
+  4.5,
+  4.8,
+  5.0,
+  5.11,
+  5.6000000000000005,
+  6.0,
+  7.0,
+  8.0,
+  8.176,
+  10.0,
+  12.0,
+  15.0,
+  16.0,
+  20.0,
+  22.4,
+  22.400000000000002,
+  24.0,
+  25.55,
+  25.6,
+  30.0,
+  31.5,
+  36.5,
+  40.88,
+  45.0,
+  58.4,
+  73.0,
+  100.0,
+  112.0,
+  112.00000000000001,
+  135.0,
+  160.0,
+  182.5,
+  292.0,
+  365.0,
+  750.0,
+  800.0,
+  1000.0,
+  1500.0,
+  1642.5,
+  2000.0,
+  2011.0,
+  2026.0,
+  8000.0,
+  182500.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-16"
+}

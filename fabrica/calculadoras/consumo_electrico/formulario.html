@@ -1,0 +1,43 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <div class="cx-campo"><label for="c-potencia_w">{{T_potencia}}</label>
+          <div class="cx-entrada"><input id="c-potencia_w" type="number" inputmode="decimal"><span class="cx-uni">W</span></div>
+          <input class="cx-rango" id="s-potencia_w" type="range" aria-label="{{T_potencia}}">
+          <p class="cx-ayuda">{{T_ayuda_potencia}}</p></div>
+        <div class="cx-campo"><label for="c-horas_dia">{{T_horas}}</label>
+          <div class="cx-entrada"><input id="c-horas_dia" type="number" inputmode="decimal"><span class="cx-uni">{{T_uni_horas}}</span></div>
+          <input class="cx-rango" id="s-horas_dia" type="range" aria-label="{{T_horas}}"></div>
+        <div class="cx-campo"><label for="c-dias">{{T_dias}}</label>
+          <div class="cx-entrada"><input id="c-dias" type="number" inputmode="numeric"><span class="cx-uni">{{T_uni_dias}}</span></div>
+          <input class="cx-rango" id="s-dias" type="range" aria-label="{{T_dias}}"></div>
+        <div class="cx-campo"><label for="c-precio_kwh">{{T_precio}}</label>
+          <div class="cx-entrada"><input id="c-precio_kwh" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}/kWh</span></div>
+          <input class="cx-rango" id="s-precio_kwh" type="range" aria-label="{{T_precio}}">
+          <p class="cx-ayuda">{{T_ayuda_precio}}</p></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res_coste}}</p>
+        <div class="cx-cifra num" id="r-coste">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_kwh}}</span><b id="r-kwh">—</b></li>
+          <li><span>{{T_res_kwh_dia}}</span><b id="r-kwh-dia">—</b></li>
+          <li><span>{{T_res_coste_hora}}</span><b id="r-coste-hora">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-per"></div>
+        </div>
+        <details class="cx-tabla"><summary>{{T_tabla_resumen}}</summary><div class="tabla-scroll"><table><thead><tr><th>{{T_th_periodo}}</th><th class="n">kWh</th><th class="n">{{T_th_coste}}</th></tr></thead><tbody id="r-tabla"></tbody></table></div></details>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>
