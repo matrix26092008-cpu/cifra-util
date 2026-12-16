@@ -92,7 +92,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ab-hoy b{color:var(--uit)}
 .pz.deco{pointer-events:none}
 .veh{visibility:hidden;pointer-events:none}.veh .pz .lbl-cj{display:none!important}
-.veh.go{visibility:visible;animation:vGo calc(var(--vd,13s) / var(--vel)) linear both}
+.veh.go .pz.deco{pointer-events:auto;cursor:help}.veh.go{visibility:visible;animation:vGo calc(var(--vd,13s) / var(--vel)) linear both}
 @keyframes vGo{0%{transform:translate(200px,-136px);animation-timing-function:cubic-bezier(.15,.7,.3,1)}30%,64%{transform:none;animation-timing-function:cubic-bezier(.6,0,.9,.5)}96%{transform:translate(-310px,211px);opacity:1}100%{transform:translate(-310px,211px);opacity:0}}
 .veh .vcj{opacity:0}.veh.go .vcj{animation:vCj calc(.55s / var(--vel)) ease-out calc(var(--d) / var(--vel)) both}
 @keyframes vCj{0%{opacity:0;transform:translateY(-34px)}100%{opacity:1;transform:none}}
@@ -2380,7 +2380,7 @@ function pubReal(E){
   memV=vistos;if(!nuevos.length&&!primera)return;
   nuevos.sort(function(a,c){return (rsMs(a.fecha)||0)-(rsMs(c.fecha)||0)});
   nuevos.forEach(function(r){vistos.push(r.slug)});memV=vistos=vistos.slice(-300);ls.set(k,JSON.stringify(vistos));
-  var ua=E.actividad&&E.actividad.ultima_publicacion;if(ua&&vehTipo(ua.n)!=='moto')return;  /* tanda grande: reparten furgoneta/camión/tráiler, no motos */
+  var ua=E.actividad&&E.actividad.ultima_publicacion;if(ua&&aN(ua.n)>0)return;  /* con última publicación real reparte el reparto 1:1 (motos y camiones), no las motos sueltas */
   (primera?nuevos.slice(-3):nuevos).forEach(function(r){var pn=palNodo();publicar({id:pn||'pub-'+r.slug,titulo:r.titulo,categoria:r.categoria,_hide:!!pn})})}
 /* Pausar publicación */
 function copiar(txt,btn){
@@ -3753,21 +3753,39 @@ function actEmpaca(gen,n,cat,tits,idis){
     i++;if(i>=k){i=0;actTm(emite,12000/vel,gen)}else actTm(emite,5200/vel,gen)})()}
 
 
-/* ---------------- Reparto escalado: moto · furgoneta · camión rígido · tráiler según cuántas páginas salen de golpe ----------------
-   (mismos umbrales que estado_panel.vehiculo_reparto). Cada vehículo carga cajas con el color del país, lleva el rótulo con su número y se va. */
-var VEH={furgoneta:{w:30,len:74,cab:22,ch:26,bh:20,rd:10,ejes:[10,52],cajas:4,ico:'🚐',nom:'Furgoneta'},
-         camion:{w:38,len:140,cab:34,ch:34,bh:26,rd:13,ejes:[12,30,114],cajas:9,ico:'🚚',nom:'Camión'},
-         trailer:{w:44,len:250,cab:44,ch:46,bh:30,rd:15,ejes:[12,30,48,190,208,226],cajas:18,ico:'🚛',nom:'Tráiler'}};
-function vehTipo(n){n=aN(n);return n<=10?'moto':n<=100?'furgoneta':n<=500?'camion':'trailer'}
-function vehNum(n){n=aN(n);return vehTipo(n)==='trailer'?Math.min(4,Math.max(1,Math.ceil(n/1000))):1}
-var vehGen=0,vehQ=[],vehBusy=false;
-function vehDibuja(t,cfg,n,idis){
-  var g=ce('g',{'class':'veh'},$('#frente')),u0=MU-cfg.w-4,v0=-28,w=cfg.w,L=cfg.len,cabL=cfg.cab,bodL=L-cabL-(t==='trailer'?8:0),i,sh=ce('g',{},g);
+/* ---------------- Reparto 1:1: cada caja = 1 web publicada. Motos y camiones de varios tamaños se intercalan sin parar ----------------
+   Cada vehículo lleva EXACTAMENTE las cajas que dice su rótulo (cap = capacidad); la suma de todas las cargas es N (webs de la última publicación).
+   Al terminar de repartir N, el ciclo vuelve a empezar con el contador a 0. */
+var VEH={moto:{w:16,len:46,cab:16,ch:14,bh:8,rd:6,ejes:[6,38],cap:2,ico:'🏍️',nom:'Moto',vd:6.5},
+         furgoneta:{w:30,len:74,cab:22,ch:26,bh:20,rd:10,ejes:[10,52],cap:8,ico:'🚐',nom:'Furgoneta',vd:9},
+         camion:{w:38,len:140,cab:34,ch:34,bh:26,rd:13,ejes:[12,30,114],cap:24,ico:'🚚',nom:'Camión',vd:10},
+         trailer:{w:44,len:250,cab:44,ch:46,bh:30,rd:15,ejes:[12,30,48,190,208,226],cap:48,ico:'🚛',nom:'Tráiler',vd:12}};
+var REP_CICLO=['moto','furgoneta','moto','camion','moto','trailer','furgoneta','moto','camion','moto'],REP_ORD=['moto','furgoneta','camion','trailer'];
+var vehQ=[],vehBusy=false,rep=null;
+/* plan del reparto: [{t,n}] intercalando tipos; la suma de n == total (1:1) */
+function planReparto(total){
+  var q=aN(total),pl=[],i=0;
+  while(q>0){var t=REP_CICLO[i%REP_CICLO.length],c=VEH[t].cap;if(t==='moto')c=1+i%2;
+    if(q<c){for(var j=0;j<REP_ORD.length;j++){var cj=VEH[REP_ORD[j]].cap;if(cj>=q){t=REP_ORD[j];break}}c=q}
+    pl.push({t:t,n:c});q-=c;i++}
+  return pl}
+/* lista de n webs {titulo,idioma}: primero las reales (paginas); las que sobran del tope, por reparto proporcional de por_idioma */
+function websReparto(n,por,pags){
+  var l=[],used={},k;pags=Array.isArray(pags)?pags:[];
+  for(var i=0;i<pags.length&&l.length<n;i++){var x=pags[i]||{};l.push({titulo:x.titulo||x.slug||'',idioma:x.idioma||'es'});used[x.idioma||'es']=(used[x.idioma||'es']||0)+1}
+  var rest=[];Object.keys(por||{}).forEach(function(x){var r=aN(por[x])-(used[x]||0);for(var j=0;j<r;j++)rest.push(x)});
+  var ks=Object.keys(por||{}),m=0;
+  while(l.length<n){l.push({titulo:'',idioma:m<rest.length?rest[m++]:(ks[0]||'es')})}
+  return l}
+function repEtiqueta(){
+  if(!rep||!rep.n)return;
+  actRotulo('plMotos',reduce?'REPARTO · '+f0(rep.n)+(rep.n===1?' web publicada':' webs publicadas')+' (1 caja = 1 web)':'REPARTO · Repartidas: '+f0(rep.cont)+' de '+f0(rep.n)+(rep.n===1?' web':' webs'),true)}
+function vehDibuja(t,cfg,webs){
+  var n=webs.length,g=ce('g',{'class':'veh','data-tipo':t,'data-cajas':n},$('#frente')),u0=MU-cfg.w-4,v0=-28,w=cfg.w,L=cfg.len,cabL=cfg.cab,bodL=L-cabL-(t==='trailer'?8:0),i,sh=ce('g',{},g);
   var o=gg(g,'vib2'),r=cfg.rd;
   ell(o,P(u0+w/2,v0+L/2,0)[0],P(u0+w/2,v0+L/2,0)[1],L*.55,18,'shs2');
   box(o,u0+2,v0+4,r-4,w-4,L-8,6,'k');
   for(i=0;i<cfg.ejes.length;i++)ruedaU(o,u0+w+.5,v0+cfg.ejes[i]+r*.4,r);
-  /* caja de carga abierta: suelo y bordes bajos; encima, las cajas con el color del país */
   box(o,u0,v0,r,w,bodL,cfg.bh*.6,'m');
   if(t==='trailer'){box(o,u0+w/2-5,v0+bodL,r+4,10,8,4,'k')}
   var cab=v0+bodL+(t==='trailer'?8:0);
@@ -3775,26 +3793,37 @@ function vehDibuja(t,cfg,n,idis){
   planoU(o,u0+w+.1,cab+3,r+cfg.ch*.45,cabL*.55,cfg.ch*.42,'jt');
   box(o,u0+2,cab+cabL-3,r+3,w-4,4,5,'k');
   ce('ellipse',{cx:P(u0+w*.3,cab+cabL,r+8)[0],cy:P(u0+w*.3,cab+cabL,r+8)[1],rx:3,ry:2.4,'class':'faro'},o);
-  /* cajas de país: filas a lo largo de la caja, hasta 2 de ancho y 2 de alto */
-  var k=cfg.cajas,cols=Math.max(1,Math.ceil(k/(2*(t==='furgoneta'?1:2)))),lista=idis&&idis.length?idis:['es'],ci=0;
-  for(i=0;i<k;i++){
-    var fila=i%cols,lado=Math.floor(i/cols)%2,alt=Math.floor(i/(cols*2)),
-        pos=P(u0+8+lado*(w-16),v0+10+fila*((bodL-20)/Math.max(1,cols-1||1)),r+cfg.bh*.6+alt*13+4);
-    var c=nuevaPieza({id:'~v'+(++actN),categoria:'vivienda',titulo:'',estado:'en_proceso',idioma:lista[ci++%lista.length]});
-    c.classList.add('deco','empaquetada');c.removeAttribute('tabindex');c.setAttribute('aria-hidden','true');
-    var wp=ce('g',{'class':'vcj'},o);wp.style.setProperty('--d',(3.2+i*.22).toFixed(2)+'s');wp.appendChild(c);delete nodos[c.dataset.id];
-    c.style.transform='translate('+Math.round(pos[0])+'px,'+Math.round(pos[1])+'px) scale(.5)'}
-  var et=P(u0+w/2,v0+L/2,r+cfg.ch+70),eg=gg(g,'vet'),pe=pill(eg,et[0],et[1],'var(--ok)',cfg.ico+' '+f0(n)+(n===1?' página':' páginas'));pe.classList.add('veh-et');
+  /* exactamente n cajas, una por web: columnas a lo largo, 1 o 2 de ancho, 1 o 2 de alto */
+  var lados=w<20?1:2,capas=n>2?2:1,cols=Math.max(1,Math.ceil(n/(lados*capas))),esc=n<=2?.5:n<=8?.44:n<=24?.36:.3,vd=cfg.vd,sep=Math.max(1,cols-1);
+  for(i=0;i<n;i++){
+    var fila=i%cols,lado=Math.floor(i/cols)%lados,alt=Math.floor(i/(cols*lados)),x=webs[i],
+        pos=P(lados===1?u0+w/2:u0+8+lado*(w-16),v0+8+fila*((bodL-16)/sep)*(cols>1?1:0)+(cols>1?0:bodL/2-8),r+cfg.bh*.6+alt*11*esc/.4+3);
+    var c=nuevaPieza({id:'~v'+(++actN),categoria:'vivienda',titulo:x.titulo,estado:'en_proceso',idioma:x.idioma});
+    c.classList.add('deco','empaquetada');c.removeAttribute('tabindex');c.setAttribute('role','img');
+    var pn=PAIS[x.idioma]?PAIS[x.idioma][1]+' '+PAIS[x.idioma][0]:String(x.idioma||'').toUpperCase();
+    c._tip=(x.titulo?corto(x.titulo,60)+' · ':'Web publicada · ')+pn;c.setAttribute('aria-label',c._tip);
+    var wp=ce('g',{'class':'vcj'},o);wp.style.setProperty('--d',(vd*.31+i*(vd*.22/n)).toFixed(2)+'s');wp.appendChild(c);delete nodos[c.dataset.id];
+    c.style.transform='translate('+Math.round(pos[0])+'px,'+Math.round(pos[1])+'px) scale('+esc+')'}
+  var et=P(u0+w/2,v0+L/2,r+cfg.ch+70),eg=gg(g,'vet'),pe=pill(eg,et[0],et[1],'var(--ok)',cfg.ico+' '+f0(n)+(n===1?' web':' webs'));pe.classList.add('veh-et');
   return g}
 function vehSig(){
   if(vehBusy||!vehQ.length)return;var it=vehQ.shift(),cfg=VEH[it.t];vehBusy=true;
-  var g=vehDibuja(it.t,cfg,it.n,it.idis),vd=13;g.style.setProperty('--vd',vd+'s');void g.getBoundingClientRect();g.classList.add('go');
-  g.addEventListener('animationend',function(e){if(e.target!==g)return;g.remove();vehBusy=false;vehSig()})}
-function repartoLanza(n,porIdioma){
-  n=aN(n);var t=vehTipo(n);if(t==='moto'||reduce||vista!=='fab')return false;
-  var k=vehNum(n),idis=idisDe(porIdioma||{es:1}),per=Math.ceil(n/k);
-  for(var i=0;i<k;i++)vehQ.push({t:t,n:Math.min(per,n-i*per),idis:idis});
-  vehSig();return true}
+  var g=vehDibuja(it.t,cfg,it.webs);g.style.setProperty('--vd',cfg.vd+'s');void g.getBoundingClientRect();g.classList.add('go');
+  g.addEventListener('animationend',function(e){if(e.target!==g)return;g.remove();vehBusy=false;if(rep===it.rep){rep.cont+=it.webs.length;rep.veh.push(it.t+':'+it.webs.length);repEtiqueta()}vehSig()})}
+/* un paso del reparto: si no hay vehículo en marcha, sale el siguiente; al repartir las N webs, pausa corta y vuelta a empezar con el contador a 0 */
+function repPaso(){
+  if(!rep||!rep.n||reduce||vista!=='fab'||pausado||oculto||vehBusy||vehQ.length)return;
+  if(rep.i>=rep.plan.length){if(!rep.fin){rep.fin=Date.now();return}if(Date.now()-rep.fin<2500)return;
+    rep.i=0;rep.cont=0;rep.fin=0;rep.ciclo++;rep.veh=[];repEtiqueta()}
+  var p=rep.plan[rep.i++],ini=rep.pos;rep.pos+=p.n;
+  vehQ.push({t:p.t,webs:rep.webs.slice(ini,rep.pos),rep:rep});if(rep.i>=rep.plan.length)rep.pos=0;
+  vehSig()}
+function repartoLanza(n,porIdioma,paginas){
+  n=aN(n);if(!n){rep=null;return false}
+  rep={n:n,plan:planReparto(n),webs:websReparto(n,porIdioma||{es:n},paginas),i:0,pos:0,cont:0,fin:0,ciclo:0,veh:[]};
+  repEtiqueta();if(window.__repTimer)clearInterval(window.__repTimer);
+  if(reduce)return false;
+  window.__repTimer=setInterval(repPaso,1000);setTimeout(repPaso,300);return true}
 /* ---------------- Placas REALES (E.actividad.placas) y robot inspector ----------------
    Cada tablilla de la cinta es una web real (título, país y estado en el tooltip). El robot inspector las escanea una a una
    con el veredicto real de «revisadas»: ✓ verde → empaquetado y moto; ✗ rojo → cinta a la incineradora. Sin veredictos: «en espera». */
@@ -3935,9 +3964,9 @@ function actPintar(E){
   var cats=actCats(a),items=(a.ultimas_producidas||[]).slice(0,3).map(function(u){return {cat:u.categoria,nombre:u.titulo}});
   if(!items.length)items=[{cat:'vivienda',nombre:'Datos oficiales'}];
   var up=a.ultima_publicacion,rk=up&&up.n?up.fecha+'|'+up.hora+'|'+up.n:'';
-  if(up&&up.n>0){var vt=vehTipo(up.n),vtx=vt==='moto'?'motos':VEH[vt].nom.toLowerCase();actRotulo('plMotos','REPARTO · '+f0(up.n)+(up.n===1?' página':' páginas')+' · '+vtx+(vehNum(up.n)>1?' ×'+vehNum(up.n):''),true)}
-  if(rk&&rk!==repKey){repKey=rk;if(window.__repTimer)clearInterval(window.__repTimer);if(vehTipo(up.n)!=='moto'){var rl=function(){if(!vehBusy&&!vehQ.length)repartoLanza(up.n,up.por_idioma)};setTimeout(rl,1500);window.__repTimer=setInterval(rl,4000)}}
-  var pls=Array.isArray(a.placas)?a.placas.filter(function(x){return x&&typeof x==='object'&&PEST[x.estado]}):[],plKey=pls.map(function(x){return (x.slug||'')+x.estado}).join('|'),ao=a;a={placas:pls,robot:ao.robot,grande:!!(up&&vehTipo(up.n)!=='moto')};
+  if(rk&&rk!==repKey){repKey=rk;repartoLanza(up.n,up.por_idioma,up.paginas)}
+  else if(up&&up.n>0)repEtiqueta();
+  var pls=Array.isArray(a.placas)?a.placas.filter(function(x){return x&&typeof x==='object'&&PEST[x.estado]}):[],plKey=pls.map(function(x){return (x.slug||'')+x.estado}).join('|'),ao=a;a={placas:pls,robot:ao.robot,grande:!!(up&&aN(up.n)>0)};
   var key=JSON.stringify([nBelt,pubN,desc>0||prod>0,cats[0],reduce,plKey,incN,a.robot]);
   if(key===actKey)return;
   actParar();actKey=key;actTic=setInterval(actBarra,30000);var gen=actGen;
@@ -3949,7 +3978,7 @@ function actPintar(E){
   if(prod>0&&!pls.length)actTm(function(){actCinta(gen,nBelt,cats,idisDe(ao.producidas_24h_por_idioma))},900,gen);
   var tits=((E.publicacion&&E.publicacion.recientes)||[]).slice(-6).map(function(r){return r.titulo||r.slug}),esp=aN(a.esperan_ok),
       tw=(E.piezas||[]).filter(function(q){return esperaIds[q.id]}).slice(0,6).map(function(q){return q.slug||q.titulo});
-  if(pubN>0&&!(up&&vehTipo(up.n)!=='moto'))actTm(function(){actPale(gen,pubN,cats[0],tits,((E.publicacion&&E.publicacion.recientes)||[]).slice(-6).map(function(r){return r.idioma}))},1500,gen);
+  if(pubN>0&&!(up&&aN(up.n)>0))actTm(function(){actPale(gen,pubN,cats[0],tits,((E.publicacion&&E.publicacion.recientes)||[]).slice(-6).map(function(r){return r.idioma}))},1500,gen);
   if(esp>0&&!pls.length)actTm(function(){actEmpaca(gen,esp,cats[0],tw,(E.piezas||[]).filter(function(q){return esperaIds[q.id]}).slice(0,6).map(function(q){return q.idioma}))},500,gen);
   if(desc>0||prod>0)actTm(function(){actCamion(gen,items)},1200,gen)}
 

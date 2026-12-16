@@ -752,7 +752,10 @@ def vehiculo_reparto(n: int) -> dict:
     return {"tipo": tipo, "vehiculos": k, "por_vehiculo": -(-n // k) if n else 0}
 
 
-def ultima_publicacion(pubs: list[dict], hora_iso: str | None = None) -> dict | None:
+MAX_PAGINAS_REPARTO = 2000
+
+
+def ultima_publicacion(pubs: list[dict], hora_iso: str | None = None, titulos: dict | None = None) -> dict | None:
     """Tanda publicada más reciente: la fecha más nueva de publicadas.csv, cuántas páginas salieron ese día (`n`), cuántas por
     idioma/país (para colorear las cajas) y el vehículo que las reparte. `hora_iso` = última modificación de publicadas.csv."""
     fechas = [(p.get("fecha_publicacion") or "")[:10] for p in pubs]
@@ -761,12 +764,17 @@ def ultima_publicacion(pubs: list[dict], hora_iso: str | None = None) -> dict | 
         return None
     ult = max(fechas)
     por_idioma: dict[str, int] = {}
+    paginas: list[dict] = []
+    titulos = titulos or {}
     for p in pubs:
         if (p.get("fecha_publicacion") or "")[:10] == ult:
             idi = loc_de_ruta(p.get("url") or "") or "es"
             por_idioma[idi] = por_idioma.get(idi, 0) + 1
+            if len(paginas) < MAX_PAGINAS_REPARTO:  # 1 caja = 1 web; el resto (si hay más del tope) va sin título
+                slug = p.get("slug") or ""
+                paginas.append({"slug": slug, "titulo": _corto(titulos.get(slug) or slug, 60), "idioma": idi})
     n = sum(por_idioma.values())
-    return {"fecha": ult, "hora": hora_iso, "n": n, "por_idioma": por_idioma, "vehiculo": vehiculo_reparto(n)}
+    return {"fecha": ult, "hora": hora_iso, "n": n, "por_idioma": por_idioma, "paginas": paginas, "vehiculo": vehiculo_reparto(n)}
 
 
 def actividad(esp, reg: list[dict], pubs: list[dict], esperan_ok: int) -> dict:
@@ -795,7 +803,7 @@ def actividad(esp, reg: list[dict], pubs: list[dict], esperan_ok: int) -> dict:
         hora = dt.datetime.fromtimestamp(esp.publicadas_p.stat().st_mtime, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     except OSError:
         hora = None
-    act["ultima_publicacion"] = ultima_publicacion(pubs, hora)
+    act["ultima_publicacion"] = ultima_publicacion(pubs, hora, {r.get("slug"): r.get("titulo") for r in reg if r.get("slug") and r.get("titulo")})
     return act
 
 

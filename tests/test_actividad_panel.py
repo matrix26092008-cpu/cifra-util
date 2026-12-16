@@ -142,6 +142,33 @@ class Reparto(unittest.TestCase):
         self.assertEqual(u["por_idioma"], {"fr": 3, "es": 1})
         self.assertEqual(u["vehiculo"]["tipo"], "moto")
         self.assertIsNone(EP.ultima_publicacion([]))
+        self.assertEqual([x["idioma"] for x in u["paginas"]], ["fr", "fr", "fr", "es"])
+
+    def test_paginas_reales_y_tope(self):
+        pubs = [{"fecha_publicacion": "2026-12-16", "slug": f"web-{i}", "url": "https://x.es/fr/b/" if i % 2 else "https://x.es/c/"}
+                for i in range(2500)]
+        u = EP.ultima_publicacion(pubs, None, {"web-1": "Título uno"})
+        self.assertEqual(u["n"], 2500)
+        self.assertEqual(len(u["paginas"]), EP.MAX_PAGINAS_REPARTO)
+        self.assertEqual(u["paginas"][1], {"slug": "web-1", "titulo": "Título uno", "idioma": "fr"})
+        self.assertEqual(u["paginas"][0]["titulo"], "web-0")
+
+    def test_reparto_js_una_caja_una_web_y_vehiculos_mezclados(self):
+        """Réplica del plan del panel (planReparto en index.html): suma de cargas == n, cada caja 1 web, mezcla de tipos."""
+        import re
+        html = (Path(__file__).resolve().parents[1] / "fabrica" / "index.html").read_text(encoding="utf-8")
+        caps = dict(re.findall(r"(moto|furgoneta|camion|trailer):\{[^}]*?cap:(\d+)", html))
+        self.assertEqual(set(caps), {"moto", "furgoneta", "camion", "trailer"})
+        ciclo = re.search(r"var REP_CICLO=\[([^\]]+)\]", html).group(1).replace("'", "").split(",")
+        for n in (1, 7, 37, 300, 2500):
+            quedan, cargas, tipos, i = n, [], set(), 0
+            while quedan > 0:
+                t = ciclo[i % len(ciclo)]
+                c = min(quedan, int(caps[t]) if t != "moto" else 1 + i % 2)
+                cargas.append(c); tipos.add(t); quedan -= c; i += 1
+            self.assertEqual(sum(cargas), n)
+            self.assertTrue(all(c >= 1 for c in cargas))
+        self.assertGreaterEqual(len(tipos), 4)
 
 
 class PlanProduccion(unittest.TestCase):
