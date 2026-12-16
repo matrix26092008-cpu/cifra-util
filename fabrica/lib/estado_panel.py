@@ -458,7 +458,36 @@ NOMBRES_PAIS = {
     "GR": "Grecia", "CZ": "Chequia", "HU": "Hungría", "AE": "Emiratos Árabes Unidos", "SA": "Arabia Saudí",
     "IL": "Israel", "XX": "Desconocido",
 }
+# Paleta ÚNICA país → color (la usan las placas de la escena, la leyenda y las estadísticas; fabrica/index.html la repite
+# en PAL_PAIS y un test comprueba que coinciden). Clave = idioma/país de la web; «reserva» = idiomas nuevos.
+PALETA_PAIS = {
+    "es": {"pais": "ES", "nombre": "España", "color": "#e0302f"},
+    "fr": {"pais": "FR", "nombre": "Francia", "color": "#2f6fe0"},
+    "en-us": {"pais": "US", "nombre": "EE. UU.", "color": "#8a4fd6"},
+    "de": {"pais": "DE", "nombre": "Alemania", "color": "#e6b800"},
+    "it": {"pais": "IT", "nombre": "Italia", "color": "#1fa85a"},
+}
+COLORES_RESERVA = ["#ee7a1c", "#17b3b3"]
+COLOR_DESCONOCIDO = "#8a94a3"
 FECHA_INICIO_PAISES = "2026-12-16"  # día en que empezó el contador por país (commit «Visitas por país»)
+
+
+def resumen_plan(plan: dict | None) -> dict:
+    """«Estadísticas → qué producir»: estilos de web ordenados por visitas POR PÁGINA (no en total), idiomas y acciones del plan.
+    Sin visitas todavía (reparto nulo en todos), `sin_visitas` es True y el panel dice que se reparte por igual."""
+    plan = plan or {}
+    est = [e for e in (plan.get("estilos") or []) if isinstance(e, dict)]
+    est.sort(key=lambda e: (-(e.get("visitas_por_pagina") or 0), -(e.get("visitas_7d") or 0), -(e.get("paginas") or 0), str(e.get("estilo"))))
+    return {"regla": plan.get("regla") or "", "visitas_7d": plan.get("visitas_7d") or 0,
+            "paginas_publicadas": plan.get("paginas_publicadas") or 0,
+            "sin_visitas": not (plan.get("visitas_7d") or 0),
+            "estilos": [{"estilo": str(e.get("estilo") or "").removeprefix("calc:"), "calculadora": str(e.get("estilo") or "").startswith("calc:"),
+                         "paginas": e.get("paginas") or 0, "visitas_7d": e.get("visitas_7d") or 0,
+                         "visitas_por_pagina": e.get("visitas_por_pagina") or 0, "crece": bool(e.get("crece")),
+                         "reparto_pct": e.get("reparto_pct")} for e in est[:15]],
+            "idiomas": [{"idioma": i.get("idioma"), "visitas_7d": i.get("visitas_7d") or 0, "paginas": i.get("paginas") or 0,
+                         "lectores_por_pagina": i.get("lectores_por_pagina") or 0} for i in (plan.get("idiomas") or []) if isinstance(i, dict)],
+            "acciones": (plan.get("acciones") or [])[:8]}
 
 
 def visitas_paises(h: dt.date) -> dict:
@@ -482,7 +511,8 @@ def visitas_paises(h: dt.date) -> dict:
             "idioma": PP.IDIOMA_DE_PAIS.get(p, "otros"), "pct": round(100 * n / total, 1) if total else 0}
            for p, n in sorted(filas.items(), key=lambda kv: (-kv[1], kv[0]))]
     plan = leer_json(FABRICA / "plan_produccion.json", None) or {}
-    return {"desde": (h - dt.timedelta(days=6)).isoformat(), "hasta": h.isoformat(), "total_7d": total,
+    out_plan = resumen_plan(plan)
+    return {"plan": out_plan, "desde": (h - dt.timedelta(days=6)).isoformat(), "hasta": h.isoformat(), "total_7d": total,
             "hay_datos": total > 0, "inicio_contador": ini or FECHA_INICIO_PAISES, "filas": out[:30],
             "con_pais_conocido": sum(f["visitas"] for f in out if f["pais"] != "XX"),
             "idiomas": plan.get("idiomas") or [], "acciones": (plan.get("acciones") or [])[:8],
@@ -624,6 +654,121 @@ def calcular_actividad(reg: list[dict], pubs: list[dict], aprobaciones: list[dic
     }
 
 
+PAIS_DE_LOC = {"es": "ES", "fr": "FR", "en-us": "US", "de": "DE", "it": "IT"}
+MAX_PLACAS = 40
+CAT_OFICIAL = ("pensiones", "impuestos")  # única excepción: requieren verificación oficial
+
+
+def _veredictos_robot(informe: dict | None, aprobaciones: list[dict], ahora_dt: dt.datetime) -> list[dict]:
+    """Veredictos REALES del robot aprobador en las últimas 24 h, del más reciente al más antiguo: [{slug, titulo, fecha, estado, motivo}]
+    con estado ok|incinerada. Fuente: «revisadas» (+ «incineradas») de aprobador_informe.json; si «revisadas» está vacío,
+    se reconstruye con las decisiones de aprobaciones.json cuyo comentario empieza por «Robot aprobador»."""
+    corte = ahora_dt - dt.timedelta(hours=VENTANA_H)
+    vistos, filas = set(), []
+
+    def poner(slug, titulo, fecha, estado, motivo):
+        t = _ts(fecha)
+        clave = slug or titulo
+        if t is None or not (corte <= t <= ahora_dt) or not clave or clave in vistos:
+            return
+        vistos.add(clave)
+        if isinstance(motivo, list):
+            motivo = "; ".join(str(m) for m in motivo)
+        filas.append((t, {"slug": slug or "", "titulo": titulo or slug or "", "fecha": t.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                          "estado": estado, "motivo": _corto(motivo or "", 140)}))
+
+    inf = informe or {}
+    revisadas = [h for h in (inf.get("revisadas") or []) if isinstance(h, dict)]
+    for h in revisadas:
+        v = "ok" if h.get("veredicto") == "ok" else "incinerada"
+        poner(h.get("slug"), h.get("titulo"), h.get("fecha"), v, h.get("motivo"))
+    for h in (inf.get("incineradas") or []):
+        if isinstance(h, dict):
+            poner(h.get("slug"), h.get("titulo"), h.get("fecha"), "incinerada", h.get("motivos") or h.get("motivo"))
+    if not revisadas:
+        for a in aprobaciones:
+            com = str(a.get("comentario") or "")
+            if not com.startswith("Robot aprobador"):
+                continue
+            ok = a.get("decision") == "aprobar"
+            poner(a.get("slug"), a.get("titulo"), a.get("fecha"), "ok" if ok else "incinerada",
+                  com.split(":", 1)[1].strip() if ":" in com else com)
+    filas.sort(key=lambda x: x[0], reverse=True)
+    return [f[1] for f in filas]
+
+
+def calcular_placas(informe: dict | None, aprobaciones: list[dict], lote: list[dict], idiomas: dict,
+                    ahora_dt: dt.datetime, max_n: int = MAX_PLACAS) -> dict:
+    """Placas (tablillas) REALES para la escena: una por web. Estados: en_cinta | inspeccion | ok | incinerada.
+    Prioriza lo más reciente: lo que el robot está inspeccionando, lo que va por la cinta y los últimos veredictos (24 h).
+    También devuelve el marcador del robot (OK e incineradas en 24 h, o «en espera» si aún no ha dictaminado nada)."""
+    veredictos = _veredictos_robot(informe, aprobaciones, ahora_dt)
+    por_slug = {r.get("slug"): r for r in lote if isinstance(r, dict)}
+
+    def placa(slug, titulo, estado, motivo, cat=None):
+        r = por_slug.get(slug) or {}
+        idi = str(r.get("idioma") or idiomas.get(slug) or loc_de_ruta(slug or "") or "es").lower()
+        cat = cat or r.get("categoria")
+        d = {"slug": slug or "", "titulo": _corto(titulo or slug, 60), "idioma": idi,
+             "pais": str(r.get("pais") or PAIS_DE_LOC.get(idi) or idi.upper()), "estado": estado, "motivo": _corto(motivo or "", 140)}
+        if cat in CAT_OFICIAL:
+            d["verificacion_oficial"] = True
+        return d
+
+    en_veredicto = {v["slug"] for v in veredictos if v["slug"]}
+    insp, cinta = [], []
+    for r in lote:
+        if not isinstance(r, dict) or r.get("slug") in en_veredicto:
+            continue
+        e = r.get("estado")
+        if e in ("pendiente_revision", "aprobada"):
+            insp.append(placa(r.get("slug"), r.get("titulo"), "inspeccion", "el robot la está revisando"))
+        elif e in ("en_proceso", "esperando_redaccion"):
+            cinta.append(placa(r.get("slug"), r.get("titulo"), "en_cinta", "en producción"))
+    insp, cinta = insp[::-1], cinta[::-1]  # las más recientes primero
+    rev = [placa(v["slug"], v["titulo"], v["estado"], v["motivo"] or ("OK del robot" if v["estado"] == "ok" else "sin motivo anotado"))
+           for v in veredictos]
+    n_insp, n_cinta = min(len(insp), 4), min(len(cinta), 10)
+    n_rev = min(len(rev), max_n - n_insp - n_cinta)
+    n_cinta = min(len(cinta), max_n - n_insp - n_rev)
+    placas = insp[:n_insp] + cinta[:n_cinta] + rev[:n_rev]
+    ok = sum(1 for v in veredictos if v["estado"] == "ok")
+    return {"placas": placas[:max_n],
+            "robot": {"ok_24h": ok, "incineradas_24h": len(veredictos) - ok, "en_espera": not veredictos}}
+
+
+def vehiculo_reparto(n: int) -> dict:
+    """Vehículo de reparto según cuántas páginas salen de golpe: ≤10 moto · 11–100 furgoneta · 101–500 camión rígido mediano ·
+    >500 tráiler articulado (uno por cada ~1000 páginas, máximo 4, repartiendo la carga)."""
+    n = max(0, int(n or 0))
+    if n <= 10:
+        tipo, k = "moto", 1
+    elif n <= 100:
+        tipo, k = "furgoneta", 1
+    elif n <= 500:
+        tipo, k = "camion", 1
+    else:
+        tipo, k = "trailer", min(4, max(1, -(-n // 1000)))
+    return {"tipo": tipo, "vehiculos": k, "por_vehiculo": -(-n // k) if n else 0}
+
+
+def ultima_publicacion(pubs: list[dict], hora_iso: str | None = None) -> dict | None:
+    """Tanda publicada más reciente: la fecha más nueva de publicadas.csv, cuántas páginas salieron ese día (`n`), cuántas por
+    idioma/país (para colorear las cajas) y el vehículo que las reparte. `hora_iso` = última modificación de publicadas.csv."""
+    fechas = [(p.get("fecha_publicacion") or "")[:10] for p in pubs]
+    fechas = [f for f in fechas if fecha_valida(f)]
+    if not fechas:
+        return None
+    ult = max(fechas)
+    por_idioma: dict[str, int] = {}
+    for p in pubs:
+        if (p.get("fecha_publicacion") or "")[:10] == ult:
+            idi = loc_de_ruta(p.get("url") or "") or "es"
+            por_idioma[idi] = por_idioma.get(idi, 0) + 1
+    n = sum(por_idioma.values())
+    return {"fecha": ult, "hora": hora_iso, "n": n, "por_idioma": por_idioma, "vehiculo": vehiculo_reparto(n)}
+
+
 def actividad(esp, reg: list[dict], pubs: list[dict], esperan_ok: int) -> dict:
     manifiesto = leer_json(RAIZ / "data" / "raw" / "manifest.json", {}) or {}
     aprob = (leer_json(esp.aprobaciones_p, {}) or {}).get("decisiones") or []
@@ -633,8 +778,25 @@ def actividad(esp, reg: list[dict], pubs: list[dict], esperan_ok: int) -> dict:
         sin_texto = sum(1 for e in esp.encargos.glob("*.md") if not (esp.redaccion / e.name).exists())
     ahora_dt = dt.datetime.now(dt.timezone.utc)
     inc = calcular_incineradas(leer_json(FABRICA / "aprobador_informe.json", {}) or {}, _rechazadas_calidad(esp, reg), ahora_dt)
-    return calcular_actividad(reg, pubs, aprob, manifiesto, {"calculadoras_nuevas": len(nuevas), "encargos_sin_texto": sin_texto},
-                              esperan_ok, ahora_dt, hoy(), inc)
+    act = calcular_actividad(reg, pubs, aprob, manifiesto, {"calculadoras_nuevas": len(nuevas), "encargos_sin_texto": sin_texto},
+                             esperan_ok, ahora_dt, hoy(), inc)
+    lote = []
+    try:
+        act_lote = (FABRICA / "trabajo" / "ACTUAL").read_text(encoding="utf-8").strip()
+        lote = leer_json(FABRICA / "trabajo" / act_lote / "piezas.json", []) or []
+    except OSError:
+        pass
+    idiomas = {r.get("slug"): r.get("idioma") for r in reg if r.get("idioma")}
+    for f in pubs:
+        idiomas.setdefault(f.get("slug"), loc_de_ruta(f.get("url") or ""))
+    pl = calcular_placas(leer_json(FABRICA / "aprobador_informe.json", {}) or {}, aprob, lote, idiomas, ahora_dt)
+    act.update(pl)
+    try:
+        hora = dt.datetime.fromtimestamp(esp.publicadas_p.stat().st_mtime, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    except OSError:
+        hora = None
+    act["ultima_publicacion"] = ultima_publicacion(pubs, hora)
+    return act
 
 
 # ------------------------------------------------------------------ punto de entrada
@@ -680,6 +842,7 @@ def completar(esp, est: dict) -> dict:
     est["ordenes"] = (_o.get("ordenes") or [])[-30:]  # órdenes que diste al robot y qué se hizo con ellas
     est["esperando_ok"] = [p["id"] for p in piezas if p.get("estado") == "aprobada"
                            and (p.get("semaforo") == "ambar" or esp.config.get("aprobacion") == "manual")]
+    est["paleta_pais"] = {"paises": PALETA_PAIS, "reserva": COLORES_RESERVA, "desconocido": COLOR_DESCONOCIDO}
     est["publicacion"] = publicacion(esp)
     est["actividad"] = actividad(esp, reg, cargar_publicadas(esp)[0], len(est["esperando_ok"]))
     est["ia"] = esp.ia_conteo()
