@@ -3799,7 +3799,10 @@ function websReparto(n,por,pags){
   return l}
 function repEtiqueta(){
   if(!rep||!rep.n)return;
-  actRotulo('plMotos',reduce?'REPARTO · '+f0(rep.n)+(rep.n===1?' web publicada':' webs publicadas')+' (1 caja = 1 web)':'REPARTO · Repartidas: '+f0(rep.cont)+' de '+f0(rep.n)+(rep.n===1?' web':' webs'),true)}
+  var vieja='',t=rep.hora?Date.parse(rep.hora):NaN;
+  if(isFinite(t)&&Date.now()-t>30*6e4){var hh;try{hh=new Date(t).toLocaleString('es-ES',{timeZone:'Europe/Madrid',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}catch(e){hh=rep.hora}
+    vieja='REPETICIÓN de la última publicación ('+hh+') · '}
+  actRotulo('plMotos',vieja+(reduce?'REPARTO · '+f0(rep.n)+(rep.n===1?' web publicada':' webs publicadas')+' (1 caja = 1 web)':'REPARTO · Repartidas: '+f0(rep.cont)+' de '+f0(rep.n)+(rep.n===1?' web':' webs')),true)}
 /* una caja por web, como pieza 3D a ESC_PZ (la misma escala que en la cinta) */
 function vehCaja(o,x,q,d){
   var c=nuevaPieza({id:'~v'+(++actN),categoria:'vivienda',titulo:x.titulo,estado:'en_proceso',idioma:x.idioma});
@@ -4016,7 +4019,7 @@ function actPintar(E){
   var cats=actCats(a),items=(a.ultimas_producidas||[]).slice(0,3).map(function(u){return {cat:u.categoria,nombre:u.titulo}});
   if(!items.length)items=[{cat:'vivienda',nombre:'Datos oficiales'}];
   var up=a.ultima_publicacion,rk=up&&up.n?up.fecha+'|'+up.hora+'|'+up.n:'';
-  if(rk&&rk!==repKey){repKey=rk;repartoLanza(up.n,up.por_idioma,up.paginas)}
+  if(rk&&rk!==repKey){repKey=rk;repartoLanza(up.n,up.por_idioma,up.paginas);if(rep){rep.hora=up.hora;repEtiqueta()}}
   else if(up&&up.n>0)repEtiqueta();
   var pls=Array.isArray(a.placas)?a.placas.filter(function(x){return x&&typeof x==='object'&&PEST[x.estado]}):[],plKey=pls.map(function(x){return (x.slug||'')+x.estado}).join('|'),ao=a;a={placas:pls,robot:ao.robot,grande:!!(up&&aN(up.n)>0)};
   var key=JSON.stringify([nBelt,pubN,desc>0||prod>0,cats[0],reduce,plKey,incN,a.robot]);
