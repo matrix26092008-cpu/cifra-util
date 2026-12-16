@@ -15,12 +15,12 @@ Claude), la siguiente tanda es de ese grupo: variantes por país/idioma, por com
 
 ## Siguientes
 - [ ] Variantes en en-us, de, fr e it de las de la primera tanda que salgan en verde (con la fuente oficial de cada país)
-- [ ] euribor_revision_hipoteca (Euríbor oficial del Banco de España, serie descargada)
+- [x] euribor_revision_hipoteca (Euríbor oficial del Banco de España, serie descargada con scripts/descargar_euribor_bde.py): hecha en la tanda 3 (fabrica/nuevas/euribor_revision_hipoteca.json; usa_datos euribor_bde)
 - [ ] hipoteca_variable_vs_fija (BdE)
 - [ ] cuota_alquiler_vs_compra (con datos oficiales de valor tasado)
 - [x] vacaciones_proporcionales (Estatuto de los Trabajadores, art. 38, BOE): hecha en la tanda 2 (fabrica/nuevas/vacaciones_proporcionales.json)
-- [ ] dias_entre_fechas y plazos en días naturales
-- [ ] porcentaje_variacion / regla de tres (aritmética, cita de fuente educativa oficial)
+- [x] dias_entre_fechas y plazos en días naturales (Código Civil art. 5, BOE): hecha en la tanda 3 (fabrica/nuevas/dias_entre_fechas.json)
+- [x] porcentaje_variacion / regla de tres (INE, Manual básico de estadística, cap. 6): hecha en la tanda 3 (fabrica/nuevas/porcentaje_variacion.json)
 - [x] velocidad_media_viaje (tiempo/velocidad con paradas; DGT: descanso cada 2 h o 200 km, comprobado en revista.dgt.es): hecha en la tanda 2 (fabrica/nuevas/velocidad_media_viaje.json; necesita el dominio revista.dgt.es)
 - [ ] huella de consumo de agua del hogar (fuente oficial de consumos)
 - [x] calorias_actividad (Compendium 2024, DOI 10.1016/j.jshs.2023.10.010, 47 actividades con MET y código comprobados): hecha en la tanda 2 (fabrica/nuevas/calorias_actividad.json)
@@ -30,3 +30,49 @@ Claude), la siguiente tanda es de ese grupo: variantes por país/idioma, por com
 - [ ] crecimiento de un fondo indexado con inflación (CNMV)
 - [ ] rentabilidad_bruta_alquiler (solo bruta: alquiler anual / precio, definición del Banco de España, Documentos Ocasionales 2432)
 - [ ] cuánto cuesta un hijo (solo con estudio oficial verificable)
+
+## Ampliación (16/12/2026: «cada día exponencialmente más, de todos los tipos que se te ocurran»)
+Cada una solo si hay fuente oficial o DOI verificable; si no, `[descartada: motivo]`.
+### Dinero y hogar
+- [ ] coste_luz_electrodomestico (potencia × horas × precio; IDAE)
+- [ ] consumo_calefaccion / bomba de calor (IDAE)
+- [ ] placas_solares_ahorro (IDAE / PVGIS de la Comisión Europea)
+- [ ] gasto_agua_hogar (litros/persona/día: INE Encuesta del agua)
+- [ ] reparto_gastos_compartidos (aritmética)
+- [ ] precio_por_unidad / comparar ofertas (aritmética)
+- [ ] descuento_y_recargo / IVA incluido-excluido con tipos del BOE (solo cálculo del precio, no declaración)
+- [ ] propina y división de cuenta (aritmética)
+- [ ] regla_72 / duplicar dinero (matemática financiera)
+- [ ] valor_futuro_aportaciones_periodicas (matemática financiera, CNMV)
+- [ ] coste_oportunidad_alquiler_vs_inversion (CNMV)
+- [ ] ahorro_cambio_tarifa_movil (aritmética)
+### Coche y viajes
+- [ ] consumo_l_100km y km/l ↔ mpg (conversión exacta; EE. UU.: fueleconomy.gov)
+- [ ] coste_kilometro_coche (combustible + mantenimiento declarados por el usuario)
+- [ ] coche_electrico_coste_carga (IDAE)
+- [ ] distancia_frenado (DGT)
+- [ ] emisiones_co2_trayecto (MITECO factores de emisión)
+- [ ] cambio_horario_jet_lag / diferencia horaria (IANA tz)
+### Salud y deporte
+- [ ] peso_ideal (fórmulas publicadas con DOI) · grasa_corporal_navy (US Navy, DOI) · cintura_altura (NICE)
+- [ ] semanas_embarazo y fecha probable de parto (regla de Naegele, SEGO/ACOG) — solo informativa
+- [ ] pasos_a_km · calorias_caminar (Compendium 2024)
+- [ ] vo2max_estimado (Cooper, DOI) · zonas_frecuencia_cardiaca (Karvonen, DOI)
+- [ ] sueño_ciclos (solo con fuente sanitaria oficial)
+- [ ] proteina_diaria (EFSA) · alcohol_unidades (Ministerio de Sanidad UBE)
+- [ ] peso_discos_barra (aritmética) · 1rm variantes de fórmula (Epley, Brzycki con DOI)
+### Trabajo y estudios
+- [ ] nota_media_ponderada · nota_necesaria_examen (aritmética)
+- [ ] nota_selectividad_pau (fórmula oficial del Ministerio/BOE)
+- [ ] horas_trabajadas y horas extra (aritmética; límites ET art. 35 BOE)
+- [ ] salario_por_hora ↔ anual (aritmética)
+- [ ] preaviso_y_finiquito_dias (solo días, ET BOE; sin impuestos)
+- [ ] dias_habiles (calendario laboral oficial BOE)
+### Matemáticas y conversiones
+- [ ] conversor_unidades (SI, BIPM) · temperatura · longitud · peso · volumen · cocina
+- [ ] porcentaje_de_un_numero · aumento_porcentual · media_mediana_moda (INE)
+- [ ] area_y_perimetro · volumen_figuras · teorema_pitagoras
+- [ ] edad_exacta · dias_hasta_fecha · semana_del_año (ISO 8601)
+- [ ] numeros_romanos · base_binaria_hex
+### Por país (variantes)
+- [ ] Cada calculadora verde → en-us, de, fr, it con la fuente oficial del país (unidades imperiales en en-us).
