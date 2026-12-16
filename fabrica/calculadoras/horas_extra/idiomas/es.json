@@ -1,0 +1,91 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora de horas extra y límite anual",
+  "app_categoria": "BusinessApplication",
+  "aviso_titulo": "Referencia orientativa: tu convenio y tu contrato mandan.",
+  "aviso_texto": "La calculadora compara las horas que escribes con tu jornada pactada y con el máximo de 80 horas extra al año del Estatuto de los Trabajadores. No sabe cómo se computa tu jornada en cómputo anual, ni si tus horas se compensan con descanso, ni cuánto paga tu convenio por cada hora extra. Consulta tu contrato, tu convenio o a un profesional laboral antes de reclamar o pactar nada.",
+  "nota_metodo": "Horas extra del periodo = horas trabajadas − jornada pactada × semanas, si es positivo. Según el Estatuto de los Trabajadores (BOE, art. 35), son extraordinarias las horas que superan la duración máxima de la jornada ordinaria, no pueden pasar de ochenta al año y, si la jornada es inferior a la general de la empresa, el máximo se reduce en la misma proporción: límite anual = 80 × jornada pactada ÷ jornada completa. No se computan las horas extra compensadas con descanso dentro de los cuatro meses siguientes. La jornada ordinaria máxima es de 40 horas semanales de promedio en cómputo anual (art. 34.1). Tu caso concreto puede variar.",
+  "formula_html": "Extras = máx(0; horas trabajadas − jornada semanal × semanas). Límite anual = 80 × jornada semanal ÷ jornada completa. Margen = límite − (extras previas + extras del periodo)."
+ },
+ "t": {
+  "titulo": "Calcula tus horas extra y cuántas te quedan al año",
+  "ejemplo": "Valores de ejemplo: cámbialos por los tuyos.",
+  "jornada": "Tu jornada pactada",
+  "completa": "Jornada completa de tu empresa",
+  "uni_h_sem": "h/semana",
+  "ayuda_jornada": "Si trabajas a jornada completa, pon el mismo número en ambas. En el Estatuto, la jornada ordinaria máxima es de 40 horas semanales de promedio anual.",
+  "semanas": "Semanas del periodo",
+  "uni_semanas": "semanas",
+  "trabajadas": "Horas trabajadas en el periodo",
+  "ayuda_trabajadas": "Todas las horas realizadas en esas semanas, ordinarias y extra.",
+  "previas": "Horas extra ya hechas este año",
+  "ayuda_previas": "Pon 0 si no hiciste ninguna. No sumes las que ya compensaste con descanso en los cuatro meses siguientes.",
+  "res_extras": "Horas extra del periodo",
+  "nota_extras": "Horas por encima de tu jornada pactada",
+  "nota_faltan": "No llegas a la jornada pactada: te faltan {f}",
+  "res_ordinarias": "Jornada ordinaria del periodo",
+  "res_limite": "Límite anual de horas extra",
+  "res_acumuladas": "Horas extra acumuladas este año",
+  "res_restantes": "Margen que te queda",
+  "ind_ok": "Dentro del límite anual: te quedan {r} de horas extra.",
+  "ind_supera": "Superas el límite anual de horas extra en {x}, salvo las compensadas con descanso o las de siniestros y daños urgentes (art. 35.2 y 35.3).",
+  "graf_titulo": "Horas extra acumuladas frente al límite anual",
+  "b_acum": "Acumuladas este año",
+  "b_limite": "Límite anual",
+  "aria_graf": "Barras con las horas extra acumuladas este año y el límite anual",
+  "et": "Estatuto de los Trabajadores, art. 35 (BOE): máximo de 80 horas extra al año, reducido en proporción si la jornada es inferior a la general. Cobrar cada hora extra no puede valer menos que la hora ordinaria, o se compensa con descanso.",
+  "voz": "Horas extra del periodo: {e}. Margen que te queda del límite anual: {r}."
+ },
+ "err": {
+  "jornada_semanal": "La jornada pactada debe ser mayor que 0 y de hasta 40 horas semanales.",
+  "jornada_completa": "La jornada completa debe estar entre tu jornada pactada y 40 horas semanales.",
+  "semanas": "Las semanas deben ser un entero entre 1 y 53.",
+  "horas_trabajadas": "Las horas trabajadas deben estar entre 0 y las que caben en esas semanas.",
+  "horas_extra_previas": "Las horas extra previas deben estar entre 0 y 1.000."
+ },
+ "cfg": {
+  "campos": {
+   "jornada_semanal": {
+    "min": 1,
+    "max": 40,
+    "rmin": 5,
+    "rmax": 40,
+    "paso_rango": 0.5,
+    "valor": 40
+   },
+   "jornada_completa": {
+    "min": 1,
+    "max": 40,
+    "rmin": 5,
+    "rmax": 40,
+    "paso_rango": 0.5,
+    "valor": 40
+   },
+   "semanas": {
+    "min": 1,
+    "max": 53,
+    "rmin": 1,
+    "rmax": 53,
+    "paso_rango": 1,
+    "valor": 4
+   },
+   "horas_trabajadas": {
+    "min": 0,
+    "max": 9000,
+    "rmin": 0,
+    "rmax": 300,
+    "paso_rango": 1,
+    "valor": 168
+   },
+   "horas_extra_previas": {
+    "min": 0,
+    "max": 1000,
+    "rmin": 0,
+    "rmax": 120,
+    "paso_rango": 1,
+    "valor": 0
+   }
+  },
+  "locale": null
+ }
+}

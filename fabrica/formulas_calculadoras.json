@@ -21,8 +21,10 @@
   "www.ine.es",
   "www.investor.gov",
   "www.mesquestionsdargent.fr",
+  "www.miteco.gob.es",
   "www.mivau.gob.es",
   "www.nist.gov",
+  "www.sanidad.gob.es",
   "www.seg-social.es",
   "www.who.int"
  ],
@@ -9185,6 +9187,543 @@
       "semanas_en_anio": 53
      },
      "origen": "Semana 53 de 2020: del lunes 28-12-2020 al domingo 3-1-2021 (GNU date: 2020-12-28 es 2020-W53-1)"
+    }
+   ]
+  },
+  {
+   "id": "alcohol_unidades",
+   "descripcion": "Unidades de bebida estándar (UBE) y gramos de alcohol puro de lo que bebes, comparados con los límites de bajo riesgo del Ministerio de Sanidad.",
+   "fuente": "Ministerio de Sanidad, «Límites de Consumo de Bajo Riesgo de Alcohol. Actualización del riesgo relacionado con los niveles de consumo de alcohol, el patrón de consumo y el tipo de bebida» (2020): «Unidad de Bebida Estándar (UBE) de alcohol, en España equivale a 10 gramos de alcohol»; límites de consumo promedio de bajo riesgo de 20 g/día (2 UBE) para hombres y 10 g/día (1 UBE) para mujeres; consumo intensivo de 60 o más gramos (6 UBE) en varones y 40 o más (4 UBE) en mujeres; «No existe un nivel de consumo seguro de alcohol». Densidad del etanol 0,7893 g/cm³ a 20 °C (PubChem, NIH/NLM, registro HSDB), usada como 0,789 g/ml",
+   "url_fuente": "https://www.sanidad.gob.es/areas/promocionPrevencion/alcohol/documentosTecnicos/docs/Limites_Consumo_Bajo_Riesgo_Alcohol_Actualizacion.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "gramos de alcohol puro = ml × (% vol / 100) × 0,789 × número de bebidas; UBE = gramos / 10; límite diario de bajo riesgo: 20 g (hombres) y 10 g (mujeres); consumo intensivo: 60 g o más (hombres) y 40 g o más (mujeres) en una sesión",
+   "verificado_el": "2026-12-16",
+   "modulo": "alcohol_unidades",
+   "avisos_obligatorios": [
+    "No existe un nivel de consumo seguro de alcohol"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "volumen_ml": 250,
+      "graduacion": 5,
+      "bebidas": 1,
+      "sexo": "mujer"
+     },
+     "esperado": 0.98625,
+     "esperado_detalle": {
+      "gramos": 9.8625,
+      "etanol_ml": 12.5,
+      "limite_g": 10,
+      "pct_limite": 98.625,
+      "supera_limite": false,
+      "supera_episodio": false
+     },
+     "origen": "Caña de 250 ml al 5 % (ejemplo del folleto de Sanidad «Conoce cuánto consumes alcohol», abril 2022): 250 × 5 / 100 = 12,5 ml de alcohol; 12,5 × 0,789 = 9,8625 g; / 10 = 0,98625 UBE (≈ 1 UBE, como dice el folleto). Límite de mujeres 10 g: 9,8625 / 10 = 98,625 %, a mano"
+    },
+    {
+     "entrada": {
+      "volumen_ml": 500,
+      "graduacion": 5,
+      "bebidas": 2,
+      "sexo": "hombre"
+     },
+     "esperado": 3.945,
+     "esperado_detalle": {
+      "gramos": 39.45,
+      "etanol_ml": 50,
+      "gramos_bebida": 19.725,
+      "ube_bebida": 1.9725,
+      "limite_g": 20,
+      "pct_limite": 197.25,
+      "supera_limite": true,
+      "supera_episodio": false
+     },
+     "origen": "Dos pintas de 500 ml al 5 %: 500 × 0,05 = 25 ml de alcohol cada una; 25 × 0,789 = 19,725 g cada una; × 2 = 39,45 g = 3,945 UBE. Límite de hombres 20 g: 197,25 %; no llega a los 60 g de consumo intensivo, a mano"
+    },
+    {
+     "entrada": {
+      "volumen_ml": 125,
+      "graduacion": 10,
+      "bebidas": 1,
+      "sexo": "mujer"
+     },
+     "esperado": 0.98625,
+     "esperado_detalle": {
+      "gramos": 9.8625,
+      "etanol_ml": 12.5
+     },
+     "origen": "Media copa de vino de 125 ml al 10 % (ejemplo del folleto de Sanidad): 125 × 0,10 = 12,5 ml; 12,5 × 0,789 = 9,8625 g = 0,98625 UBE, a mano"
+    },
+    {
+     "entrada": {
+      "volumen_ml": 30,
+      "graduacion": 40,
+      "bebidas": 3,
+      "sexo": "hombre"
+     },
+     "esperado": 2.8404,
+     "esperado_detalle": {
+      "gramos": 28.404,
+      "etanol_ml": 36,
+      "limite_ube": 2,
+      "pct_limite": 142.02,
+      "supera_limite": true
+     },
+     "origen": "Tres chupitos de 30 ml al 40 % (ejemplo del folleto de Sanidad): 30 × 0,40 = 12 ml cada uno; 12 × 0,789 = 9,468 g; × 3 = 28,404 g = 2,8404 UBE; 28,404 / 20 = 142,02 %, a mano"
+    },
+    {
+     "entrada": {
+      "volumen_ml": 750,
+      "graduacion": 13,
+      "bebidas": 1,
+      "sexo": "mujer"
+     },
+     "esperado": 7.69275,
+     "esperado_detalle": {
+      "gramos": 76.9275,
+      "etanol_ml": 97.5,
+      "episodio_g": 40,
+      "supera_limite": true,
+      "supera_episodio": true
+     },
+     "origen": "Caso límite alto: una botella de vino de 750 ml al 13 %: 750 × 0,13 = 97,5 ml; × 0,789 = 76,9275 g = 7,69275 UBE. Supera los 40 g de consumo intensivo en mujeres, a mano"
+    },
+    {
+     "entrada": {
+      "volumen_ml": 330,
+      "graduacion": 0.5,
+      "bebidas": 1,
+      "sexo": "hombre"
+     },
+     "esperado": 0.130185,
+     "esperado_detalle": {
+      "gramos": 1.30185,
+      "etanol_ml": 1.65,
+      "supera_limite": false
+     },
+     "origen": "Caso límite bajo: cerveza de 330 ml al 0,5 % vol.: 330 × 0,005 = 1,65 ml; × 0,789 = 1,30185 g = 0,130185 UBE, a mano"
+    },
+    {
+     "entrada": {
+      "volumen_ml": 200,
+      "graduacion": 12.5,
+      "bebidas": 1,
+      "sexo": "hombre"
+     },
+     "esperado": 1.9725,
+     "esperado_detalle": {
+      "gramos": 19.725,
+      "etanol_ml": 25,
+      "supera_limite": false,
+      "pct_limite": 98.625
+     },
+     "origen": "Caso cerca del límite de hombres (20 g): 200 ml al 12,5 % = 25 ml de alcohol; 25 × 0,789 = 19,725 g = 1,9725 UBE; 19,725 / 20 = 98,625 %, a mano"
+    }
+   ]
+  },
+  {
+   "id": "emisiones_co2_trayecto",
+   "descripcion": "Kilos de CO₂ equivalente de un trayecto por carretera según el tipo de vehículo y combustible, con los factores por kilómetro del año 2025 del MITECO, y reparto por persona.",
+   "fuente": "Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO), Registro de huella de carbono, compensación y proyectos de absorción de dióxido de carbono, «Factores de emisión 2007-2025» (versión V6, publicada el 7/5/2026), hoja «3. Vehículos y maquinaria», transporte por carretera, opción A.2 «distancia recorrida (km)», factores en kg CO₂e/km del año 2025: turismo gasolina 0,183, turismo diésel 0,159, turismo GLP 0,186, turismo GNC 0,181, furgoneta gasolina 0,238, furgoneta diésel 0,243, motocicleta 0,099, ciclomotor 0,058, camión diésel 0,768, autobús diésel 0,981. Emisiones directas (alcance 1), sin lubricantes",
+   "url_fuente": "https://www.miteco.gob.es/content/dam/miteco/es/cambio-climatico/temas/mitigacion-politicas-y-medidas/factoresemision_tcm30-542746.xlsx",
+   "tipo_fuente": "oficial",
+   "formula": "kg CO₂e = factor (kg CO₂e/km) × km del trayecto (× 2 si es ida y vuelta); por persona = kg CO₂e / personas en el vehículo",
+   "verificado_el": "2026-12-16",
+   "modulo": "emisiones_co2_trayecto",
+   "avisos_obligatorios": [
+    "Referencia orientativa"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "vehiculo": "turismo_gasolina",
+      "distancia_km": 100,
+      "trayecto": "ida",
+      "ocupantes": 1
+     },
+     "esperado": 18.3,
+     "esperado_detalle": {
+      "factor": 0.183,
+      "km_totales": 100,
+      "kg_persona": 18.3,
+      "g_km_persona": 183
+     },
+     "origen": "MITECO, «Factores de emisión 2007-2025» (V6), hoja «3. Vehículos y maquinaria», opción A.2 (km), año 2025: turismo de gasolina 0,183 kg CO₂e/km. 100 km × 0,183 = 18,3 kg, a mano"
+    },
+    {
+     "entrada": {
+      "vehiculo": "turismo_gasoleo",
+      "distancia_km": 450,
+      "trayecto": "ida_vuelta",
+      "ocupantes": 2
+     },
+     "esperado": 143.1,
+     "esperado_detalle": {
+      "factor": 0.159,
+      "km_totales": 900,
+      "kg_persona": 71.55,
+      "g_km_persona": 79.5
+     },
+     "origen": "MITECO, «Factores de emisión 2007-2025» (V6), hoja «3. Vehículos y maquinaria», opción A.2 (km), año 2025: turismo diésel 0,159. Ida y vuelta: 450 × 2 = 900 km; 900 × 0,159 = 143,1 kg; / 2 personas = 71,55 kg, a mano"
+    },
+    {
+     "entrada": {
+      "vehiculo": "motocicleta",
+      "distancia_km": 35.5,
+      "trayecto": "ida",
+      "ocupantes": 1
+     },
+     "esperado": 3.5145,
+     "esperado_detalle": {
+      "factor": 0.099,
+      "km_totales": 35.5
+     },
+     "origen": "MITECO, «Factores de emisión 2007-2025» (V6), hoja «3. Vehículos y maquinaria», opción A.2 (km), año 2025: motocicletas 0,099. 35,5 × 0,099 = 3,5145 kg, a mano"
+    },
+    {
+     "entrada": {
+      "vehiculo": "autobus_gasoleo",
+      "distancia_km": 200,
+      "trayecto": "ida",
+      "ocupantes": 40
+     },
+     "esperado": 196.2,
+     "esperado_detalle": {
+      "factor": 0.981,
+      "kg_persona": 4.905,
+      "g_km_persona": 24.525
+     },
+     "origen": "MITECO, «Factores de emisión 2007-2025» (V6), hoja «3. Vehículos y maquinaria», opción A.2 (km), año 2025: autobús diésel 0,981. 200 × 0,981 = 196,2 kg; / 40 personas = 4,905 kg, a mano"
+    },
+    {
+     "entrada": {
+      "vehiculo": "camion_gasoleo",
+      "distancia_km": 1000,
+      "trayecto": "ida",
+      "ocupantes": 1
+     },
+     "esperado": 768,
+     "esperado_detalle": {
+      "factor": 0.768,
+      "km_totales": 1000
+     },
+     "origen": "MITECO, «Factores de emisión 2007-2025» (V6), hoja «3. Vehículos y maquinaria», opción A.2 (km), año 2025: camiones (N2, N3) diésel 0,768. 1.000 × 0,768 = 768 kg, a mano"
+    },
+    {
+     "entrada": {
+      "vehiculo": "ciclomotor",
+      "distancia_km": 0.5,
+      "trayecto": "ida",
+      "ocupantes": 1
+     },
+     "esperado": 0.029,
+     "esperado_detalle": {
+      "factor": 0.058,
+      "km_totales": 0.5
+     },
+     "origen": "Caso límite de distancia mínima. MITECO, «Factores de emisión 2007-2025» (V6), hoja «3. Vehículos y maquinaria», opción A.2 (km), año 2025: ciclomotores 0,058. 0,5 × 0,058 = 0,029 kg, a mano"
+    },
+    {
+     "entrada": {
+      "vehiculo": "furgoneta_gasoleo",
+      "distancia_km": 12.5,
+      "trayecto": "ida_vuelta",
+      "ocupantes": 3
+     },
+     "esperado": 6.075,
+     "esperado_detalle": {
+      "factor": 0.243,
+      "km_totales": 25,
+      "kg_persona": 2.025
+     },
+     "origen": "MITECO, «Factores de emisión 2007-2025» (V6), hoja «3. Vehículos y maquinaria», opción A.2 (km), año 2025: furgonetas diésel 0,243. 12,5 × 2 = 25 km; 25 × 0,243 = 6,075 kg; / 3 = 2,025 kg, a mano"
+    },
+    {
+     "entrada": {
+      "vehiculo": "turismo_gnc",
+      "distancia_km": 20000,
+      "trayecto": "ida_vuelta",
+      "ocupantes": 60
+     },
+     "esperado": 7240,
+     "esperado_detalle": {
+      "factor": 0.181,
+      "km_totales": 40000,
+      "kg_persona": 120.6667
+     },
+     "origen": "Caso límite máximo. MITECO, «Factores de emisión 2007-2025» (V6), hoja «3. Vehículos y maquinaria», opción A.2 (km), año 2025: turismo GNC 0,181. 20.000 × 2 = 40.000 km; 40.000 × 0,181 = 7.240 kg; / 60 = 120,6667 kg, a mano"
+    }
+   ]
+  },
+  {
+   "id": "horas_extra",
+   "descripcion": "Horas extraordinarias de un periodo (por encima de la jornada pactada) y margen que queda del máximo anual de 80 horas extra del Estatuto de los Trabajadores, reducido en proporción para jornadas inferiores a la general.",
+   "fuente": "BOE, Estatuto de los Trabajadores (Real Decreto Legislativo 2/2015, BOE-A-2015-11430): art. 35.1, «Tendrán la consideración de horas extraordinarias aquellas horas de trabajo que se realicen sobre la duración máxima de la jornada ordinaria de trabajo»; art. 35.2, «El número de horas extraordinarias no podrá ser superior a ochenta al año […]. Para los trabajadores que por la modalidad o duración de su contrato realizasen una jornada en cómputo anual inferior a la jornada general en la empresa, el número máximo anual de horas extraordinarias se reducirá en la misma proporción que exista entre tales jornadas», y no se computan las compensadas con descanso en los cuatro meses siguientes; art. 34.1, jornada ordinaria máxima de cuarenta horas semanales de promedio en cómputo anual",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430",
+   "tipo_fuente": "oficial",
+   "formula": "horas extra del periodo = máx(0; horas trabajadas − jornada semanal × semanas); límite anual = 80 × jornada semanal / jornada completa; margen = límite − (extra previas + extra del periodo)",
+   "verificado_el": "2026-12-16",
+   "modulo": "horas_extra",
+   "avisos_obligatorios": [
+    "Referencia orientativa"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "jornada_semanal": 40,
+      "jornada_completa": 40,
+      "semanas": 1,
+      "horas_trabajadas": 45,
+      "horas_extra_previas": 0
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "ordinarias": 40,
+      "faltan": 0,
+      "limite_anual": 80,
+      "acumuladas": 5,
+      "restantes": 75,
+      "supera_limite": false
+     },
+     "origen": "Una semana de 40 h pactadas con 45 trabajadas: 45 − 40 = 5 h extra; límite 80 × 40/40 = 80; margen 80 − 5 = 75, a mano"
+    },
+    {
+     "entrada": {
+      "jornada_semanal": 40,
+      "jornada_completa": 40,
+      "semanas": 4,
+      "horas_trabajadas": 168,
+      "horas_extra_previas": 20
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "ordinarias": 160,
+      "limite_anual": 80,
+      "acumuladas": 28,
+      "restantes": 52,
+      "supera_limite": false
+     },
+     "origen": "4 semanas × 40 = 160 h ordinarias; 168 − 160 = 8 h extra; con 20 previas suman 28; margen 80 − 28 = 52, a mano"
+    },
+    {
+     "entrada": {
+      "jornada_semanal": 20,
+      "jornada_completa": 40,
+      "semanas": 10,
+      "horas_trabajadas": 215,
+      "horas_extra_previas": 30
+     },
+     "esperado": 15,
+     "esperado_detalle": {
+      "ordinarias": 200,
+      "limite_anual": 40,
+      "acumuladas": 45,
+      "restantes": -5,
+      "supera_limite": true
+     },
+     "origen": "Jornada parcial de 20 h con 40 de jornada completa: límite 80 × 20/40 = 40 h. 10 semanas × 20 = 200 h; 215 − 200 = 15 extra; 30 + 15 = 45 > 40; margen −5, a mano"
+    },
+    {
+     "entrada": {
+      "jornada_semanal": 37.5,
+      "jornada_completa": 37.5,
+      "semanas": 52,
+      "horas_trabajadas": 1950,
+      "horas_extra_previas": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "ordinarias": 1950,
+      "faltan": 0,
+      "limite_anual": 80,
+      "acumuladas": 0,
+      "restantes": 80,
+      "supera_limite": false
+     },
+     "origen": "Caso límite: 37,5 × 52 = 1.950 h ordinarias y 1.950 trabajadas, así que 0 extra; límite 80 × 37,5/37,5 = 80, a mano"
+    },
+    {
+     "entrada": {
+      "jornada_semanal": 40,
+      "jornada_completa": 40,
+      "semanas": 2,
+      "horas_trabajadas": 70,
+      "horas_extra_previas": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "ordinarias": 80,
+      "faltan": 10,
+      "limite_anual": 80,
+      "restantes": 80
+     },
+     "origen": "No llega a la jornada: 2 × 40 = 80 h ordinarias, 70 trabajadas: no hay extra y faltan 80 − 70 = 10 h, a mano"
+    },
+    {
+     "entrada": {
+      "jornada_semanal": 30,
+      "jornada_completa": 37.5,
+      "semanas": 3,
+      "horas_trabajadas": 100,
+      "horas_extra_previas": 54
+     },
+     "esperado": 10,
+     "esperado_detalle": {
+      "ordinarias": 90,
+      "limite_anual": 64,
+      "acumuladas": 64,
+      "restantes": 0,
+      "supera_limite": false
+     },
+     "origen": "Caso límite exacto: límite 80 × 30/37,5 = 64 h; 3 × 30 = 90 h ordinarias; 100 − 90 = 10 extra; 54 + 10 = 64 = límite, margen 0 y no lo supera (el límite es «no superior»), a mano"
+    },
+    {
+     "entrada": {
+      "jornada_semanal": 37.5,
+      "jornada_completa": 40,
+      "semanas": 53,
+      "horas_trabajadas": 2200.5,
+      "horas_extra_previas": 0
+     },
+     "esperado": 213,
+     "esperado_detalle": {
+      "ordinarias": 1987.5,
+      "limite_anual": 75,
+      "acumuladas": 213,
+      "restantes": -138,
+      "supera_limite": true
+     },
+     "origen": "Caso grande: 37,5 × 53 = 1.987,5 h ordinarias; 2.200,5 − 1.987,5 = 213 h extra; límite 80 × 37,5/40 = 75; 213 > 75, margen 75 − 213 = −138, a mano"
+    }
+   ]
+  },
+  {
+   "id": "horas_trabajadas",
+   "descripcion": "Horas de trabajo efectivo al día y a la semana a partir de la hora de entrada, la de salida y el descanso no computado, comparadas con las referencias de 9 horas diarias y 40 semanales del Estatuto de los Trabajadores.",
+   "fuente": "BOE, Estatuto de los Trabajadores (Real Decreto Legislativo 2/2015, BOE-A-2015-11430): art. 34.1, «La duración máxima de la jornada ordinaria de trabajo será de cuarenta horas semanales de trabajo efectivo de promedio en cómputo anual»; art. 34.3, «El número de horas ordinarias de trabajo efectivo no podrá ser superior a nueve diarias, salvo que por convenio colectivo o, en su defecto, acuerdo entre la empresa y los representantes de los trabajadores, se establezca otra distribución del tiempo de trabajo diario». El cálculo de horas y minutos es aritmética",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430",
+   "tipo_fuente": "oficial",
+   "formula": "minutos brutos = (salida − entrada) mod 24 h; horas al día = (minutos brutos − descanso) / 60; horas a la semana = horas al día × días; referencias: 9 h diarias y 40 h semanales de promedio anual",
+   "verificado_el": "2026-12-16",
+   "modulo": "horas_trabajadas",
+   "avisos_obligatorios": [
+    "Referencia orientativa"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "entrada": "09:00",
+      "salida": "17:00",
+      "descanso_min": 30,
+      "dias_semana": 5
+     },
+     "esperado": 7.5,
+     "esperado_detalle": {
+      "bruto_min": 480,
+      "minutos_dia": 450,
+      "horas_semana": 37.5,
+      "supera_9_h": false,
+      "supera_40_h": false
+     },
+     "origen": "De 09:00 a 17:00 hay 8 h = 480 min; 480 − 30 = 450 min = 7,5 h; × 5 días = 37,5 h, a mano"
+    },
+    {
+     "entrada": {
+      "entrada": "08:00",
+      "salida": "18:00",
+      "descanso_min": 60,
+      "dias_semana": 5
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "bruto_min": 600,
+      "minutos_dia": 540,
+      "horas_semana": 45,
+      "supera_9_h": false,
+      "supera_40_h": true
+     },
+     "origen": "Caso límite: 10 h − 60 min = 9 h exactas (no superan las 9 diarias); × 5 = 45 h, que superan las 40, a mano"
+    },
+    {
+     "entrada": {
+      "entrada": "22:00",
+      "salida": "06:00",
+      "descanso_min": 30,
+      "dias_semana": 5
+     },
+     "esperado": 7.5,
+     "esperado_detalle": {
+      "bruto_min": 480,
+      "minutos_dia": 450,
+      "horas_semana": 37.5
+     },
+     "origen": "Turno de noche que cruza la medianoche: de 22:00 a 24:00 son 2 h y de 00:00 a 06:00 otras 6 h = 8 h = 480 min; − 30 = 450 min = 7,5 h; × 5 = 37,5 h, a mano"
+    },
+    {
+     "entrada": {
+      "entrada": "09:00",
+      "salida": "20:15",
+      "descanso_min": 45,
+      "dias_semana": 4
+     },
+     "esperado": 10.5,
+     "esperado_detalle": {
+      "bruto_min": 675,
+      "minutos_dia": 630,
+      "horas_semana": 42,
+      "supera_9_h": true,
+      "supera_40_h": true
+     },
+     "origen": "De 09:00 a 20:15 hay 11 h 15 min = 675 min; − 45 = 630 min = 10,5 h; × 4 = 42 h. Supera 9 diarias y 40 semanales, a mano"
+    },
+    {
+     "entrada": {
+      "entrada": "07:30",
+      "salida": "15:00",
+      "descanso_min": 0,
+      "dias_semana": 6
+     },
+     "esperado": 7.5,
+     "esperado_detalle": {
+      "bruto_min": 450,
+      "minutos_dia": 450,
+      "horas_semana": 45,
+      "supera_40_h": true
+     },
+     "origen": "Sin descanso: de 07:30 a 15:00 hay 7 h 30 min = 450 min = 7,5 h; × 6 días = 45 h, a mano"
+    },
+    {
+     "entrada": {
+      "entrada": "00:00",
+      "salida": "23:59",
+      "descanso_min": 0,
+      "dias_semana": 1
+     },
+     "esperado": 23.98333,
+     "esperado_detalle": {
+      "bruto_min": 1439,
+      "minutos_dia": 1439,
+      "horas_semana": 23.98333,
+      "supera_9_h": true,
+      "supera_40_h": false
+     },
+     "origen": "Caso límite: de 00:00 a 23:59 hay 23 × 60 + 59 = 1.439 min; / 60 = 23,98333 h, a mano"
+    },
+    {
+     "entrada": {
+      "entrada": "08:15",
+      "salida": "12:45",
+      "descanso_min": 0,
+      "dias_semana": 5
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "bruto_min": 270,
+      "horas_semana": 22.5,
+      "supera_9_h": false
+     },
+     "origen": "De 08:15 a 12:45 hay 4 h 30 min = 270 min = 4,5 h; × 5 = 22,5 h, a mano"
     }
    ]
   }

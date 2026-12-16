@@ -38,7 +38,7 @@ Cada una solo si hay fuente oficial o DOI verificable; si no, `[descartada: moti
 - [ ] consumo_calefaccion / bomba de calor (IDAE)
 - [ ] placas_solares_ahorro (IDAE / PVGIS de la Comisión Europea)
 - [ ] gasto_agua_hogar (litros/persona/día: INE Encuesta del agua)
-- [ ] reparto_gastos_compartidos (aritmética)
+- [x] reparto_gastos_compartidos (Código Civil arts. 393 y 395, BOE, presunción de partes iguales; saldos y pagos para saldar): hecha (fabrica/nuevas/reparto_gastos_compartidos.json)
 - [x] precio_por_unidad (RD 3423/2000, BOE-A-2000-24118, art. 2.b y 3, texto consolidado abierto): hecha (fabrica/nuevas/precio_por_unidad.json)
 - [ ] descuento_y_recargo / IVA incluido-excluido con tipos del BOE (solo cálculo del precio, no declaración)
 - [x] propina_division_cuenta (aritmética; respaldo: INE, Manual básico de estadística cap. 6; no recomienda ningún %): hecha (fabrica/nuevas/propina_division_cuenta.json)
@@ -50,8 +50,8 @@ Cada una solo si hay fuente oficial o DOI verificable; si no, `[descartada: moti
 - [x] consumo_l_100km y km/l ↔ mpg (NIST SP 811 B.8 y HB 44; fueleconomy.gov no respondía): hecha como consumo_combustible_conversion (fabrica/nuevas/consumo_combustible_conversion.json; necesita el dominio www.nist.gov)
 - [ ] coste_kilometro_coche (combustible + mantenimiento declarados por el usuario)
 - [ ] coche_electrico_coste_carga (IDAE)
-- [ ] distancia_frenado (DGT)
-- [ ] emisiones_co2_trayecto (MITECO factores de emisión)
+- [ ] distancia_frenado (DGT) [descartada: la DGT no publica ninguna fórmula ni tabla de distancia de frenado; solo da ejemplos sueltos y que no cuadran entre sí (revista DGT 2013: detención de 98 m a 120 km/h en seco; revista DGT 2020: 33 m de reacción + casi 81 m de frenado = 114 m), con tiempo de reacción de 0,75 s en la guía «La velocidad» y de 1 s en los reportajes; para frenar haría falta inventar un coeficiente de rozamiento]
+- [x] emisiones_co2_trayecto (MITECO, Factores de emisión 2007-2025 V6, kg CO2e/km del año 2025 por tipo de vehículo; fichero oficial .xlsx abierto y leído celda a celda): hecha (fabrica/nuevas/emisiones_co2_trayecto.json; necesita el dominio www.miteco.gob.es)
 - [ ] cambio_horario_jet_lag / diferencia horaria (IANA tz)
 ### Salud y deporte
 - [ ] peso_ideal (fórmulas publicadas con DOI) · grasa_corporal_navy [descartada: no se pudo abrir la fuente primaria (informes NHRC 84-11/84-29 de Hodgdon y Beckett, sin DOI; DTIC devuelve 403) y los coeficientes solo constan en webs secundarias]  · cintura_altura (NICE)
@@ -59,21 +59,21 @@ Cada una solo si hay fuente oficial o DOI verificable; si no, `[descartada: moti
 - [ ] pasos_a_km · calorias_caminar (Compendium 2024)
 - [ ] vo2max_estimado (Cooper, DOI) · zonas_frecuencia_cardiaca (Karvonen, DOI)
 - [ ] sueño_ciclos (solo con fuente sanitaria oficial)
-- [ ] proteina_diaria (EFSA) · alcohol_unidades (Ministerio de Sanidad UBE)
+- [ ] proteina_diaria (EFSA) · [x] alcohol_unidades (Ministerio de Sanidad: 1 UBE = 10 g, límites 20 g/día hombres y 10 g/día mujeres, informe 2020 abierto; densidad del etanol 0,7893 g/cm³ de PubChem/NIH): hecha (fabrica/nuevas/alcohol_unidades.json; necesita el dominio www.sanidad.gob.es)
 - [ ] peso_discos_barra [descartada: la fuente de pesos de barra y discos (IWF, iwf.sport) devuelve 403 y no se pudo abrir ni comprobar] · 1rm variantes de fórmula (Epley, Brzycki con DOI)
 ### Trabajo y estudios
 - [x] nota_media_ponderada · nota_necesaria_examen (RD 1125/2003 art. 5.3, BOE): hecha (fabrica/nuevas/nota_media_ponderada.json)
 - [ ] nota_selectividad_pau (fórmula oficial del Ministerio/BOE)
-- [ ] horas_trabajadas y horas extra (aritmética; límites ET art. 35 BOE)
+- [x] horas_trabajadas y horas extra (aritmética; ET arts. 34 y 35, BOE-A-2015-11430, texto consolidado abierto): hechas como dos calculadoras (fabrica/nuevas/horas_trabajadas.json y horas_extra.json)
 - [x] salario_hora_anual (ET arts. 34 y 31, BOE, abiertos y comprobados): hecha (fabrica/nuevas/salario_hora_anual.json)
 - [ ] preaviso_y_finiquito_dias (solo días, ET BOE; sin impuestos)
 - [ ] dias_habiles (calendario laboral oficial BOE)
 ### Matemáticas y conversiones
 - [x] conversor_unidades (SI, BIPM + NIST) · temperatura · longitud · peso · volumen: hecha (fabrica/nuevas/conversor_unidades.json; necesita los dominios www.bipm.org y www.nist.gov); cocina pendiente
-- [ ] porcentaje_de_un_numero · aumento_porcentual · media_mediana_moda (INE)
+- [ ] porcentaje_de_un_numero [descartada: duplicado de porcentaje_variacion, cuyo modo «parte» (total · p/100, «cuánto es el 20 % de una cantidad») y «aplicar» (aumento/descuento porcentual) ya lo cubren, con la misma fuente INE] · aumento_porcentual [descartada: ya está en porcentaje_variacion, modo «aplicar»] · media_mediana_moda (INE)
 - [x] area_perimetro_figuras (RD 157/2022 y RD 217/2022, BOE) · volumen_figuras (RD 217/2022) · teorema_pitagoras («relación pitagórica», RD 217/2022): hechas (fabrica/nuevas/area_perimetro_figuras.json, volumen_figuras.json, teorema_pitagoras.json)
 - [x] edad_exacta (Código Civil art. 5.1, de fecha a fecha): hecha (fabrica/nuevas/edad_exacta.json)
-- [ ] dias_hasta_fecha · semana_del_año (ISO 8601)
+- [ ] dias_hasta_fecha [descartada: duplicado de dias_entre_fechas, que ya calcula los días entre cualquier par de fechas, incluida «hoy → fecha» si el usuario pone hoy, y figura con la búsqueda «cuántos días faltan para una fecha»] · [x] semana_del_año como semana_del_anio (ISO 8601, texto reproducido en NIST FIPS PUB 4-1, cláusula 3.17, PDF abierto y comprobado; la norma ISO original es de pago y devuelve 403): hecha (fabrica/nuevas/semana_del_anio.json; necesita el dominio nvlpubs.nist.gov)
 - [x] numeros_romanos (RD 126/2014, BOE: «La numeración romana»; reglas de escritura = convención estándar, no del BOE): hecha (fabrica/nuevas/numeros_romanos.json) · [ ] base_binaria_hex
 ### Por país (variantes)
 - [ ] Cada calculadora verde → en-us, de, fr, it con la fuente oficial del país (unidades imperiales en en-us).
