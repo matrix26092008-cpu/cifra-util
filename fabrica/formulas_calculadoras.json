@@ -7870,6 +7870,1002 @@
      "origen": "Caso límite: 1 h/semana × 52 = 52 h; 1 €/h → 52 €/año; /12 = 4,33 €"
     }
    ]
+  },
+  {
+   "id": "area_perimetro_figuras",
+   "descripcion": "Área y perímetro de un cuadrado, un rectángulo, un triángulo (por sus tres lados) o un círculo (por su radio), con la longitud de la circunferencia.",
+   "fuente": "Real Decreto 157/2022 (Educación Primaria, BOE-A-2022-3296): «cálculo de áreas y perímetros de figuras planas»; Real Decreto 217/2022 (ESO, BOE-A-2022-4975): «Perímetros, áreas y volúmenes: interpretación, obtención de fórmulas y aplicación en formas planas». Las fórmulas son las de la geometría elemental; π = Math.PI",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975",
+   "tipo_fuente": "oficial",
+   "formula": "Cuadrado: A = a², P = 4a. Rectángulo: A = a·b, P = 2(a+b). Triángulo: A = √(s(s−a)(s−b)(s−c)) con s = (a+b+c)/2, P = a+b+c. Círculo: A = π·r², P = 2π·r",
+   "verificado_el": "2026-12-16",
+   "modulo": "area_perimetro_figuras",
+   "avisos_obligatorios": [
+    "geometría elemental"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "figura": "cuadrado",
+      "a": 5
+     },
+     "esperado": 25,
+     "esperado_detalle": {
+      "perimetro": 20
+     },
+     "origen": "Aritmética a mano: 5² = 25; 4·5 = 20"
+    },
+    {
+     "entrada": {
+      "figura": "rectangulo",
+      "a": 8,
+      "b": 5
+     },
+     "esperado": 40,
+     "esperado_detalle": {
+      "perimetro": 26
+     },
+     "origen": "Aritmética a mano: 8·5 = 40; 2·(8+5) = 26"
+    },
+    {
+     "entrada": {
+      "figura": "triangulo",
+      "a": 3,
+      "b": 4,
+      "c": 5
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "perimetro": 12
+     },
+     "origen": "Triángulo rectángulo 3-4-5: área = 3·4/2 = 6 (no por Herón); perímetro 3+4+5 = 12"
+    },
+    {
+     "entrada": {
+      "figura": "triangulo",
+      "a": 13,
+      "b": 14,
+      "c": 15
+     },
+     "esperado": 84,
+     "esperado_detalle": {
+      "perimetro": 42
+     },
+     "origen": "Triángulo 13-14-15: altura sobre el lado 14 = 12, área = 14·12/2 = 84 (ejemplo clásico); perímetro 42"
+    },
+    {
+     "entrada": {
+      "figura": "circulo",
+      "a": 5
+     },
+     "esperado": 78.539816,
+     "esperado_detalle": {
+      "perimetro": 31.415927,
+      "diametro": 10
+     },
+     "origen": "A = π·5² = 25π y P = 2π·5 = 10π con π = 3,14159265358979…; 25π = 78,539816…; 10π = 31,415927…"
+    },
+    {
+     "entrada": {
+      "figura": "circulo",
+      "a": 1
+     },
+     "esperado": 3.141593,
+     "esperado_detalle": {
+      "perimetro": 6.283185,
+      "diametro": 2
+     },
+     "origen": "Círculo unidad: área π = 3,14159265… y circunferencia 2π = 6,28318531…"
+    },
+    {
+     "entrada": {
+      "figura": "cuadrado",
+      "a": 0.5
+     },
+     "esperado": 0.25,
+     "esperado_detalle": {
+      "perimetro": 2
+     },
+     "origen": "Límite con decimales: 0,5² = 0,25; 4·0,5 = 2"
+    },
+    {
+     "entrada": {
+      "figura": "triangulo",
+      "a": 5,
+      "b": 5,
+      "c": 6
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "perimetro": 16
+     },
+     "origen": "Isósceles 5-5-6: altura sobre la base 6 = √(25−9) = 4, área = 6·4/2 = 12; perímetro 16"
+    },
+    {
+     "entrada": {
+      "figura": "rectangulo",
+      "a": 1000000,
+      "b": 0.001
+     },
+     "esperado": 1000,
+     "esperado_detalle": {
+      "perimetro": 2000000.002
+     },
+     "origen": "Límite de magnitudes: 1 000 000 · 0,001 = 1000; 2·(1 000 000 + 0,001) = 2 000 000,002"
+    }
+   ]
+  },
+  {
+   "id": "numeros_romanos",
+   "descripcion": "Convierte un número arábigo (1 a 3999) en romano y un número romano en arábigo, con el desglose símbolo a símbolo.",
+   "fuente": "Real Decreto 126/2014 (currículo básico de Educación Primaria, BOE-A-2014-2222), Matemáticas, bloque 2: «La numeración romana» y «Identifica los números romanos aplicando el conocimiento a la comprensión de dataciones» (norma hoy sustituida por el Real Decreto 157/2022); las reglas de escritura son la convención estándar, no las fija el BOE",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2222",
+   "tipo_fuente": "oficial",
+   "formula": "I=1, V=5, X=10, L=50, C=100, D=500, M=1000; se suman de mayor a menor; I, X y C restan delante de V/X, L/C y D/M (IV, IX, XL, XC, CD, CM); I, X, C y M no más de tres veces seguidas; V, L y D no se repiten; rango 1–3999",
+   "verificado_el": "2026-12-16",
+   "modulo": "numeros_romanos",
+   "avisos_obligatorios": [
+    "escritura estándar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": "1994"
+     },
+     "esperado": 1994,
+     "esperado_detalle": {
+      "romano": "MCMXCIV"
+     },
+     "origen": "1994 = 1000 (M) + 900 (CM) + 90 (XC) + 4 (IV)"
+    },
+    {
+     "entrada": {
+      "valor": "MCMXCIV"
+     },
+     "esperado": 1994,
+     "esperado_detalle": {
+      "romano": "MCMXCIV"
+     },
+     "origen": "M + CM + XC + IV = 1000 + 900 + 90 + 4 = 1994"
+    },
+    {
+     "entrada": {
+      "valor": "2026"
+     },
+     "esperado": 2026,
+     "esperado_detalle": {
+      "romano": "MMXXVI"
+     },
+     "origen": "2026 = 2000 (MM) + 20 (XX) + 6 (VI)"
+    },
+    {
+     "entrada": {
+      "valor": "4"
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "romano": "IV"
+     },
+     "origen": "Resta: V − I = 5 − 1 = 4"
+    },
+    {
+     "entrada": {
+      "valor": "1"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "romano": "I"
+     },
+     "origen": "Límite inferior: 1 = I"
+    },
+    {
+     "entrada": {
+      "valor": "3999"
+     },
+     "esperado": 3999,
+     "esperado_detalle": {
+      "romano": "MMMCMXCIX"
+     },
+     "origen": "Límite superior: 3000 (MMM) + 900 (CM) + 90 (XC) + 9 (IX)"
+    },
+    {
+     "entrada": {
+      "valor": "XLIX"
+     },
+     "esperado": 49,
+     "esperado_detalle": {
+      "romano": "XLIX"
+     },
+     "origen": "XL (40) + IX (9) = 49"
+    },
+    {
+     "entrada": {
+      "valor": "mdclxvi"
+     },
+     "esperado": 1666,
+     "esperado_detalle": {
+      "romano": "MDCLXVI"
+     },
+     "origen": "Minúsculas aceptadas: M+D+C+L+X+V+I = 1000+500+100+50+10+5+1 = 1666"
+    },
+    {
+     "entrada": {
+      "valor": "3888"
+     },
+     "esperado": 3888,
+     "esperado_detalle": {
+      "romano": "MMMDCCCLXXXVIII"
+     },
+     "origen": "3000 (MMM) + 800 (DCCC) + 80 (LXXX) + 8 (VIII): el más largo del rango"
+    }
+   ]
+  },
+  {
+   "id": "precio_por_unidad",
+   "descripcion": "Precio por kilo, litro o unidad de hasta tres ofertas para saber cuál sale más barata, con conversión entre g, kg, ml, cl, l y unidades.",
+   "fuente": "Real Decreto 3423/2000, de 15 de diciembre, por el que se regula la indicación de los precios de los productos ofrecidos a los consumidores y usuarios (BOE-A-2000-24118), arts. 2.b y 3",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2000-24118",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 3423/2000, de 15 de diciembre (BOE-A-2000-24118). Art. 2.b: «Precio por unidad de medida»: el precio final, incluidos el IVA y todos los demás impuestos, por un kilogramo, un litro, un metro, un metro cuadrado o un metro cúbico del producto o una unidad de producto. Art. 3.2: se indicará el precio por unidad de medida en los productos con indicación de cantidad y en los vendidos por unidades. Texto consolidado abierto el 16/12/2026 en https://www.boe.es/eli/es/rd/2000/12/15/3423/con. La calculadora no cubre metros ni m² y no aplica las unidades de referencia del anexo II."
+   ],
+   "formula": "precio por unidad de medida = precio final (con IVA) / cantidad expresada en kg, l o unidades; 1 kg = 1000 g; 1 l = 100 cl = 1000 ml",
+   "verificado_el": "2026-12-16",
+   "modulo": "precio_por_unidad",
+   "avisos_obligatorios": [
+    "Compara solo productos equivalentes"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "precio_a": 2.49,
+      "cantidad_a": 750,
+      "unidad_a": "g",
+      "precio_b": 4.2,
+      "cantidad_b": 1.5,
+      "unidad_b": "kg"
+     },
+     "esperado": 2.8,
+     "esperado_detalle": {
+      "unidad_base": "kg",
+      "ppu_a": 3.32,
+      "ppu_b": 2.8,
+      "mejor": "b",
+      "empate": false,
+      "mejor_ppu": 2.8,
+      "ahorro_pct": 15.6627
+     },
+     "origen": "A: 2,49 € / 0,750 kg = 3,32 €/kg; B: 4,20 / 1,5 = 2,80 €/kg. Aritmética a mano (art. 2.b RD 3423/2000)"
+    },
+    {
+     "entrada": {
+      "precio_a": 1.35,
+      "cantidad_a": 1,
+      "unidad_a": "l",
+      "precio_b": 0.69,
+      "cantidad_b": 500,
+      "unidad_b": "ml",
+      "precio_c": 2.1,
+      "cantidad_c": 150,
+      "unidad_c": "cl"
+     },
+     "esperado": 1.35,
+     "esperado_detalle": {
+      "unidad_base": "l",
+      "ppu_a": 1.35,
+      "ppu_b": 1.38,
+      "mejor": "a",
+      "empate": false,
+      "mejor_ppu": 1.35,
+      "ahorro_pct": 3.5714,
+      "ppu_c": 1.4
+     },
+     "origen": "A: 1,35 €/l; B: 0,69 / 0,5 l = 1,38 €/l; C: 2,10 / 1,5 l = 1,40 €/l. A mano"
+    },
+    {
+     "entrada": {
+      "precio_a": 3.6,
+      "cantidad_a": 12,
+      "unidad_a": "ud",
+      "precio_b": 1.5,
+      "cantidad_b": 6,
+      "unidad_b": "ud"
+     },
+     "esperado": 0.25,
+     "esperado_detalle": {
+      "unidad_base": "ud",
+      "ppu_a": 0.3,
+      "ppu_b": 0.25,
+      "mejor": "b",
+      "empate": false,
+      "mejor_ppu": 0.25,
+      "ahorro_pct": 16.6667
+     },
+     "origen": "A: 3,60/12 = 0,30 €/ud; B: 1,50/6 = 0,25 €/ud. A mano"
+    },
+    {
+     "entrada": {
+      "precio_a": 2,
+      "cantidad_a": 1,
+      "unidad_a": "kg",
+      "precio_b": 1,
+      "cantidad_b": 500,
+      "unidad_b": "g"
+     },
+     "esperado": 2.0,
+     "esperado_detalle": {
+      "unidad_base": "kg",
+      "ppu_a": 2.0,
+      "ppu_b": 2.0,
+      "mejor": "a",
+      "empate": true,
+      "mejor_ppu": 2.0,
+      "ahorro_pct": 0.0
+     },
+     "origen": "Empate: A 2 €/kg; B 1 €/0,5 kg = 2 €/kg. A mano"
+    },
+    {
+     "entrada": {
+      "precio_a": 5,
+      "cantidad_a": 250,
+      "unidad_a": "g",
+      "precio_b": 9,
+      "cantidad_b": 500,
+      "unidad_b": "g",
+      "precio_c": 16,
+      "cantidad_c": 1,
+      "unidad_c": "kg"
+     },
+     "esperado": 16.0,
+     "esperado_detalle": {
+      "unidad_base": "kg",
+      "ppu_a": 20.0,
+      "ppu_b": 18.0,
+      "mejor": "c",
+      "empate": false,
+      "mejor_ppu": 16.0,
+      "ahorro_pct": 20.0,
+      "ppu_c": 16.0
+     },
+     "origen": "A: 5/0,25 = 20; B: 9/0,5 = 18; C: 16/1 = 16 €/kg. A mano"
+    },
+    {
+     "entrada": {
+      "precio_a": 0.01,
+      "cantidad_a": 10,
+      "unidad_a": "g",
+      "precio_b": 0.5,
+      "cantidad_b": 1,
+      "unidad_b": "kg"
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "unidad_base": "kg",
+      "ppu_a": 1.0,
+      "ppu_b": 0.5,
+      "mejor": "b",
+      "empate": false,
+      "mejor_ppu": 0.5,
+      "ahorro_pct": 50.0
+     },
+     "origen": "Límite: A 0,01 €/0,010 kg = 1,00 €/kg; B 0,50 €/kg. A mano"
+    }
+   ]
+  },
+  {
+   "id": "propina_division_cuenta",
+   "descripcion": "Importe de la propina, total con propina y parte que paga cada persona al dividir una cuenta a partes iguales.",
+   "fuente": "Instituto Nacional de Estadística (INE), «Manual básico de estadística», capítulo 6 «Trabajar con porcentajes»: un porcentaje de una cantidad es cantidad · p / 100",
+   "url_fuente": "https://www.ine.es/ine/oposiciones/temario_2021/manual_basico_estadistica.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "INE, Manual básico de estadística, cap. 6 «Trabajar con porcentajes» (PDF abierto el 16/12/2026; el porcentaje se calcula sobre una base, y p % de una cantidad es cantidad · p/100). Que la propina sea voluntaria es el planteamiento de la calculadora, que no recomienda ningún porcentaje; la fuente solo respalda la aritmética."
+   ],
+   "formula": "propina = cuenta · p / 100; total = cuenta + propina; por persona = total / personas",
+   "verificado_el": "2026-12-16",
+   "modulo": "propina_division_cuenta",
+   "avisos_obligatorios": [
+    "La propina es voluntaria"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "cuenta": 60,
+      "propina_pct": 10,
+      "personas": 4
+     },
+     "esperado": 66.0,
+     "esperado_detalle": {
+      "propina": 6.0,
+      "total": 66.0,
+      "por_persona": 16.5,
+      "propina_por_persona": 1.5,
+      "cuenta_por_persona": 15.0
+     },
+     "origen": "A mano: 60·10/100 = 6; total 66; 66/4 = 16,5"
+    },
+    {
+     "entrada": {
+      "cuenta": 85.5,
+      "propina_pct": 15,
+      "personas": 3
+     },
+     "esperado": 98.325,
+     "esperado_detalle": {
+      "propina": 12.825,
+      "total": 98.325,
+      "por_persona": 32.775,
+      "propina_por_persona": 4.275,
+      "cuenta_por_persona": 28.5
+     },
+     "origen": "A mano: 85,5·0,15 = 12,825; total 98,325; /3 = 32,775"
+    },
+    {
+     "entrada": {
+      "cuenta": 100,
+      "propina_pct": 0,
+      "personas": 5
+     },
+     "esperado": 100.0,
+     "esperado_detalle": {
+      "propina": 0.0,
+      "total": 100.0,
+      "por_persona": 20.0,
+      "propina_por_persona": 0.0,
+      "cuenta_por_persona": 20.0
+     },
+     "origen": "Sin propina: total 100; 100/5 = 20 por persona"
+    },
+    {
+     "entrada": {
+      "cuenta": 23.4,
+      "propina_pct": 5,
+      "personas": 1
+     },
+     "esperado": 24.57,
+     "esperado_detalle": {
+      "propina": 1.17,
+      "total": 24.57,
+      "por_persona": 24.57,
+      "propina_por_persona": 1.17,
+      "cuenta_por_persona": 23.4
+     },
+     "origen": "A mano: 23,4·0,05 = 1,17; total 24,57; una persona"
+    },
+    {
+     "entrada": {
+      "cuenta": 250,
+      "propina_pct": 20,
+      "personas": 8
+     },
+     "esperado": 300.0,
+     "esperado_detalle": {
+      "propina": 50.0,
+      "total": 300.0,
+      "por_persona": 37.5,
+      "propina_por_persona": 6.25,
+      "cuenta_por_persona": 31.25
+     },
+     "origen": "A mano: 250·0,2 = 50; total 300; 300/8 = 37,5"
+    },
+    {
+     "entrada": {
+      "cuenta": 0.01,
+      "propina_pct": 0,
+      "personas": 1
+     },
+     "esperado": 0.01,
+     "esperado_detalle": {
+      "propina": 0.0,
+      "total": 0.01,
+      "por_persona": 0.01,
+      "propina_por_persona": 0.0,
+      "cuenta_por_persona": 0.01
+     },
+     "origen": "Límite: cuenta mínima 0,01 € sin propina"
+    },
+    {
+     "entrada": {
+      "cuenta": 1200,
+      "propina_pct": 100,
+      "personas": 6
+     },
+     "esperado": 2400.0,
+     "esperado_detalle": {
+      "propina": 1200.0,
+      "total": 2400.0,
+      "por_persona": 400.0,
+      "propina_por_persona": 200.0,
+      "cuenta_por_persona": 200.0
+     },
+     "origen": "Límite: propina del 100 %: total 2400; 2400/6 = 400"
+    }
+   ]
+  },
+  {
+   "id": "regla_72",
+   "descripcion": "Años que tarda un capital en duplicarse según la regla del 72 (72 dividido entre el tipo anual), comparados con el cálculo exacto ln 2 / ln(1 + r) del interés compuesto.",
+   "fuente": "Investor.gov (Comisión del Mercado de Valores de EE. UU., SEC): «What is compound interest?», apartado Rule of 72",
+   "url_fuente": "https://www.investor.gov/additional-resources/information/youth/teachers-classroom-resources/what-compound-interest",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Investor.gov (SEC). What is compound interest? Apartado Rule of 72: «Simply divide the number 72 by your investment's expected rate of return (interest rate)»; con un 9 %, «your investment will double in value about every 8 years (72 divided by 9 equals 8)». https://www.investor.gov/additional-resources/information/youth/teachers-classroom-resources/what-compound-interest (página abierta y leída el 16/12/2026; la fuente es en inglés, la fórmula exacta es matemática elemental)"
+   ],
+   "formula": "Años (regla del 72) = 72 / r, con r el tipo anual en %; años exactos = ln 2 / ln(1 + r/100) (de exigir (1 + r/100)^n = 2)",
+   "verificado_el": "2026-12-16",
+   "modulo": "regla_72",
+   "avisos_obligatorios": [
+    "La rentabilidad no está garantizada"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "tasa": 9.0
+     },
+     "esperado": 8.0,
+     "esperado_detalle": {
+      "aproximado": 8.0,
+      "exacto": 8.0432,
+      "diferencia": -0.0432
+     },
+     "origen": "Ejemplo de Investor.gov (SEC): con un 9 % la inversión se duplica «about every 8 years (72 divided by 9 equals 8)». Exacto = ln 2 / ln(1+r/100) = 8.0432 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 6.0
+     },
+     "esperado": 12.0,
+     "esperado_detalle": {
+      "aproximado": 12.0,
+      "exacto": 11.8957,
+      "diferencia": 0.1043
+     },
+     "origen": "72/6 = 12 a mano; exacto con Decimal.ln: ln2/ln1,06. Exacto = ln 2 / ln(1+r/100) = 11.8957 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 2.0
+     },
+     "esperado": 36.0,
+     "esperado_detalle": {
+      "aproximado": 36.0,
+      "exacto": 35.0028,
+      "diferencia": 0.9972
+     },
+     "origen": "72/2 = 36 a mano; exacto con Decimal.ln. Exacto = ln 2 / ln(1+r/100) = 35.0028 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 1.0
+     },
+     "esperado": 72.0,
+     "esperado_detalle": {
+      "aproximado": 72.0,
+      "exacto": 69.6607,
+      "diferencia": 2.3393
+     },
+     "origen": "72/1 = 72 a mano (tipo bajo: la regla se aleja del exacto). Exacto = ln 2 / ln(1+r/100) = 69.6607 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 72.0
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {
+      "aproximado": 1.0,
+      "exacto": 1.2781,
+      "diferencia": -0.2781
+     },
+     "origen": "72/72 = 1 a mano (tipo alto). Exacto = ln 2 / ln(1+r/100) = 1.2781 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 100.0
+     },
+     "esperado": 0.72,
+     "esperado_detalle": {
+      "aproximado": 0.72,
+      "exacto": 1.0,
+      "diferencia": -0.28
+     },
+     "origen": "72/100 = 0,72 a mano; con 100 % el capital se duplica exactamente en 1 año (1+1=2). Exacto = ln 2 / ln(1+r/100) = 1.0 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 0.5
+     },
+     "esperado": 144.0,
+     "esperado_detalle": {
+      "aproximado": 144.0,
+      "exacto": 138.9757,
+      "diferencia": 5.0243
+     },
+     "origen": "72/0,5 = 144 a mano (límite bajo). Exacto = ln 2 / ln(1+r/100) = 138.9757 calculado con Decimal.ln (40 dígitos)"
+    }
+   ]
+  },
+  {
+   "id": "teorema_pitagoras",
+   "descripcion": "Calcula la hipotenusa o un cateto de un triángulo rectángulo con el teorema de Pitágoras, y su área y perímetro.",
+   "fuente": "Real Decreto 217/2022 (ESO, BOE-A-2022-4975), Matemáticas, sentido espacial: «Relaciones geométricas como la congruencia, la semejanza y la relación pitagórica en figuras planas y tridimensionales: identificación y aplicación»",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975",
+   "tipo_fuente": "oficial",
+   "formula": "a² + b² = c² (a y b catetos, c hipotenusa). Hipotenusa c = √(a²+b²); cateto = √(c²−a²), con c > a",
+   "verificado_el": "2026-12-16",
+   "modulo": "teorema_pitagoras",
+   "avisos_obligatorios": [
+    "triángulos rectángulos"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 3,
+      "b": 4
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "area": 6,
+      "perimetro": 12
+     },
+     "origen": "Terna pitagórica 3-4-5: 9+16 = 25; área 3·4/2 = 6; perímetro 12"
+    },
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 5,
+      "b": 12
+     },
+     "esperado": 13,
+     "esperado_detalle": {
+      "area": 30,
+      "perimetro": 30
+     },
+     "origen": "Terna 5-12-13: 25+144 = 169; área 5·12/2 = 30; perímetro 30"
+    },
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 8,
+      "b": 15
+     },
+     "esperado": 17,
+     "esperado_detalle": {
+      "area": 60,
+      "perimetro": 40
+     },
+     "origen": "Terna 8-15-17: 64+225 = 289; área 60; perímetro 40"
+    },
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 1,
+      "b": 1
+     },
+     "esperado": 1.414214,
+     "esperado_detalle": {
+      "area": 0.5,
+      "perimetro": 3.414214
+     },
+     "origen": "Diagonal del cuadrado unidad: √2 = 1,41421356…; área 1/2; perímetro 2+√2"
+    },
+    {
+     "entrada": {
+      "buscar": "cateto",
+      "a": 5,
+      "b": 13
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "area": 30,
+      "perimetro": 30
+     },
+     "origen": "Terna 5-12-13: 13² − 5² = 169 − 25 = 144 = 12²"
+    },
+    {
+     "entrada": {
+      "buscar": "cateto",
+      "a": 3,
+      "b": 5
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "area": 6,
+      "perimetro": 12
+     },
+     "origen": "Terna 3-4-5: 5² − 3² = 16 = 4²"
+    },
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 0.3,
+      "b": 0.4
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "area": 0.06,
+      "perimetro": 1.2
+     },
+     "origen": "Límite con decimales (3-4-5 a escala 0,1): 0,09+0,16 = 0,25 = 0,5²"
+    },
+    {
+     "entrada": {
+      "buscar": "cateto",
+      "a": 20,
+      "b": 29
+     },
+     "esperado": 21,
+     "esperado_detalle": {
+      "area": 210,
+      "perimetro": 70
+     },
+     "origen": "Terna 20-21-29: 29² − 20² = 841 − 400 = 441 = 21²"
+    }
+   ]
+  },
+  {
+   "id": "valor_futuro_aportaciones",
+   "descripcion": "Capital final de un capital inicial con aportaciones periódicas (anuales, semestrales, trimestrales o mensuales, al inicio o al final del periodo) y interés compuesto con la misma periodicidad.",
+   "fuente": "Plan de Educación Financiera (CNMV, Banco de España y Ministerio de Economía), Finanzas para Todos: actividad «Cálculo de ahorro e intereses» (interés compuesto Cf = C0(1 + r/n)^(nt)); Investor.gov (SEC): calculadora de interés compuesto con aportación y capitalización periódicas",
+   "url_fuente": "https://www.finanzasparatodos.es/programa-educacion-financiera/actividades/calculo_ahorro_intereses.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Plan de Educación Financiera (CNMV, Banco de España y Ministerio de Economía). Actividad «Cálculo de ahorro e intereses», Finanzas para Todos: interés compuesto Cf = C0 (1 + r/n)^(n·t), con n las veces al año que se capitalizan los intereses (PDF abierto y leído el 16/12/2026). La suma de aportaciones periódicas (serie geométrica de esa misma fórmula) es deducción matemática propia, no una cifra de la fuente; sus esperados se han obtenido con simulación periodo a periodo.",
+    "Investor.gov (SEC). Calculadora de interés compuesto: https://www.investor.gov/financial-tools-calculators/calculators/calculadora-de-interes-compuesto (comprobado el 16/12/2026: inversión inicial, contribución mensual y frecuencia de capitalización anual, semestral, trimestral, mensual o diaria)"
+   ],
+   "formula": "Con i = r/(100·m) y N = m·años: capital final = C0·(1+i)^N + A·((1+i)^N − 1)/i (aportación al final de cada periodo; al inicio, la parte de aportaciones por (1+i)); si i = 0, C0 + A·N",
+   "verificado_el": "2026-12-16",
+   "modulo": "valor_futuro_aportaciones",
+   "avisos_obligatorios": [
+    "La rentabilidad no está garantizada"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 100,
+      "rentabilidad": 0,
+      "anios": 10,
+      "frecuencia": 12,
+      "momento": "final"
+     },
+     "esperado": 12000.0,
+     "esperado_detalle": {
+      "capital_final": 12000.0,
+      "total_aportado": 12000.0,
+      "intereses": 0.0
+     },
+     "origen": "Sin interés: 100 € · 12 · 10 = 12.000 € (suma simple)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 1200,
+      "rentabilidad": 5,
+      "anios": 10,
+      "frecuencia": 1,
+      "momento": "final"
+     },
+     "esperado": 15093.471,
+     "esperado_detalle": {
+      "capital_final": 15093.471,
+      "total_aportado": 12000.0,
+      "intereses": 3093.471
+     },
+     "origen": "Simulación año a año con Decimal: s = s·1,05 + 1200 durante 10 años (anualidad de 1200 € al 5 %)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 1000,
+      "aportacion": 100,
+      "rentabilidad": 6,
+      "anios": 5,
+      "frecuencia": 12,
+      "momento": "final"
+     },
+     "esperado": 8325.8532,
+     "esperado_detalle": {
+      "capital_final": 8325.8532,
+      "total_aportado": 7000.0,
+      "intereses": 1325.8532
+     },
+     "origen": "Simulación mes a mes con Decimal (i = 0,5 %, 60 meses), aportación al final del mes"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 1000,
+      "aportacion": 100,
+      "rentabilidad": 6,
+      "anios": 5,
+      "frecuencia": 12,
+      "momento": "inicio"
+     },
+     "esperado": 8360.7382,
+     "esperado_detalle": {
+      "capital_final": 8360.7382,
+      "total_aportado": 7000.0,
+      "intereses": 1360.7382
+     },
+     "origen": "Misma simulación con la aportación al inicio de cada mes: s = (s + 100)·1,005"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 5000,
+      "aportacion": 500,
+      "rentabilidad": 3.5,
+      "anios": 20,
+      "frecuencia": 4,
+      "momento": "final"
+     },
+     "esperado": 67617.0478,
+     "esperado_detalle": {
+      "capital_final": 67617.0478,
+      "total_aportado": 45000.0,
+      "intereses": 22617.0478
+     },
+     "origen": "Simulación trimestre a trimestre con Decimal (i = 0,875 %, 80 trimestres)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 2000,
+      "rentabilidad": 4,
+      "anios": 8,
+      "frecuencia": 2,
+      "momento": "inicio"
+     },
+     "esperado": 38024.1419,
+     "esperado_detalle": {
+      "capital_final": 38024.1419,
+      "total_aportado": 32000.0,
+      "intereses": 6024.1419
+     },
+     "origen": "Simulación semestre a semestre con Decimal (i = 2 %, 16 semestres), aportación al inicio"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 10000,
+      "aportacion": 0,
+      "rentabilidad": 3,
+      "anios": 1,
+      "frecuencia": 12,
+      "momento": "final"
+     },
+     "esperado": 10304.1596,
+     "esperado_detalle": {
+      "capital_final": 10304.1596,
+      "total_aportado": 10000.0,
+      "intereses": 304.1596
+     },
+     "origen": "Solo capital: 10.000 · (1+0,03/12)^12 con la fórmula de la fuente Cf = C0(1+r/n)^(nt); simulación Decimal"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 2000,
+      "aportacion": 150,
+      "rentabilidad": -2,
+      "anios": 3,
+      "frecuencia": 12,
+      "momento": "final"
+     },
+     "esperado": 7128.8693,
+     "esperado_detalle": {
+      "capital_final": 7128.8693,
+      "total_aportado": 7400.0,
+      "intereses": -271.1307
+     },
+     "origen": "Rentabilidad negativa: simulación mes a mes con Decimal (i = −0,1667 %)"
+    }
+   ]
+  },
+  {
+   "id": "volumen_figuras",
+   "descripcion": "Volumen y superficie total de un cubo, un prisma rectangular, un cilindro, una esfera o un cono a partir de sus medidas.",
+   "fuente": "Real Decreto 217/2022 (ESO, BOE-A-2022-4975), Matemáticas, sentido de la medida: «Perímetros, áreas y volúmenes: interpretación, obtención de fórmulas y aplicación en formas planas y tridimensionales». Las fórmulas son las de la geometría elemental; π = Math.PI",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975",
+   "tipo_fuente": "oficial",
+   "formula": "Cubo: V = a³. Prisma: V = a·b·c. Cilindro: V = π·r²·h. Esfera: V = 4/3·π·r³. Cono: V = 1/3·π·r²·h. Superficie total: cubo 6a²; prisma 2(ab+bc+ac); cilindro 2πr(r+h); esfera 4πr²; cono πr(r+g) con g = √(r²+h²)",
+   "verificado_el": "2026-12-16",
+   "modulo": "volumen_figuras",
+   "avisos_obligatorios": [
+    "geometría elemental"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "figura": "cubo",
+      "a": 3
+     },
+     "esperado": 27,
+     "esperado_detalle": {
+      "superficie": 54
+     },
+     "origen": "Aritmética a mano: 3³ = 27; 6·3² = 54"
+    },
+    {
+     "entrada": {
+      "figura": "prisma",
+      "a": 4,
+      "b": 3,
+      "c": 2
+     },
+     "esperado": 24,
+     "esperado_detalle": {
+      "superficie": 52
+     },
+     "origen": "Aritmética a mano: 4·3·2 = 24; 2·(12+6+8) = 52"
+    },
+    {
+     "entrada": {
+      "figura": "cilindro",
+      "a": 2,
+      "b": 5
+     },
+     "esperado": 62.831853,
+     "esperado_detalle": {
+      "superficie": 87.964594
+     },
+     "origen": "V = π·2²·5 = 20π = 62,831853…; S = 2π·2·(2+5) = 28π = 87,964594… (π = 3,14159265358979…)"
+    },
+    {
+     "entrada": {
+      "figura": "cilindro",
+      "a": 1,
+      "b": 1
+     },
+     "esperado": 3.141593,
+     "esperado_detalle": {
+      "superficie": 12.566371
+     },
+     "origen": "Cilindro de radio y altura 1: V = π = 3,14159265…; S = 2π·1·2 = 4π = 12,566371…"
+    },
+    {
+     "entrada": {
+      "figura": "esfera",
+      "a": 3
+     },
+     "esperado": 113.097336,
+     "esperado_detalle": {
+      "superficie": 113.097336
+     },
+     "origen": "V = 4/3·π·27 = 36π = 113,097336…; S = 4π·9 = 36π (π = 3,14159265358979…)"
+    },
+    {
+     "entrada": {
+      "figura": "esfera",
+      "a": 1
+     },
+     "esperado": 4.18879,
+     "esperado_detalle": {
+      "superficie": 12.566371
+     },
+     "origen": "Esfera unidad: V = 4π/3 = 4,188790…; S = 4π = 12,566371…"
+    },
+    {
+     "entrada": {
+      "figura": "cono",
+      "a": 3,
+      "b": 4
+     },
+     "esperado": 37.699112,
+     "esperado_detalle": {
+      "superficie": 75.398224,
+      "generatriz": 5
+     },
+     "origen": "Generatriz √(9+16) = 5 (3-4-5); V = π·9·4/3 = 12π = 37,699112…; S = π·3·(3+5) = 24π = 75,398224…"
+    },
+    {
+     "entrada": {
+      "figura": "cubo",
+      "a": 0.1
+     },
+     "esperado": 0.001,
+     "esperado_detalle": {
+      "superficie": 0.06
+     },
+     "origen": "Límite con decimales: 0,1³ = 0,001; 6·0,01 = 0,06"
+    }
+   ]
   }
  ]
 }
