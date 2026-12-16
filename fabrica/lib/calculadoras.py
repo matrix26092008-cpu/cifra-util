@@ -256,3 +256,72 @@ def datos_vivienda(n_periodos: int = 8) -> dict:
     fuentes = [D["vt_fuente"]["total"], D["vt_fuente"]["hasta5"], D["vt_fuente"]["mas5"], D["vm_fuente"]]
     return {"datos": {"ultimo": ult, "periodos": periodos, "zonas": zonas, "vt": vt, "muni": muni},
             "fuentes": fuentes, "periodo": ult}
+
+
+# ------------------------------------------------------------------ datos de la calculadora de IPC (INE)
+MESES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre")
+
+
+def periodo_txt(p: str) -> str:
+    """Periodo de los datos en texto: trimestre «AAAAT#» -> «2.º trimestre de 2026»; mes «AAAA-MM» -> «diciembre de 2025»."""
+    if re.fullmatch(r"\d{4}-\d{2}", p or ""):
+        return f"{MESES[int(p[5:]) - 1]} de {p[:4]}"
+    return f"{p[-1]}.º trimestre de {p[:4]}"
+
+
+def de_periodo(p: str) -> str:
+    """«del 2.º trimestre de 2026» o «de diciembre de 2025» (para «Datos del…»)."""
+    return ("de " if re.fullmatch(r"\d{4}-\d{2}", p or "") else "del ") + periodo_txt(p)
+
+
+def datos_ipc_espana() -> dict:
+    """Índices mensuales del IPC general nacional (data/ipc_espana.json) que incrusta la calculadora de inflación como
+    DATOS = {primero:"AAAA-MM", ultimo:"AAAA-MM", v:[índices consecutivos]}. Devuelve {datos, fuentes, periodo} (periodo = último mes)."""
+    d = leer_json(RAIZ / "data" / "ipc_espana.json")
+    serie = d["series"][0]
+    obs = serie["observaciones"]
+    primero, ultimo = obs[0]["periodo"], obs[-1]["periodo"]
+    ordinal = lambda p: int(p[:4]) * 12 + int(p[5:]) - 1  # noqa: E731
+    assert [ordinal(o["periodo"]) for o in obs] == list(range(ordinal(primero), ordinal(ultimo) + 1)), "IPC con meses salteados"
+    fu = serie["fuente"]
+    fuente = {"id": "ine_ipc_general_nacional", "organismo": fu["organismo"], "operacion": fu["operacion"],
+              "tabla": f"Serie {fu['serie']}: «{serie['nombre']}», {d['unidad']}", "unidad": d["unidad"],
+              "url": fu["url"], "url_pagina": fu["url_pagina"], "licencia": fu["licencia"], "cita": fu["cita"],
+              "fecha_descarga": fu["fecha_descarga"], "ultima_actualizacion_fuente": fu["ultima_actualizacion_fuente"],
+              "sha256": fu["sha256"]}
+    return {"datos": {"primero": primero, "ultimo": ultimo, "v": [o["valor"] for o in obs]}, "fuentes": [fuente], "periodo": ultimo}
+
+
+def conjunto_datos(f: dict) -> str | None:
+    """Qué conjunto de datos incrusta la calculadora: None (ninguno), «vivienda» o «ipc_espana».
+    `usa_datos` puede ser true (= vivienda, compatibilidad), un nombre («ipc_espana») o la lista de ficheros de data/."""
+    u = f.get("usa_datos")
+    if not u:
+        return None
+    if u is True:
+        return "vivienda"
+    nombres = [u] if isinstance(u, str) else list(u)
+    for n in nombres:
+        n = n.removesuffix(".json")
+        if n.startswith("vivienda"):
+            return "vivienda"
+        if n == "ipc_espana":
+            return "ipc_espana"
+    raise ValueError(f"{f.get('id')}: conjunto de datos desconocido en usa_datos: {u!r}")
+
+
+def datos_calculadora(f: dict) -> dict | None:
+    """Despacha al cargador de datos que pide la fórmula (None si no usa datos): {datos, fuentes, periodo}."""
+    c = conjunto_datos(f)
+    return None if c is None else {"vivienda": datos_vivienda, "ipc_espana": datos_ipc_espana}[c]()
+
+
+def periodo_brief(f: dict) -> str:
+    """Periodo de los datos para el brief («no_aplica» si la calculadora no usa datos)."""
+    c = conjunto_datos(f)
+    if c is None:
+        return "no_aplica"
+    if c == "vivienda":
+        import vivienda as V
+        return V.cargar()["ultimo_vt"]
+    return datos_calculadora(f)["periodo"]

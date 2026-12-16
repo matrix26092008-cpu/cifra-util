@@ -65,8 +65,8 @@ def main():
             f = calc.formula(t["formula"])
             datos = {"calculadora": f, "cifras_citables": sorted(set(calc.cifras_citables(f))), "periodo_datos": None,
                      "ficha": None, "actualizado": f["verificado_el"]}
-            if f.get("usa_datos"):
-                dv = calc.datos_vivienda()
+            dv = calc.datos_calculadora(f)
+            if dv:
                 datos.update({"periodo_datos": dv["periodo"], "datos_incrustados": dv["datos"], "fuentes_datos": dv["fuentes"],
                               "actualizado": max(fu["ultima_actualizacion_fuente"] for fu in dv["fuentes"])[:10]})
             escribir_json(d / p["id"] / "datos.json", datos)

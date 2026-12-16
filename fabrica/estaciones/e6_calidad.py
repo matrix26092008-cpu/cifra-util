@@ -315,8 +315,8 @@ def c_fecha_calc(html, f, datos, loc="es"):
         if f"{d}/{m}/{a}" not in html:
             fallos.append(f"falta la fecha de actualización de {fu['id']}")
     p = datos.get("periodo_datos")
-    if p and f"{p[-1]}.º trimestre de {p[:4]}" not in html:
-        fallos.append("no se indica el trimestre de los datos")
+    if p and calc.periodo_txt(p) not in html:
+        fallos.append("no se indica el " + ("mes" if "-" in p else "trimestre") + " de los datos")
     return _rojo(fallos)
 
 

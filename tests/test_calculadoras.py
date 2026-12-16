@@ -40,8 +40,9 @@ R_ROBOT = json.loads((FAB / "config.json").read_text(encoding="utf-8"))["robot"]
 def html_sintetico(f):
     """Página mínima con los mismos bloques <script> que genera la estación 5 (datos + cálculo puro)."""
     h = ""
-    if f.get("usa_datos"):
-        h += '<script id="calc-datos">var DATOS=' + json.dumps(calc.datos_vivienda()["datos"]) + ";</script>\n"
+    dv = calc.datos_calculadora(f)
+    if dv:
+        h += '<script id="calc-datos">var DATOS=' + json.dumps(dv["datos"]) + ";</script>\n"
     return h + '<script id="calc-puro">\n' + (calc.dir_calculadora(f["id"]) / "puro.js").read_text(encoding="utf-8") + "\n</script>"
 
 
@@ -78,6 +79,39 @@ class Registro(unittest.TestCase):
         del f["fuente"]
         self.assertTrue(any("falta «fuente»" in x for x in calc.validar_registro(f, f["id"], REG)))
         self.assertTrue(calc.validar_registro(None, "no_existe", REG))
+
+
+class DatosIncrustados(unittest.TestCase):
+    """`usa_datos` elige el conjunto de datos que se incrusta: vivienda (también con true o la lista de ficheros) o IPC."""
+
+    def test_conjuntos(self):
+        self.assertIsNone(calc.conjunto_datos({"id": "x"}))
+        self.assertEqual(calc.conjunto_datos({"usa_datos": True}), "vivienda")
+        self.assertEqual(calc.conjunto_datos({"usa_datos": ["vivienda_valor_tasado.json"]}), "vivienda")
+        self.assertEqual(calc.conjunto_datos({"usa_datos": "ipc_espana"}), "ipc_espana")
+        with self.assertRaises(ValueError):
+            calc.conjunto_datos({"id": "x", "usa_datos": "no_existe"})
+
+    def test_periodo_txt_trimestre_y_mes(self):
+        self.assertEqual(calc.periodo_txt("2026T2"), "2.º trimestre de 2026")
+        self.assertEqual(calc.periodo_txt("2025-12"), "diciembre de 2025")
+
+    def test_ipc_recibe_sus_datos(self):
+        f = calc.formula("inflacion_ipc")
+        if f is None:
+            self.skipTest("inflacion_ipc aún no integrada")
+        dv = calc.datos_calculadora(f)
+        d = dv["datos"]
+        self.assertEqual((d["primero"], d["ultimo"]), ("2002-01", dv["periodo"]))
+        self.assertRegex(dv["periodo"], r"^\d{4}-\d{2}$")
+        self.assertEqual(len(d["v"]), (int(d["ultimo"][:4]) - 2002) * 12 + int(d["ultimo"][5:]))
+        for c in ("id", "organismo", "operacion", "tabla", "url", "url_pagina", "cita", "fecha_descarga", "ultima_actualizacion_fuente"):
+            self.assertTrue(dv["fuentes"][0][c], c)
+        self.assertNotIn("zonas", d)
+        self.assertIn("var DATOS={", html_sintetico(f))
+        self.assertEqual(calc.probar_js(html_sintetico(f), f), [])
+        self.assertIn("ultimo", calc.datos_calculadora(calc.formula("precio_vivienda_ambito"))["datos"])
+        self.assertIn("zonas", calc.datos_calculadora(calc.formula("precio_vivienda_ambito"))["datos"])
 
 
 class Formulas(unittest.TestCase):

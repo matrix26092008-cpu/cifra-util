@@ -1,0 +1,133 @@
+{
+ "formula": {
+  "id": "inflacion_ipc",
+  "descripcion": "Actualiza una cantidad entre dos meses con el IPC general nacional de España (INE, índice mensual base 2021).",
+  "fuente": "Instituto Nacional de Estadística (INE), Índice de Precios de Consumo (IPC), índice general nacional, base 2021 (serie IPC251852)",
+  "url_fuente": "https://www.ine.es/jaxiT3/Tabla.htm?t=50902",
+  "tipo_fuente": "oficial",
+  "formula": "Cantidad actualizada = cantidad · IPC(mes final) / IPC(mes inicial), con el índice general nacional mensual del INE (base 2021 = 100); variación % = (IPC final / IPC inicial − 1) · 100",
+  "verificado_el": "2026-12-16",
+  "modulo": "inflacion_ipc",
+  "usa_datos": "ipc_espana",
+  "avisos_obligatorios": [
+   "inflación personal"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "cantidad": 1000,
+     "desde": "2021-01",
+     "hasta": "2025-12"
+    },
+    "esperado": 1229.13,
+    "esperado_detalle": {
+     "indice_desde": 97.583,
+     "indice_hasta": 119.942,
+     "variacion_pct": 22.91
+    },
+    "origen": "Índices del fichero INE (IPC251852): 1.000 × 119,942 / 97,583 = 1.229,13 €"
+   },
+   {
+    "entrada": {
+     "cantidad": 100,
+     "desde": "2024-12",
+     "hasta": "2025-12"
+    },
+    "esperado": 102.92,
+    "esperado_detalle": {
+     "indice_desde": 116.534,
+     "indice_hasta": 119.942,
+     "variacion_pct": 2.92
+    },
+    "origen": "Índices INE: 100 × 119,942 / 116,534 = 102,92 €; el INE publica para diciembre de 2025 una tasa anual del 2,9 % (serie IPC251856)"
+   },
+   {
+    "entrada": {
+     "cantidad": 2500,
+     "desde": "2020-05",
+     "hasta": "2022-07"
+    },
+    "esperado": 2836.5,
+    "esperado_detalle": {
+     "indice_desde": 96.938,
+     "indice_hasta": 109.986
+    },
+    "origen": "Índices INE: 2.500 × 109,986 / 96,938 = 2.836,50 €"
+   },
+   {
+    "entrada": {
+     "cantidad": 500,
+     "desde": "2025-12",
+     "hasta": "2010-03"
+    },
+    "esperado": 361.17,
+    "esperado_detalle": {
+     "indice_desde": 119.942,
+     "indice_hasta": 86.639,
+     "variacion_pct": -27.77
+    },
+    "origen": "Hacia atrás en el tiempo, índices INE: 500 × 86,639 / 119,942 = 361,17 €"
+   },
+   {
+    "entrada": {
+     "cantidad": 1234.56,
+     "desde": "2002-01",
+     "hasta": "2025-12"
+    },
+    "esperado": 2129.66,
+    "esperado_detalle": {
+     "indice_desde": 69.53,
+     "indice_hasta": 119.942
+    },
+    "origen": "Todo el periodo disponible, índices INE: 1.234,56 × 119,942 / 69,53 = 2.129,66 €"
+   },
+   {
+    "entrada": {
+     "cantidad": 750,
+     "desde": "2023-06",
+     "hasta": "2023-06"
+    },
+    "esperado": 750.0,
+    "esperado_detalle": {
+     "variacion_pct": 0.0
+    },
+    "origen": "Caso límite: mismo mes, la cantidad no cambia"
+   },
+   {
+    "entrada": {
+     "cantidad": 100,
+     "desde": "2021-01",
+     "hasta": "2021-12"
+    },
+    "esperado": 106.54,
+    "esperado_detalle": {
+     "indice_desde": 97.583,
+     "indice_hasta": 103.965
+    },
+    "origen": "Índices INE: 100 × 103,965 / 97,583 = 106,54 €"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-inflacion-ipc",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "inflacion_ipc",
+  "slug": "calculadora-inflacion-ipc-espana",
+  "titulo_provisional": "Calculadora de inflación: actualiza una cantidad con el IPC de España",
+  "palabras_clave": [
+   "calculadora ipc",
+   "calculadora inflacion",
+   "actualizar cantidad con el ipc",
+   "calcular ipc entre dos fechas",
+   "variacion ipc",
+   "cuanto valdria hoy",
+   "calculadora ipc españa",
+   "inflacion acumulada españa"
+  ],
+  "grupo": "ahorro",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

@@ -30,7 +30,7 @@ página como JSON (`<script id="calc-datos">`): **sin fetch, sin recursos extern
 2. **Registro.** Añade la entrada a `formulas_calculadoras.json`: `id`, `descripcion`, `fuente`, `url_fuente` (https; dominio de
    `dominios_oficiales`, o `doi.org` para publicaciones), `tipo_fuente`, `formula` (texto), `verificado_el`, `modulo`,
    `avisos_obligatorios` (frases que la página debe contener, p. ej. «La rentabilidad no está garantizada»), `casos_prueba`
-   y, si usa datos de `data/`, `usa_datos`. Si hace falta un dominio nuevo, añádelo a `dominios_oficiales` solo si es oficial.
+   y, si usa datos de `data/`, `usa_datos` (conjunto que se incrusta como `DATOS`: `"vivienda"` —también `true` o la lista de ficheros de vivienda— o `"ipc_espana"`; uno nuevo se añade en `lib/calculadoras.py`: `datos_calculadora`). Si hace falta un dominio nuevo, añádelo a `dominios_oficiales` solo si es oficial.
 3. **Casos de prueba (≥ 5).** Cada uno: `entrada`, `esperado` (número principal), `esperado_detalle` (opcional, el resto de salidas)
    y `origen` (de dónde sale). **El esperado sale de un cálculo INDEPENDIENTE** (un ejemplo oficial, un valor conocido, una
    simulación mes a mes, aritmética a mano), **nunca copiado del propio módulo**. Incluye casos límite (tipo 0, sin dato…).

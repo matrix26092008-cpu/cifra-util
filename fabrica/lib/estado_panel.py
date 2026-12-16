@@ -41,7 +41,15 @@ def catalogo_cache():
 
 # ------------------------------------------------------------------ utilidades
 def periodo_txt(p: str) -> str:
+    if re.fullmatch(r"\d{4}-\d{2}", p or ""):
+        m = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre")
+        return f"{m[int(p[5:]) - 1]} de {p[:4]}"
     return f"{p[-1]}.º trimestre de {p[:4]}"
+
+
+def _de_periodo(p: str) -> str:
+    """«del 2.º trimestre de 2026» o «de diciembre de 2025»."""
+    return ("de " if re.fullmatch(r"\d{4}-\d{2}", p or "") else "del ") + periodo_txt(p)
 
 
 def fecha_es(iso: str) -> str:
@@ -99,7 +107,7 @@ def ficha_pieza(esp, p: dict, d: Path) -> dict:
         url = c["url_fuente"]
         vigencia = f"Fórmula comprobada con {len(c['casos_prueba'])} casos de prueba el {fecha_es(c['verificado_el'])}"
         if datos.get("periodo_datos"):
-            vigencia += f" · datos del {periodo_txt(datos['periodo_datos'])}"
+            vigencia += f" · datos {_de_periodo(datos['periodo_datos'])}"
     elif datos:
         f = datos["ficha"]
         textos = []
@@ -111,7 +119,7 @@ def ficha_pieza(esp, p: dict, d: Path) -> dict:
         fuente = "; ".join(textos)
         fv = f.get("fuente_vt") or {}
         url = fv.get("url_pagina") or ""
-        vigencia = f"Datos del {periodo_txt(f['periodo'])}"
+        vigencia = f"Datos {_de_periodo(f['periodo'])}"
         if fv.get("ultima_actualizacion_fuente"):
             vigencia += f" · actualizados por la fuente el {fecha_es(fv['ultima_actualizacion_fuente'])}"
     return {"tema": brief.get("titulo_provisional") or p.get("titulo") or "", "fuente": fuente, "url_fuente": url,

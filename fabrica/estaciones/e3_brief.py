@@ -90,9 +90,7 @@ def main():
             if fallos:
                 rechazar(p, "e3", "Sin fórmula verificada: " + "; ".join(fallos))
             else:
-                periodo = "no_aplica"
-                if f.get("usa_datos"):
-                    periodo = V.cargar()["ultimo_vt"]
+                periodo = calc.periodo_brief(f)
                 brief = {"pieza": p["id"], "tema": t["id"], "tipo": t["tipo"], "formula": f["id"], "slug": t["slug"],
                          "titulo_provisional": t["titulo_provisional"], "periodo": periodo,
                          "dato_unico": [f"Fórmula: {f['formula']}", f"Fuente ({f['tipo_fuente']}): {f['fuente']}",

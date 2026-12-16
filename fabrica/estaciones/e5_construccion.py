@@ -175,7 +175,7 @@ def pct(x):
 
 
 def periodo_txt(p):
-    return f"{p[-1]}.º trimestre de {p[:4]}"
+    return calc.periodo_txt(p)
 
 
 def fecha_es(iso):
@@ -476,7 +476,7 @@ def construir_calculadora(tema, f, datos, meta, cuerpo_md):
     periodo = datos.get("periodo_datos")
     pie = c["pie_fuentes"]
     if periodo:
-        pie = f"Datos del {periodo_txt(periodo)}. " + pie
+        pie = f"Datos {calc.de_periodo(periodo)}. " + pie
     raiz = idiomas.raiz_relativa(loc)
     base = construir.config_sitio().get("url_base", "").strip().rstrip("/")
     url = idiomas.url_publica(base, loc, tema["slug"]) if loc != "es" else f"{base}/{tema['categoria']}/{tema['slug']}/"
