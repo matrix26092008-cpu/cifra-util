@@ -1,0 +1,31 @@
+# Ideas de calculadoras (cola para que la fábrica no pare)
+
+El turno horario coge de aquí la siguiente tanda cuando no hay calculadoras en curso. Cada tanda la hace un agente
+siguiendo `fabrica/CALCULADORAS.md` (fuente oficial o DOI comprobado, ≥5 casos independientes). Si una no se puede
+verificar, se marca `[descartada: motivo]` y no se hace. Nunca pensiones, IRPF ni impuestos por esta vía.
+
+**Prioridad por visitas:** si un grupo de calculadoras recibe visitas reales (contador propio, sin contar las pruebas de
+Claude), la siguiente tanda es de ese grupo: variantes por país/idioma, por comunidad autónoma o calculadoras vecinas.
+
+## Primera tanda (en curso, 16/12/2026)
+- prestamos: tae_desde_tin, prestamo_personal, amortizacion_anticipada, ratio_endeudamiento
+- ahorro: deposito_plazo_fijo, ahorro_objetivo, inflacion_ipc, interes_legal_dinero
+- salud: indice_masa_corporal, calorias_diarias, frecuencia_cardiaca_maxima, agua_diaria
+- deporte/hogar: ritmo_carrera, consumo_electrico, coste_combustible_viaje, rentabilidad_alquiler
+
+## Siguientes
+- [ ] Variantes en en-us, de, fr e it de las de la primera tanda que salgan en verde (con la fuente oficial de cada país)
+- [ ] euribor_revision_hipoteca (Euríbor oficial del Banco de España, serie descargada)
+- [ ] hipoteca_variable_vs_fija (BdE)
+- [ ] cuota_alquiler_vs_compra (con datos oficiales de valor tasado)
+- [ ] vacaciones_proporcionales (Estatuto de los Trabajadores, art. 38, BOE)
+- [ ] dias_entre_fechas y plazos en días naturales
+- [ ] porcentaje_variacion / regla de tres (aritmética, cita de fuente educativa oficial)
+- [ ] velocidad_media y tiempo de viaje (DGT)
+- [ ] huella de consumo de agua del hogar (fuente oficial de consumos)
+- [ ] calorías gastadas por actividad (Compendium of Physical Activities, DOI)
+- [ ] peso de discos / barra para el gimnasio (aritmética)
+- [ ] interés de una tarjeta revolving (BdE)
+- [ ] coste real de un préstamo con comisiones (TAE, BdE)
+- [ ] crecimiento de un fondo indexado con inflación (CNMV)
+- [ ] cuánto cuesta un hijo (solo con estudio oficial verificable)
