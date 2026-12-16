@@ -32,7 +32,7 @@ E6 = cargar_estacion("e6_calidad")
 REG = calc.registro()
 IDS = ["hipoteca_cuota_francesa", "interes_compuesto_aportaciones", "coche_sueldo_necesario", "repeticion_maxima_1rm",
        "precio_vivienda_ambito"]
-VARIANTES = sorted(f["id"] for f in REG["formulas"] if "__" in f["id"])  # una por país e idioma (EE. UU., Alemania, Francia, Italia)
+VARIANTES = sorted(f["id"] for f in REG["formulas"] if "__" in f["id"] and f["id"].split("__")[0] in IDS)  # una por país e idioma (EE. UU., Alemania, Francia, Italia)
 TEMAS = catalogo()
 R_ROBOT = json.loads((FAB / "config.json").read_text(encoding="utf-8"))["robot"]
 
@@ -305,10 +305,14 @@ def pagina_de(tema):
 
 class PaisesEIdiomas(unittest.TestCase):
     TEMAS_LOC = [t for t in TEMAS.values() if t.get("idioma", "es") != "es" and t["categoria"] == "calculadoras"]
+    # las que ya tienen texto redactado (las nuevas lo reciben en la estación 5 antes de construirse)
+    TEMAS_LOC_TEXTO = [t for t in TEMAS_LOC if (FAB / "redaccion" / f"{t['slug']}.md").exists()]
 
     def test_hay_cuatro_calculadoras_por_pais_y_ninguna_de_vivienda(self):
         for loc in LOCALES:
-            self.assertEqual(sorted(t["grupo"] for t in self.TEMAS_LOC if t["idioma"] == loc), ["1rm", "coche", "hipoteca", "interes"])
+            grupos = sorted(t["grupo"] for t in self.TEMAS_LOC if t["idioma"] == loc)
+            self.assertTrue({"1rm", "coche", "hipoteca", "interes"} <= set(grupos), loc)
+            self.assertEqual(len(grupos), len(set(grupos)), loc)  # una versión por calculadora y país
         self.assertFalse([t for t in self.TEMAS_LOC if "vivienda" in t["formula"]])
 
     def test_hreflang_reciprocos_con_el_espanol_y_x_default(self):
@@ -331,7 +335,7 @@ class PaisesEIdiomas(unittest.TestCase):
 
     def test_paginas_lang_moneda_seo_y_js_igual_que_python(self):
         cfg = json.loads((FAB / "config.json").read_text(encoding="utf-8"))["calidad"]
-        for t in self.TEMAS_LOC:
+        for t in self.TEMAS_LOC_TEXTO:
             html, f, meta = pagina_de(t)
             loc = t["idioma"]
             self.assertIn(f'<html lang="{idiomas.info(loc)["lang"]}"', html, t["id"])

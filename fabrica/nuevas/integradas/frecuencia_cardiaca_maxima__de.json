@@ -1,0 +1,147 @@
+{
+ "formula": {
+  "id": "frecuencia_cardiaca_maxima__de",
+  "descripcion": "Geschätzte maximale Herzfrequenz (Tanaka) und Schläge je Prozent der Herzfrequenzreserve (Methode nach Karvonen).",
+  "fuente": "Publicación científica (no organismo oficial): Tanaka, Monahan y Seals (2001), J Am Coll Cardiol 37(1):153-156; Karvonen, Kentala y Mustala (1957), Ann Med Exp Biol Fenn 35(3):307-315",
+  "url_fuente": "https://doi.org/10.1016/S0735-1097(00)01054-8",
+  "tipo_fuente": "publicacion_cientifica",
+  "formula": "HFmax = 208 − 0,7 × Alter; Reserve = HFmax − Ruhepuls; Schläge bei p % = Ruhepuls + p × Reserve",
+  "verificado_el": "2026-12-16",
+  "modulo": "frecuencia_cardiaca_maxima",
+  "avisos_obligatorios": [
+   "Das ist eine Schätzung. Sie ersetzt keine Fachperson im Gesundheitswesen."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "edad": 35,
+     "fc_reposo": 55
+    },
+    "esperado": 183.5,
+    "esperado_detalle": {
+     "fcmax": 183.5,
+     "reserva": 128.5,
+     "p50": 119.25,
+     "p60": 132.1,
+     "p70": 144.95,
+     "p80": 157.8,
+     "p90": 170.65
+    },
+    "origen": "A mano: 208 − 0,7·35 = 183,5; reserva 183,5 − 55 = 128,5; reposo + p·reserva: 50 % = 119,25, 90 % = 170,65"
+   },
+   {
+    "entrada": {
+     "edad": 50,
+     "fc_reposo": 65
+    },
+    "esperado": 173.0,
+    "esperado_detalle": {
+     "fcmax": 173.0,
+     "reserva": 108.0,
+     "p50": 119.0,
+     "p60": 129.8,
+     "p70": 140.6,
+     "p80": 151.4,
+     "p90": 162.2
+    },
+    "origen": "A mano: 208 − 0,7·50 = 173; reserva 173 − 65 = 108; reposo + p·reserva: 50 % = 119, 90 % = 162,2"
+   },
+   {
+    "entrada": {
+     "edad": 25,
+     "fc_reposo": 48
+    },
+    "esperado": 190.5,
+    "esperado_detalle": {
+     "fcmax": 190.5,
+     "reserva": 142.5,
+     "p50": 119.25,
+     "p60": 133.5,
+     "p70": 147.75,
+     "p80": 162.0,
+     "p90": 176.25
+    },
+    "origen": "A mano: 208 − 0,7·25 = 190,5; reserva 190,5 − 48 = 142,5; reposo + p·reserva: 50 % = 119,25, 90 % = 176,25"
+   },
+   {
+    "entrada": {
+     "edad": 18,
+     "fc_reposo": 60
+    },
+    "esperado": 195.4,
+    "esperado_detalle": {
+     "fcmax": 195.4,
+     "reserva": 135.4,
+     "p50": 127.7,
+     "p60": 141.24,
+     "p70": 154.78,
+     "p80": 168.32,
+     "p90": 181.86
+    },
+    "origen": "A mano: 208 − 0,7·18 = 195,4; reserva 195,4 − 60 = 135,4; reposo + p·reserva: 50 % = 127,7, 90 % = 181,86 (límite de edad)"
+   },
+   {
+    "entrada": {
+     "edad": 90,
+     "fc_reposo": 100
+    },
+    "esperado": 145.0,
+    "esperado_detalle": {
+     "fcmax": 145.0,
+     "reserva": 45.0,
+     "p50": 122.5,
+     "p60": 127.0,
+     "p70": 131.5,
+     "p80": 136.0,
+     "p90": 140.5
+    },
+    "origen": "A mano: 208 − 0,7·90 = 145; reserva 145 − 100 = 45; reposo + p·reserva: 50 % = 122,5, 90 % = 140,5 (límite de edad)"
+   },
+   {
+    "entrada": {
+     "edad": 60,
+     "fc_reposo": 120
+    },
+    "esperado": 166.0,
+    "esperado_detalle": {
+     "fcmax": 166.0,
+     "reserva": 46.0,
+     "p50": 143.0,
+     "p60": 147.6,
+     "p70": 152.2,
+     "p80": 156.8,
+     "p90": 161.4
+    },
+    "origen": "A mano: 208 − 0,7·60 = 166; reserva 166 − 120 = 46; reposo + p·reserva: 50 % = 143, 90 % = 161,4 (pulso en reposo máximo)"
+   }
+  ],
+  "calculadora": "frecuencia_cardiaca_maxima",
+  "idioma": "de",
+  "pais": "DE",
+  "referencias": [
+   "Tanaka H, Monahan KD, Seals DR (2001). Age-predicted maximal heart rate revisited. Journal of the American College of Cardiology 37(1):153-156. https://doi.org/10.1016/S0735-1097(00)01054-8 (DOI y ecuación 208 − 0,7 × edad comprobados en Crossref y Europe PMC el 16/12/2026)",
+   "Karvonen MJ, Kentala E, Mustala O (1957). The effects of training on heart rate; a longitudinal study. Annales Medicinae Experimentalis et Biologiae Fenniae 35(3):307-315, PMID 13470504 (cita comprobada en Europe PMC el 16/12/2026; sin DOI ni enlace al texto completo: la fórmula de la reserva cardiaca se ha contrastado con fuentes secundarias, no con el original)"
+  ]
+ },
+ "tema": {
+  "id": "calc-fcmax-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "frecuencia_cardiaca_maxima__de",
+  "slug": "maximalpuls-rechner",
+  "titulo_provisional": "Maximalpuls-Rechner: maximale Herzfrequenz und Trainingszonen",
+  "palabras_clave": [
+   "maximalpuls berechnen",
+   "maximalpuls rechner",
+   "maximale herzfrequenz berechnen",
+   "herzfrequenz zonen rechner",
+   "karvonen formel rechner",
+   "trainingspuls berechnen",
+   "herzfrequenzreserve berechnen"
+  ],
+  "idioma": "de",
+  "pais": "DE",
+  "grupo": "salud"
+ },
+ "dominios_nuevos": []
+}

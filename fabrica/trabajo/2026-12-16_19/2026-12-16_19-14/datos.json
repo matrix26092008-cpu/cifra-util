@@ -1,0 +1,225 @@
+{
+ "calculadora": {
+  "id": "indice_masa_corporal__en-us",
+  "descripcion": "Adult body mass index and category (CDC and WHO), in pounds and inches or kilograms and centimeters.",
+  "fuente": "Centers for Disease Control and Prevention (CDC, EE. UU.): categorías de IMC de adultos; Organización Mundial de la Salud (OMS/WHO): Obesity and overweight",
+  "url_fuente": "https://www.cdc.gov/bmi/adult-calculator/index.html",
+  "tipo_fuente": "oficial",
+  "formula": "BMI = weight (kg) / height (m)²; pounds and inches converted with 1 lb = 0.45359237 kg and 1 in = 2.54 cm; adults (≥ 18): underweight < 18.5; healthy 18.5 to < 25; overweight 25 to < 30; obesity ≥ 30",
+  "verificado_el": "2026-12-16",
+  "modulo": "indice_masa_corporal",
+  "avisos_obligatorios": [
+   "General guidance. It does not replace a health professional."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "peso": 150,
+     "altura": 65,
+     "edad": 30,
+     "unidades": "imperial"
+    },
+    "esperado": 24.9611,
+    "esperado_detalle": {
+     "imc": 24.9611,
+     "categoria": 1,
+     "peso_min_lb": 111.1732,
+     "peso_max_lb": 150.2341
+    },
+    "origen": "Aritmética exacta con fracciones: 150 lb = 68,038855 kg (1 lb = 0,45359237 kg) y 65 in = 1,651 m (1 in = 0,0254 m); IMC = 68,038855 / 1,651² = 24,9611; categoría normal (18,5 a < 25)"
+   },
+   {
+    "entrada": {
+     "peso": 180,
+     "altura": 70,
+     "edad": 35,
+     "unidades": "imperial"
+    },
+    "esperado": 25.827,
+    "esperado_detalle": {
+     "imc": 25.827,
+     "categoria": 2,
+     "peso_min_lb": 128.9346,
+     "peso_max_lb": 174.236
+    },
+    "origen": "Aritmética exacta con fracciones: 180 lb = 81,646627 kg (1 lb = 0,45359237 kg) y 70 in = 1,778 m (1 in = 0,0254 m); IMC = 81,646627 / 1,778² = 25,827; categoría sobrepeso (25 a < 30)"
+   },
+   {
+    "entrada": {
+     "peso": 120,
+     "altura": 66,
+     "edad": 28,
+     "unidades": "imperial"
+    },
+    "esperado": 19.3683,
+    "esperado_detalle": {
+     "imc": 19.3683,
+     "categoria": 1,
+     "peso_min_lb": 114.6202,
+     "peso_max_lb": 154.8922
+    },
+    "origen": "Aritmética exacta con fracciones: 120 lb = 54,431084 kg (1 lb = 0,45359237 kg) y 66 in = 1,6764 m (1 in = 0,0254 m); IMC = 54,431084 / 1,6764² = 19,3683; categoría normal (18,5 a < 25)"
+   },
+   {
+    "entrada": {
+     "peso": 250,
+     "altura": 68,
+     "edad": 45,
+     "unidades": "imperial"
+    },
+    "esperado": 38.012,
+    "esperado_detalle": {
+     "imc": 38.012,
+     "categoria": 3,
+     "peso_min_lb": 121.6722,
+     "peso_max_lb": 164.4218
+    },
+    "origen": "Aritmética exacta con fracciones: 250 lb = 113,398093 kg (1 lb = 0,45359237 kg) y 68 in = 1,7272 m (1 in = 0,0254 m); IMC = 113,398093 / 1,7272² = 38,012; categoría obesidad (≥ 30)"
+   },
+   {
+    "entrada": {
+     "peso": 100,
+     "altura": 64,
+     "edad": 22,
+     "unidades": "imperial"
+    },
+    "esperado": 17.1648,
+    "esperado_detalle": {
+     "imc": 17.1648,
+     "categoria": 0,
+     "peso_min_lb": 107.7788,
+     "peso_max_lb": 145.647
+    },
+    "origen": "Aritmética exacta con fracciones: 100 lb = 45,359237 kg (1 lb = 0,45359237 kg) y 64 in = 1,6256 m (1 in = 0,0254 m); IMC = 45,359237 / 1,6256² = 17,1648; categoría bajo peso (< 18,5)"
+   },
+   {
+    "entrada": {
+     "peso": 130,
+     "altura": 66,
+     "edad": 18,
+     "unidades": "imperial"
+    },
+    "esperado": 20.9823,
+    "esperado_detalle": {
+     "imc": 20.9823,
+     "categoria": 1,
+     "peso_min_lb": 114.6202,
+     "peso_max_lb": 154.8922
+    },
+    "origen": "Aritmética exacta con fracciones: 130 lb = 58,967008 kg (1 lb = 0,45359237 kg) y 66 in = 1,6764 m (1 in = 0,0254 m); IMC = 58,967008 / 1,6764² = 20,9823; categoría normal (18,5 a < 25) (edad mínima admitida)"
+   },
+   {
+    "entrada": {
+     "peso": 80,
+     "altura": 180,
+     "edad": 40,
+     "unidades": "metrico"
+    },
+    "esperado": 24.6914,
+    "esperado_detalle": {
+     "imc": 24.6914,
+     "categoria": 1,
+     "peso_min": 59.94,
+     "peso_max": 81.0
+    },
+    "origen": "A mano: 80 / (1,8)² = 80 / 3,24 = 24,6914; categoría normal (18,5 a < 25); mismo cálculo con unidades métricas explícitas"
+   }
+  ],
+  "calculadora": "indice_masa_corporal",
+  "idioma": "en-us",
+  "pais": "US",
+  "referencias": [
+   "CDC. Adult BMI Calculator, categorías de adultos: bajo peso por debajo de 18,5; peso saludable 18,5 a 24,9; sobrepeso 25,0 a 29,9; obesidad 30,0 o más. https://www.cdc.gov/bmi/adult-calculator/index.html (comprobada el 16/12/2026)",
+   "CDC. About Adult BMI: IMC = peso (kg) / altura (m)². https://www.cdc.gov/bmi/about/index.html (comprobada el 16/12/2026). El factor 703 de libras y pulgadas no figura en las páginas abiertas: la calculadora convierte con las definiciones exactas (1 lb = 0,45359237 kg; 1 in = 2,54 cm)",
+   "OMS. Obesity and overweight (ficha descriptiva): IMC = peso (kg)/altura² (m²); sobrepeso: IMC ≥ 25; obesidad: IMC ≥ 30. https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight (comprobada el 16/12/2026)",
+   "OMS. Observatorio Mundial de la Salud, índice de masa corporal: bajo peso en adultos IMC < 18,5; sobrepeso ≥ 25; obesidad ≥ 30. https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/body-mass-index (comprobada el 16/12/2026)"
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  0.45359237,
+  1.0,
+  2.0,
+  2.54,
+  3.0,
+  12.0,
+  16.0,
+  17.164784659,
+  17.1648,
+  18.0,
+  18.5,
+  19.3683,
+  19.368307979,
+  20.9823,
+  20.982333644,
+  22.0,
+  24.691358025,
+  24.6914,
+  24.9,
+  24.961050165,
+  24.9611,
+  25.0,
+  25.827,
+  25.827045783,
+  28.0,
+  29.9,
+  30.0,
+  35.0,
+  38.011979868,
+  38.012,
+  40.0,
+  45.0,
+  48.88764416,
+  50.42731849999999,
+  51.99086376000001,
+  55.18956704000001,
+  58.483754000000005,
+  59.94,
+  59.940000000000005,
+  64.0,
+  65.0,
+  66.0,
+  66.064384,
+  68.0,
+  68.14502499999999,
+  70.0,
+  70.25792400000002,
+  74.58049600000001,
+  79.0321,
+  80.0,
+  81.0,
+  100.0,
+  107.7788,
+  107.77880624402918,
+  111.1732,
+  111.17320712427325,
+  114.6202,
+  114.62023437475372,
+  120.0,
+  121.67216798642359,
+  121.6722,
+  128.9346,
+  128.93460707903884,
+  130.0,
+  132.14507995361564,
+  145.647,
+  145.64703546490432,
+  150.0,
+  150.23406368145035,
+  150.2341,
+  154.8922,
+  154.89220861453205,
+  164.4218,
+  164.42184863030215,
+  174.23595551221462,
+  174.236,
+  178.57443236975084,
+  180.0,
+  250.0,
+  703.0,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-16"
+}

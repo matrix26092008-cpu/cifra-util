@@ -1,0 +1,211 @@
+{
+ "calculadora": {
+  "id": "frecuencia_cardiaca_maxima__fr",
+  "descripcion": "Fréquence cardiaque maximale estimée (Tanaka) et pulsations par pourcentage de la réserve cardiaque (méthode de Karvonen).",
+  "fuente": "Publicación científica (no organismo oficial): Tanaka, Monahan y Seals (2001), J Am Coll Cardiol 37(1):153-156; Karvonen, Kentala y Mustala (1957), Ann Med Exp Biol Fenn 35(3):307-315",
+  "url_fuente": "https://doi.org/10.1016/S0735-1097(00)01054-8",
+  "tipo_fuente": "publicacion_cientifica",
+  "formula": "FCmax = 208 − 0,7 × âge ; réserve = FCmax − pouls au repos ; pulsations à p % = repos + p × réserve",
+  "verificado_el": "2026-12-16",
+  "modulo": "frecuencia_cardiaca_maxima",
+  "avisos_obligatorios": [
+   "Estimation indicative. Ne remplace pas un professionnel de santé."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "edad": 42,
+     "fc_reposo": 58
+    },
+    "esperado": 178.6,
+    "esperado_detalle": {
+     "fcmax": 178.6,
+     "reserva": 120.6,
+     "p50": 118.3,
+     "p60": 130.36,
+     "p70": 142.42,
+     "p80": 154.48,
+     "p90": 166.54
+    },
+    "origen": "A mano: 208 − 0,7·42 = 178,6; reserva 178,6 − 58 = 120,6; reposo + p·reserva: 50 % = 118,3, 90 % = 166,54"
+   },
+   {
+    "entrada": {
+     "edad": 55,
+     "fc_reposo": 68
+    },
+    "esperado": 169.5,
+    "esperado_detalle": {
+     "fcmax": 169.5,
+     "reserva": 101.5,
+     "p50": 118.75,
+     "p60": 128.9,
+     "p70": 139.05,
+     "p80": 149.2,
+     "p90": 159.35
+    },
+    "origen": "A mano: 208 − 0,7·55 = 169,5; reserva 169,5 − 68 = 101,5; reposo + p·reserva: 50 % = 118,75, 90 % = 159,35"
+   },
+   {
+    "entrada": {
+     "edad": 28,
+     "fc_reposo": 52
+    },
+    "esperado": 188.4,
+    "esperado_detalle": {
+     "fcmax": 188.4,
+     "reserva": 136.4,
+     "p50": 120.2,
+     "p60": 133.84,
+     "p70": 147.48,
+     "p80": 161.12,
+     "p90": 174.76
+    },
+    "origen": "A mano: 208 − 0,7·28 = 188,4; reserva 188,4 − 52 = 136,4; reposo + p·reserva: 50 % = 120,2, 90 % = 174,76"
+   },
+   {
+    "entrada": {
+     "edad": 18,
+     "fc_reposo": 62
+    },
+    "esperado": 195.4,
+    "esperado_detalle": {
+     "fcmax": 195.4,
+     "reserva": 133.4,
+     "p50": 128.7,
+     "p60": 142.04,
+     "p70": 155.38,
+     "p80": 168.72,
+     "p90": 182.06
+    },
+    "origen": "A mano: 208 − 0,7·18 = 195,4; reserva 195,4 − 62 = 133,4; reposo + p·reserva: 50 % = 128,7, 90 % = 182,06 (límite de edad)"
+   },
+   {
+    "entrada": {
+     "edad": 90,
+     "fc_reposo": 95
+    },
+    "esperado": 145.0,
+    "esperado_detalle": {
+     "fcmax": 145.0,
+     "reserva": 50.0,
+     "p50": 120.0,
+     "p60": 125.0,
+     "p70": 130.0,
+     "p80": 135.0,
+     "p90": 140.0
+    },
+    "origen": "A mano: 208 − 0,7·90 = 145; reserva 145 − 95 = 50; reposo + p·reserva: 50 % = 120, 90 % = 140 (límite de edad)"
+   },
+   {
+    "entrada": {
+     "edad": 33,
+     "fc_reposo": 120
+    },
+    "esperado": 184.9,
+    "esperado_detalle": {
+     "fcmax": 184.9,
+     "reserva": 64.9,
+     "p50": 152.45,
+     "p60": 158.94,
+     "p70": 165.43,
+     "p80": 171.92,
+     "p90": 178.41
+    },
+    "origen": "A mano: 208 − 0,7·33 = 184,9; reserva 184,9 − 120 = 64,9; reposo + p·reserva: 50 % = 152,45, 90 % = 178,41 (pulso en reposo máximo)"
+   }
+  ],
+  "calculadora": "frecuencia_cardiaca_maxima",
+  "idioma": "fr",
+  "pais": "FR",
+  "referencias": [
+   "Tanaka H, Monahan KD, Seals DR (2001). Age-predicted maximal heart rate revisited. Journal of the American College of Cardiology 37(1):153-156. https://doi.org/10.1016/S0735-1097(00)01054-8 (DOI y ecuación 208 − 0,7 × edad comprobados en Crossref y Europe PMC el 16/12/2026)",
+   "Karvonen MJ, Kentala E, Mustala O (1957). The effects of training on heart rate; a longitudinal study. Annales Medicinae Experimentalis et Biologiae Fenniae 35(3):307-315, PMID 13470504 (cita comprobada en Europe PMC el 16/12/2026; sin DOI ni enlace al texto completo: la fórmula de la reserva cardiaca se ha contrastado con fuentes secundarias, no con el original)"
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  0.7,
+  1.0,
+  3.0,
+  8.0,
+  10.0,
+  12.0,
+  16.0,
+  18.0,
+  28.0,
+  33.0,
+  35.0,
+  37.0,
+  42.0,
+  50.0,
+  52.0,
+  55.0,
+  58.0,
+  62.0,
+  64.9,
+  68.0,
+  90.0,
+  95.0,
+  101.5,
+  118.3,
+  118.75,
+  120.0,
+  120.2,
+  120.6,
+  125.0,
+  128.7,
+  128.9,
+  130.0,
+  130.36,
+  133.4,
+  133.84,
+  135.0,
+  136.4,
+  139.05,
+  140.0,
+  142.04,
+  142.04000000000002,
+  142.42,
+  145.0,
+  147.48,
+  147.48000000000002,
+  149.2,
+  152.45,
+  153.0,
+  154.48,
+  154.48000000000002,
+  155.38,
+  156.0,
+  158.94,
+  159.35,
+  159.35000000000002,
+  161.12,
+  165.43,
+  166.54,
+  168.72,
+  168.72000000000003,
+  169.5,
+  171.92,
+  171.92000000000002,
+  174.76,
+  178.41,
+  178.6,
+  182.06,
+  184.9,
+  188.4,
+  195.4,
+  208.0,
+  307.0,
+  315.0,
+  1054.0,
+  1097.0,
+  1957.0,
+  2001.0,
+  2026.0,
+  13470504.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-16"
+}

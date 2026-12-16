@@ -1,0 +1,197 @@
+{
+ "calculadora": {
+  "id": "indice_masa_corporal__fr",
+  "descripcion": "Indice de masse corporelle des adultes et catégorie de l'OMS (maigreur, normal, surpoids, obésité).",
+  "fuente": "Organización Mundial de la Salud (OMS/WHO): ficha «Obésité et surpoids» y Observatorio Mundial de la Salud (IMC en adultos)",
+  "url_fuente": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
+  "tipo_fuente": "oficial",
+  "formula": "IMC = poids (kg) / taille (m)² ; adultes (≥ 18 ans) : insuffisance pondérale < 18,5 ; normal 18,5 à < 25 ; surpoids 25 à < 30 ; obésité ≥ 30",
+  "verificado_el": "2026-12-16",
+  "modulo": "indice_masa_corporal",
+  "avisos_obligatorios": [
+   "Information générale. Ne remplace pas un professionnel de santé."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "peso": 68,
+     "altura": 172,
+     "edad": 28
+    },
+    "esperado": 22.9854,
+    "esperado_detalle": {
+     "imc": 22.9854,
+     "categoria": 1,
+     "peso_min": 54.7304,
+     "peso_max": 73.96
+    },
+    "origen": "A mano: 68 / (1,72)² = 68 / 2,9584 = 22,9854; categoría normal (18,5 a < 25)"
+   },
+   {
+    "entrada": {
+     "peso": 52,
+     "altura": 170,
+     "edad": 25
+    },
+    "esperado": 17.9931,
+    "esperado_detalle": {
+     "imc": 17.9931,
+     "categoria": 0,
+     "peso_min": 53.465,
+     "peso_max": 72.25
+    },
+    "origen": "A mano: 52 / (1,7)² = 52 / 2,89 = 17,9931; categoría bajo peso (< 18,5)"
+   },
+   {
+    "entrada": {
+     "peso": 74,
+     "altura": 200,
+     "edad": 41
+    },
+    "esperado": 18.5,
+    "esperado_detalle": {
+     "imc": 18.5,
+     "categoria": 1,
+     "peso_min": 74.0,
+     "peso_max": 100.0
+    },
+    "origen": "Caso límite a mano: 74 / (2)² = 74 / 4 = 18,5; categoría normal (18,5 a < 25); la frontera pertenece a la categoría superior"
+   },
+   {
+    "entrada": {
+     "peso": 64,
+     "altura": 160,
+     "edad": 36
+    },
+    "esperado": 25.0,
+    "esperado_detalle": {
+     "imc": 25.0,
+     "categoria": 2,
+     "peso_min": 47.36,
+     "peso_max": 64.0
+    },
+    "origen": "Caso límite a mano: 64 / (1,6)² = 64 / 2,56 = 25; categoría sobrepeso (25 a < 30); la frontera pertenece a la categoría superior"
+   },
+   {
+    "entrada": {
+     "peso": 120,
+     "altura": 200,
+     "edad": 51
+    },
+    "esperado": 30.0,
+    "esperado_detalle": {
+     "imc": 30.0,
+     "categoria": 3,
+     "peso_min": 74.0,
+     "peso_max": 100.0
+    },
+    "origen": "Caso límite a mano: 120 / (2)² = 120 / 4 = 30; categoría obesidad (≥ 30); la frontera pertenece a la categoría superior"
+   },
+   {
+    "entrada": {
+     "peso": 105,
+     "altura": 178,
+     "edad": 47
+    },
+    "esperado": 33.1398,
+    "esperado_detalle": {
+     "imc": 33.1398,
+     "categoria": 3,
+     "peso_min": 58.6154,
+     "peso_max": 79.21
+    },
+    "origen": "A mano: 105 / (1,78)² = 105 / 3,1684 = 33,1398; categoría obesidad (≥ 30)"
+   },
+   {
+    "entrada": {
+     "peso": 58,
+     "altura": 163,
+     "edad": 18
+    },
+    "esperado": 21.83,
+    "esperado_detalle": {
+     "imc": 21.83,
+     "categoria": 1,
+     "peso_min": 49.1527,
+     "peso_max": 66.4225
+    },
+    "origen": "A mano: 58 / (1,63)² = 58 / 2,6569 = 21,83; categoría normal (18,5 a < 25) (edad mínima admitida)"
+   }
+  ],
+  "calculadora": "indice_masa_corporal",
+  "idioma": "fr",
+  "pais": "FR",
+  "referencias": [
+   "OMS. Obésité et surpoids (ficha en francés): IMC = poids (kg)/taille² (m²); surpoids: IMC ≥ 25; obésité: IMC ≥ 30. https://www.who.int/mediacentre/factsheets/fs311/fr/ (comprobada el 16/12/2026)",
+   "OMS. Obesity and overweight (ficha descriptiva): IMC = peso (kg)/altura² (m²); sobrepeso: IMC ≥ 25; obesidad: IMC ≥ 30. https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight (comprobada el 16/12/2026)",
+   "OMS. Observatorio Mundial de la Salud, índice de masa corporal: bajo peso en adultos IMC < 18,5; sobrepeso ≥ 25; obesidad ≥ 30. https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/body-mass-index (comprobada el 16/12/2026)"
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  1.0,
+  2.0,
+  3.0,
+  12.0,
+  16.0,
+  17.993079585,
+  17.9931,
+  18.0,
+  18.5,
+  21.8299522,
+  21.83,
+  22.985397512,
+  22.9854,
+  25.0,
+  28.0,
+  30.0,
+  33.139755081,
+  33.1398,
+  36.0,
+  41.0,
+  47.0,
+  47.36,
+  49.152649999999994,
+  49.1527,
+  51.0,
+  52.0,
+  53.465,
+  54.7304,
+  58.0,
+  58.6154,
+  64.0,
+  66.4225,
+  68.0,
+  72.25,
+  73.96,
+  73.96000000000001,
+  74.0,
+  79.21,
+  79.21000000000001,
+  100.0,
+  104.41092737075802,
+  105.0,
+  108.3630441138152,
+  117.8701484771448,
+  120.0,
+  120.65987794283224,
+  129.22483682871473,
+  141.09584779832164,
+  146.4365460997503,
+  159.28398442857406,
+  160.0,
+  163.0,
+  163.05388911193546,
+  163.1420740168094,
+  170.0,
+  172.0,
+  174.62815787664155,
+  178.0,
+  200.0,
+  220.46226218487757,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-16"
+}

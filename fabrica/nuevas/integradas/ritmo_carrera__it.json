@@ -1,0 +1,159 @@
+{
+ "formula": {
+  "id": "ritmo_carrera__it",
+  "descripcion": "Passo, velocità e tempo di una corsa e previsione del tempo su un'altra distanza con la formula di Riegel (T2 = T1·(D2/D1)^1,06).",
+  "fuente": "Publicación científica (no organismo oficial): Riegel PS (1981), Athletic records and human endurance, American Scientist 69(3):285-290; exponente 1,06 según Blythe DAJ y Király FJ (2016), PLoS ONE 11(6):e0157257",
+  "url_fuente": "https://doi.org/10.1371/journal.pone.0157257",
+  "tipo_fuente": "publicacion_cientifica",
+  "formula": "Passo = tempo / distanza; velocità = distanza / tempo; Riegel: T2 = T1 · (D2 / D1)^1,06",
+  "verificado_el": "2026-12-16",
+  "modulo": "ritmo_carrera",
+  "avisos_obligatorios": [
+   "È una stima, non una promessa di tempo."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "distancia_km": 10,
+     "horas": 0,
+     "minutos": 48,
+     "segundos": 30,
+     "distancia_objetivo_km": 21.0975
+    },
+    "esperado": 107.0105,
+    "esperado_detalle": {
+     "tiempo_s": 2910.0,
+     "pred_tiempo_s": 6420.633,
+     "ritmo_s_km": 291.0,
+     "velocidad_kmh": 12.3711,
+     "pred_ritmo_s_km": 304.3315,
+     "pred_velocidad_kmh": 11.8292
+    },
+    "origen": "10 km en 0:48:30 = 2910 s → ritmo 291 s/km y 12,371 km/h a mano. Predicción con logaritmos de alta precisión: 2910·exp(1,06·(ln 21,0975 − ln 10)) = 6420,633 s"
+   },
+   {
+    "entrada": {
+     "distancia_km": 5,
+     "horas": 0,
+     "minutos": 22,
+     "segundos": 15,
+     "distancia_objetivo_km": 10
+    },
+    "esperado": 46.3897,
+    "esperado_detalle": {
+     "tiempo_s": 1335.0,
+     "pred_tiempo_s": 2783.3836,
+     "ritmo_s_km": 267.0,
+     "velocidad_kmh": 13.4831,
+     "pred_ritmo_s_km": 278.3384,
+     "pred_velocidad_kmh": 12.9339
+    },
+    "origen": "5 km en 0:22:15 = 1335 s → ritmo 267 s/km y 13,483 km/h a mano. Predicción con logaritmos de alta precisión: 1335·exp(1,06·(ln 10 − ln 5)) = 2783,384 s"
+   },
+   {
+    "entrada": {
+     "distancia_km": 21.0975,
+     "horas": 1,
+     "minutos": 55,
+     "segundos": 0,
+     "distancia_objetivo_km": 42.195
+    },
+    "esperado": 239.7671,
+    "esperado_detalle": {
+     "tiempo_s": 6900.0,
+     "pred_tiempo_s": 14386.0275,
+     "ritmo_s_km": 327.053,
+     "velocidad_kmh": 11.0074,
+     "pred_ritmo_s_km": 340.9415,
+     "pred_velocidad_kmh": 10.559
+    },
+    "origen": "21,0975 km en 1:55:00 = 6900 s → ritmo 327,05 s/km y 11,007 km/h a mano. Predicción con logaritmos de alta precisión: 6900·exp(1,06·(ln 42,195 − ln 21,0975)) = 14386,027 s"
+   },
+   {
+    "entrada": {
+     "distancia_km": 42.195,
+     "horas": 4,
+     "minutos": 0,
+     "segundos": 0,
+     "distancia_objetivo_km": 42.195
+    },
+    "esperado": 240.0,
+    "esperado_detalle": {
+     "tiempo_s": 14400.0,
+     "pred_tiempo_s": 14400.0,
+     "ritmo_s_km": 341.2727,
+     "velocidad_kmh": 10.5488,
+     "pred_ritmo_s_km": 341.2727,
+     "pred_velocidad_kmh": 10.5488
+    },
+    "origen": "Caso límite (misma distancia, D2/D1 = 1, el tiempo previsto es el real). 42,195 km en 4:00:00 = 14400 s → ritmo 341,27 s/km y 10,549 km/h a mano. Predicción con logaritmos de alta precisión: 14400·exp(1,06·(ln 42,195 − ln 42,195)) = 14400 s"
+   },
+   {
+    "entrada": {
+     "distancia_km": 2,
+     "horas": 0,
+     "minutos": 8,
+     "segundos": 30,
+     "distancia_objetivo_km": 10
+    },
+    "esperado": 46.8088,
+    "esperado_detalle": {
+     "tiempo_s": 510.0,
+     "pred_tiempo_s": 2808.5256,
+     "ritmo_s_km": 255.0,
+     "velocidad_kmh": 14.1176,
+     "pred_ritmo_s_km": 280.8526,
+     "pred_velocidad_kmh": 12.8181
+    },
+    "origen": "2 km en 0:08:30 = 510 s → ritmo 255 s/km y 14,118 km/h a mano. Predicción con logaritmos de alta precisión: 510·exp(1,06·(ln 10 − ln 2)) = 2808,526 s"
+   },
+   {
+    "entrada": {
+     "distancia_km": 15,
+     "horas": 1,
+     "minutos": 10,
+     "segundos": 20,
+     "distancia_objetivo_km": 5
+    },
+    "esperado": 21.9489,
+    "esperado_detalle": {
+     "tiempo_s": 4220.0,
+     "pred_tiempo_s": 1316.9337,
+     "ritmo_s_km": 281.3333,
+     "velocidad_kmh": 12.7962,
+     "pred_ritmo_s_km": 263.3867,
+     "pred_velocidad_kmh": 13.6681
+    },
+    "origen": "15 km en 1:10:20 = 4220 s → ritmo 281,33 s/km y 12,796 km/h a mano. Predicción con logaritmos de alta precisión: 4220·exp(1,06·(ln 5 − ln 15)) = 1316,934 s"
+   }
+  ],
+  "calculadora": "ritmo_carrera",
+  "idioma": "it",
+  "pais": "IT",
+  "referencias": [
+   "Riegel PS (1981). Athletic records and human endurance. American Scientist 69(3):285-290. PMID 7235349, https://pubmed.ncbi.nlm.nih.gov/7235349 (cita comprobada en PubMed/NCBI E-utilities el 16/12/2026: Am Sci, vol. 69, n.º 3, pp. 285-290, mayo-junio de 1981). Esta publicación no tiene DOI en Crossref ni en OpenAlex; el artículo de JSTOR no se puede abrir de forma automática",
+   "Blythe DAJ, Király FJ (2016). Prediction and Quantification of Individual Athletic Performance of Runners. PLoS ONE 11(6):e0157257. https://doi.org/10.1371/journal.pone.0157257 (DOI comprobado en Europe PMC el 16/12/2026; en su texto completo abierto se lee que la fórmula de Riegel fija el exponente en 1,06 (log t = 1,06·log s + c) y que Riegel estimó 1,06 con récords de corredores veteranos y 1,08 con los de élite)"
+  ]
+ },
+ "tema": {
+  "id": "calc-ritmo-it",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "ritmo_carrera__it",
+  "slug": "calcolatore-passo-corsa-running",
+  "titulo_provisional": "Calcolatore del passo di corsa e previsione del tempo",
+  "palabras_clave": [
+   "calcolo passo corsa",
+   "calcolatore passo running",
+   "calcolo ritmo corsa",
+   "previsione tempo mezza maratona",
+   "calcolatore tempo maratona",
+   "calcolo min/km",
+   "formula di riegel"
+  ],
+  "idioma": "it",
+  "pais": "IT",
+  "grupo": "deporte"
+ },
+ "dominios_nuevos": []
+}

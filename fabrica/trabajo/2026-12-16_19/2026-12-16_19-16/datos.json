@@ -1,0 +1,194 @@
+{
+ "calculadora": {
+  "id": "indice_masa_corporal__it",
+  "descripcion": "Indice di massa corporea degli adulti e classe di peso (sottopeso, normopeso, sovrappeso, obesità).",
+  "fuente": "Istituto Superiore di Sanità (ISS, Italia): EpiCentro, obesità e indice di massa corporea; Organización Mundial de la Salud (OMS/WHO)",
+  "url_fuente": "https://www.epicentro.iss.it/obesita/",
+  "tipo_fuente": "oficial",
+  "formula": "IMC = peso (kg) / altezza (m)²; adulti (≥ 18 anni): sottopeso < 18,5; normopeso 18,5 a < 25; sovrappeso 25 a < 30; obesità ≥ 30",
+  "verificado_el": "2026-12-16",
+  "modulo": "indice_masa_corporal",
+  "avisos_obligatorios": [
+   "Indicazione generale. Non sostituisce un professionista sanitario."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "peso": 66,
+     "altura": 168,
+     "edad": 29
+    },
+    "esperado": 23.3844,
+    "esperado_detalle": {
+     "imc": 23.3844,
+     "categoria": 1,
+     "peso_min": 52.2144,
+     "peso_max": 70.56
+    },
+    "origen": "A mano: 66 / (1,68)² = 66 / 2,8224 = 23,3844; categoría normal (18,5 a < 25)"
+   },
+   {
+    "entrada": {
+     "peso": 47,
+     "altura": 165,
+     "edad": 24
+    },
+    "esperado": 17.2635,
+    "esperado_detalle": {
+     "imc": 17.2635,
+     "categoria": 0,
+     "peso_min": 50.3663,
+     "peso_max": 68.0625
+    },
+    "origen": "A mano: 47 / (1,65)² = 47 / 2,7225 = 17,2635; categoría bajo peso (< 18,5)"
+   },
+   {
+    "entrada": {
+     "peso": 74,
+     "altura": 200,
+     "edad": 42
+    },
+    "esperado": 18.5,
+    "esperado_detalle": {
+     "imc": 18.5,
+     "categoria": 1,
+     "peso_min": 74.0,
+     "peso_max": 100.0
+    },
+    "origen": "Caso límite a mano: 74 / (2)² = 74 / 4 = 18,5; categoría normal (18,5 a < 25); la frontera pertenece a la categoría superior"
+   },
+   {
+    "entrada": {
+     "peso": 64,
+     "altura": 160,
+     "edad": 34
+    },
+    "esperado": 25.0,
+    "esperado_detalle": {
+     "imc": 25.0,
+     "categoria": 2,
+     "peso_min": 47.36,
+     "peso_max": 64.0
+    },
+    "origen": "Caso límite a mano: 64 / (1,6)² = 64 / 2,56 = 25; categoría sobrepeso (25 a < 30); la frontera pertenece a la categoría superior"
+   },
+   {
+    "entrada": {
+     "peso": 120,
+     "altura": 200,
+     "edad": 52
+    },
+    "esperado": 30.0,
+    "esperado_detalle": {
+     "imc": 30.0,
+     "categoria": 3,
+     "peso_min": 74.0,
+     "peso_max": 100.0
+    },
+    "origen": "Caso límite a mano: 120 / (2)² = 120 / 4 = 30; categoría obesidad (≥ 30); la frontera pertenece a la categoría superior"
+   },
+   {
+    "entrada": {
+     "peso": 88,
+     "altura": 174,
+     "edad": 60
+    },
+    "esperado": 29.0659,
+    "esperado_detalle": {
+     "imc": 29.0659,
+     "categoria": 2,
+     "peso_min": 56.0106,
+     "peso_max": 75.69
+    },
+    "origen": "A mano: 88 / (1,74)² = 88 / 3,0276 = 29,0659; categoría sobrepeso (25 a < 30)"
+   },
+   {
+    "entrada": {
+     "peso": 54,
+     "altura": 160,
+     "edad": 18
+    },
+    "esperado": 21.0938,
+    "esperado_detalle": {
+     "imc": 21.0938,
+     "categoria": 1,
+     "peso_min": 47.36,
+     "peso_max": 64.0
+    },
+    "origen": "A mano: 54 / (1,6)² = 54 / 2,56 = 21,0938; categoría normal (18,5 a < 25) (edad mínima admitida)"
+   }
+  ],
+  "calculadora": "indice_masa_corporal",
+  "idioma": "it",
+  "pais": "IT",
+  "referencias": [
+   "ISS EpiCentro. Obesità - sovrappeso - prevenzione - indice di massa corporea: Bmi = peso (kg) / altezza² (m); adulti: <18,5 sottopeso, 18,5-24,9 normopeso, 25-29,9 sovrappeso, ≥30 obesità. https://www.epicentro.iss.it/obesita/ (comprobada el 16/12/2026)",
+   "OMS. Obesity and overweight (ficha descriptiva): IMC = peso (kg)/altura² (m²); sobrepeso: IMC ≥ 25; obesidad: IMC ≥ 30. https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight (comprobada el 16/12/2026)",
+   "OMS. Observatorio Mundial de la Salud, índice de masa corporal: bajo peso en adultos IMC < 18,5; sobrepeso ≥ 25; obesidad ≥ 30. https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/body-mass-index (comprobada el 16/12/2026)"
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  1.0,
+  2.0,
+  3.0,
+  12.0,
+  16.0,
+  17.2635,
+  17.263544536,
+  18.0,
+  18.5,
+  21.09375,
+  21.0938,
+  23.384353741,
+  23.3844,
+  24.0,
+  24.9,
+  25.0,
+  29.0,
+  29.0659,
+  29.065926807,
+  29.9,
+  30.0,
+  34.0,
+  42.0,
+  47.0,
+  47.36,
+  50.36625,
+  50.3663,
+  52.0,
+  52.2144,
+  54.0,
+  56.0106,
+  56.010600000000004,
+  60.0,
+  64.0,
+  66.0,
+  68.0625,
+  70.56,
+  74.0,
+  75.69,
+  88.0,
+  100.0,
+  104.41092737075802,
+  111.03857412769091,
+  115.1130474262607,
+  120.0,
+  123.48223582332304,
+  141.09584779832164,
+  150.0521271995823,
+  155.5581721976496,
+  160.0,
+  163.1420740168094,
+  165.0,
+  166.86788624773382,
+  168.0,
+  174.0,
+  200.0,
+  220.46226218487757,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-16"
+}

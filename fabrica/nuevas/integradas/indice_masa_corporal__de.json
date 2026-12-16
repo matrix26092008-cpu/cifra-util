@@ -1,0 +1,150 @@
+{
+ "formula": {
+  "id": "indice_masa_corporal__de",
+  "descripcion": "Body-Mass-Index von Erwachsenen und WHO-Kategorie (Untergewicht, Normalgewicht, Übergewicht, Adipositas).",
+  "fuente": "Organización Mundial de la Salud (OMS/WHO): ficha «Obesity and overweight» y Observatorio Mundial de la Salud (IMC en adultos)",
+  "url_fuente": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
+  "tipo_fuente": "oficial",
+  "formula": "BMI = Gewicht (kg) / Größe (m)²; Erwachsene (≥ 18 Jahre): Untergewicht < 18,5; Normalgewicht 18,5 bis < 25; Übergewicht 25 bis < 30; Adipositas ≥ 30",
+  "verificado_el": "2026-12-16",
+  "modulo": "indice_masa_corporal",
+  "avisos_obligatorios": [
+   "Allgemeine Orientierung. Ersetzt keine Fachperson im Gesundheitswesen."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "peso": 72,
+     "altura": 175,
+     "edad": 32
+    },
+    "esperado": 23.5102,
+    "esperado_detalle": {
+     "imc": 23.5102,
+     "categoria": 1,
+     "peso_min": 56.6562,
+     "peso_max": 76.5625
+    },
+    "origen": "A mano: 72 / (1,75)² = 72 / 3,0625 = 23,5102; categoría normal (18,5 a < 25)"
+   },
+   {
+    "entrada": {
+     "peso": 48,
+     "altura": 168,
+     "edad": 22
+    },
+    "esperado": 17.0068,
+    "esperado_detalle": {
+     "imc": 17.0068,
+     "categoria": 0,
+     "peso_min": 52.2144,
+     "peso_max": 70.56
+    },
+    "origen": "A mano: 48 / (1,68)² = 48 / 2,8224 = 17,0068; categoría bajo peso (< 18,5)"
+   },
+   {
+    "entrada": {
+     "peso": 74,
+     "altura": 200,
+     "edad": 40
+    },
+    "esperado": 18.5,
+    "esperado_detalle": {
+     "imc": 18.5,
+     "categoria": 1,
+     "peso_min": 74.0,
+     "peso_max": 100.0
+    },
+    "origen": "Caso límite a mano: 74 / (2)² = 74 / 4 = 18,5; categoría normal (18,5 a < 25); la frontera pertenece a la categoría superior"
+   },
+   {
+    "entrada": {
+     "peso": 64,
+     "altura": 160,
+     "edad": 35
+    },
+    "esperado": 25.0,
+    "esperado_detalle": {
+     "imc": 25.0,
+     "categoria": 2,
+     "peso_min": 47.36,
+     "peso_max": 64.0
+    },
+    "origen": "Caso límite a mano: 64 / (1,6)² = 64 / 2,56 = 25; categoría sobrepeso (25 a < 30); la frontera pertenece a la categoría superior"
+   },
+   {
+    "entrada": {
+     "peso": 120,
+     "altura": 200,
+     "edad": 50
+    },
+    "esperado": 30.0,
+    "esperado_detalle": {
+     "imc": 30.0,
+     "categoria": 3,
+     "peso_min": 74.0,
+     "peso_max": 100.0
+    },
+    "origen": "Caso límite a mano: 120 / (2)² = 120 / 4 = 30; categoría obesidad (≥ 30); la frontera pertenece a la categoría superior"
+   },
+   {
+    "entrada": {
+     "peso": 95,
+     "altura": 172,
+     "edad": 52
+    },
+    "esperado": 32.112,
+    "esperado_detalle": {
+     "imc": 32.112,
+     "categoria": 3,
+     "peso_min": 54.7304,
+     "peso_max": 73.96
+    },
+    "origen": "A mano: 95 / (1,72)² = 95 / 2,9584 = 32,112; categoría obesidad (≥ 30)"
+   },
+   {
+    "entrada": {
+     "peso": 62,
+     "altura": 165,
+     "edad": 18
+    },
+    "esperado": 22.7732,
+    "esperado_detalle": {
+     "imc": 22.7732,
+     "categoria": 1,
+     "peso_min": 50.3663,
+     "peso_max": 68.0625
+    },
+    "origen": "A mano: 62 / (1,65)² = 62 / 2,7225 = 22,7732; categoría normal (18,5 a < 25) (edad mínima admitida)"
+   }
+  ],
+  "calculadora": "indice_masa_corporal",
+  "idioma": "de",
+  "pais": "DE",
+  "referencias": [
+   "OMS. Obesity and overweight (ficha descriptiva): IMC = peso (kg)/altura² (m²); sobrepeso: IMC ≥ 25; obesidad: IMC ≥ 30. https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight (comprobada el 16/12/2026)",
+   "OMS. Observatorio Mundial de la Salud, índice de masa corporal: bajo peso en adultos IMC < 18,5; sobrepeso ≥ 25; obesidad ≥ 30. https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/body-mass-index (comprobada el 16/12/2026)"
+  ]
+ },
+ "tema": {
+  "id": "calc-imc-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "indice_masa_corporal__de",
+  "slug": "bmi-rechner-body-mass-index",
+  "titulo_provisional": "BMI-Rechner: Body-Mass-Index für Erwachsene berechnen",
+  "palabras_clave": [
+   "bmi rechner",
+   "bmi berechnen",
+   "body mass index rechner",
+   "bmi rechner erwachsene",
+   "normalgewicht berechnen",
+   "idealgewicht bmi",
+   "bmi tabelle erwachsene"
+  ],
+  "idioma": "de",
+  "pais": "DE",
+  "grupo": "salud"
+ },
+ "dominios_nuevos": []
+}
