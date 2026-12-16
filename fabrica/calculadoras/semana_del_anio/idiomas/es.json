@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora de la semana del año (ISO 8601)",
+  "app_categoria": "UtilitiesApplication",
+  "aviso_titulo": "Numeración de semanas según la norma ISO 8601.",
+  "aviso_texto": "Esta calculadora usa la numeración ISO 8601 (semanas de lunes a domingo; la semana 1 es la que contiene el primer jueves del año). Otros calendarios, empresas o países numeran las semanas de otra forma (por ejemplo, empezando en domingo o con la semana 1 en el 1 de enero), y las fechas cercanas al 1 de enero pueden pertenecer a la semana 52 o 53 del año anterior o a la semana 1 del siguiente. Si un plazo o un documento depende del número de semana, comprueba qué convención usa.",
+  "nota_metodo": "Según la norma ISO 8601, reproducida en la publicación FIPS 4-1 del NIST, una semana natural empieza en lunes y la primera semana del año es la que incluye el primer jueves; en el calendario gregoriano equivale a la semana que incluye el 4 de enero. Para cada fecha se busca el jueves de su semana: el año de ese jueves es el año ISO y la semana es el número de orden de ese jueves dividido en bloques de siete días. Un año ISO tiene 52 o 53 semanas. La publicación del NIST es de 1991 y reproduce el texto de ISO 8601:1988 con su corrección de 1991; la norma ISO completa y vigente es de pago y no se ha consultado. Tu caso concreto puede variar.",
+  "formula_html": "Jueves de la semana = fecha + (4 − día de la semana) días (lunes = 1 … domingo = 7). Año ISO = año de ese jueves. Semana ISO = ⌊(día del año del jueves − 1) / 7⌋ + 1."
+ },
+ "t": {
+  "titulo": "Averigua el número de semana de una fecha, o las fechas de una semana",
+  "ejemplo": "Valores de ejemplo: cámbialos por los tuyos.",
+  "modo": "Qué quieres saber",
+  "modo_fecha": "Semana de una fecha",
+  "modo_semana": "Fechas de una semana",
+  "fecha": "Fecha",
+  "anio": "Año ISO",
+  "semana": "Número de semana",
+  "uni_semana": "semana",
+  "ayuda_semana": "De 1 a 52, o hasta 53 en los años que tienen 53 semanas.",
+  "res_semana": "Semana ISO",
+  "res_lunes": "Empieza el lunes",
+  "res_domingo": "Termina el domingo",
+  "res_anio": "Semanas del año ISO",
+  "semanas_anio": "{n} semanas en {a}",
+  "nota_fecha": "{d} {f}: semana del año ISO {a}",
+  "nota_semana": "Semana ISO del año {a}",
+  "fecha_larga": "{n} de {m} de {a}",
+  "dias_semana": "lunes,martes,miércoles,jueves,viernes,sábado,domingo",
+  "meses": "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre",
+  "graf_titulo": "Dónde cae esa semana dentro del año ISO",
+  "leg_semana": "Semana elegida",
+  "semana_n": "Semana {s}",
+  "aria_graf": "Semana {s} de las {n} semanas del año ISO {a}",
+  "norma": "ISO 8601 (texto reproducido en NIST FIPS PUB 4-1, cláusula 3.17): «the first calendar week of the year is the one that includes the first Thursday of that year. In the Gregorian calendar, this is equivalent to the week which includes 4 January».",
+  "voz": "Es la semana {s} del año {a}, del {l} al {d}."
+ },
+ "err": {
+  "modo": "Elige qué quieres calcular.",
+  "fecha": "Escribe una fecha válida entre 1900 y 2100.",
+  "anio": "Escribe un año entero entre 1900 y 2100.",
+  "semana": "Esa semana no existe en ese año: debe ser un número entero entre 1 y 52, o 53 si el año tiene 53 semanas."
+ },
+ "cfg": {
+  "campos": {
+   "fecha": {
+    "valor": "2026-12-16"
+   },
+   "anio": {
+    "min": 1900,
+    "max": 2100,
+    "rmin": 2000,
+    "rmax": 2050,
+    "paso_rango": 1,
+    "valor": 2026
+   },
+   "semana": {
+    "min": 1,
+    "max": 53,
+    "rmin": 1,
+    "rmax": 53,
+    "paso_rango": 1,
+    "valor": 10
+   }
+  }
+ }
+}

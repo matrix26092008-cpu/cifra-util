@@ -1,0 +1,42 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <fieldset class="cx-modo"><legend>{{T_modo}}</legend>
+          <div class="cx-seg"><label><input type="radio" name="modo" value="fecha" checked><span>{{T_modo_fecha}}</span></label><label><input type="radio" name="modo" value="semana"><span>{{T_modo_semana}}</span></label></div>
+        </fieldset>
+        <div class="cx-campo" id="b-fecha"><label for="c-fecha">{{T_fecha}}</label>
+          <div class="cx-entrada"><input id="c-fecha" type="date" min="1900-01-01" max="2100-12-31"></div></div>
+        <div class="cx-campo cx-oculto" id="b-anio"><label for="c-anio">{{T_anio}}</label>
+          <div class="cx-entrada"><input id="c-anio" type="number" inputmode="numeric"></div>
+          <input class="cx-rango" id="s-anio" type="range" aria-label="{{T_anio}}"></div>
+        <div class="cx-campo cx-oculto" id="b-semana"><label for="c-semana">{{T_semana}}</label>
+          <div class="cx-entrada"><input id="c-semana" type="number" inputmode="numeric"><span class="cx-uni">{{T_uni_semana}}</span></div>
+          <input class="cx-rango" id="s-semana" type="range" aria-label="{{T_semana}}">
+          <p class="cx-ayuda">{{T_ayuda_semana}}</p></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res" id="e-principal">{{T_res_semana}}</p>
+        <div class="cx-cifra num" id="r-principal">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_lunes}}</span><b id="r-lunes">—</b></li>
+          <li><span>{{T_res_domingo}}</span><b id="r-domingo">—</b></li>
+          <li><span>{{T_res_anio}}</span><b id="r-semanas-anio">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div class="cx-leyenda"><span><i style="background:var(--cx-acento)"></i>{{T_leg_semana}}</span></div>
+          <div id="g-anio"></div>
+        </div>
+        <p class="cx-ayuda">{{T_norma}}</p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>
