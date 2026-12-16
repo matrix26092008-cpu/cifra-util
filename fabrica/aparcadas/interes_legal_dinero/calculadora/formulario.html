@@ -1,0 +1,40 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <div class="cx-campo"><label for="c-capital">{{T_capital}}</label>
+          <div class="cx-entrada"><input id="c-capital" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}</span></div>
+          <input class="cx-rango" id="s-capital" type="range" aria-label="{{T_capital}}"></div>
+        <div class="cx-fila2">
+          <div class="cx-campo"><label for="c-desde">{{T_desde}}</label>
+            <div class="cx-entrada"><input id="c-desde" type="date" min="2000-01-01"></div></div>
+          <div class="cx-campo"><label for="c-hasta">{{T_hasta}}</label>
+            <div class="cx-entrada"><input id="c-hasta" type="date" min="2000-01-01"></div></div>
+        </div>
+        <p class="cx-ayuda" id="r-rango"></p>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res_intereses}}</p>
+        <div class="cx-cifra num" id="r-intereses">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_total}}</span><b id="r-total">—</b></li>
+          <li><span>{{T_res_dias}}</span><b id="r-dias">—</b></li>
+        </ul>
+        <div class="cx-graf" id="g-cont">
+          <h3>{{T_graf_titulo}}</h3>
+          <div class="cx-leyenda"><span><i style="background:var(--cx-acento)"></i>{{T_leg_intereses}}</span></div>
+          <div id="g-barras"></div>
+          <p class="cx-ayuda cx-leer" id="r-leer" aria-hidden="true"></p>
+        </div>
+        <details class="cx-tabla" open><summary>{{T_tabla_resumen}}</summary><div class="tabla-scroll"><table><thead><tr><th>{{T_th_anio}}</th><th class="n">{{T_th_dias}}</th><th class="n">{{T_th_tipo}}</th><th class="n">{{T_th_intereses}}</th></tr></thead><tbody id="r-tabla"></tbody></table></div></details>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

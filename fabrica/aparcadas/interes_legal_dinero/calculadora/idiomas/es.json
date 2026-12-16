@@ -1,0 +1,46 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora del interés legal del dinero",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Cálculo orientativo: no sustituye una liquidación judicial.",
+  "aviso_texto": "Calcula intereses simples al interés legal del dinero con los tipos que fija cada Ley de Presupuestos Generales del Estado. Solo admite fechas de los años cuyo tipo se ha comprobado en el BOE. Un juez, un contrato o una norma pueden fijar otro tipo, otra fecha de inicio o intereses de mora distintos.",
+  "nota_metodo": "Interés simple: para cada año natural, capital × tipo anual × días / días del año (365 o 366). Se cuentan los días transcurridos entre la fecha inicial (que no cuenta) y la final (que sí cuenta). Sin anatocismo (no se capitalizan intereses). Tu caso concreto puede variar.",
+  "formula_html": "Intereses = Σ (C · tipo<sub>año</sub> / 100 · días<sub>año</sub> / D<sub>año</sub>), sumado por cada año natural del periodo, con C el capital, tipo<sub>año</sub> el interés legal del dinero de ese año (en %), días<sub>año</sub> los días del periodo que caen en ese año y D<sub>año</sub> = 365 o 366 los días de ese año."
+ },
+ "t": {
+  "titulo": "Calcula intereses al interés legal del dinero",
+  "ejemplo": "Valores de ejemplo: cámbialos por los tuyos.",
+  "capital": "Capital",
+  "desde": "Desde (fecha inicial)",
+  "hasta": "Hasta (fecha final)",
+  "f_desde": "2021-03-01",
+  "f_hasta": "2023-06-30",
+  "rango": "Años con tipo comprobado en el BOE: {a}. Para otros años (por ejemplo 2019, 2020 o desde 2024) no hay dato verificado y no se calcula.",
+  "res_intereses": "Intereses al interés legal",
+  "res_total": "Capital más intereses",
+  "res_dias": "Días transcurridos",
+  "graf_titulo": "Intereses de cada año del periodo",
+  "leg_intereses": "Intereses",
+  "tabla_resumen": "Ver el desglose por año",
+  "th_anio": "Año",
+  "th_dias": "Días del periodo / días del año",
+  "th_tipo": "Interés legal",
+  "th_intereses": "Intereses",
+  "nota_cifra": "Sobre {c}, interés simple",
+  "aria_graf": "Intereses por año al interés legal del dinero",
+  "leer": "{a}: {d} días al {t} · intereses {i}",
+  "voz": "Intereses de {i} en {d} días."
+ },
+ "err": {
+  "capital": "El capital debe ser mayor que 0.",
+  "desde": "Escribe una fecha inicial válida.",
+  "hasta": "Escribe una fecha final válida.",
+  "orden": "La fecha final no puede ser anterior a la inicial.",
+  "sin_tipo": "Alguna parte del periodo cae en un año sin tipo comprobado en el BOE (2019, 2020 o desde 2024). Elige fechas dentro de los años con dato."
+ },
+ "cfg": {
+  "campos": {
+   "capital": {"min": 0.01, "max": 1000000000000, "rmin": 0, "rmax": 100000, "paso_rango": 500, "valor": 10000}
+  }
+ }
+}

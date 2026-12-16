@@ -1,0 +1,124 @@
+{
+ "formula": {
+  "id": "interes_legal_dinero",
+  "descripcion": "Intereses simples al interés legal del dinero entre dos fechas, con los tipos anuales de las Leyes de Presupuestos Generales del Estado (BOE).",
+  "fuente": "Boletín Oficial del Estado: Ley 24/1984 (art. 1, interés legal del dinero), artículo 1108 del Código Civil y disposición adicional «Interés legal del dinero» de cada Ley de Presupuestos Generales del Estado (referencias en data/interes_legal_dinero.json)",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1984-14938",
+  "tipo_fuente": "oficial",
+  "formula": "Interés simple por año natural: intereses = capital · tipo del año / 100 · días del periodo en ese año / días del año (365 o 366), sumado a todos los años del periodo; solo para años con tipo comprobado en el BOE",
+  "verificado_el": "2026-12-16",
+  "modulo": "interes_legal_dinero",
+  "usa_datos": [
+   "interes_legal_dinero.json"
+  ],
+  "avisos_obligatorios": [
+   "no sustituye una liquidación judicial"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "capital": 10000,
+     "desde": "2023-01-01",
+     "hasta": "2024-01-01"
+    },
+    "esperado": 325.0,
+    "esperado_detalle": {
+     "dias": 365,
+     "total": 10325.0
+    },
+    "origen": "BOE-A-2022-22128 (Ley 31/2022): 3,25 % en 2023; año completo de 365 días: 10.000 × 0,0325 = 325 €"
+   },
+   {
+    "entrada": {
+     "capital": 5000,
+     "desde": "2022-07-01",
+     "hasta": "2023-07-01"
+    },
+    "esperado": 156.1986,
+    "esperado_detalle": {
+     "dias": 365
+    },
+    "origen": "2022 (3 %, Ley 22/2021): 184 días × 5.000 × 0,03 / 365 = 75,616; 2023 (3,25 %, Ley 31/2022): 181 días × 5.000 × 0,0325 / 365 = 80,582; suma 156,198 €"
+   },
+   {
+    "entrada": {
+     "capital": 20000,
+     "desde": "2012-01-01",
+     "hasta": "2013-01-01"
+    },
+    "esperado": 800.0,
+    "esperado_detalle": {
+     "dias": 366
+    },
+    "origen": "BOE-A-2012-8745 (Ley 2/2012): 4 % en 2012, año bisiesto de 366 días: 20.000 × 0,04 = 800 €"
+   },
+   {
+    "entrada": {
+     "capital": 1000,
+     "desde": "2000-01-01",
+     "hasta": "2000-01-02"
+    },
+    "esperado": 0.1161,
+    "esperado_detalle": {
+     "dias": 1
+    },
+    "origen": "BOE-A-1999-24785 (Ley 54/1999): 4,25 % en 2000 (año bisiesto): 1.000 × 0,0425 / 366 = 0,1161 €"
+   },
+   {
+    "entrada": {
+     "capital": 15000,
+     "desde": "2009-03-15",
+     "hasta": "2012-09-10"
+    },
+    "esperado": 2094.7541,
+    "origen": "Tipo del 4 % en 2009, 2010, 2011 y 2012 (Leyes 2/2008, 26/2009, 39/2010 y 2/2012); simulación día a día (capital × 4 % / días del año, un día cada vez) = 2.094,75 €"
+   },
+   {
+    "entrada": {
+     "capital": 2500,
+     "desde": "2018-02-10",
+     "hasta": "2018-02-10"
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "dias": 0
+    },
+    "origen": "Caso límite: misma fecha inicial y final, 0 días"
+   },
+   {
+    "entrada": {
+     "capital": 8000,
+     "desde": "2021-12-31",
+     "hasta": "2022-01-02"
+    },
+    "esperado": 1.3151,
+    "esperado_detalle": {
+     "dias": 2
+    },
+    "origen": "Un día en 2021 (3 %, Ley 11/2020) y otro en 2022 (3 %, Ley 22/2021): 2 × 8.000 × 0,03 / 365 = 1,3151 €"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-interes-legal-dinero",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "interes_legal_dinero",
+  "slug": "calculadora-interes-legal-del-dinero",
+  "titulo_provisional": "Calculadora del interés legal del dinero entre dos fechas",
+  "palabras_clave": [
+   "interes legal del dinero",
+   "calculadora interes legal del dinero",
+   "calcular intereses legales",
+   "interes legal del dinero por años",
+   "intereses de demora legal",
+   "calcular intereses entre dos fechas",
+   "interes legal del dinero 2023",
+   "tipo de interes legal historico"
+  ],
+  "grupo": "ahorro",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}
