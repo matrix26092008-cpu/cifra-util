@@ -15,6 +15,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
 import calculadoras as calc  # noqa: E402
 import vivienda as V  # noqa: E402
+import vivienda_intl as VI  # noqa: E402
+import idiomas  # noqa: E402
 from catalogo import catalogo  # noqa: E402
 from fabrica_comun import RAIZ, activas, arrancar, escribir_json, fmt_num, rechazar  # noqa: E402
 
@@ -53,6 +55,51 @@ def rasgos_vivienda(f):
     return r
 
 
+def rasgos_intl(f):
+    """Afirmaciones con dato de una página de Francia o EE. UU. (en español, con las cifras escritas como en el idioma de la página)."""
+    loc = f["idioma"]
+    num = lambda x, d=0: idiomas.numero(x, d, loc)  # noqa: E731
+    r = []
+    if f["tipo"] == "fr_municipio":
+        nom, dep = f["nombre"], f["nombre_departamento"]
+        for k in f["orden_tipos"]:
+            x = f["tipos"][k]
+            r.append(f"{nom}: mediana de {k} {num(x['valor'])} €/m² en {f['periodo']} sobre {num(x['n_transacciones'])} ventas.")
+            r.append(f"Puesto {x['puesto_departamento']['valor']} de {x['puesto_departamento']['de']} communes de {dep} con dato de {k}; "
+                     f"puesto {num(x['puesto_francia']['valor'])} de {num(x['puesto_francia']['de'])} en Francia.")
+            if "dif_departamento_pct" in x:
+                r.append(f"{k}: {num(abs(x['dif_departamento_pct']), 1)} % {'por encima' if x['dif_departamento_pct'] >= 0 else 'por debajo'} "
+                         f"de la mediana del département ({num(x['valor_departamento'])} €/m²).")
+            r.append(f"En {dep}, la commune más cara en {k} es {x['mas_cara']['nombre']} ({num(x['mas_cara']['valor'])} €/m²) y la más barata "
+                     f"{x['mas_barata']['nombre']} ({num(x['mas_barata']['valor'])} €/m²).")
+        if f.get("maison_vs_appartement_pct") is not None:
+            r.append(f"La maison cuesta un {num(abs(f['maison_vs_appartement_pct']), 1)} % {'más' if f['maison_vs_appartement_pct'] >= 0 else 'menos'} por m² que el appartement en esta commune.")
+    else:
+        r.append(f"{f['nombre']}: valor mediano ${num(f['valor'])} (ACS {f['periodo']})"
+                 + (f", margen de error al 90 % ±${num(f['margen_error_90'])}." if f.get("margen_error_90") else "."))
+        r.append(f"Estado ({f['nombre_estado']}): ${num(f['valor_estado'])}; el condado está un {num(abs(f['dif_estado_pct']), 1)} % "
+                 f"{'por encima' if f['dif_estado_pct'] >= 0 else 'por debajo'} (diferencia de ${num(f['dif_estado_usd'])}).")
+        r.append(f"Puesto {f['puesto_estado']['valor']} de {f['puesto_estado']['de']} condados del estado y {num(f['puesto_pais']['valor'])} de {num(f['puesto_pais']['de'])} en EE. UU.")
+        r.append(f"Condado de mayor valor del estado: {f['condado_mas_caro']['nombre']} (${num(f['condado_mas_caro']['valor'])}); menor: "
+                 f"{f['condado_mas_barato']['nombre']} (${num(f['condado_mas_barato']['valor'])}).")
+    return r
+
+
+def brief_intl(p, t, d):
+    """Brief de una página de Francia/EE. UU.; devuelve el brief o None si no hay dato propio suficiente (la pieza se rechaza)."""
+    f = VI.ficha(t)
+    rasgos = rasgos_intl(f)
+    if len(rasgos) < 2 or (f["tipo"] == "fr_municipio" and not f["orden_tipos"]) or (f["tipo"] == "us_condado" and f.get("valor") is None):
+        return None, "Sin dato propio suficiente (menos de dos rasgos calculables)."
+    fr = f["tipo"] == "fr_municipio"
+    return {"pieza": p["id"], "tema": t["id"], "tipo": t["tipo"], "zona": t["zona"], "slug": t["slug"], "idioma": f["idioma"],
+            "titulo_provisional": t["titulo_provisional"], "dato_unico": rasgos, "periodo": f["periodo"],
+            "angulo": ("Explicar con las medianas DVF de la commune cómo está el precio por m² frente a su département y dónde se sitúa entre las communes "
+                       "del département, distinguiendo appartement y maison." if fr else
+                       "Explain, with the Census ACS estimate, how the county's median home value compares with its state and where it ranks among the "
+                       "state's counties, being clear that it is an owner-reported survey estimate with a margin of error.")}, None
+
+
 def main():
     esp, a = arrancar("e3")
     d = esp.dir_lote(a.lote)
@@ -62,7 +109,15 @@ def main():
     for p in activas(piezas):
         t = temas[p["tema"]]
         p["estacion"] = "e3"
-        if t["categoria"] == "vivienda":
+        if VI.es_intl(t):
+            brief, motivo = brief_intl(p, t, d)
+            if brief is None:
+                rechazar(p, "e3", motivo)
+            else:
+                escribir_json(d / p["id"] / "brief.json", brief)
+                p["titulo"] = brief["titulo_provisional"]
+                n_ok += 1
+        elif t["categoria"] == "vivienda":
             f = V.ficha_zona(t["zona"])
             if f["valor_tasado"]["valor"] is None:
                 rechazar(p, "e3", f"Sin dato propio: la fuente no publica valor tasado de {t['nombre_zona']} en {f['periodo']}.")

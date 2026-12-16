@@ -165,7 +165,7 @@ NAV_ES = (
     '      <a href="{{RAIZ}}fuentes-y-licencias.html">Fuentes</a>')
 
 
-def _chrome_pagina(loc, actualizado, generado):
+def _chrome_pagina(loc, actualizado, generado, indice=None):
     """Textos fijos de la página (menú, pie, accesibilidad) en el idioma de la página. El español es el original."""
     sys.path.insert(0, str(RAIZ / "fabrica" / "lib"))
     import idiomas
@@ -183,6 +183,9 @@ def _chrome_pagina(loc, actualizado, generado):
                      + ' · <a href="{{RAIZ}}aviso-legal.html" hreflang="es" lang="es">' + html.escape(c["legal"]) + '</a>'
                        ' · <a href="{{RAIZ}}privacidad.html" hreflang="es" lang="es">' + html.escape(c["privacidad"]) + '</a></p>')
         inicio = "{{RAIZ}}" + ind
+        if indice:  # vivienda de otros países: el menú y el inicio llevan al índice de esa sección (no al de calculadoras)
+            nav = f'      <a href="{{{{RAIZ}}}}{indice}/index.html">{html.escape(c["vivienda"])}</a>'
+            inicio = "{{RAIZ}}" + f"{indice}/index.html"
     return {"{{LANG}}": idiomas.info(loc)["lang"], "{{T_SALTAR}}": html.escape(c["saltar"]), "{{T_NAV_ARIA}}": html.escape(c["nav_aria"]),
             "{{NAV}}": nav, "{{T_TEMA_ARIA}}": html.escape(c["tema_aria"]), "{{T_TEMA_TITLE}}": html.escape(c["tema_title"]),
             "{{T_INICIO}}": html.escape(c["inicio"].lower() if loc == "es" else c["inicio"]), "{{HREF_INICIO}}": inicio,
@@ -190,7 +193,7 @@ def _chrome_pagina(loc, actualizado, generado):
             "{{T_COOKIES}}": html.escape(c["cookies_banner"]), "{{T_ENTENDIDO}}": html.escape(c["entendido"])}
 
 
-def pagina(titulo, descripcion, contenido, raiz, scripts="", actualizado="—", head_extra="", titulo_completo=None, loc="es"):
+def pagina(titulo, descripcion, contenido, raiz, scripts="", actualizado="—", head_extra="", titulo_completo=None, loc="es", indice=None):
     cfg = cargar_json(WEB / "plantilla" / "config.json")
     lic = registro_fuentes()["licencias"]
     citas = " · ".join(f"{html.escape(l['cita'])}" for l in lic.values()) + "."
@@ -213,7 +216,7 @@ def pagina(titulo, descripcion, contenido, raiz, scripts="", actualizado="—", 
         "{{GENERADO}}": generado,
         "{{SCRIPTS}}": scripts,
     }
-    reemplazos.update(_chrome_pagina(loc, actualizado, generado))
+    reemplazos.update(_chrome_pagina(loc, actualizado, generado, indice))
     if loc != "es":
         reemplazos["{{LEMA}}"] = html.escape(idiomas.chrome(loc)["lema"])
         reemplazos["{{CITAS}}"] = html.escape(idiomas.chrome(loc)["citas"])
@@ -495,7 +498,8 @@ def relacionadas(fabrica: list[dict]) -> dict[str, list[tuple[str, str]]]:
     (o, en una provincia, sus municipios más poblados). Solo enlaza páginas que están en el sitio."""
     temas, _ = _cat()
     por_slug = {f["slug"]: f for f in fabrica}
-    t_por_slug = {t["slug"]: t for t in temas.values() if t["slug"] in por_slug and t["categoria"] == "vivienda"}
+    t_por_slug = {t["slug"]: t for t in temas.values() if t["slug"] in por_slug and t["categoria"] == "vivienda"
+                  and (t.get("idioma") or "es") == "es"}  # la vivienda de Francia/EE. UU. lleva sus propios enlaces (pagina_intl.py)
     prov_pag = {t["zona"]: t["slug"] for t in t_por_slug.values() if t["tipo"] == "vivienda_provincia"}
     zonas = {z["id"]: z for z in cargar_json(DATA / "territorio.json")["zonas"]}
     ccaa_pag = {t["zona"]: t["slug"] for t in t_por_slug.values() if t["tipo"] == "vivienda_ccaa"}
@@ -594,6 +598,15 @@ def construir_indices_idioma(fabrica: list[dict]):
         carpeta.mkdir(parents=True, exist_ok=True)
         raiz = "../" * len(I.dir_indice(loc).split("/"))
         (carpeta / "index.html").write_text(pagina(ind["titulo"], ind["desc"], contenido, raiz, titulo_completo=ind["titulo"], loc=loc), encoding="utf-8")
+
+
+def construir_indices_vivienda_intl(fabrica: list[dict]):
+    """Índices de la vivienda de Francia (por département) y EE. UU. (por estado): solo con las páginas que están en el sitio."""
+    sys.path.insert(0, str(RAIZ / "fabrica" / "lib"))
+    import pagina_intl
+    temas, _ = _cat()
+    base = config_sitio().get("url_base", "").strip().rstrip("/")
+    return pagina_intl.indices(fabrica, temas, sys.modules[__name__], base, SITIO)
 
 
 def construir_indice_vivienda(fabrica: list[dict]):
@@ -759,6 +772,7 @@ def main() -> int:
     construir_indice_vivienda(fab_es)
     construir_indice_calculadoras(fab_es)
     construir_indices_idioma(fabrica)
+    construir_indices_vivienda_intl(fabrica)
     construir_como_calculamos()
     construir_indexacion()
     for p in sorted(SITIO.rglob("*.html")):

@@ -109,6 +109,14 @@ def main():
         if siempre and t["categoria"] == "calculadoras" and t["id"] not in por_tema:
             por_tema[t["id"]] = {"tema": t["id"], "categoria": "calculadoras", "consultas": [], "criterio": "calculadora_declarada",
                                  "puntuacion": 1e12 if criterio == "poblacion_padron_ine" else 0.5}
+    # Vivienda de Francia (communes, DVF) y EE. UU. (condados, ACS): candidatas en el espacio real, en tandas pequeñas
+    # (lib/vivienda_intl.py: cada página necesita su texto redactado, así que no se acumulan encargos sin atender).
+    if siempre:
+        import vivienda_intl
+        for t in vivienda_intl.candidatos_intl(temas, esp.registro()):
+            if t["id"] not in por_tema:
+                por_tema[t["id"]] = {"tema": t["id"], "categoria": "vivienda", "consultas": [], "criterio": "vivienda_intl_datos_oficiales",
+                                     "puntuacion": t["peso"]}
     # Multiplicar lo que funciona: los temas de un tipo GANADOR (lib/rendimiento.py) suben de prioridad
     fac = {}
     try:

@@ -67,7 +67,7 @@ CHROME = {
         "idx_h1": "Calculadoras útiles: hipoteca, inversión, coche, gimnasio y vivienda",
     },
     "en-us": {
-        "inicio": "Home", "calculadoras": "Calculators", "como_se_calcula": "How it is calculated", "fuentes": "Sources",
+        "inicio": "Home", "vivienda": "Home values", "calculadoras": "Calculators", "como_se_calcula": "How it is calculated", "fuentes": "Sources",
         "como_calculamos": "", "relacionadas": "Related calculators", "todas": "All calculators (United States)",
         "saltar": "Skip to content", "nav_aria": "Sections", "tema_aria": "Switch light or dark theme", "tema_title": "Light / dark theme",
         "idiomas_aria": "Language and country", "legal": "Legal notice (Spanish)", "privacidad": "Privacy (Spanish)",
@@ -93,7 +93,7 @@ CHROME = {
         "lema": "Rechner mit amtlichen Quellen für Deutschland", "citas": "Jede Seite nennt ihre Quelle und die verwendete Formel.", "idx_h1": "Kostenlose Rechner für Deutschland: Baufinanzierung, Geldanlage, Auto und Fitness",
     },
     "fr": {
-        "inicio": "Accueil", "calculadoras": "Calculateurs", "como_se_calcula": "Comment c'est calculé", "fuentes": "Sources",
+        "inicio": "Accueil", "vivienda": "Prix immobilier", "calculadoras": "Calculateurs", "como_se_calcula": "Comment c'est calculé", "fuentes": "Sources",
         "como_calculamos": "", "relacionadas": "Autres calculateurs", "todas": "Tous les calculateurs (France)",
         "saltar": "Aller au contenu", "nav_aria": "Rubriques", "tema_aria": "Choisir le thème clair ou sombre", "tema_title": "Thème clair / sombre",
         "idiomas_aria": "Langue et pays", "legal": "Mentions légales (en espagnol)", "privacidad": "Confidentialité (en espagnol)",
@@ -221,10 +221,23 @@ def prohibidos(loc: str) -> list[str]:
     return LOC[loc_de(loc)]["prohibidos"]
 
 
+# Páginas de vivienda de otros países (Francia: DVF por commune; EE. UU.: valor mediano por condado): carpeta propia por país
+CARPETA_VIVIENDA = {"fr": "prix-immobilier", "en-us": "home-values"}
+
+
+def dir_vivienda(loc: str) -> str:
+    """Carpeta de las páginas de vivienda de un país (p. ej. «fr/prix-immobilier»), relativa a la raíz del sitio."""
+    l = loc_de(loc)
+    return f"{LOC[l]['prefijo']}/{CARPETA_VIVIENDA[l]}".strip("/")
+
+
 def ruta_publicacion(categoria: str, slug: str, loc: str = DEFECTO) -> str:
-    """Ruta dentro de sitio/ de la página: español «<categoria>/<slug>/», resto «<prefijo>/<carpeta>/<slug>/»."""
+    """Ruta dentro de sitio/ de la página: español «<categoria>/<slug>/», resto «<prefijo>/<carpeta>/<slug>/»
+    (la vivienda de otros países va en su propia carpeta: fr/prix-immobilier, en-us/home-values)."""
     if loc == DEFECTO or loc not in LOC:
         return f"sitio/{categoria}/{slug}/index.html"
+    if categoria == "vivienda" and loc in CARPETA_VIVIENDA:
+        return f"sitio/{dir_vivienda(loc)}/{slug}/index.html"
     return f"sitio/{dir_pagina(loc, slug)}/index.html"
 
 

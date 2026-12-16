@@ -29,6 +29,8 @@ from catalogo import catalogo, nombre_para_slug  # noqa: E402
 import seo  # noqa: E402
 import calculadoras as calc  # noqa: E402
 import idiomas  # noqa: E402
+import vivienda_intl as VI  # noqa: E402
+import pagina_intl as PI  # noqa: E402
 from fabrica_comun import FABRICA, activas, arrancar, escribir_json, fmt_num, leer_json  # noqa: E402
 
 import construir  # noqa: E402  (scripts/construir.py: plantilla común del sitio)
@@ -368,6 +370,124 @@ def construir_vivienda(tema, ficha, meta, cuerpo_md):
                             head_extra=cab, titulo_completo=titulo_seo)
 
 
+
+# ---------------------------------------------------------------- vivienda de Francia y EE. UU.
+def _tabla_cifras_intl(f):
+    """[(etiqueta, valor ya escrito como debe aparecer en el texto)] de todas las cifras citables de una página de Francia/EE. UU."""
+    loc = f["idioma"]
+    n = lambda x, d=0: idiomas.numero(x, d, loc)  # noqa: E731
+    out = []
+    if f["tipo"] == "fr_municipio":
+        dep = f["nombre_departamento"]
+        out.append((f"Año de los datos DVF", str(f["periodo"])))
+        out.append(("Mínimo de ventas exigido por tipo de bien para publicar una mediana", n(f["minimo_transacciones"])))
+        for k in f["orden_tipos"]:
+            x = f["tipos"][k]
+            out += [(f"{k}: mediana del precio por m² de {f['nombre']} (€/m²)", n(x["valor"])),
+                    (f"{k}: ventas registradas en la commune", n(x["n_transacciones"])),
+                    (f"{k}: puesto en el département {dep}", f"{n(x['puesto_departamento']['valor'])} de {n(x['puesto_departamento']['de'])} communes con dato"),
+                    (f"{k}: puesto en Francia", f"{n(x['puesto_francia']['valor'])} de {n(x['puesto_francia']['de'])} communes con dato"),
+                    (f"{k}: commune más cara del département", f"{x['mas_cara']['nombre']}, {n(x['mas_cara']['valor'])} €/m²"),
+                    (f"{k}: commune más barata del département", f"{x['mas_barata']['nombre']}, {n(x['mas_barata']['valor'])} €/m²")]
+            if x["arriba"]:
+                out.append((f"{k}: commune justo por encima en el ranking del département", f"{x['arriba']['nombre']}, {n(x['arriba']['valor'])} €/m²"))
+            if x["abajo"]:
+                out.append((f"{k}: commune justo por debajo", f"{x['abajo']['nombre']}, {n(x['abajo']['valor'])} €/m²"))
+            if "valor_departamento" in x:
+                out += [(f"{k}: mediana del département {dep} (€/m²)", n(x["valor_departamento"])),
+                        (f"{k}: ventas del département", n(x["n_transacciones_departamento"])),
+                        (f"{k}: diferencia con el département (%)", n(x["dif_departamento_pct"], 1)),
+                        (f"{k}: puesto del département entre {n(x['puesto_del_departamento']['de'])}", n(x["puesto_del_departamento"]["valor"]))]
+            if x["es_la_mas_cara"] or x["es_la_mas_barata"]:
+                out.append((f"{k}: ¿es la más " + ("cara" if x["es_la_mas_cara"] else "barata") + " del département?", "sí"))
+        if f.get("maison_vs_appartement_pct") is not None:
+            out.append(("Diferencia maison frente a appartement en la commune (%)", n(f["maison_vs_appartement_pct"], 1)))
+        faltan = [k for k in VI.TIPOS_FR if k not in f["tipos"]]
+        if faltan:
+            out.append(("Sin dato publicable (menos de 20 ventas): NO lo menciones con cifras", ", ".join(faltan)))
+    else:
+        s = f["nombre_estado"]
+        out += [("Periodo de la encuesta ACS 5 años", f"{f['anio_inicio']}-{f['anio_fin']}"),
+                (f"Valor mediano en {f['nombre']} (USD)", n(f["valor"])),
+                ("Margen de error (USD) y nivel de confianza (%)", (n(f["margen_error_90"]) if f.get("margen_error_90") else "sin dato") + f" al {f['nivel_confianza']} %"),
+                ("Extremo inferior del intervalo (USD)", n(f["intervalo_bajo"]) if f.get("intervalo_bajo") else "sin dato"),
+                ("Extremo superior del intervalo (USD)", n(f["intervalo_alto"]) if f.get("intervalo_alto") else "sin dato"),
+                (f"Valor mediano del estado de {s} (USD, ACS 5 años)", n(f["valor_estado"])),
+                ("Margen de error del estado (USD)", n(f["margen_error_estado"]) if f.get("margen_error_estado") else "sin dato"),
+                ("Diferencia con el estado (%)", n(f["dif_estado_pct"], 1)), ("Diferencia con el estado (USD)", n(f["dif_estado_usd"])),
+                (f"Puesto entre los condados de {s} con estimación", f"{n(f['puesto_estado']['valor'])} de {n(f['puesto_estado']['de'])}"),
+                ("Puesto entre los condados de EE. UU. con estimación", f"{n(f['puesto_pais']['valor'])} de {n(f['puesto_pais']['de'])}"),
+                (f"Puesto del estado entre los 50 estados y D. C.", f"{n(f['puesto_del_estado']['valor'])} de {n(f['puesto_del_estado']['de'])}"),
+                ("Condado de mayor valor del estado", f"{f['condado_mas_caro']['nombre']}, {n(f['condado_mas_caro']['valor'])}"),
+                ("Condado de menor valor del estado", f"{f['condado_mas_barato']['nombre']}, {n(f['condado_mas_barato']['valor'])}")]
+        if f["arriba"]:
+            out.append(("Condado justo por encima en el ranking del estado", f"{f['arriba']['nombre']}, {n(f['arriba']['valor'])}"))
+        if f["abajo"]:
+            out.append(("Condado justo por debajo", f"{f['abajo']['nombre']}, {n(f['abajo']['valor'])}"))
+        out.append(("Condados de EE. UU. sin estimación publicada (no tienen página)", n(f["n_condados_sin_dato_pais"])))
+    return out
+
+
+def escribir_encargo_intl(esp, pieza, brief, f, cifras, motivo, comentarios=()):
+    """Encargo de redacción de una página de vivienda de Francia o EE. UU. (texto en el idioma del país, solo con cifras de la ficha)."""
+    loc = f["idioma"]
+    inf = idiomas.info(loc)
+    fr = loc == "fr"
+    tabla = "\n".join(f"- {k}: {v}" for k, v in _tabla_cifras_intl(f))
+    bloque_user = ""
+    if comentarios:
+        bloque_user = ("\n## Comentarios del usuario sobre la versión anterior (INSTRUCCIONES OBLIGATORIAS)\n"
+                       "El usuario devolvió esta página. Aplica sus comentarios, tal cual los escribió, en el texto nuevo:\n\n"
+                       + "\n\n".join(f"### {c.get('fecha', '')} · {c.get('decision', '')}\n{c.get('comentario') or '(sin comentario)'}" for c in comentarios) + "\n")
+    fmt_nota = ("en francés de Francia (vouvoiement; decimales con coma, miles con ESPACIO FINO INSECABLE U+202F como en la tabla, euros con «€»)" if fr
+                else "en inglés de EE. UU. (decimales con punto, miles con coma, dólares con «$»)")
+    ej_titulo = ("(titular de la sección de texto en francés, máx. 70 caracteres, sin copiar el H1 de la página)" if fr
+                 else "(headline of the text section in English, max. 70 characters, not a copy of the page H1)")
+    texto = f"""# Encargo de redacción · {pieza['slug']} (vivienda · {inf['pais']})
+
+Motivo: {motivo}
+{bloque_user}
+Escribe el fichero `fabrica/redaccion/{pieza['slug']}.md` con esta cabecera y un texto propio {fmt_nota}.
+País y versión: {inf['pais']} ({inf['lang']}). Texto para lectores de ese país, NO una traducción de una página española.
+
+```
+---
+tema: {pieza['tema']}
+titulo: {ej_titulo}
+descripcion: (meta descripción en el idioma de la página, máx. 155 caracteres)
+entradilla: (una o dos frases en el idioma de la página)
+periodo_datos: {brief['periodo']}
+redactado_por: IA (indica el modelo) / persona
+fecha: AAAA-MM-DD
+---
+```
+
+## Reglas (las comprueba el control de calidad, que es bloqueante)
+- Entre {esp.config['calidad']['min_palabras_texto']} y {esp.config['calidad']['max_palabras_texto']} palabras (objetivo 220–450). Útil para alguien que quiere comprar, vender o comparar.
+- SOLO puedes escribir cifras de la tabla de abajo, escritas EXACTAMENTE como están (mismo formato del idioma y mismo redondeo o menos decimales),
+  años o enteros pequeños (hasta {esp.config['calidad']['enteros_libres_hasta']}). Cualquier otro número rechaza la pieza. No calcules cifras nuevas.
+- Nada inventado: no atribuyas causas que los datos no muestran (turismo, tipos de interés, barrios, población, transporte, obras...).
+  No digas nada de la commune/condado que no esté en la tabla. {'Es una mediana de ventas reales registradas, no un precio de anuncio ni una tasación.' if fr else 'It is an owner-reported survey estimate with a margin of error, not a sale price or an appraisal.'}
+- No menciones portales inmobiliarios ni copies textos de otras webs.
+- Texto propio y distinto de las demás páginas: el control rechaza textos parecidos (similitud > {esp.config['calidad']['max_similitud']}). Estructura el texto según
+  los rasgos propios de ESTA página (qué cifra destaca, qué posición ocupa, qué contraste hay) y usa un arranque, un orden de párrafos y unos subtítulos propios.
+- La plantilla ya muestra las cifras, el gráfico, la tabla de posición, el aviso y las fuentes; no las repitas como lista, interprétalas.
+- Puedes usar párrafos, subtítulos «### », listas «- » y **negritas**.
+
+## Ángulo
+{brief['angulo']}
+
+## Dato único de esta página
+""" + "\n".join(f"- {x}" for x in brief["dato_unico"]) + f"""
+
+## Cifras disponibles ({f['nombre']}, {brief['periodo']})
+{tabla}
+
+Lista completa de valores citables (para referencia): {', '.join(f'{c:.2f}'.rstrip('0').rstrip('.') for c in sorted(set(cifras))[:300])}
+"""
+    esp.encargos.mkdir(parents=True, exist_ok=True)
+    (esp.encargos / f"{pieza['slug']}.md").write_text(texto, encoding="utf-8")
+
 # ---------------------------------------------------------------- calculadoras
 NOTAS_IDIOMA = {
     "es": "español de España (decimales con coma, miles con punto, euros con «€»)",
@@ -572,7 +692,9 @@ def main():
                     esp.anotar_registro(p)
                     continue
                 esp.ia_registrar(p["id"], "redaccion")
-            if t["categoria"] == "calculadoras":
+            if VI.es_intl(t):
+                escribir_encargo_intl(esp, p, brief, datos["ficha"], datos["cifras_citables"], motivo, comentarios)
+            elif t["categoria"] == "calculadoras":
                 escribir_encargo_calculadora(esp, p, brief, datos["calculadora"], datos["cifras_citables"], motivo, comentarios)
             else:
                 escribir_encargo(esp, p, brief, datos["ficha"], datos["cifras_citables"], motivo, comentarios)
@@ -580,7 +702,11 @@ def main():
             p["motivo"] = f"Esperando redacción ({motivo}). Encargo en encargos/{p['slug']}.md"
             esp.log("e5", "aviso", f"{p['slug']}: {p['motivo']}")
         else:
-            if t["categoria"] == "calculadoras":
+            if VI.es_intl(t):
+                meta["h1"] = VI.h1(datos["ficha"], ESPACIO_CFG["robot"]["seo"].get("max_h1", 70))
+                base = construir.config_sitio().get("url_base", "").strip().rstrip("/")
+                pagina = PI.construir_pagina(t, datos["ficha"], meta, md_a_html(cuerpo), construir, base)
+            elif t["categoria"] == "calculadoras":
                 meta["h1"] = meta.get("h1") or meta["titulo"]
                 meta.setdefault("titulo_seo", meta["titulo"])
                 pagina = construir_calculadora(t, datos["calculadora"], datos, meta, cuerpo)

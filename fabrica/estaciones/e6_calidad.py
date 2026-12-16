@@ -43,6 +43,7 @@ from urllib.parse import urlparse
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
 import calculadoras as calc  # noqa: E402
 import idiomas  # noqa: E402
+import vivienda_intl as VI  # noqa: E402
 from catalogo import catalogo  # noqa: E402
 from fabrica_comun import (FABRICA, RAIZ, activas, ahora, arrancar, escribir_json, hoy, leer_json,  # noqa: E402
                            normaliza, numeros_en_texto, rechazar)
@@ -275,6 +276,54 @@ def c_formula(tema):
     return fallos
 
 
+
+# ------------------------------------------------------------------ vivienda de Francia y EE. UU.
+def _fuentes_intl(datos):
+    f = datos["ficha"]
+    return [(k, fu) for k, fu in f.items() if k.startswith("fuente_") and isinstance(fu, dict)]
+
+
+def c_fuente_intl(html, datos):
+    """Cada fuente está enlazada en la página y su dominio es el oficial de su país (data.gouv.fr / census.gov)."""
+    fallos = []
+    fuentes = _fuentes_intl(datos)
+    for _, fu in fuentes:
+        for campo in ("url", "url_pagina"):
+            u = fu.get(campo)
+            if not u:
+                fallos.append(f"ROJO: la fuente {fu.get('id')} no tiene «{campo}»")
+                continue
+            if urlparse(u).hostname not in VI.DOMINIOS_OFICIALES_INTL:
+                fallos.append(f"la fuente {fu.get('id')} enlaza a un dominio no oficial ({urlparse(u).hostname})")
+            if u not in html and escape(u) not in html:
+                fallos.append(f"ROJO: la página no enlaza la fuente {fu.get('id')}")
+    if not fuentes:
+        fallos.append("ROJO: la pieza no declara ninguna fuente")
+    return list(dict.fromkeys(fallos))
+
+
+def c_fecha_intl(html, datos, max_dias, loc):
+    """Fecha de actualización de cada fuente (en el formato del país) y periodo de los datos visibles; descarga no antigua."""
+    f = datos["ficha"]
+    fallos = []
+    for _, fu in _fuentes_intl(datos):
+        act, desc = fu.get("ultima_actualizacion_fuente"), fu.get("fecha_descarga")
+        if not act:
+            fallos.append(f"la fuente {fu['id']} no tiene fecha de actualización")
+        elif idiomas.fecha(act, loc) not in html:
+            fallos.append(f"falta la fecha de actualización de {fu['id']}")
+        if not desc:
+            fallos.append(f"la fuente {fu['id']} no tiene fecha de descarga")
+        else:
+            if idiomas.fecha(desc, loc) not in html:
+                fallos.append(f"falta la fecha de descarga de {fu['id']}")
+            if (dt.date.fromisoformat(hoy()) - dt.date.fromisoformat(desc[:10])).days > max_dias:
+                fallos.append(f"datos de {fu['id']} descargados hace más de {max_dias} días ({desc[:10]})")
+    periodo = f.get("periodo")
+    if not periodo or str(periodo) not in html:
+        fallos.append("no se indica el periodo de los datos")
+    return fallos
+
 # ------------------------------------------------------------------ calculadoras
 def _rojo(fallos):
     """Los fallos de una calculadora son siempre ROJOS (nada de ámbar): una calculadora que calcula mal no se arregla con un OK."""
@@ -460,7 +509,12 @@ def revisar_pieza(esp, p, d, t, cfg, rcfg, fallos_tests, extra_textos=None) -> d
                     dup.append(f"el tema ya está producido en la pieza {r['id']}")
                 elif r.get("titulo") and normaliza(r["titulo"]) == normaliza(meta.get("h1") or meta.get("titulo", "")):
                     dup.append(f"título idéntico al de la pieza {r['id']}")
-            if es_calc:
+            if VI.es_intl(t):
+                fuente_ok = _seguro(c_fuente_intl, html, datos)
+                fecha_ok = _seguro(c_fecha_intl, html, datos, esp.config["datos"]["max_dias_desde_descarga"], loc)
+                aviso_ok = _seguro(c_aviso, html, cfg, loc)
+                tests_ok = fallos_tests
+            elif es_calc:
                 f = calc.formula(t.get("formula"))
                 informe["comprobaciones"]["formula_calc"] = _seguro(c_formula_calc, f, t.get("formula") or "?")
                 if f:

@@ -15,6 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
 import calculadoras as calc  # noqa: E402
 import vivienda as V  # noqa: E402
+import vivienda_intl as VI  # noqa: E402
 from catalogo import catalogo  # noqa: E402
 from fabrica_comun import RAIZ, activas, arrancar, escribir_json, leer_json, rechazar  # noqa: E402
 
@@ -57,7 +58,17 @@ def main():
     for p in activas(piezas):
         t = temas[p["tema"]]
         p["estacion"] = "e4"
-        if t["categoria"] == "vivienda":
+        if VI.es_intl(t):
+            ficha = VI.ficha(t)
+            viejas = [fu["id"] for k, fu in ficha.items() if k.startswith("fuente_") and isinstance(fu, dict) and fu.get("fecha_descarga")
+                      and (hoy - dt.datetime.fromisoformat(fu["fecha_descarga"]).replace(tzinfo=dt.timezone.utc)).days > max_dias]
+            if viejas:
+                rechazar(p, "e4", f"Datos de {', '.join(viejas)} descargados hace más de {max_dias} días: ejecuta con --descargar")
+                esp.anotar_registro(p)
+            else:
+                escribir_json(d / p["id"] / "datos.json", {"ficha": ficha, "cifras_citables": sorted(set(VI.cifras_citables(ficha)))})
+                n += 1
+        elif t["categoria"] == "vivienda":
             ficha = V.ficha_zona(t["zona"])
             escribir_json(d / p["id"] / "datos.json", {"ficha": ficha, "cifras_citables": sorted(set(V.cifras_citables(ficha)))})
             n += 1

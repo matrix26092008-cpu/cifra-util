@@ -1,5 +1,6 @@
 """Catálogo de temas que la fábrica puede producir.
 
+- Vivienda de Francia (communes con DVF) y EE. UU. (condados con ACS): ver vivienda_intl.py.
 - Vivienda: uno por comunidad autónoma con varias provincias, uno por provincia y uno por municipio con dato propio (>25.000 hab.), generados
   automáticamente desde data/territorio.json (códigos INE).
 - Pensiones e impuestos: temas declarados a mano en fabrica/temas_manuales.json. Cada uno exige
@@ -90,6 +91,9 @@ def catalogo() -> dict[str, dict]:
         }
     for t in leer_json(FABRICA / "temas_manuales.json", {"temas": []})["temas"]:
         temas[t["id"]] = dict(t, terminos_zona=[])
+    # Vivienda de otros países: communes de Francia (DVF 2025) y condados de EE. UU. (Census ACS), solo con dato propio
+    import vivienda_intl
+    temas.update(vivienda_intl.temas_intl())
     return temas
 
 
