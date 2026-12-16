@@ -231,9 +231,21 @@ def dir_vivienda(loc: str) -> str:
     return f"{LOC[l]['prefijo']}/{CARPETA_VIVIENDA[l]}".strip("/")
 
 
-def ruta_publicacion(categoria: str, slug: str, loc: str = DEFECTO) -> str:
+# Otros tipos de página de datos con carpeta propia (el tipo del tema decide la carpeta; todos son de categoría «vivienda»)
+CARPETA_TIPO = {"alquiler_us_condado": "median-rent", "renta_us_condado": "median-income", "renta_es_municipio": "renta-media"}
+
+
+def dir_tipo(tipo: str, loc: str) -> str:
+    """Carpeta de un tipo con carpeta propia (p. ej. «en-us/median-rent»), relativa a la raíz del sitio."""
+    l = loc_de(loc)
+    return f"{LOC[l]['prefijo']}/{CARPETA_TIPO[tipo]}".strip("/")
+
+
+def ruta_publicacion(categoria: str, slug: str, loc: str = DEFECTO, tipo: str | None = None) -> str:
     """Ruta dentro de sitio/ de la página: español «<categoria>/<slug>/», resto «<prefijo>/<carpeta>/<slug>/»
-    (la vivienda de otros países va en su propia carpeta: fr/prix-immobilier, en-us/home-values)."""
+    (la vivienda de otros países va en su propia carpeta: fr/prix-immobilier, en-us/home-values; los tipos de CARPETA_TIPO, en la suya)."""
+    if tipo in CARPETA_TIPO:
+        return f"sitio/{dir_tipo(tipo, loc or DEFECTO)}/{slug}/index.html"
     if loc == DEFECTO or loc not in LOC:
         return f"sitio/{categoria}/{slug}/index.html"
     if categoria == "vivienda" and loc in CARPETA_VIVIENDA:

@@ -34,7 +34,11 @@ DECISIONES = ("aprobar", "rechazar", "cambios")
 
 def ruta_publicacion(p) -> str:
     import idiomas
-    return idiomas.ruta_publicacion(p["categoria"], p["slug"], p.get("idioma") or "es")
+    tipo = p.get("tipo")
+    if tipo is None and p["categoria"] == "vivienda":  # piezas anteriores al campo «tipo»: se busca en el catálogo
+        from catalogo import catalogo
+        tipo = (catalogo().get(p["tema"]) or {}).get("tipo")
+    return idiomas.ruta_publicacion(p["categoria"], p["slug"], p.get("idioma") or "es", tipo)
 
 
 def parsear_fecha(s) -> dt.datetime:

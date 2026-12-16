@@ -411,6 +411,9 @@ def incorporar_fabrica(fabrica: list[dict]):
         elif rel.get(f["slug"]) and 'class="seccion relacionadas"' not in texto:
             texto = texto.replace('<section class="seccion" aria-labelledby="t-fuentes">',
                                   bloque_relacionadas(rel[f["slug"]], nombres) + '<section class="seccion" aria-labelledby="t-fuentes">', 1)
+        if "<!--hermanas-->" in texto:  # páginas de datos por condado: enlaza las otras cifras del mismo condado que estén publicadas
+            import pagina_intl
+            texto = pagina_intl.enlazar_hermanas(texto, f, fabrica, _cat()[0])
         texto = ajustar_hreflang(texto, f, fabrica)
         texto = adaptar_contador(texto)
         destino.write_text(texto, encoding="utf-8")
@@ -487,10 +490,15 @@ def bloque_relacionadas_idioma(f: dict, fabrica: list[dict]) -> str:
 
 
 # ------------------------------------------------------------------ SEO y navegación del sitio
+_CAT_CACHE: list = []
+
+
 def _cat():
     sys.path.insert(0, str(RAIZ / "fabrica" / "lib"))
     from catalogo import catalogo, nombre_para_slug
-    return catalogo(), nombre_para_slug
+    if not _CAT_CACHE:  # el catálogo no cambia durante una construcción (y tiene decenas de miles de temas)
+        _CAT_CACHE.append((catalogo(), nombre_para_slug))
+    return _CAT_CACHE[0]
 
 
 def relacionadas(fabrica: list[dict]) -> dict[str, list[tuple[str, str]]]:
@@ -499,7 +507,7 @@ def relacionadas(fabrica: list[dict]) -> dict[str, list[tuple[str, str]]]:
     temas, _ = _cat()
     por_slug = {f["slug"]: f for f in fabrica}
     t_por_slug = {t["slug"]: t for t in temas.values() if t["slug"] in por_slug and t["categoria"] == "vivienda"
-                  and (t.get("idioma") or "es") == "es"}  # la vivienda de Francia/EE. UU. lleva sus propios enlaces (pagina_intl.py)
+                  and (t.get("idioma") or "es") == "es" and t["tipo"] != "renta_es_municipio"}  # la vivienda de Francia/EE. UU. lleva sus propios enlaces (pagina_intl.py)
     prov_pag = {t["zona"]: t["slug"] for t in t_por_slug.values() if t["tipo"] == "vivienda_provincia"}
     zonas = {z["id"]: z for z in cargar_json(DATA / "territorio.json")["zonas"]}
     ccaa_pag = {t["zona"]: t["slug"] for t in t_por_slug.values() if t["tipo"] == "vivienda_ccaa"}
@@ -617,7 +625,7 @@ def construir_indice_vivienda(fabrica: list[dict]):
     grupos, comunidades = {}, []
     for f in fabrica:
         t = por_slug.get(f["slug"])
-        if not t or f.get("categoria") != "vivienda":
+        if not t or f.get("categoria") != "vivienda" or t["tipo"] == "renta_es_municipio":  # la renta por municipio tiene su propio índice (/renta-media/)
             continue
         if t["tipo"] == "vivienda_ccaa":
             comunidades.append(t)
@@ -762,7 +770,8 @@ def main() -> int:
         shutil.rmtree(SITIO)
     SITIO.mkdir()
     fabrica = paginas_fabrica()
-    fab_es = [f for f in fabrica if (f.get("idioma") or "es") == "es"]
+    renta_es = {t["slug"] for t in _cat()[0].values() if t.get("tipo") == "renta_es_municipio"}  # tienen su propio índice (/renta-media/)
+    fab_es = [f for f in fabrica if (f.get("idioma") or "es") == "es" and f["slug"] not in renta_es]
     destino, datos = construir_comparador()
     construir_portada(fab_es)
     construir_fuentes()

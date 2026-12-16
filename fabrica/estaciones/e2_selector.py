@@ -41,7 +41,7 @@ def main():
         p = {"id": f"{d.name}-{n:02d}", "tema": t["id"], "categoria": t["categoria"], "slug": t["slug"],
              "titulo": t.get("titulo_provisional") or t["nombre_zona"], "estacion": "e2", "estado": "en_proceso",
              "motivo": None, "lote": d.name, "fecha": hoy(),
-             "idioma": t.get("idioma", "es"), "pais": t.get("pais", "ES"),
+             "idioma": t.get("idioma", "es"), "pais": t.get("pais", "ES"), "tipo": t.get("tipo"),
              "puntuacion_demanda": None if c.get("devuelto") else c["puntuacion"]}
         if c.get("devuelto"):
             # Vuelve con tus comentarios (se acumulan) y con la huella de los textos que rechazaste

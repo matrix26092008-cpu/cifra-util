@@ -405,25 +405,57 @@ def _tabla_cifras_intl(f):
         faltan = [k for k in VI.TIPOS_FR if k not in f["tipos"]]
         if faltan:
             out.append(("Sin dato publicable (menos de 20 ventas): NO lo menciones con cifras", ", ".join(faltan)))
+    elif f["tipo"] == "es_renta_municipio":
+        dep, ca, nom = f["nombre_provincia"], f["nombre_ccaa"], f["nombre"]
+        out.append(("Año de la renta (Atlas de distribución de renta de los hogares, INE)", str(f["anio"])))
+        etiq = {"neta_persona": "renta neta media por persona (€ al año)", "neta_hogar": "renta neta media por hogar (€ al año)"}
+        for k in f["orden_indicadores"]:
+            x = f["indicadores"][k]
+            e_ = etiq[k]
+            out += [(f"{nom}: {e_}", n(x["valor"])),
+                    (f"Provincia de {dep}: {e_}", n(x["valor_provincia"])), (f"{ca}: {e_}", n(x["valor_ccaa"])), (f"España: {e_}", n(x["valor_nacional"])),
+                    (f"{k}: diferencia con la provincia (%)", n(x["dif_provincia_pct"], 1)), (f"{k}: diferencia con la comunidad (%)", n(x["dif_ccaa_pct"], 1)),
+                    (f"{k}: diferencia con España (%)", n(x["dif_nacional_pct"], 1)),
+                    (f"{k}: puesto entre los municipios de la provincia con dato", f"{n(x['puesto_provincia']['valor'])} de {n(x['puesto_provincia']['de'])}"),
+                    (f"{k}: puesto entre los municipios de España con dato", f"{n(x['puesto_espana']['valor'])} de {n(x['puesto_espana']['de'])}"),
+                    (f"{k}: puesto de la provincia entre las {n(x['puesto_de_la_provincia']['de'])} provincias", n(x["puesto_de_la_provincia"]["valor"])),
+                    (f"{k}: municipio de mayor renta de la provincia", f"{x['mas_alta']['nombre']}, {n(x['mas_alta']['valor'])} €"),
+                    (f"{k}: municipio de menor renta de la provincia", f"{x['mas_baja']['nombre']}, {n(x['mas_baja']['valor'])} €")]
+            if x["arriba"]:
+                out.append((f"{k}: municipio justo por encima en la provincia", f"{x['arriba']['nombre']}, {n(x['arriba']['valor'])} €"))
+            if x["abajo"]:
+                out.append((f"{k}: municipio justo por debajo en la provincia", f"{x['abajo']['nombre']}, {n(x['abajo']['valor'])} €"))
+        et2 = {"bruta_persona": "renta bruta media por persona (€)", "bruta_hogar": "renta bruta media por hogar (€)",
+               "media_uc": "media de la renta por unidad de consumo (€)", "mediana_uc": "mediana de la renta por unidad de consumo (€)"}
+        out += [(f"{nom}: {et2[k]}", n(v)) for k, v in (f.get("otros") or {}).items()]
+        if f.get("mediana_vs_media_pct") is not None:
+            out.append(("Diferencia de la mediana frente a la media por unidad de consumo (%)", n(f["mediana_vs_media_pct"], 1)))
+        out.append((f"Municipios de la provincia de {dep} con dato publicado", n(f["n_municipios_provincia"])))
     else:
         s = f["nombre_estado"]
+        m = VI.metrica(f)
+        cifra = {"home_value": "Valor mediano", "rent": "Alquiler bruto mediano mensual", "income": "Renta mediana anual de los hogares"}[m]
         out += [("Periodo de la encuesta ACS 5 años", f"{f['anio_inicio']}-{f['anio_fin']}"),
-                (f"Valor mediano en {f['nombre']} (USD)", n(f["valor"])),
+                (f"{cifra} en {f['nombre']} (USD)", n(f["valor"])),
                 ("Margen de error (USD) y nivel de confianza (%)", (n(f["margen_error_90"]) if f.get("margen_error_90") else "sin dato") + f" al {f['nivel_confianza']} %"),
                 ("Extremo inferior del intervalo (USD)", n(f["intervalo_bajo"]) if f.get("intervalo_bajo") else "sin dato"),
                 ("Extremo superior del intervalo (USD)", n(f["intervalo_alto"]) if f.get("intervalo_alto") else "sin dato"),
-                (f"Valor mediano del estado de {s} (USD, ACS 5 años)", n(f["valor_estado"])),
+                (f"{cifra} del estado de {s} (USD, ACS 5 años)", n(f["valor_estado"])),
                 ("Margen de error del estado (USD)", n(f["margen_error_estado"]) if f.get("margen_error_estado") else "sin dato"),
                 ("Diferencia con el estado (%)", n(f["dif_estado_pct"], 1)), ("Diferencia con el estado (USD)", n(f["dif_estado_usd"])),
                 (f"Puesto entre los condados de {s} con estimación", f"{n(f['puesto_estado']['valor'])} de {n(f['puesto_estado']['de'])}"),
                 ("Puesto entre los condados de EE. UU. con estimación", f"{n(f['puesto_pais']['valor'])} de {n(f['puesto_pais']['de'])}"),
                 (f"Puesto del estado entre los 50 estados y D. C.", f"{n(f['puesto_del_estado']['valor'])} de {n(f['puesto_del_estado']['de'])}"),
-                ("Condado de mayor valor del estado", f"{f['condado_mas_caro']['nombre']}, {n(f['condado_mas_caro']['valor'])}"),
-                ("Condado de menor valor del estado", f"{f['condado_mas_barato']['nombre']}, {n(f['condado_mas_barato']['valor'])}")]
+                ("Condado de mayor cifra del estado", f"{f['condado_mas_caro']['nombre']}, {n(f['condado_mas_caro']['valor'])}"),
+                ("Condado de menor cifra del estado", f"{f['condado_mas_barato']['nombre']}, {n(f['condado_mas_barato']['valor'])}")]
         if f["arriba"]:
             out.append(("Condado justo por encima en el ranking del estado", f"{f['arriba']['nombre']}, {n(f['arriba']['valor'])}"))
         if f["abajo"]:
             out.append(("Condado justo por debajo", f"{f['abajo']['nombre']}, {n(f['abajo']['valor'])}"))
+        if "valor_pais" in f:
+            out += [(f"{cifra} del total de EE. UU. (USD, ACS 5 años)", n(f["valor_pais"])),
+                    ("Margen de error del total de EE. UU. (USD)", n(f["margen_error_pais"]) if f.get("margen_error_pais") else "sin dato"),
+                    ("Diferencia con el total de EE. UU. (%)", n(f["dif_pais_pct"], 1)), ("Diferencia con el total de EE. UU. (USD)", n(f["dif_pais_usd"]))]
         out.append(("Condados de EE. UU. sin estimación publicada (no tienen página)", n(f["n_condados_sin_dato_pais"])))
     return out
 
@@ -439,11 +471,23 @@ def escribir_encargo_intl(esp, pieza, brief, f, cifras, motivo, comentarios=()):
         bloque_user = ("\n## Comentarios del usuario sobre la versión anterior (INSTRUCCIONES OBLIGATORIAS)\n"
                        "El usuario devolvió esta página. Aplica sus comentarios, tal cual los escribió, en el texto nuevo:\n\n"
                        + "\n\n".join(f"### {c.get('fecha', '')} · {c.get('decision', '')}\n{c.get('comentario') or '(sin comentario)'}" for c in comentarios) + "\n")
+    es = loc == "es"
+    m = VI.metrica(f) if f["tipo"] == "us_condado" else None
     fmt_nota = ("en francés de Francia (vouvoiement; decimales con coma, miles con ESPACIO FINO INSECABLE U+202F como en la tabla, euros con «€»)" if fr
+                else "en español de España (decimales con coma, miles con punto —los números de cuatro cifras sin separador—, euros con «€» tras la cifra)" if es
                 else "en inglés de EE. UU. (decimales con punto, miles con coma, dólares con «$»)")
     ej_titulo = ("(titular de la sección de texto en francés, máx. 70 caracteres, sin copiar el H1 de la página)" if fr
+                 else "(titular de la sección de texto en español, máx. 70 caracteres, sin copiar el H1 de la página)" if es
                  else "(headline of the text section in English, max. 70 characters, not a copy of the page H1)")
-    texto = f"""# Encargo de redacción · {pieza['slug']} (vivienda · {inf['pais']})
+    aviso = ("Es una mediana de ventas reales registradas, no un precio de anuncio ni una tasación." if fr else
+             "Es la renta tributaria del año que publica el INE (registros administrativos, no una encuesta) y es una media del municipio: no dice cuánto gana una persona ni un hogar concreto." if es else
+             "It is a survey estimate with a margin of error, not an asking rent, a salary or a sale price." if m in ("rent", "income") else
+             "It is an owner-reported survey estimate with a margin of error, not a sale price or an appraisal.")
+    util = ("Útil para alguien que quiere comprar, vender o comparar." if m != "income" and not es else
+            "Útil para alguien que se plantea mudarse, comparar zonas o entender el nivel de renta del municipio." if es else
+            "Útil para alguien que compara zonas donde vivir o trabajar.")
+    tema_txt = ("vivienda" if m in (None, "home_value") and not es else "alquiler" if m == "rent" else "renta")
+    texto = f"""# Encargo de redacción · {pieza['slug']} ({tema_txt} · {inf['pais']})
 
 Motivo: {motivo}
 {bloque_user}
@@ -463,11 +507,11 @@ fecha: AAAA-MM-DD
 ```
 
 ## Reglas (las comprueba el control de calidad, que es bloqueante)
-- Entre {esp.config['calidad']['min_palabras_texto']} y {esp.config['calidad']['max_palabras_texto']} palabras (objetivo 220–450). Útil para alguien que quiere comprar, vender o comparar.
+- Entre {esp.config['calidad']['min_palabras_texto']} y {esp.config['calidad']['max_palabras_texto']} palabras (objetivo 220–450). {util}
 - SOLO puedes escribir cifras de la tabla de abajo, escritas EXACTAMENTE como están (mismo formato del idioma y mismo redondeo o menos decimales),
   años o enteros pequeños (hasta {esp.config['calidad']['enteros_libres_hasta']}). Cualquier otro número rechaza la pieza. No calcules cifras nuevas.
 - Nada inventado: no atribuyas causas que los datos no muestran (turismo, tipos de interés, barrios, población, transporte, obras...).
-  No digas nada de la commune/condado que no esté en la tabla. {'Es una mediana de ventas reales registradas, no un precio de anuncio ni una tasación.' if fr else 'It is an owner-reported survey estimate with a margin of error, not a sale price or an appraisal.'}
+  No digas nada de la commune/condado/municipio que no esté en la tabla. {aviso}
 - No menciones portales inmobiliarios ni copies textos de otras webs.
 - Texto propio y distinto de las demás páginas: el control rechaza textos parecidos (similitud > {esp.config['calidad']['max_similitud']}). Estructura el texto según
   los rasgos propios de ESTA página (qué cifra destaca, qué posición ocupa, qué contraste hay) y usa un arranque, un orden de párrafos y unos subtítulos propios.
