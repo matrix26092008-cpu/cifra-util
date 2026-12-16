@@ -56,31 +56,93 @@ def mapa_rutas() -> dict:
     return m
 
 
+K_SUAVIZADO = 3  # páginas «ficticias» con la tasa media: evita que 1 visita en 1 página parezca un éxito enorme
+
+
+def estilo_de(slug: str, temas_slug: dict) -> str:
+    """Estilo de una página publicada: cada calculadora por separado (su grupo) y el resto por su tipo de tema."""
+    t = temas_slug.get(slug)
+    if t and t.get("categoria") == "calculadoras":
+        return "calc:" + (t.get("grupo") or t["formula"].split("__")[0])
+    if t:
+        return t.get("tipo") or t.get("categoria") or "otro"
+    return "otro"
+
+
+def idioma_de_url(url: str) -> str:
+    for loc, pref in (("en-us", "/en-us/"), ("de", "/de/"), ("fr", "/fr/"), ("it", "/it/")):
+        if pref in url:
+            return loc
+    return "es"
+
+
 def plan(hoy: dt.date | None = None) -> dict:
+    """Reparto de la producción por RENDIMIENTO PROPORCIONAL: visitas por página publicada de cada estilo e idioma
+    (suavizado hacia la media), no visitas totales. Un estilo con 30 páginas y 60 visitas (2/página) va por delante
+    de uno con 5.000 páginas y 1.000 visitas (0,2/página)."""
     hoy = hoy or dt.datetime.now(dt.timezone.utc).date()
     rutas = mapa_rutas()
     temas = list(rutas.values())
+    temas_slug = {t["slug"]: t for t in temas}
+    try:
+        sys.path.insert(0, str(FAB / "lib"))
+        from catalogo import catalogo  # noqa: E402
+        for t in catalogo().values():
+            temas_slug.setdefault(t.get("slug"), t)
+    except Exception:  # sin catálogo (p. ej. en tests) basta con las calculadoras
+        pass
     grupos_idioma = defaultdict(set)
     for t in temas:
         grupos_idioma[t.get("grupo") or t["formula"].split("__")[0]].add(t.get("idioma", "es"))
+
+    publicadas = {}  # ruta -> (estilo, idioma)
+    for f in leer_csv(DATA / "publicadas.csv"):
+        url = f.get("url", "")
+        ruta = "/" + url.split("://", 1)[-1].split("/", 1)[-1] if "://" in url else url
+        publicadas[ruta] = (estilo_de(f.get("slug", ""), temas_slug), idioma_de_url(url))
+    for ruta, t in rutas.items():  # calculadoras publicadas sin fila (por si acaso)
+        pass
 
     def ventana(fecha: str) -> int | None:
         d = (hoy - dt.date.fromisoformat(fecha)).days
         return 0 if 0 <= d < 7 else 1 if 7 <= d < 14 else None
 
-    vis = [Counter(), Counter()]
-    total_rutas = Counter()
+    vis_estilo = [Counter(), Counter()]
+    vis_idioma_pag = Counter()
+    total = 0
     for f in leer_csv(DATA / "visitas.csv"):
-        f["ruta"] = f.get("url_o_slug") or f.get("ruta") or ""
-        if (f["fecha"], f["ruta"]) in PRUEBAS:
+        ruta = f.get("url_o_slug") or f.get("ruta") or ""
+        if (f["fecha"], ruta) in PRUEBAS:
             continue
         w = ventana(f["fecha"])
+        if w is None or ruta not in publicadas:
+            continue
         n = int(f.get("visitas") or 0)
-        t = rutas.get(f["ruta"])
-        if w is not None and t:
-            vis[w][t.get("grupo") or t["formula"].split("__")[0]] += n
+        est, loc = publicadas[ruta]
+        vis_estilo[w][est] += n
         if w == 0:
-            total_rutas[f["ruta"]] += n
+            vis_idioma_pag[loc] += n
+            total += n
+
+    paginas_estilo, paginas_idioma = Counter(), Counter()
+    for est, loc in publicadas.values():
+        paginas_estilo[est] += 1
+        paginas_idioma[loc] += 1
+    media = total / max(1, len(publicadas))
+
+    def tasa(v, p):
+        return (v + K_SUAVIZADO * media) / (p + K_SUAVIZADO)
+
+    estilos = []
+    for est in paginas_estilo:
+        v, p = vis_estilo[0][est], paginas_estilo[est]
+        estilos.append({"estilo": est, "paginas": p, "visitas_7d": v, "visitas_7d_antes": vis_estilo[1][est],
+                        "visitas_por_pagina": round(v / p, 3), "tasa_suavizada": round(tasa(v, p), 4),
+                        "crece": v > vis_estilo[1][est]})
+    suma = sum(e["tasa_suavizada"] for e in estilos) or 1
+    for e in estilos:
+        e["reparto_pct"] = round(100 * e["tasa_suavizada"] / suma, 1) if total else None
+    estilos.sort(key=lambda e: (-e["tasa_suavizada"], -e["visitas_7d"], e["estilo"]))
 
     por_pais, por_idioma = Counter(), Counter()
     for f in leer_csv(DATA / "visitas_paises.csv"):
@@ -89,32 +151,38 @@ def plan(hoy: dt.date | None = None) -> dict:
         n = int(f.get("visitas") or 0)
         por_pais[f["pais"]] += n
         por_idioma[IDIOMA_DE_PAIS.get(f["pais"], "otros")] += n
-
-    grupos = [{"grupo": g, "visitas_7d": vis[0][g], "visitas_7d_antes": vis[1][g],
-               "crece": vis[0][g] > vis[1][g], "idiomas_hechos": sorted(grupos_idioma.get(g, []))}
-              for g in sorted(set(vis[0]) | set(vis[1]), key=lambda g: (-vis[0][g], g))]
+    # idiomas: lectores por página que ya tenemos en ese idioma (si no hay páginas, cuentan como 1 para no dividir por 0)
+    idiomas = sorted(({"idioma": i, "visitas_7d": n, "paginas": paginas_idioma[i],
+                       "lectores_por_pagina": round(n / max(1, paginas_idioma[i]), 3)}
+                      for i, n in por_idioma.items()), key=lambda x: -x["lectores_por_pagina"])
+    lectores = [x["idioma"] for x in idiomas if x["idioma"] in IDIOMAS]
 
     acciones = []
-    lectores = [loc for loc, _ in por_idioma.most_common() if loc in IDIOMAS]
-    for g in grupos:
-        if not g["visitas_7d"]:
+    for e in estilos:
+        if not e["visitas_7d"] or not e["estilo"].startswith("calc:"):
             continue
+        g = e["estilo"][5:]
         for loc in lectores or ["en-us", "de", "fr", "it"]:
-            if loc not in g["idiomas_hechos"]:
-                acciones.append({"tipo": "variante", "grupo": g["grupo"], "idioma": loc,
-                                 "motivo": f"{g['visitas_7d']} visitas en 7 días; hay lectores en {loc}" if lectores
-                                 else f"{g['visitas_7d']} visitas en 7 días; aún no existe en {loc}"})
-    for g in sorted((g for g in grupos if g["crece"]), key=lambda g: -(g["visitas_7d"] - g["visitas_7d_antes"]))[:3]:
-        acciones.append({"tipo": "vecinas", "grupo": g["grupo"], "idioma": lectores[0] if lectores else "es",
-                         "motivo": f"crece: {g['visitas_7d_antes']} → {g['visitas_7d']} visitas"})
+            if loc not in grupos_idioma.get(g, set()):
+                acciones.append({"tipo": "variante", "grupo": g, "idioma": loc, "reparto_pct": e["reparto_pct"],
+                                 "motivo": f"{e['visitas_por_pagina']} visitas/página en 7 días; aún no existe en {loc}"})
+    for e in [e for e in estilos if e["visitas_7d"] and e["crece"]][:3]:
+        acciones.append({"tipo": "vecinas", "grupo": e["estilo"].removeprefix("calc:"), "idioma": lectores[0] if lectores else "es",
+                         "reparto_pct": e["reparto_pct"],
+                         "motivo": f"rinde {e['visitas_por_pagina']} visitas/página (reparto {e['reparto_pct']} %) y crece"})
     if not acciones:
         acciones.append({"tipo": "cola", "motivo": "sin visitas reales todavía: siguiente tanda de fabrica/ideas_calculadoras.md"})
 
     return {"generado": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "dia": hoy.isoformat(),
-            "visitas_7d": sum(total_rutas.values()), "grupos": grupos,
+            "regla": "Reparto proporcional a visitas por página publicada de cada estilo (suavizado con "
+                     f"{K_SUAVIZADO} páginas a la tasa media), no a visitas totales.",
+            "visitas_7d": total, "paginas_publicadas": len(publicadas), "estilos": estilos,
+            "grupos": [{"grupo": e["estilo"][5:], "visitas_7d": e["visitas_7d"], "paginas": e["paginas"],
+                        "visitas_por_pagina": e["visitas_por_pagina"], "reparto_pct": e["reparto_pct"],
+                        "idiomas_hechos": sorted(grupos_idioma.get(e["estilo"][5:], []))}
+                       for e in estilos if e["estilo"].startswith("calc:")],
             "paises": [{"pais": p, "visitas_7d": n, "idioma": IDIOMA_DE_PAIS.get(p, "otros")} for p, n in por_pais.most_common()],
-            "idiomas": [{"idioma": i, "visitas_7d": n} for i, n in por_idioma.most_common()],
-            "acciones": acciones}
+            "idiomas": idiomas, "acciones": acciones}
 
 
 def main() -> int:

@@ -22,15 +22,31 @@ class Plan(unittest.TestCase):
     def test_sin_visitas_toma_la_cola(self):
         self.assertEqual(P.plan(dt.date(2026, 12, 16))["acciones"][0]["tipo"], "cola")
 
+    def pub(self, filas):
+        (self.d / "publicadas.csv").write_text("slug,url,fecha_publicacion\n" + "".join(
+            f"{s},https://x{u},2026-12-14\n" for s, u in filas))
+
     def test_visitas_de_francia_piden_la_variante_francesa(self):
+        self.pub([("calculadora-tae-desde-tin", "/calculadoras/calculadora-tae-desde-tin/")])
         (self.d / "visitas.csv").write_text("fecha,url_o_slug,visitas,origen\n"
                                             "2026-12-16,/calculadoras/calculadora-tae-desde-tin/,2,contador\n")
         (self.d / "visitas_paises.csv").write_text("fecha,pais,ruta,visitas\n"
                                                    "2026-12-16,FR,/calculadoras/calculadora-tae-desde-tin/,2\n")
         p = P.plan(dt.date(2026, 12, 16))
-        self.assertEqual(p["idiomas"], [{"idioma": "fr", "visitas_7d": 2}])
-        self.assertIn({"tipo": "variante", "grupo": "tae_desde_tin", "idioma": "fr",
-                       "motivo": "2 visitas en 7 días; hay lectores en fr"}, p["acciones"])
+        self.assertEqual([i["idioma"] for i in p["idiomas"]], ["fr"])
+        self.assertIn(("variante", "tae_desde_tin", "fr"), [(a["tipo"], a.get("grupo"), a.get("idioma")) for a in p["acciones"]])
+
+    def test_reparto_proporcional_a_visitas_por_pagina_no_a_totales(self):
+        # 30 páginas de IMC... no: usamos dos estilos reales: 1 página de TAE con 6 visitas frente a 5 de hipoteca con 10
+        self.pub([("calculadora-tae-desde-tin", "/calculadoras/calculadora-tae-desde-tin/")] +
+                 [(f"h{i}", f"/calculadoras/h{i}/") for i in range(5)])
+        filas = "".join(f"2026-12-16,/calculadoras/h{i}/,2,contador\n" for i in range(5))
+        (self.d / "visitas.csv").write_text("fecha,url_o_slug,visitas,origen\n"
+                                            "2026-12-16,/calculadoras/calculadora-tae-desde-tin/,6,contador\n" + filas)
+        p = P.plan(dt.date(2026, 12, 16))
+        rep = {e["estilo"]: e for e in p["estilos"]}
+        self.assertGreater(rep["calc:tae_desde_tin"]["reparto_pct"], rep["otro"]["reparto_pct"])
+        self.assertEqual(p["estilos"][0]["estilo"], "calc:tae_desde_tin")
 
     def test_las_pruebas_de_claude_no_cuentan(self):
         (self.d / "visitas.csv").write_text("fecha,url_o_slug,visitas,origen\n2026-12-15,/calculadoras/,1,contador\n")

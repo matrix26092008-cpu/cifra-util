@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""Robot aprobador: da el OK en nombre del titular a las páginas VERDES que superan una segunda revisión independiente.
+
+Decisión del titular (16/12/2026): «pon un robot muy sofisticado que apruebe las publicaciones por mí». La estación 6
+(robot de calidad) ya ha dado VERDE; este robot vuelve a comprobar cada página por su cuenta antes de aprobarla:
+
+  1. ámbito: nunca pensiones ni impuestos (esas siguen necesitando el OK del titular, por regla) ni piezas ÁMBAR;
+  2. integridad: la página construida existe y su informe de calidad (calidad.json) es VERDE sin ningún aviso en
+     ninguna comprobación (la estación 7 vuelve a comprobar la huella sha256 al empaquetar);
+  3. navegador real (Chromium con Playwright): la página abre sin errores de JavaScript ni de consola, tiene un único
+     H1, title y description, canonical, y no carga nada de otro servidor; si es calculadora, al cargar muestra un
+     resultado numérico (el cálculo funciona de verdad en la página);
+  4. unicidad: no hay ya publicada otra página con el mismo slug o el mismo título;
+  5. tope diario prudente («auto_max_dia» en fabrica/config.json, por defecto 300): lo que sobre espera al día siguiente,
+     para que la web no crezca de golpe (Google desconfía de los saltos bruscos).
+
+Lo que pasa todo se aprueba con el comentario «Robot aprobador: …» (queda en data/aprobaciones.json y en el historial de
+fabrica/registro.json) y se empaqueta (estación 7). Lo que no pasa sigue esperando al titular con el motivo en
+fabrica/aprobador_informe.json, que enseña el panel. Después: scripts/publicar.py.
+
+  .venv/bin/python fabrica/robot_aprobador.py [--simular]
+"""
+import argparse
+import datetime as dt
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+FAB = Path(__file__).resolve().parent
+RAIZ = FAB.parent
+sys.path.insert(0, str(FAB / "lib"))
+from fabrica_comun import Espacio, escribir_json, leer_json  # noqa: E402
+
+CATEGORIAS_MANUALES = {"pensiones", "impuestos"}
+INFORME = FAB / "aprobador_informe.json"
+NAVEGADOR_JS = r"""
+const {chromium} = require('playwright');
+(async () => {
+  const rutas = JSON.parse(process.argv[process.argv.length - 1]);
+  const b = await chromium.launch();
+  const out = {};
+  for (const [id, ruta, esCalc] of rutas) {
+    const errores = [], externos = [];
+    const p = await b.newPage();
+    p.on('pageerror', e => errores.push('js: ' + e.message));
+    p.on('console', m => { if (m.type() === 'error') errores.push('consola: ' + m.text()); });
+    p.on('request', r => { const u = r.url(); if (!u.startsWith('file:') && !u.startsWith('data:')) externos.push(u); });
+    try {
+      await p.goto('file://' + ruta, {waitUntil: 'load', timeout: 20000});
+      await p.waitForTimeout(400);
+      const info = await p.evaluate(() => ({
+        h1: document.querySelectorAll('h1').length,
+        title: document.title.length,
+        desc: (document.querySelector('meta[name=description]') || {}).content || '',
+        canonical: !!document.querySelector('link[rel=canonical]'),
+        resultado: (document.querySelector('.cx-resultado') || {}).innerText || '',
+      }));
+      out[id] = {errores, externos: externos.filter(u => !u.endsWith('/_c')), ...info, esCalc};
+    } catch (e) { out[id] = {errores: ['no abre: ' + e.message]}; }
+    await p.close();
+  }
+  await b.close();
+  console.log(JSON.stringify(out));
+})();
+"""
+
+
+def revisar_navegador(casos: list[tuple[str, str, bool]]) -> dict:
+    if not casos:
+        return {}
+    r = subprocess.run(["node", "-e", NAVEGADOR_JS, json.dumps(casos)], capture_output=True, text=True, timeout=900)
+    if r.returncode != 0:
+        return {c[0]: {"errores": ["no se pudo abrir el navegador: " + r.stderr.strip()[:200]]} for c in casos}
+    return json.loads(r.stdout.strip().splitlines()[-1])
+
+
+def motivos_navegador(v: dict) -> list[str]:
+    m = list(v.get("errores", []))[:3]
+    if "h1" not in v:
+        return m or ["sin datos del navegador"]
+    if v["h1"] != 1:
+        m.append(f"{v['h1']} H1")
+    if not v["title"]:
+        m.append("sin title")
+    if not v["desc"]:
+        m.append("sin description")
+    if not v["canonical"]:
+        m.append("sin canonical")
+    if v.get("externos"):
+        m.append("carga recursos de otro servidor: " + v["externos"][0][:80])
+    if v.get("esCalc") and not any(ch.isdigit() for ch in v.get("resultado", "")):
+        m.append("la calculadora no muestra resultado al cargar")
+    return m
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--simular", action="store_true", help="revisa y escribe el informe, pero no aprueba nada")
+    a = ap.parse_args()
+    esp = Espacio(None)
+    cfg = leer_json(FAB / "config.json", {})
+    tope = int(cfg.get("auto_max_dia", 300))
+    hoy = dt.date.today().isoformat()
+    ya_hoy = 0
+    aprob = leer_json(esp.aprobaciones_p, {}) if esp.aprobaciones_p.exists() else {}
+    for d in (aprob.get("decisiones") or []):
+        if str(d.get("comentario", "")).startswith("Robot aprobador") and str(d.get("fecha", "")).startswith(hoy):
+            ya_hoy += 1
+    publicadas = {}
+    pub_csv = RAIZ / "data" / "publicadas.csv"
+    if pub_csv.exists():
+        for linea in pub_csv.read_text(encoding="utf-8").splitlines()[1:]:
+            publicadas[linea.split(",")[0]] = True
+
+    pend = [dict(p, _lote=lote) for lote in esp.lotes() for p in esp.piezas(lote)
+            if p.get("estado") == "aprobada" and p.get("semaforo") in ("verde", "ambar")]
+    candidatas, informe, titulos = [], [], {}
+    for p in pend:
+        motivos = []
+        carpeta = FAB / "trabajo" / p["_lote"] / p["id"]
+        html = carpeta / "index.html"
+        if p.get("semaforo") != "verde":
+            motivos.append("ámbar: la decide el titular")
+        if p.get("categoria") in CATEGORIAS_MANUALES:
+            motivos.append(f"{p.get('categoria')}: por regla, solo con el OK del titular")
+        if not html.exists():
+            motivos.append("no está la página construida")
+        else:
+            prev = leer_json(carpeta / "calidad.json", {}) if (carpeta / "calidad.json").exists() else {}
+            huella = prev.get("sha256") or prev.get("huella")
+            if huella and hashlib.sha256(html.read_bytes()).hexdigest() != huella:
+                motivos.append("la página cambió después del control de calidad")
+        cal = leer_json(carpeta / "calidad.json", {}) if (carpeta / "calidad.json").exists() else {}
+        comp = cal.get("comprobaciones") or {}
+        fallos = [k for k, v in comp.items() if v] if isinstance(comp, dict) else []
+        if not comp:
+            motivos.append("sin informe de calidad")
+        elif cal.get("semaforo") != "verde":
+            motivos.append(f"el informe de calidad dice {cal.get('semaforo')}")
+        if fallos:
+            motivos.append("comprobaciones de calidad con avisos: " + ", ".join(fallos[:4]))
+        if p["slug"] in publicadas:
+            motivos.append("ya hay una página publicada con ese slug")
+        t = (p.get("titulo") or "").strip().lower()
+        if t and t in titulos:
+            motivos.append("título repetido con " + titulos[t])
+        titulos[t] = p["slug"]
+        informe.append({"slug": p["slug"], "id": p["id"], "lote": p["_lote"], "titulo": p.get("titulo", ""), "motivos": motivos})
+        if not motivos:
+            candidatas.append((p, html))
+
+    nav = revisar_navegador([(p["id"], str(h), p.get("categoria") == "calculadoras") for p, h in candidatas])
+    elegidas = []
+    for p, _ in candidatas:
+        m = motivos_navegador(nav.get(p["id"], {}))
+        fila = next(f for f in informe if f["id"] == p["id"])
+        fila["motivos"] = m
+        if m:
+            continue
+        if ya_hoy + len(elegidas) >= tope:
+            fila["motivos"] = [f"tope diario de {tope} aprobaciones automáticas: espera a mañana"]
+            continue
+        elegidas.append(p)
+        fila["aprobada"] = True
+
+    ahora = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    escribir_json(INFORME, {"generado": ahora, "aprobadas": len(elegidas),
+                            "esperan_titular": [f for f in informe if not f.get("aprobada")]})
+    if a.simular or not elegidas:
+        print(f"robot_aprobador: {len(elegidas)} aprobaría, {len(informe) - len(elegidas)} esperan al titular"
+              + (" (simulación)" if a.simular else ""))
+        return 0
+    doc = aprob if isinstance(aprob, dict) and aprob.get("version") == 1 and not aprob.get("demo") else {"version": 1, "decisiones": []}
+    doc.setdefault("decisiones", [])
+    doc["generado"] = ahora
+    for p in elegidas:
+        doc["decisiones"].append({"id": p["id"], "slug": p["slug"], "lote": p["_lote"], "titulo": p.get("titulo", ""),
+                                  "decision": "aprobar", "fecha": ahora,
+                                  "comentario": "Robot aprobador: verde, huella intacta, calidad sin fallos, abre en navegador "
+                                                "sin errores, SEO y cálculo comprobados, sin duplicados"})
+    escribir_json(esp.aprobaciones_p, doc)
+    print(f"robot_aprobador: {len(elegidas)} aprobadas, {len(informe) - len(elegidas)} esperan al titular")
+    return subprocess.call([sys.executable, str(FAB / "estaciones" / "e7_empaquetado.py")])
+
+
+if __name__ == "__main__":
+    sys.exit(main())

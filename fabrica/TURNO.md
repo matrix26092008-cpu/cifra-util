@@ -8,11 +8,17 @@ archivo. No depende de que el ordenador del titular esté encendido. **Un turno 
 - Nada se publica sin el robot (estación 6). No toques `fabrica/config.json`, ni los criterios del robot,
   ni la rampa, ni el código de la fábrica. Si algo falla en el código, **no lo arregles**: anótalo en el
   informe y termina.
-- **Ninguna página se publica sin el OK del titular** («aprobacion»: «manual»). No escribas en
+- **Ninguna página se publica sin el OK del titular o del robot aprobador en su nombre** (`fabrica/robot_aprobador.py`, solo verdes; pensiones, impuestos y ámbar, siempre el titular) («aprobacion»: «manual»). No escribas en
   `data/aprobaciones.json` ni uses `fabrica/aprobar.py`: eso solo lo hace el titular (o Claude cuando él lo pide
   en el chat). Tu trabajo es producir todas las páginas que puedas y dejarlas listas para su revisión.
 - Sin scraping de portales, sin gastar dinero, sin crear cuentas, sin pedir claves.
 - Si `data/PAUSA_PUBLICACION` existe: produce si quieres, pero `publicar.py` no subirá nada. Está bien así.
+
+## Atajo (lo normal desde el 16/12/2026)
+`.venv/bin/python scripts/turno.py` hace TODO lo repetitivo sin IA (visitas, plan, integrar, producir, robot aprobador,
+publicar, panel, commit) y termina con una línea `RESUMEN {json}`. La IA solo se usa para lo que diga ese resumen:
+`textos_por_redactar` (paso 4) y `accion` (calculadoras nuevas según el plan). El panel solo se republica si
+`panel_cambiado` es true. Con agentes trabajando en el repo: `--sin-producir`.
 
 ## Pasos
 1. Preparar (solo si falta `.venv`):
