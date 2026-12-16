@@ -48,7 +48,9 @@ publicar, panel, commit) y termina con una línea `RESUMEN {json}`. La IA solo s
    prohibidos, texto propio y distinto de los demás). Compruébalos con
    `.venv/bin/python fabrica/revisar_texto.py --encargos fabrica/encargos fabrica/redaccion/<slug>.md`
    hasta que den OK, y después `.venv/bin/python fabrica/ejecutar.py --continuar`.
-   Máximo 40 textos por turno; los demás quedan para el siguiente.
+   Para ir rápido, varios redactores en paralelo (hasta 3, unos 50 textos cada uno). Cada texto se escribe
+   uno a uno: PROHIBIDO generarlos con un script o una plantilla que cambie solo las cifras. El robot
+   aprobador mide las frases repetidas entre textos y desecha a la incineradora los que pasen del 40 %.
    Las calculadoras (categoría «calculadoras») tienen su propio encargo (300–500 palabras, cabecera con `h1`, `titulo_seo` de 50–60
    y `descripcion` de 140–160). Para añadir una nueva (solo si el titular lo pide por una orden) sigue `fabrica/CALCULADORAS.md`;
    pensiones, IRPF e impuestos NO se añaden por esa vía.

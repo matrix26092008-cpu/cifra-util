@@ -368,7 +368,7 @@ def descripcion_seo(f: dict, s: dict) -> str:
 
 
 # ------------------------------------------------------------------ cuántas entran en cada lote
-TANDA_POR_TIPO = 50  # páginas nuevas por tipo y por lote (límite de seguridad: cada una necesita un texto redactado)
+TANDA_POR_TIPO = 150  # páginas nuevas por tipo y por lote (límite de seguridad: cada una necesita un texto redactado)
 
 
 def tanda_por_tipo() -> int:

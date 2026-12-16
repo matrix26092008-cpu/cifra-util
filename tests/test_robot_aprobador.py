@@ -39,3 +39,23 @@ class Navegador(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestTextosEnSerie(unittest.TestCase):
+    def test_plantilla_detectada_y_texto_propio_no(self):
+        import tempfile
+        from pathlib import Path
+        import robot_aprobador as r
+        with tempfile.TemporaryDirectory() as d:
+            base = "---\ntema: x\n---\n"
+            for i in range(6):
+                Path(d, f"serie-{i}.md").write_text(base + (
+                    f"La mediana de la ciudad número uno queda en {1000+i} euros por metro cuadrado este año. "
+                    f"El departamento entero se sitúa en {900+i} euros por metro cuadrado de media. "
+                    f"Estas medianas vienen de ventas reales y no sustituyen a una tasación hecha en persona."), encoding="utf-8")
+            Path(d, "propio.md").write_text(base + (
+                "El puerto marca el precio de esta villa marinera desde hace siglos y se nota en cada calle. "
+                "Las casas de pescadores restauradas se venden más caras que los pisos nuevos del ensanche."), encoding="utf-8")
+            s = r.textos_en_serie(Path(d))
+            self.assertGreater(s["serie-0"], r.MAX_FRASES_EN_SERIE)
+            self.assertEqual(s["propio"], 0.0)

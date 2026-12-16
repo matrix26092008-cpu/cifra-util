@@ -137,13 +137,34 @@ def a_incinerar(motivos: list[str]) -> bool:
     return bool(motivos) and not any(m.startswith(ESPERAN) or "titular" in m for m in motivos)
 
 
+MAX_FRASES_EN_SERIE = 0.4  # fracción máxima de frases (cifras aparte) que se repiten en ≥3 textos más
+
+
+def _frases(texto: str) -> set[str]:
+    import re
+    cuerpo = texto.split("---", 2)[-1]
+    cuerpo = re.sub(r"\d[\d\s\u202f\u00a0.,]*", "#", cuerpo)
+    return {f.strip().lower() for f in re.split(r"(?<=[.!?:])\s+|\n+", cuerpo)
+            if len(f.split()) >= 6 and not f.lstrip().startswith("#")}
+
+
+def textos_en_serie(dir_redaccion: Path | None = None) -> dict[str, float]:
+    """Para cada texto, la fracción de sus frases que aparecen (cambiando solo las cifras) en otros 3 textos o más.
+    Detecta páginas hechas con plantilla: mismas frases con otros números. Google las trata como contenido en serie."""
+    import collections
+    d = dir_redaccion or FAB / "redaccion"
+    frases = {p.stem: _frases(p.read_text(encoding="utf-8")) for p in d.glob("*.md")}
+    cuenta = collections.Counter(f for fs in frases.values() for f in fs)
+    return {s: (sum(1 for f in fs if cuenta[f] >= 4) / len(fs) if fs else 0.0) for s, fs in frases.items()}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--simular", action="store_true", help="revisa y escribe el informe, pero no aprueba nada")
     a = ap.parse_args()
     esp = Espacio(None)
     cfg = leer_json(FAB / "config.json", {})
-    tope = int(cfg.get("auto_max_dia", 300))
+    tope = int(cfg.get("auto_max_dia", 500))
     hoy = dt.date.today().isoformat()
     ya_hoy = 0
     aprob = leer_json(esp.aprobaciones_p, {}) if esp.aprobaciones_p.exists() else {}
@@ -159,6 +180,7 @@ def main() -> int:
     pend = [dict(p, _lote=lote) for lote in esp.lotes() for p in esp.piezas(lote)
             if p.get("estado") == "aprobada" and p.get("semaforo") in ("verde", "ambar")]
     candidatas, informe, titulos = [], [], {}
+    serie = textos_en_serie()
     for p in pend:
         motivos = []
         carpeta = FAB / "trabajo" / p["_lote"] / p["id"]
@@ -189,6 +211,8 @@ def main() -> int:
         if t and t in titulos:
             motivos.append("título repetido con " + titulos[t])
         titulos[t] = p["slug"]
+        if serie.get(p["slug"], 0) > MAX_FRASES_EN_SERIE:
+            motivos.append(f"texto en serie: {serie[p['slug']]:.0%} de sus frases se repiten en otras páginas con otras cifras (plantilla)")
         informe.append({"slug": p["slug"], "id": p["id"], "lote": p["_lote"], "titulo": p.get("titulo", ""), "motivos": motivos})
         if not motivos:
             candidatas.append((p, html))
