@@ -1,0 +1,179 @@
+{
+ "formula": {
+  "id": "valor_futuro_aportaciones",
+  "descripcion": "Capital final de un capital inicial con aportaciones periódicas (anuales, semestrales, trimestrales o mensuales, al inicio o al final del periodo) y interés compuesto con la misma periodicidad.",
+  "fuente": "Plan de Educación Financiera (CNMV, Banco de España y Ministerio de Economía), Finanzas para Todos: actividad «Cálculo de ahorro e intereses» (interés compuesto Cf = C0(1 + r/n)^(nt)); Investor.gov (SEC): calculadora de interés compuesto con aportación y capitalización periódicas",
+  "url_fuente": "https://www.finanzasparatodos.es/programa-educacion-financiera/actividades/calculo_ahorro_intereses.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Plan de Educación Financiera (CNMV, Banco de España y Ministerio de Economía). Actividad «Cálculo de ahorro e intereses», Finanzas para Todos: interés compuesto Cf = C0 (1 + r/n)^(n·t), con n las veces al año que se capitalizan los intereses (PDF abierto y leído el 16/12/2026). La suma de aportaciones periódicas (serie geométrica de esa misma fórmula) es deducción matemática propia, no una cifra de la fuente; sus esperados se han obtenido con simulación periodo a periodo.",
+   "Investor.gov (SEC). Calculadora de interés compuesto: https://www.investor.gov/financial-tools-calculators/calculators/calculadora-de-interes-compuesto (comprobado el 16/12/2026: inversión inicial, contribución mensual y frecuencia de capitalización anual, semestral, trimestral, mensual o diaria)"
+  ],
+  "formula": "Con i = r/(100·m) y N = m·años: capital final = C0·(1+i)^N + A·((1+i)^N − 1)/i (aportación al final de cada periodo; al inicio, la parte de aportaciones por (1+i)); si i = 0, C0 + A·N",
+  "verificado_el": "2026-12-16",
+  "modulo": "valor_futuro_aportaciones",
+  "avisos_obligatorios": [
+   "La rentabilidad no está garantizada"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "capital_inicial": 0,
+     "aportacion": 100,
+     "rentabilidad": 0,
+     "anios": 10,
+     "frecuencia": 12,
+     "momento": "final"
+    },
+    "esperado": 12000.0,
+    "esperado_detalle": {
+     "capital_final": 12000.0,
+     "total_aportado": 12000.0,
+     "intereses": 0.0
+    },
+    "origen": "Sin interés: 100 € · 12 · 10 = 12.000 € (suma simple)"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 0,
+     "aportacion": 1200,
+     "rentabilidad": 5,
+     "anios": 10,
+     "frecuencia": 1,
+     "momento": "final"
+    },
+    "esperado": 15093.471,
+    "esperado_detalle": {
+     "capital_final": 15093.471,
+     "total_aportado": 12000.0,
+     "intereses": 3093.471
+    },
+    "origen": "Simulación año a año con Decimal: s = s·1,05 + 1200 durante 10 años (anualidad de 1200 € al 5 %)"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 1000,
+     "aportacion": 100,
+     "rentabilidad": 6,
+     "anios": 5,
+     "frecuencia": 12,
+     "momento": "final"
+    },
+    "esperado": 8325.8532,
+    "esperado_detalle": {
+     "capital_final": 8325.8532,
+     "total_aportado": 7000.0,
+     "intereses": 1325.8532
+    },
+    "origen": "Simulación mes a mes con Decimal (i = 0,5 %, 60 meses), aportación al final del mes"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 1000,
+     "aportacion": 100,
+     "rentabilidad": 6,
+     "anios": 5,
+     "frecuencia": 12,
+     "momento": "inicio"
+    },
+    "esperado": 8360.7382,
+    "esperado_detalle": {
+     "capital_final": 8360.7382,
+     "total_aportado": 7000.0,
+     "intereses": 1360.7382
+    },
+    "origen": "Misma simulación con la aportación al inicio de cada mes: s = (s + 100)·1,005"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 5000,
+     "aportacion": 500,
+     "rentabilidad": 3.5,
+     "anios": 20,
+     "frecuencia": 4,
+     "momento": "final"
+    },
+    "esperado": 67617.0478,
+    "esperado_detalle": {
+     "capital_final": 67617.0478,
+     "total_aportado": 45000.0,
+     "intereses": 22617.0478
+    },
+    "origen": "Simulación trimestre a trimestre con Decimal (i = 0,875 %, 80 trimestres)"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 0,
+     "aportacion": 2000,
+     "rentabilidad": 4,
+     "anios": 8,
+     "frecuencia": 2,
+     "momento": "inicio"
+    },
+    "esperado": 38024.1419,
+    "esperado_detalle": {
+     "capital_final": 38024.1419,
+     "total_aportado": 32000.0,
+     "intereses": 6024.1419
+    },
+    "origen": "Simulación semestre a semestre con Decimal (i = 2 %, 16 semestres), aportación al inicio"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 10000,
+     "aportacion": 0,
+     "rentabilidad": 3,
+     "anios": 1,
+     "frecuencia": 12,
+     "momento": "final"
+    },
+    "esperado": 10304.1596,
+    "esperado_detalle": {
+     "capital_final": 10304.1596,
+     "total_aportado": 10000.0,
+     "intereses": 304.1596
+    },
+    "origen": "Solo capital: 10.000 · (1+0,03/12)^12 con la fórmula de la fuente Cf = C0(1+r/n)^(nt); simulación Decimal"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 2000,
+     "aportacion": 150,
+     "rentabilidad": -2,
+     "anios": 3,
+     "frecuencia": 12,
+     "momento": "final"
+    },
+    "esperado": 7128.8693,
+    "esperado_detalle": {
+     "capital_final": 7128.8693,
+     "total_aportado": 7400.0,
+     "intereses": -271.1307
+    },
+    "origen": "Rentabilidad negativa: simulación mes a mes con Decimal (i = −0,1667 %)"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-valor-futuro-aportaciones",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "valor_futuro_aportaciones",
+  "slug": "calculadora-valor-futuro-aportaciones-periodicas",
+  "titulo_provisional": "Calculadora de valor futuro con aportaciones periódicas",
+  "palabras_clave": [
+   "calculadora valor futuro",
+   "valor futuro con aportaciones periodicas",
+   "calcular valor futuro de ahorro",
+   "calculadora de ahorro con aportaciones anuales",
+   "aportaciones trimestrales interes compuesto",
+   "aportacion al inicio o al final del periodo",
+   "cuanto tendre si aporto cada año",
+   "simulador capital final con aportaciones"
+  ],
+  "grupo": "valor_futuro_aportaciones",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

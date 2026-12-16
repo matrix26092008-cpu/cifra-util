@@ -1,0 +1,51 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <div class="cx-campo"><label for="c-capital_inicial">{{T_capital_inicial}}</label>
+          <div class="cx-entrada"><input id="c-capital_inicial" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}</span></div>
+          <input class="cx-rango" id="s-capital_inicial" type="range" aria-label="{{T_capital_inicial}}"></div>
+        <div class="cx-fila2">
+          <div class="cx-campo"><label for="c-aportacion">{{T_aportacion}}</label>
+            <div class="cx-entrada"><input id="c-aportacion" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}</span></div>
+            <input class="cx-rango" id="s-aportacion" type="range" aria-label="{{T_aportacion}}"></div>
+          <div class="cx-campo"><label for="c-frecuencia">{{T_frecuencia}}</label>
+            <select id="c-frecuencia"><option value="12">{{T_f_12}}</option><option value="4">{{T_f_4}}</option><option value="2">{{T_f_2}}</option><option value="1">{{T_f_1}}</option></select></div>
+        </div>
+        <div class="cx-campo"><label for="c-momento">{{T_momento}}</label>
+          <select id="c-momento"><option value="final">{{T_m_final}}</option><option value="inicio">{{T_m_inicio}}</option></select></div>
+        <div class="cx-fila2">
+          <div class="cx-campo"><label for="c-anios">{{T_anios}}</label>
+            <div class="cx-entrada"><input id="c-anios" type="number" inputmode="numeric"><span class="cx-uni">{{T_uni_anios}}</span></div>
+            <input class="cx-rango" id="s-anios" type="range" aria-label="{{T_anios}}"></div>
+          <div class="cx-campo"><label for="c-rentabilidad">{{T_rentabilidad}}</label>
+            <div class="cx-entrada"><input id="c-rentabilidad" type="number" inputmode="decimal"><span class="cx-uni">%</span></div>
+            <input class="cx-rango" id="s-rentabilidad" type="range" aria-label="{{T_rentabilidad}}"></div>
+        </div>
+        <p class="cx-ayuda">{{T_ayuda_rentabilidad}}</p>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res_final}}</p>
+        <div class="cx-cifra num" id="r-final">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_aportado}}</span><b id="r-aportado">—</b></li>
+          <li><span>{{T_res_intereses}}</span><b id="r-intereses">—</b></li>
+        </ul>
+        <div class="cx-graf" id="g-cont">
+          <h3>{{T_graf_titulo}}</h3>
+          <div class="cx-leyenda"><span><i style="background:var(--cx-suave);opacity:.55"></i>{{T_leg_aportado}}</span><span><i style="background:var(--cx-acento)"></i>{{T_leg_intereses}}</span></div>
+          <div id="g-barras"></div>
+          <p class="cx-ayuda cx-leer" id="r-leer" aria-hidden="true"></p>
+        </div>
+        <details class="cx-tabla"><summary>{{T_tabla_resumen}}</summary><div class="tabla-scroll"><table><thead><tr><th>{{T_th_anio}}</th><th class="n">{{T_th_aportado}}</th><th class="n">{{T_th_capital}}</th><th class="n">{{T_th_intereses}}</th></tr></thead><tbody id="r-tabla"></tbody></table></div></details>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

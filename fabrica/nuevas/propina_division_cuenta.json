@@ -1,0 +1,154 @@
+{
+ "formula": {
+  "id": "propina_division_cuenta",
+  "descripcion": "Importe de la propina, total con propina y parte que paga cada persona al dividir una cuenta a partes iguales.",
+  "fuente": "Instituto Nacional de Estadística (INE), «Manual básico de estadística», capítulo 6 «Trabajar con porcentajes»: un porcentaje de una cantidad es cantidad · p / 100",
+  "url_fuente": "https://www.ine.es/ine/oposiciones/temario_2021/manual_basico_estadistica.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "INE, Manual básico de estadística, cap. 6 «Trabajar con porcentajes» (PDF abierto el 16/12/2026; el porcentaje se calcula sobre una base, y p % de una cantidad es cantidad · p/100). Que la propina sea voluntaria es el planteamiento de la calculadora, que no recomienda ningún porcentaje; la fuente solo respalda la aritmética."
+  ],
+  "formula": "propina = cuenta · p / 100; total = cuenta + propina; por persona = total / personas",
+  "verificado_el": "2026-12-16",
+  "modulo": "propina_division_cuenta",
+  "avisos_obligatorios": [
+   "La propina es voluntaria"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "cuenta": 60,
+     "propina_pct": 10,
+     "personas": 4
+    },
+    "esperado": 66.0,
+    "esperado_detalle": {
+     "propina": 6.0,
+     "total": 66.0,
+     "por_persona": 16.5,
+     "propina_por_persona": 1.5,
+     "cuenta_por_persona": 15.0
+    },
+    "origen": "A mano: 60·10/100 = 6; total 66; 66/4 = 16,5"
+   },
+   {
+    "entrada": {
+     "cuenta": 85.5,
+     "propina_pct": 15,
+     "personas": 3
+    },
+    "esperado": 98.325,
+    "esperado_detalle": {
+     "propina": 12.825,
+     "total": 98.325,
+     "por_persona": 32.775,
+     "propina_por_persona": 4.275,
+     "cuenta_por_persona": 28.5
+    },
+    "origen": "A mano: 85,5·0,15 = 12,825; total 98,325; /3 = 32,775"
+   },
+   {
+    "entrada": {
+     "cuenta": 100,
+     "propina_pct": 0,
+     "personas": 5
+    },
+    "esperado": 100.0,
+    "esperado_detalle": {
+     "propina": 0.0,
+     "total": 100.0,
+     "por_persona": 20.0,
+     "propina_por_persona": 0.0,
+     "cuenta_por_persona": 20.0
+    },
+    "origen": "Sin propina: total 100; 100/5 = 20 por persona"
+   },
+   {
+    "entrada": {
+     "cuenta": 23.4,
+     "propina_pct": 5,
+     "personas": 1
+    },
+    "esperado": 24.57,
+    "esperado_detalle": {
+     "propina": 1.17,
+     "total": 24.57,
+     "por_persona": 24.57,
+     "propina_por_persona": 1.17,
+     "cuenta_por_persona": 23.4
+    },
+    "origen": "A mano: 23,4·0,05 = 1,17; total 24,57; una persona"
+   },
+   {
+    "entrada": {
+     "cuenta": 250,
+     "propina_pct": 20,
+     "personas": 8
+    },
+    "esperado": 300.0,
+    "esperado_detalle": {
+     "propina": 50.0,
+     "total": 300.0,
+     "por_persona": 37.5,
+     "propina_por_persona": 6.25,
+     "cuenta_por_persona": 31.25
+    },
+    "origen": "A mano: 250·0,2 = 50; total 300; 300/8 = 37,5"
+   },
+   {
+    "entrada": {
+     "cuenta": 0.01,
+     "propina_pct": 0,
+     "personas": 1
+    },
+    "esperado": 0.01,
+    "esperado_detalle": {
+     "propina": 0.0,
+     "total": 0.01,
+     "por_persona": 0.01,
+     "propina_por_persona": 0.0,
+     "cuenta_por_persona": 0.01
+    },
+    "origen": "Límite: cuenta mínima 0,01 € sin propina"
+   },
+   {
+    "entrada": {
+     "cuenta": 1200,
+     "propina_pct": 100,
+     "personas": 6
+    },
+    "esperado": 2400.0,
+    "esperado_detalle": {
+     "propina": 1200.0,
+     "total": 2400.0,
+     "por_persona": 400.0,
+     "propina_por_persona": 200.0,
+     "cuenta_por_persona": 200.0
+    },
+    "origen": "Límite: propina del 100 %: total 2400; 2400/6 = 400"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-propina-division-cuenta",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "propina_division_cuenta",
+  "slug": "calculadora-propina-dividir-cuenta",
+  "titulo_provisional": "Calculadora de propina y de división de la cuenta entre personas",
+  "palabras_clave": [
+   "calculadora de propina",
+   "calcular propina restaurante",
+   "dividir la cuenta entre amigos",
+   "calculadora dividir cuenta",
+   "cuanto paga cada uno cuenta restaurante",
+   "calcular propina del 10",
+   "repartir cuenta con propina",
+   "calculadora para dividir la cuenta"
+  ],
+  "grupo": "propina_division_cuenta",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

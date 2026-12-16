@@ -39,11 +39,11 @@ Cada una solo si hay fuente oficial o DOI verificable; si no, `[descartada: moti
 - [ ] placas_solares_ahorro (IDAE / PVGIS de la Comisión Europea)
 - [ ] gasto_agua_hogar (litros/persona/día: INE Encuesta del agua)
 - [ ] reparto_gastos_compartidos (aritmética)
-- [ ] precio_por_unidad / comparar ofertas (aritmética)
+- [x] precio_por_unidad (RD 3423/2000, BOE-A-2000-24118, art. 2.b y 3, texto consolidado abierto): hecha (fabrica/nuevas/precio_por_unidad.json)
 - [ ] descuento_y_recargo / IVA incluido-excluido con tipos del BOE (solo cálculo del precio, no declaración)
-- [ ] propina y división de cuenta (aritmética)
-- [ ] regla_72 / duplicar dinero (matemática financiera)
-- [ ] valor_futuro_aportaciones_periodicas (matemática financiera, CNMV)
+- [x] propina_division_cuenta (aritmética; respaldo: INE, Manual básico de estadística cap. 6; no recomienda ningún %): hecha (fabrica/nuevas/propina_division_cuenta.json)
+- [x] regla_72 (Investor.gov/SEC, apartado Rule of 72, abierto; compara con ln2/ln(1+r)): hecha (fabrica/nuevas/regla_72.json)
+- [x] valor_futuro_aportaciones (Finanzas para Todos: Cf = C0(1+r/n)^(nt), PDF abierto; variante con periodicidad anual/semestral/trimestral/mensual y aportación al inicio o final, distinta de interes_compuesto_aportaciones, que es solo mensual al final): hecha (fabrica/nuevas/valor_futuro_aportaciones.json)
 - [ ] coste_oportunidad_alquiler_vs_inversion (CNMV)
 - [ ] ahorro_cambio_tarifa_movil (aritmética)
 ### Coche y viajes
@@ -71,9 +71,9 @@ Cada una solo si hay fuente oficial o DOI verificable; si no, `[descartada: moti
 ### Matemáticas y conversiones
 - [x] conversor_unidades (SI, BIPM + NIST) · temperatura · longitud · peso · volumen: hecha (fabrica/nuevas/conversor_unidades.json; necesita los dominios www.bipm.org y www.nist.gov); cocina pendiente
 - [ ] porcentaje_de_un_numero · aumento_porcentual · media_mediana_moda (INE)
-- [ ] area_y_perimetro · volumen_figuras · teorema_pitagoras
+- [x] area_perimetro_figuras (RD 157/2022 y RD 217/2022, BOE) · volumen_figuras (RD 217/2022) · teorema_pitagoras («relación pitagórica», RD 217/2022): hechas (fabrica/nuevas/area_perimetro_figuras.json, volumen_figuras.json, teorema_pitagoras.json)
 - [x] edad_exacta (Código Civil art. 5.1, de fecha a fecha): hecha (fabrica/nuevas/edad_exacta.json)
 - [ ] dias_hasta_fecha · semana_del_año (ISO 8601)
-- [ ] numeros_romanos · base_binaria_hex
+- [x] numeros_romanos (RD 126/2014, BOE: «La numeración romana»; reglas de escritura = convención estándar, no del BOE): hecha (fabrica/nuevas/numeros_romanos.json) · [ ] base_binaria_hex
 ### Por país (variantes)
 - [ ] Cada calculadora verde → en-us, de, fr, it con la fuente oficial del país (unidades imperiales en en-us).

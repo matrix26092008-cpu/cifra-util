@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora de valor futuro con aportaciones",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Es una simulación: la rentabilidad no está garantizada.",
+  "aviso_texto": "El resultado supone que ganas todos los años la misma rentabilidad y que la capitalización coincide con la periodicidad de tus aportaciones. La rentabilidad no está garantizada y la cifra es antes de comisiones, impuestos e inflación. Una rentabilidad negativa también se puede simular.",
+  "nota_metodo": "Parte de la fórmula de interés compuesto del Plan de Educación Financiera (CNMV, Banco de España y Ministerio de Economía), Cf = C0 · (1 + r/n)^(n·t), aplicada a cada aportación según los periodos que lleva invertida; la suma de esas aportaciones es una serie geométrica. La calculadora de interés compuesto de Investor.gov (SEC) ofrece las mismas opciones de capitalización. Tu caso concreto puede variar.",
+  "formula_html": "Con i = r/(100·m) y N = m·años: capital final = C0·(1+i)^N + A·((1+i)^N − 1)/i (aportación al final de cada periodo; al inicio, la parte de aportaciones se multiplica por 1+i). Si i = 0, C0 + A·N."
+ },
+ "t": {
+  "titulo": "Capital final con aportaciones periódicas",
+  "ejemplo": "Valores de ejemplo: cámbialos por los tuyos.",
+  "capital_inicial": "Capital que ya tienes",
+  "aportacion": "Aportación en cada periodo",
+  "frecuencia": "Cada cuánto aportas",
+  "f_1": "Cada año",
+  "f_2": "Cada semestre",
+  "f_4": "Cada trimestre",
+  "f_12": "Cada mes",
+  "momento": "Cuándo aportas",
+  "m_final": "Al final de cada periodo",
+  "m_inicio": "Al inicio de cada periodo",
+  "anios": "Plazo",
+  "rentabilidad": "Rentabilidad anual supuesta",
+  "ayuda_rentabilidad": "Es una hipótesis, no un dato: la rentabilidad no está garantizada.",
+  "res_final": "Capital final estimado",
+  "nota_cifra": "Tras {a} años, antes de impuestos y comisiones",
+  "res_aportado": "Total aportado (con el capital inicial)",
+  "res_intereses": "Intereses o ganancia",
+  "graf_titulo": "Cómo crece tu capital año a año",
+  "leg_aportado": "Aportado",
+  "leg_intereses": "Intereses",
+  "tabla_resumen": "Ver la tabla año a año",
+  "th_anio": "Año",
+  "th_aportado": "Aportado",
+  "th_capital": "Capital",
+  "th_intereses": "Intereses",
+  "aria_graf": "Barras con lo aportado y los intereses acumulados cada año",
+  "leer": "Año {a}: capital {c}, aportado {p}, intereses {i}.",
+  "voz": "Capital final estimado: {c}. Intereses: {i}."
+ },
+ "err": {
+  "capital_inicial": "El capital inicial debe ser un número igual o mayor que 0.",
+  "aportacion": "La aportación debe ser un número igual o mayor que 0.",
+  "rentabilidad": "La rentabilidad debe estar entre −50 % y 100 %.",
+  "anios": "El plazo debe ser un número entero de años entre 1 y 60.",
+  "frecuencia": "Elige cada cuánto aportas.",
+  "momento": "Elige cuándo aportas."
+ },
+ "cfg": {
+  "campos": {
+   "capital_inicial": {
+    "min": 0,
+    "max": 10000000000,
+    "rmin": 0,
+    "rmax": 100000,
+    "paso_rango": 500,
+    "valor": 1000
+   },
+   "aportacion": {
+    "min": 0,
+    "max": 1000000000,
+    "rmin": 0,
+    "rmax": 2000,
+    "paso_rango": 10,
+    "valor": 100
+   },
+   "anios": {
+    "min": 1,
+    "max": 60,
+    "rmin": 1,
+    "rmax": 40,
+    "paso_rango": 1,
+    "valor": 10
+   },
+   "rentabilidad": {
+    "min": -50,
+    "max": 100,
+    "rmin": -5,
+    "rmax": 15,
+    "paso_rango": 0.1,
+    "valor": 3
+   }
+  }
+ }
+}
