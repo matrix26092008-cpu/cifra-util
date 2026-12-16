@@ -42,7 +42,7 @@ INFORME = FAB / "aprobador_informe.json"
 NAVEGADOR_JS = r"""
 const {chromium} = require('playwright');
 (async () => {
-  const rutas = JSON.parse(process.argv[process.argv.length - 1]);
+  const rutas = JSON.parse(require('fs').readFileSync(0, 'utf8'));
   const b = await chromium.launch();
   const out = {};
   for (const [id, ruta, esCalc] of rutas) {
@@ -85,10 +85,18 @@ const {chromium} = require('playwright');
 """
 
 
+LOTE_NAVEGADOR = 250
+
+
 def revisar_navegador(casos: list[tuple[str, str, bool]]) -> dict:
     if not casos:
         return {}
-    r = subprocess.run(["node", "-e", NAVEGADOR_JS, json.dumps(casos)], capture_output=True, text=True, timeout=900)
+    if len(casos) > LOTE_NAVEGADOR:  # por tandas: la lista va por stdin y cada tanda tiene su propio límite de tiempo
+        res = {}
+        for i in range(0, len(casos), LOTE_NAVEGADOR):
+            res.update(revisar_navegador(casos[i:i + LOTE_NAVEGADOR]))
+        return res
+    r = subprocess.run(["node", "-e", NAVEGADOR_JS], input=json.dumps(casos), capture_output=True, text=True, timeout=900)
     if r.returncode != 0:
         return {c[0]: {"errores": ["no se pudo abrir el navegador: " + r.stderr.strip()[:200]]} for c in casos}
     return json.loads(r.stdout.strip().splitlines()[-1])
