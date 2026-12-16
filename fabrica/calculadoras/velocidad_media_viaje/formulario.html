@@ -1,0 +1,51 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <fieldset class="cx-modo"><legend>{{T_modo}}</legend>
+          <div class="cx-seg"><label><input type="radio" name="modo" value="tiempo" checked><span>{{T_modo_tiempo}}</span></label><label><input type="radio" name="modo" value="velocidad"><span>{{T_modo_velocidad}}</span></label></div>
+        </fieldset>
+        <div class="cx-campo"><label for="c-distancia_km">{{T_distancia}}</label>
+          <div class="cx-entrada"><input id="c-distancia_km" type="number" inputmode="decimal"><span class="cx-uni">km</span></div>
+          <input class="cx-rango" id="s-distancia_km" type="range" aria-label="{{T_distancia}}"></div>
+        <div class="cx-campo" id="b-velocidad"><label for="c-velocidad_kmh">{{T_velocidad}}</label>
+          <div class="cx-entrada"><input id="c-velocidad_kmh" type="number" inputmode="decimal"><span class="cx-uni">km/h</span></div>
+          <input class="cx-rango" id="s-velocidad_kmh" type="range" aria-label="{{T_velocidad}}">
+          <p class="cx-ayuda">{{T_ayuda_velocidad}}</p></div>
+        <div class="cx-fila2 cx-oculto" id="b-tiempo">
+          <div class="cx-campo"><label for="c-horas">{{T_horas}}</label>
+            <div class="cx-entrada"><input id="c-horas" type="number" inputmode="numeric"><span class="cx-uni">h</span></div></div>
+          <div class="cx-campo"><label for="c-minutos">{{T_minutos}}</label>
+            <div class="cx-entrada"><input id="c-minutos" type="number" inputmode="numeric"><span class="cx-uni">min</span></div></div>
+        </div>
+        <div class="cx-campo"><label for="c-minutos_parada">{{T_parada}}</label>
+          <div class="cx-entrada"><input id="c-minutos_parada" type="number" inputmode="numeric"><span class="cx-uni">min</span></div>
+          <input class="cx-rango" id="s-minutos_parada" type="range" aria-label="{{T_parada}}">
+          <p class="cx-ayuda">{{T_ayuda_parada}}</p></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res" id="e-principal">{{T_res_tiempo}}</p>
+        <div class="cx-cifra num" id="r-principal">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span id="e-secundario">{{T_res_velocidad}}</span><b id="r-secundario">—</b></li>
+          <li><span>{{T_res_paradas}}</span><b id="r-paradas">—</b></li>
+          <li><span>{{T_res_tramo}}</span><b id="r-tramo">—</b></li>
+          <li><span>{{T_res_total}}</span><b id="r-total">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div class="cx-leyenda"><span><i style="background:var(--cx-acento)"></i>{{T_leg_conduccion}}</span><span><i style="background:var(--cx-suave);opacity:.55"></i>{{T_leg_parada}}</span></div>
+          <div id="g-viaje"></div>
+        </div>
+        <p class="cx-ayuda">{{T_dgt}}</p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

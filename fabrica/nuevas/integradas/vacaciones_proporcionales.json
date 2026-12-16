@@ -1,0 +1,139 @@
+{
+ "formula": {
+  "id": "vacaciones_proporcionales",
+  "descripcion": "Días de vacaciones que corresponden por el tiempo trabajado en el año, a partir de los días naturales anuales (mínimo legal de 30) y los ya disfrutados.",
+  "fuente": "BOE: Real Decreto Legislativo 2/2015, texto refundido de la Ley del Estatuto de los Trabajadores (BOE-A-2015-11430), artículo 38.1: el periodo de vacaciones anuales retribuidas será el pactado en convenio colectivo o contrato individual y en ningún caso inferior a treinta días naturales. El reparto proporcional al tiempo trabajado es el criterio habitual, no una fórmula literal del artículo",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430",
+  "tipo_fuente": "oficial",
+  "formula": "generadas = días anuales · días trabajados / días del año (365, o 366 si el año es bisiesto); pendientes = generadas − disfrutadas. Los días anuales son 30 como mínimo (convenio o contrato pueden mejorarlos)",
+  "verificado_el": "2026-12-16",
+  "modulo": "vacaciones_proporcionales",
+  "avisos_obligatorios": [
+   "Referencia orientativa"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "dias_trabajados": 365,
+     "anio": 2026
+    },
+    "esperado": 30.0,
+    "esperado_detalle": {
+     "pendientes": 30.0,
+     "dias_anio": 365
+    },
+    "origen": "Año completo: 30 · 365/365 = 30 días (el mínimo del art. 38.1 ET), a mano"
+   },
+   {
+    "entrada": {
+     "dias_trabajados": 182,
+     "anio": 2026
+    },
+    "esperado": 14.9589,
+    "esperado_detalle": {
+     "pendientes": 14.9589,
+     "dias_anio": 365
+    },
+    "origen": "A mano con fracciones exactas: 30 · 182 / 365 = 5.460 / 365 = 14,9589 días"
+   },
+   {
+    "entrada": {
+     "dias_trabajados": 183,
+     "anio": 2028
+    },
+    "esperado": 15.0,
+    "esperado_detalle": {
+     "pendientes": 15.0,
+     "dias_anio": 366
+    },
+    "origen": "Año bisiesto (2028): 30 · 183 / 366 = 5.490 / 366 = 15 días exactos, a mano"
+   },
+   {
+    "entrada": {
+     "dias_trabajados": 100,
+     "anio": 2026,
+     "dias_anuales": 32,
+     "dias_disfrutados": 3
+    },
+    "esperado": 8.7671,
+    "esperado_detalle": {
+     "pendientes": 5.7671,
+     "dias_anio": 365
+    },
+    "origen": "Convenio con 32 días: 32 · 100 / 365 = 3.200 / 365 = 8,7671; con 3 disfrutados quedan 8,7671 − 3 = 5,7671, a mano"
+   },
+   {
+    "entrada": {
+     "dias_trabajados": 1,
+     "anio": 2026
+    },
+    "esperado": 0.0822,
+    "esperado_detalle": {
+     "pendientes": 0.0822,
+     "dias_anio": 365
+    },
+    "origen": "Caso límite de un solo día: 30 / 365 = 0,0822 días, a mano"
+   },
+   {
+    "entrada": {
+     "dias_trabajados": 366,
+     "anio": 2024
+    },
+    "esperado": 30.0,
+    "esperado_detalle": {
+     "pendientes": 30.0,
+     "dias_anio": 366
+    },
+    "origen": "Caso límite: año bisiesto completo (366 de 366) da exactamente 30 días, a mano"
+   },
+   {
+    "entrada": {
+     "dias_trabajados": 90,
+     "anio": 2026,
+     "dias_disfrutados": 10
+    },
+    "esperado": 7.3973,
+    "esperado_detalle": {
+     "pendientes": -2.6027,
+     "dias_anio": 365
+    },
+    "origen": "Más disfrutados que generados: 30 · 90 / 365 = 7,3973; 7,3973 − 10 = −2,6027 días pendientes, a mano"
+   },
+   {
+    "entrada": {
+     "dias_trabajados": 200,
+     "anio": 2025,
+     "dias_anuales": 36
+    },
+    "esperado": 19.726,
+    "esperado_detalle": {
+     "pendientes": 19.726,
+     "dias_anio": 365
+    },
+    "origen": "Convenio con 36 días: 36 · 200 / 365 = 7.200 / 365 = 19,7260 días, a mano"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-vacaciones-proporcionales",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "vacaciones_proporcionales",
+  "slug": "calculadora-vacaciones-proporcionales",
+  "titulo_provisional": "Calculadora de vacaciones proporcionales: días que te corresponden",
+  "palabras_clave": [
+   "calculadora vacaciones proporcionales",
+   "calcular vacaciones proporcionales",
+   "dias de vacaciones por dias trabajados",
+   "cuantos dias de vacaciones me corresponden",
+   "vacaciones segun tiempo trabajado",
+   "dias de vacaciones por mes trabajado",
+   "calcular dias de vacaciones pendientes",
+   "vacaciones estatuto de los trabajadores"
+  ],
+  "grupo": "vacaciones_proporcionales",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

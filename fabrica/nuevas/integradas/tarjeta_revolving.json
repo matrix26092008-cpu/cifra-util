@@ -1,0 +1,152 @@
+{
+ "formula": {
+  "id": "tarjeta_revolving",
+  "descripcion": "Meses que se tarda en pagar la deuda de una tarjeta revolving con una cuota mensual fija y un TIN o TAE dados, e intereses totales pagados.",
+  "fuente": "Banco de España, Portal del Cliente Bancario: simulador «Cálculo de la fecha de vencimiento de la última cuota de una tarjeta revolving» (hipótesis: cuotas iguales mensuales mientras se mantenga el tipo de interés, todos los meses con los mismos días, sin nuevas disposiciones; avisa de que si la cuota no cubre los intereses la deuda crece)",
+  "url_fuente": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/calculo_cuota_tarjeta_revolving.html",
+  "tipo_fuente": "oficial",
+  "formula": "Cada mes: interés = saldo · i, con i = TIN/12 (o i = (1+TAE)^(1/12) − 1 si se da la TAE); pago = mínimo(cuota, saldo + interés); saldo = saldo + interés − pago, hasta saldo 0. Si la cuota no supera el interés del primer mes, la deuda no baja y no hay solución",
+  "verificado_el": "2026-12-16",
+  "modulo": "tarjeta_revolving",
+  "avisos_obligatorios": [
+   "Referencia orientativa"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "deuda": 3000,
+     "cuota": 100,
+     "tipo": 20
+    },
+    "esperado": 42,
+    "esperado_detalle": {
+     "intereses": 1193.4955,
+     "total_pagado": 4193.4955,
+     "ultima_cuota": 93.4955
+    },
+    "origen": "3.000 € con cuota de 100 € al 20 % TIN: i = 0,2/12; el número de cuotas por la fórmula cerrada n = −ln(1 − D·i/c)/ln(1+i) = 41,93 → 42 meses; simulación mes a mes en Decimal de 60 dígitos: 42 cuotas, intereses 1.193,50 €, última cuota 93,50 €"
+   },
+   {
+    "entrada": {
+     "deuda": 2500,
+     "cuota": 42,
+     "tipo": 19.95
+    },
+    "esperado": 277,
+    "esperado_detalle": {
+     "intereses": 9126.6231,
+     "total_pagado": 11626.6231,
+     "ultima_cuota": 34.6231
+    },
+    "origen": "Ejemplo del Banco de España citado en su material (2.500 € al 19,95 % TIN con cuota de 42 €, unos 277 meses): fórmula cerrada n = 276,82 → 277 meses; simulación en Decimal de 60 dígitos: intereses 9.126,62 €, total 11.626,62 €, última cuota 34,62 €"
+   },
+   {
+    "entrada": {
+     "deuda": 1000,
+     "cuota": 100,
+     "tipo": 0
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "intereses": 0.0,
+     "total_pagado": 1000.0,
+     "ultima_cuota": 100.0
+    },
+    "origen": "Caso límite sin intereses (tipo 0 %): 1.000 / 100 = 10 cuotas exactas, 0 € de intereses, a mano"
+   },
+   {
+    "entrada": {
+     "deuda": 5000,
+     "cuota": 200,
+     "tipo": 24,
+     "tipo_es": "tae"
+    },
+    "esperado": 34,
+    "esperado_detalle": {
+     "intereses": 1715.0173,
+     "total_pagado": 6715.0173,
+     "ultima_cuota": 115.0173
+    },
+    "origen": "5.000 € con 200 € al mes y 24 % TAE: i = (1,24)^(1/12) − 1 = 1,8087 % mensual; fórmula cerrada n = 33,57 → 34 meses; simulación en Decimal de 60 dígitos: intereses 1.715,02 €, última cuota 115,02 €"
+   },
+   {
+    "entrada": {
+     "deuda": 10000,
+     "cuota": 300,
+     "tipo": 18
+    },
+    "esperado": 47,
+    "esperado_detalle": {
+     "intereses": 3967.209,
+     "total_pagado": 13967.209,
+     "ultima_cuota": 167.209
+    },
+    "origen": "10.000 € con 300 € al mes al 18 % TIN: i = 1,5 % mensual; fórmula cerrada n = 46,56 → 47 meses; simulación en Decimal de 60 dígitos: intereses 3.967,21 €, última cuota 167,21 €"
+   },
+   {
+    "entrada": {
+     "deuda": 1200,
+     "cuota": 13,
+     "tipo": 12
+    },
+    "esperado": 258,
+    "esperado_detalle": {
+     "intereses": 2151.0899,
+     "total_pagado": 3351.0899,
+     "ultima_cuota": 10.0899
+    },
+    "origen": "Caso límite: la cuota (13 €) apenas supera el interés del primer mes (12 €): fórmula cerrada n = ln(13)/ln(1,01) = 257,78 → 258 meses (más de 21 años); simulación en Decimal de 60 dígitos: intereses 2.151,09 €"
+   },
+   {
+    "entrada": {
+     "deuda": 50,
+     "cuota": 100,
+     "tipo": 24
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "intereses": 1.0,
+     "total_pagado": 51.0,
+     "ultima_cuota": 51.0
+    },
+    "origen": "Caso límite: la cuota supera la deuda más el interés; se paga en un mes: interés 50 · 0,02 = 1 €, última cuota 51 €, a mano"
+   },
+   {
+    "entrada": {
+     "deuda": 1200,
+     "cuota": 100,
+     "tipo": 0
+    },
+    "esperado": 12,
+    "esperado_detalle": {
+     "intereses": 0.0,
+     "total_pagado": 1200.0,
+     "ultima_cuota": 100.0
+    },
+    "origen": "Caso límite sin intereses: 1.200 / 100 = 12 cuotas exactas, a mano"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-tarjeta-revolving",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "tarjeta_revolving",
+  "slug": "calculadora-tarjeta-revolving",
+  "titulo_provisional": "Calculadora de tarjeta revolving: cuánto tardas en pagar y qué intereses pagas",
+  "palabras_clave": [
+   "calculadora tarjeta revolving",
+   "calcular intereses tarjeta revolving",
+   "cuanto tardo en pagar una tarjeta revolving",
+   "simulador tarjeta revolving",
+   "cuota tarjeta revolving",
+   "tarjeta revolving cuanto pagare en total",
+   "calcular tarjeta revolving tae",
+   "salir de una tarjeta revolving"
+  ],
+  "grupo": "tarjeta_revolving",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

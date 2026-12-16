@@ -1,0 +1,49 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <div class="cx-campo"><label for="c-deuda">{{T_deuda}}</label>
+          <div class="cx-entrada"><input id="c-deuda" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}</span></div>
+          <input class="cx-rango" id="s-deuda" type="range" aria-label="{{T_deuda}}"></div>
+        <div class="cx-campo"><label for="c-cuota">{{T_cuota}}</label>
+          <div class="cx-entrada"><input id="c-cuota" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}{{T_por_mes}}</span></div>
+          <input class="cx-rango" id="s-cuota" type="range" aria-label="{{T_cuota}}">
+          <p class="cx-ayuda">{{T_ayuda_cuota}}</p></div>
+        <div class="cx-campo"><label for="c-tipo">{{T_tipo}}</label>
+          <div class="cx-entrada"><input id="c-tipo" type="number" inputmode="decimal"><span class="cx-uni">%</span></div>
+          <input class="cx-rango" id="s-tipo" type="range" aria-label="{{T_tipo}}">
+          <p class="cx-ayuda">{{T_ayuda_tipo}}</p></div>
+        <fieldset class="cx-modo"><legend>{{T_tipo_es}}</legend>
+          <div class="cx-seg"><label><input type="radio" name="tipo_es" value="tae" checked><span>TAE</span></label><label><input type="radio" name="tipo_es" value="tin"><span>TIN</span></label></div>
+        </fieldset>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res_tiempo}}</p>
+        <div class="cx-cifra num" id="r-tiempo">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_intereses}}</span><b id="r-intereses">—</b></li>
+          <li><span>{{T_res_total}}</span><b id="r-total">—</b></li>
+          <li><span>{{T_res_ultima}}</span><b id="r-ultima">—</b></li>
+          <li><span>{{T_res_mes1}}</span><b id="r-mes1">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_split}}</h3>
+          <div class="cx-leyenda"><span><i style="background:var(--cx-acento)"></i>{{T_leg_deuda}} <b id="r-pc"></b></span><span><i style="background:var(--cx-suave);opacity:.55"></i>{{T_leg_intereses}} <b id="r-pi"></b></span></div>
+          <div class="cx-barra" id="g-split" role="img" aria-label="{{T_graf_split}}"></div>
+        </div>
+        <div class="cx-graf" id="g-saldo-cont">
+          <h3>{{T_graf_saldo}}</h3>
+          <div id="g-saldo"></div>
+          <p class="cx-ayuda cx-leer" id="r-leer" aria-hidden="true"></p>
+        </div>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

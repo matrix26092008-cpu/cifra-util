@@ -6,7 +6,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "fabrica"))
 import robot_aprobador as R  # noqa: E402
 
 BUENA = {"errores": [], "externos": [], "h1": 1, "title": 55, "desc": "x" * 150, "canonical": True,
-         "resultado": "24,2 kg/m²", "esCalc": True}
+         "resultado": "24,2 kg/m²", "esCalc": True, "lang": "es", "jsonld": True, "hayJsonld": True,
+         "palabras": 600, "basura": False, "imgSinAlt": 0, "desborde": False}
 
 
 class Navegador(unittest.TestCase):
@@ -16,13 +17,21 @@ class Navegador(unittest.TestCase):
     def test_detecta_cada_fallo(self):
         casos = [({"errores": ["js: x is not defined"]}, "js"), ({"h1": 2}, "H1"), ({"desc": ""}, "description"),
                  ({"canonical": False}, "canonical"), ({"externos": ["https://cdn.x/y.js"]}, "otro servidor"),
-                 ({"resultado": "—"}, "resultado")]
+                 ({"resultado": "—"}, "resultado"), ({"desborde": True}, "móvil"), ({"basura": True}, "texto roto"),
+                 ({"palabras": 80}, "pobre"), ({"jsonld": False}, "JSON-LD"), ({"title": 90}, "title")]
         for cambio, texto in casos:
             m = R.motivos_navegador(dict(BUENA, **cambio))
             self.assertTrue(any(texto in x for x in m), (cambio, m))
 
     def test_sin_datos_del_navegador_no_aprueba(self):
         self.assertTrue(R.motivos_navegador({}))
+
+    def test_fallos_van_a_la_incineradora_y_decisiones_humanas_esperan(self):
+        self.assertTrue(R.a_incinerar(["se sale de la pantalla en el móvil (390 px)"]))
+        self.assertFalse(R.a_incinerar(["ámbar: la decide el titular"]))
+        self.assertFalse(R.a_incinerar(["pensiones: por regla, solo con el OK del titular"]))
+        self.assertFalse(R.a_incinerar(["tope diario de 300 aprobaciones automáticas: espera a mañana"]))
+        self.assertFalse(R.a_incinerar([]))
 
     def test_pensiones_e_impuestos_siempre_manuales(self):
         self.assertEqual(R.CATEGORIAS_MANUALES, {"pensiones", "impuestos"})

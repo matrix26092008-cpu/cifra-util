@@ -14,6 +14,10 @@ Decisión del titular (16/12/2026): «pon un robot muy sofisticado que apruebe l
   5. tope diario prudente («auto_max_dia» en fabrica/config.json, por defecto 300): lo que sobre espera al día siguiente,
      para que la web no crezca de golpe (Google desconfía de los saltos bruscos).
 
+Si la página tiene cualquier fallo técnico o de calidad (errores, SEO, móvil, texto roto, página pobre, duplicada…),
+el robot la DESECHA: va a la incineradora (decisión «rechazar»; el tema vuelve a la cola para rehacerse) y queda en
+fabrica/aprobador_informe.json → «incineradas» con el motivo, que el panel enseña con humo.
+
 Lo que pasa todo se aprueba con el comentario «Robot aprobador: …» (queda en data/aprobaciones.json y en el historial de
 fabrica/registro.json) y se empaqueta (estación 7). Lo que no pasa sigue esperando al titular con el motivo en
 fabrica/aprobador_informe.json, que enseña el panel. Después: scripts/publicar.py.
@@ -50,13 +54,27 @@ const {chromium} = require('playwright');
     try {
       await p.goto('file://' + ruta, {waitUntil: 'load', timeout: 20000});
       await p.waitForTimeout(400);
-      const info = await p.evaluate(() => ({
-        h1: document.querySelectorAll('h1').length,
-        title: document.title.length,
-        desc: (document.querySelector('meta[name=description]') || {}).content || '',
-        canonical: !!document.querySelector('link[rel=canonical]'),
-        resultado: (document.querySelector('.cx-resultado') || {}).innerText || '',
-      }));
+      const info = await p.evaluate(() => {
+        const txt = document.body.innerText || '';
+        let jsonld = true;
+        document.querySelectorAll('script[type="application/ld+json"]').forEach(s => { try { JSON.parse(s.textContent); } catch (e) { jsonld = false; } });
+        return {
+          h1: document.querySelectorAll('h1').length,
+          title: document.title.length,
+          desc: (document.querySelector('meta[name=description]') || {}).content || '',
+          canonical: !!document.querySelector('link[rel=canonical]'),
+          lang: document.documentElement.lang || '',
+          jsonld,
+          hayJsonld: !!document.querySelector('script[type="application/ld+json"]'),
+          palabras: txt.split(/\s+/).filter(Boolean).length,
+          basura: /\{\{|\bundefined\b|\bNaN\b|\[object Object\]/.test(txt),
+          imgSinAlt: [...document.images].filter(i => !i.hasAttribute('alt')).length,
+          resultado: (document.querySelector('.cx-resultado') || {}).innerText || '',
+        };
+      });
+      await p.setViewportSize({width: 390, height: 800});
+      await p.waitForTimeout(150);
+      info.desborde = await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
       out[id] = {errores, externos: externos.filter(u => !u.endsWith('/_c')), ...info, esCalc};
     } catch (e) { out[id] = {errores: ['no abre: ' + e.message]}; }
     await p.close();
@@ -92,7 +110,31 @@ def motivos_navegador(v: dict) -> list[str]:
         m.append("carga recursos de otro servidor: " + v["externos"][0][:80])
     if v.get("esCalc") and not any(ch.isdigit() for ch in v.get("resultado", "")):
         m.append("la calculadora no muestra resultado al cargar")
+    if not 30 <= v["title"] <= 70:
+        m.append(f"title de {v['title']} caracteres")
+    if not 70 <= len(v["desc"]) <= 170:
+        m.append(f"description de {len(v['desc'])} caracteres")
+    if "lang" in v and not v["lang"]:
+        m.append("sin idioma en <html lang>")
+    if v.get("hayJsonld") is False or v.get("jsonld") is False:
+        m.append("datos estructurados (JSON-LD) ausentes o rotos")
+    if v.get("palabras", 999) < 150:
+        m.append(f"solo {v.get('palabras')} palabras: página demasiado pobre")
+    if v.get("basura"):
+        m.append("texto roto en pantalla ({{, undefined, NaN…)")
+    if v.get("imgSinAlt"):
+        m.append(f"{v['imgSinAlt']} imágenes sin texto alternativo")
+    if v.get("desborde"):
+        m.append("se sale de la pantalla en el móvil (390 px)")
     return m
+
+
+ESPERAN = ("ámbar", "pensiones", "impuestos", "tope diario")
+
+
+def a_incinerar(motivos: list[str]) -> bool:
+    """Fallos de la página (técnicos o de calidad) → se desecha. Lo que solo espera una decisión humana o el tope, no."""
+    return bool(motivos) and not any(m.startswith(ESPERAN) or "titular" in m for m in motivos)
 
 
 def main() -> int:
@@ -153,6 +195,7 @@ def main() -> int:
 
     nav = revisar_navegador([(p["id"], str(h), p.get("categoria") == "calculadoras") for p, h in candidatas])
     elegidas = []
+    por_id = {p["id"]: p for p in pend}
     for p, _ in candidatas:
         m = motivos_navegador(nav.get(p["id"], {}))
         fila = next(f for f in informe if f["id"] == p["id"])
@@ -165,11 +208,18 @@ def main() -> int:
         elegidas.append(p)
         fila["aprobada"] = True
 
+    desechadas = [f for f in informe if not f.get("aprobada") and a_incinerar(f["motivos"])]
     ahora = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    escribir_json(INFORME, {"generado": ahora, "aprobadas": len(elegidas),
-                            "esperan_titular": [f for f in informe if not f.get("aprobada")]})
-    if a.simular or not elegidas:
-        print(f"robot_aprobador: {len(elegidas)} aprobaría, {len(informe) - len(elegidas)} esperan al titular"
+    previo = leer_json(INFORME, {}) if INFORME.exists() else {}
+    historial = [h for h in (previo.get("incineradas") or []) if str(h.get("fecha", ""))[:10] >= (dt.date.today() - dt.timedelta(days=7)).isoformat()]
+    if not a.simular:
+        historial += [{"slug": f["slug"], "titulo": f["titulo"], "motivos": f["motivos"], "fecha": ahora} for f in desechadas]
+    escribir_json(INFORME, {"generado": ahora, "aprobadas": len(elegidas), "desechadas": len(desechadas),
+                            "esperan_titular": [f for f in informe if not f.get("aprobada") and f not in desechadas],
+                            "incineradas": historial})
+    if a.simular or not (elegidas or desechadas):
+        print(f"robot_aprobador: {len(elegidas)} aprobaría, {len(desechadas)} desecharía, "
+              f"{len(informe) - len(elegidas) - len(desechadas)} esperan al titular"
               + (" (simulación)" if a.simular else ""))
         return 0
     doc = aprob if isinstance(aprob, dict) and aprob.get("version") == 1 and not aprob.get("demo") else {"version": 1, "decisiones": []}
@@ -180,8 +230,14 @@ def main() -> int:
                                   "decision": "aprobar", "fecha": ahora,
                                   "comentario": "Robot aprobador: verde, huella intacta, calidad sin fallos, abre en navegador "
                                                 "sin errores, SEO y cálculo comprobados, sin duplicados"})
+    for f in desechadas:
+        p = por_id[f["id"]]
+        doc["decisiones"].append({"id": p["id"], "slug": p["slug"], "lote": p["_lote"], "titulo": p.get("titulo", ""),
+                                  "decision": "rechazar", "fecha": ahora,
+                                  "comentario": "Robot aprobador: desechada a la incineradora: " + "; ".join(f["motivos"][:4])})
     escribir_json(esp.aprobaciones_p, doc)
-    print(f"robot_aprobador: {len(elegidas)} aprobadas, {len(informe) - len(elegidas)} esperan al titular")
+    print(f"robot_aprobador: {len(elegidas)} aprobadas, {len(desechadas)} desechadas a la incineradora, "
+          f"{len(informe) - len(elegidas) - len(desechadas)} esperan al titular")
     return subprocess.call([sys.executable, str(FAB / "estaciones" / "e7_empaquetado.py")])
 
 

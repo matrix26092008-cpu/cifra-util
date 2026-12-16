@@ -1,0 +1,131 @@
+{
+ "formula": {
+  "id": "calorias_actividad",
+  "descripcion": "Calorías gastadas en una actividad física a partir de su MET (Compendium of Physical Activities), tu peso y la duración.",
+  "fuente": "Publicación científica (no organismo oficial): Herrmann SD, Willis EA, Ainsworth BE et al. (2024), «2024 Adult Compendium of Physical Activities: A third update of the energy costs of human activities», Journal of Sport and Health Science 13(1):6-12; MET y códigos comprobados en las tablas de pacompendium.com. Conversión del propio Compendium: 1 MET = 1 kcal/kg/h",
+  "url_fuente": "https://doi.org/10.1016/j.jshs.2023.10.010",
+  "tipo_fuente": "publicacion_cientifica",
+  "formula": "kcal = MET × peso (kg) × duración (horas). El MET de cada actividad es el valor de su código en el Compendium (1 MET = 1 kcal por kg y hora). Es el gasto total, que incluye el gasto en reposo",
+  "verificado_el": "2026-12-16",
+  "modulo": "calorias_actividad",
+  "avisos_obligatorios": [
+   "No sustituye a un profesional sanitario"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "actividad": "17190",
+     "peso_kg": 70,
+     "minutos": 60
+    },
+    "esperado": 266.0,
+    "esperado_detalle": {
+     "met": 3.8,
+     "kcal_hora": 266.0
+    },
+    "origen": "Caminar a paso moderado (2,8 a 3,4 mph), código 17190, MET 3,8 en la tabla «Walking» de pacompendium.com; 3,8 · 70 · 1 h = 266 kcal, a mano"
+   },
+   {
+    "entrada": {
+     "actividad": "12050",
+     "peso_kg": 80,
+     "minutos": 30
+    },
+    "esperado": 372.0,
+    "esperado_detalle": {
+     "met": 9.3,
+     "kcal_hora": 744.0
+    },
+    "origen": "Correr a 6-6,3 mph, código 12050, MET 9,3 en la tabla «Running»; 9,3 · 80 · 0,5 h = 372 kcal, a mano"
+   },
+   {
+    "entrada": {
+     "actividad": "02150",
+     "peso_kg": 60,
+     "minutos": 90
+    },
+    "esperado": 207.0,
+    "esperado_detalle": {
+     "met": 2.3,
+     "kcal_hora": 138.0
+    },
+    "origen": "Yoga Hatha, código 02150, MET 2,3 en la tabla «Conditioning exercise»; 2,3 · 60 · 1,5 h = 207 kcal, a mano"
+   },
+   {
+    "entrada": {
+     "actividad": "18240",
+     "peso_kg": 55,
+     "minutos": 45
+    },
+    "esperado": 239.25,
+    "esperado_detalle": {
+     "met": 5.8,
+     "kcal_hora": 319.0
+    },
+    "origen": "Natación a crol lenta recreativa, código 18240, MET 5,8 en la tabla «Water activities»; 5,8 · 55 · 0,75 h = 239,25 kcal, a mano"
+   },
+   {
+    "entrada": {
+     "actividad": "01030",
+     "peso_kg": 90,
+     "minutos": 120
+    },
+    "esperado": 1440.0,
+    "esperado_detalle": {
+     "met": 8.0,
+     "kcal_hora": 720.0
+    },
+    "origen": "Bicicleta 12-13,9 mph esfuerzo moderado, código 01030, MET 8,0 en la tabla «Bicycling»; 8,0 · 90 · 2 h = 1.440 kcal, a mano"
+   },
+   {
+    "entrada": {
+     "actividad": "15660",
+     "peso_kg": 40,
+     "minutos": 1
+    },
+    "esperado": 2.6667,
+    "esperado_detalle": {
+     "met": 4.0,
+     "kcal_hora": 160.0
+    },
+    "origen": "Caso límite de un minuto y 40 kg: tenis de mesa, código 15660, MET 4,0 en la tabla «Sports»; 4,0 · 40 / 60 = 2,6667 kcal, a mano"
+   },
+   {
+    "entrada": {
+     "actividad": "05043",
+     "peso_kg": 100,
+     "minutos": 15
+    },
+    "esperado": 75.0,
+    "esperado_detalle": {
+     "met": 3.0,
+     "kcal_hora": 300.0
+    },
+    "origen": "Pasar la aspiradora, código 05043, MET 3,0 en la tabla «Home activities»; 3,0 · 100 · 0,25 h = 75 kcal, a mano"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-calorias-actividad",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "calorias_actividad",
+  "slug": "calculadora-calorias-actividad-fisica",
+  "titulo_provisional": "Calculadora de calorías gastadas por actividad física (METs)",
+  "palabras_clave": [
+   "calculadora calorias quemadas ejercicio",
+   "calorias gastadas caminando",
+   "calorias que quemo corriendo",
+   "calcular calorias por actividad fisica",
+   "calorias gastadas segun peso y tiempo",
+   "tabla de mets actividad fisica",
+   "calorias quemadas en bicicleta",
+   "calorias quemadas nadando",
+   "calcular gasto calorico ejercicio"
+  ],
+  "grupo": "calorias_actividad",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

@@ -1,0 +1,55 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora de tarjeta revolving",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Referencia orientativa, no es una oferta ni un cuadro de amortización oficial.",
+  "aviso_texto": "El resultado supone una cuota fija mensual, un tipo de interés que no cambia y que no vuelves a usar la tarjeta. Tu contrato puede cobrar comisiones, seguros o aplicar cuotas distintas. Pide a tu entidad, sin coste, el detalle de tu deuda y su cuadro de amortización, y compáralo con el simulador del Banco de España.",
+  "nota_metodo": "Se calcula mes a mes con las hipótesis del simulador de tarjetas revolving del Portal del Cliente Bancario del Banco de España: cuotas iguales cada mes, mismo tipo de interés, meses con los mismos días y sin nuevas compras. Cada mes se suman al saldo los intereses (TIN dividido entre 12; si das la TAE, su equivalente mensual) y se resta la cuota. Si la cuota no cubre esos intereses, la deuda crece y no se paga nunca. Tu caso concreto puede variar.",
+  "formula_html": "Cada mes: interés = saldo × i, con i = TIN ÷ 12 (o i = (1 + TAE)<sup>1/12</sup> − 1). Nuevo saldo = saldo + interés − cuota, hasta que el saldo llega a 0. La última cuota es menor si el saldo restante es menos que una cuota."
+ },
+ "t": {
+  "titulo": "Calcula cuánto tardas en pagar tu tarjeta revolving",
+  "ejemplo": "Valores de ejemplo: cámbialos por los tuyos.",
+  "deuda": "Deuda pendiente de la tarjeta",
+  "cuota": "Cuota mensual que pagas",
+  "ayuda_cuota": "Tiene que ser mayor que los intereses de un mes; si no, la deuda no baja.",
+  "tipo": "Tipo de interés de la tarjeta",
+  "ayuda_tipo": "Lo encuentras en tu contrato o en la FEIN. Elige abajo si es TAE o TIN.",
+  "tipo_es": "El tipo que has escrito es",
+  "por_mes": "/mes",
+  "res_tiempo": "Tiempo para pagar la deuda",
+  "uni_meses": "meses",
+  "nota_cifra": "Es decir, {t}",
+  "t_meses": "{m} meses",
+  "t_anios": "{a} años",
+  "t_anios_meses": "{a} años y {m} meses",
+  "res_intereses": "Intereses totales que pagas",
+  "res_total": "Total pagado (deuda e intereses)",
+  "res_ultima": "Última cuota",
+  "res_mes1": "Intereses del primer mes",
+  "graf_split": "De cada euro que pagas, cuánto es deuda y cuánto intereses",
+  "leg_deuda": "Deuda",
+  "leg_intereses": "Intereses",
+  "graf_saldo": "Cómo baja tu deuda",
+  "aria_saldo": "Saldo pendiente de la tarjeta a lo largo del tiempo",
+  "eje_meses": "Eje horizontal: meses. Pasa el ratón o toca el gráfico para leerlo.",
+  "eje_anios": "Eje horizontal: años. Pasa el ratón o toca el gráfico para leerlo.",
+  "leer_saldo": "Mes {m}: te quedan {s} por pagar",
+  "voz": "Tardas {m} meses en pagar la deuda y pagas {i} de intereses."
+ },
+ "err": {
+  "deuda": "Escribe la deuda pendiente (mayor que 0).",
+  "cuota": "La cuota debe ser mayor que los intereses de un mes. Con esa cuota la deuda no baja y no llegarías a pagarla nunca: sube la cuota.",
+  "tipo": "El tipo de interés debe estar entre 0 y 100 %.",
+  "tipo_es": "Elige si el tipo que has escrito es TAE o TIN.",
+  "plazo": "Con esa cuota tardarías más de 100 años en pagar la deuda. Sube la cuota."
+ },
+ "cfg": {
+  "campos": {
+   "deuda": {"min": 1, "max": 1000000, "rmin": 500, "rmax": 20000, "paso_rango": 100, "valor": 3000},
+   "cuota": {"min": 1, "max": 100000, "rmin": 10, "rmax": 1000, "paso_rango": 5, "valor": 100},
+   "tipo": {"min": 0, "max": 100, "rmin": 0, "rmax": 30, "paso_rango": 0.05, "valor": 24}
+  },
+  "locale": null
+ }
+}

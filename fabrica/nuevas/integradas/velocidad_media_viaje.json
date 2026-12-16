@@ -1,0 +1,139 @@
+{
+ "formula": {
+  "id": "velocidad_media_viaje",
+  "descripcion": "Tiempo de viaje según la distancia y la velocidad media, o velocidad media según distancia y tiempo, con las paradas de descanso recomendadas por la DGT.",
+  "fuente": "Dirección General de Tráfico, revista DGT, «7 consejos para evitar la fatiga» (2015) y «Siete consejos para evitar la fatiga» (2014): «Durante el viaje, pare y descanse cada 2 horas o cada 200 kilómetros y aproveche para estirar las piernas». La velocidad y el tiempo son las definiciones físicas (velocidad = distancia / tiempo)",
+  "url_fuente": "https://revista.dgt.es/es/reportajes/2015/07JULIO/0714consejos-para-evitar-la-fatiga.shtml",
+  "tipo_fuente": "oficial",
+  "formula": "tiempo = distancia / velocidad; velocidad = distancia / tiempo. Tramos = redondeo hacia arriba de máximo(horas/2; km/200); paradas = tramos − 1; tiempo total = tiempo + paradas · duración de cada parada",
+  "verificado_el": "2026-12-16",
+  "modulo": "velocidad_media_viaje",
+  "avisos_obligatorios": [
+   "Referencia orientativa"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "tiempo",
+     "distancia_km": 300,
+     "velocidad_kmh": 100,
+     "minutos_parada": 15
+    },
+    "esperado": 180,
+    "esperado_detalle": {
+     "paradas": 1,
+     "tiempo_total_min": 195,
+     "velocidad_kmh": 100
+    },
+    "origen": "300 km a 100 km/h: 3 h = 180 min. Tramos: máx(3/2; 300/200) = 1,5 → 2 tramos, 1 parada; con paradas de 15 min: 180 + 15 = 195 min, a mano"
+   },
+   {
+    "entrada": {
+     "modo": "tiempo",
+     "distancia_km": 200,
+     "velocidad_kmh": 100,
+     "minutos_parada": 20
+    },
+    "esperado": 120,
+    "esperado_detalle": {
+     "paradas": 0,
+     "tiempo_total_min": 120
+    },
+    "origen": "Caso límite: 200 km a 100 km/h son exactamente 2 h y 200 km, cabe en un solo tramo: 120 min, 0 paradas, a mano"
+   },
+   {
+    "entrada": {
+     "modo": "tiempo",
+     "distancia_km": 650,
+     "velocidad_kmh": 90,
+     "minutos_parada": 15
+    },
+    "esperado": 433.3333,
+    "esperado_detalle": {
+     "paradas": 3,
+     "tiempo_total_min": 478.3333
+    },
+    "origen": "650 km a 90 km/h: 7,2222 h = 433,33 min. Tramos: máx(3,6111; 3,25) = 3,61 → 4 tramos, 3 paradas; 433,33 + 3·15 = 478,33 min, a mano"
+   },
+   {
+    "entrada": {
+     "modo": "velocidad",
+     "distancia_km": 450,
+     "horas": 5
+    },
+    "esperado": 90,
+    "esperado_detalle": {
+     "paradas": 2,
+     "tiempo_min": 300,
+     "velocidad_kmh": 90
+    },
+    "origen": "450 km en 5 h: 450/5 = 90 km/h. Tramos: máx(2,5; 2,25) = 2,5 → 3 tramos, 2 paradas, a mano"
+   },
+   {
+    "entrada": {
+     "modo": "velocidad",
+     "distancia_km": 120,
+     "horas": 1,
+     "minutos": 30
+    },
+    "esperado": 80,
+    "esperado_detalle": {
+     "paradas": 0,
+     "tiempo_min": 90
+    },
+    "origen": "120 km en 1 h 30 min: 120/1,5 = 80 km/h. Tramos: máx(0,75; 0,6) → 1 tramo, 0 paradas, a mano"
+   },
+   {
+    "entrada": {
+     "modo": "tiempo",
+     "distancia_km": 1000,
+     "velocidad_kmh": 120,
+     "minutos_parada": 20
+    },
+    "esperado": 500,
+    "esperado_detalle": {
+     "paradas": 4,
+     "tiempo_total_min": 580
+    },
+    "origen": "1.000 km a 120 km/h: 8,3333 h = 500 min. Tramos: máx(4,1667; 5) = 5 (manda el límite de 200 km) → 5 tramos, 4 paradas; 500 + 4·20 = 580 min, a mano"
+   },
+   {
+    "entrada": {
+     "modo": "velocidad",
+     "distancia_km": 600,
+     "horas": 5
+    },
+    "esperado": 120,
+    "esperado_detalle": {
+     "paradas": 2,
+     "tiempo_min": 300
+    },
+    "origen": "600 km en 5 h: 120 km/h. Tramos: máx(2,5; 3) = 3 (manda el límite de 200 km) → 3 tramos, 2 paradas, a mano"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-velocidad-media-viaje",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "velocidad_media_viaje",
+  "slug": "calculadora-velocidad-media-tiempo-viaje",
+  "titulo_provisional": "Calculadora de velocidad media y tiempo de viaje con paradas",
+  "palabras_clave": [
+   "calculadora velocidad media",
+   "calcular tiempo de viaje",
+   "cuanto tardo en llegar km velocidad",
+   "calcular velocidad media coche",
+   "calculadora tiempo viaje en coche",
+   "tiempo de un viaje segun distancia y velocidad",
+   "cada cuanto parar en un viaje largo",
+   "paradas de descanso dgt"
+  ],
+  "grupo": "velocidad_media_viaje",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": [
+  "revista.dgt.es"
+ ]
+}

@@ -4,6 +4,7 @@
   "clientebancario.bde.es",
   "economiapertutti.bancaditalia.it",
   "presse.economie.gouv.fr",
+  "revista.dgt.es",
   "sede.agenciatributaria.gob.es",
   "www.bafin.de",
   "www.bde.es",
@@ -6248,6 +6249,468 @@
    "referencias": [
     "Riegel PS (1981). Athletic records and human endurance. American Scientist 69(3):285-290. PMID 7235349, https://pubmed.ncbi.nlm.nih.gov/7235349 (cita comprobada en PubMed/NCBI E-utilities el 16/12/2026: Am Sci, vol. 69, n.º 3, pp. 285-290, mayo-junio de 1981). Esta publicación no tiene DOI en Crossref ni en OpenAlex; el artículo de JSTOR no se puede abrir de forma automática",
     "Blythe DAJ, Király FJ (2016). Prediction and Quantification of Individual Athletic Performance of Runners. PLoS ONE 11(6):e0157257. https://doi.org/10.1371/journal.pone.0157257 (DOI comprobado en Europe PMC el 16/12/2026; en su texto completo abierto se lee que la fórmula de Riegel fija el exponente en 1,06 (log t = 1,06·log s + c) y que Riegel estimó 1,06 con récords de corredores veteranos y 1,08 con los de élite)"
+   ]
+  },
+  {
+   "id": "calorias_actividad",
+   "descripcion": "Calorías gastadas en una actividad física a partir de su MET (Compendium of Physical Activities), tu peso y la duración.",
+   "fuente": "Publicación científica (no organismo oficial): Herrmann SD, Willis EA, Ainsworth BE et al. (2024), «2024 Adult Compendium of Physical Activities: A third update of the energy costs of human activities», Journal of Sport and Health Science 13(1):6-12; MET y códigos comprobados en las tablas de pacompendium.com. Conversión del propio Compendium: 1 MET = 1 kcal/kg/h",
+   "url_fuente": "https://doi.org/10.1016/j.jshs.2023.10.010",
+   "tipo_fuente": "publicacion_cientifica",
+   "formula": "kcal = MET × peso (kg) × duración (horas). El MET de cada actividad es el valor de su código en el Compendium (1 MET = 1 kcal por kg y hora). Es el gasto total, que incluye el gasto en reposo",
+   "verificado_el": "2026-12-16",
+   "modulo": "calorias_actividad",
+   "avisos_obligatorios": [
+    "No sustituye a un profesional sanitario"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "actividad": "17190",
+      "peso_kg": 70,
+      "minutos": 60
+     },
+     "esperado": 266.0,
+     "esperado_detalle": {
+      "met": 3.8,
+      "kcal_hora": 266.0
+     },
+     "origen": "Caminar a paso moderado (2,8 a 3,4 mph), código 17190, MET 3,8 en la tabla «Walking» de pacompendium.com; 3,8 · 70 · 1 h = 266 kcal, a mano"
+    },
+    {
+     "entrada": {
+      "actividad": "12050",
+      "peso_kg": 80,
+      "minutos": 30
+     },
+     "esperado": 372.0,
+     "esperado_detalle": {
+      "met": 9.3,
+      "kcal_hora": 744.0
+     },
+     "origen": "Correr a 6-6,3 mph, código 12050, MET 9,3 en la tabla «Running»; 9,3 · 80 · 0,5 h = 372 kcal, a mano"
+    },
+    {
+     "entrada": {
+      "actividad": "02150",
+      "peso_kg": 60,
+      "minutos": 90
+     },
+     "esperado": 207.0,
+     "esperado_detalle": {
+      "met": 2.3,
+      "kcal_hora": 138.0
+     },
+     "origen": "Yoga Hatha, código 02150, MET 2,3 en la tabla «Conditioning exercise»; 2,3 · 60 · 1,5 h = 207 kcal, a mano"
+    },
+    {
+     "entrada": {
+      "actividad": "18240",
+      "peso_kg": 55,
+      "minutos": 45
+     },
+     "esperado": 239.25,
+     "esperado_detalle": {
+      "met": 5.8,
+      "kcal_hora": 319.0
+     },
+     "origen": "Natación a crol lenta recreativa, código 18240, MET 5,8 en la tabla «Water activities»; 5,8 · 55 · 0,75 h = 239,25 kcal, a mano"
+    },
+    {
+     "entrada": {
+      "actividad": "01030",
+      "peso_kg": 90,
+      "minutos": 120
+     },
+     "esperado": 1440.0,
+     "esperado_detalle": {
+      "met": 8.0,
+      "kcal_hora": 720.0
+     },
+     "origen": "Bicicleta 12-13,9 mph esfuerzo moderado, código 01030, MET 8,0 en la tabla «Bicycling»; 8,0 · 90 · 2 h = 1.440 kcal, a mano"
+    },
+    {
+     "entrada": {
+      "actividad": "15660",
+      "peso_kg": 40,
+      "minutos": 1
+     },
+     "esperado": 2.6667,
+     "esperado_detalle": {
+      "met": 4.0,
+      "kcal_hora": 160.0
+     },
+     "origen": "Caso límite de un minuto y 40 kg: tenis de mesa, código 15660, MET 4,0 en la tabla «Sports»; 4,0 · 40 / 60 = 2,6667 kcal, a mano"
+    },
+    {
+     "entrada": {
+      "actividad": "05043",
+      "peso_kg": 100,
+      "minutos": 15
+     },
+     "esperado": 75.0,
+     "esperado_detalle": {
+      "met": 3.0,
+      "kcal_hora": 300.0
+     },
+     "origen": "Pasar la aspiradora, código 05043, MET 3,0 en la tabla «Home activities»; 3,0 · 100 · 0,25 h = 75 kcal, a mano"
+    }
+   ]
+  },
+  {
+   "id": "tarjeta_revolving",
+   "descripcion": "Meses que se tarda en pagar la deuda de una tarjeta revolving con una cuota mensual fija y un TIN o TAE dados, e intereses totales pagados.",
+   "fuente": "Banco de España, Portal del Cliente Bancario: simulador «Cálculo de la fecha de vencimiento de la última cuota de una tarjeta revolving» (hipótesis: cuotas iguales mensuales mientras se mantenga el tipo de interés, todos los meses con los mismos días, sin nuevas disposiciones; avisa de que si la cuota no cubre los intereses la deuda crece)",
+   "url_fuente": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/calculo_cuota_tarjeta_revolving.html",
+   "tipo_fuente": "oficial",
+   "formula": "Cada mes: interés = saldo · i, con i = TIN/12 (o i = (1+TAE)^(1/12) − 1 si se da la TAE); pago = mínimo(cuota, saldo + interés); saldo = saldo + interés − pago, hasta saldo 0. Si la cuota no supera el interés del primer mes, la deuda no baja y no hay solución",
+   "verificado_el": "2026-12-16",
+   "modulo": "tarjeta_revolving",
+   "avisos_obligatorios": [
+    "Referencia orientativa"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "deuda": 3000,
+      "cuota": 100,
+      "tipo": 20
+     },
+     "esperado": 42,
+     "esperado_detalle": {
+      "intereses": 1193.4955,
+      "total_pagado": 4193.4955,
+      "ultima_cuota": 93.4955
+     },
+     "origen": "3.000 € con cuota de 100 € al 20 % TIN: i = 0,2/12; el número de cuotas por la fórmula cerrada n = −ln(1 − D·i/c)/ln(1+i) = 41,93 → 42 meses; simulación mes a mes en Decimal de 60 dígitos: 42 cuotas, intereses 1.193,50 €, última cuota 93,50 €"
+    },
+    {
+     "entrada": {
+      "deuda": 2500,
+      "cuota": 42,
+      "tipo": 19.95
+     },
+     "esperado": 277,
+     "esperado_detalle": {
+      "intereses": 9126.6231,
+      "total_pagado": 11626.6231,
+      "ultima_cuota": 34.6231
+     },
+     "origen": "Ejemplo del Banco de España citado en su material (2.500 € al 19,95 % TIN con cuota de 42 €, unos 277 meses): fórmula cerrada n = 276,82 → 277 meses; simulación en Decimal de 60 dígitos: intereses 9.126,62 €, total 11.626,62 €, última cuota 34,62 €"
+    },
+    {
+     "entrada": {
+      "deuda": 1000,
+      "cuota": 100,
+      "tipo": 0
+     },
+     "esperado": 10,
+     "esperado_detalle": {
+      "intereses": 0.0,
+      "total_pagado": 1000.0,
+      "ultima_cuota": 100.0
+     },
+     "origen": "Caso límite sin intereses (tipo 0 %): 1.000 / 100 = 10 cuotas exactas, 0 € de intereses, a mano"
+    },
+    {
+     "entrada": {
+      "deuda": 5000,
+      "cuota": 200,
+      "tipo": 24,
+      "tipo_es": "tae"
+     },
+     "esperado": 34,
+     "esperado_detalle": {
+      "intereses": 1715.0173,
+      "total_pagado": 6715.0173,
+      "ultima_cuota": 115.0173
+     },
+     "origen": "5.000 € con 200 € al mes y 24 % TAE: i = (1,24)^(1/12) − 1 = 1,8087 % mensual; fórmula cerrada n = 33,57 → 34 meses; simulación en Decimal de 60 dígitos: intereses 1.715,02 €, última cuota 115,02 €"
+    },
+    {
+     "entrada": {
+      "deuda": 10000,
+      "cuota": 300,
+      "tipo": 18
+     },
+     "esperado": 47,
+     "esperado_detalle": {
+      "intereses": 3967.209,
+      "total_pagado": 13967.209,
+      "ultima_cuota": 167.209
+     },
+     "origen": "10.000 € con 300 € al mes al 18 % TIN: i = 1,5 % mensual; fórmula cerrada n = 46,56 → 47 meses; simulación en Decimal de 60 dígitos: intereses 3.967,21 €, última cuota 167,21 €"
+    },
+    {
+     "entrada": {
+      "deuda": 1200,
+      "cuota": 13,
+      "tipo": 12
+     },
+     "esperado": 258,
+     "esperado_detalle": {
+      "intereses": 2151.0899,
+      "total_pagado": 3351.0899,
+      "ultima_cuota": 10.0899
+     },
+     "origen": "Caso límite: la cuota (13 €) apenas supera el interés del primer mes (12 €): fórmula cerrada n = ln(13)/ln(1,01) = 257,78 → 258 meses (más de 21 años); simulación en Decimal de 60 dígitos: intereses 2.151,09 €"
+    },
+    {
+     "entrada": {
+      "deuda": 50,
+      "cuota": 100,
+      "tipo": 24
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "intereses": 1.0,
+      "total_pagado": 51.0,
+      "ultima_cuota": 51.0
+     },
+     "origen": "Caso límite: la cuota supera la deuda más el interés; se paga en un mes: interés 50 · 0,02 = 1 €, última cuota 51 €, a mano"
+    },
+    {
+     "entrada": {
+      "deuda": 1200,
+      "cuota": 100,
+      "tipo": 0
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "intereses": 0.0,
+      "total_pagado": 1200.0,
+      "ultima_cuota": 100.0
+     },
+     "origen": "Caso límite sin intereses: 1.200 / 100 = 12 cuotas exactas, a mano"
+    }
+   ]
+  },
+  {
+   "id": "vacaciones_proporcionales",
+   "descripcion": "Días de vacaciones que corresponden por el tiempo trabajado en el año, a partir de los días naturales anuales (mínimo legal de 30) y los ya disfrutados.",
+   "fuente": "BOE: Real Decreto Legislativo 2/2015, texto refundido de la Ley del Estatuto de los Trabajadores (BOE-A-2015-11430), artículo 38.1: el periodo de vacaciones anuales retribuidas será el pactado en convenio colectivo o contrato individual y en ningún caso inferior a treinta días naturales. El reparto proporcional al tiempo trabajado es el criterio habitual, no una fórmula literal del artículo",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430",
+   "tipo_fuente": "oficial",
+   "formula": "generadas = días anuales · días trabajados / días del año (365, o 366 si el año es bisiesto); pendientes = generadas − disfrutadas. Los días anuales son 30 como mínimo (convenio o contrato pueden mejorarlos)",
+   "verificado_el": "2026-12-16",
+   "modulo": "vacaciones_proporcionales",
+   "avisos_obligatorios": [
+    "Referencia orientativa"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "dias_trabajados": 365,
+      "anio": 2026
+     },
+     "esperado": 30.0,
+     "esperado_detalle": {
+      "pendientes": 30.0,
+      "dias_anio": 365
+     },
+     "origen": "Año completo: 30 · 365/365 = 30 días (el mínimo del art. 38.1 ET), a mano"
+    },
+    {
+     "entrada": {
+      "dias_trabajados": 182,
+      "anio": 2026
+     },
+     "esperado": 14.9589,
+     "esperado_detalle": {
+      "pendientes": 14.9589,
+      "dias_anio": 365
+     },
+     "origen": "A mano con fracciones exactas: 30 · 182 / 365 = 5.460 / 365 = 14,9589 días"
+    },
+    {
+     "entrada": {
+      "dias_trabajados": 183,
+      "anio": 2028
+     },
+     "esperado": 15.0,
+     "esperado_detalle": {
+      "pendientes": 15.0,
+      "dias_anio": 366
+     },
+     "origen": "Año bisiesto (2028): 30 · 183 / 366 = 5.490 / 366 = 15 días exactos, a mano"
+    },
+    {
+     "entrada": {
+      "dias_trabajados": 100,
+      "anio": 2026,
+      "dias_anuales": 32,
+      "dias_disfrutados": 3
+     },
+     "esperado": 8.7671,
+     "esperado_detalle": {
+      "pendientes": 5.7671,
+      "dias_anio": 365
+     },
+     "origen": "Convenio con 32 días: 32 · 100 / 365 = 3.200 / 365 = 8,7671; con 3 disfrutados quedan 8,7671 − 3 = 5,7671, a mano"
+    },
+    {
+     "entrada": {
+      "dias_trabajados": 1,
+      "anio": 2026
+     },
+     "esperado": 0.0822,
+     "esperado_detalle": {
+      "pendientes": 0.0822,
+      "dias_anio": 365
+     },
+     "origen": "Caso límite de un solo día: 30 / 365 = 0,0822 días, a mano"
+    },
+    {
+     "entrada": {
+      "dias_trabajados": 366,
+      "anio": 2024
+     },
+     "esperado": 30.0,
+     "esperado_detalle": {
+      "pendientes": 30.0,
+      "dias_anio": 366
+     },
+     "origen": "Caso límite: año bisiesto completo (366 de 366) da exactamente 30 días, a mano"
+    },
+    {
+     "entrada": {
+      "dias_trabajados": 90,
+      "anio": 2026,
+      "dias_disfrutados": 10
+     },
+     "esperado": 7.3973,
+     "esperado_detalle": {
+      "pendientes": -2.6027,
+      "dias_anio": 365
+     },
+     "origen": "Más disfrutados que generados: 30 · 90 / 365 = 7,3973; 7,3973 − 10 = −2,6027 días pendientes, a mano"
+    },
+    {
+     "entrada": {
+      "dias_trabajados": 200,
+      "anio": 2025,
+      "dias_anuales": 36
+     },
+     "esperado": 19.726,
+     "esperado_detalle": {
+      "pendientes": 19.726,
+      "dias_anio": 365
+     },
+     "origen": "Convenio con 36 días: 36 · 200 / 365 = 7.200 / 365 = 19,7260 días, a mano"
+    }
+   ]
+  },
+  {
+   "id": "velocidad_media_viaje",
+   "descripcion": "Tiempo de viaje según la distancia y la velocidad media, o velocidad media según distancia y tiempo, con las paradas de descanso recomendadas por la DGT.",
+   "fuente": "Dirección General de Tráfico, revista DGT, «7 consejos para evitar la fatiga» (2015) y «Siete consejos para evitar la fatiga» (2014): «Durante el viaje, pare y descanse cada 2 horas o cada 200 kilómetros y aproveche para estirar las piernas». La velocidad y el tiempo son las definiciones físicas (velocidad = distancia / tiempo)",
+   "url_fuente": "https://revista.dgt.es/es/reportajes/2015/07JULIO/0714consejos-para-evitar-la-fatiga.shtml",
+   "tipo_fuente": "oficial",
+   "formula": "tiempo = distancia / velocidad; velocidad = distancia / tiempo. Tramos = redondeo hacia arriba de máximo(horas/2; km/200); paradas = tramos − 1; tiempo total = tiempo + paradas · duración de cada parada",
+   "verificado_el": "2026-12-16",
+   "modulo": "velocidad_media_viaje",
+   "avisos_obligatorios": [
+    "Referencia orientativa"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "tiempo",
+      "distancia_km": 300,
+      "velocidad_kmh": 100,
+      "minutos_parada": 15
+     },
+     "esperado": 180,
+     "esperado_detalle": {
+      "paradas": 1,
+      "tiempo_total_min": 195,
+      "velocidad_kmh": 100
+     },
+     "origen": "300 km a 100 km/h: 3 h = 180 min. Tramos: máx(3/2; 300/200) = 1,5 → 2 tramos, 1 parada; con paradas de 15 min: 180 + 15 = 195 min, a mano"
+    },
+    {
+     "entrada": {
+      "modo": "tiempo",
+      "distancia_km": 200,
+      "velocidad_kmh": 100,
+      "minutos_parada": 20
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "paradas": 0,
+      "tiempo_total_min": 120
+     },
+     "origen": "Caso límite: 200 km a 100 km/h son exactamente 2 h y 200 km, cabe en un solo tramo: 120 min, 0 paradas, a mano"
+    },
+    {
+     "entrada": {
+      "modo": "tiempo",
+      "distancia_km": 650,
+      "velocidad_kmh": 90,
+      "minutos_parada": 15
+     },
+     "esperado": 433.3333,
+     "esperado_detalle": {
+      "paradas": 3,
+      "tiempo_total_min": 478.3333
+     },
+     "origen": "650 km a 90 km/h: 7,2222 h = 433,33 min. Tramos: máx(3,6111; 3,25) = 3,61 → 4 tramos, 3 paradas; 433,33 + 3·15 = 478,33 min, a mano"
+    },
+    {
+     "entrada": {
+      "modo": "velocidad",
+      "distancia_km": 450,
+      "horas": 5
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "paradas": 2,
+      "tiempo_min": 300,
+      "velocidad_kmh": 90
+     },
+     "origen": "450 km en 5 h: 450/5 = 90 km/h. Tramos: máx(2,5; 2,25) = 2,5 → 3 tramos, 2 paradas, a mano"
+    },
+    {
+     "entrada": {
+      "modo": "velocidad",
+      "distancia_km": 120,
+      "horas": 1,
+      "minutos": 30
+     },
+     "esperado": 80,
+     "esperado_detalle": {
+      "paradas": 0,
+      "tiempo_min": 90
+     },
+     "origen": "120 km en 1 h 30 min: 120/1,5 = 80 km/h. Tramos: máx(0,75; 0,6) → 1 tramo, 0 paradas, a mano"
+    },
+    {
+     "entrada": {
+      "modo": "tiempo",
+      "distancia_km": 1000,
+      "velocidad_kmh": 120,
+      "minutos_parada": 20
+     },
+     "esperado": 500,
+     "esperado_detalle": {
+      "paradas": 4,
+      "tiempo_total_min": 580
+     },
+     "origen": "1.000 km a 120 km/h: 8,3333 h = 500 min. Tramos: máx(4,1667; 5) = 5 (manda el límite de 200 km) → 5 tramos, 4 paradas; 500 + 4·20 = 580 min, a mano"
+    },
+    {
+     "entrada": {
+      "modo": "velocidad",
+      "distancia_km": 600,
+      "horas": 5
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "paradas": 2,
+      "tiempo_min": 300
+     },
+     "origen": "600 km en 5 h: 120 km/h. Tramos: máx(2,5; 3) = 3 (manda el límite de 200 km) → 3 tramos, 2 paradas, a mano"
+    }
    ]
   }
  ]
