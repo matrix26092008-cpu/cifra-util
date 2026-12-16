@@ -1,0 +1,204 @@
+{
+ "formula": {
+  "id": "porcentaje_variacion",
+  "descripcion": "Variación porcentual entre dos valores, qué porcentaje es una parte de un total, y subir o bajar una cantidad un porcentaje (con el despeje de la regla de tres).",
+  "fuente": "Instituto Nacional de Estadística (INE), «Manual básico de estadística», capítulo 6 «Trabajar con porcentajes»: si una variable pasa del valor B al valor A, el cambio porcentual es (A−B)/B × 100, con B la base del porcentaje; la proporción de una parte respecto a un total es parte/total × 100",
+  "url_fuente": "https://www.ine.es/ine/oposiciones/temario_2021/manual_basico_estadistica.pdf",
+  "tipo_fuente": "oficial",
+  "formula": "variación % = (final − inicial)/inicial · 100; proporción % = parte/total · 100; cantidad tras aplicar p % = valor · (1 + p/100); p % de un total = total · p/100",
+  "verificado_el": "2026-12-16",
+  "modulo": "porcentaje_variacion",
+  "avisos_obligatorios": [
+   "base del porcentaje"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "variacion",
+     "valor_inicial": 1282970,
+     "valor_final": 1502531
+    },
+    "esperado": 17.1135,
+    "esperado_detalle": {
+     "diferencia": 219561,
+     "factor": 1.171135
+    },
+    "origen": "Matriculaciones de turismos 1998→1999 del Manual básico de estadística del INE (cap. 6): la fuente da 117,1 → +17,1 %; valor exacto con fracciones: 219561/1282970·100 = 17,1135"
+   },
+   {
+    "entrada": {
+     "modo": "variacion",
+     "valor_inicial": 1502531,
+     "valor_final": 1457494
+    },
+    "esperado": -2.9974,
+    "esperado_detalle": {
+     "diferencia": -45037
+    },
+    "origen": "Matriculaciones 1999→2000 del manual del INE: descenso de 45.037 unidades, −3,0 % en la fuente; exacto con fracciones: −45037/1502531·100 = −2,9974"
+   },
+   {
+    "entrada": {
+     "modo": "variacion",
+     "valor_inicial": 821928,
+     "valor_final": 994102
+    },
+    "esperado": 20.9476,
+    "esperado_detalle": {
+     "diferencia": 172174
+    },
+    "origen": "Matriculaciones de importación 1998→1999 del manual del INE (20,9 % en la fuente); exacto: 172174/821928·100 = 20,9476"
+   },
+   {
+    "entrada": {
+     "modo": "variacion",
+     "valor_inicial": 100,
+     "valor_final": 100
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "diferencia": 0,
+     "factor": 1
+    },
+    "origen": "Caso límite: sin cambio, variación 0 %"
+   },
+   {
+    "entrada": {
+     "modo": "variacion",
+     "valor_inicial": 50,
+     "valor_final": 0
+    },
+    "esperado": -100,
+    "esperado_detalle": {
+     "diferencia": -50
+    },
+    "origen": "Caso límite: el valor final es 0, la variación es −100 % (a mano: (0 − 50)/50)"
+   },
+   {
+    "entrada": {
+     "modo": "proporcion",
+     "parte": 566970,
+     "total": 968363
+    },
+    "esperado": 58.5493,
+    "esperado_detalle": {
+     "diferencia": 401393,
+     "factor": 0.585493
+    },
+    "origen": "Turismos de importación en 1996 sobre el total matriculado (manual del INE, 58,5 %); exacto: 566970/968363·100 = 58,5493"
+   },
+   {
+    "entrada": {
+     "modo": "proporcion",
+     "parte": 0,
+     "total": 80
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "diferencia": 80
+    },
+    "origen": "Caso límite: parte 0, 0 % (a mano)"
+   },
+   {
+    "entrada": {
+     "modo": "proporcion",
+     "parte": 150,
+     "total": 100
+    },
+    "esperado": 150,
+    "esperado_detalle": {
+     "diferencia": -50,
+     "factor": 1.5
+    },
+    "origen": "Caso límite: parte mayor que el total, 150 % (a mano: 150/100)"
+   },
+   {
+    "entrada": {
+     "modo": "aplicar",
+     "valor": 200,
+     "porcentaje": 15
+    },
+    "esperado": 230,
+    "esperado_detalle": {
+     "diferencia": 30,
+     "factor": 1.15
+    },
+    "origen": "A mano: 200 + 15 % de 200 (30) = 230; despeje de la fórmula de variación del INE: 230 → (230−200)/200 = 15 %"
+   },
+   {
+    "entrada": {
+     "modo": "aplicar",
+     "valor": 80,
+     "porcentaje": -25
+    },
+    "esperado": 60,
+    "esperado_detalle": {
+     "diferencia": -20,
+     "factor": 0.75
+    },
+    "origen": "A mano: 80 − 25 % de 80 (20) = 60"
+   },
+   {
+    "entrada": {
+     "modo": "aplicar",
+     "valor": 80,
+     "porcentaje": -100
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "diferencia": -80,
+     "factor": 0
+    },
+    "origen": "Caso límite: bajar un 100 % deja 0 (a mano)"
+   },
+   {
+    "entrada": {
+     "modo": "parte",
+     "total": 350,
+     "porcentaje": 20
+    },
+    "esperado": 70,
+    "esperado_detalle": {
+     "diferencia": 280,
+     "factor": 0.2
+    },
+    "origen": "Regla de tres a mano: si 100 % son 350, el 20 % son 350·20/100 = 70"
+   },
+   {
+    "entrada": {
+     "modo": "parte",
+     "total": 1000,
+     "porcentaje": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "diferencia": 1000
+    },
+    "origen": "Caso límite: el 0 % de cualquier cantidad es 0"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-porcentaje-variacion",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "porcentaje_variacion",
+  "slug": "calculadora-porcentaje-variacion",
+  "titulo_provisional": "Calculadora de porcentaje de variación y de porcentajes",
+  "palabras_clave": [
+   "calculadora porcentaje de variacion",
+   "calcular porcentaje de variacion",
+   "calcular porcentaje de aumento",
+   "calcular porcentaje de descuento",
+   "que porcentaje es una cantidad de otra",
+   "calculadora de porcentajes",
+   "regla de tres porcentajes",
+   "cuanto es el 20 por ciento de una cantidad",
+   "variacion porcentual entre dos numeros"
+  ],
+  "grupo": "porcentaje_variacion",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

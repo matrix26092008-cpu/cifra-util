@@ -292,8 +292,25 @@ def datos_ipc_espana() -> dict:
     return {"datos": {"primero": primero, "ultimo": ultimo, "v": [o["valor"] for o in obs]}, "fuentes": [fuente], "periodo": ultimo}
 
 
+def datos_euribor_bde() -> dict:
+    """Euríbor a 12 meses, media mensual en % (data/euribor_12m_bde.json, Banco de España) que incrusta la calculadora de revisión
+    de hipoteca como DATOS = {primero:"AAAA-MM", ultimo:"AAAA-MM", v:[valores consecutivos]}. Devuelve {datos, fuentes, periodo}."""
+    d = leer_json(RAIZ / "data" / "euribor_12m_bde.json")
+    serie = d["series"][0]
+    obs = serie["observaciones"]
+    primero, ultimo = obs[0]["periodo"], obs[-1]["periodo"]
+    ordinal = lambda p: int(p[:4]) * 12 + int(p[5:]) - 1  # noqa: E731
+    assert [ordinal(o["periodo"]) for o in obs] == list(range(ordinal(primero), ordinal(ultimo) + 1)), "Euríbor con meses salteados"
+    fu = serie["fuente"]
+    fuente = {"id": "bde_euribor_12m", "organismo": fu["organismo"], "operacion": fu["estadistica"],
+              "tabla": f"Serie {fu['serie']}: «{serie['nombre']}», {d['unidad']}", "unidad": d["unidad"],
+              "url": fu["url"], "url_pagina": fu["url_pagina"], "licencia": fu["licencia"], "cita": fu["cita"],
+              "fecha_descarga": fu["fecha_descarga"], "ultima_actualizacion_fuente": ultimo, "sha256": fu["sha256"]}
+    return {"datos": {"primero": primero, "ultimo": ultimo, "v": [o["valor"] for o in obs]}, "fuentes": [fuente], "periodo": ultimo}
+
+
 def conjunto_datos(f: dict) -> str | None:
-    """Qué conjunto de datos incrusta la calculadora: None (ninguno), «vivienda» o «ipc_espana».
+    """Qué conjunto de datos incrusta la calculadora: None (ninguno), «vivienda», «ipc_espana» o «euribor_bde».
     `usa_datos` puede ser true (= vivienda, compatibilidad), un nombre («ipc_espana») o la lista de ficheros de data/."""
     u = f.get("usa_datos")
     if not u:
@@ -307,13 +324,15 @@ def conjunto_datos(f: dict) -> str | None:
             return "vivienda"
         if n == "ipc_espana":
             return "ipc_espana"
+        if n in ("euribor_bde", "euribor_12m_bde"):
+            return "euribor_bde"
     raise ValueError(f"{f.get('id')}: conjunto de datos desconocido en usa_datos: {u!r}")
 
 
 def datos_calculadora(f: dict) -> dict | None:
     """Despacha al cargador de datos que pide la fórmula (None si no usa datos): {datos, fuentes, periodo}."""
     c = conjunto_datos(f)
-    return None if c is None else {"vivienda": datos_vivienda, "ipc_espana": datos_ipc_espana}[c]()
+    return None if c is None else {"vivienda": datos_vivienda, "ipc_espana": datos_ipc_espana, "euribor_bde": datos_euribor_bde}[c]()
 
 
 def periodo_brief(f: dict) -> str:

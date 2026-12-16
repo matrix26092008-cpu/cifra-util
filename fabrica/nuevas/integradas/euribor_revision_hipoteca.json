@@ -1,0 +1,155 @@
+{
+ "formula": {
+  "id": "euribor_revision_hipoteca",
+  "descripcion": "Nueva cuota mensual de una hipoteca a tipo variable al revisarla con el Euríbor a 12 meses (media mensual oficial del Banco de España) más el diferencial del contrato, con el capital pendiente y el plazo que queda.",
+  "fuente": "Banco de España, Portal del Cliente Bancario, «Calcula la nueva cuota de tu hipoteca» (28/06/2022): el tipo se calcula «con el valor del nuevo euríbor más el diferencial contratado» y la cuota con el capital pendiente, ese tipo y el plazo que queda hasta el final. Euríbor a 12 meses (media mensual): Banco de España, Boletín Estadístico, serie D_1NBAF472 (origen EMMI)",
+  "url_fuente": "https://clientebancario.bde.es/pcb/es/blog/calcula-la-nueva-cuota-de-tu-hipoteca.html",
+  "tipo_fuente": "oficial",
+  "formula": "tipo = euríbor + diferencial; i = tipo/100/12; n = meses que quedan; cuota = capital pendiente · i / (1 − (1 + i)^−n) (si i = 0, cuota = capital / n), sistema de amortización francés con cuota constante hasta la siguiente revisión",
+  "verificado_el": "2026-12-16",
+  "modulo": "euribor_revision_hipoteca",
+  "usa_datos": "euribor_bde",
+  "avisos_obligatorios": [
+   "la cifra oficial es la que te comunica tu banco"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "capital_pendiente": 150000,
+     "anios_restantes": 25,
+     "diferencial": 1.0,
+     "mes_referencia": "2026-11"
+    },
+    "esperado": 817.992,
+    "esperado_detalle": {
+     "euribor": 3.314,
+     "tipo": 4.314,
+     "meses": 300,
+     "total_a_pagar": 245397.59
+    },
+    "origen": "Euríbor a 12 meses de 2026-11 = 3.314 % (data/euribor_12m_bde.json, BdE). Tipo = 3.314 + 1.0 = 4.314 %. Caso con el último mes publicado. Cuota hallada por simulación mes a mes (bisección sobre la cuota hasta que el saldo final es 0, 300 meses), no con la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "capital_pendiente": 100000,
+     "anios_restantes": 20,
+     "diferencial": 0.99,
+     "mes_referencia": "2023-10"
+    },
+    "esperado": 668.2701,
+    "esperado_detalle": {
+     "euribor": 4.16,
+     "tipo": 5.15,
+     "meses": 240,
+     "total_a_pagar": 160384.83
+    },
+    "origen": "Euríbor a 12 meses de 2023-10 = 4.16 % (data/euribor_12m_bde.json, BdE). Tipo = 4.16 + 0.99 = 5.15 %. Caso con Euríbor alto. Cuota hallada por simulación mes a mes (bisección sobre la cuota hasta que el saldo final es 0, 240 meses), no con la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "capital_pendiente": 200000,
+     "anios_restantes": 30,
+     "diferencial": 0.5,
+     "mes_referencia": "2021-12"
+    },
+    "esperado": 555.3884,
+    "esperado_detalle": {
+     "euribor": -0.502,
+     "tipo": -0.002,
+     "meses": 360,
+     "total_a_pagar": 199939.84
+    },
+    "origen": "Euríbor a 12 meses de 2021-12 = -0.502 % (data/euribor_12m_bde.json, BdE). Tipo = -0.502 + 0.5 = -0.002 %. Caso límite: tipo resultante ligeramente negativo (−0,002 %). Cuota hallada por simulación mes a mes (bisección sobre la cuota hasta que el saldo final es 0, 360 meses), no con la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "capital_pendiente": 80000,
+     "anios_restantes": 10,
+     "diferencial": 1.5,
+     "mes_referencia": "2016-04"
+    },
+    "esperado": 717.9793,
+    "esperado_detalle": {
+     "euribor": -0.01,
+     "tipo": 1.49,
+     "meses": 120,
+     "total_a_pagar": 86157.52
+    },
+    "origen": "Euríbor a 12 meses de 2016-04 = -0.01 % (data/euribor_12m_bde.json, BdE). Tipo = -0.01 + 1.5 = 1.49 %. Caso con Euríbor negativo y tipo positivo. Cuota hallada por simulación mes a mes (bisección sobre la cuota hasta que el saldo final es 0, 120 meses), no con la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "capital_pendiente": 120000,
+     "anios_restantes": 10,
+     "diferencial": 0.502,
+     "mes_referencia": "2021-12"
+    },
+    "esperado": 1000.0,
+    "esperado_detalle": {
+     "euribor": -0.502,
+     "tipo": 0.0,
+     "meses": 120,
+     "total_a_pagar": 120000.0
+    },
+    "origen": "Euríbor a 12 meses de 2021-12 = -0.502 % (data/euribor_12m_bde.json, BdE). Tipo = -0.502 + 0.502 = 0.0 %. Caso límite: tipo exactamente 0, la cuota es capital/meses = 120000/120 = 1000. Cuota hallada por simulación mes a mes (bisección sobre la cuota hasta que el saldo final es 0, 120 meses), no con la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "capital_pendiente": 90000,
+     "anios_restantes": 15,
+     "diferencial": 0.8,
+     "mes_referencia": "2025-06",
+     "cuota_actual": 600
+    },
+    "esperado": 616.3855,
+    "esperado_detalle": {
+     "euribor": 2.081,
+     "tipo": 2.881,
+     "meses": 180,
+     "total_a_pagar": 110949.39,
+     "diferencia_mensual": 16.3855
+    },
+    "origen": "Euríbor a 12 meses de 2025-06 = 2.081 % (data/euribor_12m_bde.json, BdE). Tipo = 2.081 + 0.8 = 2.881 %. Con cuota actual de 600 €: diferencia = nueva cuota − 600. Cuota hallada por simulación mes a mes (bisección sobre la cuota hasta que el saldo final es 0, 180 meses), no con la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "capital_pendiente": 5000,
+     "anios_restantes": 0.08333333333333333,
+     "diferencial": 0.0,
+     "mes_referencia": "2026-11"
+    },
+    "esperado": 5013.8083,
+    "esperado_detalle": {
+     "euribor": 3.314,
+     "tipo": 3.314,
+     "meses": 1,
+     "total_a_pagar": 5013.81
+    },
+    "origen": "Euríbor a 12 meses de 2026-11 = 3.314 % (data/euribor_12m_bde.json, BdE). Tipo = 3.314 + 0.0 = 3.314 %. Caso límite: queda 1 cuota, que es 5000 · (1 + 3,314/1200) a mano. Cuota hallada por simulación mes a mes (bisección sobre la cuota hasta que el saldo final es 0, 1 meses), no con la fórmula cerrada"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-euribor-revision-hipoteca",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "euribor_revision_hipoteca",
+  "slug": "calculadora-euribor-revision-hipoteca",
+  "titulo_provisional": "Calculadora de la nueva cuota de tu hipoteca al revisar con el Euríbor",
+  "palabras_clave": [
+   "calculadora revision hipoteca euribor",
+   "calcular nueva cuota hipoteca",
+   "revision hipoteca variable",
+   "cuanto subira mi hipoteca",
+   "calculadora euribor hipoteca",
+   "cuota hipoteca euribor mas diferencial",
+   "simulador revision hipoteca",
+   "euribor a 12 meses hipoteca",
+   "como calcular la revision de la hipoteca"
+  ],
+  "grupo": "euribor_revision_hipoteca",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

@@ -1,0 +1,46 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <fieldset class="cx-modo"><legend>{{T_modo}}</legend>
+          <div class="cx-seg"><label><input type="radio" name="modo" value="variacion" checked><span>{{T_modo_variacion}}</span></label><label><input type="radio" name="modo" value="proporcion"><span>{{T_modo_proporcion}}</span></label><label><input type="radio" name="modo" value="aplicar"><span>{{T_modo_aplicar}}</span></label><label><input type="radio" name="modo" value="parte"><span>{{T_modo_parte}}</span></label></div>
+        </fieldset>
+        <div class="cx-campo" data-modos="variacion"><label for="c-valor_inicial">{{T_valor_inicial}}</label>
+          <div class="cx-entrada"><input id="c-valor_inicial" type="number" inputmode="decimal"></div>
+          <p class="cx-ayuda">{{T_ayuda_inicial}}</p></div>
+        <div class="cx-campo" data-modos="variacion"><label for="c-valor_final">{{T_valor_final}}</label>
+          <div class="cx-entrada"><input id="c-valor_final" type="number" inputmode="decimal"></div></div>
+        <div class="cx-campo cx-oculto" data-modos="proporcion"><label for="c-parte">{{T_parte}}</label>
+          <div class="cx-entrada"><input id="c-parte" type="number" inputmode="decimal"></div></div>
+        <div class="cx-campo cx-oculto" data-modos="proporcion parte"><label for="c-total">{{T_total}}</label>
+          <div class="cx-entrada"><input id="c-total" type="number" inputmode="decimal"></div></div>
+        <div class="cx-campo cx-oculto" data-modos="aplicar"><label for="c-valor">{{T_valor}}</label>
+          <div class="cx-entrada"><input id="c-valor" type="number" inputmode="decimal"></div></div>
+        <div class="cx-campo cx-oculto" data-modos="aplicar parte"><label for="c-porcentaje">{{T_porcentaje}}</label>
+          <div class="cx-entrada"><input id="c-porcentaje" type="number" inputmode="decimal"><span class="cx-uni">%</span></div>
+          <input class="cx-rango" id="s-porcentaje" type="range" aria-label="{{T_porcentaje}}">
+          <p class="cx-ayuda" id="a-porcentaje">{{T_ayuda_porcentaje}}</p></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res" id="e-principal">—</p>
+        <div class="cx-cifra num" id="r-principal">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span id="e-dif">—</span><b id="r-dif">—</b></li>
+          <li><span id="e-factor">—</span><b id="r-factor">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-barras"></div>
+        </div>
+        <p class="cx-ayuda">{{T_formula_ine}}</p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

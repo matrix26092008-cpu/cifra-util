@@ -28,7 +28,7 @@ DOMINIOS_INTL = {
     "ec.europa.eu", "eurostat.ec.europa.eu", "api.rest.eurostat.ec.europa.eu",
     "www.destatis.de", "www-genesis.destatis.de",
     "www.istat.it", "esploradati.istat.it", "www.bancaditalia.it",
-    "www.bls.gov", "api.bls.gov", "www.fhfa.gov", "www.federalreserve.gov",
+    "www.bde.es", "www.bls.gov", "api.bls.gov", "www.fhfa.gov", "www.federalreserve.gov",
 }
 
 

@@ -1,0 +1,56 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora de revisión de hipoteca con el Euríbor",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Estimación orientativa: la cifra oficial es la que te comunica tu banco.",
+  "aviso_texto": "Usa el Euríbor a 12 meses (media mensual) que difunde el Banco de España, el mes que tú elijas, más el diferencial que pongas. En tu escritura figuran el índice, el mes de referencia, el diferencial, la fecha de revisión y si hay redondeo o límites al tipo, y esta calculadora no los aplica. Tu entidad debe informarte de la nueva cuota antes de cobrártela.",
+  "nota_metodo": "Nuevo tipo = Euríbor a 12 meses + diferencial. La nueva cuota se calcula con el capital pendiente, ese tipo y los meses que quedan, por el sistema de amortización francés (cuota constante hasta la siguiente revisión), como en los simuladores del Portal del Cliente Bancario del Banco de España. El Euríbor es la media mensual publicada en el Boletín Estadístico del Banco de España (origen: EMMI). Tu caso concreto puede variar.",
+  "formula_html": "Tipo = Euríbor + diferencial. Cuota = C · i / (1 − (1 + i)<sup>−n</sup>), con C el capital pendiente, i = tipo / 100 / 12 y n los meses que quedan (si i = 0, cuota = C / n)."
+ },
+ "t": {
+  "titulo": "Calcula la nueva cuota al revisar tu hipoteca",
+  "ejemplo": "Valores de ejemplo: cámbialos por los de tu hipoteca.",
+  "capital": "Capital pendiente",
+  "ayuda_capital": "Lo que te queda por pagar de la hipoteca, sin intereses. Lo encuentras en tu cuadro de amortización.",
+  "anios": "Plazo que te queda",
+  "uni_anios": "años",
+  "diferencial": "Diferencial de tu contrato",
+  "ayuda_diferencial": "Los puntos que se suman al Euríbor según tu escritura. Si tu diferencial es negativo o tiene bonificaciones, ponlo ya descontado.",
+  "mes_ref": "Mes del Euríbor de referencia",
+  "meses": "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre",
+  "rango": "Hay datos desde {a} hasta {b} (último mes publicado por el Banco de España). En tu escritura figura qué mes se usa en cada revisión.",
+  "cuota_actual": "Cuota actual (opcional)",
+  "ayuda_cuota_actual": "Si la pones, verás cuánto cambia al revisar.",
+  "res_cuota": "Nueva cuota mensual estimada",
+  "por_mes": "/mes",
+  "nota_cifra": "Con un tipo del {t} % (Euríbor de {m} + diferencial)",
+  "res_euribor": "Euríbor a 12 meses del mes elegido",
+  "res_tipo": "Tipo de interés resultante",
+  "res_meses": "Cuotas que quedan",
+  "res_intereses": "Intereses que quedan por pagar",
+  "res_dif": "Cambio respecto a tu cuota actual",
+  "res_menos": "Cuota si el Euríbor fuera 1 punto menor",
+  "res_mas": "Cuota si el Euríbor fuera 1 punto mayor",
+  "graf_titulo": "El Euríbor a 12 meses, mes a mes",
+  "leg_euribor": "Euríbor a 12 meses (%)",
+  "aria_graf": "Evolución mensual del Euríbor a 12 meses con el mes elegido marcado",
+  "leer": "{m}: {v}",
+  "fuente_datos": "Euríbor a 12 meses, media mensual: Banco de España, Boletín Estadístico (datos de EMMI).",
+  "voz": "Nueva cuota estimada de {c} al mes con un tipo del {t} por ciento."
+ },
+ "err": {
+  "capital_pendiente": "Escribe un capital pendiente mayor que 0.",
+  "anios_restantes": "El plazo que queda debe estar entre 1 mes (0,09 años) y 50 años.",
+  "diferencial": "El diferencial debe estar entre −5 y 15 puntos.",
+  "mes_referencia": "El mes debe estar dentro del periodo con datos.",
+  "cuota_actual": "La cuota actual debe ser un número igual o mayor que 0, o dejarse vacía."
+ },
+ "cfg": {
+  "campos": {
+   "capital_pendiente": {"min": 1, "max": 100000000, "rmin": 10000, "rmax": 500000, "paso_rango": 1000, "valor": 150000},
+   "anios_restantes": {"min": 0.0834, "max": 50, "rmin": 1, "rmax": 40, "paso_rango": 1, "valor": 25},
+   "diferencial": {"min": -5, "max": 15, "rmin": 0, "rmax": 3, "paso_rango": 0.05, "valor": 1},
+   "cuota_actual": {"min": 0, "max": 10000000}
+  }
+ }
+}
