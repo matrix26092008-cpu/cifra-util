@@ -3,8 +3,8 @@ tema: viv-fr-92060
 titulo: Le Plessis-Robinson : sous la médiane des Hauts-de-Seine
 descripcion: Le Plessis-Robinson (92), DVF 2025 : appartement 5 711 €/m² (-11,0 %), maison 6 286 €/m² (-13,2 %). Rangs 17e et 25e.
 entradilla: Les deux médianes du Plessis-Robinson sont sous celles du département, avec un écart de prix de 10,1 % entre la maison et l'appartement.
-periodo_datos: 2025
-redactado_por: IA (Claude Sonnet 5.5)
+periodo datos: 2025
+redactado por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 

@@ -1,0 +1,205 @@
+{
+ "calculadora": {
+  "id": "precio_por_unidad",
+  "descripcion": "Precio por kilo, litro o unidad de hasta tres ofertas para saber cuál sale más barata, con conversión entre g, kg, ml, cl, l y unidades.",
+  "fuente": "Real Decreto 3423/2000, de 15 de diciembre, por el que se regula la indicación de los precios de los productos ofrecidos a los consumidores y usuarios (BOE-A-2000-24118), arts. 2.b y 3",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2000-24118",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Real Decreto 3423/2000, de 15 de diciembre (BOE-A-2000-24118). Art. 2.b: «Precio por unidad de medida»: el precio final, incluidos el IVA y todos los demás impuestos, por un kilogramo, un litro, un metro, un metro cuadrado o un metro cúbico del producto o una unidad de producto. Art. 3.2: se indicará el precio por unidad de medida en los productos con indicación de cantidad y en los vendidos por unidades. Texto consolidado abierto el 16/12/2026 en https://www.boe.es/eli/es/rd/2000/12/15/3423/con. La calculadora no cubre metros ni m² y no aplica las unidades de referencia del anexo II."
+  ],
+  "formula": "precio por unidad de medida = precio final (con IVA) / cantidad expresada en kg, l o unidades; 1 kg = 1000 g; 1 l = 100 cl = 1000 ml",
+  "verificado_el": "2026-12-16",
+  "modulo": "precio_por_unidad",
+  "avisos_obligatorios": [
+   "Compara solo productos equivalentes"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "precio_a": 2.49,
+     "cantidad_a": 750,
+     "unidad_a": "g",
+     "precio_b": 4.2,
+     "cantidad_b": 1.5,
+     "unidad_b": "kg"
+    },
+    "esperado": 2.8,
+    "esperado_detalle": {
+     "unidad_base": "kg",
+     "ppu_a": 3.32,
+     "ppu_b": 2.8,
+     "mejor": "b",
+     "empate": false,
+     "mejor_ppu": 2.8,
+     "ahorro_pct": 15.6627
+    },
+    "origen": "A: 2,49 € / 0,750 kg = 3,32 €/kg; B: 4,20 / 1,5 = 2,80 €/kg. Aritmética a mano (art. 2.b RD 3423/2000)"
+   },
+   {
+    "entrada": {
+     "precio_a": 1.35,
+     "cantidad_a": 1,
+     "unidad_a": "l",
+     "precio_b": 0.69,
+     "cantidad_b": 500,
+     "unidad_b": "ml",
+     "precio_c": 2.1,
+     "cantidad_c": 150,
+     "unidad_c": "cl"
+    },
+    "esperado": 1.35,
+    "esperado_detalle": {
+     "unidad_base": "l",
+     "ppu_a": 1.35,
+     "ppu_b": 1.38,
+     "mejor": "a",
+     "empate": false,
+     "mejor_ppu": 1.35,
+     "ahorro_pct": 3.5714,
+     "ppu_c": 1.4
+    },
+    "origen": "A: 1,35 €/l; B: 0,69 / 0,5 l = 1,38 €/l; C: 2,10 / 1,5 l = 1,40 €/l. A mano"
+   },
+   {
+    "entrada": {
+     "precio_a": 3.6,
+     "cantidad_a": 12,
+     "unidad_a": "ud",
+     "precio_b": 1.5,
+     "cantidad_b": 6,
+     "unidad_b": "ud"
+    },
+    "esperado": 0.25,
+    "esperado_detalle": {
+     "unidad_base": "ud",
+     "ppu_a": 0.3,
+     "ppu_b": 0.25,
+     "mejor": "b",
+     "empate": false,
+     "mejor_ppu": 0.25,
+     "ahorro_pct": 16.6667
+    },
+    "origen": "A: 3,60/12 = 0,30 €/ud; B: 1,50/6 = 0,25 €/ud. A mano"
+   },
+   {
+    "entrada": {
+     "precio_a": 2,
+     "cantidad_a": 1,
+     "unidad_a": "kg",
+     "precio_b": 1,
+     "cantidad_b": 500,
+     "unidad_b": "g"
+    },
+    "esperado": 2.0,
+    "esperado_detalle": {
+     "unidad_base": "kg",
+     "ppu_a": 2.0,
+     "ppu_b": 2.0,
+     "mejor": "a",
+     "empate": true,
+     "mejor_ppu": 2.0,
+     "ahorro_pct": 0.0
+    },
+    "origen": "Empate: A 2 €/kg; B 1 €/0,5 kg = 2 €/kg. A mano"
+   },
+   {
+    "entrada": {
+     "precio_a": 5,
+     "cantidad_a": 250,
+     "unidad_a": "g",
+     "precio_b": 9,
+     "cantidad_b": 500,
+     "unidad_b": "g",
+     "precio_c": 16,
+     "cantidad_c": 1,
+     "unidad_c": "kg"
+    },
+    "esperado": 16.0,
+    "esperado_detalle": {
+     "unidad_base": "kg",
+     "ppu_a": 20.0,
+     "ppu_b": 18.0,
+     "mejor": "c",
+     "empate": false,
+     "mejor_ppu": 16.0,
+     "ahorro_pct": 20.0,
+     "ppu_c": 16.0
+    },
+    "origen": "A: 5/0,25 = 20; B: 9/0,5 = 18; C: 16/1 = 16 €/kg. A mano"
+   },
+   {
+    "entrada": {
+     "precio_a": 0.01,
+     "cantidad_a": 10,
+     "unidad_a": "g",
+     "precio_b": 0.5,
+     "cantidad_b": 1,
+     "unidad_b": "kg"
+    },
+    "esperado": 0.5,
+    "esperado_detalle": {
+     "unidad_base": "kg",
+     "ppu_a": 1.0,
+     "ppu_b": 0.5,
+     "mejor": "b",
+     "empate": false,
+     "mejor_ppu": 0.5,
+     "ahorro_pct": 50.0
+    },
+    "origen": "Límite: A 0,01 €/0,010 kg = 1,00 €/kg; B 0,50 €/kg. A mano"
+   }
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  0.01,
+  0.25,
+  0.3,
+  0.5,
+  0.69,
+  1.0,
+  1.35,
+  1.38,
+  1.4,
+  1.5,
+  2.0,
+  2.1,
+  2.49,
+  2.8,
+  2.8000000000000003,
+  3.0,
+  3.32,
+  3.5714,
+  3.5714285714285587,
+  3.6,
+  4.2,
+  5.0,
+  6.0,
+  9.0,
+  10.0,
+  12.0,
+  15.0,
+  15.662650602409625,
+  15.6627,
+  16.0,
+  16.666666666666664,
+  16.6667,
+  18.0,
+  20.0,
+  50.0,
+  100.0,
+  150.0,
+  250.0,
+  500.0,
+  750.0,
+  1000.0,
+  2000.0,
+  2026.0,
+  3423.0,
+  24118.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-16"
+}

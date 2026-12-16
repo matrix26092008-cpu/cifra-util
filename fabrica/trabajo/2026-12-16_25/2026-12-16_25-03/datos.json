@@ -1,0 +1,236 @@
+{
+ "calculadora": {
+  "id": "conversor_unidades",
+  "descripcion": "Convierte longitud, masa, volumen y temperatura entre unidades del SI y usuales (pulgada, pie, milla, libra, onza, galón de EE. UU., grados Celsius, kelvin y Fahrenheit) con factores exactos.",
+  "fuente": "Oficina Internacional de Pesas y Medidas (BIPM), «El Sistema Internacional de Unidades (SI)», 9.ª edición: metro, kilogramo y kelvin definidos por constantes exactas y t/°C = T/K − 273,15; equivalencias exactas de las unidades usuales según NIST Handbook 44, apéndice C, y NIST SP 811, apéndices B.8 y B.9",
+  "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "BIPM, The International System of Units (SI), 9th edition (2019), https://doi.org/10.59161/AUEZ1291: c = 299 792 458 m/s, h = 6,626 070 15·10⁻³⁴ J s, k = 1,380 649·10⁻²³ J/K, t/°C = T/K − 273,15 (comprobado en el PDF el 16/12/2026)",
+   "NIST Handbook 44 (2023), apéndice C, https://www.nist.gov/system/files/documents/2023/01/30/appc-23-HB44.pdf: 1 gal = 231 in³ = 3,785 411 784 L; 1 lb = 0,453 592 37 kg; 1 in = 0,0254 m (comprobado el 16/12/2026)",
+   "NIST SP 811, apéndices B.8 y B.9: 1 mi = 1609,344 m (exacto), 1 yd = 0,9144 m, 1 ft = 0,3048 m, t/°C = (t/°F − 32)/1,8 (comprobado el 16/12/2026)"
+  ],
+  "formula": "Longitud: 1 in = 0,0254 m, 1 ft = 0,3048 m, 1 yd = 0,9144 m, 1 mi = 1609,344 m. Masa: 1 lb = 0,453 592 37 kg, 1 oz = 1/16 lb. Volumen: 1 gal EE. UU. = 3,785 411 784 L, 1 qt = 1/4 gal, 1 fl oz = 1/128 gal. Temperatura: T/K = t/°C + 273,15; t/°F = 1,8·t/°C + 32. Valor en destino = valor · factor(origen) / factor(destino)",
+  "verificado_el": "2026-12-16",
+  "modulo": "conversor_unidades",
+  "avisos_obligatorios": [
+   "factores exactos"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "magnitud": "longitud",
+     "valor": 1,
+     "de": "km",
+     "a": "in"
+    },
+    "esperado": 39370.07874015748,
+    "origen": "1 km = 1000 m y 1 in = 0,0254 m exactos: 1000/0,0254 = 39 370,07874… (aritmética decimal a mano)"
+   },
+   {
+    "entrada": {
+     "magnitud": "longitud",
+     "valor": 26.2,
+     "de": "mi",
+     "a": "m"
+    },
+    "esperado": 42164.8128,
+    "origen": "26,2 · 1609,344 = 42 164,8128 (milla exacta, NIST SP 811 B.8)"
+   },
+   {
+    "entrada": {
+     "magnitud": "masa",
+     "valor": 100,
+     "de": "kg",
+     "a": "lb"
+    },
+    "esperado": 220.46226218487757,
+    "origen": "100 / 0,453 592 37 = 220,462 262 18… (libra exacta, NIST HB 44)"
+   },
+   {
+    "entrada": {
+     "magnitud": "volumen",
+     "valor": 2.5,
+     "de": "gal",
+     "a": "L"
+    },
+    "esperado": 9.46352946,
+    "origen": "2,5 · 3,785 411 784 = 9,463 529 46 (galón EE. UU. = 231 in³, NIST HB 44)"
+   },
+   {
+    "entrada": {
+     "magnitud": "volumen",
+     "valor": 10,
+     "de": "L",
+     "a": "floz"
+    },
+    "esperado": 338.14022701843,
+    "origen": "1 fl oz = 3,785 411 784/128 L = 0,029 573 529 562 5 L; 10/0,029 573 529 562 5 = 338,140 227…"
+   },
+   {
+    "entrada": {
+     "magnitud": "masa",
+     "valor": 1,
+     "de": "lb",
+     "a": "oz"
+    },
+    "esperado": 16,
+    "origen": "1 lb = 16 oz (onza avoirdupois, NIST SP 811)"
+   },
+   {
+    "entrada": {
+     "magnitud": "longitud",
+     "valor": 72,
+     "de": "in",
+     "a": "ft"
+    },
+    "esperado": 6,
+    "origen": "72 · 0,0254 / 0,3048 = 6 (12 in = 1 ft exacto)"
+   },
+   {
+    "entrada": {
+     "magnitud": "temperatura",
+     "valor": 100,
+     "de": "C",
+     "a": "F"
+    },
+    "esperado": 212,
+    "origen": "1,8 · 100 + 32 = 212 (punto de ebullición del agua a 1 atm en la escala Fahrenheit)"
+   },
+   {
+    "entrada": {
+     "magnitud": "temperatura",
+     "valor": 0,
+     "de": "K",
+     "a": "C"
+    },
+    "esperado": -273.15,
+    "origen": "Caso límite, BIPM: t/°C = T/K − 273,15 con T = 0 K (cero absoluto)"
+   },
+   {
+    "entrada": {
+     "magnitud": "temperatura",
+     "valor": -40,
+     "de": "C",
+     "a": "F"
+    },
+    "esperado": -40,
+    "origen": "Caso límite: −40 es el punto en que ambas escalas coinciden: 1,8·(−40) + 32 = −40"
+   },
+   {
+    "entrada": {
+     "magnitud": "temperatura",
+     "valor": 98.6,
+     "de": "F",
+     "a": "C"
+    },
+    "esperado": 37,
+    "origen": "(98,6 − 32)/1,8 = 37 (NIST SP 811 B.9)"
+   },
+   {
+    "entrada": {
+     "magnitud": "longitud",
+     "valor": 0,
+     "de": "m",
+     "a": "ft"
+    },
+    "esperado": 0,
+    "origen": "Caso límite: 0 m = 0 ft"
+   }
+  ]
+ },
+ "cifras_citables": [
+  -459.67,
+  -273.15,
+  -40.0,
+  0.0,
+  0.00045359237,
+  0.0011363636363636363,
+  0.0018288,
+  0.00946352946,
+  0.01,
+  0.0254,
+  0.1,
+  0.3048,
+  0.453,
+  0.45359237,
+  0.621371192237334,
+  0.9144,
+  1.0,
+  1.38,
+  1.8,
+  1.8288,
+  2.0,
+  2.5,
+  2.6417205235814842,
+  3.785,
+  4.0,
+  6.0,
+  6.626,
+  9.0,
+  9.46352946,
+  10.0,
+  10.566882094325937,
+  12.0,
+  15.0,
+  16.0,
+  23.0,
+  26.2,
+  30.0,
+  32.0,
+  37.0,
+  40.0,
+  42.1648128,
+  44.0,
+  70.0,
+  72.0,
+  98.6,
+  100.0,
+  128.0,
+  182.88,
+  212.0,
+  220.46226218487757,
+  231.0,
+  233.15,
+  273.15,
+  299.0,
+  310.15,
+  320.0,
+  338.14022701843,
+  373.15,
+  411.0,
+  453.59237,
+  458.0,
+  459.67,
+  592.0,
+  649.0,
+  784.0,
+  792.0,
+  811.0,
+  1000.0,
+  1093.6132983377079,
+  1609.344,
+  1828.8,
+  2019.0,
+  2023.0,
+  2026.0,
+  3280.839895013123,
+  3527.396194958041,
+  9463.52946,
+  10000.0,
+  39370.07874015748,
+  42164.8128,
+  46112.0,
+  100000.0,
+  138336.0,
+  453592.37,
+  1000000.0,
+  1660032.0,
+  4216481.28,
+  42164812.8,
+  100000000.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-16"
+}

@@ -1,0 +1,176 @@
+{
+ "calculadora": {
+  "id": "regla_72",
+  "descripcion": "Años que tarda un capital en duplicarse según la regla del 72 (72 dividido entre el tipo anual), comparados con el cálculo exacto ln 2 / ln(1 + r) del interés compuesto.",
+  "fuente": "Investor.gov (Comisión del Mercado de Valores de EE. UU., SEC): «What is compound interest?», apartado Rule of 72",
+  "url_fuente": "https://www.investor.gov/additional-resources/information/youth/teachers-classroom-resources/what-compound-interest",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Investor.gov (SEC). What is compound interest? Apartado Rule of 72: «Simply divide the number 72 by your investment's expected rate of return (interest rate)»; con un 9 %, «your investment will double in value about every 8 years (72 divided by 9 equals 8)». https://www.investor.gov/additional-resources/information/youth/teachers-classroom-resources/what-compound-interest (página abierta y leída el 16/12/2026; la fuente es en inglés, la fórmula exacta es matemática elemental)"
+  ],
+  "formula": "Años (regla del 72) = 72 / r, con r el tipo anual en %; años exactos = ln 2 / ln(1 + r/100) (de exigir (1 + r/100)^n = 2)",
+  "verificado_el": "2026-12-16",
+  "modulo": "regla_72",
+  "avisos_obligatorios": [
+   "La rentabilidad no está garantizada"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "tasa": 9.0
+    },
+    "esperado": 8.0,
+    "esperado_detalle": {
+     "aproximado": 8.0,
+     "exacto": 8.0432,
+     "diferencia": -0.0432
+    },
+    "origen": "Ejemplo de Investor.gov (SEC): con un 9 % la inversión se duplica «about every 8 years (72 divided by 9 equals 8)». Exacto = ln 2 / ln(1+r/100) = 8.0432 calculado con Decimal.ln (40 dígitos)"
+   },
+   {
+    "entrada": {
+     "tasa": 6.0
+    },
+    "esperado": 12.0,
+    "esperado_detalle": {
+     "aproximado": 12.0,
+     "exacto": 11.8957,
+     "diferencia": 0.1043
+    },
+    "origen": "72/6 = 12 a mano; exacto con Decimal.ln: ln2/ln1,06. Exacto = ln 2 / ln(1+r/100) = 11.8957 calculado con Decimal.ln (40 dígitos)"
+   },
+   {
+    "entrada": {
+     "tasa": 2.0
+    },
+    "esperado": 36.0,
+    "esperado_detalle": {
+     "aproximado": 36.0,
+     "exacto": 35.0028,
+     "diferencia": 0.9972
+    },
+    "origen": "72/2 = 36 a mano; exacto con Decimal.ln. Exacto = ln 2 / ln(1+r/100) = 35.0028 calculado con Decimal.ln (40 dígitos)"
+   },
+   {
+    "entrada": {
+     "tasa": 1.0
+    },
+    "esperado": 72.0,
+    "esperado_detalle": {
+     "aproximado": 72.0,
+     "exacto": 69.6607,
+     "diferencia": 2.3393
+    },
+    "origen": "72/1 = 72 a mano (tipo bajo: la regla se aleja del exacto). Exacto = ln 2 / ln(1+r/100) = 69.6607 calculado con Decimal.ln (40 dígitos)"
+   },
+   {
+    "entrada": {
+     "tasa": 72.0
+    },
+    "esperado": 1.0,
+    "esperado_detalle": {
+     "aproximado": 1.0,
+     "exacto": 1.2781,
+     "diferencia": -0.2781
+    },
+    "origen": "72/72 = 1 a mano (tipo alto). Exacto = ln 2 / ln(1+r/100) = 1.2781 calculado con Decimal.ln (40 dígitos)"
+   },
+   {
+    "entrada": {
+     "tasa": 100.0
+    },
+    "esperado": 0.72,
+    "esperado_detalle": {
+     "aproximado": 0.72,
+     "exacto": 1.0,
+     "diferencia": -0.28
+    },
+    "origen": "72/100 = 0,72 a mano; con 100 % el capital se duplica exactamente en 1 año (1+1=2). Exacto = ln 2 / ln(1+r/100) = 1.0 calculado con Decimal.ln (40 dígitos)"
+   },
+   {
+    "entrada": {
+     "tasa": 0.5
+    },
+    "esperado": 144.0,
+    "esperado_detalle": {
+     "aproximado": 144.0,
+     "exacto": 138.9757,
+     "diferencia": 5.0243
+    },
+    "origen": "72/0,5 = 144 a mano (límite bajo). Exacto = ln 2 / ln(1+r/100) = 138.9757 calculado con Decimal.ln (40 dígitos)"
+   }
+  ]
+ },
+ "cifras_citables": [
+  -0.28,
+  -0.27810461800456476,
+  -0.2781,
+  -0.04323172693205457,
+  -0.0432,
+  0.0432,
+  0.04323172693205457,
+  0.1043,
+  0.10433895405811455,
+  0.2781,
+  0.27810461800456476,
+  0.28,
+  0.5,
+  0.72,
+  0.9972,
+  0.9972112188534723,
+  1.0,
+  1.2781,
+  1.2781046180045648,
+  2.0,
+  2.339283106425114,
+  2.3393,
+  3.0,
+  3.6,
+  3.8017840169239303,
+  4.0,
+  4.8,
+  4.959484454640389,
+  5.0,
+  5.024278389306232,
+  5.0243,
+  6.0,
+  6.116255374199705,
+  7.0,
+  7.2,
+  7.2725408973417185,
+  8.0,
+  8.0432,
+  8.043231726932055,
+  9.0,
+  9.006468342000595,
+  10.0,
+  10.244768351058719,
+  10.285714285714286,
+  11.895661045941885,
+  11.8957,
+  12.0,
+  14.206699082890472,
+  14.4,
+  15.0,
+  16.0,
+  17.672987685129712,
+  18.0,
+  20.0,
+  23.449772250437757,
+  24.0,
+  35.00278878114653,
+  35.0028,
+  36.0,
+  69.6607,
+  69.66071689357489,
+  72.0,
+  100.0,
+  138.9757,
+  138.97572161069377,
+  144.0,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-16"
+}

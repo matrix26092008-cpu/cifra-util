@@ -3,8 +3,8 @@ tema: viv-fr-18033
 titulo: Bourges et le Cher : une maison à 47,9 % au-dessus de la médiane
 descripcion: Bourges, DVF 2025 : appartement à 1 613 €/m² (10,4 % au-dessus du Cher), maison à 1 735 €/m² (47,9 % au-dessus). Rangs et voisines.
 entradilla: Bourges domine le Cher pour l'appartement, et sa maison dépasse de près de la moitié la médiane départementale.
-periodo_datos: 2025
-redactado_por: IA (Claude Sonnet 5.5)
+periodo datos: 2025
+redactado por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 

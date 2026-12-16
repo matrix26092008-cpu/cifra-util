@@ -3,8 +3,8 @@ tema: viv-fr-38053
 titulo: Bourgoin-Jallieu : pile sur la médiane de l'Isère
 descripcion: Bourgoin-Jallieu (38), DVF 2025 : appartement 2 506 €/m² (-0,8 % vs Isère), maison 2 796 €/m² (+1,4 %). Rangs 31e et 46e.
 entradilla: Les deux médianes de Bourgoin-Jallieu sont toutes deux proches de celles de l'Isère.
-periodo_datos: 2025
-redactado_por: IA (Claude Sonnet 5.5)
+periodo datos: 2025
+redactado por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 

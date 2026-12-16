@@ -3,8 +3,8 @@ tema: viv-fr-73054
 titulo: Bourg-Saint-Maurice : 5 443 €/m² en appartement, 12e de Savoie
 descripcion: Bourg-Saint-Maurice : appartement à 5 443 €/m², 12e sur 52 en Savoie et 136e de France (43,0 % au-dessus du département). DVF 2025.
 entradilla: L'appartement de Bourg-Saint-Maurice se vend 43,0 % au-dessus de la médiane de Savoie ; les ventes de maisons sont trop peu nombreuses pour une médiane.
-periodo_datos: 2025
-redactado_por: IA (Claude Sonnet 5.5)
+periodo datos: 2025
+redactado por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 

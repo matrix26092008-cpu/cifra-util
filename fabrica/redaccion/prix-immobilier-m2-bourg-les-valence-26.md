@@ -3,8 +3,8 @@ tema: viv-fr-26058
 titulo: Bourg-lès-Valence : appartement pile sur la médiane de la Drôme
 descripcion: Bourg-lès-Valence 2025 : appartement 1 900 €/m² (0,1 % sous la Drôme), maison 2 553 €/m² (4,8 % au-dessus). Médianes DVF.
 entradilla: L'appartement de Bourg-lès-Valence ne s'écarte presque pas de la médiane de la Drôme ; la maison la dépasse un peu et coûte plus d'un tiers de plus.
-periodo_datos: 2025
-redactado_por: IA (Claude Sonnet 5.5)
+periodo datos: 2025
+redactado por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
