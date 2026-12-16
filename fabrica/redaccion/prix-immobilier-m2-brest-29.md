@@ -8,18 +8,16 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-Brest : 2 409 €/m² de médiane pour les maisons vendus en 2025 (595 transactions). Pour comparaison, la médiane du département (Finistère) est de 2 153 €/m², soit un écart de 11,9 % au-dessus.
+### Brest, tout près de la médiane du Finistère
 
-### Sa place dans le département (Finistère)
+Pour l'appartement, Brest s'établit à 2 154 €/m² en 2025, un montant légèrement inférieur (4,5 % de moins) à la médiane du Finistère, 2 255 €/m². Avec 1 917 ventes, c'est un marché dense, classé au 14e rang sur 20 communes. Crozon (2 159 €/m²) et Quimperlé (2 150 €/m²) l'encadrent à quelques euros près. Les extrêmes du département : Bénodet à 4 053 €/m², Landivisiau à 1 388 €/m². Rang national : 1 313e sur 1 776.
 
-Parmi 100 communes du département, Brest se classe 30e ; sur 4 366 communes françaises, 2 080e. Le classement la place entre Plouguerneau (2 417 €/m²) et Plougasnou (2 409 €/m²). Les bornes du département pour les maisons : Le Conquet en haut (3 371 €/m²), Plonévez-du-Faou en bas (1 158 €/m²).
+### La maison prend l'avantage
 
-### Appartements : le second visage de Brest
+C'est du côté des maisons que Brest passe devant le département : 2 409 €/m² sur 595 ventes, contre 2 153 €/m² en médiane départementale, soit 11,9 % de plus. Elle se place 30e sur 100, juste derrière Plouguerneau (2 417 €/m²), tandis que Plougasnou affiche exactement le même montant qu'elle (2 409 €/m²). Le Conquet (3 371 €/m²) est la plus chère du Finistère, Plonévez-du-Faou (1 158 €/m²) la moins chère. Rang français : 2 080e sur 4 366.
 
-Côté appartements, la médiane DVF 2025 de Brest s'établit à 2 154 €/m², calculée sur 1 917 ventes. Le département (Finistère) se situe à 2 255 €/m² : la commune se place 4,5 % en dessous. Au classement, Brest est 14e sur 20 communes du département avec une médiane publiée, et 1 313e sur 1 776 en France. Le classement la place entre Crozon (2 159 €/m²) et Quimperlé (2 150 €/m²). Dans le département, Bénodet est la plus chère (4 053 €/m²) et Landivisiau la plus abordable (1 388 €/m²) pour les appartements.
+### Un écart interne de 11,8 %
 
-### Maison contre appartement
+La maison coûte 11,8 % de plus que l'appartement au mètre carré à Brest. Entre deux biens de même taille, c'est donc le type de logement, plus que la commune, qui change la facture.
 
-Entre les deux types de biens, la maison est 11,8 % plus chère au mètre carré que l'appartement à Brest.
-
-Rappel de méthode : une médiane de ventes réalisées donne un ordre de grandeur, pas la valeur d'un bien en particulier.
+Ces valeurs reflètent des ventes déjà conclues, non des prix demandés.

@@ -8,18 +8,18 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-Les bornes du département pour les appartements : Paris 6e Arrondissement en haut (14 039 €/m²), Paris 19e Arrondissement en bas (8 016 €/m²). Côté appartements, la médiane DVF 2025 de Paris 14e Arrondissement s'établit à 9 410 €/m², calculée sur 1 520 ventes.
+### Le 14e : presque sur la médiane parisienne
 
-### Comparaison avec Paris
+L'appartement du 14e arrondissement se vend 9 410 €/m² en 2025 sur 1 520 ventes, soit 2,9 % de moins que la médiane de Paris (9 690 €/m²). L'écart est faible.
 
-Pour comparaison, la médiane du département (Paris) est de 9 690 €/m², soit un écart de 2,9 % en dessous. Rang départemental : 14e sur 20. Rang national : 23e sur 1 776. Le classement la place entre Paris 15e Arrondissement (9 474 €/m²) et Paris 10e Arrondissement (9 267 €/m²).
+### Quatorzième sur vingt
 
-### Pourquoi pas de chiffre pour la maison
+Dans le classement des arrondissements, il se range 14e, entre le 15e (9 474 €/m²) au-dessus et le 10e (9 267 €/m²) en dessous. Les deux bornes de la capitale restent très éloignées : 14 039 €/m² pour le 6e, 8 016 €/m² pour le 19e. Parmi les 1 776 communes françaises qui publient une médiane d'appartement, le 14e arrondissement est 23e.
 
-Aucune médiane n'est publiée pour les maisons, faute d'au moins 20 ventes enregistrées dans la commune.
+### Pas de médiane de maison
 
-### Comment utiliser ce repère
+Les ventes de maisons sont trop rares dans le 14e pour franchir le seuil de 20 : nous ne publions donc aucun chiffre pour ce type de bien.
 
-Un acheteur peut s'en servir pour fixer un ordre de grandeur avant de visiter, un vendeur pour vérifier que son attente reste cohérente avec les ventes déjà conclues. Dans les deux cas, l'état du bien, son étage et son exposition comptent autant que la moyenne locale.
+### En pratique
 
-Rappel de méthode : une médiane de ventes réalisées donne un ordre de grandeur, pas la valeur d'un bien en particulier.
+Pour situer un projet dans la capitale, retenez que le 14e arrondissement, 1 520 ventes à l'appui, fait quasiment jeu égal avec la médiane de Paris. L'adresse précise, l'étage ou l'état du bien feront bien plus bouger le prix que l'arrondissement lui-même.

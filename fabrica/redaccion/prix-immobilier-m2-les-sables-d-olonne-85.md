@@ -8,14 +8,16 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-Côté maisons, la médiane DVF 2025 des Sables-d'Olonne s'établit à 3 883 €/m², calculée sur 652 ventes. Pour comparaison, la médiane du département (Vendée) est de 2 384 €/m², soit un écart de 62,9 % au-dessus.
+Aux Sables-d'Olonne, la maison est moins chère que l'appartement : de 15,9 %, ce qui inverse le schéma habituel. Voilà l'angle singulier de cette commune vendéenne.
 
-### Où se situe Les Sables-d'Olonne ?
+### Appartements : à un rien de la première place
 
-Rang départemental : 6e sur 102. Rang national : 549e sur 4 366. Ses voisines immédiates au classement sont La Tranche-sur-Mer (3 929 €/m²) au-dessus et Saint-Gilles-Croix-de-Vie (3 864 €/m²) en dessous. L'échelle départementale des maisons va de 833 €/m² (La Tardière) à 5 457 €/m² (L'Île-d'Yeu).
+Avec une médiane de 4 615 €/m² sur 491 ventes, la commune est deuxième sur 14 en Vendée. Seule Saint-Gilles-Croix-de-Vie la devance (4 662 €/m²), de peu ; Longeville-sur-Mer suit à 4 192 €/m². Fontenay-le-Comte, tout en bas, est à 1 310 €/m². La médiane vendéenne est de 3 308 €/m² : Les Sables-d'Olonne la dépasse de 39,5 %. Au plan français : 272e sur 1 776.
 
-### Et pour les appartements ?
+### Maisons : un prix élevé, mais inférieur à l'appartement
 
-Sur 491 ventes d'appartements en 2025, Les Sables-d'Olonne affiche une médiane de 4 615 €/m². Référence départementale (Vendée) : 3 308 €/m². Les Sables-d'Olonne se tient 39,5 % au-dessus. Elle prend le rang 2e parmi 14 communes du département et le rang 272e sur 1 776 au niveau national. Le classement la place entre Saint-Gilles-Croix-de-Vie (4 662 €/m²) et Longeville-sur-Mer (4 192 €/m²). Dans le département, Saint-Gilles-Croix-de-Vie est la plus chère (4 662 €/m²) et Fontenay-le-Comte la plus abordable (1 310 €/m²) pour les appartements.
+La médiane atteint 3 883 €/m² sur 652 ventes, ce qui représente 62,9 % de plus que le département (2 384 €/m²). Elle est 6e sur 102, derrière La Tranche-sur-Mer (3 929 €/m²) et devant Saint-Gilles-Croix-de-Vie (3 864 €/m²). L'Île-d'Yeu est la plus chère à 5 457 €/m², La Tardière la moins chère à 833 €/m². Rang national : 549e sur 4 366.
 
-Rappel de méthode : une médiane de ventes réalisées donne un ordre de grandeur, pas la valeur d'un bien en particulier.
+### Lecture pour un acheteur
+
+L'écart de 15,9 % en faveur de l'appartement signifie qu'à surface égale, la maison coûte moins cher au mètre carré. Cela ne dit rien du prix total, qui dépend de la surface.

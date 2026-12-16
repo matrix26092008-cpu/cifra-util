@@ -8,18 +8,17 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-À Lyon 7e Arrondissement, la médiane des appartements ressort à 4 500 €/m² pour 2025, sur 1 225 ventes enregistrées. Elle prend le rang 8e parmi 62 communes du département et le rang 293e sur 1 776 au niveau national. Ses voisines immédiates au classement sont Vourles (4 529 €/m²) au-dessus et Lyon 3e Arrondissement (4 495 €/m²) en dessous.
 
-### Repère départemental : Rhône
+### Le 7e arrondissement, côté appartements uniquement
 
-Face à la médiane départementale (Rhône, 3 733 €/m²), l'écart est de 20,5 % au-dessus. Dans le département, Lyon 6e Arrondissement est la plus chère (5 462 €/m²) et Tarare la plus abordable (1 681 €/m²) pour les appartements.
+Pour le 7e arrondissement de Lyon, seul l'appartement dispose d'une médiane publiable : le nombre de ventes de maisons est inférieur au seuil de 20, ce qui interdit toute comparaison de ce côté. Cette page porte donc exclusivement sur l'appartement.
 
-### Pourquoi pas de chiffre pour la maison
+### Position dans le Rhône
 
-Aucune médiane n'est publiée pour les maisons, faute d'au moins 20 ventes enregistrées dans la commune.
+La médiane s'établit à 4 500 €/m² en 2025, sur 1 225 ventes. C'est 20,5 % de plus que celle du Rhône (3 733 €/m²). Le 7e arrondissement est 8e sur 62 communes ; Vourles le précède de peu (4 529 €/m²) tandis que le 3e arrondissement, à 4 495 €/m², le suit de très près. Au sommet, le 6e arrondissement atteint 5 462 €/m². Tarare, la moins chère, est à 1 681 €/m². À l'échelle française, il est 293e sur 1 776.
 
-### Comment utiliser ce repère
+### Pour comparer deux quartiers lyonnais
 
-Deux lectures se complètent : la position dans le département dit si la commune est chère par rapport à ses voisines, l'écart avec la médiane départementale dit de combien. Aucune des deux ne remplace une visite ni une estimation faite sur place.
+Le voisinage de classement est un bon test : le 7e et le 3e arrondissements sont quasiment à égalité, et leurs médianes ne se distinguent presque pas. Servez-vous de ces médianes comme d'un repère général et vérifiez le bien lui-même.
 
-Rappel de méthode : une médiane de ventes réalisées donne un ordre de grandeur, pas la valeur d'un bien en particulier.
+Rappelons enfin que la médiane résume 1 225 ventes de types très divers : elle situe le marché, elle ne chiffre pas un appartement donné.

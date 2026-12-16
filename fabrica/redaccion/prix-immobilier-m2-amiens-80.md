@@ -8,14 +8,18 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-Les bornes du département pour les maisons : Saint-Valery-sur-Somme en haut (4 218 €/m²), Ham en bas (822 €/m²). À Amiens, la médiane des maisons ressort à 2 260 €/m² pour 2025, sur 839 ventes enregistrées.
+À Amiens, l'appartement se vend légèrement sous la médiane de son département : 2 469 €/m² en 2025, contre 2 500 €/m² pour la Somme, soit 1,2 % de moins. L'écart est mince, mais il place la ville loin du haut du classement.
 
-### Position d'Amiens
+### Un appartement au 6e rang sur 7
 
-Pour comparaison, la médiane du département (Somme) est de 1 643 €/m², soit un écart de 37,6 % au-dessus. Amiens figure à la 9e place départementale (37 communes avec une médiane) et à la 2 297e place nationale (4 366). Le classement la place entre Saleux (2 309 €/m²) et Mers-les-Bains (2 254 €/m²).
+Seules sept communes de la Somme atteignent le seuil de 20 ventes d'appartements nécessaire pour publier une médiane. Amiens (764 ventes) y arrive en 6e position, devant Abbeville (1 667 €/m²) et derrière Mers-les-Bains (2 702 €/m²). En haut de l'échelle, Fort-Mahon-Plage monte à 4 412 €/m². À l'échelle du pays, le rang est le 1 147e sur 1 776 communes.
 
-### Côté appartements
+### La maison, ici, coûte moins cher que l'appartement
 
-Amiens : 2 469 €/m² de médiane pour les appartements vendus en 2025 (764 transactions). Les bornes du département pour les appartements : Fort-Mahon-Plage en haut (4 412 €/m²), Abbeville en bas (1 667 €/m²). Elle prend le rang 6e parmi 7 communes du département et le rang 1 147e sur 1 776 au niveau national. Le classement la place entre Mers-les-Bains (2 702 €/m²) et Abbeville (1 667 €/m²). Le département (Somme) se situe à 2 500 €/m² : la commune se place 1,2 % en dessous.
+Particularité à retenir : la médiane des maisons (2 260 €/m², sur 839 ventes) reste inférieure de 8,5 % à celle des appartements. Amiens se place 9e sur 37 pour la maison, entre Saleux (2 309 €/m²) et Mers-les-Bains (2 254 €/m²).
 
-Ces médianes viennent de ventes réelles enregistrées : elles aident à situer un marché, elles ne remplacent ni une estimation ni un prix d'annonce.
+Le rang tient au reste du département : la médiane des maisons de la Somme n'est que de 1 643 €/m², si bien qu'Amiens la dépasse de 37,6 %. Les extrêmes vont de Ham (822 €/m²) à Saint-Valery-sur-Somme (4 218 €/m²).
+
+### Comment s'en servir
+
+Si vous comparez deux biens amiénois, regardez d'abord le type de bien : l'écart appartement-maison est ici négatif, ce qui est inhabituel. Pour une estimation, ces médianes donnent un ordre de grandeur, pas un prix : l'état, l'étage ou le jardin pèsent davantage que la moyenne de la commune.

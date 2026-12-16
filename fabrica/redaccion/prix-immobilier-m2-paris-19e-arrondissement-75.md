@@ -8,18 +8,18 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-Côté appartements, la médiane DVF 2025 de Paris 19e Arrondissement s'établit à 8 016 €/m², calculée sur 1 505 ventes. Le département (Paris) se situe à 9 690 €/m² : la commune se place 17,3 % en dessous.
+### Le 19e : dernier de Paris en appartement, deuxième en maison
 
-### Paris 19e Arrondissement dans le classement
+Voilà le paradoxe du 19e arrondissement. L'appartement y est le moins cher des vingt arrondissements (8 016 €/m² en 2025, 1 505 ventes), 17,3 % sous la médiane parisienne de 9 690 €/m². La maison, elle, y atteint 13 273 €/m² (29 ventes), au-dessus de la médiane de Paris pour ce type de bien (12 410 €/m²) de 7,0 %.
 
-Parmi 20 communes du département, Paris 19e Arrondissement se classe 20e ; sur 1 776 communes françaises, 37e. Paris 20e Arrondissement la précède de peu, à 8 333 €/m². Les bornes du département pour les appartements : Paris 6e Arrondissement en haut (14 039 €/m²), Paris 19e Arrondissement en bas (8 016 €/m²).
+### L'appartement : 20e sur 20
 
-### Côté maisons
+Le 20e arrondissement le précède d'un rang (8 333 €/m²) ; le 6e est tout en haut (14 039 €/m²). Malgré cela, le 19e est 37e sur 1 776 en France.
 
-Paris 19e Arrondissement : 13 273 €/m² de médiane pour les maisons vendus en 2025 (29 transactions). Le département (Paris) se situe à 12 410 €/m² : la commune se place 7,0 % au-dessus. Elle prend le rang 2e parmi 3 communes du département et le rang 5e sur 4 366 au niveau national. Le classement la place entre Paris 16e Arrondissement (16 051 €/m²) et Paris 20e Arrondissement (10 250 €/m²). Dans le département, Paris 16e Arrondissement est la plus chère (16 051 €/m²) et Paris 20e Arrondissement la plus abordable (10 250 €/m²) pour les maisons.
+### La maison : 2e sur 3
 
-### Quel type de bien coûte le plus ?
+Trois arrondissements seulement publient une médiane de maison : le 16e (16 051 €/m²) est devant, le 20e (10 250 €/m²) derrière. Le 19e est donc au milieu. Rang national : 5e sur 4 366.
 
-Entre les deux types de biens, la maison est 65,6 % plus chère au mètre carré que l'appartement à Paris 19e Arrondissement.
+### L'écart entre les deux types
 
-Rappel de méthode : une médiane de ventes réalisées donne un ordre de grandeur, pas la valeur d'un bien en particulier.
+À 65,6 %, la prime de la maison sur l'appartement est considérable. Elle se base sur peu de ventes de maisons : prenez-la comme une indication de niveau, pas comme un barème.

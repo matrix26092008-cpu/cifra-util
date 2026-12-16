@@ -8,18 +8,16 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-Dans le département, Deauville est la plus chère (6 769 €/m²) et Vire Normandie la plus abordable (1 500 €/m²) pour les appartements. Côté appartements, la médiane DVF 2025 de Caen s'établit à 2 974 €/m², calculée sur 1 660 ventes.
+Caen se trouve dans une situation à deux vitesses face au Calvados. L'appartement y est 8,4 % moins cher que dans le département, la maison 39,1 % plus chère : le contraste est le fil conducteur de cette page.
 
-### Un prix à situer dans le département
+### L'appartement sous la médiane départementale
 
-Référence départementale (Calvados) : 3 248 €/m². Caen se tient 8,4 % en dessous. Caen figure à la 17e place départementale (29 communes avec une médiane) et à la 895e place nationale (1 776). Le classement la place entre Bernières-sur-Mer (3 325 €/m²) et Fleury-sur-Orne (2 824 €/m²).
+La médiane est de 2 974 €/m² en 2025, sur 1 660 ventes, contre 3 248 €/m² pour le Calvados. Caen est 17e sur 29, entre Bernières-sur-Mer (3 325 €/m²) et Fleury-sur-Orne (2 824 €/m²). L'échelle va de Vire Normandie (1 500 €/m²) à Deauville (6 769 €/m²). Au niveau national, le rang est le 895e sur 1 776, soit à peu près la moitié du classement.
 
-### Côté maisons
+### La maison, bien placée mais sur peu de ventes
 
-La médiane des maisons de Caen atteint 3 513 €/m² en 2025 ; elle repose sur 289 ventes. Le département (Calvados) se situe à 2 525 €/m² : la commune se place 39,1 % au-dessus. Elle prend le rang 11e parmi 72 communes du département et le rang 795e sur 4 366 au niveau national. Le classement la place entre Saint-Aubin-sur-Mer (3 561 €/m²) et Langrune-sur-Mer (3 417 €/m²). L'échelle départementale des maisons va de 965 €/m² (Noues de Sienne) à 6 297 €/m² (Deauville).
+Pour la maison, la médiane de 3 513 €/m² repose sur 289 ventes. Elle est 11e sur 72 dans le Calvados, entre Saint-Aubin-sur-Mer (3 561 €/m²) et Langrune-sur-Mer (3 417 €/m²). La médiane départementale n'est que de 2 525 €/m², ce qui explique l'écart de 39,1 %. Deauville domine à 6 297 €/m², Noues de Sienne est la moins chère à 965 €/m². Caen est 795e sur 4 366 en France.
 
-### L'écart entre les deux types de biens
+### Passer de l'un à l'autre
 
-À Caen, la médiane de la maison est supérieure de 18,1 % à celle de l'appartement.
-
-Ces chiffres décrivent des ventes passées ; pour un bien donné, l'état, l'étage ou le terrain peuvent éloigner le prix de la médiane.
+La maison caennaise se paie 18,1 % de plus que l'appartement au mètre carré. Utilisez cette différence comme repère de budget, pas comme règle.

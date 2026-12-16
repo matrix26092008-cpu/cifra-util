@@ -8,18 +8,16 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-Les bornes du département pour les maisons : Couzeix en haut (1 942 €/m²), Val-d'Oire-et-Gartempe en bas (701 €/m²). Sur 542 ventes de maisons en 2025, Limoges affiche une médiane de 1 851 €/m².
+### Limoges ferme la marche
 
-### Position de Limoges
+Dans la Haute-Vienne, seules trois communes ont assez de ventes d'appartements pour publier une médiane, et Limoges est la moins chère des trois : 1 507 €/m² en 2025, sur 1 326 ventes. Panazol est au-dessus (1 642 €/m²), Couzeix en tête (2 234 €/m²). La médiane départementale est de 1 510 €/m² ; Limoges n'en est séparée que de 0,2 %. Rang national : 1 588e sur 1 776.
 
-Pour comparaison, la médiane du département (Haute-Vienne) est de 1 394 €/m², soit un écart de 32,8 % au-dessus. Au classement, Limoges est 4e sur 25 communes du département avec une médiane publiée, et 2 995e sur 4 366 en France. Le classement la place entre Panazol (1 904 €/m²) et Feytiat (1 765 €/m²).
+### La maison : un autre profil
 
-### Et pour les appartements ?
+Pour la maison, Limoges est 4e sur 25. La médiane est de 1 851 €/m² pour 542 ventes, 32,8 % au-dessus de celle de la Haute-Vienne (1 394 €/m²). Panazol (1 904 €/m²) est juste devant, Feytiat (1 765 €/m²) juste derrière, Couzeix reste en tête (1 942 €/m²). À l'autre bout, Val-d'Oire-et-Gartempe descend à 701 €/m². Au niveau français, Limoges est 2 995e sur 4 366.
 
-Côté appartements, la médiane DVF 2025 de Limoges s'établit à 1 507 €/m², calculée sur 1 326 ventes. Le département (Haute-Vienne) se situe à 1 510 €/m² : la commune se place 0,2 % en dessous. Au classement, Limoges est 3e sur 3 communes du département avec une médiane publiée, et 1 588e sur 1 776 en France. Panazol la précède de peu, à 1 642 €/m². L'échelle départementale des appartements va de 1 507 €/m² (Limoges) à 2 234 €/m² (Couzeix).
+### Ce que cela change pour vous
 
-### Un écart qui compte pour comparer
+L'écart de 22,8 % entre la maison et l'appartement signifie qu'à Limoges l'appartement est l'option la moins chère au mètre carré, et même la moins chère des trois communes du département qui publient ce chiffre.
 
-Au mètre carré, la maison dépasse l'appartement de 22,8 % dans cette commune.
-
-Il s'agit de médianes de transactions effectives, utiles pour comparer, mais qui ne disent rien du prix d'un logement précis.
+Ces chiffres s'appuient sur des ventes enregistrées et non sur des annonces.

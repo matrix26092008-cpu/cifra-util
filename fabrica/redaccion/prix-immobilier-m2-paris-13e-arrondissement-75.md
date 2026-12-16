@@ -8,18 +8,16 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-Les bornes du département pour les appartements : Paris 6e Arrondissement en haut (14 039 €/m²), Paris 19e Arrondissement en bas (8 016 €/m²). Paris 13e Arrondissement : 8 623 €/m² de médiane pour les appartements vendus en 2025 (1 466 transactions).
+Dans le 13e arrondissement, l'appartement se négocie à 8 623 €/m², l'un des niveaux les plus bas de Paris : c'est 11,0 % sous la médiane parisienne (9 690 €/m²). Pour un acheteur, c'est l'un des points d'entrée les moins chers de la capitale. Les 1 466 ventes de 2025 donnent à ce chiffre une bonne assise.
 
-### Position de Paris 13e Arrondissement
+### Dix-huitième sur vingt
 
-Face à la médiane départementale (Paris, 9 690 €/m²), l'écart est de 11,0 % en dessous. Rang départemental : 18e sur 20. Rang national : 30e sur 1 776. Juste devant : Paris 18e Arrondissement (8 841 €/m²). Juste derrière : Paris 20e Arrondissement (8 333 €/m²).
+Le 13e occupe le 18e rang sur 20, au-dessus du 20e arrondissement (8 333 €/m²) et en dessous du 18e (8 841 €/m²). Seuls le 19e (8 016 €/m²) et le 20e le séparent donc du bas de l'échelle ; le sommet est occupé par le 6e arrondissement (14 039 €/m²). Cela n'empêche pas le 13e d'être 30e sur 1 776 communes en France.
 
-### Pourquoi pas de chiffre pour la maison
+### Un seul type de bien
 
-Pour les maisons, le volume de ventes reste sous le seuil de 20 : la médiane n'est donc pas affichée.
+Faute de 20 ventes de maisons, le 13e n'a pas de médiane de maison. Seul l'appartement figure sur cette page.
 
-### À quoi sert cette médiane ?
+### Pour s'en servir
 
-Deux lectures se complètent : la position dans le département dit si la commune est chère par rapport à ses voisines, l'écart avec la médiane départementale dit de combien. Aucune des deux ne remplace une visite ni une estimation faite sur place.
-
-Rappel de méthode : une médiane de ventes réalisées donne un ordre de grandeur, pas la valeur d'un bien en particulier.
+Une médiane reste une moyenne de ce qui s'est vendu : l'écart avec les arrondissements voisins donne une idée de la position du 13e, pas du prix d'un appartement en particulier.

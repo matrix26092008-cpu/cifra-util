@@ -8,18 +8,16 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-Côté appartements, la médiane DVF 2025 de Béziers s'établit à 1 664 €/m², calculée sur 901 ventes. Rang départemental : 36e sur 39. Rang national : 1 529e sur 1 776. Juste devant : Clermont-l'Hérault (2 007 €/m²). Juste derrière : Ganges (1 292 €/m²).
+### Béziers, bien en dessous de l'Hérault
 
-### Écart avec la médiane départementale
+Dans l'Hérault, Béziers reste très en retrait. L'appartement s'y vend 1 664 €/m² en 2025 (901 ventes), alors que la médiane départementale est de 3 420 €/m² : 51,3 % de moins. La commune occupe le 36e rang sur 39, devant Ganges (1 292 €/m²) mais derrière Clermont-l'Hérault (2 007 €/m²). Au sommet, La Grande-Motte atteint 5 239 €/m²; en bas, Bédarieux affiche 836 €/m². En France, Béziers est 1 529e sur 1 776 communes.
 
-Face à la médiane départementale (Hérault, 3 420 €/m²), l'écart est de 51,3 % en dessous. Dans le département, La Grande-Motte est la plus chère (5 239 €/m²) et Bédarieux la plus abordable (836 €/m²) pour les appartements.
+### Maisons : même tendance, en moins marqué
 
-### Côté maisons
+La maison est à 2 234 €/m² sur 492 ventes, soit 24,9 % en dessous de la médiane départementale (2 974 €/m²). Le rang est le 86e sur 108, serré entre Cers (2 237 €/m²) et Maraussan (2 197 €/m²) : trois euros d'écart avec la commune précédente. La Grande-Motte domine encore (5 881 €/m²), Saint-Pons-de-Thomières ferme la marche (712 €/m²). Rang national : 2 355e sur 4 366.
 
-La médiane des maisons de Béziers atteint 2 234 €/m² en 2025 ; elle repose sur 492 ventes. Face à la médiane départementale (Hérault, 2 974 €/m²), l'écart est de 24,9 % en dessous. Béziers figure à la 86e place départementale (108 communes avec une médiane) et à la 2 355e place nationale (4 366). Le classement la place entre Cers (2 237 €/m²) et Maraussan (2 197 €/m²). L'échelle départementale des maisons va de 712 €/m² (Saint-Pons-de-Thomières) à 5 881 €/m² (La Grande-Motte).
+### Un écart interne important
 
-### L'écart entre les deux types de biens
+Fait notable : la maison se paie 34,3 % de plus que l'appartement à Béziers, un des écarts les plus nets que l'on puisse relever entre les deux types. Si vous cherchez un budget serré, l'appartement est ici le levier principal.
 
-Écart interne à la commune : 34,3 % de plus pour la maison que pour l'appartement.
-
-Ces médianes viennent de ventes réelles enregistrées : elles aident à situer un marché, elles ne remplacent ni une estimation ni un prix d'annonce.
+Il s'agit toujours de médianes de ventes réelles, pas de prix affichés.

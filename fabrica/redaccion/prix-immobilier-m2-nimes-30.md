@@ -8,18 +8,16 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-Côté appartements, la médiane DVF 2025 de Nîmes s'établit à 2 172 €/m², calculée sur 1 673 ventes. Face à la médiane départementale (Gard, 2 348 €/m²), l'écart est de 7,5 % en dessous.
+### Nîmes, entre deux eaux dans le Gard
 
-### Où se situe Nîmes ?
+Les appartements nîmois valent 2 172 €/m² en 2025 (1 673 ventes). C'est 7,5 % de moins que la médiane du Gard (2 348 €/m²), pour un rang de 7e sur 15. Les voisines de classement sont Les Angles au-dessus, à 2 975 €/m² (l'écart est net), et Vauvert juste en dessous, à 2 142 €/m². Le Grau-du-Roi monte à 5 148 €/m² tandis que Le Vigan reste à 898 €/m². En France, Nîmes est 1 305e sur 1 776.
 
-Elle prend le rang 7e parmi 15 communes du département et le rang 1 305e sur 1 776 au niveau national. Ses voisines immédiates au classement sont Les Angles (2 975 €/m²) au-dessus et Vauvert (2 142 €/m²) en dessous. L'échelle départementale des appartements va de 898 €/m² (Le Vigan) à 5 148 €/m² (Le Grau-du-Roi).
+### Les maisons, un peu plus chères que la moyenne gardoise
 
-### Le marché des maisons
+Pour les maisons, la médiane de 2 696 €/m² (516 ventes) dépasse de 4,9 % celle du département (2 569 €/m²). Le rang départemental, 33e sur 69, correspond à un milieu de classement. Fourques (2 707 €/m²) est un cran devant, Saint-Geniès-de-Comolas (2 676 €/m²) un cran derrière. Le Grau-du-Roi domine avec 4 418 €/m², Val-d'Aigoual clôt la liste avec 1 314 €/m². Rang national : 1 610e sur 4 366.
 
-La médiane des maisons de Nîmes atteint 2 696 €/m² en 2025 ; elle repose sur 516 ventes. Dans le département (Gard), la médiane vaut 2 569 €/m² ; Nîmes s'en écarte de 4,9 % au-dessus. Rang départemental : 33e sur 69. Rang national : 1 610e sur 4 366. Ses voisines immédiates au classement sont Fourques (2 707 €/m²) au-dessus et Saint-Geniès-de-Comolas (2 676 €/m²) en dessous. L'échelle départementale des maisons va de 1 314 €/m² (Val-d'Aigoual) à 4 418 €/m² (Le Grau-du-Roi).
+### Passer de l'appartement à la maison
 
-### L'écart entre les deux types de biens
+Le surcoût de la maison est de 24,1 % par rapport à l'appartement. Voilà un chiffre à mettre en regard de la surface visée avant de trancher.
 
-Écart interne à la commune : 24,1 % de plus pour la maison que pour l'appartement.
-
-Gardez en tête qu'une médiane résume des ventes déjà conclues : elle sert de repère pour comparer, pas de tarif.
+Les médianes ci-dessus proviennent de ventes enregistrées, et non d'annonces.

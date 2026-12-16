@@ -8,18 +8,18 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-La médiane des appartements de Paris 12e Arrondissement atteint 9 015 €/m² en 2025 ; elle repose sur 1 600 ventes. Dans le département (Paris), la médiane vaut 9 690 €/m² ; Paris 12e Arrondissement s'en écarte de 7,0 % en dessous.
+### Le 12e, en retrait de la médiane parisienne
 
-### Où se situe Paris 12e Arrondissement ?
+Le 12e arrondissement affiche une médiane d'appartements de 9 015 €/m² en 2025, établie sur 1 600 ventes. La médiane parisienne étant de 9 690 €/m², l'écart est de 7,0 % en dessous.
 
-Au classement, Paris 12e Arrondissement est 16e sur 20 communes du département avec une médiane publiée, et 26e sur 1 776 en France. Le classement la place entre Paris 10e Arrondissement (9 267 €/m²) et Paris 18e Arrondissement (8 841 €/m²). Dans le département, Paris 6e Arrondissement est la plus chère (14 039 €/m²) et Paris 19e Arrondissement la plus abordable (8 016 €/m²) pour les appartements.
+### Un rang bas à Paris, élevé en France
 
-### Un seul type de bien documenté
+Au classement de la capitale, il est 16e sur 20 : le 10e arrondissement le précède (9 267 €/m²) et le 18e le suit (8 841 €/m²). Mais, pris isolément, il se classe 26e sur 1 776 communes de France, ce qui rappelle le niveau général des prix parisiens. L'amplitude interne va du 19e (8 016 €/m²) au 6e (14 039 €/m²).
 
-Pour les maisons, le volume de ventes reste sous le seuil de 20 : la médiane n'est donc pas affichée.
+### Sans maison
 
-### À quoi sert cette médiane ?
+Aucune médiane de maison n'est publiée pour le 12e : le nombre de ventes est inférieur au minimum de 20 exigé. Ce texte ne traite donc que de l'appartement.
 
-Un acheteur peut s'en servir pour fixer un ordre de grandeur avant de visiter, un vendeur pour vérifier que son attente reste cohérente avec les ventes déjà conclues. Dans les deux cas, l'état du bien, son étage et son exposition comptent autant que la moyenne locale.
+### Conseil de lecture
 
-Ces médianes viennent de ventes réelles enregistrées : elles aident à situer un marché, elles ne remplacent ni une estimation ni un prix d'annonce.
+Pour juger une offre de vente ou d'achat dans cet arrondissement, comparez-la à sa propre rue plutôt qu'à la médiane globale, qui lisse des immeubles très différents. Les 1 600 ventes de la période forment un échantillon solide, mais elles recouvrent des étages, des surfaces et des états très variés.

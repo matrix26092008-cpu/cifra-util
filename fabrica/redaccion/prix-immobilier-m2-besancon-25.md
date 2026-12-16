@@ -8,18 +8,16 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-Dans le département, Métabief est la plus chère (4 517 €/m²) et Bethoncourt la plus abordable (1 149 €/m²) pour les maisons. La médiane des maisons de Besançon atteint 2 698 €/m² en 2025 ; elle repose sur 173 ventes.
+Besançon affiche 2 200 €/m² pour l'appartement en 2025. C'est un prix de milieu de tableau : 9e rang sur 19 communes du Doubs, pour 1 677 ventes, et 2,8 % au-dessus de la médiane départementale de 2 141 €/m². Les voisines directes sont Valdahon (2 331 €/m²) et Maîche (2 023 €/m²).
 
-### Un prix à situer dans le département
+### Beaucoup de ventes, peu de relief
 
-Pour comparaison, la médiane du département (Doubs) est de 2 020 €/m², soit un écart de 33,6 % au-dessus. Elle prend le rang 8e parmi 28 communes du département et le rang 1 609e sur 4 366 au niveau national. Le classement la place entre Maîche (2 752 €/m²) et Valdahon (2 579 €/m²).
+Ce qui frappe, c'est le volume : près de la moitié des ventes d'appartements du département, soit 1 677 sur 3 443, se concluent à Besançon. La médiane de la ville pèse donc lourd dans celle du Doubs, ce qui explique en partie sa proximité avec elle. Le prix va de Mandeure (806 €/m²) à Malbuisson (4 310 €/m²). Au niveau français, Besançon est 1 289e sur 1 776.
 
-### Appartements : le second visage de Besançon
+### Les maisons font la différence
 
-Côté appartements, la médiane DVF 2025 de Besançon s'établit à 2 200 €/m², calculée sur 1 677 ventes. Dans le département, Malbuisson est la plus chère (4 310 €/m²) et Mandeure la plus abordable (806 €/m²) pour les appartements. Parmi 19 communes du département, Besançon se classe 9e ; sur 1 776 communes françaises, 1 289e. Le classement la place entre Valdahon (2 331 €/m²) et Maîche (2 023 €/m²). Pour comparaison, la médiane du département (Doubs) est de 2 141 €/m², soit un écart de 2,8 % au-dessus.
+Pour la maison, la médiane monte à 2 698 €/m² (173 ventes), 33,6 % au-dessus des 2 020 €/m² du département. Besançon se classe 8e sur 28, derrière Maîche (2 752 €/m²) et devant Valdahon (2 579 €/m²). Métabief est la plus chère (4 517 €/m²), Bethoncourt la moins chère (1 149 €/m²). Rang national : 1 609e sur 4 366.
 
-### Quel type de bien coûte le plus ?
+### L'écart entre les deux
 
-Au mètre carré, la maison dépasse l'appartement de 22,6 % dans cette commune.
-
-Ces médianes viennent de ventes réelles enregistrées : elles aident à situer un marché, elles ne remplacent ni une estimation ni un prix d'annonce.
+À Besançon, la maison dépasse l'appartement de 22,6 % au mètre carré. Pour qui hésite, c'est un supplément significatif, à rapprocher des surfaces réelles et non du seul prix au mètre carré.

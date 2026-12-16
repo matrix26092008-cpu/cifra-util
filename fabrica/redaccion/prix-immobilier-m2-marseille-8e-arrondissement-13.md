@@ -8,18 +8,16 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-Côté maisons, la médiane DVF 2025 de Marseille 8e Arrondissement s'établit à 7 301 €/m², calculée sur 104 ventes. Face à la médiane départementale (Bouches-du-Rhône, 4 038 €/m²), l'écart est de 80,8 % au-dessus.
+### Marseille 8e : la maison, deuxième des Bouches-du-Rhône
 
-### Sa place dans le département (Bouches-du-Rhône)
+Sur 102 communes des Bouches-du-Rhône qui publient une médiane de maison, le 8e arrondissement de Marseille est deuxième, derrière le 7e (8 226 €/m²), et devant le 6e (6 593 €/m²). Sa médiane de 7 301 €/m² (104 ventes) dépasse de 80,8 % celle du département (4 038 €/m²). Au niveau national : 54e sur 4 366. Tarascon ferme la marche à 2 337 €/m².
 
-Rang départemental : 2e sur 102. Rang national : 54e sur 4 366. Ses voisines immédiates au classement sont Marseille 7e Arrondissement (8 226 €/m²) au-dessus et Marseille 6e Arrondissement (6 593 €/m²) en dessous. Les bornes du département pour les maisons : Marseille 7e Arrondissement en haut (8 226 €/m²), Tarascon en bas (2 337 €/m²).
+### L'appartement, plus classique
 
-### Le marché des appartements
+Les appartements se vendent 4 262 €/m² sur 1 255 ventes : 27,9 % de plus que dans le département (3 333 €/m²). Le rang départemental est le 13e sur 68, entre Meyreuil (4 283 €/m²) et Rousset (4 105 €/m²). Cassis atteint 7 542 €/m², le 15e arrondissement de Marseille tombe à 1 370 €/m². Rang français : 334e sur 1 776.
 
-Sur 1 255 ventes d'appartements en 2025, Marseille 8e Arrondissement affiche une médiane de 4 262 €/m². Pour comparaison, la médiane du département (Bouches-du-Rhône) est de 3 333 €/m², soit un écart de 27,9 % au-dessus. Rang départemental : 13e sur 68. Rang national : 334e sur 1 776. Le classement la place entre Meyreuil (4 283 €/m²) et Rousset (4 105 €/m²). Les bornes du département pour les appartements : Cassis en haut (7 542 €/m²), Marseille 15e Arrondissement en bas (1 370 €/m²).
+### Un écart interne très marqué
 
-### L'écart entre les deux types de biens
+Entre les deux types de biens, la différence est de 71,3 % : la maison se paie bien plus cher que l'appartement au mètre carré. Pour qui hésite, c'est le facteur qui pèse le plus dans cet arrondissement.
 
-Écart interne à la commune : 71,3 % de plus pour la maison que pour l'appartement.
-
-Rappel de méthode : une médiane de ventes réalisées donne un ordre de grandeur, pas la valeur d'un bien en particulier.
+Ces médianes sont tirées de ventes réelles et ne valent pas estimation.

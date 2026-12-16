@@ -8,18 +8,14 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-Dans le département, La Talaudière est la plus chère (2 860 €/m²) et Panissières la plus abordable (1 283 €/m²) pour les maisons. Sur 208 ventes de maisons en 2025, Saint-Étienne affiche une médiane de 2 210 €/m².
+### Saint-Étienne : un appartement à 1 193 €/m²
 
-### Un prix à situer dans le département
+À 1 193 €/m² en 2025, l'appartement stéphanois s'appuie sur 2 371 ventes. Cette médiane est inférieure de 7,1 % à celle de la Loire (1 284 €/m²) et un rang de 20e sur 26. Villars le suit à 1 192 €/m², Le Coteau le précède à 1 224 €/m². La Talaudière est la plus chère du département (2 734 €/m²), La Ricamarie la moins chère (693 €/m²). Au niveau national : 1 694e sur 1 776.
 
-Dans le département (Loire), la médiane vaut 2 011 €/m² ; Saint-Étienne s'en écarte de 9,9 % au-dessus. Parmi 45 communes du département, Saint-Étienne se classe 25e ; sur 4 366 communes françaises, 2 402e. Le classement la place entre Savigneux (2 255 €/m²) et Montbrison (2 205 €/m²).
+### Les maisons doublent presque le prix
 
-### Appartements : le second visage de Saint-Étienne
+Côté maisons, la médiane est de 2 210 €/m² sur 208 ventes, 9,9 % au-dessus de la Loire (2 011 €/m²). Saint-Étienne est 25e sur 45, entre Savigneux (2 255 €/m²) et Montbrison (2 205 €/m²). La Talaudière domine encore (2 860 €/m²), Panissières clôt la liste (1 283 €/m²). Rang national : 2 402e sur 4 366.
 
-La médiane des appartements de Saint-Étienne atteint 1 193 €/m² en 2025 ; elle repose sur 2 371 ventes. Référence départementale (Loire) : 1 284 €/m². Saint-Étienne se tient 7,1 % en dessous. Parmi 26 communes du département, Saint-Étienne se classe 20e ; sur 1 776 communes françaises, 1 694e. Le classement la place entre Le Coteau (1 224 €/m²) et Villars (1 192 €/m²). Dans le département, La Talaudière est la plus chère (2 734 €/m²) et La Ricamarie la plus abordable (693 €/m²) pour les appartements.
+### Un écart interne exceptionnel
 
-### Un écart qui compte pour comparer
-
-Au mètre carré, la maison dépasse l'appartement de 85,2 % dans cette commune.
-
-Ces médianes viennent de ventes réelles enregistrées : elles aident à situer un marché, elles ne remplacent ni une estimation ni un prix d'annonce.
+La maison est ici 85,2 % plus chère que l'appartement au mètre carré. Cette différence est très forte : si vous hésitez entre les deux, vérifiez bien la surface et l'état avant de comparer.

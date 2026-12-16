@@ -8,18 +8,18 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-Annecy : 5 111 €/m² de médiane pour les appartements vendus en 2025 (1 581 transactions). Elle prend le rang 22e parmi 83 communes du département et le rang 185e sur 1 776 au niveau national. Ses voisines immédiates au classement sont Poisy (5 163 €/m²) au-dessus et Samoëns (5 068 €/m²) en dessous.
+Entre Chamonix-Mont-Blanc (9 913 €/m²) et Cluses (2 199 €/m²), les appartements de Haute-Savoie couvrent un très large éventail. Annecy s'y glisse à 5 111 €/m² en 2025, sur 1 581 ventes, soit 15,9 % au-dessus de la médiane départementale (4 411 €/m²).
 
-### Écart avec la médiane départementale
+### Position parmi 83 communes
 
-Face à la médiane départementale (Haute-Savoie, 4 411 €/m²), l'écart est de 15,9 % au-dessus. L'échelle départementale des appartements va de 2 199 €/m² (Cluses) à 9 913 €/m² (Chamonix-Mont-Blanc).
+Annecy occupe le 22e rang départemental pour l'appartement. Ses voisines de classement sont Poisy, juste au-dessus avec 5 163 €/m², et Samoëns, juste en dessous avec 5 068 €/m² : l'écart se joue à quelques dizaines d'euros. Au niveau national, la ville est 185e sur 1 776.
 
-### Le marché des maisons
+### Côté maisons : un rang de plus
 
-Pour comparaison, la médiane du département (Haute-Savoie) est de 4 545 €/m², soit un écart de 30,9 % au-dessus. Annecy : 5 949 €/m² de médiane pour les maisons vendus en 2025 (175 transactions). Les bornes du département pour les maisons : Megève en haut (15 458 €/m²), Faverges-Seythenex en bas (3 125 €/m²). Annecy figure à la 9e place départementale (52 communes avec une médiane) et à la 117e place nationale (4 366). Le classement la place entre Samoëns (6 066 €/m²) et Poisy (5 912 €/m²).
+Pour les maisons, la médiane grimpe à 5 949 €/m², mais le volume est bien plus faible : 175 ventes seulement. Le rang est le 9e sur 52 communes de Haute-Savoie, entre Samoëns (6 066 €/m²) et Poisy (5 912 €/m²). Megève domine tout le département avec 15 458 €/m², quand Faverges-Seythenex ferme la marche à 3 125 €/m². Annecy est 117e sur 4 366 communes à l'échelle française.
 
-### Un écart qui compte pour comparer
+La médiane départementale des maisons (4 545 €/m²) est dépassée de 30,9 %.
 
-À Annecy, la médiane de la maison est supérieure de 16,4 % à celle de l'appartement.
+### Maison contre appartement
 
-Rappel de méthode : une médiane de ventes réalisées donne un ordre de grandeur, pas la valeur d'un bien en particulier.
+À Annecy, la maison se paie 16,4 % de plus au mètre carré que l'appartement. Ce supplément est utile à garder en tête si vous arbitrez entre les deux, d'autant que le faible nombre de ventes de maisons rend la médiane plus sensible à quelques transactions.

@@ -8,18 +8,16 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-Boulogne-Billancourt : 12 420 €/m² de médiane pour les maisons vendus en 2025 (35 transactions). Rang départemental : 2e sur 31. Rang national : 6e sur 4 366. Le classement la place entre Neuilly-sur-Seine (16 629 €/m²) et Puteaux (10 205 €/m²).
+Sixième sur 4 366 communes de France pour la maison : voilà le chiffre qui résume Boulogne-Billancourt. Sa médiane de 12 420 €/m² en 2025 se base cependant sur 35 ventes seulement, ce qui la rend fragile.
 
-### Repère départemental : Hauts-de-Seine
+### La maison, deuxième des Hauts-de-Seine
 
-Pour comparaison, la médiane du département (Hauts-de-Seine) est de 7 243 €/m², soit un écart de 71,5 % au-dessus. L'échelle départementale des maisons va de 4 148 €/m² (Gennevilliers) à 16 629 €/m² (Neuilly-sur-Seine).
+Dans le département, seule Neuilly-sur-Seine (16 629 €/m²) fait mieux ; Puteaux suit à 10 205 €/m². La médiane des Hauts-de-Seine est de 7 243 €/m² : Boulogne-Billancourt la dépasse de 71,5 %. Le bas du classement est occupé par Gennevilliers (4 148 €/m²).
 
-### Le marché des appartements
+### L'appartement, troisième sur 35
 
-Boulogne-Billancourt : 8 276 €/m² de médiane pour les appartements vendus en 2025 (1 545 transactions). L'échelle départementale des appartements va de 3 208 €/m² (Villeneuve-la-Garenne) à 10 425 €/m² (Neuilly-sur-Seine). Rang départemental : 3e sur 35. Rang national : 36e sur 1 776. Juste devant : Levallois-Perret (9 028 €/m²). Juste derrière : Issy-les-Moulineaux (7 641 €/m²). Pour comparaison, la médiane du département (Hauts-de-Seine) est de 6 415 €/m², soit un écart de 29,0 % au-dessus.
+Pour les appartements, l'échantillon est beaucoup plus solide : 1 545 ventes, une médiane de 8 276 €/m², 29,0 % au-dessus de celle du département (6 415 €/m²). Boulogne-Billancourt est 3e sur 35, derrière Levallois-Perret (9 028 €/m²) et Neuilly-sur-Seine (10 425 €/m²), mais devant Issy-les-Moulineaux (7 641 €/m²). Villeneuve-la-Garenne ferme l'échelle à 3 208 €/m². Au niveau national, Boulogne-Billancourt se place 36e sur 1 776.
 
-### Quel type de bien coûte le plus ?
+### Le rapport entre les deux
 
-Écart interne à la commune : 50,1 % de plus pour la maison que pour l'appartement.
-
-Il s'agit de médianes de transactions effectives, utiles pour comparer, mais qui ne disent rien du prix d'un logement précis.
+La maison dépasse l'appartement de 50,1 % au mètre carré. Compte tenu du faible nombre de transactions de maisons, ce chiffre indique une tendance plus qu'un barème.

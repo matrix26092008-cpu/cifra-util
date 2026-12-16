@@ -8,14 +8,14 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-À Poitiers, la médiane des maisons ressort à 2 037 €/m² pour 2025, sur 395 ventes enregistrées. Face à la médiane départementale (Vienne, 1 439 €/m²), l'écart est de 41,6 % au-dessus.
+### Poitiers : un appartement proche de la médiane de la Vienne
 
-### Poitiers dans le classement
+Pour l'appartement, Poitiers se place 3e sur 5 communes de la Vienne, avec 2 171 €/m² en 2025 sur 833 ventes, soit 2,7 % au-dessus de la médiane départementale (2 114 €/m²). Saint-Benoît la précède (2 280 €/m²), Buxerolles la suit (2 085 €/m²). Chasseneuil-du-Poitou est la plus chère (2 366 €/m²), Châtellerault la moins chère (1 152 €/m²). En France, Poitiers est 1 306e sur 1 776.
 
-Au classement, Poitiers est 9e sur 39 communes du département avec une médiane publiée, et 2 675e sur 4 366 en France. Le classement la place entre Smarves (2 044 €/m²) et Saint-Georges-lès-Baillargeaux (2 028 €/m²). L'échelle départementale des maisons va de 696 €/m² (La Trimouille) à 2 246 €/m² (Fontaine-le-Comte).
+### La maison sous l'appartement
 
-### Appartements : le second visage de Poitiers
+Particularité de Poitiers : la maison (2 037 €/m², 395 ventes) y est 6,2 % moins chère que l'appartement. Elle se classe 9e sur 39 dans la Vienne, entre Smarves (2 044 €/m²) et Saint-Georges-lès-Baillargeaux (2 028 €/m²). Fontaine-le-Comte est la plus chère (2 246 €/m²), La Trimouille la moins chère (696 €/m²). Rang national : 2 675e sur 4 366.
 
-À Poitiers, la médiane des appartements ressort à 2 171 €/m² pour 2025, sur 833 ventes enregistrées. Les bornes du département pour les appartements : Chasseneuil-du-Poitou en haut (2 366 €/m²), Châtellerault en bas (1 152 €/m²). Elle prend le rang 3e parmi 5 communes du département et le rang 1 306e sur 1 776 au niveau national. Ses voisines immédiates au classement sont Saint-Benoît (2 280 €/m²) au-dessus et Buxerolles (2 085 €/m²) en dessous. Référence départementale (Vienne) : 2 114 €/m². Poitiers se tient 2,7 % au-dessus.
+### Un avantage départemental net pour la maison
 
-Gardez en tête qu'une médiane résume des ventes déjà conclues : elle sert de repère pour comparer, pas de tarif.
+Malgré ce prix inférieur à celui de l'appartement, la maison poitevine dépasse de 41,6 % la médiane départementale des maisons, qui est de 1 439 €/m². C'est donc par rapport au reste de la Vienne qu'elle est chère, non par rapport à l'appartement poitevin.

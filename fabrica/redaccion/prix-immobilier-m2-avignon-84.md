@@ -8,18 +8,18 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-Côté appartements, la médiane DVF 2025 d'Avignon s'établit à 2 350 €/m², calculée sur 1 011 ventes. Pour comparaison, la médiane du département (Vaucluse) est de 2 216 €/m², soit un écart de 6,0 % au-dessus.
+### Deux marchés qui se contredisent
 
-### Où se situe Avignon ?
+À Avignon, l'appartement et la maison racontent deux histoires opposées par rapport au Vaucluse. L'appartement (2 350 €/m², 1 011 ventes) se situe 6,0 % au-dessus de la médiane départementale de 2 216 €/m². La maison (2 463 €/m², 406 ventes) se retrouve 13,1 % en dessous de la sienne, 2 833 €/m².
 
-Rang départemental : 8e sur 17. Rang national : 1 224e sur 1 776. Juste devant : Entraigues-sur-la-Sorgue (2 391 €/m²). Juste derrière : Vedène (2 255 €/m²). Les bornes du département pour les appartements : L'Isle-sur-la-Sorgue en haut (3 374 €/m²), Valréas en bas (853 €/m²).
+### Rang médian pour les appartements
 
-### Côté maisons
+Huitième sur 17 communes du Vaucluse, Avignon est placée presque au milieu. Entraigues-sur-la-Sorgue la devance (2 391 €/m²), Vedène la suit (2 255 €/m²). Les écarts du département sont énormes : L'Isle-sur-la-Sorgue grimpe à 3 374 €/m² quand Valréas plafonne à 853 €/m². En France, Avignon est 1 224e sur 1 776.
 
-Dans le département (Vaucluse), la médiane vaut 2 833 €/m² ; Avignon s'en écarte de 13,1 % en dessous. Avignon : 2 463 €/m² de médiane pour les maisons vendus en 2025 (406 transactions). Les bornes du département pour les maisons : Lauris en haut (3 989 €/m²), Valréas en bas (2 021 €/m²). Rang départemental : 41e sur 47. Rang national : 1 995e sur 4 366. Le classement la place entre Camaret-sur-Aigues (2 488 €/m²) et Courthézon (2 413 €/m²).
+### Maisons : le bas du classement
 
-### Un écart qui compte pour comparer
+Avec la 41e place sur 47, la maison avignonnaise est l'une des moins chères du département, devant seulement quelques communes. Camaret-sur-Aigues (2 488 €/m²) est un rang au-dessus, Courthézon (2 413 €/m²) un rang en dessous. Lauris tient la tête à 3 989 €/m², Valréas ferme la liste à 2 021 €/m². Rang national : 1 995e sur 4 366.
 
-À Avignon, la médiane de la maison est supérieure de 4,8 % à celle de l'appartement.
+### Un détail utile
 
-Ces médianes viennent de ventes réelles enregistrées : elles aident à situer un marché, elles ne remplacent ni une estimation ni un prix d'annonce.
+Dans cette commune, la maison coûte 4,8 % de plus que l'appartement au mètre carré : un écart réduit, qui rend le choix du type de bien moins décisif qu'ailleurs.

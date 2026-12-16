@@ -8,18 +8,14 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-À Saint-Maur-des-Fossés, la médiane des maisons ressort à 6 764 €/m² pour 2025, sur 338 ventes enregistrées. Le département (Val-de-Marne) se situe à 4 810 €/m² : la commune se place 40,6 % au-dessus.
+### Maisons : cinquième du Val-de-Marne
 
-### Sa place dans le département (Val-de-Marne)
+À Saint-Maur-des-Fossés, ce sont les maisons qui retiennent l'attention : 6 764 €/m² sur 338 ventes, soit 40,6 % de plus que la médiane du Val-de-Marne (4 810 €/m²). La commune est 5e sur 41. Joinville-le-Pont est juste devant (6 818 €/m²), Maisons-Alfort juste derrière (6 357 €/m²). Vincennes domine avec 10 965 €/m², Santeny est la moins chère (3 121 €/m²). En France, Saint-Maur-des-Fossés est 75e sur 4 366.
 
-Parmi 41 communes du département, Saint-Maur-des-Fossés se classe 5e ; sur 4 366 communes françaises, 75e. Juste devant : Joinville-le-Pont (6 818 €/m²). Juste derrière : Maisons-Alfort (6 357 €/m²). L'échelle départementale des maisons va de 3 121 €/m² (Santeny) à 10 965 €/m² (Vincennes).
+### Appartements : une avance plus mesurée
 
-### Appartements : le second visage de Saint-Maur-des-Fossés
+La médiane atteint 5 240 €/m² sur 789 ventes : 10,7 % au-dessus de celle du département (4 733 €/m²). Elle se classe 12e sur 40, entre Le Perreux-sur-Marne (5 355 €/m²) et Arcueil (5 000 €/m²). Le haut de l'échelle revient à Vincennes (8 590 €/m²), le bas à Villeneuve-Saint-Georges (2 561 €/m²). Rang national : 167e sur 1 776.
 
-Sur 789 ventes d'appartements en 2025, Saint-Maur-des-Fossés affiche une médiane de 5 240 €/m². Les bornes du département pour les appartements : Vincennes en haut (8 590 €/m²), Villeneuve-Saint-Georges en bas (2 561 €/m²). Elle prend le rang 12e parmi 40 communes du département et le rang 167e sur 1 776 au niveau national. Le classement la place entre Le Perreux-sur-Marne (5 355 €/m²) et Arcueil (5 000 €/m²). Face à la médiane départementale (Val-de-Marne, 4 733 €/m²), l'écart est de 10,7 % au-dessus.
+### Le supplément de la maison
 
-### Quel type de bien coûte le plus ?
-
-Entre les deux types de biens, la maison est 29,1 % plus chère au mètre carré que l'appartement à Saint-Maur-des-Fossés.
-
-Il s'agit de médianes de transactions effectives, utiles pour comparer, mais qui ne disent rien du prix d'un logement précis.
+La maison coûte 29,1 % de plus que l'appartement au mètre carré. Pour un acheteur francilien, c'est une indication utile. Gardez toutefois à l'esprit que les maisons y sont moins nombreuses à la vente que les appartements, ce qui rend leur médiane plus sensible à quelques transactions.

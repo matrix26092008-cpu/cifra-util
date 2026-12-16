@@ -8,18 +8,18 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-La médiane des maisons d'Antibes atteint 6 630 €/m² en 2025 ; elle repose sur 139 ventes. Le département (Alpes-Maritimes) se situe à 5 268 €/m² : la commune se place 25,9 % au-dessus.
+### Une médiane d'appartement proche de celle du département
 
-### Où se situe Antibes ?
+Antibes affiche 5 188 €/m² pour l'appartement en 2025, sur 1 870 ventes. Dans les Alpes-Maritimes, où la médiane est de 4 844 €/m², l'avance n'est que de 7,1 % : un écart modeste pour une commune de ce volume. Au classement départemental, elle est 13e sur 45, entre La Turbie (5 312 €/m²) et Isola (5 073 €/m²). Au niveau national : 177e sur 1 776.
 
-Antibes figure à la 5e place départementale (32 communes avec une médiane) et à la 80e place nationale (4 366). Le classement la place entre Mougins (6 838 €/m²) et Nice (6 462 €/m²). L'échelle départementale des maisons va de 3 885 €/m² (Levens) à 12 400 €/m² (Èze).
+Les bornes du département montrent la dispersion : Saint-Jean-Cap-Ferrat atteint 14 193 €/m², Breil-sur-Roya descend à 1 100 €/m².
 
-### Et pour les appartements ?
+### Les maisons creusent l'écart
 
-Pour comparaison, la médiane du département (Alpes-Maritimes) est de 4 844 €/m², soit un écart de 7,1 % au-dessus. Côté appartements, la médiane DVF 2025 d'Antibes s'établit à 5 188 €/m², calculée sur 1 870 ventes. Les bornes du département pour les appartements : Saint-Jean-Cap-Ferrat en haut (14 193 €/m²), Breil-sur-Roya en bas (1 100 €/m²). Parmi 45 communes du département, Antibes se classe 13e ; sur 1 776 communes françaises, 177e. Juste devant : La Turbie (5 312 €/m²). Juste derrière : Isola (5 073 €/m²).
+C'est avec les maisons qu'Antibes se démarque davantage. La médiane de 6 630 €/m² (139 ventes) dépasse de 25,9 % celle du département (5 268 €/m²) et la place 5e sur 32 communes. Mougins la précède à 6 838 €/m², Nice la suit à 6 462 €/m². Èze culmine à 12 400 €/m², Levens est la moins chère à 3 885 €/m². Le rang français est le 80e sur 4 366.
 
-### L'écart entre les deux types de biens
+### Ce que révèle la comparaison interne
 
-Au mètre carré, la maison dépasse l'appartement de 27,8 % dans cette commune.
+La maison coûte 27,8 % plus cher que l'appartement au mètre carré à Antibes. Si votre projet est flexible, ce surcoût mérite d'être pesé avec la surface réellement recherchée.
 
-Il s'agit de médianes de transactions effectives, utiles pour comparer, mais qui ne disent rien du prix d'un logement précis.
+Ces médianes viennent de transactions enregistrées ; elles ne remplacent pas une expertise sur place.

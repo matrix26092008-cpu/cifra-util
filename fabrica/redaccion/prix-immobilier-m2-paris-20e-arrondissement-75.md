@@ -8,18 +8,16 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-Sur 25 ventes de maisons en 2025, Paris 20e Arrondissement affiche une médiane de 10 250 €/m². Face à la médiane départementale (Paris, 12 410 €/m²), l'écart est de 17,4 % en dessous.
+Dernier de Paris pour la maison, avant-dernier pour l'appartement : le 20e arrondissement se situe dans le bas du classement parisien dans les deux cas, mais avec des chiffres très différents.
 
-### Sa place dans le département (Paris)
+### Appartements : 19e sur 20
 
-Au classement, Paris 20e Arrondissement est 3e sur 3 communes du département avec une médiane publiée, et 12e sur 4 366 en France. Paris 19e Arrondissement la précède de peu, à 13 273 €/m². L'échelle départementale des maisons va de 10 250 €/m² (Paris 20e Arrondissement) à 16 051 €/m² (Paris 16e Arrondissement).
+La médiane de 8 333 €/m² (1 970 ventes) se situe 14,0 % sous celle de Paris (9 690 €/m²). Le 13e arrondissement est un rang au-dessus (8 623 €/m²) et le 19e juste en dessous (8 016 €/m²). Le 6e atteint 14 039 €/m². Au niveau français, le 20e est 34e sur 1 776.
 
-### Appartements : le second visage de Paris 20e Arrondissement
+### Maisons : 3e sur 3
 
-Sur 1 970 ventes d'appartements en 2025, Paris 20e Arrondissement affiche une médiane de 8 333 €/m². Dans le département, Paris 6e Arrondissement est la plus chère (14 039 €/m²) et Paris 19e Arrondissement la plus abordable (8 016 €/m²) pour les appartements. Elle prend le rang 19e parmi 20 communes du département et le rang 34e sur 1 776 au niveau national. Ses voisines immédiates au classement sont Paris 13e Arrondissement (8 623 €/m²) au-dessus et Paris 19e Arrondissement (8 016 €/m²) en dessous. Face à la médiane départementale (Paris, 9 690 €/m²), l'écart est de 14,0 % en dessous.
+Trois arrondissements parisiens publient un prix de maison. Le 20e est le moins cher : 10 250 €/m² sur 25 ventes, soit 17,4 % de moins que la médiane de Paris (12 410 €/m²). Le 19e (13 273 €/m²) est au-dessus, le 16e domine à 16 051 €/m². Rang national : 12e sur 4 366.
 
-### Quel type de bien coûte le plus ?
+### Quel écart entre les deux ?
 
-Écart interne à la commune : 23,0 % de plus pour la maison que pour l'appartement.
-
-Ces médianes viennent de ventes réelles enregistrées : elles aident à situer un marché, elles ne remplacent ni une estimation ni un prix d'annonce.
+La maison coûte 23,0 % de plus que l'appartement dans le 20e, un écart bien plus modeste que dans les autres arrondissements qui publient les deux chiffres. Avec 25 ventes seulement, la médiane des maisons doit se lire comme une tendance.

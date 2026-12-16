@@ -8,18 +8,16 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-À Paris 11e Arrondissement, la médiane des appartements ressort à 9 922 €/m² pour 2025, sur 2 370 ventes enregistrées. Paris 11e Arrondissement figure à la 12e place départementale (20 communes avec une médiane) et à la 18e place nationale (1 776). Ses voisines immédiates au classement sont Paris 17e Arrondissement (10 046 €/m²) au-dessus et Paris 15e Arrondissement (9 474 €/m²) en dessous.
+Avec 2 370 ventes d'appartements en 2025, le 11e arrondissement dispose d'un échantillon très large. Sa médiane est de 9 922 €/m², soit 2,4 % de plus que la médiane de Paris (9 690 €/m²).
 
-### Repère départemental : Paris
+### Au milieu du classement
 
-Dans le département (Paris), la médiane vaut 9 690 €/m² ; Paris 11e Arrondissement s'en écarte de 2,4 % au-dessus. L'échelle départementale des appartements va de 8 016 €/m² (Paris 19e Arrondissement) à 14 039 €/m² (Paris 6e Arrondissement).
+Douzième sur 20 arrondissements, le 11e se glisse entre le 17e (10 046 €/m²) et le 15e (9 474 €/m²). Cela fait de lui un arrondissement tout juste au-dessus de la médiane parisienne. Les extrêmes parisiens restent éloignés : le 6e arrondissement atteint 14 039 €/m², le 19e se contente de 8 016 €/m². Au niveau national, le 11e se classe 18e sur 1 776 communes.
 
-### Et les maisons ?
+### Pas de lecture pour les maisons
 
-Pour les maisons, le volume de ventes reste sous le seuil de 20 : la médiane n'est donc pas affichée.
+Il n'y a pas assez de ventes de maisons (moins de 20) pour publier une médiane, ce qui est attendu dans un arrondissement parisien. Seul l'appartement est donc traité ici.
 
-### Lire la médiane avec prudence
+### À retenir pour votre projet
 
-Cette médiane ne dit pas combien vaut un logement précis : elle partage les ventes en deux moitiés égales. La moitié des appartements s'est vendue en dessous, l'autre moitié au-dessus, ce qui laisse une large marge selon la surface et la qualité du bien.
-
-Il s'agit de médianes de transactions effectives, utiles pour comparer, mais qui ne disent rien du prix d'un logement précis.
+Si vous comparez le 11e à ses voisins, l'écart au mètre carré reste réduit par rapport à la dispersion entre arrondissements. Un étage élevé, un état refait ou une orientation peuvent compter davantage que l'adresse exacte.

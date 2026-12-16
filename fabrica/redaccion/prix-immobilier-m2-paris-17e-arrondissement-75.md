@@ -8,18 +8,14 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-Paris 17e Arrondissement : 10 046 €/m² de médiane pour les appartements vendus en 2025 (2 488 transactions). Le département (Paris) se situe à 9 690 €/m² : la commune se place 3,7 % au-dessus.
+### Le 17e, un seul type de bien mais un large échantillon
 
-### Paris 17e Arrondissement dans le classement
+Le 17e arrondissement n'a de médiane publiable que pour l'appartement, car les ventes de maisons y sont inférieures à 20. En revanche, l'appartement bénéficie d'un volume important : 2 488 ventes en 2025, pour une médiane de 10 046 €/m².
 
-Paris 17e Arrondissement figure à la 11e place départementale (20 communes avec une médiane) et à la 17e place nationale (1 776). Ses voisines immédiates au classement sont Paris 9e Arrondissement (10 826 €/m²) au-dessus et Paris 11e Arrondissement (9 922 €/m²) en dessous. Les bornes du département pour les appartements : Paris 6e Arrondissement en haut (14 039 €/m²), Paris 19e Arrondissement en bas (8 016 €/m²).
+### Au-dessus de Paris
 
-### Et les maisons ?
+C'est 3,7 % de plus que la médiane parisienne (9 690 €/m²). Le 17e est 11e sur 20, avec le 9e arrondissement un cran au-dessus (10 826 €/m²) et le 11e un cran en dessous (9 922 €/m²). On voit que les quelques centaines d'euros qui séparent ces trois arrondissements sont inférieures à l'écart entre le 6e (14 039 €/m²) et le 19e (8 016 €/m²). Au niveau national, le 17e est 17e sur 1 776.
 
-Aucune médiane n'est publiée pour les maisons, faute d'au moins 20 ventes enregistrées dans la commune.
+### Comment lire ce chiffre
 
-### Lire la médiane avec prudence
-
-Pour comparer deux communes, regardez d'abord l'écart avec la médiane du département, puis le rang. Plus le nombre de ventes est élevé, plus la médiane est stable ; une médiane bâtie sur peu de ventes bouge davantage d'une année à l'autre.
-
-Ces médianes viennent de ventes réelles enregistrées : elles aident à situer un marché, elles ne remplacent ni une estimation ni un prix d'annonce.
+Les arrondissements de la partie médiane du classement, dont fait partie le 17e, offrent un bon terrain de comparaison : leurs médianes sont proches. Plutôt que de chercher le moins cher, comparez à surface et état équivalents, et gardez en tête qu'une médiane ne remplace pas une estimation.

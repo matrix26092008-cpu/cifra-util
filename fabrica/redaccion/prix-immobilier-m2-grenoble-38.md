@@ -8,18 +8,16 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-À Grenoble, la médiane des maisons ressort à 3 284 €/m² pour 2025, sur 49 ventes enregistrées. Le département (Isère) se situe à 2 758 €/m² : la commune se place 19,1 % au-dessus.
+Grenoble est solidement classée au milieu des communes de l'Isère pour l'appartement, mais son chiffre de maisons, lui, doit se lire avec réserve : seulement 49 ventes en 2025.
 
-### Sa place dans le département (Isère)
+### Appartements : à égalité avec Villard-Bonnot
 
-Parmi 82 communes du département, Grenoble se classe 26e ; sur 4 366 communes françaises, 972e. Le classement la place entre Villard-Bonnot (3 334 €/m²) et Charvieu-Chavagneux (3 239 €/m²). L'échelle départementale des maisons va de 1 667 €/m² (La Mure) à 4 650 €/m² (Montbonnot-Saint-Martin).
+La médiane de 2 492 €/m² (2 255 ventes) est identique à celle de Villard-Bonnot. Bourgoin-Jallieu est juste au-dessus à 2 506 €/m². Grenoble est 32e sur 58 communes, à 1,3 % de la médiane départementale (2 526 €/m²), qu'elle ne rejoint pas tout à fait. Huez est la plus chère (7 586 €/m²), La Mure la moins chère (1 507 €/m²). Rang français : 1 139e sur 1 776.
 
-### Le marché des appartements
+### Maisons : 19,1 % au-dessus
 
-Grenoble : 2 492 €/m² de médiane pour les appartements vendus en 2025 (2 255 transactions). Face à la médiane départementale (Isère, 2 526 €/m²), l'écart est de 1,3 % en dessous. Au classement, Grenoble est 32e sur 58 communes du département avec une médiane publiée, et 1 139e sur 1 776 en France. Juste devant : Bourgoin-Jallieu (2 506 €/m²). Juste derrière : Villard-Bonnot (2 492 €/m²). Dans le département, Huez est la plus chère (7 586 €/m²) et La Mure la plus abordable (1 507 €/m²) pour les appartements.
+Le prix de 3 284 €/m² classe Grenoble 26e sur 82. La médiane iséroise étant de 2 758 €/m², l'écart ressort à 19,1 %. Villard-Bonnot (3 334 €/m²) se trouve devant, Charvieu-Chavagneux (3 239 €/m²) derrière. Montbonnot-Saint-Martin représente le haut du département avec 4 650 €/m², La Mure le bas avec 1 667 €/m². Rang national : 972e sur 4 366.
 
-### Maison contre appartement
+### Un supplément de 31,8 % pour la maison
 
-À Grenoble, la médiane de la maison est supérieure de 31,8 % à celle de l'appartement.
-
-Ces médianes viennent de ventes réelles enregistrées : elles aident à situer un marché, elles ne remplacent ni une estimation ni un prix d'annonce.
+La maison coûte 31,8 % de plus que l'appartement au mètre carré, un écart important. Il faut toutefois le nuancer : un marché aussi mince en maisons peut bouger sensiblement avec peu de transactions.

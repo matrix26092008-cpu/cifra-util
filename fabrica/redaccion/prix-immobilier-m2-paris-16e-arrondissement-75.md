@@ -8,18 +8,16 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-16
 ---
 
-Pour les maisons, Paris 16e Arrondissement est elle-même la commune la plus chère du département (16 051 €/m²) ; la plus abordable est Paris 20e Arrondissement (10 250 €/m²). À Paris 16e Arrondissement, la médiane des maisons ressort à 16 051 €/m² pour 2025, sur 23 ventes enregistrées.
+Seulement 23 ventes de maisons, et pourtant un titre : la maison du 16e arrondissement est la plus chère de Paris, à 16 051 €/m², deuxième sur 4 366 communes en France. Il faut lire ce chiffre avec la prudence que commande un échantillon si étroit.
 
-### Un prix à situer dans le département
+### Maisons : première des trois
 
-Le département (Paris) se situe à 12 410 €/m² : la commune se place 29,3 % au-dessus. Paris 16e Arrondissement occupe la première place parmi les 3 communes du département disposant d'une médiane, et la 2e place sur 4 366 en France. Paris 19e Arrondissement la suit, à 13 273 €/m².
+À Paris, seuls trois arrondissements publient une médiane de maison. Le 16e est en tête, devant le 19e (13 273 €/m²) et le 20e (10 250 €/m²). La médiane parisienne des maisons vaut 12 410 €/m² ; le 16e la dépasse de 29,3 %.
 
-### Appartements : le second visage de Paris 16e Arrondissement
+### Appartements : neuvième de la capitale
 
-Paris 16e Arrondissement : 10 857 €/m² de médiane pour les appartements vendus en 2025 (2 376 transactions). Les bornes du département pour les appartements : Paris 6e Arrondissement en haut (14 039 €/m²), Paris 19e Arrondissement en bas (8 016 €/m²). Parmi 20 communes du département, Paris 16e Arrondissement se classe 9e ; sur 1 776 communes françaises, 14e. Le classement la place entre Paris 2e Arrondissement (11 111 €/m²) et Paris 9e Arrondissement (10 826 €/m²). Dans le département (Paris), la médiane vaut 9 690 €/m² ; Paris 16e Arrondissement s'en écarte de 12,0 % au-dessus.
+Les appartements offrent un échantillon bien plus large, avec 2 376 ventes. La médiane de 10 857 €/m² excède de 12,0 % celle de Paris (9 690 €/m²). Le 16e est 9e sur 20, entre le 2e arrondissement (11 111 €/m²) et le 9e (10 826 €/m²). Le 6e arrondissement domine avec 14 039 €/m², le 19e clôt la liste avec 8 016 €/m². En France, il est 14e sur 1 776.
 
-### Maison contre appartement
+### Une prime de 47,8 % pour la maison
 
-Entre les deux types de biens, la maison est 47,8 % plus chère au mètre carré que l'appartement à Paris 16e Arrondissement.
-
-Gardez en tête qu'une médiane résume des ventes déjà conclues : elle sert de repère pour comparer, pas de tarif.
+La maison coûte 47,8 % de plus que l'appartement au mètre carré dans cet arrondissement. Compte tenu du faible nombre de maisons vendues, ce rapport indique un niveau plutôt qu'un tarif précis.
