@@ -1,0 +1,46 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <div class="cx-campo"><label for="c-demanda_calefaccion_kwh">{{T_dem_cal}}</label>
+          <div class="cx-entrada"><input id="c-demanda_calefaccion_kwh" type="number" inputmode="decimal"><span class="cx-uni">kWh/{{T_uni_anio}}</span></div>
+          <input class="cx-rango" id="s-demanda_calefaccion_kwh" type="range" aria-label="{{T_dem_cal}}">
+          <p class="cx-ayuda">{{T_ayuda_dem}}</p></div>
+        <div class="cx-campo"><label for="c-demanda_acs_kwh">{{T_dem_acs}}</label>
+          <div class="cx-entrada"><input id="c-demanda_acs_kwh" type="number" inputmode="decimal"><span class="cx-uni">kWh/{{T_uni_anio}}</span></div>
+          <input class="cx-rango" id="s-demanda_acs_kwh" type="range" aria-label="{{T_dem_acs}}">
+          <p class="cx-ayuda">{{T_ayuda_acs}}</p></div>
+        <div class="cx-campo"><label for="c-tecnologia">{{T_tecnologia}}</label>
+          <select id="c-tecnologia"><option value="aerotermia">{{T_tec_aerotermia}}</option><option value="geotermia">{{T_tec_geotermia}}</option><option value="hidrotermia">{{T_tec_hidrotermia}}</option><option value="propio">{{T_tec_propio}}</option></select></div>
+        <div class="cx-campo cx-oculto" id="f-scop"><label for="c-scop_propio">{{T_scop}}</label>
+          <div class="cx-entrada"><input id="c-scop_propio" type="number" inputmode="decimal"><span class="cx-uni">SCOP</span></div>
+          <input class="cx-rango" id="s-scop_propio" type="range" aria-label="{{T_scop}}">
+          <p class="cx-ayuda">{{T_ayuda_scop}}</p></div>
+        <div class="cx-campo"><label for="c-sistema_anterior">{{T_anterior}}</label>
+          <select id="c-sistema_anterior"><option value="caldera">{{T_ant_caldera}}</option><option value="resistencia">{{T_ant_resistencia}}</option><option value="aerotermica">{{T_ant_aerotermica}}</option><option value="geotermia_suelo">{{T_ant_geotermia_suelo}}</option><option value="geotermia_agua">{{T_ant_geotermia_agua}}</option></select></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res_consumo}}</p>
+        <div class="cx-cifra num" id="r-bomba">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_cal}}</span><b id="r-cal">—</b></li>
+          <li id="f-acs"><span>{{T_res_acs}}</span><b id="r-acs">—</b></li>
+          <li><span>{{T_res_ant}}</span><b id="r-ant">—</b></li>
+          <li><span>{{T_res_ahorro}}</span><b id="r-ahorro">—</b></li>
+          <li><span>{{T_res_scop}}</span><b id="r-scop">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-barras"></div>
+        </div>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

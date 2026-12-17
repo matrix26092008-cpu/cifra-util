@@ -1,0 +1,233 @@
+{
+ "formula": {
+  "id": "dias_entre_fechas__fr",
+  "descripcion": "Jours calendaires entre deux dates et échéance d'un délai en jours calendaires (date plus ou moins N jours), avec la règle de décompte des délais en procédure civile.",
+  "fuente": "Justice.fr (Service-Public, Direction de l'information légale et administrative), « Comment calcule-t-on un délai dans une procédure civile ? » : pour un délai en jours, le jour de départ est le jour suivant l'acte ou l'événement qui fait courir le délai, et le dernier jour compte entièrement",
+  "url_fuente": "https://www.justice.fr/fiche/calcule-on-delai-procedure-civile",
+  "tipo_fuente": "oficial",
+  "formula": "jours entre deux dates = date finale − date initiale (le jour de l'acte ne compte pas, week-ends et jours fériés comptent) ; échéance d'un délai de N jours = date de départ + N jours ; compter aussi le jour initial (option) ajoute 1",
+  "verificado_el": "2026-12-17",
+  "modulo": "dias_entre_fechas",
+  "avisos_obligatorios": [
+   "jours calendaires"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "entre",
+     "fecha_inicio": "2024-01-01",
+     "fecha_fin": "2025-01-01"
+    },
+    "esperado": 366,
+    "esperado_detalle": {
+     "semanas": 52,
+     "dias_resto": 2,
+     "sentido": 1,
+     "dia_semana_inicio": 1,
+     "dia_semana_fin": 3
+    },
+    "origen": "2024 es bisiesto (366 días); semanas 366 = 52·7 + 2; 1-1-2024 fue lunes y 1-1-2025 miércoles (comprobado con GNU date)"
+   },
+   {
+    "entrada": {
+     "modo": "entre",
+     "fecha_inicio": "2023-01-01",
+     "fecha_fin": "2024-01-01"
+    },
+    "esperado": 365,
+    "esperado_detalle": {
+     "semanas": 52,
+     "dias_resto": 1
+    },
+    "origen": "2023 no es bisiesto: 365 días = 52·7 + 1"
+   },
+   {
+    "entrada": {
+     "modo": "entre",
+     "fecha_inicio": "2026-03-01",
+     "fecha_fin": "2026-03-31"
+    },
+    "esperado": 30,
+    "esperado_detalle": {
+     "dia_semana_inicio": 7,
+     "dia_semana_fin": 2
+    },
+    "origen": "Art. 5 CC: el día inicial se excluye, del 1 al 31 de marzo hay 30 días (a mano y con GNU date)"
+   },
+   {
+    "entrada": {
+     "modo": "entre",
+     "fecha_inicio": "2026-03-01",
+     "fecha_fin": "2026-03-31",
+     "incluir_inicio": 1
+    },
+    "esperado": 31,
+    "esperado_detalle": {
+     "semanas": 4,
+     "dias_resto": 3
+    },
+    "origen": "Mismo caso contando también el día inicial: 30 + 1 = 31 (opción del usuario, no del art. 5)"
+   },
+   {
+    "entrada": {
+     "modo": "entre",
+     "fecha_inicio": "2026-02-26",
+     "fecha_fin": "2026-02-26"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "sentido": 0,
+     "dia_semana_inicio": 4
+    },
+    "origen": "Caso límite: misma fecha, 0 días"
+   },
+   {
+    "entrada": {
+     "modo": "entre",
+     "fecha_inicio": "2026-02-26",
+     "fecha_fin": "2026-02-26",
+     "incluir_inicio": 1
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "sentido": 0
+    },
+    "origen": "Caso límite: misma fecha contando el día inicial, 1 día"
+   },
+   {
+    "entrada": {
+     "modo": "entre",
+     "fecha_inicio": "2025-03-10",
+     "fecha_fin": "2025-03-01"
+    },
+    "esperado": 9,
+    "esperado_detalle": {
+     "sentido": -1,
+     "dia_semana_inicio": 1,
+     "dia_semana_fin": 6
+    },
+    "origen": "Caso límite: fecha final anterior; 9 días de diferencia (10 − 1)"
+   },
+   {
+    "entrada": {
+     "modo": "entre",
+     "fecha_inicio": "1900-02-28",
+     "fecha_fin": "1900-03-01"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "sentido": 1
+    },
+    "origen": "Caso límite: 1900 no es bisiesto (divisible por 100 y no por 400), del 28 de febrero al 1 de marzo hay 1 día (GNU date)"
+   },
+   {
+    "entrada": {
+     "modo": "entre",
+     "fecha_inicio": "2000-02-28",
+     "fecha_fin": "2000-03-01"
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "sentido": 1
+    },
+    "origen": "Caso límite: 2000 sí es bisiesto (divisible por 400), existe el 29 de febrero: 2 días (GNU date)"
+   },
+   {
+    "entrada": {
+     "modo": "sumar",
+     "fecha_inicio": "2026-12-16",
+     "dias": 30
+    },
+    "esperado": 30,
+    "esperado_detalle": {
+     "fecha_fin": "2027-01-15",
+     "dia_semana_inicio": 3,
+     "dia_semana_fin": 5,
+     "semanas": 4,
+     "dias_resto": 2
+    },
+    "origen": "16-12-2026 + 30 días: 15 días hasta el 31-12 y 15 más = 15-01-2027, viernes (a mano y con GNU date)"
+   },
+   {
+    "entrada": {
+     "modo": "sumar",
+     "fecha_inicio": "2024-02-28",
+     "dias": 2
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "fecha_fin": "2024-03-01",
+     "dia_semana_fin": 5
+    },
+    "origen": "Caso límite: año bisiesto, 28-02-2024 + 2 = 1-3-2024 (pasa por el 29 de febrero), viernes"
+   },
+   {
+    "entrada": {
+     "modo": "sumar",
+     "fecha_inicio": "2025-01-31",
+     "dias": 30
+    },
+    "esperado": 30,
+    "esperado_detalle": {
+     "fecha_fin": "2025-03-02",
+     "dia_semana_fin": 7
+    },
+    "origen": "31-01-2025 + 30: +28 llega al 28-02 y +2 al 2-3-2025, domingo (GNU date)"
+   },
+   {
+    "entrada": {
+     "modo": "sumar",
+     "fecha_inicio": "2026-01-15",
+     "dias": -15
+    },
+    "esperado": 15,
+    "esperado_detalle": {
+     "fecha_fin": "2025-12-31",
+     "sentido": -1,
+     "dia_semana_fin": 3
+    },
+    "origen": "Hacia atrás: 15-01-2026 − 15 días = 31-12-2025, miércoles (GNU date)"
+   },
+   {
+    "entrada": {
+     "modo": "sumar",
+     "fecha_inicio": "2026-02-26",
+     "dias": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "fecha_fin": "2026-02-26",
+     "sentido": 0
+    },
+    "origen": "Caso límite: sumar 0 días deja la misma fecha"
+   }
+  ],
+  "calculadora": "dias_entre_fechas",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "tema": {
+  "id": "calc-dias-entre-fechas-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "dias_entre_fechas__fr",
+  "slug": "calculateur-nombre-de-jours-entre-deux-dates",
+  "titulo_provisional": "Calculateur de jours entre deux dates : compter ou ajouter des jours",
+  "palabras_clave": [
+   "calcul nombre de jours entre deux dates",
+   "nombre de jours entre deux dates",
+   "calculer le nombre de jours entre deux dates",
+   "calculatrice de dates ajouter des jours",
+   "date plus 30 jours",
+   "combien de jours avant une date",
+   "calcul de délai en jours",
+   "calcul de jours calendaires"
+  ],
+  "idioma": "fr",
+  "pais": "FR",
+  "grupo": "dias_entre_fechas"
+ },
+ "dominios_nuevos": [
+  "www.justice.fr"
+ ]
+}

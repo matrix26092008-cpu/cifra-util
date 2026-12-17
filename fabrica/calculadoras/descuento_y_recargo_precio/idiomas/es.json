@@ -1,0 +1,95 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora de descuentos y recargos sucesivos",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "No suma los porcentajes: cada uno se aplica sobre el precio anterior.",
+  "aviso_texto": "El resultado no incluye impuestos: si el precio de partida ya los lleva, el final también, y si no los lleva, tampoco. Es un cálculo aritmético orientativo; comprueba las condiciones de la oferta, porque algunas tiendas aplican los descuentos sobre el precio de partida y no uno tras otro.",
+  "nota_metodo": "El Manual básico de estadística del INE (capítulo 6) explica que el cambio porcentual se calcula sobre una base (A − B) / B · 100 y que sumar porcentajes de pasos sucesivos es un error frecuente: hay que pasar cada porcentaje a índice de variación y multiplicar. Esta calculadora aplica un factor 1 − p/100 en cada descuento y 1 + p/100 en cada recargo sobre el precio resultante del paso anterior. Tu caso concreto puede variar.",
+  "formula_html": "Precio tras cada ajuste = precio anterior · (1 − p/100) si es descuento, o · (1 + p/100) si es recargo. Variación total % = (precio final / precio inicial − 1) · 100."
+ },
+ "t": {
+  "titulo": "Calcula el precio final con descuentos y recargos sucesivos",
+  "ejemplo": "Valores de ejemplo: cámbialos por los tuyos.",
+  "precio": "Precio inicial",
+  "ayuda_precio": "Pon el precio sin impuestos o el precio final de la etiqueta; la calculadora no calcula impuestos.",
+  "paso_1": "Primer ajuste",
+  "paso_2": "Segundo ajuste (opcional)",
+  "paso_3": "Tercer ajuste (opcional)",
+  "paso_4": "Cuarto ajuste (opcional)",
+  "tipo": "Tipo",
+  "descuento": "Descuento",
+  "recargo": "Recargo",
+  "porcentaje": "Porcentaje",
+  "res_final": "Precio final",
+  "nota_baja": "Pagas un {p} % menos que el precio inicial",
+  "nota_sube": "Pagas un {p} % más que el precio inicial",
+  "nota_igual": "El precio final es igual que el inicial",
+  "res_dif": "Diferencia con el precio inicial",
+  "res_var": "Variación total real",
+  "res_suma": "Si sumaras los porcentajes (error)",
+  "graf_titulo": "Precio tras cada ajuste",
+  "aria_graf": "Barras con el precio inicial y el precio después de cada descuento o recargo",
+  "graf_inicial": "Inicial",
+  "graf_paso": "Ajuste {n}",
+  "tabla_resumen": "Ver el cálculo paso a paso",
+  "th_paso": "Ajuste",
+  "th_base": "Precio antes",
+  "th_importe": "Importe",
+  "th_precio": "Precio después",
+  "voz": "Un precio de {i} queda en {f} tras los ajustes."
+ },
+ "err": {
+  "precio_inicial": "Escribe un precio inicial mayor que 0.",
+  "tipo_1": "Elige descuento o recargo en el ajuste 1.",
+  "porcentaje_1": "Escribe al menos un porcentaje. El porcentaje del ajuste 1 debe estar entre 0 y 100 en un descuento, o entre 0 y 1.000 en un recargo.",
+  "tipo_2": "Elige descuento o recargo en el ajuste 2.",
+  "porcentaje_2": "El porcentaje del ajuste 2 debe estar entre 0 y 100 en un descuento, o entre 0 y 1.000 en un recargo.",
+  "tipo_3": "Elige descuento o recargo en el ajuste 3.",
+  "porcentaje_3": "El porcentaje del ajuste 3 debe estar entre 0 y 100 en un descuento, o entre 0 y 1.000 en un recargo.",
+  "tipo_4": "Elige descuento o recargo en el ajuste 4.",
+  "porcentaje_4": "El porcentaje del ajuste 4 debe estar entre 0 y 100 en un descuento, o entre 0 y 1.000 en un recargo."
+ },
+ "cfg": {
+  "campos": {
+   "precio_inicial": {
+    "min": 0.01,
+    "max": 1000000000,
+    "rmin": 1,
+    "rmax": 1000,
+    "paso_rango": 1,
+    "valor": 200
+   },
+   "porcentaje_1": {
+    "min": 0,
+    "max": 1000,
+    "rmin": 0,
+    "rmax": 100,
+    "paso_rango": 1,
+    "valor": 20
+   },
+   "porcentaje_2": {
+    "min": 0,
+    "max": 1000,
+    "rmin": 0,
+    "rmax": 100,
+    "paso_rango": 1,
+    "valor": 10
+   },
+   "porcentaje_3": {
+    "min": 0,
+    "max": 1000,
+    "rmin": 0,
+    "rmax": 100,
+    "paso_rango": 1
+   },
+   "porcentaje_4": {
+    "min": 0,
+    "max": 1000,
+    "rmin": 0,
+    "rmax": 100,
+    "paso_rango": 1
+   }
+  },
+  "locale": null
+ }
+}

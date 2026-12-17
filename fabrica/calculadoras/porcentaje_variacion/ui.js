@@ -1,9 +1,9 @@
 (function(){
-  var ids=['valor_inicial','valor_final','parte','total','valor','porcentaje'],voz=null;
+  var ids=['valor_inicial','valor_final','parte','total','valor','porcentaje'],voz=null,PCT=CFG.pct!==undefined?CFG.pct:' %';
   ids.forEach(iniciarCampo);parametrosUrl(ids,['modo']);ids.forEach(sincronizar);
   function modo(){var r=document.querySelector('input[name="modo"]:checked');return r?r.value:'variacion';}
   function num(x,d){return fmt(x,d===undefined?2:d);}
-  function pc(x){return num(x,2)+' %';}
+  function pc(x){return num(x,2)+PCT;}
   function barras(filas,max){
     var W=640,H=30+filas.length*44,ml=170,mr=16,s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+escapar(T('aria_graf'))+'">';
     filas.forEach(function(f,i){
@@ -22,7 +22,7 @@
     mostrarError('');
     var r=d.resultado;
     $('e-principal').textContent=T('res_'+m);
-    if(m==='variacion'||m==='proporcion'){$('r-principal').textContent=(m==='variacion'&&r>0?'+':'')+num(r,2)+' %';}
+    if(m==='variacion'||m==='proporcion'){$('r-principal').textContent=(m==='variacion'&&r>0?'+':'')+num(r,2)+PCT;}
     else $('r-principal').textContent=num(r,2);
     if(m==='variacion'){
       $('r-nota').textContent=r>0?T('nota_sube'):(r<0?T('nota_baja'):T('nota_igual'));

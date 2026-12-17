@@ -1,6 +1,6 @@
 (function(){
   var ids=['valor','de','a'],voz=null;
-  var EJ={longitud:{v:10,de:'km',a:'mi'},masa:{v:70,de:'kg',a:'lb'},volumen:{v:3,de:'gal',a:'L'},temperatura:{v:20,de:'C',a:'F'}};
+  var EJ=CFG.ejemplos||{longitud:{v:10,de:'km',a:'mi'},masa:{v:70,de:'kg',a:'lb'},volumen:{v:3,de:'gal',a:'L'},temperatura:{v:20,de:'C',a:'F'}};
   function mag(){var r=document.querySelector('input[name="magnitud"]:checked');return r?r.value:'longitud';}
   function llenar(sel,m,sel_v){var h='';Object.keys(UNIDADES[m]).forEach(function(u){h+='<option value="'+u+'">'+escapar(T('u_'+u))+'</option>';});sel.innerHTML=h;sel.value=sel_v;}
   function aplicarMag(m,ej){

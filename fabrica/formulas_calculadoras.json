@@ -1,33 +1,48 @@
 {
  "_descripcion": "Registro de fórmulas de las CALCULADORAS (no confundir con formulas_verificadas.json, que es para pensiones e impuestos y debe seguir vacío). Cada entrada: id, descripcion, fuente, url_fuente, tipo_fuente («oficial» | «publicacion_cientifica»), formula (texto), verificado_el, modulo (fabrica/formulas/<modulo>.py con calcular(**entrada) y detalle(**entrada)), casos_prueba (≥5: entrada, esperado, origen; los esperados salen de un cálculo independiente, nunca del propio módulo). Ver fabrica/CALCULADORAS.md.",
  "dominios_oficiales": [
+  "catalog.fdic.gov",
   "clientebancario.bde.es",
   "economiapertutti.bancaditalia.it",
   "nvlpubs.nist.gov",
   "presse.economie.gouv.fr",
   "revista.dgt.es",
   "sede.agenciatributaria.gob.es",
+  "service.destatis.de",
   "www.bafin.de",
+  "www.bancaditalia.it",
   "www.bde.es",
   "www.bipm.org",
+  "www.bls.gov",
   "www.boe.es",
   "www.bundesbank.de",
   "www.cdc.gov",
+  "www.cde.ca.gov",
   "www.cnmv.es",
   "www.consumerfinance.gov",
+  "www.education.gouv.fr",
   "www.efsa.europa.eu",
   "www.epicentro.iss.it",
   "www.finanzasparatodos.es",
+  "www.gesetze-im-internet.de",
   "www.idae.es",
   "www.ine.es",
+  "www.insee.fr",
   "www.investor.gov",
+  "www.istat.it",
+  "www.justice.fr",
+  "www.kmk.org",
   "www.mesquestionsdargent.fr",
+  "www.mim.gov.it",
   "www.miteco.gob.es",
   "www.mivau.gob.es",
   "www.nist.gov",
+  "www.normattiva.it",
   "www.sanidad.gob.es",
   "www.seg-social.es",
-  "www.who.int"
+  "www.uscourts.gov",
+  "www.who.int",
+  "www2.census.gov"
  ],
  "dominios_publicacion_cientifica": [
   "doi.org"
@@ -11031,6 +11046,4777 @@
      "origen": "0,6·9,37 = 5,622 y 0,4·8,915 = 3,566, suma 9,188 (exacta); productos 8,5·0,2 = 1,7; 9,5·0,1 = 0,95; 6,8·0,2 = 1,36; las 2 mejores: 1,7 + 1,36 = 3,06; 9,188 + 3,06 = 12,248"
     }
    ]
+  },
+  {
+   "id": "area_perimetro_figuras__de",
+   "descripcion": "Flächeninhalt und Umfang von Quadrat, Rechteck, Dreieck (aus den drei Seiten) oder Kreis (aus dem Radius), mit dem Kreisumfang.",
+   "fuente": "Kultusministerkonferenz (KMK), «Bildungsstandards im Fach Mathematik für den Mittleren Schulabschluss» (Beschluss vom 4.12.2003), Leitidee Messen: «berechnen Flächeninhalt und Umfang von Rechteck, Dreieck und Kreis sowie daraus zusammengesetzten Figuren». Die Formeln sind die der Elementargeometrie; π = Math.PI",
+   "url_fuente": "https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2003/2003_12_04-Bildungsstandards-Mathe-Mittleren-SA.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Quadrat: A = a², U = 4a. Rechteck: A = a·b, U = 2(a+b). Dreieck: A = √(s(s−a)(s−b)(s−c)) mit s = (a+b+c)/2, U = a+b+c. Kreis: A = π·r², U = 2π·r",
+   "verificado_el": "2026-12-17",
+   "modulo": "area_perimetro_figuras",
+   "avisos_obligatorios": [
+    "Elementargeometrie"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "figura": "cuadrado",
+      "a": 5
+     },
+     "esperado": 25,
+     "esperado_detalle": {
+      "perimetro": 20
+     },
+     "origen": "Aritmética a mano: 5² = 25; 4·5 = 20"
+    },
+    {
+     "entrada": {
+      "figura": "rectangulo",
+      "a": 8,
+      "b": 5
+     },
+     "esperado": 40,
+     "esperado_detalle": {
+      "perimetro": 26
+     },
+     "origen": "Aritmética a mano: 8·5 = 40; 2·(8+5) = 26"
+    },
+    {
+     "entrada": {
+      "figura": "triangulo",
+      "a": 3,
+      "b": 4,
+      "c": 5
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "perimetro": 12
+     },
+     "origen": "Triángulo rectángulo 3-4-5: área = 3·4/2 = 6 (no por Herón); perímetro 3+4+5 = 12"
+    },
+    {
+     "entrada": {
+      "figura": "triangulo",
+      "a": 13,
+      "b": 14,
+      "c": 15
+     },
+     "esperado": 84,
+     "esperado_detalle": {
+      "perimetro": 42
+     },
+     "origen": "Triángulo 13-14-15: altura sobre el lado 14 = 12, área = 14·12/2 = 84 (ejemplo clásico); perímetro 42"
+    },
+    {
+     "entrada": {
+      "figura": "circulo",
+      "a": 5
+     },
+     "esperado": 78.539816,
+     "esperado_detalle": {
+      "perimetro": 31.415927,
+      "diametro": 10
+     },
+     "origen": "A = π·5² = 25π y P = 2π·5 = 10π con π = 3,14159265358979…; 25π = 78,539816…; 10π = 31,415927…"
+    },
+    {
+     "entrada": {
+      "figura": "circulo",
+      "a": 1
+     },
+     "esperado": 3.141593,
+     "esperado_detalle": {
+      "perimetro": 6.283185,
+      "diametro": 2
+     },
+     "origen": "Círculo unidad: área π = 3,14159265… y circunferencia 2π = 6,28318531…"
+    },
+    {
+     "entrada": {
+      "figura": "cuadrado",
+      "a": 0.5
+     },
+     "esperado": 0.25,
+     "esperado_detalle": {
+      "perimetro": 2
+     },
+     "origen": "Límite con decimales: 0,5² = 0,25; 4·0,5 = 2"
+    },
+    {
+     "entrada": {
+      "figura": "triangulo",
+      "a": 5,
+      "b": 5,
+      "c": 6
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "perimetro": 16
+     },
+     "origen": "Isósceles 5-5-6: altura sobre la base 6 = √(25−9) = 4, área = 6·4/2 = 12; perímetro 16"
+    },
+    {
+     "entrada": {
+      "figura": "rectangulo",
+      "a": 1000000,
+      "b": 0.001
+     },
+     "esperado": 1000,
+     "esperado_detalle": {
+      "perimetro": 2000000.002
+     },
+     "origen": "Límite de magnitudes: 1 000 000 · 0,001 = 1000; 2·(1 000 000 + 0,001) = 2 000 000,002"
+    }
+   ],
+   "calculadora": "area_perimetro_figuras",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "area_perimetro_figuras__en-us",
+   "descripcion": "Area and perimeter of a square, a rectangle, a triangle (from its three sides) or a circle (from its radius), with the circumference.",
+   "fuente": "California Department of Education, «California Common Core State Standards: Mathematics»: grade 6 (6.G.A.1) «Find the area of right triangles, other triangles, special quadrilaterals, and polygons»; grade 7 (7.G.B.4) «Know the formulas for the area and circumference of a circle and use them to solve problems». The formulas are those of elementary geometry; π = Math.PI",
+   "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Square: A = a², P = 4a. Rectangle: A = a·b, P = 2(a+b). Triangle: A = √(s(s−a)(s−b)(s−c)) with s = (a+b+c)/2, P = a+b+c. Circle: A = π·r², P = 2π·r",
+   "verificado_el": "2026-12-17",
+   "modulo": "area_perimetro_figuras",
+   "avisos_obligatorios": [
+    "elementary geometry"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "figura": "cuadrado",
+      "a": 5
+     },
+     "esperado": 25,
+     "esperado_detalle": {
+      "perimetro": 20
+     },
+     "origen": "Aritmética a mano: 5² = 25; 4·5 = 20"
+    },
+    {
+     "entrada": {
+      "figura": "rectangulo",
+      "a": 8,
+      "b": 5
+     },
+     "esperado": 40,
+     "esperado_detalle": {
+      "perimetro": 26
+     },
+     "origen": "Aritmética a mano: 8·5 = 40; 2·(8+5) = 26"
+    },
+    {
+     "entrada": {
+      "figura": "triangulo",
+      "a": 3,
+      "b": 4,
+      "c": 5
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "perimetro": 12
+     },
+     "origen": "Triángulo rectángulo 3-4-5: área = 3·4/2 = 6 (no por Herón); perímetro 3+4+5 = 12"
+    },
+    {
+     "entrada": {
+      "figura": "triangulo",
+      "a": 13,
+      "b": 14,
+      "c": 15
+     },
+     "esperado": 84,
+     "esperado_detalle": {
+      "perimetro": 42
+     },
+     "origen": "Triángulo 13-14-15: altura sobre el lado 14 = 12, área = 14·12/2 = 84 (ejemplo clásico); perímetro 42"
+    },
+    {
+     "entrada": {
+      "figura": "circulo",
+      "a": 5
+     },
+     "esperado": 78.539816,
+     "esperado_detalle": {
+      "perimetro": 31.415927,
+      "diametro": 10
+     },
+     "origen": "A = π·5² = 25π y P = 2π·5 = 10π con π = 3,14159265358979…; 25π = 78,539816…; 10π = 31,415927…"
+    },
+    {
+     "entrada": {
+      "figura": "circulo",
+      "a": 1
+     },
+     "esperado": 3.141593,
+     "esperado_detalle": {
+      "perimetro": 6.283185,
+      "diametro": 2
+     },
+     "origen": "Círculo unidad: área π = 3,14159265… y circunferencia 2π = 6,28318531…"
+    },
+    {
+     "entrada": {
+      "figura": "cuadrado",
+      "a": 0.5
+     },
+     "esperado": 0.25,
+     "esperado_detalle": {
+      "perimetro": 2
+     },
+     "origen": "Límite con decimales: 0,5² = 0,25; 4·0,5 = 2"
+    },
+    {
+     "entrada": {
+      "figura": "triangulo",
+      "a": 5,
+      "b": 5,
+      "c": 6
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "perimetro": 16
+     },
+     "origen": "Isósceles 5-5-6: altura sobre la base 6 = √(25−9) = 4, área = 6·4/2 = 12; perímetro 16"
+    },
+    {
+     "entrada": {
+      "figura": "rectangulo",
+      "a": 1000000,
+      "b": 0.001
+     },
+     "esperado": 1000,
+     "esperado_detalle": {
+      "perimetro": 2000000.002
+     },
+     "origen": "Límite de magnitudes: 1 000 000 · 0,001 = 1000; 2·(1 000 000 + 0,001) = 2 000 000,002"
+    }
+   ],
+   "calculadora": "area_perimetro_figuras",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "area_perimetro_figuras__fr",
+   "descripcion": "Aire et périmètre d'un carré, d'un rectangle, d'un triangle (à partir de ses trois côtés) ou d'un disque (à partir de son rayon), avec la longueur de la circonférence.",
+   "fuente": "Ministère de l'Éducation nationale, « Programme de mathématiques pour le cycle 4 » (annexe 2), automatismes : « Savoir calculer l'aire des figures planes usuelles : triangle, rectangle, disque ». Les formules sont celles de la géométrie élémentaire ; π = Math.PI",
+   "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Carré : A = a², P = 4a. Rectangle : A = a·b, P = 2(a+b). Triangle : A = √(s(s−a)(s−b)(s−c)) avec s = (a+b+c)/2, P = a+b+c. Disque : A = π·r², P = 2π·r",
+   "verificado_el": "2026-12-17",
+   "modulo": "area_perimetro_figuras",
+   "avisos_obligatorios": [
+    "géométrie élémentaire"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "figura": "cuadrado",
+      "a": 5
+     },
+     "esperado": 25,
+     "esperado_detalle": {
+      "perimetro": 20
+     },
+     "origen": "Aritmética a mano: 5² = 25; 4·5 = 20"
+    },
+    {
+     "entrada": {
+      "figura": "rectangulo",
+      "a": 8,
+      "b": 5
+     },
+     "esperado": 40,
+     "esperado_detalle": {
+      "perimetro": 26
+     },
+     "origen": "Aritmética a mano: 8·5 = 40; 2·(8+5) = 26"
+    },
+    {
+     "entrada": {
+      "figura": "triangulo",
+      "a": 3,
+      "b": 4,
+      "c": 5
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "perimetro": 12
+     },
+     "origen": "Triángulo rectángulo 3-4-5: área = 3·4/2 = 6 (no por Herón); perímetro 3+4+5 = 12"
+    },
+    {
+     "entrada": {
+      "figura": "triangulo",
+      "a": 13,
+      "b": 14,
+      "c": 15
+     },
+     "esperado": 84,
+     "esperado_detalle": {
+      "perimetro": 42
+     },
+     "origen": "Triángulo 13-14-15: altura sobre el lado 14 = 12, área = 14·12/2 = 84 (ejemplo clásico); perímetro 42"
+    },
+    {
+     "entrada": {
+      "figura": "circulo",
+      "a": 5
+     },
+     "esperado": 78.539816,
+     "esperado_detalle": {
+      "perimetro": 31.415927,
+      "diametro": 10
+     },
+     "origen": "A = π·5² = 25π y P = 2π·5 = 10π con π = 3,14159265358979…; 25π = 78,539816…; 10π = 31,415927…"
+    },
+    {
+     "entrada": {
+      "figura": "circulo",
+      "a": 1
+     },
+     "esperado": 3.141593,
+     "esperado_detalle": {
+      "perimetro": 6.283185,
+      "diametro": 2
+     },
+     "origen": "Círculo unidad: área π = 3,14159265… y circunferencia 2π = 6,28318531…"
+    },
+    {
+     "entrada": {
+      "figura": "cuadrado",
+      "a": 0.5
+     },
+     "esperado": 0.25,
+     "esperado_detalle": {
+      "perimetro": 2
+     },
+     "origen": "Límite con decimales: 0,5² = 0,25; 4·0,5 = 2"
+    },
+    {
+     "entrada": {
+      "figura": "triangulo",
+      "a": 5,
+      "b": 5,
+      "c": 6
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "perimetro": 16
+     },
+     "origen": "Isósceles 5-5-6: altura sobre la base 6 = √(25−9) = 4, área = 6·4/2 = 12; perímetro 16"
+    },
+    {
+     "entrada": {
+      "figura": "rectangulo",
+      "a": 1000000,
+      "b": 0.001
+     },
+     "esperado": 1000,
+     "esperado_detalle": {
+      "perimetro": 2000000.002
+     },
+     "origen": "Límite de magnitudes: 1 000 000 · 0,001 = 1000; 2·(1 000 000 + 0,001) = 2 000 000,002"
+    }
+   ],
+   "calculadora": "area_perimetro_figuras",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "area_perimetro_figuras__it",
+   "descripcion": "Area e perimetro di un quadrato, di un rettangolo, di un triangolo (dai tre lati) o di un cerchio (dal raggio), con la lunghezza della circonferenza.",
+   "fuente": "Ministero dell'istruzione, Indicazioni nazionali per il curricolo della scuola dell'infanzia e del primo ciclo d'istruzione (DM 254/2012), Matematica, scuola secondaria di primo grado: «Determinare l'area di semplici figure scomponendole in figure elementari [...] o utilizzando le più comuni formule» e «Calcolare l'area del cerchio e la lunghezza della circonferenza, conoscendo il raggio». Le formule sono quelle della geometria elementare; π = Math.PI",
+   "url_fuente": "https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Quadrato: A = a², P = 4a. Rettangolo: A = a·b, P = 2(a+b). Triangolo: A = √(s(s−a)(s−b)(s−c)) con s = (a+b+c)/2, P = a+b+c. Cerchio: A = π·r², P = 2π·r",
+   "verificado_el": "2026-12-17",
+   "modulo": "area_perimetro_figuras",
+   "avisos_obligatorios": [
+    "geometria elementare"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "figura": "cuadrado",
+      "a": 5
+     },
+     "esperado": 25,
+     "esperado_detalle": {
+      "perimetro": 20
+     },
+     "origen": "Aritmética a mano: 5² = 25; 4·5 = 20"
+    },
+    {
+     "entrada": {
+      "figura": "rectangulo",
+      "a": 8,
+      "b": 5
+     },
+     "esperado": 40,
+     "esperado_detalle": {
+      "perimetro": 26
+     },
+     "origen": "Aritmética a mano: 8·5 = 40; 2·(8+5) = 26"
+    },
+    {
+     "entrada": {
+      "figura": "triangulo",
+      "a": 3,
+      "b": 4,
+      "c": 5
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "perimetro": 12
+     },
+     "origen": "Triángulo rectángulo 3-4-5: área = 3·4/2 = 6 (no por Herón); perímetro 3+4+5 = 12"
+    },
+    {
+     "entrada": {
+      "figura": "triangulo",
+      "a": 13,
+      "b": 14,
+      "c": 15
+     },
+     "esperado": 84,
+     "esperado_detalle": {
+      "perimetro": 42
+     },
+     "origen": "Triángulo 13-14-15: altura sobre el lado 14 = 12, área = 14·12/2 = 84 (ejemplo clásico); perímetro 42"
+    },
+    {
+     "entrada": {
+      "figura": "circulo",
+      "a": 5
+     },
+     "esperado": 78.539816,
+     "esperado_detalle": {
+      "perimetro": 31.415927,
+      "diametro": 10
+     },
+     "origen": "A = π·5² = 25π y P = 2π·5 = 10π con π = 3,14159265358979…; 25π = 78,539816…; 10π = 31,415927…"
+    },
+    {
+     "entrada": {
+      "figura": "circulo",
+      "a": 1
+     },
+     "esperado": 3.141593,
+     "esperado_detalle": {
+      "perimetro": 6.283185,
+      "diametro": 2
+     },
+     "origen": "Círculo unidad: área π = 3,14159265… y circunferencia 2π = 6,28318531…"
+    },
+    {
+     "entrada": {
+      "figura": "cuadrado",
+      "a": 0.5
+     },
+     "esperado": 0.25,
+     "esperado_detalle": {
+      "perimetro": 2
+     },
+     "origen": "Límite con decimales: 0,5² = 0,25; 4·0,5 = 2"
+    },
+    {
+     "entrada": {
+      "figura": "triangulo",
+      "a": 5,
+      "b": 5,
+      "c": 6
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "perimetro": 16
+     },
+     "origen": "Isósceles 5-5-6: altura sobre la base 6 = √(25−9) = 4, área = 6·4/2 = 12; perímetro 16"
+    },
+    {
+     "entrada": {
+      "figura": "rectangulo",
+      "a": 1000000,
+      "b": 0.001
+     },
+     "esperado": 1000,
+     "esperado_detalle": {
+      "perimetro": 2000000.002
+     },
+     "origen": "Límite de magnitudes: 1 000 000 · 0,001 = 1000; 2·(1 000 000 + 0,001) = 2 000 000,002"
+    }
+   ],
+   "calculadora": "area_perimetro_figuras",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "consumo_calefaccion_bomba_calor",
+   "descripcion": "Electricidad al año que consume una bomba de calor (aerotermia, geotermia, hidrotermia o con tu SCOP) para calefacción y agua caliente, frente al consumo del sistema de calefacción anterior.",
+   "fuente": "IDAE, «Metodología de cálculo de ahorro de energía final en el ámbito de la Directiva de Eficiencia Energética. Instalación de bombas de calor» (Guías y metodologías 003, 23/06/2025), apartado 3, expresiones de CEFref y CEFpost y tablas 1 y 2",
+   "url_fuente": "https://www.idae.es/sites/default/files/estudios_informes_y_estadisticas/Metodologia_IDAE_reporte_ahorros_art-8_DEE_Bombas_de_calor.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "IDAE, Metodología de ahorro de energía final, instalación de bombas de calor (PDF abierto y leído con pdftotext el 17/12/2026). Fórmulas: CEFref = (Et_calef + Et_ACS) / Eff_sist_calef_ref; CEFpost = Et_calef / Rdto_calef + Et_ACS / Rdto_ACS; ahorro = CEFref − CEFpost, con la energía térmica igual a la demandada. Tabla 1 (rendimientos medios estacionales «en ausencia de esta información»): aerotermia 3,73 calefacción y 2,71 ACS; geotermia 4,81 y 3,40; hidrotermia 4,50 (sin valor de ACS). Tabla 2 (eficiencia del sistema de referencia): caldera de combustibles fósiles o biomasa 89 %, resistencia eléctrica 100 %, bomba aerotérmica 260 %, geotérmica ground source 320 %, groundwater 360 %. La metodología no incluye refrigeración y excluye el calor ambiental. La calculadora usa los rendimientos como valores de referencia y permite un SCOP propio."
+   ],
+   "formula": "consumo con bomba = demanda calefacción / SCOP calefacción + demanda ACS / SCOP ACS; consumo anterior = (demanda calefacción + demanda ACS) / eficiencia anterior; ahorro = consumo anterior − consumo con bomba",
+   "verificado_el": "2026-12-17",
+   "modulo": "consumo_calefaccion_bomba_calor",
+   "avisos_obligatorios": [
+    "El SCOP real depende de tu equipo"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "demanda_calefaccion_kwh": 10000,
+      "demanda_acs_kwh": 0,
+      "tecnologia": "aerotermia",
+      "sistema_anterior": "caldera"
+     },
+     "esperado": 2680.97,
+     "esperado_detalle": {
+      "consumo_anterior": 11235.96,
+      "ahorro_kwh": 8554.99,
+      "ahorro_pct": 76.14
+     },
+     "origen": "Tablas 1 y 2 de la metodología IDAE, aritmética a mano: 10 000/3,73 = 2 680,97 kWh con bomba; 10 000/0,89 = 11 235,96 kWh con caldera; ahorro 8 554,99 kWh (76,14 %)"
+    },
+    {
+     "entrada": {
+      "demanda_calefaccion_kwh": 8000,
+      "demanda_acs_kwh": 2000,
+      "tecnologia": "geotermia",
+      "sistema_anterior": "resistencia"
+     },
+     "esperado": 2251.44,
+     "esperado_detalle": {
+      "consumo_anterior": 10000.0,
+      "ahorro_kwh": 7748.56,
+      "ahorro_pct": 77.49
+     },
+     "origen": "Tablas 1 y 2 de la metodología IDAE, aritmética a mano: 8 000/4,81 + 2 000/3,40 = 1 663,20 + 588,24 = 2 251,44 kWh con bomba; resistencia (100 %): 10 000 kWh"
+    },
+    {
+     "entrada": {
+      "demanda_calefaccion_kwh": 6000,
+      "demanda_acs_kwh": 0,
+      "tecnologia": "hidrotermia",
+      "sistema_anterior": "caldera"
+     },
+     "esperado": 1333.33,
+     "esperado_detalle": {
+      "consumo_anterior": 6741.57,
+      "ahorro_kwh": 5408.24,
+      "ahorro_pct": 80.22
+     },
+     "origen": "6 000/4,50 = 1 333,33 kWh; caldera 6 000/0,89 = 6 741,57 kWh"
+    },
+    {
+     "entrada": {
+      "demanda_calefaccion_kwh": 9908,
+      "demanda_acs_kwh": 0,
+      "tecnologia": "propio",
+      "sistema_anterior": "caldera",
+      "scop_propio": 3
+     },
+     "esperado": 3302.67,
+     "esperado_detalle": {
+      "consumo_anterior": 11132.58,
+      "ahorro_kwh": 7829.92,
+      "ahorro_pct": 70.33
+     },
+     "origen": "Caso con SCOP del fabricante 3 (aritmética a mano): 9 908/3 = 3 302,67 kWh con bomba; caldera de la Tabla 2 de la metodología IDAE (89 %): 9 908/0,89 = 11 132,58 kWh"
+    },
+    {
+     "entrada": {
+      "demanda_calefaccion_kwh": 5000,
+      "demanda_acs_kwh": 0,
+      "tecnologia": "aerotermia",
+      "sistema_anterior": "aerotermica"
+     },
+     "esperado": 1340.48,
+     "esperado_detalle": {
+      "consumo_anterior": 1923.08,
+      "ahorro_kwh": 582.59,
+      "ahorro_pct": 30.29
+     },
+     "origen": "Caso límite de ahorro pequeño: 5 000/3,73 = 1 340,48 kWh frente a 5 000/2,60 = 1 923,08 kWh de la bomba aerotérmica anterior"
+    },
+    {
+     "entrada": {
+      "demanda_calefaccion_kwh": 0,
+      "demanda_acs_kwh": 3000,
+      "tecnologia": "aerotermia",
+      "sistema_anterior": "resistencia"
+     },
+     "esperado": 1107.01,
+     "esperado_detalle": {
+      "consumo_anterior": 3000.0,
+      "ahorro_kwh": 1892.99,
+      "ahorro_pct": 63.1
+     },
+     "origen": "Solo ACS: 3 000/2,71 = 1 107,01 kWh; resistencia 3 000 kWh"
+    }
+   ]
+  },
+  {
+   "id": "conversor_unidades__de",
+   "descripcion": "Rechnet Länge, Masse, Volumen und Temperatur zwischen SI-Einheiten und angloamerikanischen Einheiten (Zoll, Fuß, Meile, Pfund, Unze, US-Gallone, Grad Celsius, Kelvin und Fahrenheit) mit exakten Faktoren um.",
+   "fuente": "Internationales Büro für Maß und Gewicht (BIPM), «Das Internationale Einheitensystem (SI)», 9. Ausgabe: Meter, Kilogramm und Kelvin sind durch exakte Konstanten definiert, t/°C = T/K − 273,15; exakte Entsprechungen der gebräuchlichen Einheiten nach NIST Handbook 44, Anhang C, und NIST SP 811, Anhänge B.8 und B.9",
+   "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Länge: 1 in = 0,0254 m, 1 ft = 0,3048 m, 1 yd = 0,9144 m, 1 mi = 1609,344 m. Masse: 1 lb = 0,453 592 37 kg, 1 oz = 1/16 lb. Volumen: 1 US-Gallone = 3,785 411 784 L, 1 qt = 1/4 gal, 1 fl oz = 1/128 gal. Temperatur: T/K = t/°C + 273,15; t/°F = 1,8·t/°C + 32. Zielwert = Wert · Faktor(Ausgang) / Faktor(Ziel)",
+   "verificado_el": "2026-12-17",
+   "modulo": "conversor_unidades",
+   "avisos_obligatorios": [
+    "exakte Umrechnungsfaktoren"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "magnitud": "longitud",
+      "valor": 1,
+      "de": "km",
+      "a": "in"
+     },
+     "esperado": 39370.07874015748,
+     "origen": "1 km = 1000 m y 1 in = 0,0254 m exactos: 1000/0,0254 = 39 370,07874… (aritmética decimal a mano)"
+    },
+    {
+     "entrada": {
+      "magnitud": "longitud",
+      "valor": 26.2,
+      "de": "mi",
+      "a": "m"
+     },
+     "esperado": 42164.8128,
+     "origen": "26,2 · 1609,344 = 42 164,8128 (milla exacta, NIST SP 811 B.8)"
+    },
+    {
+     "entrada": {
+      "magnitud": "masa",
+      "valor": 100,
+      "de": "kg",
+      "a": "lb"
+     },
+     "esperado": 220.46226218487757,
+     "origen": "100 / 0,453 592 37 = 220,462 262 18… (libra exacta, NIST HB 44)"
+    },
+    {
+     "entrada": {
+      "magnitud": "volumen",
+      "valor": 2.5,
+      "de": "gal",
+      "a": "L"
+     },
+     "esperado": 9.46352946,
+     "origen": "2,5 · 3,785 411 784 = 9,463 529 46 (galón EE. UU. = 231 in³, NIST HB 44)"
+    },
+    {
+     "entrada": {
+      "magnitud": "volumen",
+      "valor": 10,
+      "de": "L",
+      "a": "floz"
+     },
+     "esperado": 338.14022701843,
+     "origen": "1 fl oz = 3,785 411 784/128 L = 0,029 573 529 562 5 L; 10/0,029 573 529 562 5 = 338,140 227…"
+    },
+    {
+     "entrada": {
+      "magnitud": "masa",
+      "valor": 1,
+      "de": "lb",
+      "a": "oz"
+     },
+     "esperado": 16,
+     "origen": "1 lb = 16 oz (onza avoirdupois, NIST SP 811)"
+    },
+    {
+     "entrada": {
+      "magnitud": "longitud",
+      "valor": 72,
+      "de": "in",
+      "a": "ft"
+     },
+     "esperado": 6,
+     "origen": "72 · 0,0254 / 0,3048 = 6 (12 in = 1 ft exacto)"
+    },
+    {
+     "entrada": {
+      "magnitud": "temperatura",
+      "valor": 100,
+      "de": "C",
+      "a": "F"
+     },
+     "esperado": 212,
+     "origen": "1,8 · 100 + 32 = 212 (punto de ebullición del agua a 1 atm en la escala Fahrenheit)"
+    },
+    {
+     "entrada": {
+      "magnitud": "temperatura",
+      "valor": 0,
+      "de": "K",
+      "a": "C"
+     },
+     "esperado": -273.15,
+     "origen": "Caso límite, BIPM: t/°C = T/K − 273,15 con T = 0 K (cero absoluto)"
+    },
+    {
+     "entrada": {
+      "magnitud": "temperatura",
+      "valor": -40,
+      "de": "C",
+      "a": "F"
+     },
+     "esperado": -40,
+     "origen": "Caso límite: −40 es el punto en que ambas escalas coinciden: 1,8·(−40) + 32 = −40"
+    },
+    {
+     "entrada": {
+      "magnitud": "temperatura",
+      "valor": 98.6,
+      "de": "F",
+      "a": "C"
+     },
+     "esperado": 37,
+     "origen": "(98,6 − 32)/1,8 = 37 (NIST SP 811 B.9)"
+    },
+    {
+     "entrada": {
+      "magnitud": "longitud",
+      "valor": 0,
+      "de": "m",
+      "a": "ft"
+     },
+     "esperado": 0,
+     "origen": "Caso límite: 0 m = 0 ft"
+    }
+   ],
+   "calculadora": "conversor_unidades",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "conversor_unidades__en-us",
+   "descripcion": "Converts length, mass, volume and temperature between SI and U.S. customary units (inch, foot, mile, pound, ounce, U.S. gallon, degrees Celsius, kelvin and Fahrenheit) with exact factors.",
+   "fuente": "International Bureau of Weights and Measures (BIPM), «The International System of Units (SI)», 9th edition: meter, kilogram and kelvin defined by exact constants and t/°C = T/K − 273.15; exact equivalents for customary units from NIST Handbook 44, Appendix C, and NIST SP 811, Appendices B.8 and B.9",
+   "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Length: 1 in = 0.0254 m, 1 ft = 0.3048 m, 1 yd = 0.9144 m, 1 mi = 1609.344 m. Mass: 1 lb = 0.453 592 37 kg, 1 oz = 1/16 lb. Volume: 1 U.S. gal = 3.785 411 784 L, 1 qt = 1/4 gal, 1 fl oz = 1/128 gal. Temperature: T/K = t/°C + 273.15; t/°F = 1.8·t/°C + 32. Target value = value · factor(source) / factor(target)",
+   "verificado_el": "2026-12-17",
+   "modulo": "conversor_unidades",
+   "avisos_obligatorios": [
+    "exact factors"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "magnitud": "longitud",
+      "valor": 1,
+      "de": "km",
+      "a": "in"
+     },
+     "esperado": 39370.07874015748,
+     "origen": "1 km = 1000 m y 1 in = 0,0254 m exactos: 1000/0,0254 = 39 370,07874… (aritmética decimal a mano)"
+    },
+    {
+     "entrada": {
+      "magnitud": "longitud",
+      "valor": 26.2,
+      "de": "mi",
+      "a": "m"
+     },
+     "esperado": 42164.8128,
+     "origen": "26,2 · 1609,344 = 42 164,8128 (milla exacta, NIST SP 811 B.8)"
+    },
+    {
+     "entrada": {
+      "magnitud": "masa",
+      "valor": 100,
+      "de": "kg",
+      "a": "lb"
+     },
+     "esperado": 220.46226218487757,
+     "origen": "100 / 0,453 592 37 = 220,462 262 18… (libra exacta, NIST HB 44)"
+    },
+    {
+     "entrada": {
+      "magnitud": "volumen",
+      "valor": 2.5,
+      "de": "gal",
+      "a": "L"
+     },
+     "esperado": 9.46352946,
+     "origen": "2,5 · 3,785 411 784 = 9,463 529 46 (galón EE. UU. = 231 in³, NIST HB 44)"
+    },
+    {
+     "entrada": {
+      "magnitud": "volumen",
+      "valor": 10,
+      "de": "L",
+      "a": "floz"
+     },
+     "esperado": 338.14022701843,
+     "origen": "1 fl oz = 3,785 411 784/128 L = 0,029 573 529 562 5 L; 10/0,029 573 529 562 5 = 338,140 227…"
+    },
+    {
+     "entrada": {
+      "magnitud": "masa",
+      "valor": 1,
+      "de": "lb",
+      "a": "oz"
+     },
+     "esperado": 16,
+     "origen": "1 lb = 16 oz (onza avoirdupois, NIST SP 811)"
+    },
+    {
+     "entrada": {
+      "magnitud": "longitud",
+      "valor": 72,
+      "de": "in",
+      "a": "ft"
+     },
+     "esperado": 6,
+     "origen": "72 · 0,0254 / 0,3048 = 6 (12 in = 1 ft exacto)"
+    },
+    {
+     "entrada": {
+      "magnitud": "temperatura",
+      "valor": 100,
+      "de": "C",
+      "a": "F"
+     },
+     "esperado": 212,
+     "origen": "1,8 · 100 + 32 = 212 (punto de ebullición del agua a 1 atm en la escala Fahrenheit)"
+    },
+    {
+     "entrada": {
+      "magnitud": "temperatura",
+      "valor": 0,
+      "de": "K",
+      "a": "C"
+     },
+     "esperado": -273.15,
+     "origen": "Caso límite, BIPM: t/°C = T/K − 273,15 con T = 0 K (cero absoluto)"
+    },
+    {
+     "entrada": {
+      "magnitud": "temperatura",
+      "valor": -40,
+      "de": "C",
+      "a": "F"
+     },
+     "esperado": -40,
+     "origen": "Caso límite: −40 es el punto en que ambas escalas coinciden: 1,8·(−40) + 32 = −40"
+    },
+    {
+     "entrada": {
+      "magnitud": "temperatura",
+      "valor": 98.6,
+      "de": "F",
+      "a": "C"
+     },
+     "esperado": 37,
+     "origen": "(98,6 − 32)/1,8 = 37 (NIST SP 811 B.9)"
+    },
+    {
+     "entrada": {
+      "magnitud": "longitud",
+      "valor": 0,
+      "de": "m",
+      "a": "ft"
+     },
+     "esperado": 0,
+     "origen": "Caso límite: 0 m = 0 ft"
+    }
+   ],
+   "calculadora": "conversor_unidades",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "conversor_unidades__fr",
+   "descripcion": "Convertit longueur, masse, volume et température entre unités du SI et unités anglo-saxonnes usuelles (pouce, pied, mile, livre, once, gallon américain, degrés Celsius, kelvin et Fahrenheit) avec des facteurs exacts.",
+   "fuente": "Bureau international des poids et mesures (BIPM), « Le Système international d'unités (SI) », 9e édition : mètre, kilogramme et kelvin définis par des constantes exactes et t/°C = T/K − 273,15 ; équivalences exactes des unités usuelles selon le NIST Handbook 44, annexe C, et le NIST SP 811, annexes B.8 et B.9",
+   "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Longueur : 1 in = 0,0254 m, 1 ft = 0,3048 m, 1 yd = 0,9144 m, 1 mi = 1609,344 m. Masse : 1 lb = 0,453 592 37 kg, 1 oz = 1/16 lb. Volume : 1 gallon américain = 3,785 411 784 L, 1 qt = 1/4 gal, 1 fl oz = 1/128 gal. Température : T/K = t/°C + 273,15 ; t/°F = 1,8·t/°C + 32. Valeur cible = valeur · facteur(origine) / facteur(cible)",
+   "verificado_el": "2026-12-17",
+   "modulo": "conversor_unidades",
+   "avisos_obligatorios": [
+    "facteurs exacts"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "magnitud": "longitud",
+      "valor": 1,
+      "de": "km",
+      "a": "in"
+     },
+     "esperado": 39370.07874015748,
+     "origen": "1 km = 1000 m y 1 in = 0,0254 m exactos: 1000/0,0254 = 39 370,07874… (aritmética decimal a mano)"
+    },
+    {
+     "entrada": {
+      "magnitud": "longitud",
+      "valor": 26.2,
+      "de": "mi",
+      "a": "m"
+     },
+     "esperado": 42164.8128,
+     "origen": "26,2 · 1609,344 = 42 164,8128 (milla exacta, NIST SP 811 B.8)"
+    },
+    {
+     "entrada": {
+      "magnitud": "masa",
+      "valor": 100,
+      "de": "kg",
+      "a": "lb"
+     },
+     "esperado": 220.46226218487757,
+     "origen": "100 / 0,453 592 37 = 220,462 262 18… (libra exacta, NIST HB 44)"
+    },
+    {
+     "entrada": {
+      "magnitud": "volumen",
+      "valor": 2.5,
+      "de": "gal",
+      "a": "L"
+     },
+     "esperado": 9.46352946,
+     "origen": "2,5 · 3,785 411 784 = 9,463 529 46 (galón EE. UU. = 231 in³, NIST HB 44)"
+    },
+    {
+     "entrada": {
+      "magnitud": "volumen",
+      "valor": 10,
+      "de": "L",
+      "a": "floz"
+     },
+     "esperado": 338.14022701843,
+     "origen": "1 fl oz = 3,785 411 784/128 L = 0,029 573 529 562 5 L; 10/0,029 573 529 562 5 = 338,140 227…"
+    },
+    {
+     "entrada": {
+      "magnitud": "masa",
+      "valor": 1,
+      "de": "lb",
+      "a": "oz"
+     },
+     "esperado": 16,
+     "origen": "1 lb = 16 oz (onza avoirdupois, NIST SP 811)"
+    },
+    {
+     "entrada": {
+      "magnitud": "longitud",
+      "valor": 72,
+      "de": "in",
+      "a": "ft"
+     },
+     "esperado": 6,
+     "origen": "72 · 0,0254 / 0,3048 = 6 (12 in = 1 ft exacto)"
+    },
+    {
+     "entrada": {
+      "magnitud": "temperatura",
+      "valor": 100,
+      "de": "C",
+      "a": "F"
+     },
+     "esperado": 212,
+     "origen": "1,8 · 100 + 32 = 212 (punto de ebullición del agua a 1 atm en la escala Fahrenheit)"
+    },
+    {
+     "entrada": {
+      "magnitud": "temperatura",
+      "valor": 0,
+      "de": "K",
+      "a": "C"
+     },
+     "esperado": -273.15,
+     "origen": "Caso límite, BIPM: t/°C = T/K − 273,15 con T = 0 K (cero absoluto)"
+    },
+    {
+     "entrada": {
+      "magnitud": "temperatura",
+      "valor": -40,
+      "de": "C",
+      "a": "F"
+     },
+     "esperado": -40,
+     "origen": "Caso límite: −40 es el punto en que ambas escalas coinciden: 1,8·(−40) + 32 = −40"
+    },
+    {
+     "entrada": {
+      "magnitud": "temperatura",
+      "valor": 98.6,
+      "de": "F",
+      "a": "C"
+     },
+     "esperado": 37,
+     "origen": "(98,6 − 32)/1,8 = 37 (NIST SP 811 B.9)"
+    },
+    {
+     "entrada": {
+      "magnitud": "longitud",
+      "valor": 0,
+      "de": "m",
+      "a": "ft"
+     },
+     "esperado": 0,
+     "origen": "Caso límite: 0 m = 0 ft"
+    }
+   ],
+   "calculadora": "conversor_unidades",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "conversor_unidades__it",
+   "descripcion": "Converte lunghezza, massa, volume e temperatura tra unità del SI e unità anglosassoni d'uso comune (pollice, piede, miglio, libbra, oncia, gallone USA, gradi Celsius, kelvin e Fahrenheit) con fattori esatti.",
+   "fuente": "Ufficio internazionale dei pesi e delle misure (BIPM), «Il Sistema internazionale di unità (SI)», 9ª edizione: metro, chilogrammo e kelvin definiti da costanti esatte e t/°C = T/K − 273,15; equivalenze esatte delle unità d'uso comune secondo il NIST Handbook 44, appendice C, e il NIST SP 811, appendici B.8 e B.9",
+   "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Lunghezza: 1 in = 0,0254 m, 1 ft = 0,3048 m, 1 yd = 0,9144 m, 1 mi = 1609,344 m. Massa: 1 lb = 0,453 592 37 kg, 1 oz = 1/16 lb. Volume: 1 gallone USA = 3,785 411 784 L, 1 qt = 1/4 gal, 1 fl oz = 1/128 gal. Temperatura: T/K = t/°C + 273,15; t/°F = 1,8·t/°C + 32. Valore di arrivo = valore · fattore(partenza) / fattore(arrivo)",
+   "verificado_el": "2026-12-17",
+   "modulo": "conversor_unidades",
+   "avisos_obligatorios": [
+    "fattori esatti"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "magnitud": "longitud",
+      "valor": 1,
+      "de": "km",
+      "a": "in"
+     },
+     "esperado": 39370.07874015748,
+     "origen": "1 km = 1000 m y 1 in = 0,0254 m exactos: 1000/0,0254 = 39 370,07874… (aritmética decimal a mano)"
+    },
+    {
+     "entrada": {
+      "magnitud": "longitud",
+      "valor": 26.2,
+      "de": "mi",
+      "a": "m"
+     },
+     "esperado": 42164.8128,
+     "origen": "26,2 · 1609,344 = 42 164,8128 (milla exacta, NIST SP 811 B.8)"
+    },
+    {
+     "entrada": {
+      "magnitud": "masa",
+      "valor": 100,
+      "de": "kg",
+      "a": "lb"
+     },
+     "esperado": 220.46226218487757,
+     "origen": "100 / 0,453 592 37 = 220,462 262 18… (libra exacta, NIST HB 44)"
+    },
+    {
+     "entrada": {
+      "magnitud": "volumen",
+      "valor": 2.5,
+      "de": "gal",
+      "a": "L"
+     },
+     "esperado": 9.46352946,
+     "origen": "2,5 · 3,785 411 784 = 9,463 529 46 (galón EE. UU. = 231 in³, NIST HB 44)"
+    },
+    {
+     "entrada": {
+      "magnitud": "volumen",
+      "valor": 10,
+      "de": "L",
+      "a": "floz"
+     },
+     "esperado": 338.14022701843,
+     "origen": "1 fl oz = 3,785 411 784/128 L = 0,029 573 529 562 5 L; 10/0,029 573 529 562 5 = 338,140 227…"
+    },
+    {
+     "entrada": {
+      "magnitud": "masa",
+      "valor": 1,
+      "de": "lb",
+      "a": "oz"
+     },
+     "esperado": 16,
+     "origen": "1 lb = 16 oz (onza avoirdupois, NIST SP 811)"
+    },
+    {
+     "entrada": {
+      "magnitud": "longitud",
+      "valor": 72,
+      "de": "in",
+      "a": "ft"
+     },
+     "esperado": 6,
+     "origen": "72 · 0,0254 / 0,3048 = 6 (12 in = 1 ft exacto)"
+    },
+    {
+     "entrada": {
+      "magnitud": "temperatura",
+      "valor": 100,
+      "de": "C",
+      "a": "F"
+     },
+     "esperado": 212,
+     "origen": "1,8 · 100 + 32 = 212 (punto de ebullición del agua a 1 atm en la escala Fahrenheit)"
+    },
+    {
+     "entrada": {
+      "magnitud": "temperatura",
+      "valor": 0,
+      "de": "K",
+      "a": "C"
+     },
+     "esperado": -273.15,
+     "origen": "Caso límite, BIPM: t/°C = T/K − 273,15 con T = 0 K (cero absoluto)"
+    },
+    {
+     "entrada": {
+      "magnitud": "temperatura",
+      "valor": -40,
+      "de": "C",
+      "a": "F"
+     },
+     "esperado": -40,
+     "origen": "Caso límite: −40 es el punto en que ambas escalas coinciden: 1,8·(−40) + 32 = −40"
+    },
+    {
+     "entrada": {
+      "magnitud": "temperatura",
+      "valor": 98.6,
+      "de": "F",
+      "a": "C"
+     },
+     "esperado": 37,
+     "origen": "(98,6 − 32)/1,8 = 37 (NIST SP 811 B.9)"
+    },
+    {
+     "entrada": {
+      "magnitud": "longitud",
+      "valor": 0,
+      "de": "m",
+      "a": "ft"
+     },
+     "esperado": 0,
+     "origen": "Caso límite: 0 m = 0 ft"
+    }
+   ],
+   "calculadora": "conversor_unidades",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "descuento_y_recargo_precio",
+   "descripcion": "Precio final tras hasta cuatro descuentos o recargos porcentuales sucesivos, con el cálculo paso a paso y la comparación con el error de sumar los porcentajes. Sin impuestos.",
+   "fuente": "Instituto Nacional de Estadística (INE), «Manual básico de estadística», capítulo 6 «Trabajar con porcentajes», apartados 5 y 9: el cambio porcentual es (A−B)/B × 100 con B la base del porcentaje; no deben sumarse porcentajes de cambios sucesivos, hay que multiplicar los índices de variación",
+   "url_fuente": "https://www.ine.es/ine/oposiciones/temario_2021/manual_basico_estadistica.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "INE, Manual básico de estadística, cap. 6 (PDF abierto y leído con pdftotext el 17/12/2026). Apartado 5: «si una cierta variable pasa de tener el valor B al valor A, el cambio absoluto es A-B y el cambio porcentual es (A-B)/B x100, en donde B es la base del porcentaje». Apartado 9: «Un error que se comete con cierta frecuencia es el de sumar porcentajes» (12,7 + 17,6 + 17,1 − 3,0 = 44,4 % frente al 50,5 % correcto); el resultado correcto se obtiene pasando las tasas a índices de variación y multiplicando: 1,127 × 1,176 × 1,171 × 0,973 = 1,505. La calculadora no calcula impuestos."
+   ],
+   "formula": "precio tras el paso i = precio tras el paso i−1 · (1 − p_i/100) en un descuento, o · (1 + p_i/100) en un recargo; variación total % = (precio final / precio inicial − 1) · 100",
+   "verificado_el": "2026-12-17",
+   "modulo": "descuento_y_recargo_precio",
+   "avisos_obligatorios": [
+    "No suma los porcentajes",
+    "no incluye impuestos"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "precio_inicial": 200,
+      "tipo_1": "descuento",
+      "porcentaje_1": 20,
+      "tipo_2": "descuento",
+      "porcentaje_2": 10
+     },
+     "esperado": 144.0,
+     "esperado_detalle": {
+      "diferencia": -56.0,
+      "variacion_pct": -28.0,
+      "suma_porcentajes": -30.0,
+      "precio_si_se_suman": 140.0
+     },
+     "origen": "200 · 0,80 = 160; 160 · 0,90 = 144 €. Sumar 20 + 10 = 30 % daría 140 € (error que advierte el INE, cap. 6 ap. 9). A mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 100,
+      "tipo_1": "recargo",
+      "porcentaje_1": 10,
+      "tipo_2": "descuento",
+      "porcentaje_2": 10
+     },
+     "esperado": 99.0,
+     "esperado_detalle": {
+      "diferencia": -1.0,
+      "variacion_pct": -1.0,
+      "suma_porcentajes": 0.0,
+      "precio_si_se_suman": 100.0
+     },
+     "origen": "100 · 1,10 = 110; 110 · 0,90 = 99 €. Subir y bajar un 10 % no devuelve el precio. A mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 80,
+      "tipo_1": "descuento",
+      "porcentaje_1": 25,
+      "tipo_2": "recargo",
+      "porcentaje_2": 5
+     },
+     "esperado": 63.0,
+     "esperado_detalle": {
+      "diferencia": -17.0,
+      "variacion_pct": -21.25,
+      "suma_porcentajes": -20.0,
+      "precio_si_se_suman": 64.0
+     },
+     "origen": "80 · 0,75 = 60; 60 · 1,05 = 63 €. A mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 100,
+      "tipo_1": "recargo",
+      "porcentaje_1": 12.7,
+      "tipo_2": "recargo",
+      "porcentaje_2": 17.6,
+      "tipo_3": "recargo",
+      "porcentaje_3": 17.1,
+      "tipo_4": "descuento",
+      "porcentaje_4": 3
+     },
+     "esperado": 150.5428,
+     "esperado_detalle": {
+      "diferencia": 50.5428,
+      "variacion_pct": 50.5428,
+      "suma_porcentajes": 44.4,
+      "precio_si_se_suman": 144.4
+     },
+     "origen": "Tasas del Manual básico de estadística del INE (cap. 6, ap. 9) multiplicadas como índices de variación sobre base 100: 1,127 × 1,176 × 1,171 × 0,973 = 1,505428 -> 150,5428 € (el INE da 1,505 con cifras absolutas; sumar los porcentajes daría 144,4 €). Aritmética a mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 59.9,
+      "tipo_1": "descuento",
+      "porcentaje_1": 100
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "diferencia": -59.9,
+      "variacion_pct": -100.0,
+      "suma_porcentajes": -100.0,
+      "precio_si_se_suman": 0.0
+     },
+     "origen": "Descuento del 100 %: 59,90 · (1 − 1) = 0 €. Caso límite"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 1000,
+      "tipo_1": "descuento",
+      "porcentaje_1": 50,
+      "tipo_2": "recargo",
+      "porcentaje_2": 100
+     },
+     "esperado": 1000.0,
+     "esperado_detalle": {
+      "diferencia": 0.0,
+      "variacion_pct": 0.0,
+      "suma_porcentajes": 50.0,
+      "precio_si_se_suman": 1500.0
+     },
+     "origen": "1000 · 0,50 = 500; 500 · 2 = 1000 €. Un −50 % y un +100 % se compensan; sumar daría 1500 €. A mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 49.99,
+      "tipo_1": "recargo",
+      "porcentaje_1": 15
+     },
+     "esperado": 57.4885,
+     "esperado_detalle": {
+      "diferencia": 7.4985,
+      "variacion_pct": 15.0,
+      "suma_porcentajes": 15.0,
+      "precio_si_se_suman": 57.4885
+     },
+     "origen": "Un solo paso: 49,99 · 1,15 = 57,4885 €. A mano"
+    }
+   ]
+  },
+  {
+   "id": "dias_entre_fechas__de",
+   "descripcion": "Kalendertage zwischen zwei Daten und Ende einer Frist in Kalendertagen (Datum plus oder minus N Tage), mit der Berechnungsregel des Bürgerlichen Gesetzbuchs.",
+   "fuente": "Bürgerliches Gesetzbuch (BGB), § 187 Abs. 1 und § 188 Abs. 1: Bei einer nach Tagen bestimmten Frist wird der Tag des Ereignisses nicht mitgerechnet, und die Frist endigt mit dem Ablauf des letzten Tages der Frist",
+   "url_fuente": "https://www.gesetze-im-internet.de/bgb/__187.html",
+   "tipo_fuente": "oficial",
+   "formula": "Tage zwischen zwei Daten = Enddatum − Startdatum (der Starttag zählt nicht, Wochenenden und Feiertage zählen); Ende einer Frist von N Tagen = Startdatum + N Tage; den Starttag mitzuzählen (optional) addiert 1",
+   "verificado_el": "2026-12-17",
+   "modulo": "dias_entre_fechas",
+   "avisos_obligatorios": [
+    "Kalendertage"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2024-01-01",
+      "fecha_fin": "2025-01-01"
+     },
+     "esperado": 366,
+     "esperado_detalle": {
+      "semanas": 52,
+      "dias_resto": 2,
+      "sentido": 1,
+      "dia_semana_inicio": 1,
+      "dia_semana_fin": 3
+     },
+     "origen": "2024 es bisiesto (366 días); semanas 366 = 52·7 + 2; 1-1-2024 fue lunes y 1-1-2025 miércoles (comprobado con GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2023-01-01",
+      "fecha_fin": "2024-01-01"
+     },
+     "esperado": 365,
+     "esperado_detalle": {
+      "semanas": 52,
+      "dias_resto": 1
+     },
+     "origen": "2023 no es bisiesto: 365 días = 52·7 + 1"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2026-03-01",
+      "fecha_fin": "2026-03-31"
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "dia_semana_inicio": 7,
+      "dia_semana_fin": 2
+     },
+     "origen": "Art. 5 CC: el día inicial se excluye, del 1 al 31 de marzo hay 30 días (a mano y con GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2026-03-01",
+      "fecha_fin": "2026-03-31",
+      "incluir_inicio": 1
+     },
+     "esperado": 31,
+     "esperado_detalle": {
+      "semanas": 4,
+      "dias_resto": 3
+     },
+     "origen": "Mismo caso contando también el día inicial: 30 + 1 = 31 (opción del usuario, no del art. 5)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2026-02-26",
+      "fecha_fin": "2026-02-26"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "sentido": 0,
+      "dia_semana_inicio": 4
+     },
+     "origen": "Caso límite: misma fecha, 0 días"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2026-02-26",
+      "fecha_fin": "2026-02-26",
+      "incluir_inicio": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "sentido": 0
+     },
+     "origen": "Caso límite: misma fecha contando el día inicial, 1 día"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2025-03-10",
+      "fecha_fin": "2025-03-01"
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "sentido": -1,
+      "dia_semana_inicio": 1,
+      "dia_semana_fin": 6
+     },
+     "origen": "Caso límite: fecha final anterior; 9 días de diferencia (10 − 1)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "1900-02-28",
+      "fecha_fin": "1900-03-01"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "sentido": 1
+     },
+     "origen": "Caso límite: 1900 no es bisiesto (divisible por 100 y no por 400), del 28 de febrero al 1 de marzo hay 1 día (GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2000-02-28",
+      "fecha_fin": "2000-03-01"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "sentido": 1
+     },
+     "origen": "Caso límite: 2000 sí es bisiesto (divisible por 400), existe el 29 de febrero: 2 días (GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2026-12-16",
+      "dias": 30
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "fecha_fin": "2027-01-15",
+      "dia_semana_inicio": 3,
+      "dia_semana_fin": 5,
+      "semanas": 4,
+      "dias_resto": 2
+     },
+     "origen": "16-12-2026 + 30 días: 15 días hasta el 31-12 y 15 más = 15-01-2027, viernes (a mano y con GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2024-02-28",
+      "dias": 2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "fecha_fin": "2024-03-01",
+      "dia_semana_fin": 5
+     },
+     "origen": "Caso límite: año bisiesto, 28-02-2024 + 2 = 1-3-2024 (pasa por el 29 de febrero), viernes"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2025-01-31",
+      "dias": 30
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "fecha_fin": "2025-03-02",
+      "dia_semana_fin": 7
+     },
+     "origen": "31-01-2025 + 30: +28 llega al 28-02 y +2 al 2-3-2025, domingo (GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2026-01-15",
+      "dias": -15
+     },
+     "esperado": 15,
+     "esperado_detalle": {
+      "fecha_fin": "2025-12-31",
+      "sentido": -1,
+      "dia_semana_fin": 3
+     },
+     "origen": "Hacia atrás: 15-01-2026 − 15 días = 31-12-2025, miércoles (GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2026-02-26",
+      "dias": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "fecha_fin": "2026-02-26",
+      "sentido": 0
+     },
+     "origen": "Caso límite: sumar 0 días deja la misma fecha"
+    }
+   ],
+   "calculadora": "dias_entre_fechas",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "dias_entre_fechas__en-us",
+   "descripcion": "Calendar days between two dates and the due date of a period in calendar days (date plus or minus N days), with the court-rule method of counting days.",
+   "fuente": "Federal Rules of Civil Procedure, Rule 6(a)(1) (U.S. Courts, current edition): when a period is stated in days, «exclude the day of the event that triggers the period» and «count every day, including intermediate Saturdays, Sundays, and legal holidays»",
+   "url_fuente": "https://www.uscourts.gov/sites/default/files/document/federal-rules-of-civil-procedure.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "days between two dates = end date − start date (the start day is excluded and weekends and holidays count); due date of an N-day period = start date + N days; also counting the start day (optional) adds 1",
+   "verificado_el": "2026-12-17",
+   "modulo": "dias_entre_fechas",
+   "avisos_obligatorios": [
+    "calendar days"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2024-01-01",
+      "fecha_fin": "2025-01-01"
+     },
+     "esperado": 366,
+     "esperado_detalle": {
+      "semanas": 52,
+      "dias_resto": 2,
+      "sentido": 1,
+      "dia_semana_inicio": 1,
+      "dia_semana_fin": 3
+     },
+     "origen": "2024 es bisiesto (366 días); semanas 366 = 52·7 + 2; 1-1-2024 fue lunes y 1-1-2025 miércoles (comprobado con GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2023-01-01",
+      "fecha_fin": "2024-01-01"
+     },
+     "esperado": 365,
+     "esperado_detalle": {
+      "semanas": 52,
+      "dias_resto": 1
+     },
+     "origen": "2023 no es bisiesto: 365 días = 52·7 + 1"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2026-03-01",
+      "fecha_fin": "2026-03-31"
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "dia_semana_inicio": 7,
+      "dia_semana_fin": 2
+     },
+     "origen": "Art. 5 CC: el día inicial se excluye, del 1 al 31 de marzo hay 30 días (a mano y con GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2026-03-01",
+      "fecha_fin": "2026-03-31",
+      "incluir_inicio": 1
+     },
+     "esperado": 31,
+     "esperado_detalle": {
+      "semanas": 4,
+      "dias_resto": 3
+     },
+     "origen": "Mismo caso contando también el día inicial: 30 + 1 = 31 (opción del usuario, no del art. 5)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2026-02-26",
+      "fecha_fin": "2026-02-26"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "sentido": 0,
+      "dia_semana_inicio": 4
+     },
+     "origen": "Caso límite: misma fecha, 0 días"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2026-02-26",
+      "fecha_fin": "2026-02-26",
+      "incluir_inicio": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "sentido": 0
+     },
+     "origen": "Caso límite: misma fecha contando el día inicial, 1 día"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2025-03-10",
+      "fecha_fin": "2025-03-01"
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "sentido": -1,
+      "dia_semana_inicio": 1,
+      "dia_semana_fin": 6
+     },
+     "origen": "Caso límite: fecha final anterior; 9 días de diferencia (10 − 1)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "1900-02-28",
+      "fecha_fin": "1900-03-01"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "sentido": 1
+     },
+     "origen": "Caso límite: 1900 no es bisiesto (divisible por 100 y no por 400), del 28 de febrero al 1 de marzo hay 1 día (GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2000-02-28",
+      "fecha_fin": "2000-03-01"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "sentido": 1
+     },
+     "origen": "Caso límite: 2000 sí es bisiesto (divisible por 400), existe el 29 de febrero: 2 días (GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2026-12-16",
+      "dias": 30
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "fecha_fin": "2027-01-15",
+      "dia_semana_inicio": 3,
+      "dia_semana_fin": 5,
+      "semanas": 4,
+      "dias_resto": 2
+     },
+     "origen": "16-12-2026 + 30 días: 15 días hasta el 31-12 y 15 más = 15-01-2027, viernes (a mano y con GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2024-02-28",
+      "dias": 2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "fecha_fin": "2024-03-01",
+      "dia_semana_fin": 5
+     },
+     "origen": "Caso límite: año bisiesto, 28-02-2024 + 2 = 1-3-2024 (pasa por el 29 de febrero), viernes"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2025-01-31",
+      "dias": 30
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "fecha_fin": "2025-03-02",
+      "dia_semana_fin": 7
+     },
+     "origen": "31-01-2025 + 30: +28 llega al 28-02 y +2 al 2-3-2025, domingo (GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2026-01-15",
+      "dias": -15
+     },
+     "esperado": 15,
+     "esperado_detalle": {
+      "fecha_fin": "2025-12-31",
+      "sentido": -1,
+      "dia_semana_fin": 3
+     },
+     "origen": "Hacia atrás: 15-01-2026 − 15 días = 31-12-2025, miércoles (GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2026-02-26",
+      "dias": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "fecha_fin": "2026-02-26",
+      "sentido": 0
+     },
+     "origen": "Caso límite: sumar 0 días deja la misma fecha"
+    }
+   ],
+   "calculadora": "dias_entre_fechas",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "dias_entre_fechas__fr",
+   "descripcion": "Jours calendaires entre deux dates et échéance d'un délai en jours calendaires (date plus ou moins N jours), avec la règle de décompte des délais en procédure civile.",
+   "fuente": "Justice.fr (Service-Public, Direction de l'information légale et administrative), « Comment calcule-t-on un délai dans une procédure civile ? » : pour un délai en jours, le jour de départ est le jour suivant l'acte ou l'événement qui fait courir le délai, et le dernier jour compte entièrement",
+   "url_fuente": "https://www.justice.fr/fiche/calcule-on-delai-procedure-civile",
+   "tipo_fuente": "oficial",
+   "formula": "jours entre deux dates = date finale − date initiale (le jour de l'acte ne compte pas, week-ends et jours fériés comptent) ; échéance d'un délai de N jours = date de départ + N jours ; compter aussi le jour initial (option) ajoute 1",
+   "verificado_el": "2026-12-17",
+   "modulo": "dias_entre_fechas",
+   "avisos_obligatorios": [
+    "jours calendaires"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2024-01-01",
+      "fecha_fin": "2025-01-01"
+     },
+     "esperado": 366,
+     "esperado_detalle": {
+      "semanas": 52,
+      "dias_resto": 2,
+      "sentido": 1,
+      "dia_semana_inicio": 1,
+      "dia_semana_fin": 3
+     },
+     "origen": "2024 es bisiesto (366 días); semanas 366 = 52·7 + 2; 1-1-2024 fue lunes y 1-1-2025 miércoles (comprobado con GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2023-01-01",
+      "fecha_fin": "2024-01-01"
+     },
+     "esperado": 365,
+     "esperado_detalle": {
+      "semanas": 52,
+      "dias_resto": 1
+     },
+     "origen": "2023 no es bisiesto: 365 días = 52·7 + 1"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2026-03-01",
+      "fecha_fin": "2026-03-31"
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "dia_semana_inicio": 7,
+      "dia_semana_fin": 2
+     },
+     "origen": "Art. 5 CC: el día inicial se excluye, del 1 al 31 de marzo hay 30 días (a mano y con GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2026-03-01",
+      "fecha_fin": "2026-03-31",
+      "incluir_inicio": 1
+     },
+     "esperado": 31,
+     "esperado_detalle": {
+      "semanas": 4,
+      "dias_resto": 3
+     },
+     "origen": "Mismo caso contando también el día inicial: 30 + 1 = 31 (opción del usuario, no del art. 5)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2026-02-26",
+      "fecha_fin": "2026-02-26"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "sentido": 0,
+      "dia_semana_inicio": 4
+     },
+     "origen": "Caso límite: misma fecha, 0 días"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2026-02-26",
+      "fecha_fin": "2026-02-26",
+      "incluir_inicio": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "sentido": 0
+     },
+     "origen": "Caso límite: misma fecha contando el día inicial, 1 día"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2025-03-10",
+      "fecha_fin": "2025-03-01"
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "sentido": -1,
+      "dia_semana_inicio": 1,
+      "dia_semana_fin": 6
+     },
+     "origen": "Caso límite: fecha final anterior; 9 días de diferencia (10 − 1)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "1900-02-28",
+      "fecha_fin": "1900-03-01"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "sentido": 1
+     },
+     "origen": "Caso límite: 1900 no es bisiesto (divisible por 100 y no por 400), del 28 de febrero al 1 de marzo hay 1 día (GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2000-02-28",
+      "fecha_fin": "2000-03-01"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "sentido": 1
+     },
+     "origen": "Caso límite: 2000 sí es bisiesto (divisible por 400), existe el 29 de febrero: 2 días (GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2026-12-16",
+      "dias": 30
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "fecha_fin": "2027-01-15",
+      "dia_semana_inicio": 3,
+      "dia_semana_fin": 5,
+      "semanas": 4,
+      "dias_resto": 2
+     },
+     "origen": "16-12-2026 + 30 días: 15 días hasta el 31-12 y 15 más = 15-01-2027, viernes (a mano y con GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2024-02-28",
+      "dias": 2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "fecha_fin": "2024-03-01",
+      "dia_semana_fin": 5
+     },
+     "origen": "Caso límite: año bisiesto, 28-02-2024 + 2 = 1-3-2024 (pasa por el 29 de febrero), viernes"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2025-01-31",
+      "dias": 30
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "fecha_fin": "2025-03-02",
+      "dia_semana_fin": 7
+     },
+     "origen": "31-01-2025 + 30: +28 llega al 28-02 y +2 al 2-3-2025, domingo (GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2026-01-15",
+      "dias": -15
+     },
+     "esperado": 15,
+     "esperado_detalle": {
+      "fecha_fin": "2025-12-31",
+      "sentido": -1,
+      "dia_semana_fin": 3
+     },
+     "origen": "Hacia atrás: 15-01-2026 − 15 días = 31-12-2025, miércoles (GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2026-02-26",
+      "dias": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "fecha_fin": "2026-02-26",
+      "sentido": 0
+     },
+     "origen": "Caso límite: sumar 0 días deja la misma fecha"
+    }
+   ],
+   "calculadora": "dias_entre_fechas",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "dias_entre_fechas__it",
+   "descripcion": "Giorni di calendario tra due date e scadenza di un termine in giorni (data più o meno N giorni), con la regola di computo del Codice civile.",
+   "fuente": "Codice civile, art. 2963 (Computo dei termini di prescrizione, Normattiva): i termini si computano secondo il calendario comune e non si computa il giorno nel corso del quale cade il momento iniziale del termine",
+   "url_fuente": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art2963",
+   "tipo_fuente": "oficial",
+   "formula": "giorni tra due date = data finale − data iniziale (il giorno iniziale non si computa; sabati, domeniche e festivi si contano); scadenza di un termine di N giorni = data di inizio + N giorni; contare anche il giorno iniziale (opzionale) aggiunge 1",
+   "verificado_el": "2026-12-17",
+   "modulo": "dias_entre_fechas",
+   "avisos_obligatorios": [
+    "giorni di calendario"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2024-01-01",
+      "fecha_fin": "2025-01-01"
+     },
+     "esperado": 366,
+     "esperado_detalle": {
+      "semanas": 52,
+      "dias_resto": 2,
+      "sentido": 1,
+      "dia_semana_inicio": 1,
+      "dia_semana_fin": 3
+     },
+     "origen": "2024 es bisiesto (366 días); semanas 366 = 52·7 + 2; 1-1-2024 fue lunes y 1-1-2025 miércoles (comprobado con GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2023-01-01",
+      "fecha_fin": "2024-01-01"
+     },
+     "esperado": 365,
+     "esperado_detalle": {
+      "semanas": 52,
+      "dias_resto": 1
+     },
+     "origen": "2023 no es bisiesto: 365 días = 52·7 + 1"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2026-03-01",
+      "fecha_fin": "2026-03-31"
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "dia_semana_inicio": 7,
+      "dia_semana_fin": 2
+     },
+     "origen": "Art. 5 CC: el día inicial se excluye, del 1 al 31 de marzo hay 30 días (a mano y con GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2026-03-01",
+      "fecha_fin": "2026-03-31",
+      "incluir_inicio": 1
+     },
+     "esperado": 31,
+     "esperado_detalle": {
+      "semanas": 4,
+      "dias_resto": 3
+     },
+     "origen": "Mismo caso contando también el día inicial: 30 + 1 = 31 (opción del usuario, no del art. 5)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2026-02-26",
+      "fecha_fin": "2026-02-26"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "sentido": 0,
+      "dia_semana_inicio": 4
+     },
+     "origen": "Caso límite: misma fecha, 0 días"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2026-02-26",
+      "fecha_fin": "2026-02-26",
+      "incluir_inicio": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "sentido": 0
+     },
+     "origen": "Caso límite: misma fecha contando el día inicial, 1 día"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2025-03-10",
+      "fecha_fin": "2025-03-01"
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "sentido": -1,
+      "dia_semana_inicio": 1,
+      "dia_semana_fin": 6
+     },
+     "origen": "Caso límite: fecha final anterior; 9 días de diferencia (10 − 1)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "1900-02-28",
+      "fecha_fin": "1900-03-01"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "sentido": 1
+     },
+     "origen": "Caso límite: 1900 no es bisiesto (divisible por 100 y no por 400), del 28 de febrero al 1 de marzo hay 1 día (GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2000-02-28",
+      "fecha_fin": "2000-03-01"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "sentido": 1
+     },
+     "origen": "Caso límite: 2000 sí es bisiesto (divisible por 400), existe el 29 de febrero: 2 días (GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2026-12-16",
+      "dias": 30
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "fecha_fin": "2027-01-15",
+      "dia_semana_inicio": 3,
+      "dia_semana_fin": 5,
+      "semanas": 4,
+      "dias_resto": 2
+     },
+     "origen": "16-12-2026 + 30 días: 15 días hasta el 31-12 y 15 más = 15-01-2027, viernes (a mano y con GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2024-02-28",
+      "dias": 2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "fecha_fin": "2024-03-01",
+      "dia_semana_fin": 5
+     },
+     "origen": "Caso límite: año bisiesto, 28-02-2024 + 2 = 1-3-2024 (pasa por el 29 de febrero), viernes"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2025-01-31",
+      "dias": 30
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "fecha_fin": "2025-03-02",
+      "dia_semana_fin": 7
+     },
+     "origen": "31-01-2025 + 30: +28 llega al 28-02 y +2 al 2-3-2025, domingo (GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2026-01-15",
+      "dias": -15
+     },
+     "esperado": 15,
+     "esperado_detalle": {
+      "fecha_fin": "2025-12-31",
+      "sentido": -1,
+      "dia_semana_fin": 3
+     },
+     "origen": "Hacia atrás: 15-01-2026 − 15 días = 31-12-2025, miércoles (GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2026-02-26",
+      "dias": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "fecha_fin": "2026-02-26",
+      "sentido": 0
+     },
+     "origen": "Caso límite: sumar 0 días deja la misma fecha"
+    }
+   ],
+   "calculadora": "dias_entre_fechas",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "edad_exacta__de",
+   "descripcion": "Genaues Alter in Jahren, Monaten und Tagen zwischen einem Geburtsdatum und einem Stichtag, mit den Gesamttagen und den Tagen bis zum nächsten Geburtstag.",
+   "fuente": "Bürgerliches Gesetzbuch (BGB), § 187 Abs. 2 Satz 2 und § 188 Abs. 2 und 3: Der Tag der Geburt wird bei der Berechnung des Lebensalters mitgerechnet; eine nach Monaten oder Jahren bestimmte Frist endigt mit dem Ablauf des entsprechenden Tages, und fehlt dieser Tag im letzten Monat, mit dem Ablauf des letzten Tages dieses Monats",
+   "url_fuente": "https://www.gesetze-im-internet.de/bgb/__188.html",
+   "tipo_fuente": "oficial",
+   "formula": "Jahre = volle Jahre von Datum zu Datum; Monate = volle Monate von Datum zu Datum nach den Jahren; Tage = übrige Kalendertage; fehlt der Tag im Zielmonat, wird dessen letzter Tag genommen",
+   "verificado_el": "2026-12-17",
+   "modulo": "edad_exacta",
+   "avisos_obligatorios": [
+    "von Datum zu Datum"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "fecha_nacimiento": "2000-01-01",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 26,
+     "esperado_detalle": {
+      "meses": 11,
+      "dias": 15,
+      "dias_totales": 9846,
+      "dias_hasta_cumple": 16
+     },
+     "origen": "26 años (2026-01-01), 11 meses (2026-12-01) y 15 días; 9846 días y 16 hasta el 1-1-2027 (comprobado con GNU date)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1985-06-15",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 41,
+     "esperado_detalle": {
+      "meses": 6,
+      "dias": 1,
+      "dias_totales": 15159
+     },
+     "origen": "41 años (2026-06-15), 6 meses (2026-12-15) y 1 día; 15159 días (GNU date)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2025-12-17",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "meses": 11,
+      "dias": 29,
+      "dias_totales": 364
+     },
+     "origen": "Un día antes del primer cumpleaños: 11 meses (hasta 2026-11-17) y 29 días; 364 días (GNU date)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2000-02-29",
+      "fecha_referencia": "2004-02-29"
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "meses": 0,
+      "dias": 0,
+      "dias_totales": 1461
+     },
+     "origen": "Caso límite: nacido en 29 de febrero, cumple 4 años exactos en 29-2-2004; 1461 días = 4·365 + 1 (GNU date)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2026-01-31",
+      "fecha_referencia": "2026-03-31"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "meses": 2,
+      "dias": 0,
+      "dias_totales": 59
+     },
+     "origen": "Mismo día del mes: 2 meses exactos; 31 + 28 = 59 días"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2026-12-16",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "meses": 0,
+      "dias": 0,
+      "dias_totales": 0,
+      "dias_hasta_cumple": 365
+     },
+     "origen": "Caso límite: nacimiento el mismo día de referencia (0 años, 0 meses, 0 días); faltan 365 días para el primer cumpleaños"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1990-03-10",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 36,
+     "esperado_detalle": {
+      "meses": 9,
+      "dias": 6,
+      "dias_totales": 13430
+     },
+     "origen": "36 años (2026-03-10), 9 meses (2026-12-10) y 6 días; 13430 días (GNU date)"
+    }
+   ],
+   "calculadora": "edad_exacta",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "edad_exacta__en-us",
+   "descripcion": "Exact age in years, months and days between a date of birth and a reference date, with the total days and the days left until the next birthday.",
+   "fuente": "U.S. Census Bureau, American Community Survey and Puerto Rico Community Survey, subject definitions (2016), «Age»: the age classification is based on the age of the person in complete years at the time of interview, using the date of birth",
+   "url_fuente": "https://www2.census.gov/programs-surveys/acs/tech_docs/subject_definitions/2016_ACSSubjectDefinitions.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "years = completed years date to date; months = completed months date to date after the years; days = remaining calendar days; if the target month does not have that day, its last day is used",
+   "verificado_el": "2026-12-17",
+   "modulo": "edad_exacta",
+   "avisos_obligatorios": [
+    "completed years"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "fecha_nacimiento": "2000-01-01",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 26,
+     "esperado_detalle": {
+      "meses": 11,
+      "dias": 15,
+      "dias_totales": 9846,
+      "dias_hasta_cumple": 16
+     },
+     "origen": "26 años (2026-01-01), 11 meses (2026-12-01) y 15 días; 9846 días y 16 hasta el 1-1-2027 (comprobado con GNU date)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1985-06-15",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 41,
+     "esperado_detalle": {
+      "meses": 6,
+      "dias": 1,
+      "dias_totales": 15159
+     },
+     "origen": "41 años (2026-06-15), 6 meses (2026-12-15) y 1 día; 15159 días (GNU date)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2025-12-17",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "meses": 11,
+      "dias": 29,
+      "dias_totales": 364
+     },
+     "origen": "Un día antes del primer cumpleaños: 11 meses (hasta 2026-11-17) y 29 días; 364 días (GNU date)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2000-02-29",
+      "fecha_referencia": "2004-02-29"
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "meses": 0,
+      "dias": 0,
+      "dias_totales": 1461
+     },
+     "origen": "Caso límite: nacido en 29 de febrero, cumple 4 años exactos en 29-2-2004; 1461 días = 4·365 + 1 (GNU date)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2026-01-31",
+      "fecha_referencia": "2026-03-31"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "meses": 2,
+      "dias": 0,
+      "dias_totales": 59
+     },
+     "origen": "Mismo día del mes: 2 meses exactos; 31 + 28 = 59 días"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2026-12-16",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "meses": 0,
+      "dias": 0,
+      "dias_totales": 0,
+      "dias_hasta_cumple": 365
+     },
+     "origen": "Caso límite: nacimiento el mismo día de referencia (0 años, 0 meses, 0 días); faltan 365 días para el primer cumpleaños"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1990-03-10",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 36,
+     "esperado_detalle": {
+      "meses": 9,
+      "dias": 6,
+      "dias_totales": 13430
+     },
+     "origen": "36 años (2026-03-10), 9 meses (2026-12-10) y 6 días; 13430 días (GNU date)"
+    }
+   ],
+   "calculadora": "edad_exacta",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "edad_exacta__fr",
+   "descripcion": "Âge exact en années, mois et jours entre une date de naissance et une date de référence, avec le total de jours et les jours restant avant le prochain anniversaire.",
+   "fuente": "Justice.fr (Service-Public, Direction de l'information légale et administrative), « Comment calcule-t-on un délai dans une procédure civile ? » : un délai exprimé en mois se compte si possible de date à date, il s'achève le même jour que celui du départ mais d'un autre mois",
+   "url_fuente": "https://www.justice.fr/fiche/calcule-on-delai-procedure-civile",
+   "tipo_fuente": "oficial",
+   "formula": "années = années complètes de date à date ; mois = mois complets de date à date après les années ; jours = jours calendaires restants ; si le mois d'arrivée n'a pas ce jour, on prend son dernier jour",
+   "verificado_el": "2026-12-17",
+   "modulo": "edad_exacta",
+   "avisos_obligatorios": [
+    "de date à date"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "fecha_nacimiento": "2000-01-01",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 26,
+     "esperado_detalle": {
+      "meses": 11,
+      "dias": 15,
+      "dias_totales": 9846,
+      "dias_hasta_cumple": 16
+     },
+     "origen": "26 años (2026-01-01), 11 meses (2026-12-01) y 15 días; 9846 días y 16 hasta el 1-1-2027 (comprobado con GNU date)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1985-06-15",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 41,
+     "esperado_detalle": {
+      "meses": 6,
+      "dias": 1,
+      "dias_totales": 15159
+     },
+     "origen": "41 años (2026-06-15), 6 meses (2026-12-15) y 1 día; 15159 días (GNU date)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2025-12-17",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "meses": 11,
+      "dias": 29,
+      "dias_totales": 364
+     },
+     "origen": "Un día antes del primer cumpleaños: 11 meses (hasta 2026-11-17) y 29 días; 364 días (GNU date)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2000-02-29",
+      "fecha_referencia": "2004-02-29"
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "meses": 0,
+      "dias": 0,
+      "dias_totales": 1461
+     },
+     "origen": "Caso límite: nacido en 29 de febrero, cumple 4 años exactos en 29-2-2004; 1461 días = 4·365 + 1 (GNU date)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2026-01-31",
+      "fecha_referencia": "2026-03-31"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "meses": 2,
+      "dias": 0,
+      "dias_totales": 59
+     },
+     "origen": "Mismo día del mes: 2 meses exactos; 31 + 28 = 59 días"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2026-12-16",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "meses": 0,
+      "dias": 0,
+      "dias_totales": 0,
+      "dias_hasta_cumple": 365
+     },
+     "origen": "Caso límite: nacimiento el mismo día de referencia (0 años, 0 meses, 0 días); faltan 365 días para el primer cumpleaños"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1990-03-10",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 36,
+     "esperado_detalle": {
+      "meses": 9,
+      "dias": 6,
+      "dias_totales": 13430
+     },
+     "origen": "36 años (2026-03-10), 9 meses (2026-12-10) y 6 días; 13430 días (GNU date)"
+    }
+   ],
+   "calculadora": "edad_exacta",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "edad_exacta__it",
+   "descripcion": "Età esatta in anni, mesi e giorni tra una data di nascita e una data di riferimento, con i giorni totali e quelli che mancano al prossimo compleanno.",
+   "fuente": "Codice civile, art. 2963 (Computo dei termini di prescrizione, Normattiva): il termine a mesi si verifica nel giorno del mese di scadenza corrispondente al giorno del mese iniziale, e se tale giorno manca, con l'ultimo giorno dello stesso mese",
+   "url_fuente": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art2963",
+   "tipo_fuente": "oficial",
+   "formula": "anni = anni completi di data in data; mesi = mesi completi di data in data dopo gli anni; giorni = giorni di calendario residui; se nel mese di arrivo manca quel giorno, si prende il suo ultimo giorno",
+   "verificado_el": "2026-12-17",
+   "modulo": "edad_exacta",
+   "avisos_obligatorios": [
+    "di data in data"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "fecha_nacimiento": "2000-01-01",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 26,
+     "esperado_detalle": {
+      "meses": 11,
+      "dias": 15,
+      "dias_totales": 9846,
+      "dias_hasta_cumple": 16
+     },
+     "origen": "26 años (2026-01-01), 11 meses (2026-12-01) y 15 días; 9846 días y 16 hasta el 1-1-2027 (comprobado con GNU date)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1985-06-15",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 41,
+     "esperado_detalle": {
+      "meses": 6,
+      "dias": 1,
+      "dias_totales": 15159
+     },
+     "origen": "41 años (2026-06-15), 6 meses (2026-12-15) y 1 día; 15159 días (GNU date)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2025-12-17",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "meses": 11,
+      "dias": 29,
+      "dias_totales": 364
+     },
+     "origen": "Un día antes del primer cumpleaños: 11 meses (hasta 2026-11-17) y 29 días; 364 días (GNU date)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2000-02-29",
+      "fecha_referencia": "2004-02-29"
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "meses": 0,
+      "dias": 0,
+      "dias_totales": 1461
+     },
+     "origen": "Caso límite: nacido en 29 de febrero, cumple 4 años exactos en 29-2-2004; 1461 días = 4·365 + 1 (GNU date)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2026-01-31",
+      "fecha_referencia": "2026-03-31"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "meses": 2,
+      "dias": 0,
+      "dias_totales": 59
+     },
+     "origen": "Mismo día del mes: 2 meses exactos; 31 + 28 = 59 días"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2026-12-16",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "meses": 0,
+      "dias": 0,
+      "dias_totales": 0,
+      "dias_hasta_cumple": 365
+     },
+     "origen": "Caso límite: nacimiento el mismo día de referencia (0 años, 0 meses, 0 días); faltan 365 días para el primer cumpleaños"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1990-03-10",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 36,
+     "esperado_detalle": {
+      "meses": 9,
+      "dias": 6,
+      "dias_totales": 13430
+     },
+     "origen": "36 años (2026-03-10), 9 meses (2026-12-10) y 6 días; 13430 días (GNU date)"
+    }
+   ],
+   "calculadora": "edad_exacta",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "gasto_agua_hogar",
+   "descripcion": "Litros de agua por persona y día de tu hogar a partir del consumo de la factura, comparados con el consumo medio de los hogares del INE (nacional y por comunidad autónoma).",
+   "fuente": "Instituto Nacional de Estadística (INE), «Estadística sobre el Suministro y Saneamiento del Agua. Año 2024» (nota de prensa del 2 de julio de 2026): consumo medio de agua de los hogares, 128 litros por habitante y día en 2024, y tabla por comunidades y ciudades autónomas",
+   "url_fuente": "https://www.ine.es/dyngs/Prensa/ESSA2024.htm",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "INE, nota de prensa ESSA2024, abierta el 17/12/2026: «El consumo medio de agua de los hogares fue de 128 litros por habitante y día en el año 2024. Es el mismo que en 2022.» Metodología: «el cociente entre el volumen total de agua registrada y distribuida a los hogares y la población residente». Tabla por comunidades y ciudades autónomas (litros/habitante/día, 2024) leída dos veces: Cantabria 186, Castilla-La Mancha 172, Asturias 161, Castilla y León 161, Navarra 153, Comunitat Valenciana 151, Murcia 141, Illes Balears 136, Andalucía 130, Ceuta y Melilla 129, Madrid 128, Aragón 125, Canarias 119, Extremadura 118, La Rioja 116, Galicia 115, Cataluña 100, País Vasco 79. Las cifras están en el propio módulo (no usa data/); si el INE publica un año nuevo hay que actualizar módulo y puro.js."
+   ],
+   "formula": "litros por persona y día = m³ · 1000 / (personas · días); diferencia % = (litros − referencia INE) / referencia INE · 100; m³ al año = litros por persona y día · personas · 365 / 1000",
+   "verificado_el": "2026-12-17",
+   "modulo": "gasto_agua_hogar",
+   "avisos_obligatorios": [
+    "Es una media nacional, no un objetivo"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "personas": 4,
+      "consumo_m3": 30,
+      "dias": 30,
+      "comunidad": "nacional"
+     },
+     "esperado": 250.0,
+     "esperado_detalle": {
+      "referencia": 128,
+      "diferencia_litros": 122.0,
+      "diferencia_pct": 95.3125,
+      "m3_anio_hogar": 365.0,
+      "m3_anio_referencia": 186.88
+     },
+     "origen": "30 m³ = 30 000 l; 30 000 / (4 · 30) = 250 l; 250 − 128 = 122 l (+95,3125 %). A mano"
+    },
+    {
+     "entrada": {
+      "personas": 2,
+      "consumo_m3": 15,
+      "dias": 90,
+      "comunidad": "pais_vasco"
+     },
+     "esperado": 83.3333,
+     "esperado_detalle": {
+      "referencia": 79,
+      "diferencia_litros": 4.3333,
+      "diferencia_pct": 5.4852,
+      "m3_anio_hogar": 60.8333,
+      "m3_anio_referencia": 57.67
+     },
+     "origen": "15 000 / (2 · 90) = 83,3333 l; referencia País Vasco 79 (INE 2024): +4,3333 l (+5,4852 %). A mano"
+    },
+    {
+     "entrada": {
+      "personas": 1,
+      "consumo_m3": 3.9,
+      "dias": 30,
+      "comunidad": "andalucia"
+     },
+     "esperado": 130.0,
+     "esperado_detalle": {
+      "referencia": 130,
+      "diferencia_litros": 0.0,
+      "diferencia_pct": 0.0,
+      "m3_anio_hogar": 47.45,
+      "m3_anio_referencia": 47.45
+     },
+     "origen": "3 900 / 30 = 130 l = referencia de Andalucía (INE 2024): diferencia 0. Caso límite"
+    },
+    {
+     "entrada": {
+      "personas": 3,
+      "consumo_m3": 24,
+      "dias": 60,
+      "comunidad": "cataluna"
+     },
+     "esperado": 133.3333,
+     "esperado_detalle": {
+      "referencia": 100,
+      "diferencia_litros": 33.3333,
+      "diferencia_pct": 33.3333,
+      "m3_anio_hogar": 146.0,
+      "m3_anio_referencia": 109.5
+     },
+     "origen": "24 000 / (3 · 60) = 133,3333 l; Cataluña 100: +33,3333 l (+33,3333 %). A mano"
+    },
+    {
+     "entrada": {
+      "personas": 6,
+      "consumo_m3": 61.44,
+      "dias": 61,
+      "comunidad": "cantabria"
+     },
+     "esperado": 167.8689,
+     "esperado_detalle": {
+      "referencia": 186,
+      "diferencia_litros": -18.1311,
+      "diferencia_pct": -9.7479,
+      "m3_anio_hogar": 367.6328,
+      "m3_anio_referencia": 407.34
+     },
+     "origen": "61 440 / (6 · 61) = 167,8689 l; Cantabria 186: −18,1311 l (−9,7479 %). A mano"
+    },
+    {
+     "entrada": {
+      "personas": 2,
+      "consumo_m3": 20,
+      "dias": 62,
+      "comunidad": "ceuta_melilla"
+     },
+     "esperado": 161.2903,
+     "esperado_detalle": {
+      "referencia": 129,
+      "diferencia_litros": 32.2903,
+      "diferencia_pct": 25.0313,
+      "m3_anio_hogar": 117.7419,
+      "m3_anio_referencia": 94.17
+     },
+     "origen": "20 000 / (2 · 62) = 161,2903 l; Ceuta y Melilla 129: +32,2903 l. A mano"
+    }
+   ]
+  },
+  {
+   "id": "porcentaje_variacion__de",
+   "descripcion": "Prozentuale Veränderung zwischen zwei Werten, wie viel Prozent ein Teil von einem Gesamtwert ist, und einen Betrag um einen Prozentsatz erhöhen oder senken (mit dem Dreisatz nach der gesuchten Größe aufgelöst).",
+   "fuente": "Statistisches Bundesamt (Destatis), eLearning-Modul «Bildung von Indikatoren», Abschnitt 12.2 «Veränderungsraten»: Veränderungsrate [%] = ((aktueller Wert − vergangener Wert) / vergangener Wert) × 100",
+   "url_fuente": "https://service.destatis.de/eLearning/modul12/lm_pg_1513.html",
+   "tipo_fuente": "oficial",
+   "formula": "Veränderung % = (Endwert − Ausgangswert)/Ausgangswert · 100; Anteil % = Teil/Gesamtwert · 100; Betrag nach p % = Wert · (1 + p/100); p % von einem Gesamtwert = Gesamtwert · p/100",
+   "verificado_el": "2026-12-17",
+   "modulo": "porcentaje_variacion",
+   "avisos_obligatorios": [
+    "Basis der Prozentrechnung"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "variacion",
+      "valor_inicial": 1282970,
+      "valor_final": 1502531
+     },
+     "esperado": 17.1135,
+     "esperado_detalle": {
+      "diferencia": 219561,
+      "factor": 1.171135
+     },
+     "origen": "Matriculaciones de turismos 1998→1999 del Manual básico de estadística del INE (cap. 6): la fuente da 117,1 → +17,1 %; valor exacto con fracciones: 219561/1282970·100 = 17,1135"
+    },
+    {
+     "entrada": {
+      "modo": "variacion",
+      "valor_inicial": 1502531,
+      "valor_final": 1457494
+     },
+     "esperado": -2.9974,
+     "esperado_detalle": {
+      "diferencia": -45037
+     },
+     "origen": "Matriculaciones 1999→2000 del manual del INE: descenso de 45.037 unidades, −3,0 % en la fuente; exacto con fracciones: −45037/1502531·100 = −2,9974"
+    },
+    {
+     "entrada": {
+      "modo": "variacion",
+      "valor_inicial": 821928,
+      "valor_final": 994102
+     },
+     "esperado": 20.9476,
+     "esperado_detalle": {
+      "diferencia": 172174
+     },
+     "origen": "Matriculaciones de importación 1998→1999 del manual del INE (20,9 % en la fuente); exacto: 172174/821928·100 = 20,9476"
+    },
+    {
+     "entrada": {
+      "modo": "variacion",
+      "valor_inicial": 100,
+      "valor_final": 100
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "diferencia": 0,
+      "factor": 1
+     },
+     "origen": "Caso límite: sin cambio, variación 0 %"
+    },
+    {
+     "entrada": {
+      "modo": "variacion",
+      "valor_inicial": 50,
+      "valor_final": 0
+     },
+     "esperado": -100,
+     "esperado_detalle": {
+      "diferencia": -50
+     },
+     "origen": "Caso límite: el valor final es 0, la variación es −100 % (a mano: (0 − 50)/50)"
+    },
+    {
+     "entrada": {
+      "modo": "proporcion",
+      "parte": 566970,
+      "total": 968363
+     },
+     "esperado": 58.5493,
+     "esperado_detalle": {
+      "diferencia": 401393,
+      "factor": 0.585493
+     },
+     "origen": "Turismos de importación en 1996 sobre el total matriculado (manual del INE, 58,5 %); exacto: 566970/968363·100 = 58,5493"
+    },
+    {
+     "entrada": {
+      "modo": "proporcion",
+      "parte": 0,
+      "total": 80
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "diferencia": 80
+     },
+     "origen": "Caso límite: parte 0, 0 % (a mano)"
+    },
+    {
+     "entrada": {
+      "modo": "proporcion",
+      "parte": 150,
+      "total": 100
+     },
+     "esperado": 150,
+     "esperado_detalle": {
+      "diferencia": -50,
+      "factor": 1.5
+     },
+     "origen": "Caso límite: parte mayor que el total, 150 % (a mano: 150/100)"
+    },
+    {
+     "entrada": {
+      "modo": "aplicar",
+      "valor": 200,
+      "porcentaje": 15
+     },
+     "esperado": 230,
+     "esperado_detalle": {
+      "diferencia": 30,
+      "factor": 1.15
+     },
+     "origen": "A mano: 200 + 15 % de 200 (30) = 230; despeje de la fórmula de variación del INE: 230 → (230−200)/200 = 15 %"
+    },
+    {
+     "entrada": {
+      "modo": "aplicar",
+      "valor": 80,
+      "porcentaje": -25
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "diferencia": -20,
+      "factor": 0.75
+     },
+     "origen": "A mano: 80 − 25 % de 80 (20) = 60"
+    },
+    {
+     "entrada": {
+      "modo": "aplicar",
+      "valor": 80,
+      "porcentaje": -100
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "diferencia": -80,
+      "factor": 0
+     },
+     "origen": "Caso límite: bajar un 100 % deja 0 (a mano)"
+    },
+    {
+     "entrada": {
+      "modo": "parte",
+      "total": 350,
+      "porcentaje": 20
+     },
+     "esperado": 70,
+     "esperado_detalle": {
+      "diferencia": 280,
+      "factor": 0.2
+     },
+     "origen": "Regla de tres a mano: si 100 % son 350, el 20 % son 350·20/100 = 70"
+    },
+    {
+     "entrada": {
+      "modo": "parte",
+      "total": 1000,
+      "porcentaje": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "diferencia": 1000
+     },
+     "origen": "Caso límite: el 0 % de cualquier cantidad es 0"
+    }
+   ],
+   "calculadora": "porcentaje_variacion",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "porcentaje_variacion__en-us",
+   "descripcion": "Percent change between two values, what percent a part is of a total, and increasing or decreasing an amount by a percent (with the rule-of-three solved for the unknown).",
+   "fuente": "U.S. Bureau of Labor Statistics (BLS), «Calculating percent changes» (CPI fact sheet): to find the percent change, subtract the earlier value from the later one, divide that difference by the earlier value and multiply the result by 100",
+   "url_fuente": "https://www.bls.gov/cpi/factsheets/calculating-percent-changes.htm",
+   "tipo_fuente": "oficial",
+   "formula": "percent change % = (final − initial)/initial · 100; share % = part/total · 100; amount after applying p % = value · (1 + p/100); p % of a total = total · p/100",
+   "verificado_el": "2026-12-17",
+   "modulo": "porcentaje_variacion",
+   "avisos_obligatorios": [
+    "base of the percentage"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "variacion",
+      "valor_inicial": 1282970,
+      "valor_final": 1502531
+     },
+     "esperado": 17.1135,
+     "esperado_detalle": {
+      "diferencia": 219561,
+      "factor": 1.171135
+     },
+     "origen": "Matriculaciones de turismos 1998→1999 del Manual básico de estadística del INE (cap. 6): la fuente da 117,1 → +17,1 %; valor exacto con fracciones: 219561/1282970·100 = 17,1135"
+    },
+    {
+     "entrada": {
+      "modo": "variacion",
+      "valor_inicial": 1502531,
+      "valor_final": 1457494
+     },
+     "esperado": -2.9974,
+     "esperado_detalle": {
+      "diferencia": -45037
+     },
+     "origen": "Matriculaciones 1999→2000 del manual del INE: descenso de 45.037 unidades, −3,0 % en la fuente; exacto con fracciones: −45037/1502531·100 = −2,9974"
+    },
+    {
+     "entrada": {
+      "modo": "variacion",
+      "valor_inicial": 821928,
+      "valor_final": 994102
+     },
+     "esperado": 20.9476,
+     "esperado_detalle": {
+      "diferencia": 172174
+     },
+     "origen": "Matriculaciones de importación 1998→1999 del manual del INE (20,9 % en la fuente); exacto: 172174/821928·100 = 20,9476"
+    },
+    {
+     "entrada": {
+      "modo": "variacion",
+      "valor_inicial": 100,
+      "valor_final": 100
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "diferencia": 0,
+      "factor": 1
+     },
+     "origen": "Caso límite: sin cambio, variación 0 %"
+    },
+    {
+     "entrada": {
+      "modo": "variacion",
+      "valor_inicial": 50,
+      "valor_final": 0
+     },
+     "esperado": -100,
+     "esperado_detalle": {
+      "diferencia": -50
+     },
+     "origen": "Caso límite: el valor final es 0, la variación es −100 % (a mano: (0 − 50)/50)"
+    },
+    {
+     "entrada": {
+      "modo": "proporcion",
+      "parte": 566970,
+      "total": 968363
+     },
+     "esperado": 58.5493,
+     "esperado_detalle": {
+      "diferencia": 401393,
+      "factor": 0.585493
+     },
+     "origen": "Turismos de importación en 1996 sobre el total matriculado (manual del INE, 58,5 %); exacto: 566970/968363·100 = 58,5493"
+    },
+    {
+     "entrada": {
+      "modo": "proporcion",
+      "parte": 0,
+      "total": 80
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "diferencia": 80
+     },
+     "origen": "Caso límite: parte 0, 0 % (a mano)"
+    },
+    {
+     "entrada": {
+      "modo": "proporcion",
+      "parte": 150,
+      "total": 100
+     },
+     "esperado": 150,
+     "esperado_detalle": {
+      "diferencia": -50,
+      "factor": 1.5
+     },
+     "origen": "Caso límite: parte mayor que el total, 150 % (a mano: 150/100)"
+    },
+    {
+     "entrada": {
+      "modo": "aplicar",
+      "valor": 200,
+      "porcentaje": 15
+     },
+     "esperado": 230,
+     "esperado_detalle": {
+      "diferencia": 30,
+      "factor": 1.15
+     },
+     "origen": "A mano: 200 + 15 % de 200 (30) = 230; despeje de la fórmula de variación del INE: 230 → (230−200)/200 = 15 %"
+    },
+    {
+     "entrada": {
+      "modo": "aplicar",
+      "valor": 80,
+      "porcentaje": -25
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "diferencia": -20,
+      "factor": 0.75
+     },
+     "origen": "A mano: 80 − 25 % de 80 (20) = 60"
+    },
+    {
+     "entrada": {
+      "modo": "aplicar",
+      "valor": 80,
+      "porcentaje": -100
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "diferencia": -80,
+      "factor": 0
+     },
+     "origen": "Caso límite: bajar un 100 % deja 0 (a mano)"
+    },
+    {
+     "entrada": {
+      "modo": "parte",
+      "total": 350,
+      "porcentaje": 20
+     },
+     "esperado": 70,
+     "esperado_detalle": {
+      "diferencia": 280,
+      "factor": 0.2
+     },
+     "origen": "Regla de tres a mano: si 100 % son 350, el 20 % son 350·20/100 = 70"
+    },
+    {
+     "entrada": {
+      "modo": "parte",
+      "total": 1000,
+      "porcentaje": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "diferencia": 1000
+     },
+     "origen": "Caso límite: el 0 % de cualquier cantidad es 0"
+    }
+   ],
+   "calculadora": "porcentaje_variacion",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "porcentaje_variacion__fr",
+   "descripcion": "Évolution en pourcentage entre deux valeurs, quel pourcentage représente une partie d'un total, et augmentation ou diminution d'un montant d'un pourcentage (avec la règle de trois résolue pour l'inconnue).",
+   "fuente": "Institut national de la statistique et des études économiques (Insee), définition « Taux de croissance » : le taux de croissance d'une grandeur entre l'année n−1 et l'année n est donné par ((valeur n − valeur n−1) / valeur n−1) × 100",
+   "url_fuente": "https://www.insee.fr/fr/metadonnees/definition/c1362",
+   "tipo_fuente": "oficial",
+   "formula": "évolution % = (finale − initiale)/initiale · 100 ; part % = partie/total · 100 ; montant après p % = valeur · (1 + p/100) ; p % d'un total = total · p/100",
+   "verificado_el": "2026-12-17",
+   "modulo": "porcentaje_variacion",
+   "avisos_obligatorios": [
+    "base du pourcentage"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "variacion",
+      "valor_inicial": 1282970,
+      "valor_final": 1502531
+     },
+     "esperado": 17.1135,
+     "esperado_detalle": {
+      "diferencia": 219561,
+      "factor": 1.171135
+     },
+     "origen": "Matriculaciones de turismos 1998→1999 del Manual básico de estadística del INE (cap. 6): la fuente da 117,1 → +17,1 %; valor exacto con fracciones: 219561/1282970·100 = 17,1135"
+    },
+    {
+     "entrada": {
+      "modo": "variacion",
+      "valor_inicial": 1502531,
+      "valor_final": 1457494
+     },
+     "esperado": -2.9974,
+     "esperado_detalle": {
+      "diferencia": -45037
+     },
+     "origen": "Matriculaciones 1999→2000 del manual del INE: descenso de 45.037 unidades, −3,0 % en la fuente; exacto con fracciones: −45037/1502531·100 = −2,9974"
+    },
+    {
+     "entrada": {
+      "modo": "variacion",
+      "valor_inicial": 821928,
+      "valor_final": 994102
+     },
+     "esperado": 20.9476,
+     "esperado_detalle": {
+      "diferencia": 172174
+     },
+     "origen": "Matriculaciones de importación 1998→1999 del manual del INE (20,9 % en la fuente); exacto: 172174/821928·100 = 20,9476"
+    },
+    {
+     "entrada": {
+      "modo": "variacion",
+      "valor_inicial": 100,
+      "valor_final": 100
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "diferencia": 0,
+      "factor": 1
+     },
+     "origen": "Caso límite: sin cambio, variación 0 %"
+    },
+    {
+     "entrada": {
+      "modo": "variacion",
+      "valor_inicial": 50,
+      "valor_final": 0
+     },
+     "esperado": -100,
+     "esperado_detalle": {
+      "diferencia": -50
+     },
+     "origen": "Caso límite: el valor final es 0, la variación es −100 % (a mano: (0 − 50)/50)"
+    },
+    {
+     "entrada": {
+      "modo": "proporcion",
+      "parte": 566970,
+      "total": 968363
+     },
+     "esperado": 58.5493,
+     "esperado_detalle": {
+      "diferencia": 401393,
+      "factor": 0.585493
+     },
+     "origen": "Turismos de importación en 1996 sobre el total matriculado (manual del INE, 58,5 %); exacto: 566970/968363·100 = 58,5493"
+    },
+    {
+     "entrada": {
+      "modo": "proporcion",
+      "parte": 0,
+      "total": 80
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "diferencia": 80
+     },
+     "origen": "Caso límite: parte 0, 0 % (a mano)"
+    },
+    {
+     "entrada": {
+      "modo": "proporcion",
+      "parte": 150,
+      "total": 100
+     },
+     "esperado": 150,
+     "esperado_detalle": {
+      "diferencia": -50,
+      "factor": 1.5
+     },
+     "origen": "Caso límite: parte mayor que el total, 150 % (a mano: 150/100)"
+    },
+    {
+     "entrada": {
+      "modo": "aplicar",
+      "valor": 200,
+      "porcentaje": 15
+     },
+     "esperado": 230,
+     "esperado_detalle": {
+      "diferencia": 30,
+      "factor": 1.15
+     },
+     "origen": "A mano: 200 + 15 % de 200 (30) = 230; despeje de la fórmula de variación del INE: 230 → (230−200)/200 = 15 %"
+    },
+    {
+     "entrada": {
+      "modo": "aplicar",
+      "valor": 80,
+      "porcentaje": -25
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "diferencia": -20,
+      "factor": 0.75
+     },
+     "origen": "A mano: 80 − 25 % de 80 (20) = 60"
+    },
+    {
+     "entrada": {
+      "modo": "aplicar",
+      "valor": 80,
+      "porcentaje": -100
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "diferencia": -80,
+      "factor": 0
+     },
+     "origen": "Caso límite: bajar un 100 % deja 0 (a mano)"
+    },
+    {
+     "entrada": {
+      "modo": "parte",
+      "total": 350,
+      "porcentaje": 20
+     },
+     "esperado": 70,
+     "esperado_detalle": {
+      "diferencia": 280,
+      "factor": 0.2
+     },
+     "origen": "Regla de tres a mano: si 100 % son 350, el 20 % son 350·20/100 = 70"
+    },
+    {
+     "entrada": {
+      "modo": "parte",
+      "total": 1000,
+      "porcentaje": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "diferencia": 1000
+     },
+     "origen": "Caso límite: el 0 % de cualquier cantidad es 0"
+    }
+   ],
+   "calculadora": "porcentaje_variacion",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "porcentaje_variacion__it",
+   "descripcion": "Variazione percentuale tra due valori, quale percentuale è una parte di un totale, e aumento o diminuzione di un importo di una percentuale (con la regola del tre risolta per l'incognita).",
+   "fuente": "Istituto nazionale di statistica (Istat), Glossario: «Variazione percentuale» è il rapporto tra la variazione assoluta e l'ammontare iniziale, moltiplicato per 100",
+   "url_fuente": "https://www.istat.it/wp-content/uploads/2026/05/Glossario-9giugno2026.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "variazione % = (finale − iniziale)/iniziale · 100; quota % = parte/totale · 100; importo dopo p % = valore · (1 + p/100); p % di un totale = totale · p/100",
+   "verificado_el": "2026-12-17",
+   "modulo": "porcentaje_variacion",
+   "avisos_obligatorios": [
+    "base della percentuale"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "variacion",
+      "valor_inicial": 1282970,
+      "valor_final": 1502531
+     },
+     "esperado": 17.1135,
+     "esperado_detalle": {
+      "diferencia": 219561,
+      "factor": 1.171135
+     },
+     "origen": "Matriculaciones de turismos 1998→1999 del Manual básico de estadística del INE (cap. 6): la fuente da 117,1 → +17,1 %; valor exacto con fracciones: 219561/1282970·100 = 17,1135"
+    },
+    {
+     "entrada": {
+      "modo": "variacion",
+      "valor_inicial": 1502531,
+      "valor_final": 1457494
+     },
+     "esperado": -2.9974,
+     "esperado_detalle": {
+      "diferencia": -45037
+     },
+     "origen": "Matriculaciones 1999→2000 del manual del INE: descenso de 45.037 unidades, −3,0 % en la fuente; exacto con fracciones: −45037/1502531·100 = −2,9974"
+    },
+    {
+     "entrada": {
+      "modo": "variacion",
+      "valor_inicial": 821928,
+      "valor_final": 994102
+     },
+     "esperado": 20.9476,
+     "esperado_detalle": {
+      "diferencia": 172174
+     },
+     "origen": "Matriculaciones de importación 1998→1999 del manual del INE (20,9 % en la fuente); exacto: 172174/821928·100 = 20,9476"
+    },
+    {
+     "entrada": {
+      "modo": "variacion",
+      "valor_inicial": 100,
+      "valor_final": 100
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "diferencia": 0,
+      "factor": 1
+     },
+     "origen": "Caso límite: sin cambio, variación 0 %"
+    },
+    {
+     "entrada": {
+      "modo": "variacion",
+      "valor_inicial": 50,
+      "valor_final": 0
+     },
+     "esperado": -100,
+     "esperado_detalle": {
+      "diferencia": -50
+     },
+     "origen": "Caso límite: el valor final es 0, la variación es −100 % (a mano: (0 − 50)/50)"
+    },
+    {
+     "entrada": {
+      "modo": "proporcion",
+      "parte": 566970,
+      "total": 968363
+     },
+     "esperado": 58.5493,
+     "esperado_detalle": {
+      "diferencia": 401393,
+      "factor": 0.585493
+     },
+     "origen": "Turismos de importación en 1996 sobre el total matriculado (manual del INE, 58,5 %); exacto: 566970/968363·100 = 58,5493"
+    },
+    {
+     "entrada": {
+      "modo": "proporcion",
+      "parte": 0,
+      "total": 80
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "diferencia": 80
+     },
+     "origen": "Caso límite: parte 0, 0 % (a mano)"
+    },
+    {
+     "entrada": {
+      "modo": "proporcion",
+      "parte": 150,
+      "total": 100
+     },
+     "esperado": 150,
+     "esperado_detalle": {
+      "diferencia": -50,
+      "factor": 1.5
+     },
+     "origen": "Caso límite: parte mayor que el total, 150 % (a mano: 150/100)"
+    },
+    {
+     "entrada": {
+      "modo": "aplicar",
+      "valor": 200,
+      "porcentaje": 15
+     },
+     "esperado": 230,
+     "esperado_detalle": {
+      "diferencia": 30,
+      "factor": 1.15
+     },
+     "origen": "A mano: 200 + 15 % de 200 (30) = 230; despeje de la fórmula de variación del INE: 230 → (230−200)/200 = 15 %"
+    },
+    {
+     "entrada": {
+      "modo": "aplicar",
+      "valor": 80,
+      "porcentaje": -25
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "diferencia": -20,
+      "factor": 0.75
+     },
+     "origen": "A mano: 80 − 25 % de 80 (20) = 60"
+    },
+    {
+     "entrada": {
+      "modo": "aplicar",
+      "valor": 80,
+      "porcentaje": -100
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "diferencia": -80,
+      "factor": 0
+     },
+     "origen": "Caso límite: bajar un 100 % deja 0 (a mano)"
+    },
+    {
+     "entrada": {
+      "modo": "parte",
+      "total": 350,
+      "porcentaje": 20
+     },
+     "esperado": 70,
+     "esperado_detalle": {
+      "diferencia": 280,
+      "factor": 0.2
+     },
+     "origen": "Regla de tres a mano: si 100 % son 350, el 20 % son 350·20/100 = 70"
+    },
+    {
+     "entrada": {
+      "modo": "parte",
+      "total": 1000,
+      "porcentaje": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "diferencia": 1000
+     },
+     "origen": "Caso límite: el 0 % de cualquier cantidad es 0"
+    }
+   ],
+   "calculadora": "porcentaje_variacion",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "regla_72__de",
+   "descripcion": "Jahre bis zur Verdopplung eines Kapitals nach der 72er-Regel (72 geteilt durch den Jahreszins), verglichen mit der exakten Zinseszinsrechnung ln 2 / ln(1 + r).",
+   "fuente": "Federal Deposit Insurance Corporation (FDIC, US-Einlagensicherung), Money Smart for Adults, Modul 5 «Your Savings» (September 2018), «The Rule of 72»: 72 durch den Zinssatz teilen, um zu schätzen, in wie vielen Jahren sich das Geld verdoppelt",
+   "url_fuente": "https://catalog.fdic.gov/catalog/sfc/servlet.shepherd/document/download/069t000000BcgrhAAB",
+   "tipo_fuente": "oficial",
+   "formula": "Jahre (72er-Regel) = 72 / r, mit r als Jahreszins in %; exakte Jahre = ln 2 / ln(1 + r/100) (aus der Bedingung (1 + r/100)^n = 2)",
+   "verificado_el": "2026-12-17",
+   "modulo": "regla_72",
+   "avisos_obligatorios": [
+    "Die Rendite ist nicht garantiert"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "tasa": 9.0
+     },
+     "esperado": 8.0,
+     "esperado_detalle": {
+      "aproximado": 8.0,
+      "exacto": 8.0432,
+      "diferencia": -0.0432
+     },
+     "origen": "Ejemplo de Investor.gov (SEC): con un 9 % la inversión se duplica «about every 8 years (72 divided by 9 equals 8)». Exacto = ln 2 / ln(1+r/100) = 8.0432 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 6.0
+     },
+     "esperado": 12.0,
+     "esperado_detalle": {
+      "aproximado": 12.0,
+      "exacto": 11.8957,
+      "diferencia": 0.1043
+     },
+     "origen": "72/6 = 12 a mano; exacto con Decimal.ln: ln2/ln1,06. Exacto = ln 2 / ln(1+r/100) = 11.8957 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 2.0
+     },
+     "esperado": 36.0,
+     "esperado_detalle": {
+      "aproximado": 36.0,
+      "exacto": 35.0028,
+      "diferencia": 0.9972
+     },
+     "origen": "72/2 = 36 a mano; exacto con Decimal.ln. Exacto = ln 2 / ln(1+r/100) = 35.0028 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 1.0
+     },
+     "esperado": 72.0,
+     "esperado_detalle": {
+      "aproximado": 72.0,
+      "exacto": 69.6607,
+      "diferencia": 2.3393
+     },
+     "origen": "72/1 = 72 a mano (tipo bajo: la regla se aleja del exacto). Exacto = ln 2 / ln(1+r/100) = 69.6607 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 72.0
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {
+      "aproximado": 1.0,
+      "exacto": 1.2781,
+      "diferencia": -0.2781
+     },
+     "origen": "72/72 = 1 a mano (tipo alto). Exacto = ln 2 / ln(1+r/100) = 1.2781 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 100.0
+     },
+     "esperado": 0.72,
+     "esperado_detalle": {
+      "aproximado": 0.72,
+      "exacto": 1.0,
+      "diferencia": -0.28
+     },
+     "origen": "72/100 = 0,72 a mano; con 100 % el capital se duplica exactamente en 1 año (1+1=2). Exacto = ln 2 / ln(1+r/100) = 1.0 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 0.5
+     },
+     "esperado": 144.0,
+     "esperado_detalle": {
+      "aproximado": 144.0,
+      "exacto": 138.9757,
+      "diferencia": 5.0243
+     },
+     "origen": "72/0,5 = 144 a mano (límite bajo). Exacto = ln 2 / ln(1+r/100) = 138.9757 calculado con Decimal.ln (40 dígitos)"
+    }
+   ],
+   "calculadora": "regla_72",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "regla_72__en-us",
+   "descripcion": "Years it takes money to double under the rule of 72 (72 divided by the annual rate), compared with the exact compound-interest calculation ln 2 / ln(1 + r).",
+   "fuente": "Federal Deposit Insurance Corporation (FDIC), Money Smart for Adults, Module 5 «Your Savings» (September 2018), «The Rule of 72»: divide 72 by the interest rate to estimate how many years it takes to double your money",
+   "url_fuente": "https://catalog.fdic.gov/catalog/sfc/servlet.shepherd/document/download/069t000000BcgrhAAB",
+   "tipo_fuente": "oficial",
+   "formula": "Years (rule of 72) = 72 / r, with r the annual rate in %; exact years = ln 2 / ln(1 + r/100) (from requiring (1 + r/100)^n = 2)",
+   "verificado_el": "2026-12-17",
+   "modulo": "regla_72",
+   "avisos_obligatorios": [
+    "Returns are not guaranteed"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "tasa": 9.0
+     },
+     "esperado": 8.0,
+     "esperado_detalle": {
+      "aproximado": 8.0,
+      "exacto": 8.0432,
+      "diferencia": -0.0432
+     },
+     "origen": "Ejemplo de Investor.gov (SEC): con un 9 % la inversión se duplica «about every 8 years (72 divided by 9 equals 8)». Exacto = ln 2 / ln(1+r/100) = 8.0432 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 6.0
+     },
+     "esperado": 12.0,
+     "esperado_detalle": {
+      "aproximado": 12.0,
+      "exacto": 11.8957,
+      "diferencia": 0.1043
+     },
+     "origen": "72/6 = 12 a mano; exacto con Decimal.ln: ln2/ln1,06. Exacto = ln 2 / ln(1+r/100) = 11.8957 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 2.0
+     },
+     "esperado": 36.0,
+     "esperado_detalle": {
+      "aproximado": 36.0,
+      "exacto": 35.0028,
+      "diferencia": 0.9972
+     },
+     "origen": "72/2 = 36 a mano; exacto con Decimal.ln. Exacto = ln 2 / ln(1+r/100) = 35.0028 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 1.0
+     },
+     "esperado": 72.0,
+     "esperado_detalle": {
+      "aproximado": 72.0,
+      "exacto": 69.6607,
+      "diferencia": 2.3393
+     },
+     "origen": "72/1 = 72 a mano (tipo bajo: la regla se aleja del exacto). Exacto = ln 2 / ln(1+r/100) = 69.6607 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 72.0
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {
+      "aproximado": 1.0,
+      "exacto": 1.2781,
+      "diferencia": -0.2781
+     },
+     "origen": "72/72 = 1 a mano (tipo alto). Exacto = ln 2 / ln(1+r/100) = 1.2781 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 100.0
+     },
+     "esperado": 0.72,
+     "esperado_detalle": {
+      "aproximado": 0.72,
+      "exacto": 1.0,
+      "diferencia": -0.28
+     },
+     "origen": "72/100 = 0,72 a mano; con 100 % el capital se duplica exactamente en 1 año (1+1=2). Exacto = ln 2 / ln(1+r/100) = 1.0 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 0.5
+     },
+     "esperado": 144.0,
+     "esperado_detalle": {
+      "aproximado": 144.0,
+      "exacto": 138.9757,
+      "diferencia": 5.0243
+     },
+     "origen": "72/0,5 = 144 a mano (límite bajo). Exacto = ln 2 / ln(1+r/100) = 138.9757 calculado con Decimal.ln (40 dígitos)"
+    }
+   ],
+   "calculadora": "regla_72",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "regla_72__fr",
+   "descripcion": "Années nécessaires pour doubler un capital selon la règle de 72 (72 divisé par le taux annuel), comparées au calcul exact des intérêts composés ln 2 / ln(1 + r).",
+   "fuente": "Federal Deposit Insurance Corporation (FDIC, organisme américain de garantie des dépôts), Money Smart for Adults, module 5 « Your Savings » (septembre 2018), « The Rule of 72 » : diviser 72 par le taux d'intérêt pour estimer en combien d'années l'argent double",
+   "url_fuente": "https://catalog.fdic.gov/catalog/sfc/servlet.shepherd/document/download/069t000000BcgrhAAB",
+   "tipo_fuente": "oficial",
+   "formula": "Années (règle de 72) = 72 / r, avec r le taux annuel en % ; années exactes = ln 2 / ln(1 + r/100) (de l'exigence (1 + r/100)^n = 2)",
+   "verificado_el": "2026-12-17",
+   "modulo": "regla_72",
+   "avisos_obligatorios": [
+    "Le rendement n'est pas garanti"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "tasa": 9.0
+     },
+     "esperado": 8.0,
+     "esperado_detalle": {
+      "aproximado": 8.0,
+      "exacto": 8.0432,
+      "diferencia": -0.0432
+     },
+     "origen": "Ejemplo de Investor.gov (SEC): con un 9 % la inversión se duplica «about every 8 years (72 divided by 9 equals 8)». Exacto = ln 2 / ln(1+r/100) = 8.0432 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 6.0
+     },
+     "esperado": 12.0,
+     "esperado_detalle": {
+      "aproximado": 12.0,
+      "exacto": 11.8957,
+      "diferencia": 0.1043
+     },
+     "origen": "72/6 = 12 a mano; exacto con Decimal.ln: ln2/ln1,06. Exacto = ln 2 / ln(1+r/100) = 11.8957 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 2.0
+     },
+     "esperado": 36.0,
+     "esperado_detalle": {
+      "aproximado": 36.0,
+      "exacto": 35.0028,
+      "diferencia": 0.9972
+     },
+     "origen": "72/2 = 36 a mano; exacto con Decimal.ln. Exacto = ln 2 / ln(1+r/100) = 35.0028 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 1.0
+     },
+     "esperado": 72.0,
+     "esperado_detalle": {
+      "aproximado": 72.0,
+      "exacto": 69.6607,
+      "diferencia": 2.3393
+     },
+     "origen": "72/1 = 72 a mano (tipo bajo: la regla se aleja del exacto). Exacto = ln 2 / ln(1+r/100) = 69.6607 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 72.0
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {
+      "aproximado": 1.0,
+      "exacto": 1.2781,
+      "diferencia": -0.2781
+     },
+     "origen": "72/72 = 1 a mano (tipo alto). Exacto = ln 2 / ln(1+r/100) = 1.2781 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 100.0
+     },
+     "esperado": 0.72,
+     "esperado_detalle": {
+      "aproximado": 0.72,
+      "exacto": 1.0,
+      "diferencia": -0.28
+     },
+     "origen": "72/100 = 0,72 a mano; con 100 % el capital se duplica exactamente en 1 año (1+1=2). Exacto = ln 2 / ln(1+r/100) = 1.0 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 0.5
+     },
+     "esperado": 144.0,
+     "esperado_detalle": {
+      "aproximado": 144.0,
+      "exacto": 138.9757,
+      "diferencia": 5.0243
+     },
+     "origen": "72/0,5 = 144 a mano (límite bajo). Exacto = ln 2 / ln(1+r/100) = 138.9757 calculado con Decimal.ln (40 dígitos)"
+    }
+   ],
+   "calculadora": "regla_72",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "regla_72__it",
+   "descripcion": "Anni necessari per raddoppiare un capitale secondo la regola del 72 (72 diviso per il tasso annuo), confrontati con il calcolo esatto dell'interesse composto ln 2 / ln(1 + r).",
+   "fuente": "Banca d'Italia, I quaderni didattici della Banca d'Italia, Scuola secondaria di primo grado (quarta edizione, 2026), «La regola del 72»: dato un tasso di interesse R, il tempo T per raddoppiare il capitale è dato da 72/R",
+   "url_fuente": "https://www.bancaditalia.it/pubblicazioni/quaderni-didattici/tuttixuno/72443U_LIBRO_RAGAZZI_MEDIE.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Anni (regola del 72) = 72 / r, con r il tasso annuo in %; anni esatti = ln 2 / ln(1 + r/100) (dall'imporre (1 + r/100)^n = 2)",
+   "verificado_el": "2026-12-17",
+   "modulo": "regla_72",
+   "avisos_obligatorios": [
+    "Il rendimento non è garantito"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "tasa": 9.0
+     },
+     "esperado": 8.0,
+     "esperado_detalle": {
+      "aproximado": 8.0,
+      "exacto": 8.0432,
+      "diferencia": -0.0432
+     },
+     "origen": "Ejemplo de Investor.gov (SEC): con un 9 % la inversión se duplica «about every 8 years (72 divided by 9 equals 8)». Exacto = ln 2 / ln(1+r/100) = 8.0432 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 6.0
+     },
+     "esperado": 12.0,
+     "esperado_detalle": {
+      "aproximado": 12.0,
+      "exacto": 11.8957,
+      "diferencia": 0.1043
+     },
+     "origen": "72/6 = 12 a mano; exacto con Decimal.ln: ln2/ln1,06. Exacto = ln 2 / ln(1+r/100) = 11.8957 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 2.0
+     },
+     "esperado": 36.0,
+     "esperado_detalle": {
+      "aproximado": 36.0,
+      "exacto": 35.0028,
+      "diferencia": 0.9972
+     },
+     "origen": "72/2 = 36 a mano; exacto con Decimal.ln. Exacto = ln 2 / ln(1+r/100) = 35.0028 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 1.0
+     },
+     "esperado": 72.0,
+     "esperado_detalle": {
+      "aproximado": 72.0,
+      "exacto": 69.6607,
+      "diferencia": 2.3393
+     },
+     "origen": "72/1 = 72 a mano (tipo bajo: la regla se aleja del exacto). Exacto = ln 2 / ln(1+r/100) = 69.6607 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 72.0
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {
+      "aproximado": 1.0,
+      "exacto": 1.2781,
+      "diferencia": -0.2781
+     },
+     "origen": "72/72 = 1 a mano (tipo alto). Exacto = ln 2 / ln(1+r/100) = 1.2781 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 100.0
+     },
+     "esperado": 0.72,
+     "esperado_detalle": {
+      "aproximado": 0.72,
+      "exacto": 1.0,
+      "diferencia": -0.28
+     },
+     "origen": "72/100 = 0,72 a mano; con 100 % el capital se duplica exactamente en 1 año (1+1=2). Exacto = ln 2 / ln(1+r/100) = 1.0 calculado con Decimal.ln (40 dígitos)"
+    },
+    {
+     "entrada": {
+      "tasa": 0.5
+     },
+     "esperado": 144.0,
+     "esperado_detalle": {
+      "aproximado": 144.0,
+      "exacto": 138.9757,
+      "diferencia": 5.0243
+     },
+     "origen": "72/0,5 = 144 a mano (límite bajo). Exacto = ln 2 / ln(1+r/100) = 138.9757 calculado con Decimal.ln (40 dígitos)"
+    }
+   ],
+   "calculadora": "regla_72",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "teorema_pitagoras__de",
+   "descripcion": "Berechnet die Hypotenuse oder eine Kathete eines rechtwinkligen Dreiecks mit dem Satz des Pythagoras, dazu Flächeninhalt und Umfang.",
+   "fuente": "Kultusministerkonferenz (KMK), «Bildungsstandards im Fach Mathematik für den Mittleren Schulabschluss» (Beschluss vom 4.12.2003), Leitidee Raum und Form: «wenden Sätze der ebenen Geometrie bei Konstruktionen, Berechnungen und Beweisen an, insbesondere den Satz des Pythagoras und den Satz des Thales»",
+   "url_fuente": "https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2003/2003_12_04-Bildungsstandards-Mathe-Mittleren-SA.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "a² + b² = c² (a und b Katheten, c Hypotenuse). Hypotenuse c = √(a²+b²); Kathete = √(c²−a²), mit c > a",
+   "verificado_el": "2026-12-17",
+   "modulo": "teorema_pitagoras",
+   "avisos_obligatorios": [
+    "rechtwinklige Dreiecke"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 3,
+      "b": 4
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "area": 6,
+      "perimetro": 12
+     },
+     "origen": "Terna pitagórica 3-4-5: 9+16 = 25; área 3·4/2 = 6; perímetro 12"
+    },
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 5,
+      "b": 12
+     },
+     "esperado": 13,
+     "esperado_detalle": {
+      "area": 30,
+      "perimetro": 30
+     },
+     "origen": "Terna 5-12-13: 25+144 = 169; área 5·12/2 = 30; perímetro 30"
+    },
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 8,
+      "b": 15
+     },
+     "esperado": 17,
+     "esperado_detalle": {
+      "area": 60,
+      "perimetro": 40
+     },
+     "origen": "Terna 8-15-17: 64+225 = 289; área 60; perímetro 40"
+    },
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 1,
+      "b": 1
+     },
+     "esperado": 1.414214,
+     "esperado_detalle": {
+      "area": 0.5,
+      "perimetro": 3.414214
+     },
+     "origen": "Diagonal del cuadrado unidad: √2 = 1,41421356…; área 1/2; perímetro 2+√2"
+    },
+    {
+     "entrada": {
+      "buscar": "cateto",
+      "a": 5,
+      "b": 13
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "area": 30,
+      "perimetro": 30
+     },
+     "origen": "Terna 5-12-13: 13² − 5² = 169 − 25 = 144 = 12²"
+    },
+    {
+     "entrada": {
+      "buscar": "cateto",
+      "a": 3,
+      "b": 5
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "area": 6,
+      "perimetro": 12
+     },
+     "origen": "Terna 3-4-5: 5² − 3² = 16 = 4²"
+    },
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 0.3,
+      "b": 0.4
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "area": 0.06,
+      "perimetro": 1.2
+     },
+     "origen": "Límite con decimales (3-4-5 a escala 0,1): 0,09+0,16 = 0,25 = 0,5²"
+    },
+    {
+     "entrada": {
+      "buscar": "cateto",
+      "a": 20,
+      "b": 29
+     },
+     "esperado": 21,
+     "esperado_detalle": {
+      "area": 210,
+      "perimetro": 70
+     },
+     "origen": "Terna 20-21-29: 29² − 20² = 841 − 400 = 441 = 21²"
+    }
+   ],
+   "calculadora": "teorema_pitagoras",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "teorema_pitagoras__en-us",
+   "descripcion": "Finds the hypotenuse or a leg of a right triangle with the Pythagorean theorem, plus its area and perimeter.",
+   "fuente": "California Department of Education, «California Common Core State Standards: Mathematics», grade 8, Geometry (8.G.B.7): «Apply the Pythagorean Theorem to determine unknown side lengths in right triangles in real-world and mathematical problems in two and three dimensions»",
+   "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "a² + b² = c² (a and b legs, c hypotenuse). Hypotenuse c = √(a²+b²); leg = √(c²−a²), with c > a",
+   "verificado_el": "2026-12-17",
+   "modulo": "teorema_pitagoras",
+   "avisos_obligatorios": [
+    "right triangles"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 3,
+      "b": 4
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "area": 6,
+      "perimetro": 12
+     },
+     "origen": "Terna pitagórica 3-4-5: 9+16 = 25; área 3·4/2 = 6; perímetro 12"
+    },
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 5,
+      "b": 12
+     },
+     "esperado": 13,
+     "esperado_detalle": {
+      "area": 30,
+      "perimetro": 30
+     },
+     "origen": "Terna 5-12-13: 25+144 = 169; área 5·12/2 = 30; perímetro 30"
+    },
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 8,
+      "b": 15
+     },
+     "esperado": 17,
+     "esperado_detalle": {
+      "area": 60,
+      "perimetro": 40
+     },
+     "origen": "Terna 8-15-17: 64+225 = 289; área 60; perímetro 40"
+    },
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 1,
+      "b": 1
+     },
+     "esperado": 1.414214,
+     "esperado_detalle": {
+      "area": 0.5,
+      "perimetro": 3.414214
+     },
+     "origen": "Diagonal del cuadrado unidad: √2 = 1,41421356…; área 1/2; perímetro 2+√2"
+    },
+    {
+     "entrada": {
+      "buscar": "cateto",
+      "a": 5,
+      "b": 13
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "area": 30,
+      "perimetro": 30
+     },
+     "origen": "Terna 5-12-13: 13² − 5² = 169 − 25 = 144 = 12²"
+    },
+    {
+     "entrada": {
+      "buscar": "cateto",
+      "a": 3,
+      "b": 5
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "area": 6,
+      "perimetro": 12
+     },
+     "origen": "Terna 3-4-5: 5² − 3² = 16 = 4²"
+    },
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 0.3,
+      "b": 0.4
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "area": 0.06,
+      "perimetro": 1.2
+     },
+     "origen": "Límite con decimales (3-4-5 a escala 0,1): 0,09+0,16 = 0,25 = 0,5²"
+    },
+    {
+     "entrada": {
+      "buscar": "cateto",
+      "a": 20,
+      "b": 29
+     },
+     "esperado": 21,
+     "esperado_detalle": {
+      "area": 210,
+      "perimetro": 70
+     },
+     "origen": "Terna 20-21-29: 29² − 20² = 841 − 400 = 441 = 21²"
+    }
+   ],
+   "calculadora": "teorema_pitagoras",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "teorema_pitagoras__fr",
+   "descripcion": "Calcule l'hypoténuse ou un côté de l'angle droit d'un triangle rectangle avec le théorème de Pythagore, ainsi que son aire et son périmètre.",
+   "fuente": "Ministère de l'Éducation nationale, « Programme de mathématiques pour le cycle 4 » (annexe 2), classe de quatrième, géométrie (triangles) : « Connaitre le théorème de Pythagore, sa réciproque, sa contraposée »",
+   "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "a² + b² = c² (a et b côtés de l'angle droit, c hypoténuse). Hypoténuse c = √(a²+b²) ; côté = √(c²−a²), avec c > a",
+   "verificado_el": "2026-12-17",
+   "modulo": "teorema_pitagoras",
+   "avisos_obligatorios": [
+    "triangles rectangles"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 3,
+      "b": 4
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "area": 6,
+      "perimetro": 12
+     },
+     "origen": "Terna pitagórica 3-4-5: 9+16 = 25; área 3·4/2 = 6; perímetro 12"
+    },
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 5,
+      "b": 12
+     },
+     "esperado": 13,
+     "esperado_detalle": {
+      "area": 30,
+      "perimetro": 30
+     },
+     "origen": "Terna 5-12-13: 25+144 = 169; área 5·12/2 = 30; perímetro 30"
+    },
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 8,
+      "b": 15
+     },
+     "esperado": 17,
+     "esperado_detalle": {
+      "area": 60,
+      "perimetro": 40
+     },
+     "origen": "Terna 8-15-17: 64+225 = 289; área 60; perímetro 40"
+    },
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 1,
+      "b": 1
+     },
+     "esperado": 1.414214,
+     "esperado_detalle": {
+      "area": 0.5,
+      "perimetro": 3.414214
+     },
+     "origen": "Diagonal del cuadrado unidad: √2 = 1,41421356…; área 1/2; perímetro 2+√2"
+    },
+    {
+     "entrada": {
+      "buscar": "cateto",
+      "a": 5,
+      "b": 13
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "area": 30,
+      "perimetro": 30
+     },
+     "origen": "Terna 5-12-13: 13² − 5² = 169 − 25 = 144 = 12²"
+    },
+    {
+     "entrada": {
+      "buscar": "cateto",
+      "a": 3,
+      "b": 5
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "area": 6,
+      "perimetro": 12
+     },
+     "origen": "Terna 3-4-5: 5² − 3² = 16 = 4²"
+    },
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 0.3,
+      "b": 0.4
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "area": 0.06,
+      "perimetro": 1.2
+     },
+     "origen": "Límite con decimales (3-4-5 a escala 0,1): 0,09+0,16 = 0,25 = 0,5²"
+    },
+    {
+     "entrada": {
+      "buscar": "cateto",
+      "a": 20,
+      "b": 29
+     },
+     "esperado": 21,
+     "esperado_detalle": {
+      "area": 210,
+      "perimetro": 70
+     },
+     "origen": "Terna 20-21-29: 29² − 20² = 841 − 400 = 441 = 21²"
+    }
+   ],
+   "calculadora": "teorema_pitagoras",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "teorema_pitagoras__it",
+   "descripcion": "Calcola l'ipotenusa o un cateto di un triangolo rettangolo con il teorema di Pitagora, oltre a area e perimetro.",
+   "fuente": "Ministero dell'istruzione, Indicazioni nazionali per il curricolo della scuola dell'infanzia e del primo ciclo d'istruzione (DM 254/2012), Matematica, obiettivi al termine della scuola secondaria di primo grado: «Conoscere il Teorema di Pitagora e le sue applicazioni in matematica e in situazioni concrete»",
+   "url_fuente": "https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "a² + b² = c² (a e b cateti, c ipotenusa). Ipotenusa c = √(a²+b²); cateto = √(c²−a²), con c > a",
+   "verificado_el": "2026-12-17",
+   "modulo": "teorema_pitagoras",
+   "avisos_obligatorios": [
+    "triangoli rettangoli"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 3,
+      "b": 4
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "area": 6,
+      "perimetro": 12
+     },
+     "origen": "Terna pitagórica 3-4-5: 9+16 = 25; área 3·4/2 = 6; perímetro 12"
+    },
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 5,
+      "b": 12
+     },
+     "esperado": 13,
+     "esperado_detalle": {
+      "area": 30,
+      "perimetro": 30
+     },
+     "origen": "Terna 5-12-13: 25+144 = 169; área 5·12/2 = 30; perímetro 30"
+    },
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 8,
+      "b": 15
+     },
+     "esperado": 17,
+     "esperado_detalle": {
+      "area": 60,
+      "perimetro": 40
+     },
+     "origen": "Terna 8-15-17: 64+225 = 289; área 60; perímetro 40"
+    },
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 1,
+      "b": 1
+     },
+     "esperado": 1.414214,
+     "esperado_detalle": {
+      "area": 0.5,
+      "perimetro": 3.414214
+     },
+     "origen": "Diagonal del cuadrado unidad: √2 = 1,41421356…; área 1/2; perímetro 2+√2"
+    },
+    {
+     "entrada": {
+      "buscar": "cateto",
+      "a": 5,
+      "b": 13
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "area": 30,
+      "perimetro": 30
+     },
+     "origen": "Terna 5-12-13: 13² − 5² = 169 − 25 = 144 = 12²"
+    },
+    {
+     "entrada": {
+      "buscar": "cateto",
+      "a": 3,
+      "b": 5
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "area": 6,
+      "perimetro": 12
+     },
+     "origen": "Terna 3-4-5: 5² − 3² = 16 = 4²"
+    },
+    {
+     "entrada": {
+      "buscar": "hipotenusa",
+      "a": 0.3,
+      "b": 0.4
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "area": 0.06,
+      "perimetro": 1.2
+     },
+     "origen": "Límite con decimales (3-4-5 a escala 0,1): 0,09+0,16 = 0,25 = 0,5²"
+    },
+    {
+     "entrada": {
+      "buscar": "cateto",
+      "a": 20,
+      "b": 29
+     },
+     "esperado": 21,
+     "esperado_detalle": {
+      "area": 210,
+      "perimetro": 70
+     },
+     "origen": "Terna 20-21-29: 29² − 20² = 841 − 400 = 441 = 21²"
+    }
+   ],
+   "calculadora": "teorema_pitagoras",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "volumen_figuras__de",
+   "descripcion": "Volumen und gesamte Oberfläche von Würfel, Quader, Zylinder, Kugel oder Kegel aus den Maßen.",
+   "fuente": "Kultusministerkonferenz (KMK), «Bildungsstandards im Fach Mathematik für den Mittleren Schulabschluss» (Beschluss vom 4.12.2003), Leitidee Messen: «berechnen Volumen und Oberflächeninhalt von Prisma, Pyramide, Zylinder, Kegel und Kugel sowie daraus zusammengesetzten Körpern». Die Formeln sind die der Elementargeometrie; π = Math.PI",
+   "url_fuente": "https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2003/2003_12_04-Bildungsstandards-Mathe-Mittleren-SA.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Würfel: V = a³. Quader: V = a·b·c. Zylinder: V = π·r²·h. Kugel: V = 4/3·π·r³. Kegel: V = 1/3·π·r²·h. Gesamte Oberfläche: Würfel 6a²; Quader 2(ab+bc+ac); Zylinder 2πr(r+h); Kugel 4πr²; Kegel πr(r+s) mit s = √(r²+h²)",
+   "verificado_el": "2026-12-17",
+   "modulo": "volumen_figuras",
+   "avisos_obligatorios": [
+    "Elementargeometrie"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "figura": "cubo",
+      "a": 3
+     },
+     "esperado": 27,
+     "esperado_detalle": {
+      "superficie": 54
+     },
+     "origen": "Aritmética a mano: 3³ = 27; 6·3² = 54"
+    },
+    {
+     "entrada": {
+      "figura": "prisma",
+      "a": 4,
+      "b": 3,
+      "c": 2
+     },
+     "esperado": 24,
+     "esperado_detalle": {
+      "superficie": 52
+     },
+     "origen": "Aritmética a mano: 4·3·2 = 24; 2·(12+6+8) = 52"
+    },
+    {
+     "entrada": {
+      "figura": "cilindro",
+      "a": 2,
+      "b": 5
+     },
+     "esperado": 62.831853,
+     "esperado_detalle": {
+      "superficie": 87.964594
+     },
+     "origen": "V = π·2²·5 = 20π = 62,831853…; S = 2π·2·(2+5) = 28π = 87,964594… (π = 3,14159265358979…)"
+    },
+    {
+     "entrada": {
+      "figura": "cilindro",
+      "a": 1,
+      "b": 1
+     },
+     "esperado": 3.141593,
+     "esperado_detalle": {
+      "superficie": 12.566371
+     },
+     "origen": "Cilindro de radio y altura 1: V = π = 3,14159265…; S = 2π·1·2 = 4π = 12,566371…"
+    },
+    {
+     "entrada": {
+      "figura": "esfera",
+      "a": 3
+     },
+     "esperado": 113.097336,
+     "esperado_detalle": {
+      "superficie": 113.097336
+     },
+     "origen": "V = 4/3·π·27 = 36π = 113,097336…; S = 4π·9 = 36π (π = 3,14159265358979…)"
+    },
+    {
+     "entrada": {
+      "figura": "esfera",
+      "a": 1
+     },
+     "esperado": 4.18879,
+     "esperado_detalle": {
+      "superficie": 12.566371
+     },
+     "origen": "Esfera unidad: V = 4π/3 = 4,188790…; S = 4π = 12,566371…"
+    },
+    {
+     "entrada": {
+      "figura": "cono",
+      "a": 3,
+      "b": 4
+     },
+     "esperado": 37.699112,
+     "esperado_detalle": {
+      "superficie": 75.398224,
+      "generatriz": 5
+     },
+     "origen": "Generatriz √(9+16) = 5 (3-4-5); V = π·9·4/3 = 12π = 37,699112…; S = π·3·(3+5) = 24π = 75,398224…"
+    },
+    {
+     "entrada": {
+      "figura": "cubo",
+      "a": 0.1
+     },
+     "esperado": 0.001,
+     "esperado_detalle": {
+      "superficie": 0.06
+     },
+     "origen": "Límite con decimales: 0,1³ = 0,001; 6·0,01 = 0,06"
+    }
+   ],
+   "calculadora": "volumen_figuras",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "volumen_figuras__en-us",
+   "descripcion": "Volume and total surface area of a cube, a rectangular prism, a cylinder, a sphere or a cone from their measurements.",
+   "fuente": "California Department of Education, «California Common Core State Standards: Mathematics»: grade 7 (7.G.B.6) problems involving «area, volume and surface area of two- and three-dimensional objects composed of triangles, quadrilaterals, polygons, cubes, and right prisms»; grade 8 (8.G.C.9) «Know the formulas for the volumes of cones, cylinders, and spheres». The formulas are those of elementary geometry; π = Math.PI",
+   "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Cube: V = a³. Prism: V = a·b·c. Cylinder: V = π·r²·h. Sphere: V = 4/3·π·r³. Cone: V = 1/3·π·r²·h. Total surface: cube 6a²; prism 2(ab+bc+ac); cylinder 2πr(r+h); sphere 4πr²; cone πr(r+g) with g = √(r²+h²)",
+   "verificado_el": "2026-12-17",
+   "modulo": "volumen_figuras",
+   "avisos_obligatorios": [
+    "elementary geometry"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "figura": "cubo",
+      "a": 3
+     },
+     "esperado": 27,
+     "esperado_detalle": {
+      "superficie": 54
+     },
+     "origen": "Aritmética a mano: 3³ = 27; 6·3² = 54"
+    },
+    {
+     "entrada": {
+      "figura": "prisma",
+      "a": 4,
+      "b": 3,
+      "c": 2
+     },
+     "esperado": 24,
+     "esperado_detalle": {
+      "superficie": 52
+     },
+     "origen": "Aritmética a mano: 4·3·2 = 24; 2·(12+6+8) = 52"
+    },
+    {
+     "entrada": {
+      "figura": "cilindro",
+      "a": 2,
+      "b": 5
+     },
+     "esperado": 62.831853,
+     "esperado_detalle": {
+      "superficie": 87.964594
+     },
+     "origen": "V = π·2²·5 = 20π = 62,831853…; S = 2π·2·(2+5) = 28π = 87,964594… (π = 3,14159265358979…)"
+    },
+    {
+     "entrada": {
+      "figura": "cilindro",
+      "a": 1,
+      "b": 1
+     },
+     "esperado": 3.141593,
+     "esperado_detalle": {
+      "superficie": 12.566371
+     },
+     "origen": "Cilindro de radio y altura 1: V = π = 3,14159265…; S = 2π·1·2 = 4π = 12,566371…"
+    },
+    {
+     "entrada": {
+      "figura": "esfera",
+      "a": 3
+     },
+     "esperado": 113.097336,
+     "esperado_detalle": {
+      "superficie": 113.097336
+     },
+     "origen": "V = 4/3·π·27 = 36π = 113,097336…; S = 4π·9 = 36π (π = 3,14159265358979…)"
+    },
+    {
+     "entrada": {
+      "figura": "esfera",
+      "a": 1
+     },
+     "esperado": 4.18879,
+     "esperado_detalle": {
+      "superficie": 12.566371
+     },
+     "origen": "Esfera unidad: V = 4π/3 = 4,188790…; S = 4π = 12,566371…"
+    },
+    {
+     "entrada": {
+      "figura": "cono",
+      "a": 3,
+      "b": 4
+     },
+     "esperado": 37.699112,
+     "esperado_detalle": {
+      "superficie": 75.398224,
+      "generatriz": 5
+     },
+     "origen": "Generatriz √(9+16) = 5 (3-4-5); V = π·9·4/3 = 12π = 37,699112…; S = π·3·(3+5) = 24π = 75,398224…"
+    },
+    {
+     "entrada": {
+      "figura": "cubo",
+      "a": 0.1
+     },
+     "esperado": 0.001,
+     "esperado_detalle": {
+      "superficie": 0.06
+     },
+     "origen": "Límite con decimales: 0,1³ = 0,001; 6·0,01 = 0,06"
+    }
+   ],
+   "calculadora": "volumen_figuras",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "volumen_figuras__fr",
+   "descripcion": "Volume et surface totale d'un cube, d'un pavé droit, d'un cylindre, d'une boule ou d'un cône à partir de leurs mesures.",
+   "fuente": "Ministère de l'Éducation nationale, « Programme de mathématiques pour le cycle 4 » (annexe 2) : « Connaitre et utiliser les formules du volume d'un cube, d'un pavé, d'un prisme, d'un cylindre », « Connaitre le volume de la pyramide et du cône de révolution » et « Connaitre et utiliser la formule du volume d'une boule de rayon donné ». Les formules sont celles de la géométrie élémentaire ; π = Math.PI",
+   "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Cube : V = a³. Pavé : V = a·b·c. Cylindre : V = π·r²·h. Boule : V = 4/3·π·r³. Cône : V = 1/3·π·r²·h. Surface totale : cube 6a² ; pavé 2(ab+bc+ac) ; cylindre 2πr(r+h) ; boule 4πr² ; cône πr(r+g) avec g = √(r²+h²)",
+   "verificado_el": "2026-12-17",
+   "modulo": "volumen_figuras",
+   "avisos_obligatorios": [
+    "géométrie élémentaire"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "figura": "cubo",
+      "a": 3
+     },
+     "esperado": 27,
+     "esperado_detalle": {
+      "superficie": 54
+     },
+     "origen": "Aritmética a mano: 3³ = 27; 6·3² = 54"
+    },
+    {
+     "entrada": {
+      "figura": "prisma",
+      "a": 4,
+      "b": 3,
+      "c": 2
+     },
+     "esperado": 24,
+     "esperado_detalle": {
+      "superficie": 52
+     },
+     "origen": "Aritmética a mano: 4·3·2 = 24; 2·(12+6+8) = 52"
+    },
+    {
+     "entrada": {
+      "figura": "cilindro",
+      "a": 2,
+      "b": 5
+     },
+     "esperado": 62.831853,
+     "esperado_detalle": {
+      "superficie": 87.964594
+     },
+     "origen": "V = π·2²·5 = 20π = 62,831853…; S = 2π·2·(2+5) = 28π = 87,964594… (π = 3,14159265358979…)"
+    },
+    {
+     "entrada": {
+      "figura": "cilindro",
+      "a": 1,
+      "b": 1
+     },
+     "esperado": 3.141593,
+     "esperado_detalle": {
+      "superficie": 12.566371
+     },
+     "origen": "Cilindro de radio y altura 1: V = π = 3,14159265…; S = 2π·1·2 = 4π = 12,566371…"
+    },
+    {
+     "entrada": {
+      "figura": "esfera",
+      "a": 3
+     },
+     "esperado": 113.097336,
+     "esperado_detalle": {
+      "superficie": 113.097336
+     },
+     "origen": "V = 4/3·π·27 = 36π = 113,097336…; S = 4π·9 = 36π (π = 3,14159265358979…)"
+    },
+    {
+     "entrada": {
+      "figura": "esfera",
+      "a": 1
+     },
+     "esperado": 4.18879,
+     "esperado_detalle": {
+      "superficie": 12.566371
+     },
+     "origen": "Esfera unidad: V = 4π/3 = 4,188790…; S = 4π = 12,566371…"
+    },
+    {
+     "entrada": {
+      "figura": "cono",
+      "a": 3,
+      "b": 4
+     },
+     "esperado": 37.699112,
+     "esperado_detalle": {
+      "superficie": 75.398224,
+      "generatriz": 5
+     },
+     "origen": "Generatriz √(9+16) = 5 (3-4-5); V = π·9·4/3 = 12π = 37,699112…; S = π·3·(3+5) = 24π = 75,398224…"
+    },
+    {
+     "entrada": {
+      "figura": "cubo",
+      "a": 0.1
+     },
+     "esperado": 0.001,
+     "esperado_detalle": {
+      "superficie": 0.06
+     },
+     "origen": "Límite con decimales: 0,1³ = 0,001; 6·0,01 = 0,06"
+    }
+   ],
+   "calculadora": "volumen_figuras",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "volumen_figuras__it",
+   "descripcion": "Volume e superficie totale di un cubo, di un parallelepipedo, di un cilindro, di una sfera o di un cono a partire dalle loro misure.",
+   "fuente": "Ministero dell'istruzione, Indicazioni nazionali per il curricolo della scuola dell'infanzia e del primo ciclo d'istruzione (DM 254/2012), Matematica, scuola secondaria di primo grado: «Calcolare l'area e il volume delle figure solide più comuni e darne stime di oggetti della vita quotidiana». Le formule sono quelle della geometria elementare; π = Math.PI",
+   "url_fuente": "https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Cubo: V = a³. Parallelepipedo: V = a·b·c. Cilindro: V = π·r²·h. Sfera: V = 4/3·π·r³. Cono: V = 1/3·π·r²·h. Superficie totale: cubo 6a²; parallelepipedo 2(ab+bc+ac); cilindro 2πr(r+h); sfera 4πr²; cono πr(r+a) con a = √(r²+h²)",
+   "verificado_el": "2026-12-17",
+   "modulo": "volumen_figuras",
+   "avisos_obligatorios": [
+    "geometria elementare"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "figura": "cubo",
+      "a": 3
+     },
+     "esperado": 27,
+     "esperado_detalle": {
+      "superficie": 54
+     },
+     "origen": "Aritmética a mano: 3³ = 27; 6·3² = 54"
+    },
+    {
+     "entrada": {
+      "figura": "prisma",
+      "a": 4,
+      "b": 3,
+      "c": 2
+     },
+     "esperado": 24,
+     "esperado_detalle": {
+      "superficie": 52
+     },
+     "origen": "Aritmética a mano: 4·3·2 = 24; 2·(12+6+8) = 52"
+    },
+    {
+     "entrada": {
+      "figura": "cilindro",
+      "a": 2,
+      "b": 5
+     },
+     "esperado": 62.831853,
+     "esperado_detalle": {
+      "superficie": 87.964594
+     },
+     "origen": "V = π·2²·5 = 20π = 62,831853…; S = 2π·2·(2+5) = 28π = 87,964594… (π = 3,14159265358979…)"
+    },
+    {
+     "entrada": {
+      "figura": "cilindro",
+      "a": 1,
+      "b": 1
+     },
+     "esperado": 3.141593,
+     "esperado_detalle": {
+      "superficie": 12.566371
+     },
+     "origen": "Cilindro de radio y altura 1: V = π = 3,14159265…; S = 2π·1·2 = 4π = 12,566371…"
+    },
+    {
+     "entrada": {
+      "figura": "esfera",
+      "a": 3
+     },
+     "esperado": 113.097336,
+     "esperado_detalle": {
+      "superficie": 113.097336
+     },
+     "origen": "V = 4/3·π·27 = 36π = 113,097336…; S = 4π·9 = 36π (π = 3,14159265358979…)"
+    },
+    {
+     "entrada": {
+      "figura": "esfera",
+      "a": 1
+     },
+     "esperado": 4.18879,
+     "esperado_detalle": {
+      "superficie": 12.566371
+     },
+     "origen": "Esfera unidad: V = 4π/3 = 4,188790…; S = 4π = 12,566371…"
+    },
+    {
+     "entrada": {
+      "figura": "cono",
+      "a": 3,
+      "b": 4
+     },
+     "esperado": 37.699112,
+     "esperado_detalle": {
+      "superficie": 75.398224,
+      "generatriz": 5
+     },
+     "origen": "Generatriz √(9+16) = 5 (3-4-5); V = π·9·4/3 = 12π = 37,699112…; S = π·3·(3+5) = 24π = 75,398224…"
+    },
+    {
+     "entrada": {
+      "figura": "cubo",
+      "a": 0.1
+     },
+     "esperado": 0.001,
+     "esperado_detalle": {
+      "superficie": 0.06
+     },
+     "origen": "Límite con decimales: 0,1³ = 0,001; 6·0,01 = 0,06"
+    }
+   ],
+   "calculadora": "volumen_figuras",
+   "idioma": "it",
+   "pais": "IT"
   }
  ]
 }

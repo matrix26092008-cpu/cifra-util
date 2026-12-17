@@ -1,5 +1,5 @@
 (function(){
-  var ids=['tasa'],voz=null;
+  var ids=['tasa'],voz=null,PCT=CFG.pct!==undefined?CFG.pct:' %';
   ids.forEach(iniciarCampo);parametrosUrl(ids);ids.forEach(sincronizar);
   function barras(tabla){
     var W=640,H=250,ml=52,mr=8,mt=10,mb=28,t=tabla.length,max=0;
@@ -26,7 +26,7 @@
     $('r-exacto').textContent=fmt(d.exacto,2)+' '+T('anios_abrev');
     $('r-dif').textContent=(d.diferencia>0?'+':'')+fmt(d.diferencia,2)+' '+T('anios_abrev');
     barras(d.tabla);
-    $('r-tabla').innerHTML=d.tabla.map(function(r){return '<tr><td>'+fmt(r.tasa,0)+' %</td><td class="n">'+fmt(r.aproximado,1)+'</td><td class="n">'+fmt(r.exacto,1)+'</td></tr>';}).join('');
+    $('r-tabla').innerHTML=d.tabla.map(function(r){return '<tr><td>'+fmt(r.tasa,0)+PCT+'</td><td class="n">'+fmt(r.aproximado,1)+'</td><td class="n">'+fmt(r.exacto,1)+'</td></tr>';}).join('');
     clearTimeout(voz);voz=setTimeout(function(){$('r-voz').textContent=T('voz',{t:fmt(+$('c-tasa').value,2),a:fmt(d.aproximado,1),e:fmt(d.exacto,1)});},700);
   }
   ids.forEach(function(k){ligarCampo(k,pintar);});

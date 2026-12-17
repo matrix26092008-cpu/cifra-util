@@ -22,7 +22,7 @@ Claude), la siguiente tanda es de ese grupo: variantes por país/idioma, por com
 - [x] dias_entre_fechas y plazos en días naturales (Código Civil art. 5, BOE): hecha en la tanda 3 (fabrica/nuevas/dias_entre_fechas.json)
 - [x] porcentaje_variacion / regla de tres (INE, Manual básico de estadística, cap. 6): hecha en la tanda 3 (fabrica/nuevas/porcentaje_variacion.json)
 - [x] velocidad_media_viaje (tiempo/velocidad con paradas; DGT: descanso cada 2 h o 200 km, comprobado en revista.dgt.es): hecha en la tanda 2 (fabrica/nuevas/velocidad_media_viaje.json; necesita el dominio revista.dgt.es)
-- [ ] huella de consumo de agua del hogar (fuente oficial de consumos)
+- [x] huella de consumo de agua del hogar: cubierta por gasto_agua_hogar
 - [x] calorias_actividad (Compendium 2024, DOI 10.1016/j.jshs.2023.10.010, 47 actividades con MET y código comprobados): hecha en la tanda 2 (fabrica/nuevas/calorias_actividad.json)
 - [ ] peso de discos / barra para el gimnasio (aritmética)
 - [x] tarjeta_revolving (simulador del Portal del Cliente Bancario del BdE): hecha en la tanda 2 (fabrica/nuevas/tarjeta_revolving.json)
@@ -35,12 +35,12 @@ Claude), la siguiente tanda es de ese grupo: variantes por país/idioma, por com
 Cada una solo si hay fuente oficial o DOI verificable; si no, `[descartada: motivo]`.
 ### Dinero y hogar
 - [ ] coste_luz_electrodomestico [descartada: duplicado exacto de consumo_electrico (misma fórmula, misma fuente IDAE y mismos datos de entrada)]
-- [ ] consumo_calefaccion / bomba de calor (IDAE)
-- [ ] placas_solares_ahorro (IDAE / PVGIS de la Comisión Europea)
-- [ ] gasto_agua_hogar (litros/persona/día: INE Encuesta del agua)
+- [x] consumo_calefaccion_bomba_calor (IDAE, «Metodología de cálculo de ahorro de energía final… bombas de calor», 23/06/2025, PDF abierto y leído: tablas 1 y 2 y fórmulas CEFref/CEFpost): hecha (fabrica/nuevas/consumo_calefaccion_bomba_calor.json; sin refrigeración ni precios)
+- [ ] placas_solares_ahorro / placas_solares_produccion (IDAE / PVGIS) [descartada (17/12/2026): PVGIS no publica una fórmula de producción que se pueda aplicar a mano: el manual abierto (joint-research-centre.ec.europa.eu) solo define pérdidas del sistema por defecto del 14 % y la potencia pico en STC, y la irradiación en el plano depende de la base de datos de radiación que solo calcula la herramienta; pvgis.ec.europa.eu no resuelve desde este entorno; inventar horas de sol o un rendimiento sería prohibido]
+- [x] gasto_agua_hogar (INE, «Estadística sobre el Suministro y Saneamiento del Agua. Año 2024», nota de prensa ESSA2024 abierta: 128 l/hab/día y tabla por comunidades): hecha (fabrica/nuevas/gasto_agua_hogar.json; cifras en el módulo, hay que actualizarlas cuando el INE publique otro año)
 - [x] reparto_gastos_compartidos (Código Civil arts. 393 y 395, BOE, presunción de partes iguales; saldos y pagos para saldar): hecha (fabrica/nuevas/reparto_gastos_compartidos.json)
 - [x] precio_por_unidad (RD 3423/2000, BOE-A-2000-24118, art. 2.b y 3, texto consolidado abierto): hecha (fabrica/nuevas/precio_por_unidad.json)
-- [ ] descuento_y_recargo / IVA incluido-excluido con tipos del BOE (solo cálculo del precio, no declaración)
+- [x] descuento_y_recargo_precio (INE, Manual básico de estadística cap. 6 ap. 5 y 9: base del porcentaje y no sumar porcentajes sucesivos, PDF leído; hasta 4 ajustes, sin impuestos): hecha (fabrica/nuevas/descuento_y_recargo_precio.json; se solapa solo en parte con porcentaje_variacion modo «aplicar», que no encadena pasos) · [ ] IVA incluido/excluido [descartada: son impuestos, fuera de esta vía]
 - [x] propina_division_cuenta (aritmética; respaldo: INE, Manual básico de estadística cap. 6; no recomienda ningún %): hecha (fabrica/nuevas/propina_division_cuenta.json)
 - [x] regla_72 (Investor.gov/SEC, apartado Rule of 72, abierto; compara con ln2/ln(1+r)): hecha (fabrica/nuevas/regla_72.json)
 - [x] valor_futuro_aportaciones (Finanzas para Todos: Cf = C0(1+r/n)^(nt), PDF abierto; variante con periodicidad anual/semestral/trimestral/mensual y aportación al inicio o final, distinta de interes_compuesto_aportaciones, que es solo mensual al final): hecha (fabrica/nuevas/valor_futuro_aportaciones.json)

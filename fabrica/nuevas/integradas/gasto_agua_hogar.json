@@ -1,0 +1,144 @@
+{
+ "formula": {
+  "id": "gasto_agua_hogar",
+  "descripcion": "Litros de agua por persona y día de tu hogar a partir del consumo de la factura, comparados con el consumo medio de los hogares del INE (nacional y por comunidad autónoma).",
+  "fuente": "Instituto Nacional de Estadística (INE), «Estadística sobre el Suministro y Saneamiento del Agua. Año 2024» (nota de prensa del 2 de julio de 2026): consumo medio de agua de los hogares, 128 litros por habitante y día en 2024, y tabla por comunidades y ciudades autónomas",
+  "url_fuente": "https://www.ine.es/dyngs/Prensa/ESSA2024.htm",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "INE, nota de prensa ESSA2024, abierta el 17/12/2026: «El consumo medio de agua de los hogares fue de 128 litros por habitante y día en el año 2024. Es el mismo que en 2022.» Metodología: «el cociente entre el volumen total de agua registrada y distribuida a los hogares y la población residente». Tabla por comunidades y ciudades autónomas (litros/habitante/día, 2024) leída dos veces: Cantabria 186, Castilla-La Mancha 172, Asturias 161, Castilla y León 161, Navarra 153, Comunitat Valenciana 151, Murcia 141, Illes Balears 136, Andalucía 130, Ceuta y Melilla 129, Madrid 128, Aragón 125, Canarias 119, Extremadura 118, La Rioja 116, Galicia 115, Cataluña 100, País Vasco 79. Las cifras están en el propio módulo (no usa data/); si el INE publica un año nuevo hay que actualizar módulo y puro.js."
+  ],
+  "formula": "litros por persona y día = m³ · 1000 / (personas · días); diferencia % = (litros − referencia INE) / referencia INE · 100; m³ al año = litros por persona y día · personas · 365 / 1000",
+  "verificado_el": "2026-12-17",
+  "modulo": "gasto_agua_hogar",
+  "avisos_obligatorios": [
+   "Es una media nacional, no un objetivo"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "personas": 4,
+     "consumo_m3": 30,
+     "dias": 30,
+     "comunidad": "nacional"
+    },
+    "esperado": 250.0,
+    "esperado_detalle": {
+     "referencia": 128,
+     "diferencia_litros": 122.0,
+     "diferencia_pct": 95.3125,
+     "m3_anio_hogar": 365.0,
+     "m3_anio_referencia": 186.88
+    },
+    "origen": "30 m³ = 30 000 l; 30 000 / (4 · 30) = 250 l; 250 − 128 = 122 l (+95,3125 %). A mano"
+   },
+   {
+    "entrada": {
+     "personas": 2,
+     "consumo_m3": 15,
+     "dias": 90,
+     "comunidad": "pais_vasco"
+    },
+    "esperado": 83.3333,
+    "esperado_detalle": {
+     "referencia": 79,
+     "diferencia_litros": 4.3333,
+     "diferencia_pct": 5.4852,
+     "m3_anio_hogar": 60.8333,
+     "m3_anio_referencia": 57.67
+    },
+    "origen": "15 000 / (2 · 90) = 83,3333 l; referencia País Vasco 79 (INE 2024): +4,3333 l (+5,4852 %). A mano"
+   },
+   {
+    "entrada": {
+     "personas": 1,
+     "consumo_m3": 3.9,
+     "dias": 30,
+     "comunidad": "andalucia"
+    },
+    "esperado": 130.0,
+    "esperado_detalle": {
+     "referencia": 130,
+     "diferencia_litros": 0.0,
+     "diferencia_pct": 0.0,
+     "m3_anio_hogar": 47.45,
+     "m3_anio_referencia": 47.45
+    },
+    "origen": "3 900 / 30 = 130 l = referencia de Andalucía (INE 2024): diferencia 0. Caso límite"
+   },
+   {
+    "entrada": {
+     "personas": 3,
+     "consumo_m3": 24,
+     "dias": 60,
+     "comunidad": "cataluna"
+    },
+    "esperado": 133.3333,
+    "esperado_detalle": {
+     "referencia": 100,
+     "diferencia_litros": 33.3333,
+     "diferencia_pct": 33.3333,
+     "m3_anio_hogar": 146.0,
+     "m3_anio_referencia": 109.5
+    },
+    "origen": "24 000 / (3 · 60) = 133,3333 l; Cataluña 100: +33,3333 l (+33,3333 %). A mano"
+   },
+   {
+    "entrada": {
+     "personas": 6,
+     "consumo_m3": 61.44,
+     "dias": 61,
+     "comunidad": "cantabria"
+    },
+    "esperado": 167.8689,
+    "esperado_detalle": {
+     "referencia": 186,
+     "diferencia_litros": -18.1311,
+     "diferencia_pct": -9.7479,
+     "m3_anio_hogar": 367.6328,
+     "m3_anio_referencia": 407.34
+    },
+    "origen": "61 440 / (6 · 61) = 167,8689 l; Cantabria 186: −18,1311 l (−9,7479 %). A mano"
+   },
+   {
+    "entrada": {
+     "personas": 2,
+     "consumo_m3": 20,
+     "dias": 62,
+     "comunidad": "ceuta_melilla"
+    },
+    "esperado": 161.2903,
+    "esperado_detalle": {
+     "referencia": 129,
+     "diferencia_litros": 32.2903,
+     "diferencia_pct": 25.0313,
+     "m3_anio_hogar": 117.7419,
+     "m3_anio_referencia": 94.17
+    },
+    "origen": "20 000 / (2 · 62) = 161,2903 l; Ceuta y Melilla 129: +32,2903 l. A mano"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-gasto-agua-hogar",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "gasto_agua_hogar",
+  "slug": "calculadora-gasto-agua-hogar",
+  "titulo_provisional": "Calculadora de gasto de agua del hogar: litros por persona y día",
+  "palabras_clave": [
+   "cuanta agua gasta una persona al dia",
+   "consumo de agua por persona al dia en españa",
+   "calculadora consumo de agua hogar",
+   "litros de agua por persona y dia",
+   "consumo medio de agua en el hogar",
+   "cuantos litros de agua gasta una familia",
+   "consumo de agua por comunidad autonoma",
+   "gasto de agua factura m3 por persona"
+  ],
+  "grupo": "gasto_agua_hogar",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

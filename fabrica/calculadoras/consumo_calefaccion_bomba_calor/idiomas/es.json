@@ -1,0 +1,82 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora de consumo de bomba de calor",
+  "app_categoria": "UtilitiesApplication",
+  "aviso_titulo": "El SCOP real depende de tu equipo y de tu casa.",
+  "aviso_texto": "Es una estimación orientativa: el SCOP real depende de tu equipo, del clima y de cómo está instalado, y los rendimientos medios del IDAE son valores de referencia para cuando no se conoce el dato. La calculadora solo cuenta la electricidad de la bomba en calefacción y agua caliente, no refrigeración, ni el consumo de control o de bombas de captación, ni el precio de la energía.",
+  "nota_metodo": "La metodología del IDAE (Guías y metodologías 003, 23/06/2025) calcula el consumo con bomba de calor dividiendo la energía térmica demandada entre el rendimiento medio estacional (aerotermia 3,73 en calefacción y 2,71 en agua caliente, geotermia 4,81 y 3,40, hidrotermia 4,50) y el consumo del sistema anterior dividiendo la misma demanda entre su eficiencia (caldera 89 %, resistencia eléctrica 100 %). Tu caso concreto puede variar.",
+  "formula_html": "Consumo con bomba = demanda de calefacción / SCOP calefacción + demanda de agua caliente / SCOP agua caliente. Consumo anterior = (calefacción + agua caliente) / eficiencia del sistema anterior. Ahorro = consumo anterior − consumo con bomba."
+ },
+ "t": {
+  "titulo": "Estima el consumo eléctrico de tu bomba de calor",
+  "ejemplo": "Valores de ejemplo: cámbialos por los de tu vivienda.",
+  "uni_anio": "año",
+  "dem_cal": "Demanda de calefacción de tu vivienda",
+  "ayuda_dem": "Energía térmica que necesita tu casa al año, por ejemplo la que consume hoy tu sistema multiplicada por su rendimiento. Si no la sabes, pregunta a tu instalador.",
+  "dem_acs": "Demanda de agua caliente sanitaria (opcional)",
+  "ayuda_acs": "Déjala en 0 si la bomba de calor solo calienta la casa.",
+  "tecnologia": "Tipo de bomba de calor",
+  "tec_aerotermia": "Aerotermia (aire-agua o aire-aire)",
+  "tec_geotermia": "Geotermia",
+  "tec_hidrotermia": "Hidrotermia (agua de un acuífero, río o mar)",
+  "tec_propio": "Tengo el SCOP de la ficha del equipo",
+  "scop": "SCOP del equipo",
+  "ayuda_scop": "El rendimiento medio estacional de la ficha técnica; se aplica a calefacción y agua caliente.",
+  "anterior": "Sistema de calefacción que tenías",
+  "ant_caldera": "Caldera de gasóleo, gas natural, GLP o biomasa (89 %)",
+  "ant_resistencia": "Resistencias eléctricas, efecto Joule (100 %)",
+  "ant_aerotermica": "Bomba de calor aerotérmica (260 %)",
+  "ant_geotermia_suelo": "Bomba de calor geotérmica de captación en suelo (320 %)",
+  "ant_geotermia_agua": "Bomba de calor geotérmica de agua subterránea (360 %)",
+  "res_consumo": "Electricidad que consume la bomba de calor",
+  "nota_ahorro": "Un {p} % menos energía final que tu sistema anterior",
+  "nota_mas": "Un {p} % más energía final que tu sistema anterior",
+  "res_cal": "De calefacción",
+  "res_acs": "De agua caliente",
+  "res_ant": "Consumo con el sistema anterior",
+  "res_ahorro": "Diferencia de energía final al año",
+  "res_scop": "SCOP aplicado",
+  "acs": "agua caliente",
+  "graf_titulo": "Energía final al año: sistema anterior y bomba de calor",
+  "aria_graf": "Barras con los kWh al año del sistema anterior y de la bomba de calor",
+  "graf_ant": "Sistema anterior",
+  "graf_bomba": "Bomba de calor",
+  "voz": "La bomba de calor consumiría {b} kWh al año frente a {a} kWh con el sistema anterior."
+ },
+ "err": {
+  "demanda_calefaccion_kwh": "Escribe una demanda de calefacción o de agua caliente mayor que 0 (hasta 10.000.000 kWh).",
+  "demanda_acs_kwh": "La demanda de agua caliente debe estar entre 0 y 10.000.000 kWh. Con hidrotermia la metodología del IDAE no da rendimiento para agua caliente: déjala en 0 o usa tu propio SCOP.",
+  "tecnologia": "Elige el tipo de bomba de calor.",
+  "scop_propio": "Escribe un SCOP entre 1 y 10.",
+  "sistema_anterior": "Elige el sistema de calefacción anterior."
+ },
+ "cfg": {
+  "campos": {
+   "demanda_calefaccion_kwh": {
+    "min": 0,
+    "max": 10000000,
+    "rmin": 0,
+    "rmax": 30000,
+    "paso_rango": 100,
+    "valor": 10000
+   },
+   "demanda_acs_kwh": {
+    "min": 0,
+    "max": 10000000,
+    "rmin": 0,
+    "rmax": 6000,
+    "paso_rango": 50,
+    "valor": 0
+   },
+   "scop_propio": {
+    "min": 1,
+    "max": 10,
+    "rmin": 1,
+    "rmax": 8,
+    "paso_rango": 0.1,
+    "valor": 3
+   }
+  },
+  "locale": null
+ }
+}

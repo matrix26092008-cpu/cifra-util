@@ -1,0 +1,162 @@
+{
+ "formula": {
+  "id": "descuento_y_recargo_precio",
+  "descripcion": "Precio final tras hasta cuatro descuentos o recargos porcentuales sucesivos, con el cálculo paso a paso y la comparación con el error de sumar los porcentajes. Sin impuestos.",
+  "fuente": "Instituto Nacional de Estadística (INE), «Manual básico de estadística», capítulo 6 «Trabajar con porcentajes», apartados 5 y 9: el cambio porcentual es (A−B)/B × 100 con B la base del porcentaje; no deben sumarse porcentajes de cambios sucesivos, hay que multiplicar los índices de variación",
+  "url_fuente": "https://www.ine.es/ine/oposiciones/temario_2021/manual_basico_estadistica.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "INE, Manual básico de estadística, cap. 6 (PDF abierto y leído con pdftotext el 17/12/2026). Apartado 5: «si una cierta variable pasa de tener el valor B al valor A, el cambio absoluto es A-B y el cambio porcentual es (A-B)/B x100, en donde B es la base del porcentaje». Apartado 9: «Un error que se comete con cierta frecuencia es el de sumar porcentajes» (12,7 + 17,6 + 17,1 − 3,0 = 44,4 % frente al 50,5 % correcto); el resultado correcto se obtiene pasando las tasas a índices de variación y multiplicando: 1,127 × 1,176 × 1,171 × 0,973 = 1,505. La calculadora no calcula impuestos."
+  ],
+  "formula": "precio tras el paso i = precio tras el paso i−1 · (1 − p_i/100) en un descuento, o · (1 + p_i/100) en un recargo; variación total % = (precio final / precio inicial − 1) · 100",
+  "verificado_el": "2026-12-17",
+  "modulo": "descuento_y_recargo_precio",
+  "avisos_obligatorios": [
+   "No suma los porcentajes",
+   "no incluye impuestos"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "precio_inicial": 200,
+     "tipo_1": "descuento",
+     "porcentaje_1": 20,
+     "tipo_2": "descuento",
+     "porcentaje_2": 10
+    },
+    "esperado": 144.0,
+    "esperado_detalle": {
+     "diferencia": -56.0,
+     "variacion_pct": -28.0,
+     "suma_porcentajes": -30.0,
+     "precio_si_se_suman": 140.0
+    },
+    "origen": "200 · 0,80 = 160; 160 · 0,90 = 144 €. Sumar 20 + 10 = 30 % daría 140 € (error que advierte el INE, cap. 6 ap. 9). A mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 100,
+     "tipo_1": "recargo",
+     "porcentaje_1": 10,
+     "tipo_2": "descuento",
+     "porcentaje_2": 10
+    },
+    "esperado": 99.0,
+    "esperado_detalle": {
+     "diferencia": -1.0,
+     "variacion_pct": -1.0,
+     "suma_porcentajes": 0.0,
+     "precio_si_se_suman": 100.0
+    },
+    "origen": "100 · 1,10 = 110; 110 · 0,90 = 99 €. Subir y bajar un 10 % no devuelve el precio. A mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 80,
+     "tipo_1": "descuento",
+     "porcentaje_1": 25,
+     "tipo_2": "recargo",
+     "porcentaje_2": 5
+    },
+    "esperado": 63.0,
+    "esperado_detalle": {
+     "diferencia": -17.0,
+     "variacion_pct": -21.25,
+     "suma_porcentajes": -20.0,
+     "precio_si_se_suman": 64.0
+    },
+    "origen": "80 · 0,75 = 60; 60 · 1,05 = 63 €. A mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 100,
+     "tipo_1": "recargo",
+     "porcentaje_1": 12.7,
+     "tipo_2": "recargo",
+     "porcentaje_2": 17.6,
+     "tipo_3": "recargo",
+     "porcentaje_3": 17.1,
+     "tipo_4": "descuento",
+     "porcentaje_4": 3
+    },
+    "esperado": 150.5428,
+    "esperado_detalle": {
+     "diferencia": 50.5428,
+     "variacion_pct": 50.5428,
+     "suma_porcentajes": 44.4,
+     "precio_si_se_suman": 144.4
+    },
+    "origen": "Tasas del Manual básico de estadística del INE (cap. 6, ap. 9) multiplicadas como índices de variación sobre base 100: 1,127 × 1,176 × 1,171 × 0,973 = 1,505428 -> 150,5428 € (el INE da 1,505 con cifras absolutas; sumar los porcentajes daría 144,4 €). Aritmética a mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 59.9,
+     "tipo_1": "descuento",
+     "porcentaje_1": 100
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "diferencia": -59.9,
+     "variacion_pct": -100.0,
+     "suma_porcentajes": -100.0,
+     "precio_si_se_suman": 0.0
+    },
+    "origen": "Descuento del 100 %: 59,90 · (1 − 1) = 0 €. Caso límite"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 1000,
+     "tipo_1": "descuento",
+     "porcentaje_1": 50,
+     "tipo_2": "recargo",
+     "porcentaje_2": 100
+    },
+    "esperado": 1000.0,
+    "esperado_detalle": {
+     "diferencia": 0.0,
+     "variacion_pct": 0.0,
+     "suma_porcentajes": 50.0,
+     "precio_si_se_suman": 1500.0
+    },
+    "origen": "1000 · 0,50 = 500; 500 · 2 = 1000 €. Un −50 % y un +100 % se compensan; sumar daría 1500 €. A mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 49.99,
+     "tipo_1": "recargo",
+     "porcentaje_1": 15
+    },
+    "esperado": 57.4885,
+    "esperado_detalle": {
+     "diferencia": 7.4985,
+     "variacion_pct": 15.0,
+     "suma_porcentajes": 15.0,
+     "precio_si_se_suman": 57.4885
+    },
+    "origen": "Un solo paso: 49,99 · 1,15 = 57,4885 €. A mano"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-descuento-y-recargo-precio",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "descuento_y_recargo_precio",
+  "slug": "calculadora-descuentos-sucesivos-y-recargos",
+  "titulo_provisional": "Calculadora de descuentos sucesivos y recargos: precio final paso a paso",
+  "palabras_clave": [
+   "calculadora descuentos sucesivos",
+   "descuento del 20 y otro del 10 cuanto es",
+   "calcular precio con descuento y recargo",
+   "dos descuentos seguidos calculadora",
+   "calcular precio final con descuento",
+   "descuento acumulado porcentaje",
+   "calculadora de rebajas",
+   "subir y bajar un porcentaje precio"
+  ],
+  "grupo": "descuento_y_recargo_precio",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}
