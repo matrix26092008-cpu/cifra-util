@@ -1,0 +1,188 @@
+{
+ "calculadora": {
+  "id": "calorias_actividad__en-us",
+  "descripcion": "Calories burned in a physical activity from its MET (Compendium of Physical Activities), your weight in pounds or kilograms and the duration.",
+  "fuente": "Publicación científica (no organismo oficial): Herrmann SD, Willis EA, Ainsworth BE et al. (2024), «2024 Adult Compendium of Physical Activities: A third update of the energy costs of human activities», Journal of Sport and Health Science 13(1):6-12; MET y códigos comprobados en las tablas de pacompendium.com. Conversión del propio Compendium: 1 MET = 1 kcal/kg/h",
+  "url_fuente": "https://doi.org/10.1016/j.jshs.2023.10.010",
+  "tipo_fuente": "publicacion_cientifica",
+  "formula": "kcal = MET × weight (kg) × duration (hours); 1 lb = 0.45359237 kg. The MET of each activity is the value for its code in the Compendium (1 MET = 1 kcal per kg per hour). It is total energy use, which includes resting expenditure",
+  "verificado_el": "2026-12-16",
+  "modulo": "calorias_actividad",
+  "avisos_obligatorios": [
+   "It does not replace a health professional"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "actividad": "17190",
+     "peso_lb": 154,
+     "minutos": 60
+    },
+    "esperado": 265.4423,
+    "esperado_detalle": {
+     "met": 3.8,
+     "kcal_hora": 265.4423
+    },
+    "origen": "Caminar a paso moderado, código 17190, MET 3,8 (Compendium 2024, pacompendium.com); 154 lb × 0,45359237 = 69.85322 kg (1 lb = 0,45359237 kg exacto); kcal = MET × kg × 60/60 h, con fracciones exactas"
+   },
+   {
+    "entrada": {
+     "actividad": "12050",
+     "peso_lb": 180,
+     "minutos": 30
+    },
+    "esperado": 379.6568,
+    "esperado_detalle": {
+     "met": 9.3,
+     "kcal_hora": 759.3136
+    },
+    "origen": "Correr a 6-6,3 mph, código 12050, MET 9,3 (Compendium 2024, pacompendium.com); 180 lb × 0,45359237 = 81.64663 kg (1 lb = 0,45359237 kg exacto); kcal = MET × kg × 30/60 h, con fracciones exactas"
+   },
+   {
+    "entrada": {
+     "actividad": "02150",
+     "peso_lb": 132,
+     "minutos": 90
+    },
+    "esperado": 206.566,
+    "esperado_detalle": {
+     "met": 2.3,
+     "kcal_hora": 137.7106
+    },
+    "origen": "Yoga hatha, código 02150, MET 2,3 (Compendium 2024, pacompendium.com); 132 lb × 0,45359237 = 59.87419 kg (1 lb = 0,45359237 kg exacto); kcal = MET × kg × 90/60 h, con fracciones exactas"
+   },
+   {
+    "entrada": {
+     "actividad": "18240",
+     "peso_lb": 121,
+     "minutos": 45
+    },
+    "esperado": 238.7483,
+    "esperado_detalle": {
+     "met": 5.8,
+     "kcal_hora": 318.3311
+    },
+    "origen": "Natación crol lenta, código 18240, MET 5,8 (Compendium 2024, pacompendium.com); 121 lb × 0,45359237 = 54.88468 kg (1 lb = 0,45359237 kg exacto); kcal = MET × kg × 45/60 h, con fracciones exactas"
+   },
+   {
+    "entrada": {
+     "actividad": "01030",
+     "peso_lb": 200,
+     "minutos": 120
+    },
+    "esperado": 1451.4956,
+    "esperado_detalle": {
+     "met": 8.0,
+     "kcal_hora": 725.7478
+    },
+    "origen": "Bicicleta moderada, código 01030, MET 8,0 (Compendium 2024, pacompendium.com); 200 lb × 0,45359237 = 90.71847 kg (1 lb = 0,45359237 kg exacto); kcal = MET × kg × 120/60 h, con fracciones exactas"
+   },
+   {
+    "entrada": {
+     "actividad": "15660",
+     "peso_lb": 45,
+     "minutos": 1
+    },
+    "esperado": 1.3608,
+    "esperado_detalle": {
+     "met": 4.0,
+     "kcal_hora": 81.6466
+    },
+    "origen": "Caso límite (peso mínimo, 1 minuto): tenis de mesa, código 15660, MET 4,0 (Compendium 2024, pacompendium.com); 45 lb × 0,45359237 = 20.41166 kg (1 lb = 0,45359237 kg exacto); kcal = MET × kg × 1/60 h, con fracciones exactas"
+   },
+   {
+    "entrada": {
+     "actividad": "05043",
+     "peso_lb": 220,
+     "minutos": 15
+    },
+    "esperado": 74.8427,
+    "esperado_detalle": {
+     "met": 3.0,
+     "kcal_hora": 299.371
+    },
+    "origen": "Pasar la aspiradora, código 05043, MET 3,0 (Compendium 2024, pacompendium.com); 220 lb × 0,45359237 = 99.79032 kg (1 lb = 0,45359237 kg exacto); kcal = MET × kg × 15/60 h, con fracciones exactas"
+   },
+   {
+    "entrada": {
+     "actividad": "17190",
+     "peso_kg": 70,
+     "minutos": 60
+    },
+    "esperado": 266.0,
+    "esperado_detalle": {
+     "met": 3.8,
+     "kcal_hora": 266.0
+    },
+    "origen": "Mismo caso que la versión española, con el peso en kg: 3,8 · 70 · 1 h = 266 kcal, a mano"
+   }
+  ],
+  "calculadora": "calorias_actividad",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "cifras_citables": [
+  0.0,
+  0.016666666666666666,
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.3607771100000001,
+  1.3608,
+  1.5,
+  2.0,
+  2.3,
+  3.0,
+  3.8,
+  4.0,
+  5.8,
+  6.0,
+  8.0,
+  9.3,
+  12.0,
+  13.0,
+  15.0,
+  30.0,
+  45.0,
+  60.0,
+  70.0,
+  74.8427,
+  74.84274105,
+  81.6466,
+  81.6466266,
+  90.0,
+  120.0,
+  121.0,
+  132.0,
+  137.7106,
+  137.710643532,
+  154.0,
+  180.0,
+  200.0,
+  206.565965298,
+  206.566,
+  220.0,
+  238.7483,
+  238.7483439495,
+  265.442254924,
+  265.4423,
+  266.0,
+  299.3709642,
+  299.371,
+  318.3311,
+  318.331125266,
+  379.6568,
+  379.65681369000004,
+  725.747792,
+  725.7478,
+  759.3136,
+  759.3136273800001,
+  1451.495584,
+  1451.4956,
+  2024.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-16"
+}

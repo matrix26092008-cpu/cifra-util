@@ -1,0 +1,218 @@
+{
+ "calculadora": {
+  "id": "dias_habiles_entre_fechas",
+  "descripcion": "Días hábiles entre dos fechas de 2026 y 2027: de lunes a viernes menos los festivos nacionales del calendario laboral oficial del BOE (las fiestas que figuran en las 19 columnas del anexo) y los festivos propios que añada el usuario.",
+  "fuente": "BOE, Resolución de 17 de octubre de 2025, de la Dirección General de Trabajo, por la que se publica la relación de fiestas laborales para el año 2026 (BOE-A-2025-21667), y Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica relación de fiestas laborales para el año 2027 (BOE-A-2026-21254)",
+  "url_fuente": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254",
+  "referencias": [
+   "BOE-A-2025-21667 (BOE de 28/10/2025), anexo del año 2026: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-21667. XML del BOE abierto y leído el 17/12/2026: en las 19 columnas figuran 1-1, 6-1, 3-4, 1-5, 15-8, 12-10, 8-12 y 25-12 (el 2-4, Jueves Santo, solo en 17; el 7-12, en 10; el 2-11, en 9)",
+   "BOE-A-2026-21254 (BOE de 13/10/2026), anexo del año 2027: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254. XML abierto y leído el 17/12/2026: en las 19 columnas figuran 1-1, 6-1, 26-3, 1-5, 12-10, 1-11, 6-12, 8-12 y 25-12 (el 25-3, Jueves Santo, solo en 17; el 16-8, en 6)"
+  ],
+  "tipo_fuente": "oficial",
+  "formula": "días hábiles = días del periodo (con o sin los extremos) que no son sábado ni domingo ni fiesta nacional de las 19 columnas del anexo del BOE ni festivo añadido por el usuario",
+  "verificado_el": "2026-12-17",
+  "modulo": "dias_habiles_entre_fechas",
+  "avisos_obligatorios": [
+   "festivos nacionales"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "fecha_inicio": "2026-01-01",
+     "fecha_fin": "2026-12-31"
+    },
+    "esperado": 254,
+    "esperado_detalle": {
+     "naturales": 365,
+     "fines_semana": 104,
+     "festivos": 7,
+     "extras": 0
+    },
+    "origen": "2026 entero: el 1-1-2026 es jueves y 365 = 52·7 + 1, así que hay 52·5 + 1 = 261 días de lunes a viernes y 104 de fin de semana; el BOE-A-2025-21667 da 8 fiestas comunes (1-1, 6-1, 3-4, 1-5, 15-8, 12-10, 8-12, 25-12) y el 15-8 es sábado (GNU date): 7 restan; 261 − 7 = 254"
+   },
+   {
+    "entrada": {
+     "fecha_inicio": "2027-01-01",
+     "fecha_fin": "2027-12-31"
+    },
+    "esperado": 254,
+    "esperado_detalle": {
+     "naturales": 365,
+     "fines_semana": 104,
+     "festivos": 7,
+     "extras": 0
+    },
+    "origen": "2027 entero: el 1-1-2027 es viernes y 365 = 52·7 + 1, 261 días de lunes a viernes; el BOE-A-2026-21254 da 9 fiestas comunes (1-1, 6-1, 26-3, 1-5, 12-10, 1-11, 6-12, 8-12, 25-12), con el 1-5 y el 25-12 en sábado: 7 restan; 261 − 7 = 254"
+   },
+   {
+    "entrada": {
+     "fecha_inicio": "2026-12-21",
+     "fecha_fin": "2026-12-31"
+    },
+    "esperado": 8,
+    "esperado_detalle": {
+     "naturales": 11,
+     "fines_semana": 2,
+     "festivos": 1
+    },
+    "origen": "Del lunes 21 al jueves 31 de diciembre de 2026: 11 días, 2 de fin de semana (26 y 27), 9 de lunes a viernes menos el 25 de diciembre (BOE) = 8"
+   },
+   {
+    "entrada": {
+     "fecha_inicio": "2026-12-24",
+     "fecha_fin": "2027-01-07"
+    },
+    "esperado": 8,
+    "esperado_detalle": {
+     "naturales": 15,
+     "fines_semana": 4,
+     "festivos": 3
+    },
+    "origen": "Del jueves 24-12-2026 al jueves 7-1-2027: 15 días, 4 de fin de semana (26, 27 de diciembre; 2, 3 de enero), 11 de lunes a viernes menos 25-12, 1-1 y 6-1 (BOE) = 8"
+   },
+   {
+    "entrada": {
+     "fecha_inicio": "2027-03-22",
+     "fecha_fin": "2027-03-26"
+    },
+    "esperado": 4,
+    "esperado_detalle": {
+     "naturales": 5,
+     "festivos": 1
+    },
+    "origen": "Semana del lunes 22 al viernes 26 de marzo de 2027: 5 días de lunes a viernes menos el Viernes Santo, 26-3-2027 (BOE-A-2026-21254, 19 columnas) = 4"
+   },
+   {
+    "entrada": {
+     "fecha_inicio": "2026-03-04",
+     "fecha_fin": "2026-03-04"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "naturales": 1,
+     "sentido": 0
+    },
+    "origen": "Caso límite: una misma fecha, el miércoles 4-3-2026, sin festivo: 1 día hábil contando el extremo"
+   },
+   {
+    "entrada": {
+     "fecha_inicio": "2026-03-04",
+     "fecha_fin": "2026-03-04",
+     "incluir_inicio": 0,
+     "incluir_fin": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "naturales": 0
+    },
+    "origen": "Caso límite: misma fecha sin contar ninguno de los dos extremos: no queda ningún día (0)"
+   },
+   {
+    "entrada": {
+     "fecha_inicio": "2026-01-01",
+     "fecha_fin": "2026-01-01"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "naturales": 1,
+     "festivos": 1
+    },
+    "origen": "Caso límite: el 1-1-2026 es jueves pero es fiesta nacional (BOE): 0 días hábiles"
+   },
+   {
+    "entrada": {
+     "fecha_inicio": "2026-03-07",
+     "fecha_fin": "2026-03-08"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "naturales": 2,
+     "fines_semana": 2
+    },
+    "origen": "Caso límite: sábado 7 y domingo 8 de marzo de 2026 (GNU date): 0 días hábiles"
+   },
+   {
+    "entrada": {
+     "fecha_inicio": "2026-03-13",
+     "fecha_fin": "2026-03-02"
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "sentido": -1,
+     "fecha_inicio": "2026-03-02",
+     "fecha_fin": "2026-03-13",
+     "naturales": 12,
+     "fines_semana": 2
+    },
+    "origen": "Fechas al revés: del lunes 2 al viernes 13 de marzo de 2026 hay 2 semanas de lunes a viernes, 5 + 5 = 10, sin festivos nacionales"
+   },
+   {
+    "entrada": {
+     "fecha_inicio": "2026-03-02",
+     "fecha_fin": "2026-03-13",
+     "incluir_inicio": 0,
+     "incluir_fin": 0
+    },
+    "esperado": 8,
+    "esperado_detalle": {
+     "naturales": 10
+    },
+    "origen": "Sin contar inicio ni final: se quitan el lunes 2 y el viernes 13, 10 − 2 = 8"
+   },
+   {
+    "entrada": {
+     "fecha_inicio": "2026-12-01",
+     "fecha_fin": "2026-12-11",
+     "festivos_extra": "2026-12-07 2026-12-05"
+    },
+    "esperado": 7,
+    "esperado_detalle": {
+     "naturales": 11,
+     "fines_semana": 2,
+     "festivos": 1,
+     "extras": 1
+    },
+    "origen": "Del martes 1 al viernes 11 de diciembre de 2026: 9 días de lunes a viernes (4 + 5), menos el 8-12 (BOE) = 8, menos el festivo propio del lunes 7-12 = 7; el 5-12 es sábado y no resta nada más"
+   }
+  ]
+ },
+ "cifras_citables": [
+  -1.0,
+  0.0,
+  1.0,
+  2.0,
+  3.0,
+  4.0,
+  5.0,
+  6.0,
+  7.0,
+  8.0,
+  9.0,
+  10.0,
+  11.0,
+  12.0,
+  13.0,
+  15.0,
+  16.0,
+  17.0,
+  19.0,
+  20.0,
+  21.0,
+  22.0,
+  23.0,
+  25.0,
+  26.0,
+  28.0,
+  104.0,
+  254.0,
+  365.0,
+  2025.0,
+  2026.0,
+  2027.0,
+  21254.0,
+  21667.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-17"
+}

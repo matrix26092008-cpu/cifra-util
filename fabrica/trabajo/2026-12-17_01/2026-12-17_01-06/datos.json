@@ -1,0 +1,188 @@
+{
+ "calculadora": {
+  "id": "horas_extra",
+  "descripcion": "Horas extraordinarias de un periodo (por encima de la jornada pactada) y margen que queda del máximo anual de 80 horas extra del Estatuto de los Trabajadores, reducido en proporción para jornadas inferiores a la general.",
+  "fuente": "BOE, Estatuto de los Trabajadores (Real Decreto Legislativo 2/2015, BOE-A-2015-11430): art. 35.1, «Tendrán la consideración de horas extraordinarias aquellas horas de trabajo que se realicen sobre la duración máxima de la jornada ordinaria de trabajo»; art. 35.2, «El número de horas extraordinarias no podrá ser superior a ochenta al año […]. Para los trabajadores que por la modalidad o duración de su contrato realizasen una jornada en cómputo anual inferior a la jornada general en la empresa, el número máximo anual de horas extraordinarias se reducirá en la misma proporción que exista entre tales jornadas», y no se computan las compensadas con descanso en los cuatro meses siguientes; art. 34.1, jornada ordinaria máxima de cuarenta horas semanales de promedio en cómputo anual",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430",
+  "tipo_fuente": "oficial",
+  "formula": "horas extra del periodo = máx(0; horas trabajadas − jornada semanal × semanas); límite anual = 80 × jornada semanal / jornada completa; margen = límite − (extra previas + extra del periodo)",
+  "verificado_el": "2026-12-16",
+  "modulo": "horas_extra",
+  "avisos_obligatorios": [
+   "Referencia orientativa"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "jornada_semanal": 40,
+     "jornada_completa": 40,
+     "semanas": 1,
+     "horas_trabajadas": 45,
+     "horas_extra_previas": 0
+    },
+    "esperado": 5,
+    "esperado_detalle": {
+     "ordinarias": 40,
+     "faltan": 0,
+     "limite_anual": 80,
+     "acumuladas": 5,
+     "restantes": 75,
+     "supera_limite": false
+    },
+    "origen": "Una semana de 40 h pactadas con 45 trabajadas: 45 − 40 = 5 h extra; límite 80 × 40/40 = 80; margen 80 − 5 = 75, a mano"
+   },
+   {
+    "entrada": {
+     "jornada_semanal": 40,
+     "jornada_completa": 40,
+     "semanas": 4,
+     "horas_trabajadas": 168,
+     "horas_extra_previas": 20
+    },
+    "esperado": 8,
+    "esperado_detalle": {
+     "ordinarias": 160,
+     "limite_anual": 80,
+     "acumuladas": 28,
+     "restantes": 52,
+     "supera_limite": false
+    },
+    "origen": "4 semanas × 40 = 160 h ordinarias; 168 − 160 = 8 h extra; con 20 previas suman 28; margen 80 − 28 = 52, a mano"
+   },
+   {
+    "entrada": {
+     "jornada_semanal": 20,
+     "jornada_completa": 40,
+     "semanas": 10,
+     "horas_trabajadas": 215,
+     "horas_extra_previas": 30
+    },
+    "esperado": 15,
+    "esperado_detalle": {
+     "ordinarias": 200,
+     "limite_anual": 40,
+     "acumuladas": 45,
+     "restantes": -5,
+     "supera_limite": true
+    },
+    "origen": "Jornada parcial de 20 h con 40 de jornada completa: límite 80 × 20/40 = 40 h. 10 semanas × 20 = 200 h; 215 − 200 = 15 extra; 30 + 15 = 45 > 40; margen −5, a mano"
+   },
+   {
+    "entrada": {
+     "jornada_semanal": 37.5,
+     "jornada_completa": 37.5,
+     "semanas": 52,
+     "horas_trabajadas": 1950,
+     "horas_extra_previas": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "ordinarias": 1950,
+     "faltan": 0,
+     "limite_anual": 80,
+     "acumuladas": 0,
+     "restantes": 80,
+     "supera_limite": false
+    },
+    "origen": "Caso límite: 37,5 × 52 = 1.950 h ordinarias y 1.950 trabajadas, así que 0 extra; límite 80 × 37,5/37,5 = 80, a mano"
+   },
+   {
+    "entrada": {
+     "jornada_semanal": 40,
+     "jornada_completa": 40,
+     "semanas": 2,
+     "horas_trabajadas": 70,
+     "horas_extra_previas": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "ordinarias": 80,
+     "faltan": 10,
+     "limite_anual": 80,
+     "restantes": 80
+    },
+    "origen": "No llega a la jornada: 2 × 40 = 80 h ordinarias, 70 trabajadas: no hay extra y faltan 80 − 70 = 10 h, a mano"
+   },
+   {
+    "entrada": {
+     "jornada_semanal": 30,
+     "jornada_completa": 37.5,
+     "semanas": 3,
+     "horas_trabajadas": 100,
+     "horas_extra_previas": 54
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "ordinarias": 90,
+     "limite_anual": 64,
+     "acumuladas": 64,
+     "restantes": 0,
+     "supera_limite": false
+    },
+    "origen": "Caso límite exacto: límite 80 × 30/37,5 = 64 h; 3 × 30 = 90 h ordinarias; 100 − 90 = 10 extra; 54 + 10 = 64 = límite, margen 0 y no lo supera (el límite es «no superior»), a mano"
+   },
+   {
+    "entrada": {
+     "jornada_semanal": 37.5,
+     "jornada_completa": 40,
+     "semanas": 53,
+     "horas_trabajadas": 2200.5,
+     "horas_extra_previas": 0
+    },
+    "esperado": 213,
+    "esperado_detalle": {
+     "ordinarias": 1987.5,
+     "limite_anual": 75,
+     "acumuladas": 213,
+     "restantes": -138,
+     "supera_limite": true
+    },
+    "origen": "Caso grande: 37,5 × 53 = 1.987,5 h ordinarias; 2.200,5 − 1.987,5 = 213 h extra; límite 80 × 37,5/40 = 75; 213 > 75, margen 75 − 213 = −138, a mano"
+   }
+  ]
+ },
+ "cifras_citables": [
+  -138.0,
+  -5.0,
+  0.0,
+  1.0,
+  2.0,
+  3.0,
+  4.0,
+  5.0,
+  8.0,
+  10.0,
+  15.0,
+  20.0,
+  28.0,
+  30.0,
+  34.0,
+  35.0,
+  37.5,
+  40.0,
+  45.0,
+  52.0,
+  53.0,
+  54.0,
+  64.0,
+  70.0,
+  75.0,
+  80.0,
+  90.0,
+  100.0,
+  138.0,
+  160.0,
+  168.0,
+  200.0,
+  213.0,
+  215.0,
+  1950.0,
+  1987.5,
+  2015.0,
+  2200.5,
+  11430.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-16"
+}
