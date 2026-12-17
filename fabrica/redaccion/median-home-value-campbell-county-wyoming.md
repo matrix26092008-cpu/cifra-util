@@ -8,20 +8,20 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-17
 ---
 
-### An unusually top-heavy state
+### Wyoming's lopsided top
 
-Wyoming's ranking is dominated at the top by Teton County, where the median home value is $1,633,900. At the bottom is Washakie County at $206,000. Campbell County, Wyoming, reports $279,100, which puts it 13th of 23 counties, a place just past the middle.
+Teton County, at $1,633,900, towers over the Wyoming list, while Washakie County closes it at $206,000. In between, Campbell County posts $279,100 and takes 13th place out of 23, just beyond the halfway line.
 
-### How it compares with Wyoming overall
+### Gap to the state
 
-The Wyoming median is $309,700, so Campbell County is $30,600 below it, or 9.9% lower. Nationally it ranks 736th of 3,139 counties with an estimate.
+Wyoming's median is $309,700. Campbell County trails it by $30,600, or 9.9%. Among all 3,139 counties with an estimate, it stands 736th.
 
-### Neighbors in the order
+### Next door in the order
 
-Crook County is the next county up at $285,800, and Natrona County is the next down at $273,000. Campbell County is closer to the Crook County figure than to the Natrona County one, though both are within a few thousand dollars.
+Crook County comes one place higher at $285,800 and Natrona County one place lower at $273,000. Crook County is closer, so Campbell County hugs the upper neighbor a bit more.
 
-### What the margin tells us
+### Margin and meaning
 
-The margin of error is $8,254 at 90% confidence. This gives a range of $270,846 to $287,354, which includes both of the neighboring values. In practice the three counties are in a close group, and a different survey sample might shuffle them.
+Owners supplied these values themselves, and the survey attaches a margin of error of $8,254 at 90% confidence. The plausible span is $270,846 to $287,354, wide enough to hold both neighbors. A new sample could therefore reorder the three.
 
-The estimate comes from the American Community Survey's five-year file for 2020-2024 and reflects what owners think their homes are worth. It is not a sale price or an appraisal. If you are comparing places or thinking about a sale, treat it as a starting benchmark and then look at actual local transactions.
+The data are the five-year American Community Survey results for 2020-2024. They show what residents believe their homes would fetch, not what buyers paid, and they are no appraisal. Use the median to size up Campbell County against other Wyoming counties, then go to local sales for an individual house.
