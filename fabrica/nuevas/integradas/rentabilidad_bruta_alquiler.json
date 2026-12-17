@@ -1,0 +1,123 @@
+{
+ "formula": {
+  "id": "rentabilidad_bruta_alquiler",
+  "descripcion": "Rentabilidad bruta anual de un alquiler: alquiler anual (12 meses) dividido entre el precio de la vivienda, sin gastos ni impuestos, y años de alquiler que igualan el precio.",
+  "fuente": "Banco de España, Documento Ocasional n.º 2432 (16/10/2024), «El mercado del alquiler de vivienda residencial en España: evolución reciente, determinantes e indicadores de esfuerzo», apartado 3.3 y anexo A.4: la rentabilidad bruta del alquiler «se define como la ratio entre el alquiler medio anual y el precio medio de la vivienda»; no tiene en cuenta ni los gastos asociados al alquiler ni su tratamiento fiscal",
+  "url_fuente": "https://www.bde.es/f/webbe/SES/Secciones/Publicaciones/PublicacionesSeriadas/DocumentosOcasionales/24/Fich/do2432.pdf",
+  "tipo_fuente": "oficial",
+  "formula": "alquiler_anual = alquiler_mensual · 12; rentabilidad_bruta (%) = alquiler_anual / precio · 100; años para igualar el precio = precio / alquiler_anual",
+  "verificado_el": "2026-12-17",
+  "modulo": "rentabilidad_bruta_alquiler",
+  "avisos_obligatorios": [
+   "no tiene en cuenta ni los gastos"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "alquiler_mensual": 800,
+     "precio": 200000
+    },
+    "esperado": 4.8,
+    "esperado_detalle": {
+     "alquiler_anual": 9600,
+     "anios_igualar_precio": 20.8333
+    },
+    "origen": "A mano: 800·12 = 9.600 €/año; 9.600/200.000 = 0,048 = 4,8 %; 200.000/9.600 = 20,8333 años."
+   },
+   {
+    "entrada": {
+     "alquiler_mensual": 950,
+     "precio": 180000
+    },
+    "esperado": 6.3333,
+    "esperado_detalle": {
+     "alquiler_anual": 11400,
+     "anios_igualar_precio": 15.7895
+    },
+    "origen": "A mano: 950·12 = 11.400; 11.400/180.000 = 0,063333 = 6,3333 %; 180.000/11.400 = 15,7895 años."
+   },
+   {
+    "entrada": {
+     "alquiler_mensual": 650,
+     "precio": 300000
+    },
+    "esperado": 2.6,
+    "esperado_detalle": {
+     "alquiler_anual": 7800,
+     "anios_igualar_precio": 38.4615
+    },
+    "origen": "A mano: 650·12 = 7.800; 7.800/300.000 = 0,026 = 2,6 %; 300.000/7.800 = 38,4615 años."
+   },
+   {
+    "entrada": {
+     "alquiler_mensual": 1500,
+     "precio": 100000
+    },
+    "esperado": 18.0,
+    "esperado_detalle": {
+     "alquiler_anual": 18000,
+     "anios_igualar_precio": 5.5556
+    },
+    "origen": "Caso límite de rentabilidad alta: 1.500·12 = 18.000; 18.000/100.000 = 18 %; 100.000/18.000 = 5,5556 años."
+   },
+   {
+    "entrada": {
+     "alquiler_mensual": 120,
+     "precio": 120000
+    },
+    "esperado": 1.2,
+    "esperado_detalle": {
+     "alquiler_anual": 1440,
+     "anios_igualar_precio": 83.3333
+    },
+    "origen": "Caso límite de rentabilidad baja: 120·12 = 1.440; 1.440/120.000 = 1,2 %; 120.000/1.440 = 83,3333 años."
+   },
+   {
+    "entrada": {
+     "alquiler_mensual": 2400,
+     "precio": 24000
+    },
+    "esperado": 120.0,
+    "esperado_detalle": {
+     "alquiler_anual": 28800,
+     "anios_igualar_precio": 0.8333
+    },
+    "origen": "Caso límite: el alquiler anual (28.800) supera el precio (24.000): 28.800/24.000 = 1,2 = 120 %; 24.000/28.800 = 0,8333 años."
+   },
+   {
+    "entrada": {
+     "alquiler_mensual": 3000,
+     "precio": 1000000
+    },
+    "esperado": 3.6,
+    "esperado_detalle": {
+     "alquiler_anual": 36000,
+     "anios_igualar_precio": 27.7778
+    },
+    "origen": "A mano: 3.000·12 = 36.000; 36.000/1.000.000 = 3,6 %; 1.000.000/36.000 = 27,7778 años."
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-rentabilidad-bruta-alquiler",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "rentabilidad_bruta_alquiler",
+  "slug": "calculadora-rentabilidad-bruta-alquiler",
+  "titulo_provisional": "Calculadora de rentabilidad bruta del alquiler",
+  "palabras_clave": [
+   "calculadora rentabilidad alquiler",
+   "rentabilidad bruta alquiler",
+   "calcular rentabilidad de un alquiler",
+   "rentabilidad de un piso de alquiler",
+   "cuanto rentabiliza un piso",
+   "calculadora rentabilidad inmobiliaria",
+   "rentabilidad vivienda alquiler formula",
+   "en cuantos años recupero el precio del piso"
+  ],
+  "grupo": "rentabilidad_bruta_alquiler",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

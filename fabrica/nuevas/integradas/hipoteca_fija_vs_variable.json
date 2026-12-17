@@ -1,0 +1,172 @@
+{
+ "formula": {
+  "id": "hipoteca_fija_vs_variable",
+  "descripcion": "Compara la cuota mensual de una hipoteca a tipo fijo con la de una a tipo variable (Euríbor + diferencial, con el Euríbor que escribe el usuario y que se supone constante), con el mismo capital y plazo, y calcula el Euríbor con el que las dos cuotas serían iguales.",
+  "fuente": "Banco de España, Portal del Cliente Bancario: «Hipoteca a tipo fijo o variable» (tipo fijo: «el tipo de interés y, por lo tanto, la cuota mensual a pagar permanecen fijos durante toda la vida del préstamo»; tipo variable: «se revisará normalmente de forma anual o semestral»), «Calcula la nueva cuota de tu hipoteca» (tipo = euríbor + diferencial contratado) y Simulador de préstamo hipotecario (sistema francés, cuotas iguales, pagos mensuales)",
+  "url_fuente": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Hipoteca_a_tipo_2ada24e53ab1d51.html",
+  "tipo_fuente": "oficial",
+  "formula": "tipo_variable = euríbor + diferencial; i = tipo/100/12; n = años·12; cuota = C·i/(1 − (1+i)^−n) (si i = 0, cuota = C/n) para el tipo fijo y para el variable; diferencia = cuota variable − cuota fija; euríbor de equilibrio = tipo fijo − diferencial (con igual capital y plazo, las cuotas son iguales si y solo si los tipos son iguales)",
+  "verificado_el": "2026-12-17",
+  "modulo": "hipoteca_fija_vs_variable",
+  "avisos_obligatorios": [
+   "el Euríbor futuro no se conoce"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "capital": 150000,
+     "anios": 25,
+     "tipo_fijo": 3.0,
+     "euribor": 2.5,
+     "diferencial": 1.0
+    },
+    "esperado": 750.9354,
+    "esperado_detalle": {
+     "cuota_fija": 711.317,
+     "cuota_variable": 750.9354,
+     "diferencia_mensual": 39.6184,
+     "diferencia_total": 11885.52,
+     "euribor_equilibrio": 2.0,
+     "tipo_variable": 3.5
+    },
+    "origen": "Cuotas halladas por simulación mes a mes (bisección sobre la cuota hasta que el saldo final es 0), no con la fórmula cerrada. Caso base: tipo fijo 3 %, variable 2,5 + 1,0 = 3,5 %; equilibrio 3,0 − 1,0 = 2,0 %."
+   },
+   {
+    "entrada": {
+     "capital": 200000,
+     "anios": 30,
+     "tipo_fijo": 2.8,
+     "euribor": 3.0,
+     "diferencial": 0.9
+    },
+    "esperado": 943.3364,
+    "esperado_detalle": {
+     "cuota_fija": 821.7889,
+     "cuota_variable": 943.3364,
+     "diferencia_mensual": 121.5475,
+     "diferencia_total": 43757.11,
+     "euribor_equilibrio": 1.9,
+     "tipo_variable": 3.9
+    },
+    "origen": "Cuotas halladas por simulación mes a mes (bisección sobre la cuota hasta que el saldo final es 0), no con la fórmula cerrada. Euríbor alto: variable 3,9 % frente a fijo 2,8 %; la variable sale más cara."
+   },
+   {
+    "entrada": {
+     "capital": 100000,
+     "anios": 20,
+     "tipo_fijo": 3.5,
+     "euribor": 1.5,
+     "diferencial": 1.0
+    },
+    "esperado": 529.9029,
+    "esperado_detalle": {
+     "cuota_fija": 579.9597,
+     "cuota_variable": 529.9029,
+     "diferencia_mensual": -50.0568,
+     "diferencia_total": -12013.64,
+     "euribor_equilibrio": 2.5,
+     "tipo_variable": 2.5
+    },
+    "origen": "Cuotas halladas por simulación mes a mes (bisección sobre la cuota hasta que el saldo final es 0), no con la fórmula cerrada. Euríbor bajo: variable 2,5 % frente a fijo 3,5 %; la variable sale más barata (diferencia negativa)."
+   },
+   {
+    "entrada": {
+     "capital": 120000,
+     "anios": 15,
+     "tipo_fijo": 2.0,
+     "euribor": 0.0,
+     "diferencial": 2.0
+    },
+    "esperado": 772.2104,
+    "esperado_detalle": {
+     "cuota_fija": 772.2104,
+     "cuota_variable": 772.2104,
+     "diferencia_mensual": 0.0,
+     "diferencia_total": 0.0,
+     "euribor_equilibrio": 0.0,
+     "tipo_variable": 2.0
+    },
+    "origen": "Cuotas halladas por simulación mes a mes (bisección sobre la cuota hasta que el saldo final es 0), no con la fórmula cerrada. Caso límite: Euríbor 0 y tipos iguales (2 % y 0 + 2 %); las dos cuotas coinciden y el Euríbor de equilibrio es 0."
+   },
+   {
+    "entrada": {
+     "capital": 180000,
+     "anios": 25,
+     "tipo_fijo": 0.0,
+     "euribor": 0.0,
+     "diferencial": 0.0
+    },
+    "esperado": 600.0,
+    "esperado_detalle": {
+     "cuota_fija": 600.0,
+     "cuota_variable": 600.0,
+     "diferencia_mensual": 0.0,
+     "diferencia_total": 0.0,
+     "euribor_equilibrio": 0.0,
+     "tipo_variable": 0.0
+    },
+    "origen": "Caso límite de tipo 0: 180.000 / 300 cuotas = 600 € (aritmética a mano), en las dos hipotecas."
+   },
+   {
+    "entrada": {
+     "capital": 90000,
+     "anios": 10,
+     "tipo_fijo": 4.0,
+     "euribor": -0.5,
+     "diferencial": 1.0
+    },
+    "esperado": 769.0625,
+    "esperado_detalle": {
+     "cuota_fija": 911.2062,
+     "cuota_variable": 769.0625,
+     "diferencia_mensual": -142.1438,
+     "diferencia_total": -17057.26,
+     "euribor_equilibrio": 3.0,
+     "tipo_variable": 0.5
+    },
+    "origen": "Cuotas halladas por simulación mes a mes (bisección sobre la cuota hasta que el saldo final es 0), no con la fórmula cerrada. Caso límite: Euríbor negativo (−0,5 %) con tipo variable resultante 0,5 %."
+   },
+   {
+    "entrada": {
+     "capital": 250000,
+     "anios": 40,
+     "tipo_fijo": 3.0,
+     "euribor": 2.0,
+     "diferencial": 1.5
+    },
+    "esperado": 968.4774,
+    "esperado_detalle": {
+     "cuota_fija": 894.9611,
+     "cuota_variable": 968.4774,
+     "diferencia_mensual": 73.5163,
+     "diferencia_total": 35287.85,
+     "euribor_equilibrio": 1.5,
+     "tipo_variable": 3.5
+    },
+    "origen": "Cuotas halladas por simulación mes a mes (bisección sobre la cuota hasta que el saldo final es 0), no con la fórmula cerrada. Plazo largo (40 años, 480 cuotas)."
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-hipoteca-fija-vs-variable",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "hipoteca_fija_vs_variable",
+  "slug": "calculadora-hipoteca-fija-o-variable",
+  "titulo_provisional": "Calculadora de hipoteca fija o variable: compara la cuota",
+  "palabras_clave": [
+   "hipoteca fija o variable",
+   "calculadora hipoteca fija o variable",
+   "comparador hipoteca fija variable",
+   "hipoteca fija vs variable",
+   "que me conviene fija o variable",
+   "simulador hipoteca fija y variable",
+   "cuota hipoteca fija o variable",
+   "euribor mas diferencial o tipo fijo"
+  ],
+  "grupo": "hipoteca_fija_vs_variable",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

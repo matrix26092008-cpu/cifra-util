@@ -1,0 +1,57 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora de hipoteca fija o variable",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Estimación orientativa: el Euríbor futuro no se conoce.",
+  "aviso_texto": "La cuota variable se calcula suponiendo que el Euríbor que escribes se mantiene durante todo el plazo, y eso no es una previsión: el Euríbor cambia en cada revisión. Tampoco incluye comisiones, bonificaciones ni productos vinculados. La oferta oficial es la FEIN que te da tu banco; en ella figuran los escenarios de tipos y las condiciones reales.",
+  "nota_metodo": "Cuota fija = cuota con el tipo fijo; cuota variable = cuota con el tipo Euríbor + diferencial, ambas con el mismo capital y plazo y por el sistema de amortización francés (cuotas iguales y pagos mensuales), como en el Simulador de préstamo hipotecario del Banco de España. El Banco de España explica que en el tipo fijo la cuota permanece fija toda la vida del préstamo y que en el variable el tipo se revisa normalmente cada año o cada semestre según el índice. El Euríbor de equilibrio es el que hace iguales las dos cuotas: tipo fijo menos diferencial. Tu caso concreto puede variar.",
+  "formula_html": "Cuota = C · i / (1 − (1 + i)<sup>−n</sup>), con i = tipo / 100 / 12 y n = años · 12. Tipo variable = Euríbor + diferencial. Euríbor de equilibrio = tipo fijo − diferencial."
+ },
+ "t": {
+  "titulo": "Compara la cuota de una hipoteca fija y una variable",
+  "ejemplo": "Valores de ejemplo: cámbialos por los de las ofertas que comparas.",
+  "capital": "Capital que pides",
+  "anios": "Plazo",
+  "uni_anios": "años",
+  "tipo_fijo": "Tipo de interés de la oferta fija",
+  "ayuda_tipo_fijo": "El TIN de la hipoteca a tipo fijo que te ofrecen.",
+  "euribor": "Euríbor que supones",
+  "ayuda_euribor": "No es una previsión: es el valor con el que quieres probar. Se mantiene todo el plazo.",
+  "diferencial": "Diferencial de la oferta variable",
+  "ayuda_diferencial": "Los puntos que se suman al Euríbor en la oferta variable. Si hay bonificaciones, ponlo ya descontado.",
+  "res_dif": "La variable frente a la fija",
+  "por_mes": "/mes",
+  "nota_var_mas": "Con ese Euríbor, la cuota variable sería más alta que la fija",
+  "nota_var_menos": "Con ese Euríbor, la cuota variable sería más baja que la fija",
+  "nota_igual": "Con ese Euríbor, las dos cuotas serían iguales",
+  "res_fija": "Cuota a tipo fijo",
+  "res_variable": "Cuota a tipo variable",
+  "res_tipo_var": "Tipo variable (Euríbor + diferencial)",
+  "res_total_dif": "Diferencia en todo el plazo",
+  "res_equilibrio": "Euríbor con el que las dos cuotas serían iguales",
+  "graf_titulo": "Cuota fija y cuota variable con distintos Euríbor",
+  "barra_fija": "Tipo fijo",
+  "barra_var": "Variable ({s})",
+  "barra_tu_euribor": "tu Euríbor",
+  "punto": "punto",
+  "aria_graf": "Barras con la cuota mensual a tipo fijo y la cuota a tipo variable con tu Euríbor y con el Euríbor un punto menor, un punto mayor y dos puntos mayor",
+  "fuente_datos": "Cuota: sistema francés del Simulador de préstamo hipotecario del Banco de España. Fijo y variable: Portal del Cliente Bancario, «Hipoteca a tipo fijo o variable».",
+  "voz": "Cuota fija de {f} al mes frente a cuota variable de {v} al mes."
+ },
+ "err": {
+  "capital": "Escribe un capital mayor que 0.",
+  "anios": "El plazo debe estar entre 1 y 50 años.",
+  "tipo_fijo": "El tipo fijo debe estar entre 0 y 30 %.",
+  "euribor": "El Euríbor debe estar entre −2 y 15 %, y Euríbor + diferencial no puede ser negativo.",
+  "diferencial": "El diferencial debe estar entre −5 y 15 puntos."
+ },
+ "cfg": {
+  "campos": {
+   "capital": {"min": 1, "max": 100000000, "rmin": 10000, "rmax": 500000, "paso_rango": 1000, "valor": 150000},
+   "anios": {"min": 1, "max": 50, "rmin": 5, "rmax": 40, "paso_rango": 1, "valor": 25},
+   "tipo_fijo": {"min": 0, "max": 30, "rmin": 0, "rmax": 8, "paso_rango": 0.05, "valor": 3},
+   "euribor": {"min": -2, "max": 15, "rmin": -1, "rmax": 6, "paso_rango": 0.05, "valor": 2.5},
+   "diferencial": {"min": -5, "max": 15, "rmin": 0, "rmax": 3, "paso_rango": 0.05, "valor": 1}
+  }
+ }
+}
