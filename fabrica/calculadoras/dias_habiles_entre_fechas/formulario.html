@@ -1,0 +1,42 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <div class="cx-campo"><label for="c-fecha_inicio">{{T_fecha_inicio}}</label>
+          <div class="cx-entrada"><input id="c-fecha_inicio" type="date" min="2026-01-01" max="2027-12-31"></div></div>
+        <div class="cx-campo"><label for="c-fecha_fin">{{T_fecha_fin}}</label>
+          <div class="cx-entrada"><input id="c-fecha_fin" type="date" min="2026-01-01" max="2027-12-31"></div>
+          <p class="cx-ayuda">{{T_ayuda_rango}}</p></div>
+        <div class="cx-campo"><span class="cx-etq">{{T_extremos}}</span>
+          <div class="cx-seg"><label><input type="radio" name="extremos" value="11" checked><span>{{T_ext_ambos}}</span></label><label><input type="radio" name="extremos" value="10"><span>{{T_ext_inicio}}</span></label><label><input type="radio" name="extremos" value="01"><span>{{T_ext_fin}}</span></label><label><input type="radio" name="extremos" value="00"><span>{{T_ext_ninguno}}</span></label></div>
+          <p class="cx-ayuda">{{T_ayuda_extremos}}</p></div>
+        <div class="cx-campo"><label for="c-festivos_extra">{{T_extra}}</label>
+          <div class="cx-entrada"><textarea id="c-festivos_extra" rows="3" placeholder="2026-12-07, 2027-03-19" spellcheck="false" style="flex:1;width:100%;border:0;background:transparent;color:var(--cx-tinta);font:inherit;font-size:1rem;padding:.6rem 0;outline:0;resize:vertical"></textarea></div>
+          <p class="cx-ayuda">{{T_ayuda_extra}}</p></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res_habiles}}</p>
+        <div class="cx-cifra num" id="r-principal">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_naturales}}</span><b id="r-naturales">—</b></li>
+          <li><span>{{T_res_finde}}</span><b id="r-finde">—</b></li>
+          <li><span>{{T_res_festivos}}</span><b id="r-festivos">—</b></li>
+          <li><span>{{T_res_extras}}</span><b id="r-extras">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div class="cx-leyenda"><span><i style="background:var(--cx-acento)"></i>{{T_leg_habiles}}</span></div>
+          <div id="g-meses"></div>
+        </div>
+        <p class="cx-ayuda">{{T_fuente}}</p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

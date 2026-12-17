@@ -1,0 +1,208 @@
+{
+ "formula": {
+  "id": "nota_acceso_universidad",
+  "descripcion": "Nota de acceso (60 % Bachillerato + 40 % prueba) y nota de admisión a la universidad (acceso + materias ponderadas más favorables) con las ponderaciones que escribe el usuario.",
+  "fuente": "BOE, Real Decreto 534/2024, de 11 de junio, por el que se regulan los requisitos de acceso a las enseñanzas universitarias oficiales de Grado, las características básicas de la prueba de acceso y la normativa básica de los procedimientos de admisión (BOE-A-2024-11858), artículos 14, 15 y 22",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2024-11858",
+  "referencias": [
+   "BOE-A-2024-11858, texto consolidado (estado «Finalizado», actualización de 02/07/2026) abierto y leído el 17/12/2026 en https://www.boe.es/diario_boe/xml.php?id=BOE-A-2024-11858: art. 14.2 «igual o superior a cuatro puntos»; art. 15.1 «media ponderada del 60 por ciento de la nota media de Bachillerato, calculada sin tomar en cuenta la calificación de la materia de Religión, y del 40 por ciento de la calificación de la prueba de acceso» con «tres cifras decimales, redondeada a la milésima más próxima y, en caso de equidistancia, a la superior»; art. 15.2 acceso «igual o superior a 5 puntos»; art. 22.3 «sumando a la calificación de acceso [...] las calificaciones ponderadas de las materias que cada universidad determine [...] las que resulten más favorables»; art. 22.4 las universidades públicas dan a conocer los parámetros de ponderación"
+  ],
+  "tipo_fuente": "oficial",
+  "formula": "acceso = 0,6 · nota media de Bachillerato + 0,4 · nota de la prueba (3 decimales, empate hacia arriba); admisión = acceso + suma de las k mayores (nota de la materia · ponderación), 3 decimales, empate hacia arriba; la prueba cuenta si es ≥ 4 y se cumplen los requisitos con acceso ≥ 5",
+  "verificado_el": "2026-12-17",
+  "modulo": "nota_acceso_universidad",
+  "avisos_obligatorios": [
+   "Cálculo orientativo"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "nota_bachillerato": 8.5,
+     "nota_prueba": 7,
+     "materias_a_sumar": 2,
+     "nota_1": 9,
+     "pond_1": 0.2,
+     "nota_2": 8,
+     "pond_2": 0.1,
+     "nota_3": 7,
+     "pond_3": 0.2
+    },
+    "esperado": 11.1,
+    "esperado_detalle": {
+     "nota_acceso": 7.9,
+     "suma_ponderadas": 3.2,
+     "requisitos": 1,
+     "materias_usadas": 2
+    },
+    "origen": "Art. 15.1: 0,6·8,5 + 0,4·7 = 5,1 + 2,8 = 7,9. Productos de las materias: 9·0,2 = 1,8; 8·0,1 = 0,8; 7·0,2 = 1,4; art. 22.3, las 2 más favorables: 1,8 + 1,4 = 3,2; 7,9 + 3,2 = 11,1"
+   },
+   {
+    "entrada": {
+     "nota_bachillerato": 7.001,
+     "nota_prueba": 5.003,
+     "materias_a_sumar": 1,
+     "nota_1": 8.125,
+     "pond_1": 0.1
+    },
+    "esperado": 7.015,
+    "esperado_detalle": {
+     "nota_acceso": 6.202,
+     "suma_ponderadas": 0.813
+    },
+    "origen": "Redondeos del art. 15.1 y 22.3: 0,6·7,001 = 4,2006 y 0,4·5,003 = 2,0012, suma 6,2018 → 6,202; 8,125·0,1 = 0,8125; 6,202 + 0,8125 = 7,0145, que es un empate en la milésima y se redondea hacia arriba: 7,015"
+   },
+   {
+    "entrada": {
+     "nota_bachillerato": 6,
+     "nota_prueba": 3.5,
+     "materias_a_sumar": 2
+    },
+    "esperado": 5.0,
+    "esperado_detalle": {
+     "nota_acceso": 5.0,
+     "prueba_valida": 0,
+     "requisitos": 0,
+     "materias_usadas": 0
+    },
+    "origen": "Art. 14.2: la prueba debe ser ≥ 4; con 3,5 no se tiene en cuenta (prueba_valida 0, requisitos 0). Aritmética: 0,6·6 + 0,4·3,5 = 3,6 + 1,4 = 5,0; sin materias, admisión = 5,0"
+   },
+   {
+    "entrada": {
+     "nota_bachillerato": 5,
+     "nota_prueba": 4,
+     "materias_a_sumar": 2
+    },
+    "esperado": 4.6,
+    "esperado_detalle": {
+     "nota_acceso": 4.6,
+     "prueba_valida": 1,
+     "requisitos": 0
+    },
+    "origen": "Caso límite del art. 14.2 (prueba exactamente 4, vale) y del art. 15.2 (acceso < 5): 0,6·5 + 0,4·4 = 3 + 1,6 = 4,6, no llega a 5"
+   },
+   {
+    "entrada": {
+     "nota_bachillerato": 5,
+     "nota_prueba": 5,
+     "materias_a_sumar": 2
+    },
+    "esperado": 5.0,
+    "esperado_detalle": {
+     "nota_acceso": 5.0,
+     "prueba_valida": 1,
+     "requisitos": 1
+    },
+    "origen": "Caso límite del art. 15.2: 0,6·5 + 0,4·5 = 5,0, igual a 5, se cumplen los requisitos"
+   },
+   {
+    "entrada": {
+     "nota_bachillerato": 10,
+     "nota_prueba": 10,
+     "materias_a_sumar": 2,
+     "nota_1": 10,
+     "pond_1": 0.2,
+     "nota_2": 10,
+     "pond_2": 0.2
+    },
+    "esperado": 14.0,
+    "esperado_detalle": {
+     "nota_acceso": 10.0,
+     "suma_ponderadas": 4.0,
+     "requisitos": 1
+    },
+    "origen": "Caso límite superior: 0,6·10 + 0,4·10 = 10; materias 10·0,2 = 2 cada una, 2 + 2 = 4; 10 + 4 = 14"
+   },
+   {
+    "entrada": {
+     "nota_bachillerato": 0,
+     "nota_prueba": 0,
+     "materias_a_sumar": 2
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "nota_acceso": 0.0,
+     "prueba_valida": 0,
+     "requisitos": 0
+    },
+    "origen": "Caso límite inferior: 0,6·0 + 0,4·0 = 0 y sin materias, admisión 0"
+   },
+   {
+    "entrada": {
+     "nota_bachillerato": 7,
+     "nota_prueba": 6,
+     "materias_a_sumar": 3,
+     "nota_1": 8,
+     "pond_1": 0.2,
+     "nota_2": 6,
+     "pond_2": 0.1
+    },
+    "esperado": 8.8,
+    "esperado_detalle": {
+     "nota_acceso": 6.6,
+     "suma_ponderadas": 2.2,
+     "materias_usadas": 2
+    },
+    "origen": "Si la universidad suma 3 pero solo hay 2 materias, se suman las 2: 0,6·7 + 0,4·6 = 4,2 + 2,4 = 6,6; 8·0,2 = 1,6; 6·0,1 = 0,6; 6,6 + 2,2 = 8,8"
+   },
+   {
+    "entrada": {
+     "nota_bachillerato": 6.5,
+     "nota_prueba": 4,
+     "materias_a_sumar": 1,
+     "nota_1": 7,
+     "pond_1": 0
+    },
+    "esperado": 5.5,
+    "esperado_detalle": {
+     "nota_acceso": 5.5,
+     "suma_ponderadas": 0.0,
+     "requisitos": 1
+    },
+    "origen": "Ponderación 0 (la materia no pondera): 0,6·6,5 + 0,4·4 = 3,9 + 1,6 = 5,5; la materia suma 0"
+   },
+   {
+    "entrada": {
+     "nota_bachillerato": 9.37,
+     "nota_prueba": 8.915,
+     "materias_a_sumar": 2,
+     "nota_1": 8.5,
+     "pond_1": 0.2,
+     "nota_2": 9.5,
+     "pond_2": 0.1,
+     "nota_3": 6.8,
+     "pond_3": 0.2
+    },
+    "esperado": 12.248,
+    "esperado_detalle": {
+     "nota_acceso": 9.188,
+     "suma_ponderadas": 3.06
+    },
+    "origen": "0,6·9,37 = 5,622 y 0,4·8,915 = 3,566, suma 9,188 (exacta); productos 8,5·0,2 = 1,7; 9,5·0,1 = 0,95; 6,8·0,2 = 1,36; las 2 mejores: 1,7 + 1,36 = 3,06; 9,188 + 3,06 = 12,248"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-nota-acceso-universidad",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "nota_acceso_universidad",
+  "slug": "calculadora-nota-acceso-admision-universidad",
+  "titulo_provisional": "Calculadora de nota de acceso y de admisión a la universidad (PAU/EBAU)",
+  "palabras_clave": [
+   "calculadora nota pau",
+   "calculadora nota de acceso a la universidad",
+   "calcular nota de admision universidad",
+   "calculadora nota ebau",
+   "calculadora nota selectividad",
+   "como se calcula la nota de admision",
+   "nota de acceso 60 40 bachillerato",
+   "calcular nota pau con ponderaciones",
+   "calculadora pau 2026",
+   "nota media bachillerato y pau"
+  ],
+  "grupo": "nota_acceso_universidad",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

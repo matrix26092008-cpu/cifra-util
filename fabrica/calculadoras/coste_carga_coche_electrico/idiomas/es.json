@@ -1,0 +1,74 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora del coste de carga de un coche eléctrico",
+  "app_categoria": "UtilitiesApplication",
+  "aviso_titulo": "Referencia orientativa, no es tu factura.",
+  "aviso_texto": "El consumo real de un coche eléctrico cambia con la velocidad, la temperatura, el trazado, la carga y el estilo de conducción, y el precio del kWh depende de tu tarifa o del punto de carga público. El consumo, el precio y las pérdidas de carga los escribes tú, con tus datos: aquí no hay consumos de referencia. Tu factura incluye además el término de potencia, impuestos y otros conceptos que esta calculadora no suma.",
+  "nota_metodo": "Los kWh que salen de la red son los kilómetros entre 100, por el consumo en kWh/100 km, más las pérdidas de carga que indiques (0 si no las conoces). El coste es esos kWh por el precio del kWh, tal como explica el IDAE en su Guía Práctica de la Energía: en el recibo eléctrico se factura por kilovatios hora (kWh). Tu caso concreto puede variar.",
+  "formula_html": "kWh de la red = km / 100 × consumo (kWh/100 km) × (1 + pérdidas / 100). Coste = kWh de la red × precio del kWh."
+ },
+ "t": {
+  "titulo": "Calcula lo que cuesta cargar tu coche eléctrico",
+  "ejemplo": "Valores de ejemplo: cámbialos por los tuyos, sobre todo el consumo y el precio del kWh.",
+  "km": "Kilómetros que quieres recorrer",
+  "consumo": "Consumo del coche",
+  "ayuda_consumo": "En kWh cada 100 km: lo da la ficha del fabricante o el ordenador de a bordo. Aquí es un valor de ejemplo.",
+  "precio": "Precio del kWh",
+  "ayuda_precio": "Mira el precio de tu tarifa o del punto de carga. Aquí es un valor de ejemplo.",
+  "perdidas": "Pérdidas de carga (opcional)",
+  "ayuda_perdidas": "Energía extra que sale de la red y no llega a la batería. Déjalo en 0 si no lo conoces.",
+  "res_coste": "Coste de la carga",
+  "nota_cifra": "Para {k} km, sin impuestos ni término de potencia",
+  "res_kwh": "Energía que sale de la red",
+  "res_100": "Cada 100 km",
+  "res_km": "Cada kilómetro",
+  "graf_titulo": "Coste según los kilómetros, con este consumo y precio",
+  "tabla_resumen": "Ver la tabla por distancias",
+  "th_dist": "Distancia",
+  "th_coste": "Coste",
+  "aria_graf": "Coste de la carga para 100, 500, 1.000 y 10.000 km con el consumo y el precio indicados",
+  "voz": "Hacen falta {k} kWh de la red, con un coste de {c}."
+ },
+ "err": {
+  "km": "Los kilómetros deben estar entre 0 y 1.000.000.",
+  "consumo_kwh_100km": "El consumo debe ser mayor que 0 y no superar 100 kWh/100 km.",
+  "precio_kwh": "El precio del kWh debe estar entre 0 y 10.",
+  "perdidas_pct": "Las pérdidas deben estar entre 0 y 100 %."
+ },
+ "cfg": {
+  "campos": {
+   "km": {
+    "min": 0,
+    "max": 1000000,
+    "rmin": 0,
+    "rmax": 30000,
+    "paso_rango": 100,
+    "valor": 1000
+   },
+   "consumo_kwh_100km": {
+    "min": 0.1,
+    "max": 100,
+    "rmin": 8,
+    "rmax": 30,
+    "paso_rango": 0.5,
+    "valor": 16
+   },
+   "precio_kwh": {
+    "min": 0,
+    "max": 10,
+    "rmin": 0,
+    "rmax": 0.6,
+    "paso_rango": 0.01,
+    "valor": 0.2
+   },
+   "perdidas_pct": {
+    "min": 0,
+    "max": 100,
+    "rmin": 0,
+    "rmax": 30,
+    "paso_rango": 1,
+    "valor": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "formula": {
+  "id": "coste_carga_coche_electrico",
+  "descripcion": "Coste de cargar un coche eléctrico para unos kilómetros: kWh de la red (km/100 × consumo, con pérdidas de carga opcionales) por el precio del kWh que escribe el usuario.",
+  "fuente": "IDAE (Instituto para la Diversificación y Ahorro de la Energía, organismo oficial), Guía Práctica de la Energía. Consumo eficiente y responsable (el recibo eléctrico factura por kWh; coste = kWh × €/kWh)",
+  "url_fuente": "https://www.idae.es/sites/default/files/documentos/publicaciones_idae/documentos_11046_Guia_Practica_Energia_3_Ed.rev_y_actualizada_A2011_01c2c901.pdf",
+  "referencias": [
+   "IDAE. Guía Práctica de la Energía. Consumo eficiente y responsable (3.ª edición revisada y actualizada, 2011). PDF abierto y leído el 17/12/2026: «En el recibo eléctrico nos facturan por kilovatios hora (kWh). Suponiendo que el kWh cuesta 0,14 euros: 182.500 Wh x 0,14 euros/kWh = 25,6 euros». La guía no da consumos de vehículos eléctricos en kWh/100 km (solo dice que el vehículo eléctrico es del orden del 50 % más eficiente que el convencional), y el web de coches del IDAE no se pudo abrir desde el entorno de la fábrica: por eso la calculadora no lleva consumos de referencia y el consumo lo escribe el usuario"
+  ],
+  "tipo_fuente": "oficial",
+  "formula": "kWh de la red = km / 100 × consumo (kWh/100 km) × (1 + pérdidas / 100); coste = kWh de la red × precio del kWh",
+  "verificado_el": "2026-12-17",
+  "modulo": "coste_carga_coche_electrico",
+  "avisos_obligatorios": [
+   "Referencia orientativa"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "km": 100,
+     "consumo_kwh_100km": 15,
+     "precio_kwh": 0.2,
+     "perdidas_pct": 0
+    },
+    "esperado": 3.0,
+    "esperado_detalle": {
+     "kwh": 15.0,
+     "coste_100km": 3.0,
+     "coste_km": 0.03,
+     "kwh_bateria": 15.0
+    },
+    "origen": "A mano: 100 km = 1 × 15 kWh = 15 kWh; 15 kWh × 0,20 €/kWh = 3,00 €; por km 0,03 €"
+   },
+   {
+    "entrada": {
+     "km": 12000,
+     "consumo_kwh_100km": 16.5,
+     "precio_kwh": 0.15,
+     "perdidas_pct": 10
+    },
+    "esperado": 326.7,
+    "esperado_detalle": {
+     "kwh": 2178.0,
+     "kwh_100km": 18.15,
+     "coste_100km": 2.7225,
+     "kwh_bateria": 1980.0
+    },
+    "origen": "A mano: 12.000 km = 120 × 16,5 = 1.980 kWh en batería; con un 10 % de pérdidas 1.980 × 1,10 = 2.178 kWh de la red; × 0,15 = 326,70 €"
+   },
+   {
+    "entrada": {
+     "km": 250,
+     "consumo_kwh_100km": 20,
+     "precio_kwh": 0.35,
+     "perdidas_pct": 0
+    },
+    "esperado": 17.5,
+    "esperado_detalle": {
+     "kwh": 50.0,
+     "coste_100km": 7.0,
+     "coste_km": 0.07
+    },
+    "origen": "A mano: 250 km = 2,5 × 20 = 50 kWh; 50 × 0,35 = 17,50 € (el IDAE multiplica kWh por €/kWh igual: 182.500 Wh × 0,14 €/kWh)"
+   },
+   {
+    "entrada": {
+     "km": 100,
+     "consumo_kwh_100km": 20,
+     "precio_kwh": 0.1,
+     "perdidas_pct": 25
+    },
+    "esperado": 2.5,
+    "esperado_detalle": {
+     "kwh": 25.0,
+     "kwh_100km": 25.0,
+     "coste_100km": 2.5
+    },
+    "origen": "A mano: 20 kWh con un 25 % de pérdidas = 25 kWh de la red; × 0,10 = 2,50 €"
+   },
+   {
+    "entrada": {
+     "km": 0,
+     "consumo_kwh_100km": 15,
+     "precio_kwh": 0.2,
+     "perdidas_pct": 0
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "kwh": 0.0,
+     "coste_100km": 3.0
+    },
+    "origen": "Caso límite: 0 km, ni energía ni coste; el coste cada 100 km sigue siendo 15 × 0,20 = 3,00 €"
+   },
+   {
+    "entrada": {
+     "km": 100,
+     "consumo_kwh_100km": 20,
+     "precio_kwh": 0,
+     "perdidas_pct": 0
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "kwh": 20.0,
+     "coste_100km": 0.0
+    },
+    "origen": "Caso límite: precio 0 (carga gratuita): 20 kWh pero coste 0"
+   },
+   {
+    "entrada": {
+     "km": 1000000,
+     "consumo_kwh_100km": 30,
+     "precio_kwh": 0.5,
+     "perdidas_pct": 0
+    },
+    "esperado": 150000.0,
+    "esperado_detalle": {
+     "kwh": 300000.0
+    },
+    "origen": "Caso límite superior: 1.000.000 km = 10.000 × 30 = 300.000 kWh; × 0,50 = 150.000 €"
+   },
+   {
+    "entrada": {
+     "km": 500,
+     "consumo_kwh_100km": 12.5,
+     "precio_kwh": 0.2,
+     "perdidas_pct": ""
+    },
+    "esperado": 12.5,
+    "esperado_detalle": {
+     "kwh": 62.5,
+     "coste_100km": 2.5
+    },
+    "origen": "Pérdidas vacías = 0: 500 km = 5 × 12,5 = 62,5 kWh; × 0,20 = 12,50 €"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-coste-carga-coche-electrico",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "coste_carga_coche_electrico",
+  "slug": "calculadora-coste-carga-coche-electrico",
+  "titulo_provisional": "Calculadora del coste de carga de un coche eléctrico",
+  "palabras_clave": [
+   "calculadora coste carga coche electrico",
+   "cuanto cuesta cargar un coche electrico",
+   "calcular coste de recarga coche electrico",
+   "coste por km coche electrico",
+   "cuanto cuesta cargar un coche electrico en casa",
+   "calculadora consumo coche electrico kwh",
+   "coste de recargar coche electrico",
+   "precio carga coche electrico por kwh",
+   "cuanto gasta un coche electrico"
+  ],
+  "grupo": "coche_electrico",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

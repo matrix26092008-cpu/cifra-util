@@ -16,8 +16,8 @@ Claude), la siguiente tanda es de ese grupo: variantes por país/idioma, por com
 ## Siguientes
 - [ ] Variantes en en-us, de, fr e it de las de la primera tanda que salgan en verde (con la fuente oficial de cada país)
 - [x] euribor_revision_hipoteca (Euríbor oficial del Banco de España, serie descargada con scripts/descargar_euribor_bde.py): hecha en la tanda 3 (fabrica/nuevas/euribor_revision_hipoteca.json; usa_datos euribor_bde)
-- [ ] hipoteca_variable_vs_fija (BdE)
-- [ ] cuota_alquiler_vs_compra (con datos oficiales de valor tasado)
+- [x] hipoteca_variable_vs_fija (BdE, Portal del Cliente Bancario «Hipoteca a tipo fijo o variable» y simulador hipotecario): hecha como hipoteca_fija_vs_variable (fabrica/nuevas/hipoteca_fija_vs_variable.json; compara cuota fija con Euríbor+diferencial y da el Euríbor de equilibrio; reutiliza la cuota francesa de hipoteca_cuota_francesa)
+- [ ] cuota_alquiler_vs_compra (con datos oficiales de valor tasado) [descartada alquiler_vs_compra (17/12/2026): ninguna fuente oficial abierta define esa comparación (el Portal del Cliente Bancario y el Documento Ocasional 2432 del Banco de España no la tratan: solo dan la cuota y el esfuerzo del alquiler); la cuota ya la da hipoteca_cuota_francesa y sumar gastos que escribe el usuario no aporta una fórmula verificable]
 - [x] vacaciones_proporcionales (Estatuto de los Trabajadores, art. 38, BOE): hecha en la tanda 2 (fabrica/nuevas/vacaciones_proporcionales.json)
 - [x] dias_entre_fechas y plazos en días naturales (Código Civil art. 5, BOE): hecha en la tanda 3 (fabrica/nuevas/dias_entre_fechas.json)
 - [x] porcentaje_variacion / regla de tres (INE, Manual básico de estadística, cap. 6): hecha en la tanda 3 (fabrica/nuevas/porcentaje_variacion.json)
@@ -28,7 +28,7 @@ Claude), la siguiente tanda es de ese grupo: variantes por país/idioma, por com
 - [x] tarjeta_revolving (simulador del Portal del Cliente Bancario del BdE): hecha en la tanda 2 (fabrica/nuevas/tarjeta_revolving.json)
 - [ ] coste real de un préstamo con comisiones (TAE, BdE)
 - [ ] crecimiento de un fondo indexado con inflación (CNMV)
-- [ ] rentabilidad_bruta_alquiler (solo bruta: alquiler anual / precio, definición del Banco de España, Documentos Ocasionales 2432)
+- [x] rentabilidad_bruta_alquiler: hecha (fabrica/nuevas/rentabilidad_bruta_alquiler.json) (solo bruta: alquiler anual / precio, definición del Banco de España, Documentos Ocasionales 2432)
 - [ ] cuánto cuesta un hijo (solo con estudio oficial verificable)
 
 ## Ampliación (16/12/2026: «cada día exponencialmente más, de todos los tipos que se te ocurran»)
@@ -49,7 +49,7 @@ Cada una solo si hay fuente oficial o DOI verificable; si no, `[descartada: moti
 ### Coche y viajes
 - [x] consumo_l_100km y km/l ↔ mpg (NIST SP 811 B.8 y HB 44; fueleconomy.gov no respondía): hecha como consumo_combustible_conversion (fabrica/nuevas/consumo_combustible_conversion.json; necesita el dominio www.nist.gov)
 - [ ] coste_kilometro_coche (combustible + mantenimiento declarados por el usuario)
-- [ ] coche_electrico_coste_carga (IDAE)
+- [x] coche_electrico_coste_carga como coste_carga_coche_electrico (IDAE, Guía Práctica de la Energía: coste = kWh × €/kWh; sin consumos de referencia porque el IDAE no los publica en lo que se pudo abrir; coches.idae.es no accesible): hecha (fabrica/nuevas/coste_carga_coche_electrico.json)
 - [ ] distancia_frenado (DGT) [descartada: la DGT no publica ninguna fórmula ni tabla de distancia de frenado; solo da ejemplos sueltos y que no cuadran entre sí (revista DGT 2013: detención de 98 m a 120 km/h en seco; revista DGT 2020: 33 m de reacción + casi 81 m de frenado = 114 m), con tiempo de reacción de 0,75 s en la guía «La velocidad» y de 1 s en los reportajes; para frenar haría falta inventar un coeficiente de rozamiento]
 - [x] emisiones_co2_trayecto (MITECO, Factores de emisión 2007-2025 V6, kg CO2e/km del año 2025 por tipo de vehículo; fichero oficial .xlsx abierto y leído celda a celda): hecha (fabrica/nuevas/emisiones_co2_trayecto.json; necesita el dominio www.miteco.gob.es)
 - [ ] cambio_horario_jet_lag / diferencia horaria (IANA tz)
@@ -63,11 +63,11 @@ Cada una solo si hay fuente oficial o DOI verificable; si no, `[descartada: moti
 - [ ] peso_discos_barra [descartada: la fuente de pesos de barra y discos (IWF, iwf.sport) devuelve 403 y no se pudo abrir ni comprobar] · 1rm variantes de fórmula (Epley, Brzycki con DOI)
 ### Trabajo y estudios
 - [x] nota_media_ponderada · nota_necesaria_examen (RD 1125/2003 art. 5.3, BOE): hecha (fabrica/nuevas/nota_media_ponderada.json)
-- [ ] nota_selectividad_pau (fórmula oficial del Ministerio/BOE)
+- [x] nota_selectividad_pau como nota_acceso_universidad (RD 534/2024, BOE-A-2024-11858, arts. 14, 15 y 22, texto consolidado abierto; ponderaciones las escribe el usuario): hecha (fabrica/nuevas/nota_acceso_universidad.json)
 - [x] horas_trabajadas y horas extra (aritmética; ET arts. 34 y 35, BOE-A-2015-11430, texto consolidado abierto): hechas como dos calculadoras (fabrica/nuevas/horas_trabajadas.json y horas_extra.json)
 - [x] salario_hora_anual (ET arts. 34 y 31, BOE, abiertos y comprobados): hecha (fabrica/nuevas/salario_hora_anual.json)
 - [ ] preaviso_y_finiquito_dias (solo días, ET BOE; sin impuestos)
-- [ ] dias_habiles (calendario laboral oficial BOE)
+- [x] dias_habiles como dias_habiles_entre_fechas (BOE-A-2025-21667 y BOE-A-2026-21254, anexos abiertos; solo festivos comunes a las 19 columnas, 2026 y 2027; festivos propios del usuario): hecha (fabrica/nuevas/dias_habiles_entre_fechas.json)
 ### Matemáticas y conversiones
 - [x] conversor_unidades (SI, BIPM + NIST) · temperatura · longitud · peso · volumen: hecha (fabrica/nuevas/conversor_unidades.json; necesita los dominios www.bipm.org y www.nist.gov); cocina pendiente
 - [ ] porcentaje_de_un_numero [descartada: duplicado de porcentaje_variacion, cuyo modo «parte» (total · p/100, «cuánto es el 20 % de una cantidad») y «aplicar» (aumento/descuento porcentual) ya lo cubren, con la misma fuente INE] · aumento_porcentual [descartada: ya está en porcentaje_variacion, modo «aplicar»] · media_mediana_moda (INE)
