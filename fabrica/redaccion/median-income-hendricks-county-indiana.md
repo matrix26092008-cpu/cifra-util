@@ -29,4 +29,4 @@ These are estimates from a household survey. They describe a median, not a typic
 
 ### Precision
 
-The interval is $5,582 wide in total only if you add the two sides, a figure you should not need; the point is simply that the county estimate is noisier than the state's $352 margin or the nation's $166. Even so, the distance to Indiana and to the U.S. is many times larger than the county's own uncertainty.
+The county estimate is noisier than the state's $352 margin or the nation's $166. Even so, the distance to Indiana and to the U.S. is many times larger than the county's own uncertainty.
