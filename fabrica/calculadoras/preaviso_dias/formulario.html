@@ -1,0 +1,45 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <fieldset class="cx-modo"><legend>{{T_supuesto}}</legend>
+          <div class="cx-seg"><label><input type="radio" name="supuesto" value="objetivo" checked><span>{{T_sup_objetivo}}</span></label><label><input type="radio" name="supuesto" value="temporal"><span>{{T_sup_temporal}}</span></label><label><input type="radio" name="supuesto" value="dimision"><span>{{T_sup_dimision}}</span></label></div>
+        </fieldset>
+        <div class="cx-campo cx-oculto" id="b-mas"><span class="cx-etq">{{T_mas_ano}}</span>
+          <div class="cx-seg"><label><input type="radio" name="mas_de_un_ano" value="1" checked><span>{{T_si}}</span></label><label><input type="radio" name="mas_de_un_ano" value="0"><span>{{T_no}}</span></label></div>
+          <p class="cx-ayuda">{{T_ayuda_mas}}</p></div>
+        <div class="cx-campo cx-oculto" id="b-conv"><label for="c-dias_convenio">{{T_dias_convenio}}</label>
+          <div class="cx-entrada"><input id="c-dias_convenio" type="number" inputmode="numeric"><span class="cx-uni">{{T_uni_dias}}</span></div>
+          <input class="cx-rango" id="s-dias_convenio" type="range" aria-label="{{T_dias_convenio}}">
+          <p class="cx-ayuda">{{T_ayuda_conv}}</p></div>
+        <fieldset class="cx-modo"><legend>{{T_sentido}}</legend>
+          <div class="cx-seg"><label><input type="radio" name="sentido" value="efectos" checked><span>{{T_sen_efectos}}</span></label><label><input type="radio" name="sentido" value="comunicacion"><span>{{T_sen_com}}</span></label></div>
+        </fieldset>
+        <div class="cx-campo"><label for="c-fecha" id="l-fecha">{{T_fecha_efectos}}</label>
+          <div class="cx-entrada"><input id="c-fecha" type="date" min="1900-01-01" max="2100-12-31"></div></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res_dias}}</p>
+        <div class="cx-cifra num" id="r-dias">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_comunicacion}}</span><b id="r-com">—</b></li>
+          <li><span>{{T_res_efectos}}</span><b id="r-efe">—</b></li>
+          <li id="f-licencia"><span>{{T_res_licencia}}</span><b id="r-lic">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div class="cx-leyenda"><span><i style="background:var(--cx-acento)"></i>{{T_leg_preaviso}}</span></div>
+          <div id="g-linea"></div>
+        </div>
+        <p class="cx-ayuda">{{T_boe}}</p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

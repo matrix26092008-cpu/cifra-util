@@ -1,0 +1,154 @@
+{
+ "formula": {
+  "id": "agua_diaria__de",
+  "descripcion": "Angemessene Gesamtwasserzufuhr nach Alter und Geschlecht sowie in der Stillzeit, nach den Referenzwerten der EFSA.",
+  "fuente": "EFSA (2017), Dietary Reference Values for nutrients: Summary report, tabla 2 (ingestas adecuadas de agua total); basado en EFSA Journal 2010;8(3):1459",
+  "url_fuente": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf",
+  "tipo_fuente": "oficial",
+  "formula": "Gesamtwasser (mL/Tag): 1 Jahr 1100-1200; 2-3 Jahre 1300; 4-8 Jahre 1600; 9-13 Jahre 2100 (Jungen) und 1900 (Mädchen); ab 14 Jahren 2500 (Männer) und 2000 (Frauen); Stillzeit +700",
+  "verificado_el": "2026-12-19",
+  "modulo": "agua_diaria",
+  "avisos_obligatorios": [
+   "Allgemeine Orientierung. Ersetzt keine Fachperson im Gesundheitswesen."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "edad": 30,
+     "sexo": "hombre"
+    },
+    "esperado": 2500.0,
+    "esperado_detalle": {
+     "ml_min": 2500.0,
+     "ml_max": 2500.0
+    },
+    "origen": "Cifra de la opinión de la EFSA (2017, tabla 2): AI de agua total 2,5 L/día para varones adultos"
+   },
+   {
+    "entrada": {
+     "edad": 30,
+     "sexo": "mujer"
+    },
+    "esperado": 2000.0,
+    "esperado_detalle": {
+     "ml_min": 2000.0,
+     "ml_max": 2000.0
+    },
+    "origen": "Cifra de la opinión de la EFSA (2017, tabla 2): AI de agua total 2,0 L/día para mujeres adultas"
+   },
+   {
+    "entrada": {
+     "edad": 30,
+     "sexo": "mujer",
+     "situacion": "lactancia"
+    },
+    "esperado": 2700.0,
+    "esperado_detalle": {
+     "ml_min": 2700.0,
+     "ml_max": 2700.0
+    },
+    "origen": "EFSA (2017, tabla 2): lactancia, unos 700 mL/día por encima de la AI de mujeres no lactantes: 2000 + 700 = 2700"
+   },
+   {
+    "entrada": {
+     "edad": 1,
+     "sexo": "hombre"
+    },
+    "esperado": 1100.0,
+    "esperado_detalle": {
+     "ml_min": 1100.0,
+     "ml_max": 1200.0
+    },
+    "origen": "Caso límite, EFSA (2017, tabla 2): segundo año de vida, 1100-1200 mL/día (se muestra el intervalo)"
+   },
+   {
+    "entrada": {
+     "edad": 3,
+     "sexo": "mujer"
+    },
+    "esperado": 1300.0,
+    "esperado_detalle": {
+     "ml_min": 1300.0,
+     "ml_max": 1300.0
+    },
+    "origen": "EFSA (2017, tabla 2): 1300 mL/día para niños y niñas de 2-3 años"
+   },
+   {
+    "entrada": {
+     "edad": 8,
+     "sexo": "hombre"
+    },
+    "esperado": 1600.0,
+    "esperado_detalle": {
+     "ml_min": 1600.0,
+     "ml_max": 1600.0
+    },
+    "origen": "Caso límite, EFSA (2017, tabla 2): 1600 mL/día para niños y niñas de 4-8 años"
+   },
+   {
+    "entrada": {
+     "edad": 13,
+     "sexo": "hombre"
+    },
+    "esperado": 2100.0,
+    "esperado_detalle": {
+     "ml_min": 2100.0,
+     "ml_max": 2100.0
+    },
+    "origen": "Caso límite, EFSA (2017, tabla 2): 2100 mL/día para niños de 9-13 años"
+   },
+   {
+    "entrada": {
+     "edad": 9,
+     "sexo": "mujer"
+    },
+    "esperado": 1900.0,
+    "esperado_detalle": {
+     "ml_min": 1900.0,
+     "ml_max": 1900.0
+    },
+    "origen": "Caso límite, EFSA (2017, tabla 2): 1900 mL/día para niñas de 9-13 años"
+   },
+   {
+    "entrada": {
+     "edad": 14,
+     "sexo": "hombre"
+    },
+    "esperado": 2500.0,
+    "esperado_detalle": {
+     "ml_min": 2500.0,
+     "ml_max": 2500.0
+    },
+    "origen": "Caso límite, EFSA (2017, tabla 2): desde los 14 años se consideran adultos para la AI de agua"
+   }
+  ],
+  "calculadora": "agua_diaria",
+  "idioma": "de",
+  "pais": "DE",
+  "referencias": [
+   "EFSA (2017). Dietary Reference Values for nutrients: Summary report. EFSA supporting publication 2017:e15121. https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf (PDF abierto el 19/12/2026; la tabla 2 da, para agua total: 1 año 1,1-1,2 L/d; 2-3 años 1,3; 4-8 años 1,6; 9-13 años 2,1 (M) y 1,9 (F); 14-17 años y adultos 2,5 (M) y 2,0 (F); lactancia 2,7 L/d en total, y el texto: unos 700 mL/d más que las no lactantes). Opinión original: EFSA NDA Panel (2010), EFSA Journal 8(3):1459, https://doi.org/10.2903/j.efsa.2010.1459"
+  ]
+ },
+ "tema": {
+  "id": "calc-agua-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "agua_diaria__de",
+  "slug": "wasserbedarf-rechner-wie-viel-wasser-pro-tag",
+  "titulo_provisional": "Wasserbedarf-Rechner: Wie viel Wasser pro Tag laut EFSA",
+  "palabras_clave": [
+   "wasserbedarf rechner",
+   "wie viel wasser pro tag trinken",
+   "wie viel liter wasser am tag",
+   "wasserbedarf berechnen",
+   "trinkmenge pro tag rechner",
+   "wie viel muss ich trinken",
+   "wasserbedarf erwachsene",
+   "trinkmenge kinder"
+  ],
+  "idioma": "de",
+  "pais": "DE",
+  "grupo": "salud"
+ },
+ "dominios_nuevos": []
+}

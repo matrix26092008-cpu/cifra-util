@@ -55,7 +55,7 @@ Cada una solo si hay fuente oficial o DOI verificable; si no, `[descartada: moti
 - [ ] cambio_horario_jet_lag / diferencia horaria (IANA tz)
 ### Salud y deporte
 - [ ] peso_ideal (fórmulas publicadas con DOI) · grasa_corporal_navy [descartada: no se pudo abrir la fuente primaria (informes NHRC 84-11/84-29 de Hodgdon y Beckett, sin DOI; DTIC devuelve 403) y los coeficientes solo constan en webs secundarias]  · cintura_altura (NICE)
-- [ ] semanas_embarazo y fecha probable de parto (regla de Naegele, SEGO/ACOG) — solo informativa
+- [ ] semanas_embarazo y fecha probable de parto (regla de Naegele, SEGO/ACOG) — solo informativa [descartada (19/12/2026): ninguna fuente oficial o con DOI abierta enuncia la regla; la GPC de embarazo del Ministerio de Sanidad (PDF abierto) no la recoge, los resúmenes de Baskett y Nagele (BJOG 2000, DOI 10.1111/j.1471-0528.2000.tb11661.x) y de ACOG CO 700 (DOI 10.1097/AOG.0000000000002046) no dan la fórmula y sus textos completos están bloqueados; solo se comprobó en OMS (iris.who.int, «Neonatal and perinatal mortality», 2006) que la gestación se cuenta desde el primer día de la última regla y que 280-286 días son 40 semanas, lo que no basta para la regla de Naegele]
 - [ ] pasos_a_km · calorias_caminar (Compendium 2024) [descartada: calorías al caminar ya las cubre calorias_actividad (códigos de caminar); el Compendium no trae longitud de paso ni pasos por km, y convertir pasos a km exigiría una longitud de paso sin fuente oficial o DOI abierto]
 - [ ] vo2max_estimado (Cooper, DOI) [descartada: Cooper 1968 (JAMA 203:201-204, DOI 10.1001/jama.1968.03140030033008) no se puede abrir (JAMA devuelve 403) y la fórmula (distancia − 504,9)/44,73 solo se ha visto citada en artículos secundarios] · zonas_frecuencia_cardiaca (Karvonen) [descartada: duplicado de frecuencia_cardiaca_maxima, que ya da los latidos al 50-90 % de la reserva con Karvonen; el artículo de 1957 no tiene DOI]
 - [ ] sueño_ciclos (solo con fuente sanitaria oficial)
@@ -66,7 +66,7 @@ Cada una solo si hay fuente oficial o DOI verificable; si no, `[descartada: moti
 - [x] nota_selectividad_pau como nota_acceso_universidad (RD 534/2024, BOE-A-2024-11858, arts. 14, 15 y 22, texto consolidado abierto; ponderaciones las escribe el usuario): hecha (fabrica/nuevas/nota_acceso_universidad.json)
 - [x] horas_trabajadas y horas extra (aritmética; ET arts. 34 y 35, BOE-A-2015-11430, texto consolidado abierto): hechas como dos calculadoras (fabrica/nuevas/horas_trabajadas.json y horas_extra.json)
 - [x] salario_hora_anual (ET arts. 34 y 31, BOE, abiertos y comprobados): hecha (fabrica/nuevas/salario_hora_anual.json)
-- [ ] preaviso_y_finiquito_dias (solo días, ET BOE; sin impuestos)
+- [x] preaviso_y_finiquito_dias (solo días, ET BOE; sin impuestos): hecha como preaviso_dias (fabrica/nuevas/preaviso_dias.json; ET arts. 49.1.c, 49.1.d, 53.1.c y 53.2, texto consolidado BOE abierto; sin finiquito ni importes)
 - [x] dias_habiles como dias_habiles_entre_fechas (BOE-A-2025-21667 y BOE-A-2026-21254, anexos abiertos; solo festivos comunes a las 19 columnas, 2026 y 2027; festivos propios del usuario): hecha (fabrica/nuevas/dias_habiles_entre_fechas.json)
 ### Matemáticas y conversiones
 - [x] conversor_unidades (SI, BIPM + NIST) · temperatura · longitud · peso · volumen: hecha (fabrica/nuevas/conversor_unidades.json; necesita los dominios www.bipm.org y www.nist.gov); cocina pendiente
@@ -74,9 +74,10 @@ Cada una solo si hay fuente oficial o DOI verificable; si no, `[descartada: moti
 - [x] area_perimetro_figuras (RD 157/2022 y RD 217/2022, BOE) · volumen_figuras (RD 217/2022) · teorema_pitagoras («relación pitagórica», RD 217/2022): hechas (fabrica/nuevas/area_perimetro_figuras.json, volumen_figuras.json, teorema_pitagoras.json)
 - [x] edad_exacta (Código Civil art. 5.1, de fecha a fecha): hecha (fabrica/nuevas/edad_exacta.json)
 - [ ] dias_hasta_fecha [descartada: duplicado de dias_entre_fechas, que ya calcula los días entre cualquier par de fechas, incluida «hoy → fecha» si el usuario pone hoy, y figura con la búsqueda «cuántos días faltan para una fecha»] · [x] semana_del_año como semana_del_anio (ISO 8601, texto reproducido en NIST FIPS PUB 4-1, cláusula 3.17, PDF abierto y comprobado; la norma ISO original es de pago y devuelve 403): hecha (fabrica/nuevas/semana_del_anio.json; necesita el dominio nvlpubs.nist.gov)
-- [x] numeros_romanos (RD 126/2014, BOE: «La numeración romana»; reglas de escritura = convención estándar, no del BOE): hecha (fabrica/nuevas/numeros_romanos.json) · [ ] base_binaria_hex
+- [x] numeros_romanos (RD 126/2014, BOE: «La numeración romana»; reglas de escritura = convención estándar, no del BOE): hecha (fabrica/nuevas/numeros_romanos.json) · [ ] base_binaria_hex [descartada (19/12/2026): el único recurso oficial abierto (INTEF, Aula en Abierto, «El código binario») explica el binario posicional y los bytes, pero no la conversión a octal ni hexadecimal; las páginas de Procomún que sí la tratan devuelven 500/bloqueo del cortafuegos del INTEF desde este entorno y no pudieron leerse]
 ### Por país (variantes)
 - [x] Variantes en-us, de, fr, it de calorias_actividad (libras/kg en en-us): hechas (fabrica/nuevas/calorias_actividad__<loc>.json); ya existían las de imc, 1rm, ritmo_carrera, frecuencia_cardiaca_maxima y calorias_diarias; agua_diaria y proteina_diaria aún sin variantes
 - [ ] Cada calculadora verde → en-us, de, fr, it con la fuente oficial del país (unidades imperiales en en-us).
 
 - [ ] tiempo_carrera_prediccion (Riegel) [descartada: duplicado de ritmo_carrera, que ya predice el tiempo en otra distancia con Riegel T2 = T1·(D2/D1)^1,06]
+- [x] media_mediana_moda (INE, Manual básico de Estadística, cap. 8, PDF abierto: media, mediana y moda con sus ejemplos): hecha (fabrica/nuevas/media_mediana_moda.json)

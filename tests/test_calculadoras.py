@@ -319,7 +319,11 @@ class PaisesEIdiomas(unittest.TestCase):
         base = "https://ejemplo.test"
         for t in self.TEMAS_LOC:
             alt = idiomas.alternos_de(t, TEMAS, base)
-            self.assertEqual([h for h, _ in alt], ["es-ES", "en-US", "de-DE", "fr-FR", "it-IT", "x-default"], t["id"])
+            # solo las versiones que existen (p. ej. agua_diaria no tiene en-us: no hay fuente oficial de EE. UU. abierta)
+            hay = {x.get("idioma", "es") for x in TEMAS.values() if x.get("grupo") == t["grupo"]}
+            esperado = [h for h, loc in (("es-ES", "es"), ("en-US", "en-us"), ("de-DE", "de"), ("fr-FR", "fr"), ("it-IT", "it"))
+                        if loc in hay] + ["x-default"]
+            self.assertEqual([h for h, _ in alt], esperado, t["id"])
             self.assertEqual(dict(alt)["x-default"], dict(alt)["es-ES"])
             # reciprocidad: todas las versiones declaran exactamente el mismo conjunto
             for otro in (x for x in TEMAS.values() if x.get("grupo") == t["grupo"]):
