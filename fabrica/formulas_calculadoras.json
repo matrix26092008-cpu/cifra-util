@@ -26,10 +26,12 @@
   "www.finanzasparatodos.es",
   "www.gesetze-im-internet.de",
   "www.idae.es",
+  "www.inc-conso.fr",
   "www.ine.es",
   "www.insee.fr",
   "www.investor.gov",
   "www.istat.it",
+  "www.itl.nist.gov",
   "www.justice.fr",
   "www.kmk.org",
   "www.mesquestionsdargent.fr",
@@ -16998,6 +17000,1961 @@
    "pais": "IT",
    "referencias": [
     "EFSA (2017). Dietary Reference Values for nutrients: Summary report. EFSA supporting publication 2017:e15121. https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf (PDF abierto el 19/12/2026; la tabla 3 da, para adultos de 18 años o más, AR 0,66 y PRI 0,83 g/kg de peso y día, y para embarazo +1, +9 y +28 g/d y lactancia +19 y +13 g/d de PRI, +0,52, +7,2, +23, +15 y +10 g/d de AR). Opinión original: EFSA NDA Panel (2012), Scientific Opinion on Dietary Reference Values for protein, EFSA Journal 10(2):2557, https://doi.org/10.2903/j.efsa.2012.2557 (DOI comprobado en Crossref)"
+   ]
+  },
+  {
+   "id": "cintura_altura__de",
+   "descripcion": "Taille-Größe-Verhältnis von Erwachsenen und Kategorie der zentralen Fettverteilung (gesund, erhöht, hoch) nach NICE, in Zentimetern.",
+   "fuente": "NICE (National Institute for Health and Care Excellence, Vereinigtes Königreich), Leitlinie NG246 «Overweight and obesity management», Abschnitt «Identifying and assessing overweight, obesity and central adiposity» (Empfehlungen 1.9.14 und 1.9.15, Box 1)",
+   "url_fuente": "https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity",
+   "tipo_fuente": "oficial",
+   "formula": "Taille-Größe-Verhältnis = Taillenumfang (cm) / Körpergröße (cm); Erwachsene: gesund 0,4 bis < 0,5; erhöht 0,5 bis < 0,6; hoch ≥ 0,6; empfohlener Taillenumfang < Körpergröße / 2",
+   "verificado_el": "2026-12-19",
+   "modulo": "cintura_altura",
+   "avisos_obligatorios": [
+    "ersetzt keine Fachperson im Gesundheitswesen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "cintura": 96.5,
+      "altura": 170,
+      "edad": 40
+     },
+     "esperado": 0.5676470588,
+     "esperado_detalle": {
+      "ratio": 0.5676470588,
+      "categoria": 2,
+      "mitad_altura": 85.0
+     },
+     "origen": "NICE NG246, Beispiel aus Box 1: 96,5 cm / 170 cm = 0,56765 (von Hand 965/1700 = 0,56765); Kategorie erhöht (0,5 bis 0,59)"
+    },
+    {
+     "entrada": {
+      "cintura": 80,
+      "altura": 180,
+      "edad": 30
+     },
+     "esperado": 0.4444444444,
+     "esperado_detalle": {
+      "ratio": 0.4444444444,
+      "categoria": 1,
+      "mitad_altura": 90.0
+     },
+     "origen": "Von Hand: 80 cm / 180 cm = 0,44444 (80/180 = 4/9); gesund (0,4 bis 0,49)"
+    },
+    {
+     "entrada": {
+      "cintura": 68,
+      "altura": 170,
+      "edad": 25
+     },
+     "esperado": 0.4,
+     "esperado_detalle": {
+      "ratio": 0.4,
+      "categoria": 1,
+      "mitad_altura": 85.0
+     },
+     "origen": "Grenzfall von Hand: 68 cm / 170 cm = 0,40000; 0,4 gehört zu gesund (NICE 1.9.14: 0,4 bis 0,49)"
+    },
+    {
+     "entrada": {
+      "cintura": 85,
+      "altura": 170,
+      "edad": 50
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "ratio": 0.5,
+      "categoria": 2,
+      "mitad_altura": 85.0
+     },
+     "origen": "Grenzfall von Hand: 85 cm / 170 cm = 0,50000 (Taille gleich der halben Körpergröße); NICE 1.9.15 verlangt weniger als die Hälfte, erhöht beginnt bei 0,5"
+    },
+    {
+     "entrada": {
+      "cintura": 102,
+      "altura": 170,
+      "edad": 45
+     },
+     "esperado": 0.6,
+     "esperado_detalle": {
+      "ratio": 0.6,
+      "categoria": 3,
+      "mitad_altura": 85.0
+     },
+     "origen": "Grenzfall von Hand: 102 cm / 170 cm = 0,60000; hoch (0,6 oder mehr)"
+    },
+    {
+     "entrada": {
+      "cintura": 84,
+      "altura": 170,
+      "edad": 35
+     },
+     "esperado": 0.4941176471,
+     "esperado_detalle": {
+      "ratio": 0.4941176471,
+      "categoria": 1,
+      "mitad_altura": 85.0
+     },
+     "origen": "Von Hand: 84 cm / 170 cm = 0,49412; unter 0,5, gesund (ohne Rundung eingeordnet, passend zu «weniger als die Hälfte der Körpergröße»)"
+    },
+    {
+     "entrada": {
+      "cintura": 60,
+      "altura": 170,
+      "edad": 22
+     },
+     "esperado": 0.3529411765,
+     "esperado_detalle": {
+      "ratio": 0.3529411765,
+      "categoria": 0,
+      "mitad_altura": 85.0
+     },
+     "origen": "Von Hand: 60 cm / 170 cm = 0,35294; unter 0,4, wo die Leitlinie keine Kategorie festlegt"
+    },
+    {
+     "entrada": {
+      "cintura": 120,
+      "altura": 200,
+      "edad": 60
+     },
+     "esperado": 0.6,
+     "esperado_detalle": {
+      "ratio": 0.6,
+      "categoria": 3,
+      "mitad_altura": 100.0
+     },
+     "origen": "Von Hand: 120 cm / 200 cm = 0,60000; hoch; die Hälfte der Körpergröße sind 100 cm"
+    }
+   ],
+   "calculadora": "cintura_altura",
+   "idioma": "de",
+   "pais": "DE",
+   "referencias": [
+    "NICE (2025). Overweight and obesity management (NG246), Abschnitt «Identifying and assessing overweight, obesity and central adiposity». https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity (Seite geöffnet am 19.12.2026: Box 1, in der Mitte zwischen dem unteren Rippenrand und dem oberen Hüftrand messen, normal ausatmen, Taille und Größe in denselben Einheiten, beide in Zentimetern oder beide in Zoll, zum Beispiel 38 Zoll / 67 Zoll = 0,57 oder 96,5 cm / 170 cm = 0,57; 1.9.14: gesunde zentrale Fettverteilung 0,4 bis 0,49, erhöhte 0,5 bis 0,59, hohe 0,6 oder mehr, für Personen mit BMI unter 35 kg/m² beider Geschlechter und aller ethnischen Gruppen; 1.9.15: Taille unter der Hälfte der Größe halten, Verhältnis unter 0,5). Das NICE ist eine britische Stelle: Für diese Kategorien wurde keine deutsche Behördenquelle geöffnet."
+   ]
+  },
+  {
+   "id": "cintura_altura__en-us",
+   "descripcion": "Adult waist-to-height ratio and central adiposity category (healthy, increased, high) according to NICE, in centimeters.",
+   "fuente": "NICE (National Institute for Health and Care Excellence, United Kingdom), guideline NG246 «Overweight and obesity management», section «Identifying and assessing overweight, obesity and central adiposity» (recommendations 1.9.14 and 1.9.15, Box 1)",
+   "url_fuente": "https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity",
+   "tipo_fuente": "oficial",
+   "formula": "Waist-to-height ratio = waist (cm) / height (cm); adults: healthy 0.4 to < 0.5; increased 0.5 to < 0.6; high ≥ 0.6; recommended waist < height / 2",
+   "verificado_el": "2026-12-19",
+   "modulo": "cintura_altura",
+   "avisos_obligatorios": [
+    "does not replace a health professional"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "cintura": 96.5,
+      "altura": 170,
+      "edad": 40
+     },
+     "esperado": 0.5676470588,
+     "esperado_detalle": {
+      "ratio": 0.5676470588,
+      "categoria": 2,
+      "mitad_altura": 85.0
+     },
+     "origen": "NICE NG246, Box 1 example: 96.5 cm / 170 cm = 0.56765 (by hand 965/1700 = 0.56765); increased category (0.5 to 0.59)"
+    },
+    {
+     "entrada": {
+      "cintura": 80,
+      "altura": 180,
+      "edad": 30
+     },
+     "esperado": 0.4444444444,
+     "esperado_detalle": {
+      "ratio": 0.4444444444,
+      "categoria": 1,
+      "mitad_altura": 90.0
+     },
+     "origen": "By hand: 80 cm / 180 cm = 0.44444 (80/180 = 4/9); healthy (0.4 to 0.49)"
+    },
+    {
+     "entrada": {
+      "cintura": 68,
+      "altura": 170,
+      "edad": 25
+     },
+     "esperado": 0.4,
+     "esperado_detalle": {
+      "ratio": 0.4,
+      "categoria": 1,
+      "mitad_altura": 85.0
+     },
+     "origen": "Boundary case by hand: 68 cm / 170 cm = 0.40000; 0.4 belongs to healthy (NICE 1.9.14: 0.4 to 0.49)"
+    },
+    {
+     "entrada": {
+      "cintura": 85,
+      "altura": 170,
+      "edad": 50
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "ratio": 0.5,
+      "categoria": 2,
+      "mitad_altura": 85.0
+     },
+     "origen": "Boundary case by hand: 85 cm / 170 cm = 0.50000 (waist equal to half the height); NICE 1.9.15 asks for less than half, so increased starts at 0.5"
+    },
+    {
+     "entrada": {
+      "cintura": 102,
+      "altura": 170,
+      "edad": 45
+     },
+     "esperado": 0.6,
+     "esperado_detalle": {
+      "ratio": 0.6,
+      "categoria": 3,
+      "mitad_altura": 85.0
+     },
+     "origen": "Boundary case by hand: 102 cm / 170 cm = 0.60000; high (0.6 or more)"
+    },
+    {
+     "entrada": {
+      "cintura": 84,
+      "altura": 170,
+      "edad": 35
+     },
+     "esperado": 0.4941176471,
+     "esperado_detalle": {
+      "ratio": 0.4941176471,
+      "categoria": 1,
+      "mitad_altura": 85.0
+     },
+     "origen": "By hand: 84 cm / 170 cm = 0.49412; below 0.5, healthy (classified without rounding, consistent with «less than half your height»)"
+    },
+    {
+     "entrada": {
+      "cintura": 60,
+      "altura": 170,
+      "edad": 22
+     },
+     "esperado": 0.3529411765,
+     "esperado_detalle": {
+      "ratio": 0.3529411765,
+      "categoria": 0,
+      "mitad_altura": 85.0
+     },
+     "origen": "By hand: 60 cm / 170 cm = 0.35294; below 0.4, where the guideline defines no category"
+    },
+    {
+     "entrada": {
+      "cintura": 120,
+      "altura": 200,
+      "edad": 60
+     },
+     "esperado": 0.6,
+     "esperado_detalle": {
+      "ratio": 0.6,
+      "categoria": 3,
+      "mitad_altura": 100.0
+     },
+     "origen": "By hand: 120 cm / 200 cm = 0.60000; high; half the height is 100 cm"
+    }
+   ],
+   "calculadora": "cintura_altura",
+   "idioma": "en-us",
+   "pais": "US",
+   "referencias": [
+    "NICE (2025). Overweight and obesity management (NG246), section «Identifying and assessing overweight, obesity and central adiposity». https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity (page opened on 12/19/2026: Box 1, measure waist midway between the bottom of the ribs and the top of the hips, breathe out naturally, measure waist and height in the same units, either both in centimeters or both in inches, for example 38 in / 67 in = 0.57 or 96.5 cm / 170 cm = 0.57; 1.9.14, healthy central adiposity 0.4 to 0.49, increased 0.5 to 0.59, high 0.6 or more, for people with a BMI under 35 kg/m² of both sexes and all ethnicities; 1.9.15, keep the waist below half the height, a ratio under 0.5). NICE is a UK body: no US agency source was opened for these categories."
+   ]
+  },
+  {
+   "id": "cintura_altura__fr",
+   "descripcion": "Rapport tour de taille / taille des adultes et catégorie d’adiposité centrale (saine, accrue, élevée) selon le NICE, en centimètres.",
+   "fuente": "NICE (National Institute for Health and Care Excellence, Royaume-Uni), recommandation NG246 «Overweight and obesity management», section «Identifying and assessing overweight, obesity and central adiposity» (recommandations 1.9.14 et 1.9.15, Box 1)",
+   "url_fuente": "https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity",
+   "tipo_fuente": "oficial",
+   "formula": "Rapport tour de taille / taille = tour de taille (cm) / taille (cm) ; adultes : saine 0,4 à < 0,5 ; accrue 0,5 à < 0,6 ; élevée ≥ 0,6 ; tour de taille recommandé < taille / 2",
+   "verificado_el": "2026-12-19",
+   "modulo": "cintura_altura",
+   "avisos_obligatorios": [
+    "ne remplace pas un professionnel de santé"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "cintura": 96.5,
+      "altura": 170,
+      "edad": 40
+     },
+     "esperado": 0.5676470588,
+     "esperado_detalle": {
+      "ratio": 0.5676470588,
+      "categoria": 2,
+      "mitad_altura": 85.0
+     },
+     "origen": "NICE NG246, exemple de la Box 1 : 96,5 cm / 170 cm = 0,56765 (à la main 965/1700 = 0,56765) ; catégorie accrue (0,5 à 0,59)"
+    },
+    {
+     "entrada": {
+      "cintura": 80,
+      "altura": 180,
+      "edad": 30
+     },
+     "esperado": 0.4444444444,
+     "esperado_detalle": {
+      "ratio": 0.4444444444,
+      "categoria": 1,
+      "mitad_altura": 90.0
+     },
+     "origen": "À la main : 80 cm / 180 cm = 0,44444 (80/180 = 4/9) ; saine (0,4 à 0,49)"
+    },
+    {
+     "entrada": {
+      "cintura": 68,
+      "altura": 170,
+      "edad": 25
+     },
+     "esperado": 0.4,
+     "esperado_detalle": {
+      "ratio": 0.4,
+      "categoria": 1,
+      "mitad_altura": 85.0
+     },
+     "origen": "Cas limite à la main : 68 cm / 170 cm = 0,40000 ; 0,4 appartient à saine (NICE 1.9.14 : 0,4 à 0,49)"
+    },
+    {
+     "entrada": {
+      "cintura": 85,
+      "altura": 170,
+      "edad": 50
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "ratio": 0.5,
+      "categoria": 2,
+      "mitad_altura": 85.0
+     },
+     "origen": "Cas limite à la main : 85 cm / 170 cm = 0,50000 (tour de taille égal à la moitié de la taille) ; NICE 1.9.15 demande moins de la moitié, accrue commence à 0,5"
+    },
+    {
+     "entrada": {
+      "cintura": 102,
+      "altura": 170,
+      "edad": 45
+     },
+     "esperado": 0.6,
+     "esperado_detalle": {
+      "ratio": 0.6,
+      "categoria": 3,
+      "mitad_altura": 85.0
+     },
+     "origen": "Cas limite à la main : 102 cm / 170 cm = 0,60000 ; élevée (0,6 ou plus)"
+    },
+    {
+     "entrada": {
+      "cintura": 84,
+      "altura": 170,
+      "edad": 35
+     },
+     "esperado": 0.4941176471,
+     "esperado_detalle": {
+      "ratio": 0.4941176471,
+      "categoria": 1,
+      "mitad_altura": 85.0
+     },
+     "origen": "À la main : 84 cm / 170 cm = 0,49412 ; sous 0,5, saine (classée sans arrondi, en cohérence avec « moins de la moitié de la taille »)"
+    },
+    {
+     "entrada": {
+      "cintura": 60,
+      "altura": 170,
+      "edad": 22
+     },
+     "esperado": 0.3529411765,
+     "esperado_detalle": {
+      "ratio": 0.3529411765,
+      "categoria": 0,
+      "mitad_altura": 85.0
+     },
+     "origen": "À la main : 60 cm / 170 cm = 0,35294 ; sous 0,4, où la recommandation ne définit aucune catégorie"
+    },
+    {
+     "entrada": {
+      "cintura": 120,
+      "altura": 200,
+      "edad": 60
+     },
+     "esperado": 0.6,
+     "esperado_detalle": {
+      "ratio": 0.6,
+      "categoria": 3,
+      "mitad_altura": 100.0
+     },
+     "origen": "À la main : 120 cm / 200 cm = 0,60000 ; élevée ; la moitié de la taille vaut 100 cm"
+    }
+   ],
+   "calculadora": "cintura_altura",
+   "idioma": "fr",
+   "pais": "FR",
+   "referencias": [
+    "NICE (2025). Overweight and obesity management (NG246), section «Identifying and assessing overweight, obesity and central adiposity». https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity (page ouverte le 19/12/2026 : Box 1, mesurer à mi-chemin entre le bas des côtes et le haut des hanches, expirer normalement, mesurer tour de taille et taille dans les mêmes unités, toutes deux en centimètres ou toutes deux en pouces, par exemple 38 pouces / 67 pouces = 0,57 ou 96,5 cm / 170 cm = 0,57 ; 1.9.14 : adiposité centrale saine 0,4 à 0,49, accrue 0,5 à 0,59, élevée 0,6 ou plus, pour les personnes dont l’IMC est inférieur à 35 kg/m², des deux sexes et de toutes origines ; 1.9.15 : garder le tour de taille sous la moitié de la taille, soit un rapport inférieur à 0,5). Le NICE est un organisme britannique : aucune source d’un organisme français n’a été ouverte pour ces catégories."
+   ]
+  },
+  {
+   "id": "cintura_altura__it",
+   "descripcion": "Rapporto vita/altezza degli adulti e categoria di adiposità centrale (sana, aumentata, alta) secondo il NICE, in centimetri.",
+   "fuente": "NICE (National Institute for Health and Care Excellence, Regno Unito), linea guida NG246 «Overweight and obesity management», sezione «Identifying and assessing overweight, obesity and central adiposity» (raccomandazioni 1.9.14 e 1.9.15, Box 1)",
+   "url_fuente": "https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity",
+   "tipo_fuente": "oficial",
+   "formula": "Rapporto vita/altezza = circonferenza vita (cm) / altezza (cm); adulti: sana da 0,4 a < 0,5; aumentata da 0,5 a < 0,6; alta ≥ 0,6; vita raccomandata < altezza / 2",
+   "verificado_el": "2026-12-19",
+   "modulo": "cintura_altura",
+   "avisos_obligatorios": [
+    "Non sostituisce un professionista sanitario"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "cintura": 96.5,
+      "altura": 170,
+      "edad": 40
+     },
+     "esperado": 0.5676470588,
+     "esperado_detalle": {
+      "ratio": 0.5676470588,
+      "categoria": 2,
+      "mitad_altura": 85.0
+     },
+     "origen": "NICE NG246, esempio del Box 1: 96,5 cm / 170 cm = 0,56765 (a mano 965/1700 = 0,56765); categoria aumentata (da 0,5 a 0,59)"
+    },
+    {
+     "entrada": {
+      "cintura": 80,
+      "altura": 180,
+      "edad": 30
+     },
+     "esperado": 0.4444444444,
+     "esperado_detalle": {
+      "ratio": 0.4444444444,
+      "categoria": 1,
+      "mitad_altura": 90.0
+     },
+     "origen": "A mano: 80 cm / 180 cm = 0,44444 (80/180 = 4/9); sana (da 0,4 a 0,49)"
+    },
+    {
+     "entrada": {
+      "cintura": 68,
+      "altura": 170,
+      "edad": 25
+     },
+     "esperado": 0.4,
+     "esperado_detalle": {
+      "ratio": 0.4,
+      "categoria": 1,
+      "mitad_altura": 85.0
+     },
+     "origen": "Caso limite a mano: 68 cm / 170 cm = 0,40000; 0,4 appartiene a sana (NICE 1.9.14: 0,4-0,49)"
+    },
+    {
+     "entrada": {
+      "cintura": 85,
+      "altura": 170,
+      "edad": 50
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "ratio": 0.5,
+      "categoria": 2,
+      "mitad_altura": 85.0
+     },
+     "origen": "Caso limite a mano: 85 cm / 170 cm = 0,50000 (vita uguale alla metà dell’altezza); NICE 1.9.15 chiede meno della metà, aumentata inizia a 0,5"
+    },
+    {
+     "entrada": {
+      "cintura": 102,
+      "altura": 170,
+      "edad": 45
+     },
+     "esperado": 0.6,
+     "esperado_detalle": {
+      "ratio": 0.6,
+      "categoria": 3,
+      "mitad_altura": 85.0
+     },
+     "origen": "Caso limite a mano: 102 cm / 170 cm = 0,60000; alta (0,6 o più)"
+    },
+    {
+     "entrada": {
+      "cintura": 84,
+      "altura": 170,
+      "edad": 35
+     },
+     "esperado": 0.4941176471,
+     "esperado_detalle": {
+      "ratio": 0.4941176471,
+      "categoria": 1,
+      "mitad_altura": 85.0
+     },
+     "origen": "A mano: 84 cm / 170 cm = 0,49412; sotto 0,5, sana (classificata senza arrotondare, coerente con «meno della metà dell’altezza»)"
+    },
+    {
+     "entrada": {
+      "cintura": 60,
+      "altura": 170,
+      "edad": 22
+     },
+     "esperado": 0.3529411765,
+     "esperado_detalle": {
+      "ratio": 0.3529411765,
+      "categoria": 0,
+      "mitad_altura": 85.0
+     },
+     "origen": "A mano: 60 cm / 170 cm = 0,35294; sotto 0,4, dove la linea guida non definisce alcuna categoria"
+    },
+    {
+     "entrada": {
+      "cintura": 120,
+      "altura": 200,
+      "edad": 60
+     },
+     "esperado": 0.6,
+     "esperado_detalle": {
+      "ratio": 0.6,
+      "categoria": 3,
+      "mitad_altura": 100.0
+     },
+     "origen": "A mano: 120 cm / 200 cm = 0,60000; alta; la metà dell’altezza è 100 cm"
+    }
+   ],
+   "calculadora": "cintura_altura",
+   "idioma": "it",
+   "pais": "IT",
+   "referencias": [
+    "NICE (2025). Overweight and obesity management (NG246), sezione «Identifying and assessing overweight, obesity and central adiposity». https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity (pagina aperta il 19/12/2026: Box 1, misurare a metà strada tra la parte bassa delle costole e la parte alta delle anche, espirare normalmente, misurare vita e altezza nelle stesse unità, entrambe in centimetri o entrambe in pollici, per esempio 38 pollici / 67 pollici = 0,57 oppure 96,5 cm / 170 cm = 0,57; 1.9.14: adiposità centrale sana 0,4-0,49, aumentata 0,5-0,59, alta 0,6 o più, per persone con IMC inferiore a 35 kg/m² di entrambi i sessi e di tutte le etnie; 1.9.15: tenere la vita sotto la metà dell’altezza, cioè un rapporto inferiore a 0,5). Il NICE è un ente britannico: per queste categorie non è stata aperta nessuna fonte di un ente italiano."
+   ]
+  },
+  {
+   "id": "dias_permiso_nacimiento",
+   "descripcion": "Semanas de suspensión del contrato por nacimiento y cuidado de menor para cada persona progenitora (obligatorias, voluntarias hasta los doce meses y de cuidado hasta los ocho años, con las ampliaciones por discapacidad y parto múltiple) y las fechas límite. Solo semanas y fechas, sin importes.",
+   "fuente": "Estatuto de los Trabajadores (Real Decreto Legislativo 2/2015), artículo 48.4 y 48.6, texto consolidado del BOE (última actualización publicada el 25/11/2026): veinte semanas por progenitor, treinta y cuatro en monoparentalidad; seis obligatorias, once (veintidós) hasta los doce meses y tres (seis) hasta los ocho años; ampliación de dos semanas, una para cada progenitor, por discapacidad y por cada hijo más del primero. Plazos de fecha a fecha: Código Civil, art. 5",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Código Civil, art. 5 (BOE-A-1889-4763): plazos por meses o años, de fecha a fecha; si no hay día equivalente, vence el último del mes. https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763 (comprobada el 19/12/2026)"
+   ],
+   "formula": "semanas por persona = 6 obligatorias + 11 (22 si monoparental) hasta los 12 meses + 3 (6 si monoparental) hasta los 8 años + ampliación; ampliación = (1 si hay discapacidad + hijos − 1) · 1 (2 si monoparental); fin de las 6 semanas obligatorias = nacimiento + 42 días; límites a los 12 meses y a los 8 años = fecha de nacimiento + 1 y + 8 años (de fecha a fecha, último día del mes si no existe)",
+   "verificado_el": "2026-12-19",
+   "modulo": "dias_permiso_nacimiento",
+   "avisos_obligatorios": [
+    "Estatuto de los Trabajadores"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "fecha_nacimiento": "2026-03-10",
+      "monoparental": 0,
+      "hijos": 1,
+      "discapacidad": 0
+     },
+     "esperado": 20,
+     "esperado_detalle": {
+      "semanas_obligatorias": 6,
+      "semanas_hasta_12_meses": 11,
+      "semanas_hasta_8_anios": 3,
+      "semanas_ampliacion": 0,
+      "dias_por_persona": 140,
+      "semanas_familia": 40,
+      "fin_obligatorias": "2026-04-21",
+      "limite_12_meses": "2027-03-10",
+      "limite_8_anios": "2034-03-10"
+     },
+     "origen": "Estatuto de los Trabajadores art. 48.4 (BOE consolidado): 20 semanas por progenitor (6 + 11 + 3), 40 entre los dos. Fechas a mano: 10-03 + 21 días = 31-03, + 21 días más = 21-04 (42 días); doce meses y ocho años de fecha a fecha (CC art. 5)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2026-12-19",
+      "monoparental": 1,
+      "hijos": 1,
+      "discapacidad": 0
+     },
+     "esperado": 34,
+     "esperado_detalle": {
+      "semanas_obligatorias": 6,
+      "semanas_hasta_12_meses": 22,
+      "semanas_hasta_8_anios": 6,
+      "semanas_ampliacion": 0,
+      "dias_por_persona": 238,
+      "semanas_familia": 34,
+      "fin_obligatorias": "2027-01-30",
+      "limite_12_meses": "2027-12-19",
+      "limite_8_anios": "2034-12-19"
+     },
+     "origen": "Estatuto de los Trabajadores art. 48.4 (BOE consolidado): monoparentalidad: 34 semanas (6 + 22 + 6). Fechas a mano: 19-12 + 12 días = 31-12, + 30 días más = 30-01-2027 (42 días)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2026-05-04",
+      "monoparental": 0,
+      "hijos": 2,
+      "discapacidad": 0
+     },
+     "esperado": 21,
+     "esperado_detalle": {
+      "semanas_obligatorias": 6,
+      "semanas_hasta_12_meses": 11,
+      "semanas_hasta_8_anios": 3,
+      "semanas_ampliacion": 1,
+      "dias_por_persona": 147,
+      "semanas_familia": 42,
+      "fin_obligatorias": "2026-06-15",
+      "limite_12_meses": "2027-05-04",
+      "limite_8_anios": "2034-05-04"
+     },
+     "origen": "Art. 48.6: parto de dos hijos = una ampliación (una semana por progenitor): 20 + 1 = 21; 42 entre los dos. Fechas a mano: 04-05 + 27 días = 31-05, + 15 días más = 15-06 (42 días)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2026-01-31",
+      "monoparental": 0,
+      "hijos": 3,
+      "discapacidad": 1
+     },
+     "esperado": 23,
+     "esperado_detalle": {
+      "semanas_obligatorias": 6,
+      "semanas_hasta_12_meses": 11,
+      "semanas_hasta_8_anios": 3,
+      "semanas_ampliacion": 3,
+      "dias_por_persona": 161,
+      "semanas_familia": 46,
+      "fin_obligatorias": "2026-03-14",
+      "limite_12_meses": "2027-01-31",
+      "limite_8_anios": "2034-01-31"
+     },
+     "origen": "Art. 48.6: discapacidad (1 ampliación) + tres hijos (2 ampliaciones más) = 3 semanas más por progenitor: 20 + 3 = 23; 46 entre los dos. Fechas a mano: 31-01 + 28 días = 28-02, + 14 días más = 14-03 (42 días; 2026 no es bisiesto)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2028-02-29",
+      "monoparental": 1,
+      "hijos": 2,
+      "discapacidad": 1
+     },
+     "esperado": 38,
+     "esperado_detalle": {
+      "semanas_obligatorias": 6,
+      "semanas_hasta_12_meses": 22,
+      "semanas_hasta_8_anios": 6,
+      "semanas_ampliacion": 4,
+      "dias_por_persona": 266,
+      "semanas_familia": 38,
+      "fin_obligatorias": "2028-04-11",
+      "limite_12_meses": "2029-02-28",
+      "limite_8_anios": "2036-02-29"
+     },
+     "origen": "Art. 48.6: monoparental con discapacidad y dos hijos = 2 ampliaciones, con una única persona progenitora disfruta de las dos semanas de cada una: 34 + 4 = 38. Fechas a mano: 29-02-2028 (bisiesto) + 1 día = 01-03, + 31 = 31-03, + 11 = 11-04 (42 días); doce meses: el 29-02-2029 no existe, vence el último día del mes, 28-02 (CC art. 5); ocho años: 2036 es bisiesto, 29-02-2036"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2025-12-31",
+      "monoparental": 0,
+      "hijos": 1,
+      "discapacidad": 1
+     },
+     "esperado": 21,
+     "esperado_detalle": {
+      "semanas_obligatorias": 6,
+      "semanas_hasta_12_meses": 11,
+      "semanas_hasta_8_anios": 3,
+      "semanas_ampliacion": 1,
+      "dias_por_persona": 147,
+      "semanas_familia": 42,
+      "fin_obligatorias": "2026-02-11",
+      "limite_12_meses": "2026-12-31",
+      "limite_8_anios": "2033-12-31"
+     },
+     "origen": "Art. 48.6: discapacidad del hijo = una semana más por progenitor: 21. Fechas a mano: 31-12-2025 + 42 días: enero tiene 31, 11 días más = 11-02-2026"
+    }
+   ]
+  },
+  {
+   "id": "interes_simple",
+   "descripcion": "Intereses de un capital a interés simple: los intereses se calculan siempre sobre el capital inicial y no se suman al capital. Da el interés de cada año, el interés total y el capital final, para años completos.",
+   "fuente": "Banco de España, Portal del Cliente Bancario («Cuestiones generales» sobre tipos de interés): «En operaciones a interés simple, los intereses no se suman al capital», con el ejemplo de 1.000 € al 3 % anual a dos años (30 € cada año). Finanzas para Todos (CNMV y Banco de España), «Interés simple e interés compuesto»: los intereses se calculan «solo sobre el capital invertido al inicio» y el interés de cada periodo «es siempre el mismo»",
+   "url_fuente": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/tiposinteres/guia_textual/cuestionesgenerales/",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Finanzas para Todos (CNMV y Banco de España). Interés simple e interés compuesto: ¿sabes qué es cada uno?: https://www.finanzasparatodos.es/interes-simple-e-interes-compuesto-sabes-que-es-cada-uno (comprobada el 19/12/2026)"
+   ],
+   "formula": "interés de cada año = C · r / 100 (siempre el mismo, porque los intereses no se suman al capital); interés total = C · r / 100 · n; capital final = C + interés total; con C el capital inicial, r el tipo nominal anual en % y n los años completos. Las fuentes oficiales dan la definición y ejemplos con periodos anuales; la fórmula es su consecuencia aritmética",
+   "verificado_el": "2026-12-19",
+   "modulo": "interes_simple",
+   "avisos_obligatorios": [
+    "interés simple"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital": 1000,
+      "tipo": 3,
+      "anios": 2
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "interes_anual": 30,
+      "capital_final": 1060
+     },
+     "origen": "Ejemplo del Banco de España (Portal del Cliente Bancario, tipos de interés, cuestiones generales): préstamo de 1.000 € a dos años al 3 %: «Los intereses se liquidan al final de cada año, 30 euros cada año»; 30 · 2 = 60 y 1.000 + 60 = 1.060"
+    },
+    {
+     "entrada": {
+      "capital": 1000,
+      "tipo": 5,
+      "anios": 5
+     },
+     "esperado": 250,
+     "esperado_detalle": {
+      "interes_anual": 50,
+      "capital_final": 1250
+     },
+     "origen": "Ejemplo de Finanzas para Todos (1.000 € al 5 % anual dan 50 € cada año) sumado a mano 5 veces: 50 · 5 = 250"
+    },
+    {
+     "entrada": {
+      "capital": 2500,
+      "tipo": 2,
+      "anios": 5
+     },
+     "esperado": 250,
+     "esperado_detalle": {
+      "interes_anual": 50,
+      "capital_final": 2750
+     },
+     "origen": "A mano: 2.500 · 0,02 = 50 € cada año, 5 años = 250 € (el mismo resultado que cita Bankinter/El Club de Inversión para 2.500 € al 2 % a 5 años)"
+    },
+    {
+     "entrada": {
+      "capital": 5000,
+      "tipo": 0,
+      "anios": 10
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "interes_anual": 0,
+      "capital_final": 5000
+     },
+     "origen": "Caso límite a mano: con tipo 0 no hay intereses y el capital no cambia"
+    },
+    {
+     "entrada": {
+      "capital": 20000,
+      "tipo": 1.75,
+      "anios": 3
+     },
+     "esperado": 1050,
+     "esperado_detalle": {
+      "interes_anual": 350,
+      "capital_final": 21050
+     },
+     "origen": "A mano: 20.000 · 0,0175 = 350 € cada año (20.000 · 0,01 = 200 y 20.000 · 0,0075 = 150); 350 · 3 = 1.050"
+    },
+    {
+     "entrada": {
+      "capital": 12345.67,
+      "tipo": 3.25,
+      "anios": 7
+     },
+     "esperado": 2808.639925,
+     "esperado_detalle": {
+      "interes_anual": 401.234275,
+      "capital_final": 15154.309925
+     },
+     "origen": "A mano: 12.345,67 · 0,03 = 370,3701 y 12.345,67 · 0,0025 = 30,864175, suma 401,234275 € al año; · 7 = 2.808,639925"
+    },
+    {
+     "entrada": {
+      "capital": 1,
+      "tipo": 100,
+      "anios": 50
+     },
+     "esperado": 50,
+     "esperado_detalle": {
+      "interes_anual": 1,
+      "capital_final": 51
+     },
+     "origen": "Caso límite a mano: 1 € al 100 % produce 1 € cada año; 50 años = 50 €"
+    }
+   ]
+  },
+  {
+   "id": "media_mediana_moda__de",
+   "descripcion": "Arithmetisches Mittel, Median und Modus einer Liste von Werten (1 bis 500), mit einem Punktdiagramm der Daten.",
+   "fuente": "Statistisches Bundesamt (Destatis), eLearning-Modul 14 «Mittelwerte und Durchschnitte», Abschnitte 14.2 (arithmetisches Mittel), 14.5 (Median) und 14.6 (Modalwert)",
+   "url_fuente": "https://service.destatis.de/eLearning/modul14/lm_pg_823.html",
+   "tipo_fuente": "oficial",
+   "formula": "Arithmetisches Mittel = Σx / n; Median = mittlerer Wert der geordneten Daten (n ungerade) oder Mittel der beiden mittleren Werte (n gerade); Modus = häufigster Wert (bei Gleichstand werden alle angezeigt)",
+   "verificado_el": "2026-12-19",
+   "modulo": "media_mediana_moda",
+   "avisos_obligatorios": [
+    "orientierende Berechnung"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "datos": [
+       5,
+       5,
+       6,
+       8,
+       8,
+       10,
+       10
+      ]
+     },
+     "esperado": 7.4286,
+     "esperado_detalle": {
+      "mediana": 8,
+      "n": 7,
+      "suma": 52,
+      "num_modas": 3,
+      "moda_menor": 5,
+      "frecuencia_moda": 2
+     },
+     "origen": "Von Hand: Summe 52 / 7 = 7,4286; geordnet: 5; 5; 6; 8; 8; 10; 10; Median 8; häufigste Werte: 5 (2-mal); 8 (2-mal); 10 (2-mal)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       5,
+       5,
+       6,
+       8,
+       8,
+       10
+      ]
+     },
+     "esperado": 7,
+     "esperado_detalle": {
+      "mediana": 7,
+      "n": 6,
+      "suma": 42,
+      "num_modas": 2,
+      "moda_menor": 5,
+      "frecuencia_moda": 2
+     },
+     "origen": "Von Hand: Summe 42 / 6 = 7,0000; geordnet: 5; 5; 6; 8; 8; 10; Median 7; häufigste Werte: 5 (2-mal); 8 (2-mal)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       5,
+       5,
+       6,
+       8,
+       8,
+       10,
+       100
+      ]
+     },
+     "esperado": 20.2857,
+     "esperado_detalle": {
+      "mediana": 8,
+      "n": 7,
+      "suma": 142,
+      "num_modas": 2,
+      "moda_menor": 5
+     },
+     "origen": "Von Hand: Summe 142 / 7 = 20,2857; geordnet: 5; 5; 6; 8; 8; 10; 100; Median 8; häufigste Werte: 5 (2-mal); 8 (2-mal)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       9,
+       1,
+       5,
+       5,
+       3
+      ]
+     },
+     "esperado": 4.6,
+     "esperado_detalle": {
+      "mediana": 5,
+      "num_modas": 1,
+      "moda_menor": 5,
+      "frecuencia_moda": 2,
+      "minimo": 1,
+      "maximo": 9,
+      "rango": 8
+     },
+     "origen": "Von Hand: Summe 23 / 5 = 4,6000; geordnet: 1; 3; 5; 5; 9; Median 5; häufigste Werte: 5 (2-mal)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1.5,
+       2.5,
+       2.5,
+       4
+      ]
+     },
+     "esperado": 2.625,
+     "esperado_detalle": {
+      "mediana": 2.5,
+      "num_modas": 1,
+      "moda_menor": 2.5,
+      "frecuencia_moda": 2
+     },
+     "origen": "Von Hand: Summe 10,5 / 4 = 2,6250; geordnet: 1,5; 2,5; 2,5; 4; Median 2,5; häufigste Werte: 2,5 (2-mal)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       -3,
+       -1,
+       4
+      ]
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "mediana": -1,
+      "num_modas": 3,
+      "moda_menor": -3,
+      "frecuencia_moda": 1,
+      "sin_repetidos": true
+     },
+     "origen": "Grenzfall von Hand: Summe 0 / 3 = 0,0000; geordnet: -3; -1; 4; Median -1; häufigste Werte: alle Werte einmal (keine Wiederholung)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       7
+      ]
+     },
+     "esperado": 7,
+     "esperado_detalle": {
+      "mediana": 7,
+      "n": 1,
+      "num_modas": 1,
+      "moda_menor": 7,
+      "frecuencia_moda": 1,
+      "sin_repetidos": false,
+      "rango": 0
+     },
+     "origen": "Grenzfall von Hand: Summe 7 / 1 = 7,0000; geordnet: 7; Median 7; häufigste Werte: 7 (1-mal)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     "esperado": 2.5,
+     "esperado_detalle": {
+      "mediana": 2.5,
+      "num_modas": 4,
+      "suma": 10
+     },
+     "origen": "Von Hand: Summe 10 / 4 = 2,5000; geordnet: 1; 2; 3; 4; Median 2,5; häufigste Werte: alle Werte einmal (keine Wiederholung)"
+    }
+   ],
+   "calculadora": "media_mediana_moda",
+   "idioma": "de",
+   "pais": "DE",
+   "referencias": [
+    "Destatis, eLearning «Mittelwerte und Durchschnitte», 14.5 Median. https://service.destatis.de/eLearning/modul14/lm_pg_823.html (Seite geöffnet am 19.12.2026: Der Median teilt eine der Größe nach geordnete Reihe in gleich große Hälften; bei einer ungeraden Anzahl von Werten liegt er in der Mitte, bei einer geraden Anzahl ist er das arithmetische Mittel der beiden mittleren Werte).",
+    "Destatis, eLearning «Mittelwerte und Durchschnitte», 14.2 Arithmetisches Mittel. https://service.destatis.de/eLearning/modul14/lm_pg_796.html (Seite geöffnet am 19.12.2026: Summe aller Einzelwerte geteilt durch ihre Anzahl).",
+    "Destatis, eLearning «Mittelwerte und Durchschnitte», 14.6 Modalwert. https://service.destatis.de/eLearning/modul14/lm_pg_833.html (Seite geöffnet am 19.12.2026: Modalwert = Merkmalsausprägung mit der größten Häufigkeit; es können mehrere Modalwerte gleichzeitig vorhanden sein)."
+   ]
+  },
+  {
+   "id": "media_mediana_moda__en-us",
+   "descripcion": "Arithmetic mean, median and mode of a list of values (1 to 500), with a dot plot of the data.",
+   "fuente": "NIST (National Institute of Standards and Technology, United States), NIST/SEMATECH e-Handbook of Statistical Methods, section 1.3.5.1 «Measures of Location» (mean, median and mode)",
+   "url_fuente": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm",
+   "tipo_fuente": "oficial",
+   "formula": "Mean = Σx / n; median = middle value of the sorted data (odd n) or average of the two middle values (even n); mode = most frequent value (if several tie, all are shown)",
+   "verificado_el": "2026-12-19",
+   "modulo": "media_mediana_moda",
+   "avisos_obligatorios": [
+    "rough calculation"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "datos": [
+       5,
+       5,
+       6,
+       8,
+       8,
+       10,
+       10
+      ]
+     },
+     "esperado": 7.4286,
+     "esperado_detalle": {
+      "mediana": 8,
+      "n": 7,
+      "suma": 52,
+      "num_modas": 3,
+      "moda_menor": 5,
+      "frecuencia_moda": 2
+     },
+     "origen": "By hand: sum 52 / 7 = 7.4286; sorted: 5, 5, 6, 8, 8, 10, 10; median 8; most frequent: 5 (2 times), 8 (2 times), 10 (2 times)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       5,
+       5,
+       6,
+       8,
+       8,
+       10
+      ]
+     },
+     "esperado": 7,
+     "esperado_detalle": {
+      "mediana": 7,
+      "n": 6,
+      "suma": 42,
+      "num_modas": 2,
+      "moda_menor": 5,
+      "frecuencia_moda": 2
+     },
+     "origen": "By hand: sum 42 / 6 = 7.0000; sorted: 5, 5, 6, 8, 8, 10; median 7; most frequent: 5 (2 times), 8 (2 times)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       5,
+       5,
+       6,
+       8,
+       8,
+       10,
+       100
+      ]
+     },
+     "esperado": 20.2857,
+     "esperado_detalle": {
+      "mediana": 8,
+      "n": 7,
+      "suma": 142,
+      "num_modas": 2,
+      "moda_menor": 5
+     },
+     "origen": "By hand: sum 142 / 7 = 20.2857; sorted: 5, 5, 6, 8, 8, 10, 100; median 8; most frequent: 5 (2 times), 8 (2 times)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       9,
+       1,
+       5,
+       5,
+       3
+      ]
+     },
+     "esperado": 4.6,
+     "esperado_detalle": {
+      "mediana": 5,
+      "num_modas": 1,
+      "moda_menor": 5,
+      "frecuencia_moda": 2,
+      "minimo": 1,
+      "maximo": 9,
+      "rango": 8
+     },
+     "origen": "By hand: sum 23 / 5 = 4.6000; sorted: 1, 3, 5, 5, 9; median 5; most frequent: 5 (2 times)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1.5,
+       2.5,
+       2.5,
+       4
+      ]
+     },
+     "esperado": 2.625,
+     "esperado_detalle": {
+      "mediana": 2.5,
+      "num_modas": 1,
+      "moda_menor": 2.5,
+      "frecuencia_moda": 2
+     },
+     "origen": "By hand: sum 10.5 / 4 = 2.6250; sorted: 1.5, 2.5, 2.5, 4; median 2.5; most frequent: 2.5 (2 times)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       -3,
+       -1,
+       4
+      ]
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "mediana": -1,
+      "num_modas": 3,
+      "moda_menor": -3,
+      "frecuencia_moda": 1,
+      "sin_repetidos": true
+     },
+     "origen": "Boundary case by hand: sum 0 / 3 = 0.0000; sorted: -3, -1, 4; median -1; most frequent: all values once (no repeats)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       7
+      ]
+     },
+     "esperado": 7,
+     "esperado_detalle": {
+      "mediana": 7,
+      "n": 1,
+      "num_modas": 1,
+      "moda_menor": 7,
+      "frecuencia_moda": 1,
+      "sin_repetidos": false,
+      "rango": 0
+     },
+     "origen": "Boundary case by hand: sum 7 / 1 = 7.0000; sorted: 7; median 7; most frequent: 7 (1 times)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     "esperado": 2.5,
+     "esperado_detalle": {
+      "mediana": 2.5,
+      "num_modas": 4,
+      "suma": 10
+     },
+     "origen": "By hand: sum 10 / 4 = 2.5000; sorted: 1, 2, 3, 4; median 2.5; most frequent: all values once (no repeats)"
+    }
+   ],
+   "calculadora": "media_mediana_moda",
+   "idioma": "en-us",
+   "pais": "US",
+   "referencias": [
+    "NIST/SEMATECH e-Handbook of Statistical Methods, 1.3.5.1 Measures of Location. https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm (page opened on 12/19/2026: mean = sum of the data points divided by the number of data points; median = Y((N+1)/2) if N is odd and (Y(N/2) + Y(N/2+1))/2 if N is even, with the data sorted; mode = value of the sample that occurs with the greatest frequency, not necessarily unique). The handbook is not a Census Bureau or BLS page: no mode definition was found on the Census Bureau or BLS pages that were checked."
+   ]
+  },
+  {
+   "id": "media_mediana_moda__it",
+   "descripcion": "Media aritmetica, mediana e moda di un elenco di valori (da 1 a 500), con un diagramma a punti dei dati.",
+   "fuente": "Istat (Istituto nazionale di statistica), Glossario (Dire Fare Capire: media aritmetica, mediana, moda) e scheda «La mediana» (mediana con numero dispari e pari di dati)",
+   "url_fuente": "https://www.istat.it/storage/Dire-Fare-Capire/Glossario.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Media = Σx / n; mediana = valore centrale dei dati ordinati (n dispari) o semisomma dei due valori centrali (n pari); moda = valore più frequente (a parità vengono mostrati tutti)",
+   "verificado_el": "2026-12-19",
+   "modulo": "media_mediana_moda",
+   "avisos_obligatorios": [
+    "calcolo orientativo"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "datos": [
+       5,
+       5,
+       6,
+       8,
+       8,
+       10,
+       10
+      ]
+     },
+     "esperado": 7.4286,
+     "esperado_detalle": {
+      "mediana": 8,
+      "n": 7,
+      "suma": 52,
+      "num_modas": 3,
+      "moda_menor": 5,
+      "frecuencia_moda": 2
+     },
+     "origen": "A mano: somma 52 / 7 = 7,4286; ordinati: 5; 5; 6; 8; 8; 10; 10; mediana 8; più frequenti: 5 (2 volte); 8 (2 volte); 10 (2 volte)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       5,
+       5,
+       6,
+       8,
+       8,
+       10
+      ]
+     },
+     "esperado": 7,
+     "esperado_detalle": {
+      "mediana": 7,
+      "n": 6,
+      "suma": 42,
+      "num_modas": 2,
+      "moda_menor": 5,
+      "frecuencia_moda": 2
+     },
+     "origen": "A mano: somma 42 / 6 = 7,0000; ordinati: 5; 5; 6; 8; 8; 10; mediana 7; più frequenti: 5 (2 volte); 8 (2 volte)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       5,
+       5,
+       6,
+       8,
+       8,
+       10,
+       100
+      ]
+     },
+     "esperado": 20.2857,
+     "esperado_detalle": {
+      "mediana": 8,
+      "n": 7,
+      "suma": 142,
+      "num_modas": 2,
+      "moda_menor": 5
+     },
+     "origen": "A mano: somma 142 / 7 = 20,2857; ordinati: 5; 5; 6; 8; 8; 10; 100; mediana 8; più frequenti: 5 (2 volte); 8 (2 volte)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       9,
+       1,
+       5,
+       5,
+       3
+      ]
+     },
+     "esperado": 4.6,
+     "esperado_detalle": {
+      "mediana": 5,
+      "num_modas": 1,
+      "moda_menor": 5,
+      "frecuencia_moda": 2,
+      "minimo": 1,
+      "maximo": 9,
+      "rango": 8
+     },
+     "origen": "A mano: somma 23 / 5 = 4,6000; ordinati: 1; 3; 5; 5; 9; mediana 5; più frequenti: 5 (2 volte)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1.5,
+       2.5,
+       2.5,
+       4
+      ]
+     },
+     "esperado": 2.625,
+     "esperado_detalle": {
+      "mediana": 2.5,
+      "num_modas": 1,
+      "moda_menor": 2.5,
+      "frecuencia_moda": 2
+     },
+     "origen": "A mano: somma 10,5 / 4 = 2,6250; ordinati: 1,5; 2,5; 2,5; 4; mediana 2,5; più frequenti: 2,5 (2 volte)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       -3,
+       -1,
+       4
+      ]
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "mediana": -1,
+      "num_modas": 3,
+      "moda_menor": -3,
+      "frecuencia_moda": 1,
+      "sin_repetidos": true
+     },
+     "origen": "Caso limite a mano: somma 0 / 3 = 0,0000; ordinati: -3; -1; 4; mediana -1; più frequenti: tutti i valori una volta (nessuna ripetizione)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       7
+      ]
+     },
+     "esperado": 7,
+     "esperado_detalle": {
+      "mediana": 7,
+      "n": 1,
+      "num_modas": 1,
+      "moda_menor": 7,
+      "frecuencia_moda": 1,
+      "sin_repetidos": false,
+      "rango": 0
+     },
+     "origen": "Caso limite a mano: somma 7 / 1 = 7,0000; ordinati: 7; mediana 7; più frequenti: 7 (1 volte)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     "esperado": 2.5,
+     "esperado_detalle": {
+      "mediana": 2.5,
+      "num_modas": 4,
+      "suma": 10
+     },
+     "origen": "A mano: somma 10 / 4 = 2,5000; ordinati: 1; 2; 3; 4; mediana 2,5; più frequenti: tutti i valori una volta (nessuna ripetizione)"
+    }
+   ],
+   "calculadora": "media_mediana_moda",
+   "idioma": "it",
+   "pais": "IT",
+   "referencias": [
+    "Istat, Glossario (Dire Fare Capire). https://www.istat.it/storage/Dire-Fare-Capire/Glossario.pdf (documento aperto il 19/12/2026: media aritmetica = indice che si ottiene sommando tutti i valori osservati e dividendoli per il numero di unità statistiche; mediana = modalità che divide in due parti di uguale numerosità la graduatoria delle osservazioni; moda = modalità che si presenta con la frequenza più elevata).",
+    "Istat, scheda «La mediana». https://www.istat.it/wp-content/uploads/2024/03/mediana.pdf (documento aperto il 19/12/2026: con un numero dispari di dati la mediana è il valore nel posto centrale (n+1)/2; con un numero pari si fa la semisomma dei due valori nelle posizioni n/2 e (n/2)+1). Le fonti Istat aperte non indicano come trattare più mode con la stessa frequenza: la calcolatrice le mostra tutte."
+   ]
+  },
+  {
+   "id": "precio_por_unidad__de",
+   "descripcion": "Grundpreis pro Kilogramm, Liter oder Stück von bis zu drei Angeboten, um das günstigste zu erkennen, mit Umrechnung zwischen g, kg, ml, cl, l und Stück.",
+   "fuente": "Preisangabenverordnung (PAngV, Bundesrepublik Deutschland), § 2 Nr. 3 und 4 (Gesamtpreis, Grundpreis), § 4 (Pflicht zur Angabe des Grundpreises) und § 5 Abs. 1 (Mengeneinheit)",
+   "url_fuente": "https://www.gesetze-im-internet.de/pangv_2022/__5.html",
+   "tipo_fuente": "oficial",
+   "formula": "Grundpreis = Gesamtpreis (inkl. Umsatzsteuer) / Menge in kg, l oder Stück; 1 kg = 1.000 g; 1 l = 100 cl = 1.000 ml",
+   "verificado_el": "2026-12-19",
+   "modulo": "precio_por_unidad",
+   "avisos_obligatorios": [
+    "Vergleichen Sie nur gleichwertige Produkte"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "precio_a": 2.49,
+      "cantidad_a": 750,
+      "unidad_a": "g",
+      "precio_b": 4.2,
+      "cantidad_b": 1.5,
+      "unidad_b": "kg"
+     },
+     "esperado": 2.8,
+     "esperado_detalle": {
+      "unidad_base": "kg",
+      "ppu_a": 3.32,
+      "ppu_b": 2.8,
+      "mejor": "b",
+      "empate": false,
+      "mejor_ppu": 2.8,
+      "ahorro_pct": 15.6627
+     },
+     "origen": "Von Hand: A: 2,49 € / 750 g = 0,75 kg = 3,3200 €/kg; B: 4,2 € / 1,5 kg = 2,8000 €/kg"
+    },
+    {
+     "entrada": {
+      "precio_a": 1.35,
+      "cantidad_a": 1,
+      "unidad_a": "l",
+      "precio_b": 0.69,
+      "cantidad_b": 500,
+      "unidad_b": "ml",
+      "precio_c": 2.1,
+      "cantidad_c": 150,
+      "unidad_c": "cl"
+     },
+     "esperado": 1.35,
+     "esperado_detalle": {
+      "unidad_base": "l",
+      "ppu_a": 1.35,
+      "ppu_b": 1.38,
+      "mejor": "a",
+      "empate": false,
+      "mejor_ppu": 1.35,
+      "ahorro_pct": 3.5714,
+      "ppu_c": 1.4
+     },
+     "origen": "Von Hand: A: 1,35 € / 1 l = 1,3500 €/l; B: 0,69 € / 500 ml = 0,5 l = 1,3800 €/l; C: 2,1 € / 150 cl = 1,5 l = 1,4000 €/l"
+    },
+    {
+     "entrada": {
+      "precio_a": 3.6,
+      "cantidad_a": 12,
+      "unidad_a": "ud",
+      "precio_b": 1.5,
+      "cantidad_b": 6,
+      "unidad_b": "ud"
+     },
+     "esperado": 0.25,
+     "esperado_detalle": {
+      "unidad_base": "ud",
+      "ppu_a": 0.3,
+      "ppu_b": 0.25,
+      "mejor": "b",
+      "empate": false,
+      "mejor_ppu": 0.25,
+      "ahorro_pct": 16.6667
+     },
+     "origen": "Von Hand: A: 3,6 € / 12 Stück = 0,3000 €/Stück; B: 1,5 € / 6 Stück = 0,2500 €/Stück"
+    },
+    {
+     "entrada": {
+      "precio_a": 2,
+      "cantidad_a": 1,
+      "unidad_a": "kg",
+      "precio_b": 1,
+      "cantidad_b": 500,
+      "unidad_b": "g"
+     },
+     "esperado": 2.0,
+     "esperado_detalle": {
+      "unidad_base": "kg",
+      "ppu_a": 2.0,
+      "ppu_b": 2.0,
+      "mejor": "a",
+      "empate": true,
+      "mejor_ppu": 2.0,
+      "ahorro_pct": 0.0
+     },
+     "origen": "Gleichstand von Hand: A: 2 € / 1 kg = 2,0000 €/kg; B: 1 € / 500 g = 0,5 kg = 2,0000 €/kg"
+    },
+    {
+     "entrada": {
+      "precio_a": 5,
+      "cantidad_a": 250,
+      "unidad_a": "g",
+      "precio_b": 9,
+      "cantidad_b": 500,
+      "unidad_b": "g",
+      "precio_c": 16,
+      "cantidad_c": 1,
+      "unidad_c": "kg"
+     },
+     "esperado": 16.0,
+     "esperado_detalle": {
+      "unidad_base": "kg",
+      "ppu_a": 20.0,
+      "ppu_b": 18.0,
+      "mejor": "c",
+      "empate": false,
+      "mejor_ppu": 16.0,
+      "ahorro_pct": 20.0,
+      "ppu_c": 16.0
+     },
+     "origen": "Von Hand: A: 5 € / 250 g = 0,25 kg = 20,0000 €/kg; B: 9 € / 500 g = 0,5 kg = 18,0000 €/kg; C: 16 € / 1 kg = 16,0000 €/kg"
+    },
+    {
+     "entrada": {
+      "precio_a": 0.01,
+      "cantidad_a": 10,
+      "unidad_a": "g",
+      "precio_b": 0.5,
+      "cantidad_b": 1,
+      "unidad_b": "kg"
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "unidad_base": "kg",
+      "ppu_a": 1.0,
+      "ppu_b": 0.5,
+      "mejor": "b",
+      "empate": false,
+      "mejor_ppu": 0.5,
+      "ahorro_pct": 50.0
+     },
+     "origen": "Grenzfall von Hand: A: 0,01 € / 10 g = 0,01 kg = 1,0000 €/kg; B: 0,5 € / 1 kg = 0,5000 €/kg"
+    }
+   ],
+   "calculadora": "precio_por_unidad",
+   "idioma": "de",
+   "pais": "DE",
+   "referencias": [
+    "Preisangabenverordnung (PAngV), § 5 Mengeneinheit für die Angabe des Grundpreises. https://www.gesetze-im-internet.de/pangv_2022/__5.html (Seite geöffnet am 19.12.2026: Abs. 1, die Mengeneinheit für den Grundpreis ist jeweils 1 Kilogramm, 1 Liter, 1 Kubikmeter, 1 Meter oder 1 Quadratmeter der Ware).",
+    "Preisangabenverordnung (PAngV), § 2 Begriffsbestimmungen. https://www.gesetze-im-internet.de/pangv_2022/__2.html (Seite geöffnet am 19.12.2026: Nr. 3, Gesamtpreis = Preis einschließlich Umsatzsteuer und sonstiger Preisbestandteile; Nr. 4, Grundpreis = Preis je Mengeneinheit einer Ware einschließlich Umsatzsteuer und sonstiger Preisbestandteile).",
+    "Preisangabenverordnung (PAngV), § 4 Pflicht zur Angabe des Grundpreises. https://www.gesetze-im-internet.de/pangv_2022/__4.html (Seite geöffnet am 19.12.2026: Waren nach Gewicht, Volumen, Länge oder Fläche; Stückzahlen nennt die Vorschrift nicht, der Rechner wendet dieselbe Rechnung auch auf Stückpreise an)."
+   ]
+  },
+  {
+   "id": "precio_por_unidad__en-us",
+   "descripcion": "Price per kilogram, liter or unit of up to three offers to see which one is cheaper, converting between g, kg, mL, cL, L and units.",
+   "fuente": "NIST (National Institute of Standards and Technology, United States), Handbook 130 (2026 edition), Section IV.C «Uniform Unit Pricing Regulation», section 2 «Terms for Unit Pricing»",
+   "url_fuente": "https://nvlpubs.nist.gov/nistpubs/hb/2025/NIST.HB.130-2026.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "unit price = total price / quantity expressed in kg, L or units; 1 kg = 1,000 g; 1 L = 100 cL = 1,000 mL",
+   "verificado_el": "2026-12-19",
+   "modulo": "precio_por_unidad",
+   "avisos_obligatorios": [
+    "Compare only equivalent products"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "precio_a": 2.49,
+      "cantidad_a": 750,
+      "unidad_a": "g",
+      "precio_b": 4.2,
+      "cantidad_b": 1.5,
+      "unidad_b": "kg"
+     },
+     "esperado": 2.8,
+     "esperado_detalle": {
+      "unidad_base": "kg",
+      "ppu_a": 3.32,
+      "ppu_b": 2.8,
+      "mejor": "b",
+      "empate": false,
+      "mejor_ppu": 2.8,
+      "ahorro_pct": 15.6627
+     },
+     "origen": "By hand: A: 2.49 $ / 750 g = 0.75 kg = 3.3200 $/kg; B: 4.2 $ / 1.5 kg = 2.8000 $/kg"
+    },
+    {
+     "entrada": {
+      "precio_a": 1.35,
+      "cantidad_a": 1,
+      "unidad_a": "l",
+      "precio_b": 0.69,
+      "cantidad_b": 500,
+      "unidad_b": "ml",
+      "precio_c": 2.1,
+      "cantidad_c": 150,
+      "unidad_c": "cl"
+     },
+     "esperado": 1.35,
+     "esperado_detalle": {
+      "unidad_base": "l",
+      "ppu_a": 1.35,
+      "ppu_b": 1.38,
+      "mejor": "a",
+      "empate": false,
+      "mejor_ppu": 1.35,
+      "ahorro_pct": 3.5714,
+      "ppu_c": 1.4
+     },
+     "origen": "By hand: A: 1.35 $ / 1 L = 1.3500 $/L; B: 0.69 $ / 500 mL = 0.5 l = 1.3800 $/L; C: 2.1 $ / 150 cL = 1.5 l = 1.4000 $/L"
+    },
+    {
+     "entrada": {
+      "precio_a": 3.6,
+      "cantidad_a": 12,
+      "unidad_a": "ud",
+      "precio_b": 1.5,
+      "cantidad_b": 6,
+      "unidad_b": "ud"
+     },
+     "esperado": 0.25,
+     "esperado_detalle": {
+      "unidad_base": "ud",
+      "ppu_a": 0.3,
+      "ppu_b": 0.25,
+      "mejor": "b",
+      "empate": false,
+      "mejor_ppu": 0.25,
+      "ahorro_pct": 16.6667
+     },
+     "origen": "By hand: A: 3.6 $ / 12 units = 0.3000 $/unit; B: 1.5 $ / 6 units = 0.2500 $/unit"
+    },
+    {
+     "entrada": {
+      "precio_a": 2,
+      "cantidad_a": 1,
+      "unidad_a": "kg",
+      "precio_b": 1,
+      "cantidad_b": 500,
+      "unidad_b": "g"
+     },
+     "esperado": 2.0,
+     "esperado_detalle": {
+      "unidad_base": "kg",
+      "ppu_a": 2.0,
+      "ppu_b": 2.0,
+      "mejor": "a",
+      "empate": true,
+      "mejor_ppu": 2.0,
+      "ahorro_pct": 0.0
+     },
+     "origen": "Tie by hand: A: 2 $ / 1 kg = 2.0000 $/kg; B: 1 $ / 500 g = 0.5 kg = 2.0000 $/kg"
+    },
+    {
+     "entrada": {
+      "precio_a": 5,
+      "cantidad_a": 250,
+      "unidad_a": "g",
+      "precio_b": 9,
+      "cantidad_b": 500,
+      "unidad_b": "g",
+      "precio_c": 16,
+      "cantidad_c": 1,
+      "unidad_c": "kg"
+     },
+     "esperado": 16.0,
+     "esperado_detalle": {
+      "unidad_base": "kg",
+      "ppu_a": 20.0,
+      "ppu_b": 18.0,
+      "mejor": "c",
+      "empate": false,
+      "mejor_ppu": 16.0,
+      "ahorro_pct": 20.0,
+      "ppu_c": 16.0
+     },
+     "origen": "By hand: A: 5 $ / 250 g = 0.25 kg = 20.0000 $/kg; B: 9 $ / 500 g = 0.5 kg = 18.0000 $/kg; C: 16 $ / 1 kg = 16.0000 $/kg"
+    },
+    {
+     "entrada": {
+      "precio_a": 0.01,
+      "cantidad_a": 10,
+      "unidad_a": "g",
+      "precio_b": 0.5,
+      "cantidad_b": 1,
+      "unidad_b": "kg"
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "unidad_base": "kg",
+      "ppu_a": 1.0,
+      "ppu_b": 0.5,
+      "mejor": "b",
+      "empate": false,
+      "mejor_ppu": 0.5,
+      "ahorro_pct": 50.0
+     },
+     "origen": "Boundary case by hand: A: 0.01 $ / 10 g = 0.01 kg = 1.0000 $/kg; B: 0.5 $ / 1 kg = 0.5000 $/kg"
+    }
+   ],
+   "calculadora": "precio_por_unidad",
+   "idioma": "en-us",
+   "pais": "US",
+   "referencias": [
+    "NIST Handbook 130 (2026), Uniform Laws and Regulations in the Areas of Legal Metrology and Fuel Quality, IV.C Uniform Unit Pricing Regulation. https://nvlpubs.nist.gov/nistpubs/hb/2025/NIST.HB.130-2026.pdf, DOI https://doi.org/10.6028/NIST.HB.130-2026 (document opened on 12/19/2026: section 2, the unit price of a commodity in all package sizes offered is uniformly and consistently expressed as price per kilogram or 100 g, or per pound or ounce, for weight; per liter or 100 mL, or per gallon, quart, pint or fluid ounce, for liquid volume; per individual unit for count; section 5(c)(3), the total retail sales price is shown with the price per appropriate unit). The regulation is a model for the states; this calculator does not use US customary units or the 100 g and 100 mL bases."
+   ]
+  },
+  {
+   "id": "precio_por_unidad__fr",
+   "descripcion": "Prix au kilo, au litre ou à l’unité de trois offres au maximum pour savoir laquelle est la moins chère, avec conversion entre g, kg, ml, cl, l et unités.",
+   "fuente": "Institut national de la consommation (INC, établissement public), fiche «L’information sur les prix pour certains biens et services» (prix à l’unité de mesure, arrêté du 16 novembre 1999)",
+   "url_fuente": "https://www.inc-conso.fr/content/linformation-sur-les-prix-pour-certains-biens-et-services",
+   "tipo_fuente": "oficial",
+   "formula": "prix à l’unité de mesure = prix TTC / quantité exprimée en kg, l ou unités ; 1 kg = 1 000 g ; 1 l = 100 cl = 1 000 ml",
+   "verificado_el": "2026-12-19",
+   "modulo": "precio_por_unidad",
+   "avisos_obligatorios": [
+    "Comparez uniquement des produits équivalents"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "precio_a": 2.49,
+      "cantidad_a": 750,
+      "unidad_a": "g",
+      "precio_b": 4.2,
+      "cantidad_b": 1.5,
+      "unidad_b": "kg"
+     },
+     "esperado": 2.8,
+     "esperado_detalle": {
+      "unidad_base": "kg",
+      "ppu_a": 3.32,
+      "ppu_b": 2.8,
+      "mejor": "b",
+      "empate": false,
+      "mejor_ppu": 2.8,
+      "ahorro_pct": 15.6627
+     },
+     "origen": "À la main : A: 2,49 € / 750 g = 0,75 kg = 3,3200 €/kg; B: 4,2 € / 1,5 kg = 2,8000 €/kg"
+    },
+    {
+     "entrada": {
+      "precio_a": 1.35,
+      "cantidad_a": 1,
+      "unidad_a": "l",
+      "precio_b": 0.69,
+      "cantidad_b": 500,
+      "unidad_b": "ml",
+      "precio_c": 2.1,
+      "cantidad_c": 150,
+      "unidad_c": "cl"
+     },
+     "esperado": 1.35,
+     "esperado_detalle": {
+      "unidad_base": "l",
+      "ppu_a": 1.35,
+      "ppu_b": 1.38,
+      "mejor": "a",
+      "empate": false,
+      "mejor_ppu": 1.35,
+      "ahorro_pct": 3.5714,
+      "ppu_c": 1.4
+     },
+     "origen": "À la main : A: 1,35 € / 1 l = 1,3500 €/l; B: 0,69 € / 500 ml = 0,5 l = 1,3800 €/l; C: 2,1 € / 150 cl = 1,5 l = 1,4000 €/l"
+    },
+    {
+     "entrada": {
+      "precio_a": 3.6,
+      "cantidad_a": 12,
+      "unidad_a": "ud",
+      "precio_b": 1.5,
+      "cantidad_b": 6,
+      "unidad_b": "ud"
+     },
+     "esperado": 0.25,
+     "esperado_detalle": {
+      "unidad_base": "ud",
+      "ppu_a": 0.3,
+      "ppu_b": 0.25,
+      "mejor": "b",
+      "empate": false,
+      "mejor_ppu": 0.25,
+      "ahorro_pct": 16.6667
+     },
+     "origen": "À la main : A: 3,6 € / 12 unités = 0,3000 €/unité; B: 1,5 € / 6 unités = 0,2500 €/unité"
+    },
+    {
+     "entrada": {
+      "precio_a": 2,
+      "cantidad_a": 1,
+      "unidad_a": "kg",
+      "precio_b": 1,
+      "cantidad_b": 500,
+      "unidad_b": "g"
+     },
+     "esperado": 2.0,
+     "esperado_detalle": {
+      "unidad_base": "kg",
+      "ppu_a": 2.0,
+      "ppu_b": 2.0,
+      "mejor": "a",
+      "empate": true,
+      "mejor_ppu": 2.0,
+      "ahorro_pct": 0.0
+     },
+     "origen": "Égalité à la main : A: 2 € / 1 kg = 2,0000 €/kg; B: 1 € / 500 g = 0,5 kg = 2,0000 €/kg"
+    },
+    {
+     "entrada": {
+      "precio_a": 5,
+      "cantidad_a": 250,
+      "unidad_a": "g",
+      "precio_b": 9,
+      "cantidad_b": 500,
+      "unidad_b": "g",
+      "precio_c": 16,
+      "cantidad_c": 1,
+      "unidad_c": "kg"
+     },
+     "esperado": 16.0,
+     "esperado_detalle": {
+      "unidad_base": "kg",
+      "ppu_a": 20.0,
+      "ppu_b": 18.0,
+      "mejor": "c",
+      "empate": false,
+      "mejor_ppu": 16.0,
+      "ahorro_pct": 20.0,
+      "ppu_c": 16.0
+     },
+     "origen": "À la main : A: 5 € / 250 g = 0,25 kg = 20,0000 €/kg; B: 9 € / 500 g = 0,5 kg = 18,0000 €/kg; C: 16 € / 1 kg = 16,0000 €/kg"
+    },
+    {
+     "entrada": {
+      "precio_a": 0.01,
+      "cantidad_a": 10,
+      "unidad_a": "g",
+      "precio_b": 0.5,
+      "cantidad_b": 1,
+      "unidad_b": "kg"
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "unidad_base": "kg",
+      "ppu_a": 1.0,
+      "ppu_b": 0.5,
+      "mejor": "b",
+      "empate": false,
+      "mejor_ppu": 0.5,
+      "ahorro_pct": 50.0
+     },
+     "origen": "Cas limite à la main : A: 0,01 € / 10 g = 0,01 kg = 1,0000 €/kg; B: 0,5 € / 1 kg = 0,5000 €/kg"
+    }
+   ],
+   "calculadora": "precio_por_unidad",
+   "idioma": "fr",
+   "pais": "FR",
+   "referencias": [
+    "INC, «L’information sur les prix pour certains biens et services». https://www.inc-conso.fr/content/linformation-sur-les-prix-pour-certains-biens-et-services (page ouverte le 19/12/2026 : l’affichage du prix à l’unité de mesure est obligatoire pour certains produits préemballés listés à l’annexe de l’arrêté du 16 novembre 1999 ; l’étiquette comporte, en plus du prix de vente, la quantité nette selon l’unité de poids ou de mesure : au kilo, à l’hectogramme, au litre, au décilitre ; pour comparer des produits similaires, regarder le prix au kilo ou au litre).",
+    "Service-Public.fr (entreprise), «Affichage des prix : règles à respecter». https://entreprendre.service-public.gouv.fr/vosdroits/F34344 (page ouverte le 19/12/2026, en version anglaise : le prix est exprimé en euros, toutes taxes comprises, TVA incluse). Le texte de l’arrêté sur Légifrance n’a pas pu être ouvert (accès refusé) : la formule repose sur ces deux pages."
+   ]
+  },
+  {
+   "id": "precio_por_unidad__it",
+   "descripcion": "Prezzo al chilo, al litro o al pezzo di al massimo tre offerte per capire quale costa meno, con conversione tra g, kg, ml, cl, l e pezzi.",
+   "fuente": "Codice del consumo (decreto legislativo 6 settembre 2005, n. 206), art. 13 (definizioni: prezzo di vendita e prezzo per unità di misura), art. 14 (campo di applicazione) e art. 15 (modalità di indicazione)",
+   "url_fuente": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206~art13",
+   "tipo_fuente": "oficial",
+   "formula": "prezzo per unità di misura = prezzo finale (con IVA) / quantità espressa in kg, l o pezzi; 1 kg = 1.000 g; 1 l = 100 cl = 1.000 ml",
+   "verificado_el": "2026-12-19",
+   "modulo": "precio_por_unidad",
+   "avisos_obligatorios": [
+    "Confronta solo prodotti equivalenti"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "precio_a": 2.49,
+      "cantidad_a": 750,
+      "unidad_a": "g",
+      "precio_b": 4.2,
+      "cantidad_b": 1.5,
+      "unidad_b": "kg"
+     },
+     "esperado": 2.8,
+     "esperado_detalle": {
+      "unidad_base": "kg",
+      "ppu_a": 3.32,
+      "ppu_b": 2.8,
+      "mejor": "b",
+      "empate": false,
+      "mejor_ppu": 2.8,
+      "ahorro_pct": 15.6627
+     },
+     "origen": "A mano: A: 2,49 € / 750 g = 0,75 kg = 3,3200 €/kg; B: 4,2 € / 1,5 kg = 2,8000 €/kg"
+    },
+    {
+     "entrada": {
+      "precio_a": 1.35,
+      "cantidad_a": 1,
+      "unidad_a": "l",
+      "precio_b": 0.69,
+      "cantidad_b": 500,
+      "unidad_b": "ml",
+      "precio_c": 2.1,
+      "cantidad_c": 150,
+      "unidad_c": "cl"
+     },
+     "esperado": 1.35,
+     "esperado_detalle": {
+      "unidad_base": "l",
+      "ppu_a": 1.35,
+      "ppu_b": 1.38,
+      "mejor": "a",
+      "empate": false,
+      "mejor_ppu": 1.35,
+      "ahorro_pct": 3.5714,
+      "ppu_c": 1.4
+     },
+     "origen": "A mano: A: 1,35 € / 1 l = 1,3500 €/l; B: 0,69 € / 500 ml = 0,5 l = 1,3800 €/l; C: 2,1 € / 150 cl = 1,5 l = 1,4000 €/l"
+    },
+    {
+     "entrada": {
+      "precio_a": 3.6,
+      "cantidad_a": 12,
+      "unidad_a": "ud",
+      "precio_b": 1.5,
+      "cantidad_b": 6,
+      "unidad_b": "ud"
+     },
+     "esperado": 0.25,
+     "esperado_detalle": {
+      "unidad_base": "ud",
+      "ppu_a": 0.3,
+      "ppu_b": 0.25,
+      "mejor": "b",
+      "empate": false,
+      "mejor_ppu": 0.25,
+      "ahorro_pct": 16.6667
+     },
+     "origen": "A mano: A: 3,6 € / 12 unità = 0,3000 €/unità; B: 1,5 € / 6 unità = 0,2500 €/unità"
+    },
+    {
+     "entrada": {
+      "precio_a": 2,
+      "cantidad_a": 1,
+      "unidad_a": "kg",
+      "precio_b": 1,
+      "cantidad_b": 500,
+      "unidad_b": "g"
+     },
+     "esperado": 2.0,
+     "esperado_detalle": {
+      "unidad_base": "kg",
+      "ppu_a": 2.0,
+      "ppu_b": 2.0,
+      "mejor": "a",
+      "empate": true,
+      "mejor_ppu": 2.0,
+      "ahorro_pct": 0.0
+     },
+     "origen": "Parità a mano: A: 2 € / 1 kg = 2,0000 €/kg; B: 1 € / 500 g = 0,5 kg = 2,0000 €/kg"
+    },
+    {
+     "entrada": {
+      "precio_a": 5,
+      "cantidad_a": 250,
+      "unidad_a": "g",
+      "precio_b": 9,
+      "cantidad_b": 500,
+      "unidad_b": "g",
+      "precio_c": 16,
+      "cantidad_c": 1,
+      "unidad_c": "kg"
+     },
+     "esperado": 16.0,
+     "esperado_detalle": {
+      "unidad_base": "kg",
+      "ppu_a": 20.0,
+      "ppu_b": 18.0,
+      "mejor": "c",
+      "empate": false,
+      "mejor_ppu": 16.0,
+      "ahorro_pct": 20.0,
+      "ppu_c": 16.0
+     },
+     "origen": "A mano: A: 5 € / 250 g = 0,25 kg = 20,0000 €/kg; B: 9 € / 500 g = 0,5 kg = 18,0000 €/kg; C: 16 € / 1 kg = 16,0000 €/kg"
+    },
+    {
+     "entrada": {
+      "precio_a": 0.01,
+      "cantidad_a": 10,
+      "unidad_a": "g",
+      "precio_b": 0.5,
+      "cantidad_b": 1,
+      "unidad_b": "kg"
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "unidad_base": "kg",
+      "ppu_a": 1.0,
+      "ppu_b": 0.5,
+      "mejor": "b",
+      "empate": false,
+      "mejor_ppu": 0.5,
+      "ahorro_pct": 50.0
+     },
+     "origen": "Caso limite a mano: A: 0,01 € / 10 g = 0,01 kg = 1,0000 €/kg; B: 0,5 € / 1 kg = 0,5000 €/kg"
+    }
+   ],
+   "calculadora": "precio_por_unidad",
+   "idioma": "it",
+   "pais": "IT",
+   "referencias": [
+    "Codice del consumo, art. 13 «Definizioni». https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206~art13 (pagina aperta il 19/12/2026: comma 1, lettera b), prezzo per unità di misura = prezzo finale, comprensivo dell’IVA e di ogni altra imposta, valido per una quantità di un chilogrammo, di un litro, di un metro, di un metro quadrato o di un metro cubo del prodotto o per una singola unità di quantità diversa, se impiegata generalmente e abitualmente per la commercializzazione di prodotti specifici).",
+    "Codice del consumo, art. 14 «Campo di applicazione». https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206~art14 (pagina aperta il 19/12/2026: comma 1, i prodotti recano, oltre al prezzo di vendita, il prezzo per unità di misura, per agevolare il raffronto dei prezzi; comma 2, non va indicato quando è identico al prezzo di vendita)."
    ]
   }
  ]
