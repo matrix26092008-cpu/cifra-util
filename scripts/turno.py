@@ -72,6 +72,12 @@ def main() -> int:
             r["publicar"] = ultima(pub) if "FALLO" not in pub else "FALLO: " + ultima(pub)
     encargos = sorted(p.stem for p in (RAIZ / "fabrica" / "encargos").glob("*.md")
                       if not (RAIZ / "fabrica" / "redaccion" / p.name).exists())
+    solo = json.loads((RAIZ / "fabrica" / "config.json").read_text(encoding="utf-8")).get("solo_categorias")
+    if solo:  # decisión del titular (19/12/2026): solo calculadoras, nada de textos de vivienda
+        sys.path.insert(0, str(RAIZ / "fabrica" / "lib"))
+        from catalogo import catalogo
+        cat = {t["slug"]: t.get("categoria") for t in catalogo().values()}
+        encargos = [e for e in encargos if cat.get(e) in solo]
     r["textos_por_redactar"] = encargos
     r["esperan_titular"] = ultima(correr(PY, "fabrica/aprobar.py", "lista"))
     correr(PY, "fabrica/ejecutar.py", "--estado")

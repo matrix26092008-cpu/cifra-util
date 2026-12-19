@@ -33,6 +33,9 @@ def main():
     devueltos = [{"tema": t, "categoria": c["categoria"], "puntuacion": float("inf"), "devuelto": True}
                  for t, c in cola.items() if t in temas]
     candidatos = devueltos + [t for t in radar["temas"] if t["tema"] not in cola]
+    solo = esp.config.get("solo_categorias")
+    if solo:  # decisión del titular (19/12/2026): solo calculadoras
+        candidatos = [c for c in candidatos if c["tema"] in temas and temas[c["tema"]].get("categoria") in solo]
     elegidos, descartes = seleccionar(candidatos, esp.registro(), esp.config["max_paginas_dia"],
                                       esp.config["max_fraccion_categoria"], hoy(), temas)
     piezas = []

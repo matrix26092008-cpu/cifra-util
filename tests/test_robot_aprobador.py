@@ -33,8 +33,13 @@ class Navegador(unittest.TestCase):
         self.assertFalse(R.a_incinerar(["tope diario de 300 aprobaciones automáticas: espera a mañana"]))
         self.assertFalse(R.a_incinerar([]))
 
-    def test_pensiones_e_impuestos_siempre_manuales(self):
-        self.assertEqual(R.CATEGORIAS_MANUALES, {"pensiones", "impuestos"})
+    def test_pensiones_e_impuestos_solo_con_formula_verificada(self):
+        # Decisión del titular (19/12/2026): el robot decide también pensiones e IRPF, pero el selector
+        # no las produce si su fórmula no está verificada contra BOE/AEAT.
+        self.assertEqual(R.CATEGORIAS_MANUALES, set())
+        from seleccion import bloqueo
+        for cat in ("pensiones", "impuestos"):
+            self.assertIn("no está verificada", bloqueo({"categoria": cat, "requiere_formula": "formula_inexistente"}) or "")
 
 
 if __name__ == "__main__":

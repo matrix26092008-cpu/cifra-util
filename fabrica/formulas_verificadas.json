@@ -143,6 +143,307 @@
    ],
    "no_incluye": "deducciones estatales y autonómicas (incluida la deducción por rendimientos del trabajo de 2025), anualidades por alimentos, rentas exentas con progresividad, mínimos por ascendientes y por discapacidad, otras rentas y reducciones (planes de pensiones, tributación conjunta), País Vasco y Navarra.",
    "comprobaciones_extra": "Escalas: cada tramo coincide con el anterior + resto × tipo (tolerancia 0,02 €). Art. 20: los tres tramos empalman sin saltos (7.302 € en 14.852; 2.364,34 € en 17.673,52; 0 € en 19.747,5), como los define el BOE; no hay ejemplo oficial de los tramos 2.º y 3.º."
+  },
+  {
+   "id": "edad_jubilacion",
+   "descripcion": "Edad ordinaria de jubilación del Régimen General según la fecha de nacimiento y los años y meses cotizados (art. 205.1.a y disposición transitoria 7.ª LGSS), con la fecha en que se cumple.",
+   "norma": "Texto refundido de la Ley General de la Seguridad Social (RDL 8/2015, BOE-A-2015-11724, texto consolidado con última actualización publicada el 25/11/2026): art. 205.1.a) y b) y disposición transitoria 7.ª. Cómputo de fecha a fecha: Seguridad Social, Jubilación ordinaria > Requisitos.",
+   "url_oficial": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+   "url_seg_social_requisitos": "https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/PrestacionesPensionesTrabajadores/10963/28393/28396/28472",
+   "articulo": "205.1.a) y b), DT 7.ª LGSS",
+   "vigencia_desde": "2013-01-01",
+   "vigencia_hasta": null,
+   "verificado_el": "2026-12-16",
+   "verificado_por": "Claude (modelo Opus) contra el BOE consolidado (LGSS) y la página Jubilación ordinaria > Requisitos de seg-social.es; copia en fabrica/verificaciones/pensiones_jubilacion_2026/",
+   "modulo": "edad_jubilacion",
+   "formula": "Para el primer año Y ≥ 2013 en que nacimiento + edad(Y) cae dentro de Y (desde 2027, cualquier año ≥ 2027): edad(Y) = 65 años si meses cotizados ≥ umbral(Y), si no la edad del cuadro de la DT 7.ª; meses sumados de fecha a fecha (último día del mes si no hay día equivalente)",
+   "avisos_obligatorios": [
+    "Estimación orientativa: la cifra oficial la da la Seguridad Social",
+    "simulador"
+   ],
+   "no_incluye": "jubilación anticipada (voluntaria, involuntaria, por discapacidad o actividades penosas), coeficientes reductores de la edad, regímenes especiales, legislación anterior a 2013 (DT 4.ª, nacidos antes de 1948).",
+   "casos_prueba": [
+    {
+     "entrada": {
+      "fecha_nacimiento": "1960-03-15",
+      "anios_cotizados": 30,
+      "meses_cotizados": 0
+     },
+     "esperado": 804,
+     "esperado_detalle": {
+      "edad_anios": 67,
+      "edad_meses": 0,
+      "fecha_jubilacion": "2027-03-15",
+      "anio_jubilacion": 2027
+     },
+     "origen": "DT 7.ª LGSS a mano: fila 2026 (30 años < 38 a 3 m → 66 a 10 m) daría 15-01-2027, fuera de 2026; fila «A partir del año 2027» (30 años < 38 a 6 m → 67 años) da 15-03-2027, dentro → 67 años = 804 meses"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1959-06-10",
+      "anios_cotizados": 36,
+      "meses_cotizados": 6
+     },
+     "esperado": 802,
+     "esperado_detalle": {
+      "edad_anios": 66,
+      "edad_meses": 10,
+      "fecha_jubilacion": "2026-04-10",
+      "anio_jubilacion": 2026
+     },
+     "origen": "DT 7.ª LGSS a mano: fila 2025 (66 a 8 m) daría 10-02-2026, fuera de 2025; fila 2026 (36 a 6 m < 38 a 3 m → 66 a 10 m) da 10-04-2026 → 802 meses"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1964-01-31",
+      "anios_cotizados": 40,
+      "meses_cotizados": 0
+     },
+     "esperado": 780,
+     "esperado_detalle": {
+      "edad_anios": 65,
+      "edad_meses": 0,
+      "fecha_jubilacion": "2029-01-31",
+      "anio_jubilacion": 2029,
+      "jubila_a_los_65": true
+     },
+     "origen": "Art. 205.1.a) y DT 7.ª (fila «A partir del año 2027»): 40 años ≥ 38 a 6 m → 65 años, cumplidos el 31-01-2029 → 780 meses"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1961-03-10",
+      "anios_cotizados": 38,
+      "meses_cotizados": 3
+     },
+     "esperado": 780,
+     "esperado_detalle": {
+      "edad_anios": 65,
+      "fecha_jubilacion": "2026-03-10",
+      "anio_jubilacion": 2026,
+      "jubila_a_los_65": true
+     },
+     "origen": "Caso límite DT 7.ª fila 2026: exactamente 38 años y 3 meses («o más») → 65 años, cumplidos el 10-03-2026 → 780 meses"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1961-03-10",
+      "anios_cotizados": 38,
+      "meses_cotizados": 2
+     },
+     "esperado": 804,
+     "esperado_detalle": {
+      "edad_anios": 67,
+      "fecha_jubilacion": "2028-03-10",
+      "anio_jubilacion": 2028,
+      "jubila_a_los_65": false
+     },
+     "origen": "Caso límite: un mes menos que el anterior. Fila 2026 (38 a 2 m < 38 a 3 m → 66 a 10 m) daría 10-01-2028, fuera de 2026; fila 2027 (< 38 a 6 m → 67) da 10-03-2028 → 804 meses"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1952-05-05",
+      "anios_cotizados": 30,
+      "meses_cotizados": 0
+     },
+     "esperado": 785,
+     "esperado_detalle": {
+      "edad_anios": 65,
+      "edad_meses": 5,
+      "fecha_jubilacion": "2017-10-05",
+      "anio_jubilacion": 2017
+     },
+     "origen": "DT 7.ª fila 2016 (65 a 4 m) daría 05-09-2017, fuera de 2016; fila 2017 (30 años < 36 a 3 m → 65 a 5 m) da 05-10-2017 → 785 meses"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1959-08-31",
+      "anios_cotizados": 25,
+      "meses_cotizados": 0
+     },
+     "esperado": 802,
+     "esperado_detalle": {
+      "edad_anios": 66,
+      "edad_meses": 10,
+      "fecha_jubilacion": "2026-06-30",
+      "anio_jubilacion": 2026
+     },
+     "origen": "Caso límite de fecha: fila 2025 (66 a 8 m) daría abril de 2026; fila 2026 (66 a 10 m) cae en junio de 2026, que no tiene día 31 → «el último día del mes» (Seguridad Social, Requisitos): 30-06-2026 → 802 meses"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1959-04-30",
+      "anios_cotizados": 25,
+      "meses_cotizados": 0
+     },
+     "esperado": 800,
+     "esperado_detalle": {
+      "edad_anios": 66,
+      "edad_meses": 8,
+      "fecha_jubilacion": "2025-12-30",
+      "anio_jubilacion": 2025
+     },
+     "origen": "DT 7.ª fila 2024 (66 a 6 m) daría 30-10-2025, fuera de 2024; fila 2025 (25 años < 38 a 3 m → 66 a 8 m) da 30-12-2025, dentro de 2025 → 800 meses"
+    }
+   ]
+  },
+  {
+   "id": "pension_jubilacion_porcentaje",
+   "descripcion": "Pensión de jubilación ordinaria del Régimen General: edad ordinaria (art. 205.1.a y DT 7.ª LGSS), porcentaje sobre la base reguladora según años y meses cotizados (art. 210.1 y DT 9.ª) y pensión bruta mensual estimada = base reguladora (la introduce el usuario) × porcentaje, limitada a la pensión máxima de 2026.",
+   "norma": "Texto refundido de la Ley General de la Seguridad Social (RDL 8/2015, BOE-A-2015-11724, texto consolidado con última actualización publicada el 25/11/2026): arts. 57, 205.1, 210.1 y disposiciones transitorias 7.ª y 9.ª. Límite 2026: Real Decreto-ley 3/2026, art. 1 (BOE-A-2026-2548, convalidado: BOE-A-2026-4668) y Real Decreto 241/2026, art. 3.1 (BOE-A-2026-6977).",
+   "url_oficial": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+   "url_limite": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-2548",
+   "url_limite_desarrollo": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-6977",
+   "url_seg_social": "https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/PrestacionesPensionesTrabajadores/10963/28393/28396/28475/177458",
+   "url_seg_social_requisitos": "https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/PrestacionesPensionesTrabajadores/10963/28393/28396/28472",
+   "articulo": "57, 205.1.a) y b), 210.1, DT 7.ª, DT 9.ª LGSS; art. 1 RDL 3/2026; art. 3.1 RD 241/2026",
+   "vigencia_desde": "2026-01-01",
+   "vigencia_hasta": "2026-12-31",
+   "_vigencia": "Porcentajes y edades: LGSS vigente (DT 7.ª y 9.ª ya incluyen 2027 en adelante). El límite de 3.359,60 €/mes es solo para pensiones causadas en 2026: en enero de 2027 hay que sustituirlo por el que fije la norma de 2027 (LPGE o real decreto-ley) y renovar el caso de prueba del límite.",
+   "verificado_el": "2026-12-16",
+   "verificado_por": "Claude (modelo Opus) contra el BOE consolidado (LGSS, RDL 3/2026, RD 241/2026) y las páginas de Jubilación ordinaria (Requisitos y Cuantía) de seg-social.es; copia en fabrica/verificaciones/pensiones_jubilacion_2026/",
+   "modulo": "pension_jubilacion_porcentaje",
+   "formula": "edad = cuadro DT 7.ª (año en que se cumple la edad); meses = años×12 + meses cotizados; si meses < 180 → sin derecho; % = 50 + tramos del art. 210.1.b/DT 9.ª según el año (2013-2019: 163×0,21 + 83×0,19; 2020-2022: 106×0,21 + 146×0,19; 2023-2026: 49×0,21 + 209×0,19; desde 2027: 248×0,19 + 16×0,18), máximo 100 %; pensión = min(base × %, 3.359,60)",
+   "avisos_obligatorios": [
+    "Estimación orientativa: la cifra oficial la da la Seguridad Social",
+    "simulador"
+   ],
+   "no_incluye": "cálculo de la base reguladora (art. 209), jubilación anticipada y sus coeficientes reductores (arts. 206, 206 bis, 207, 208), complemento por demora (art. 210.2), jubilación parcial o flexible, complementos a mínimos y de brecha de género, regímenes especiales, legislación anterior a 2013 (DT 4.ª, nacidos antes de 1948), cotización a tiempo parcial (art. 248), IRPF.",
+   "casos_prueba": [
+    {
+     "entrada": {
+      "fecha_nacimiento": "1960-03-15",
+      "anios_cotizados": 30,
+      "meses_cotizados": 0,
+      "base_reguladora": 1500
+     },
+     "esperado": 1263.0,
+     "esperado_detalle": {
+      "porcentaje": 84.2,
+      "edad_anios": 67,
+      "anio_jubilacion": 2027,
+      "tope_aplicado": false
+     },
+     "origen": "Art. 210.1 LGSS (= DT 9.ª «A partir del año 2027»): jubilación en 2027 (DT 7.ª); 30 años → 180 meses tras los 15 primeros: 50 + 180 × 0,19 = 84,20 %; 1.500 × 0,842 = 1.263,00 €"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1959-06-10",
+      "anios_cotizados": 36,
+      "meses_cotizados": 6,
+      "base_reguladora": 2000
+     },
+     "esperado": 2000.0,
+     "esperado_detalle": {
+      "porcentaje": 100.0,
+      "anio_jubilacion": 2026,
+      "tramo_porcentajes": "2023-2026"
+     },
+     "origen": "DT 9.ª «Durante los años 2023 a 2026»: 36 a 6 m → 258 meses adicionales: 50 + 49 × 0,21 + 209 × 0,19 = 50 + 10,29 + 39,71 = 100 %; 2.000 × 1 = 2.000,00 €"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1964-01-31",
+      "anios_cotizados": 40,
+      "meses_cotizados": 0,
+      "base_reguladora": 4000
+     },
+     "esperado": 3359.6,
+     "esperado_detalle": {
+      "porcentaje": 100.0,
+      "pension_sin_tope": 4000.0,
+      "tope_aplicado": true,
+      "pension_anual": 47034.4
+     },
+     "origen": "Art. 210.1: 300 meses adicionales ≥ 264 → 50 + 248 × 0,19 + 16 × 0,18 = 50 + 47,12 + 2,88 = 100 %; 4.000 € supera el límite → art. 57 LGSS y RDL 3/2026 art. 1: 3.359,60 €/mes (× 14 = 47.034,40 €, cifra anual del mismo artículo)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1970-07-01",
+      "anios_cotizados": 14,
+      "meses_cotizados": 11,
+      "base_reguladora": 1200
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "porcentaje": 0.0,
+      "sin_derecho": true
+     },
+     "origen": "Caso límite: art. 205.1.b) exige un período mínimo de cotización de quince años; con 14 años y 11 meses no hay pensión contributiva → 0"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1975-05-20",
+      "anios_cotizados": 15,
+      "meses_cotizados": 0,
+      "base_reguladora": 1000
+     },
+     "esperado": 500.0,
+     "esperado_detalle": {
+      "porcentaje": 50.0,
+      "edad_anios": 67
+     },
+     "origen": "Caso límite: art. 210.1.a) «Por los primeros quince años cotizados, el 50 por ciento»; 1.000 × 0,5 = 500,00 €"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1959-08-31",
+      "anios_cotizados": 25,
+      "meses_cotizados": 0,
+      "base_reguladora": 1700
+     },
+     "esperado": 1254.26,
+     "esperado_detalle": {
+      "porcentaje": 73.78,
+      "anio_jubilacion": 2026,
+      "fecha_jubilacion": "2026-06-30"
+     },
+     "origen": "DT 9.ª 2023-2026 (jubilación el 30-06-2026, DT 7.ª): 120 meses adicionales → 50 + 49 × 0,21 + 71 × 0,19 = 50 + 10,29 + 13,49 = 73,78 %; 1.700 × 0,7378 = 1.254,26 €"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1968-09-15",
+      "anios_cotizados": 36,
+      "meses_cotizados": 8,
+      "base_reguladora": 2200
+     },
+     "esperado": 2184.16,
+     "esperado_detalle": {
+      "porcentaje": 99.28,
+      "anio_jubilacion": 2035
+     },
+     "origen": "Art. 210.1.b): 260 meses adicionales → 50 + 248 × 0,19 + 12 × 0,18 = 50 + 47,12 + 2,16 = 99,28 %; 2.200 × 0,9928 = 2.184,16 €"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1952-05-05",
+      "anios_cotizados": 30,
+      "meses_cotizados": 0,
+      "base_reguladora": 1000
+     },
+     "esperado": 874.6,
+     "esperado_detalle": {
+      "porcentaje": 87.46,
+      "anio_jubilacion": 2017,
+      "tramo_porcentajes": "2013-2019"
+     },
+     "origen": "DT 9.ª «Durante los años 2013 a 2019» (jubilación en 2017, DT 7.ª): 180 meses adicionales → 50 + 163 × 0,21 + 17 × 0,19 = 50 + 34,23 + 3,23 = 87,46 %; 1.000 × 0,8746 = 874,60 €"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1961-03-10",
+      "anios_cotizados": 38,
+      "meses_cotizados": 3,
+      "base_reguladora": 2500
+     },
+     "esperado": 2500.0,
+     "esperado_detalle": {
+      "porcentaje": 100.0,
+      "edad_anios": 65,
+      "anio_jubilacion": 2026
+     },
+     "origen": "DT 7.ª fila 2026 (38 a 3 m → 65 años, 10-03-2026) y DT 9.ª 2023-2026: 279 meses adicionales ≥ 258 → 100 %; 2.500 €"
+    }
+   ]
   }
  ]
 }

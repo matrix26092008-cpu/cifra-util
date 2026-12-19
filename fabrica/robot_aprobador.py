@@ -37,7 +37,7 @@ RAIZ = FAB.parent
 sys.path.insert(0, str(FAB / "lib"))
 from fabrica_comun import Espacio, escribir_json, leer_json  # noqa: E402
 
-CATEGORIAS_MANUALES = {"pensiones", "impuestos"}
+CATEGORIAS_MANUALES = set()  # el titular pidió calculadoras de pensiones e IRPF y que decida el robot (19/12/2026); solo pasan con fórmula verificada contra BOE/AEAT (bloqueo de e2)
 INFORME = FAB / "aprobador_informe.json"
 NAVEGADOR_JS = r"""
 const {chromium} = require('playwright');
@@ -201,7 +201,10 @@ def main() -> int:
             if p.get("estado") == "aprobada" and p.get("semaforo") in ("verde", "ambar")]
     candidatas, informe, titulos = [], [], {}
     serie = textos_en_serie()
+    solo = esp.config.get("solo_categorias")
     for p in pend:
+        if solo and p.get("categoria") not in solo:
+            continue  # decisión del titular (19/12/2026): solo calculadoras; la pieza se queda guardada, sin publicar ni incinerar
         motivos = []
         carpeta = FAB / "trabajo" / p["_lote"] / p["id"]
         html = carpeta / "index.html"
