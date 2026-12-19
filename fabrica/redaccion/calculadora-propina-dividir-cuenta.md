@@ -1,37 +1,44 @@
 ---
 tema: calc-propina-division-cuenta
-titulo: Propina y reparto de la cuenta: quién paga cuánto
-h1: Calculadora de propina y de división de la cuenta entre amigos
-titulo_seo: Calculadora de propina y de cuenta dividida entre todos
-descripcion: Calcula la propina, el total con propina y lo que paga cada comensal al repartir la cuenta a partes iguales, con ejemplos resueltos paso a paso.
-entradilla: Indica lo que marca la cuenta, el porcentaje de propina que quieres dejar y cuántos sois, y te diremos lo que toca poner a cada uno.
+titulo: Propina y reparto de la cuenta: cómo se calcula cada parte
+h1: Calculadora de propina y de cuenta dividida entre comensales
+titulo_seo: Calculadora de propina y cuenta dividida entre todos
+descripcion: Calcula la propina, el total con propina y lo que paga cada persona al repartir la cuenta a partes iguales, con el método explicado paso a paso.
+entradilla: Escribe lo que marca la cuenta, el porcentaje de propina que quieras dejar y cuántos sois a la mesa. La herramienta te devuelve lo que corresponde a cada uno.
 periodo_datos: no_aplica
-redactado_por: IA (Claude Sonnet, Anthropic) a partir del encargo de la estación 5
-fecha: 2026-12-16
+redactado_por: IA (Claude Sonnet, Anthropic)
+fecha: 2026-12-19
 ---
 
-En España la propina es voluntaria y no hay una cifra que se deba dejar; cada mesa decide si la deja y cuánto. Lo que sí es común a cualquier cena de grupo es el momento incómodo de repartir: sacar la calculadora del móvil, redondear, dudar si alguien se ha quedado corto. Esta herramienta lo deja resuelto en un par de datos y sin discusiones.
+En España dejar propina es una costumbre y no una obligación: cada mesa decide si la deja y de qué tamaño. Lo que casi nunca se decide con calma es el reparto. Al final de una comida con amigos alguien saca el móvil, otro propone redondear y un tercero duda de si le han cobrado de más. Esta página convierte ese momento en tres datos de entrada y una respuesta clara.
 
-### La cuenta detrás del resultado
+### Qué datos necesita
 
-La propina es la cuenta multiplicada por el porcentaje y dividida entre 100. El total es la cuenta más la propina. Y lo que paga cada persona es ese total entre el número de comensales. Nada más: se reparte a partes iguales, sin distinguir quién pidió más o menos.
+- **La cuenta**: el importe del ticket en euros, tal como figura al pedir la nota.
+- **El porcentaje de propina**: el que tú quieras. Puede ser 0 si no vais a dejar nada.
+- **El número de personas** que se reparten el pago, como mínimo una.
 
-### Ejemplos resueltos
+### Cómo se obtiene el resultado
 
-- **Una cena de 60 € entre 4, con un 10 % de propina.** La propina son 6 €, el total 66 € y a cada uno le tocan 16,50 €: 15 € de su parte de la cuenta y 1,50 € de propina.
-- **Una cuenta de 85,50 € entre 3, con un 15 %.** La propina es de 12,82 €, el total de 98,33 € y cada uno paga 32,77 €, de los que 28,50 € corresponden a la comida y 4,28 € a la propina.
-- **Una celebración de 250 € para 8, con un 20 %.** La propina son 50 €, el total 300 € y cada uno aporta 37,50 €, con 31,25 € de cuenta y 6,25 € de propina.
-- **Sin propina.** Con un 0 %, los 100 € de una cuenta entre 5 se reparten en 20 € por cabeza.
+El cálculo se hace en tres pasos encadenados, y conviene entenderlos para poder comprobarlos a ojo:
 
-### Por qué importa el redondeo
+1. La **propina** es la cuenta multiplicada por el porcentaje y dividida entre 100. Es la misma operación que se usa para cualquier porcentaje de una cantidad, y por eso la fuente de referencia es un manual básico de estadística del INE.
+2. El **total** es la cuenta más la propina.
+3. Lo que **paga cada persona** es ese total dividido entre los comensales.
 
-Los importes se redondean al céntimo en la pantalla, pero el reparto se hace con el total exacto. Por eso, si multiplicas lo que paga cada uno por el número de comensales, a veces te desvías en un céntimo del total real. Con el caso de 85,50 € y 3 personas, por ejemplo, 3 por 32,77 € no llega justo a 98,33 €. Si pagáis en efectivo o con bizum, esa diferencia la absorbe quien redondea.
+Además, la calculadora separa lo que cada uno aporta por la comida de lo que aporta por la propina, para que sepas qué parte de tu pago es consumo y qué parte es gesto de agradecimiento.
+
+### Cómo interpretar las cifras
+
+El resultado principal es el total con propina; debajo aparecen la propina en euros, la parte por cabeza y su desglose. Si el porcentaje es cero, el total coincide con la cuenta y solo se divide. Si vais de uno en uno, la parte por persona es el total completo.
+
+Los importes se muestran redondeados al céntimo, pero la división interna usa el valor exacto. Por eso, al multiplicar lo que paga cada uno por el número de comensales puede aparecer una diferencia de un céntimo respecto al total. No es un error: es el redondeo de la pantalla, y suele resolverlo quien paga con la tarjeta.
 
 ### Límites
 
-1. El porcentaje es lo que tú escribes: la calculadora no te recomienda ninguna cifra ni la considera obligatoria.
-2. Divide siempre a partes iguales. Si alguien ha tomado más, conviene calcular su parte aparte y repartir el resto.
-3. Con una sola persona, la parte por cabeza coincide con el total.
-4. No distingue entre propina en efectivo y propina incluida en el ticket, ni aplica impuestos adicionales.
+- El reparto es siempre **a partes iguales**. Si alguien ha pedido bastante más que el resto, lo más justo es descontar su consumo aparte y dividir lo demás.
+- La herramienta no sugiere ningún porcentaje ni lo considera adecuado o excesivo: usa el que escribas.
+- No distingue entre propina en efectivo y servicio ya incluido en el ticket, ni añade impuestos.
+- Si en la cuenta ya figura una propina o un recargo, introduce solo el importe de consumo para no contarla dos veces.
 
-Es una operación sencilla, la de un porcentaje de una cantidad, pero se hace más rápido y con menos errores con la herramienta, sobre todo cuando la mesa es grande.
+Con estos datos claros, repartir deja de ser una discusión y pasa a ser una operación de segundos.
