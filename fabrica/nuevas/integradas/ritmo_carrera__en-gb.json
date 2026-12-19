@@ -1,0 +1,179 @@
+{
+ "formula": {
+  "id": "ritmo_carrera__en-gb",
+  "descripcion": "Pace, speed and time of a run, and the predicted time at another distance with Riegel's formula (T2 = T1·(D2/D1)^1.06), in miles or kilometres.",
+  "fuente": "Publicación científica (no organismo oficial): Riegel PS (1981), Athletic records and human endurance, American Scientist 69(3):285-290; exponente 1,06 según Blythe DAJ y Király FJ (2016), PLoS ONE 11(6):e0157257",
+  "url_fuente": "https://doi.org/10.1371/journal.pone.0157257",
+  "tipo_fuente": "publicacion_cientifica",
+  "formula": "Pace = time / distance; speed = distance / time; Riegel: T2 = T1 · (D2 / D1)^1.06; 1 mi = 1.609344 km",
+  "verificado_el": "2026-12-19",
+  "modulo": "ritmo_carrera",
+  "avisos_obligatorios": [
+   "This is an estimate, not a promise of a finishing time."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "distancia_mi": 1,
+     "horas": 0,
+     "minutos": 7,
+     "segundos": 0,
+     "distancia_objetivo_mi": 5
+    },
+    "esperado": 38.5484,
+    "esperado_detalle": {
+     "tiempo_s": 420.0,
+     "pred_tiempo_s": 2312.9034,
+     "ritmo_s_mi": 420.0,
+     "velocidad_mph": 8.5714,
+     "pred_ritmo_s_mi": 462.5807,
+     "pred_velocidad_mph": 7.7824
+    },
+    "origen": "1 mi en 0:07:00 = 420 s → ritmo 420 s/mi y 8,571 mph a mano. Predicción con logaritmos de alta precisión: 420·exp(1,06·(ln 5 − ln 1)) = 2312,903 s; 1 mi = 1,609344 km (Riegel solo depende del cociente de distancias)"
+   },
+   {
+    "entrada": {
+     "distancia_mi": 5,
+     "horas": 0,
+     "minutos": 40,
+     "segundos": 0,
+     "distancia_objetivo_mi": 13.1094
+    },
+    "esperado": 111.1193,
+    "esperado_detalle": {
+     "tiempo_s": 2400.0,
+     "pred_tiempo_s": 6667.1591,
+     "ritmo_s_mi": 480.0,
+     "velocidad_mph": 7.5,
+     "pred_ritmo_s_mi": 508.5785,
+     "pred_velocidad_mph": 7.0786
+    },
+    "origen": "5 mi en 0:40:00 = 2400 s → ritmo 480 s/mi y 7,5 mph a mano. Predicción con logaritmos de alta precisión: 2400·exp(1,06·(ln 13,1094 − ln 5)) = 6667,159 s; 1 mi = 1,609344 km (Riegel solo depende del cociente de distancias)"
+   },
+   {
+    "entrada": {
+     "distancia_mi": 13.1094,
+     "horas": 1,
+     "minutos": 55,
+     "segundos": 0,
+     "distancia_objetivo_mi": 26.2188
+    },
+    "esperado": 239.7671,
+    "esperado_detalle": {
+     "tiempo_s": 6900.0,
+     "pred_tiempo_s": 14386.0275,
+     "ritmo_s_mi": 526.3399,
+     "velocidad_mph": 6.8397,
+     "pred_ritmo_s_mi": 548.6913,
+     "pred_velocidad_mph": 6.5611
+    },
+    "origen": "13,1094 mi en 1:55:00 = 6900 s → ritmo 526,34 s/mi y 6,84 mph a mano. Predicción con logaritmos de alta precisión: 6900·exp(1,06·(ln 26,2188 − ln 13,1094)) = 14386,027 s; 1 mi = 1,609344 km (Riegel solo depende del cociente de distancias)"
+   },
+   {
+    "entrada": {
+     "distancia_mi": 3.1,
+     "horas": 0,
+     "minutos": 24,
+     "segundos": 15,
+     "distancia_objetivo_mi": 3.1
+    },
+    "esperado": 24.25,
+    "esperado_detalle": {
+     "tiempo_s": 1455.0,
+     "pred_tiempo_s": 1455.0,
+     "ritmo_s_mi": 469.3548,
+     "velocidad_mph": 7.6701,
+     "pred_ritmo_s_mi": 469.3548,
+     "pred_velocidad_mph": 7.6701
+    },
+    "origen": "Caso límite (misma distancia, D2/D1 = 1, el tiempo previsto es el real). 3,1 mi en 0:24:15 = 1455 s → ritmo 469,35 s/mi y 7,67 mph a mano. Predicción con logaritmos de alta precisión: 1455·exp(1,06·(ln 3,1 − ln 3,1)) = 1455 s; 1 mi = 1,609344 km (Riegel solo depende del cociente de distancias)"
+   },
+   {
+    "entrada": {
+     "distancia_mi": 10,
+     "horas": 1,
+     "minutos": 30,
+     "segundos": 0,
+     "distancia_objetivo_mi": 6.2
+    },
+    "esperado": 54.2223,
+    "esperado_detalle": {
+     "tiempo_s": 5400.0,
+     "pred_tiempo_s": 3253.3362,
+     "ritmo_s_mi": 540.0,
+     "velocidad_mph": 6.6667,
+     "pred_ritmo_s_mi": 524.7317,
+     "pred_velocidad_mph": 6.8606
+    },
+    "origen": "10 mi en 1:30:00 = 5400 s → ritmo 540 s/mi y 6,667 mph a mano. Predicción con logaritmos de alta precisión: 5400·exp(1,06·(ln 6,2 − ln 10)) = 3253,336 s; 1 mi = 1,609344 km (Riegel solo depende del cociente de distancias)"
+   },
+   {
+    "entrada": {
+     "distancia_mi": 26.2188,
+     "horas": 4,
+     "minutos": 5,
+     "segundos": 10,
+     "distancia_objetivo_mi": 13.1094
+    },
+    "esperado": 117.5898,
+    "esperado_detalle": {
+     "tiempo_s": 14710.0,
+     "pred_tiempo_s": 7055.3876,
+     "ritmo_s_mi": 561.0478,
+     "velocidad_mph": 6.4166,
+     "pred_ritmo_s_mi": 538.193,
+     "pred_velocidad_mph": 6.689
+    },
+    "origen": "26,2188 mi en 4:05:10 = 14710 s → ritmo 561,05 s/mi y 6,417 mph a mano. Predicción con logaritmos de alta precisión: 14710·exp(1,06·(ln 13,1094 − ln 26,2188)) = 7055,388 s; 1 mi = 1,609344 km (Riegel solo depende del cociente de distancias)"
+   },
+   {
+    "entrada": {
+     "distancia_km": 10,
+     "horas": 0,
+     "minutos": 50,
+     "segundos": 0,
+     "distancia_objetivo_km": 21.0975
+    },
+    "esperado": 110.3202,
+    "esperado_detalle": {
+     "tiempo_s": 3000.0,
+     "pred_tiempo_s": 6619.2092,
+     "ritmo_s_km": 300.0,
+     "velocidad_kmh": 12.0,
+     "pred_ritmo_s_km": 313.7438,
+     "pred_velocidad_kmh": 11.4743
+    },
+    "origen": "10 km en 0:50:00 = 3000 s → ritmo 300 s/km y 12 km/h a mano. Predicción con logaritmos de alta precisión: 3000·exp(1,06·(ln 21,0975 − ln 10)) = 6619,209 s (mismo cálculo con entradas en kilómetros)"
+   }
+  ],
+  "calculadora": "ritmo_carrera",
+  "idioma": "en-gb",
+  "pais": "GB",
+  "referencias": [
+   "Riegel PS (1981). Athletic records and human endurance. American Scientist 69(3):285-290. PMID 7235349, https://pubmed.ncbi.nlm.nih.gov/7235349 (cita comprobada en PubMed/NCBI E-utilities el 19/12/2026: Am Sci, vol. 69, n.º 3, pp. 285-290, mayo-junio de 1981). Esta publicación no tiene DOI en Crossref ni en OpenAlex; el artículo de JSTOR no se puede abrir de forma automática",
+   "Blythe DAJ, Király FJ (2016). Prediction and Quantification of Individual Athletic Performance of Runners. PLoS ONE 11(6):e0157257. https://doi.org/10.1371/journal.pone.0157257 (DOI comprobado en Europe PMC el 19/12/2026; en su texto completo abierto se lee que la fórmula de Riegel fija el exponente en 1,06 (log t = 1,06·log s + c) y que Riegel estimó 1,06 con récords de corredores veteranos y 1,08 con los de élite)"
+  ]
+ },
+ "tema": {
+  "id": "calc-ritmo-carrera-gb",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "ritmo_carrera__en-gb",
+  "slug": "running-pace-calculator-race-predictor",
+  "titulo_provisional": "Running pace calculator and race time predictor",
+  "palabras_clave": [
+   "running pace calculator",
+   "pace calculator",
+   "race time predictor",
+   "5k pace calculator",
+   "10k pace calculator",
+   "half marathon pace calculator",
+   "marathon pace calculator",
+   "min per mile calculator"
+  ],
+  "idioma": "en-gb",
+  "pais": "GB",
+  "grupo": "ritmo_carrera"
+ },
+ "dominios_nuevos": []
+}

@@ -1,0 +1,65 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora del paro",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Estimación orientativa: la cifra oficial la da el SEPE.",
+  "aviso_texto": "Calcula la cuantía bruta de la prestación contributiva por desempleo con los porcentajes de la ley y los topes de 2026. No calcula tu base reguladora ni cuánto tiempo la cobrarás, y de la cifra bruta se descuentan la cotización a la Seguridad Social y, en su caso, el IRPF. Para tu caso, usa el simulador de prestaciones del SEPE (sepe.es).",
+  "nota_metodo": "Art. 270 de la Ley General de la Seguridad Social (BOE): la prestación es el 70 % de la base reguladora los 180 primeros días y el 60 % desde el día 181. Mínimo: 80 % del IPREM sin hijos a cargo o 107 % con hijos; máximo: 175 % sin hijos, 200 % con un hijo y 225 % con dos o más; el IPREM mensual (600 € en 2026, disposición adicional 90.ª de la Ley 31/2022, prorrogada) se incrementa en una sexta parte, y si trabajabas a tiempo parcial los topes van en proporción a la jornada. Meses de 30 días, como el SEPE. Resultado: 560 € y 749 € de mínimo y 1.225 €, 1.400 € y 1.575 € de máximo, las cuantías que publica el SEPE para 2026. Cifra bruta. Tu caso concreto puede variar.",
+  "formula_html": "Paro mensual = base reguladora diaria × 30 × 70 % (días 1-180) o 60 % (desde el 181), entre un mínimo de 560 € (749 € con hijos) y un máximo de 1.225 € (1.400 € con un hijo, 1.575 € con dos o más) en 2026."
+ },
+ "t": {
+  "titulo": "Calcula cuánto cobrarás de paro",
+  "ejemplo": "Valores de ejemplo: cámbialos por los tuyos.",
+  "br": "Base reguladora diaria",
+  "uni_dia": "€/día",
+  "ayuda_br": "Suma de tus bases de cotización por desempleo de los últimos 180 días (sin horas extra) ÷ 180. Aparece en tus nóminas como base de contingencias profesionales/desempleo.",
+  "hijos": "Hijos a cargo",
+  "h0": "Ninguno",
+  "h1": "Uno",
+  "h2": "Dos o más",
+  "jornada": "Jornada que tenías",
+  "ayuda_jornada": "100 % si trabajabas a tiempo completo; si era parcial, el porcentaje medio de jornada de los últimos 180 días.",
+  "res": "Paro bruto los 6 primeros meses",
+  "por_mes": " al mes",
+  "nota": "70 % de tu base reguladora",
+  "nota_minimo": "Se aplica la cuantía mínima",
+  "nota_maximo": "Se aplica la cuantía máxima",
+  "res_desde_181": "Desde el día 181 (60 %)",
+  "res_br_mensual": "Base reguladora mensual (× 30)",
+  "res_minimo": "Cuantía mínima",
+  "res_maximo": "Cuantía máxima",
+  "ind_parcial": "Como trabajabas a tiempo parcial, los topes mínimo y máximo se reducen en proporción a tu jornada (art. 270.3).",
+  "graf_titulo": "Cuánto cobras cada mes",
+  "aria_graf": "Barras con la prestación de los 180 primeros días, la de después y la cuantía máxima",
+  "g_180": "Días 1 a 180",
+  "g_181": "Desde el día 181",
+  "g_max": "Máximo legal",
+  "oficial": "La cifra oficial la da el SEPE: usa su simulador de prestaciones en sepe.es.",
+  "voz": "Paro estimado de {a} al mes los 180 primeros días y {b} después."
+ },
+ "err": {
+  "base_reguladora_diaria": "Escribe una base reguladora diaria mayor que 0 (hasta 500 €).",
+  "hijos": "Elige cuántos hijos tienes a cargo.",
+  "jornada_pct": "La jornada debe estar entre 1 y 100 %."
+ },
+ "cfg": {
+  "campos": {
+   "base_reguladora_diaria": {
+    "min": 0,
+    "max": 500,
+    "rmin": 10,
+    "rmax": 150,
+    "paso_rango": 1,
+    "valor": 50
+   },
+   "jornada_pct": {
+    "min": 1,
+    "max": 100,
+    "rmin": 10,
+    "rmax": 100,
+    "paso_rango": 5,
+    "valor": 100
+   }
+  }
+ }
+}

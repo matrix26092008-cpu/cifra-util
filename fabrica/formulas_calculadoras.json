@@ -35,6 +35,7 @@
   "www.itl.nist.gov",
   "www.justice.fr",
   "www.kmk.org",
+  "www.legislation.gov.uk",
   "www.mesquestionsdargent.fr",
   "www.mim.gov.it",
   "www.miteco.gob.es",
@@ -21136,6 +21137,870 @@
    "pais": "IT",
    "referencias": [
     "Banca d'Italia, Tutti per uno, economia per tutti, guida per gli insegnanti (superiori), cap. 4.4 (PDF aperto e letto con pdftotext il 19/12/2026): Ct+n = Ct · (1 + i)^n, e capitalizzazione infra annuale con k periodi nell'anno (esempio: 100 € al 3 % semestrale, interesse del secondo semestre 3,09 €). La somma di versamenti periodici (serie geometrica della stessa formula) è una deduzione matematica propria, non una cifra della fonte; i valori attesi vengono da una simulazione periodo per periodo."
+   ]
+  },
+  {
+   "id": "calorias_actividad__en-gb",
+   "descripcion": "Calories burned in a physical activity from its MET (Compendium of Physical Activities), your weight in pounds or kilograms and the duration.",
+   "fuente": "Publicación científica (no organismo oficial): Herrmann SD, Willis EA, Ainsworth BE et al. (2024), «2024 Adult Compendium of Physical Activities: A third update of the energy costs of human activities», Journal of Sport and Health Science 13(1):6-12; MET y códigos comprobados en las tablas de pacompendium.com. Conversión del propio Compendium: 1 MET = 1 kcal/kg/h",
+   "url_fuente": "https://doi.org/10.1016/j.jshs.2023.10.010",
+   "tipo_fuente": "publicacion_cientifica",
+   "formula": "kcal = MET × weight (kg) × duration (hours); 1 lb = 0.45359237 kg. The MET of each activity is the value for its code in the Compendium (1 MET = 1 kcal per kg per hour). It is total energy use, which includes resting expenditure",
+   "verificado_el": "2026-12-19",
+   "modulo": "calorias_actividad",
+   "avisos_obligatorios": [
+    "It does not replace a health professional"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "actividad": "17190",
+      "peso_lb": 154,
+      "minutos": 60
+     },
+     "esperado": 265.4423,
+     "esperado_detalle": {
+      "met": 3.8,
+      "kcal_hora": 265.4423
+     },
+     "origen": "Caminar a paso moderado, código 17190, MET 3,8 (Compendium 2024, pacompendium.com); 154 lb × 0,45359237 = 69.85322 kg (1 lb = 0,45359237 kg exacto); kcal = MET × kg × 60/60 h, con fracciones exactas"
+    },
+    {
+     "entrada": {
+      "actividad": "12050",
+      "peso_lb": 180,
+      "minutos": 30
+     },
+     "esperado": 379.6568,
+     "esperado_detalle": {
+      "met": 9.3,
+      "kcal_hora": 759.3136
+     },
+     "origen": "Correr a 6-6,3 mph, código 12050, MET 9,3 (Compendium 2024, pacompendium.com); 180 lb × 0,45359237 = 81.64663 kg (1 lb = 0,45359237 kg exacto); kcal = MET × kg × 30/60 h, con fracciones exactas"
+    },
+    {
+     "entrada": {
+      "actividad": "02150",
+      "peso_lb": 132,
+      "minutos": 90
+     },
+     "esperado": 206.566,
+     "esperado_detalle": {
+      "met": 2.3,
+      "kcal_hora": 137.7106
+     },
+     "origen": "Yoga hatha, código 02150, MET 2,3 (Compendium 2024, pacompendium.com); 132 lb × 0,45359237 = 59.87419 kg (1 lb = 0,45359237 kg exacto); kcal = MET × kg × 90/60 h, con fracciones exactas"
+    },
+    {
+     "entrada": {
+      "actividad": "18240",
+      "peso_lb": 121,
+      "minutos": 45
+     },
+     "esperado": 238.7483,
+     "esperado_detalle": {
+      "met": 5.8,
+      "kcal_hora": 318.3311
+     },
+     "origen": "Natación crol lenta, código 18240, MET 5,8 (Compendium 2024, pacompendium.com); 121 lb × 0,45359237 = 54.88468 kg (1 lb = 0,45359237 kg exacto); kcal = MET × kg × 45/60 h, con fracciones exactas"
+    },
+    {
+     "entrada": {
+      "actividad": "01030",
+      "peso_lb": 200,
+      "minutos": 120
+     },
+     "esperado": 1451.4956,
+     "esperado_detalle": {
+      "met": 8.0,
+      "kcal_hora": 725.7478
+     },
+     "origen": "Bicicleta moderada, código 01030, MET 8,0 (Compendium 2024, pacompendium.com); 200 lb × 0,45359237 = 90.71847 kg (1 lb = 0,45359237 kg exacto); kcal = MET × kg × 120/60 h, con fracciones exactas"
+    },
+    {
+     "entrada": {
+      "actividad": "15660",
+      "peso_lb": 45,
+      "minutos": 1
+     },
+     "esperado": 1.3608,
+     "esperado_detalle": {
+      "met": 4.0,
+      "kcal_hora": 81.6466
+     },
+     "origen": "Caso límite (peso mínimo, 1 minuto): tenis de mesa, código 15660, MET 4,0 (Compendium 2024, pacompendium.com); 45 lb × 0,45359237 = 20.41166 kg (1 lb = 0,45359237 kg exacto); kcal = MET × kg × 1/60 h, con fracciones exactas"
+    },
+    {
+     "entrada": {
+      "actividad": "05043",
+      "peso_lb": 220,
+      "minutos": 15
+     },
+     "esperado": 74.8427,
+     "esperado_detalle": {
+      "met": 3.0,
+      "kcal_hora": 299.371
+     },
+     "origen": "Pasar la aspiradora, código 05043, MET 3,0 (Compendium 2024, pacompendium.com); 220 lb × 0,45359237 = 99.79032 kg (1 lb = 0,45359237 kg exacto); kcal = MET × kg × 15/60 h, con fracciones exactas"
+    },
+    {
+     "entrada": {
+      "actividad": "17190",
+      "peso_kg": 70,
+      "minutos": 60
+     },
+     "esperado": 266.0,
+     "esperado_detalle": {
+      "met": 3.8,
+      "kcal_hora": 266.0
+     },
+     "origen": "Mismo caso que la versión española, con el peso en kg: 3,8 · 70 · 1 h = 266 kcal, a mano"
+    }
+   ],
+   "calculadora": "calorias_actividad",
+   "idioma": "en-gb",
+   "pais": "GB",
+   "referencias": []
+  },
+  {
+   "id": "calorias_diarias__en-gb",
+   "descripcion": "Basal metabolic rate with the Mifflin-St Jeor equation and estimated total daily energy expenditure by activity level, in pounds and inches or kilograms and centimetres.",
+   "fuente": "Publicación científica (no organismo oficial): Mifflin et al. (1990), Am J Clin Nutr 51(2):241-247; factores de actividad: FAO/WHO/UNU (2001), Human energy requirements, tabla 5.3",
+   "url_fuente": "https://doi.org/10.1093/ajcn/51.2.241",
+   "tipo_fuente": "publicacion_cientifica",
+   "formula": "Men: BMR = 10·kg + 6.25·cm − 5·age + 5; women: BMR = 10·kg + 6.25·cm − 5·age − 161; total = BMR × PAL (sedentary or light 1.40-1.69; active or moderate 1.70-1.99; vigorous 2.00-2.40)",
+   "verificado_el": "2026-12-19",
+   "modulo": "calorias_diarias",
+   "avisos_obligatorios": [
+    "This is an estimate. It does not replace a health professional."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso": 180,
+      "altura": 70,
+      "edad": 35,
+      "sexo": "hombre",
+      "unidades": "imperial"
+     },
+     "esperado": 1757.7163,
+     "esperado_detalle": {
+      "tmb": 1757.7163,
+      "sed_min": 2460.8028,
+      "sed_max": 2970.5405,
+      "act_min": 2988.1177,
+      "act_max": 3497.8554,
+      "vig_min": 3515.4325,
+      "vig_max": 4218.519
+     },
+     "origen": "180 lb = 81,646627 kg y 70 in = 177,8 cm (1 lb = 0,45359237 kg; 1 in = 2,54 cm). A mano (Mifflin-St Jeor): 10·81,64663 + 6,25·177,8 − 5·35 + 5 = 1757,71627; ×1,40 = 2460,8028; ×2,40 = 4218,519"
+    },
+    {
+     "entrada": {
+      "peso": 130,
+      "altura": 64,
+      "edad": 28,
+      "sexo": "mujer",
+      "unidades": "imperial"
+     },
+     "esperado": 1304.6701,
+     "esperado_detalle": {
+      "tmb": 1304.6701,
+      "sed_min": 1826.5381,
+      "sed_max": 2204.8924,
+      "act_min": 2217.9391,
+      "act_max": 2596.2935,
+      "vig_min": 2609.3402,
+      "vig_max": 3131.2082
+     },
+     "origen": "130 lb = 58,967008 kg y 64 in = 162,56 cm (1 lb = 0,45359237 kg; 1 in = 2,54 cm). A mano (Mifflin-St Jeor): 10·58,96701 + 6,25·162,56 − 5·28 − 161 = 1304,67008; ×1,40 = 1826,5381; ×2,40 = 3131,2082"
+    },
+    {
+     "entrada": {
+      "peso": 220,
+      "altura": 72,
+      "edad": 50,
+      "sexo": "hombre",
+      "unidades": "imperial"
+     },
+     "esperado": 1895.9032,
+     "esperado_detalle": {
+      "tmb": 1895.9032,
+      "sed_min": 2654.2645,
+      "sed_max": 3204.0764,
+      "act_min": 3223.0355,
+      "act_max": 3772.8474,
+      "vig_min": 3791.8064,
+      "vig_max": 4550.1677
+     },
+     "origen": "220 lb = 99,790321 kg y 72 in = 182,88 cm (1 lb = 0,45359237 kg; 1 in = 2,54 cm). A mano (Mifflin-St Jeor): 10·99,79032 + 6,25·182,88 − 5·50 + 5 = 1895,90321; ×1,40 = 2654,2645; ×2,40 = 4550,1677"
+    },
+    {
+     "entrada": {
+      "peso": 150,
+      "altura": 66,
+      "edad": 78,
+      "sexo": "mujer",
+      "unidades": "imperial"
+     },
+     "esperado": 1177.1386,
+     "esperado_detalle": {
+      "tmb": 1177.1386,
+      "sed_min": 1647.994,
+      "sed_max": 1989.3642,
+      "act_min": 2001.1355,
+      "act_max": 2342.5057,
+      "vig_min": 2354.2771,
+      "vig_max": 2825.1325
+     },
+     "origen": "150 lb = 68,038855 kg y 66 in = 167,64 cm (1 lb = 0,45359237 kg; 1 in = 2,54 cm). A mano (Mifflin-St Jeor): 10·68,03886 + 6,25·167,64 − 5·78 − 161 = 1177,13855; ×1,40 = 1647,994; ×2,40 = 2825,1325 (límite de edad del estudio)"
+    },
+    {
+     "entrada": {
+      "peso": 120,
+      "altura": 60,
+      "edad": 19,
+      "sexo": "mujer",
+      "unidades": "imperial"
+     },
+     "esperado": 1240.8108,
+     "esperado_detalle": {
+      "tmb": 1240.8108,
+      "sed_min": 1737.1352,
+      "sed_max": 2096.9703,
+      "act_min": 2109.3784,
+      "act_max": 2469.2136,
+      "vig_min": 2481.6217,
+      "vig_max": 2977.946
+     },
+     "origen": "120 lb = 54,431084 kg y 60 in = 152,4 cm (1 lb = 0,45359237 kg; 1 in = 2,54 cm). A mano (Mifflin-St Jeor): 10·54,43108 + 6,25·152,4 − 5·19 − 161 = 1240,81084; ×1,40 = 1737,1352; ×2,40 = 2977,946 (límite de edad del estudio)"
+    },
+    {
+     "entrada": {
+      "peso": 80,
+      "altura": 180,
+      "edad": 30,
+      "sexo": "hombre",
+      "unidades": "metrico"
+     },
+     "esperado": 1780.0,
+     "esperado_detalle": {
+      "tmb": 1780.0,
+      "sed_min": 2492.0,
+      "sed_max": 3008.2,
+      "act_min": 3026.0,
+      "act_max": 3542.2,
+      "vig_min": 3560.0,
+      "vig_max": 4272.0
+     },
+     "origen": "A mano (Mifflin-St Jeor): 10·80 + 6,25·180 − 5·30 + 5 = 1780; ×1,40 = 2492; ×2,40 = 4272; mismo cálculo con unidades métricas explícitas"
+    }
+   ],
+   "calculadora": "calorias_diarias",
+   "idioma": "en-gb",
+   "pais": "GB",
+   "referencias": [
+    "Mifflin MD, St Jeor ST, Hill LA, Scott BJ, Daugherty SA, Koh YO (1990). A new predictive equation for resting energy expenditure in healthy individuals. The American Journal of Clinical Nutrition 51(2):241-247. https://doi.org/10.1093/ajcn/51.2.241 (DOI y fórmula comprobados en Crossref y Europe PMC el 19/12/2026; muestra de 498 adultos de 19 a 78 años)",
+    "FAO/WHO/UNU (2001). Human energy requirements: report of a Joint FAO/WHO/UNU Expert Consultation, capítulo 5, tabla 5.3 (PAL: sedentario o ligero 1,40-1,69; activo o moderado 1,70-1,99; vigoroso 2,00-2,40; TEE = BMR × PAL). https://www.fao.org/4/y5686e/y5686e07.htm (comprobada el 19/12/2026)"
+   ]
+  },
+  {
+   "id": "precio_por_unidad__en-gb",
+   "descripcion": "Price per kilogram, litre or unit of up to three offers to see which one is cheaper, converting between g, kg, mL, cL, L and units.",
+   "fuente": "Gobierno del Reino Unido (legislation.gov.uk): The Price Marking Order 2004 (SI 2004/102), art. 2 «unit price» y art. 6 (precios en libras esterlinas)",
+   "url_fuente": "https://www.legislation.gov.uk/uksi/2004/102/contents/made",
+   "tipo_fuente": "oficial",
+   "formula": "unit price = total price / quantity expressed in kg, L or units; 1 kg = 1,000 g; 1 L = 100 cL = 1,000 mL",
+   "verificado_el": "2026-12-19",
+   "modulo": "precio_por_unidad",
+   "avisos_obligatorios": [
+    "Compare only equivalent products"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "precio_a": 2.49,
+      "cantidad_a": 750,
+      "unidad_a": "g",
+      "precio_b": 4.2,
+      "cantidad_b": 1.5,
+      "unidad_b": "kg"
+     },
+     "esperado": 2.8,
+     "esperado_detalle": {
+      "unidad_base": "kg",
+      "ppu_a": 3.32,
+      "ppu_b": 2.8,
+      "mejor": "b",
+      "empate": false,
+      "mejor_ppu": 2.8,
+      "ahorro_pct": 15.6627
+     },
+     "origen": "A mano: A: 2.49 £ / 750 g = 0.75 kg = 3.3200 £/kg; B: 4.2 £ / 1.5 kg = 2.8000 £/kg"
+    },
+    {
+     "entrada": {
+      "precio_a": 1.35,
+      "cantidad_a": 1,
+      "unidad_a": "l",
+      "precio_b": 0.69,
+      "cantidad_b": 500,
+      "unidad_b": "ml",
+      "precio_c": 2.1,
+      "cantidad_c": 150,
+      "unidad_c": "cl"
+     },
+     "esperado": 1.35,
+     "esperado_detalle": {
+      "unidad_base": "l",
+      "ppu_a": 1.35,
+      "ppu_b": 1.38,
+      "mejor": "a",
+      "empate": false,
+      "mejor_ppu": 1.35,
+      "ahorro_pct": 3.5714,
+      "ppu_c": 1.4
+     },
+     "origen": "A mano: A: 1.35 £ / 1 L = 1.3500 £/L; B: 0.69 £ / 500 mL = 0.5 l = 1.3800 £/L; C: 2.1 £ / 150 cL = 1.5 l = 1.4000 £/L"
+    },
+    {
+     "entrada": {
+      "precio_a": 3.6,
+      "cantidad_a": 12,
+      "unidad_a": "ud",
+      "precio_b": 1.5,
+      "cantidad_b": 6,
+      "unidad_b": "ud"
+     },
+     "esperado": 0.25,
+     "esperado_detalle": {
+      "unidad_base": "ud",
+      "ppu_a": 0.3,
+      "ppu_b": 0.25,
+      "mejor": "b",
+      "empate": false,
+      "mejor_ppu": 0.25,
+      "ahorro_pct": 16.6667
+     },
+     "origen": "A mano: A: 3.6 £ / 12 units = 0.3000 £/unit; B: 1.5 £ / 6 units = 0.2500 £/unit"
+    },
+    {
+     "entrada": {
+      "precio_a": 2,
+      "cantidad_a": 1,
+      "unidad_a": "kg",
+      "precio_b": 1,
+      "cantidad_b": 500,
+      "unidad_b": "g"
+     },
+     "esperado": 2.0,
+     "esperado_detalle": {
+      "unidad_base": "kg",
+      "ppu_a": 2.0,
+      "ppu_b": 2.0,
+      "mejor": "a",
+      "empate": true,
+      "mejor_ppu": 2.0,
+      "ahorro_pct": 0.0
+     },
+     "origen": "Tie by hand: A: 2 £ / 1 kg = 2.0000 £/kg; B: 1 £ / 500 g = 0.5 kg = 2.0000 £/kg"
+    },
+    {
+     "entrada": {
+      "precio_a": 5,
+      "cantidad_a": 250,
+      "unidad_a": "g",
+      "precio_b": 9,
+      "cantidad_b": 500,
+      "unidad_b": "g",
+      "precio_c": 16,
+      "cantidad_c": 1,
+      "unidad_c": "kg"
+     },
+     "esperado": 16.0,
+     "esperado_detalle": {
+      "unidad_base": "kg",
+      "ppu_a": 20.0,
+      "ppu_b": 18.0,
+      "mejor": "c",
+      "empate": false,
+      "mejor_ppu": 16.0,
+      "ahorro_pct": 20.0,
+      "ppu_c": 16.0
+     },
+     "origen": "A mano: A: 5 £ / 250 g = 0.25 kg = 20.0000 £/kg; B: 9 £ / 500 g = 0.5 kg = 18.0000 £/kg; C: 16 £ / 1 kg = 16.0000 £/kg"
+    },
+    {
+     "entrada": {
+      "precio_a": 0.01,
+      "cantidad_a": 10,
+      "unidad_a": "g",
+      "precio_b": 0.5,
+      "cantidad_b": 1,
+      "unidad_b": "kg"
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "unidad_base": "kg",
+      "ppu_a": 1.0,
+      "ppu_b": 0.5,
+      "mejor": "b",
+      "empate": false,
+      "mejor_ppu": 0.5,
+      "ahorro_pct": 50.0
+     },
+     "origen": "Boundary case by hand: A: 0.01 £ / 10 g = 0.01 kg = 1.0000 £/kg; B: 0.5 £ / 1 kg = 0.5000 £/kg"
+    }
+   ],
+   "calculadora": "precio_por_unidad",
+   "idioma": "en-gb",
+   "pais": "GB",
+   "referencias": [
+    "The Price Marking Order 2004 (SI 2004/102), legislation.gov.uk. https://www.legislation.gov.uk/uksi/2004/102/contents/made (documento abierto el 19/12/2026: art. 2, «unit price» = precio final con IVA e impuestos, por un kilogramo, un litro, un metro, un metro cuadrado o un metro cúbico, o por artículo cuando se vende por unidades; art. 6(1), indicación en esterlinas). La calculadora no convierte libras, onzas ni pintas."
+   ]
+  },
+  {
+   "id": "repeticion_maxima_1rm__en-gb",
+   "descripcion": "One-rep max estimate with the Epley and Brzycki formulas, up to 10 reps, in kilograms or pounds.",
+   "fuente": "Publicación científica (no organismo oficial): Brzycki M. (1993), J Phys Educ Rec Dance 64(1):88-90; Epley B. (1985), Poundage Chart, Boyd Epley Workout",
+   "url_fuente": "https://doi.org/10.1080/07303084.1993.10606684",
+   "tipo_fuente": "publicacion_cientifica",
+   "formula": "Epley: 1RM = w · (1 + r/30); Brzycki: 1RM = w · 36 / (37 − r); result = average of both (r ≤ 10)",
+   "verificado_el": "2026-12-19",
+   "modulo": "repeticion_maxima_1rm",
+   "avisos_obligatorios": [
+    "This is an estimate, not a measure of your true strength."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso": 100.0,
+      "repeticiones": 5
+     },
+     "esperado": 114.5833,
+     "esperado_detalle": {
+      "epley": 116.6667,
+      "brzycki": 112.5,
+      "media": 114.5833
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 80.0,
+      "repeticiones": 8
+     },
+     "esperado": 100.3218,
+     "esperado_detalle": {
+      "epley": 101.3333,
+      "brzycki": 99.3103,
+      "media": 100.3218
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 60.0,
+      "repeticiones": 10
+     },
+     "esperado": 80.0,
+     "esperado_detalle": {
+      "epley": 80.0,
+      "brzycki": 80.0,
+      "media": 80.0
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 140.0,
+      "repeticiones": 3
+     },
+     "esperado": 151.1176,
+     "esperado_detalle": {
+      "epley": 154.0,
+      "brzycki": 148.2353,
+      "media": 151.1176
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 45.5,
+      "repeticiones": 6
+     },
+     "esperado": 53.7194,
+     "esperado_detalle": {
+      "epley": 54.6,
+      "brzycki": 52.8387,
+      "media": 53.7194
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 100.0,
+      "repeticiones": 1
+     },
+     "esperado": 101.6667,
+     "esperado_detalle": {
+      "epley": 103.3333,
+      "brzycki": 100.0,
+      "media": 101.6667
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones)"
+    },
+    {
+     "entrada": {
+      "peso": 185.0,
+      "repeticiones": 5
+     },
+     "esperado": 211.9792,
+     "esperado_detalle": {
+      "epley": 215.8333,
+      "brzycki": 208.125,
+      "media": 211.9792
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones); peso en libras: la fórmula no depende de la unidad"
+    },
+    {
+     "entrada": {
+      "peso": 225.0,
+      "repeticiones": 3
+     },
+     "esperado": 242.8676,
+     "esperado_detalle": {
+      "epley": 247.5,
+      "brzycki": 238.2353,
+      "media": 242.8676
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones); peso en libras: la fórmula no depende de la unidad"
+    },
+    {
+     "entrada": {
+      "peso": 135.0,
+      "repeticiones": 10
+     },
+     "esperado": 180.0,
+     "esperado_detalle": {
+      "epley": 180.0,
+      "brzycki": 180.0,
+      "media": 180.0
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones); peso en libras: la fórmula no depende de la unidad"
+    },
+    {
+     "entrada": {
+      "peso": 315.0,
+      "repeticiones": 1
+     },
+     "esperado": 320.25,
+     "esperado_detalle": {
+      "epley": 325.5,
+      "brzycki": 315.0,
+      "media": 320.25
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones); peso en libras: la fórmula no depende de la unidad"
+    },
+    {
+     "entrada": {
+      "peso": 95.0,
+      "repeticiones": 8
+     },
+     "esperado": 119.1322,
+     "esperado_detalle": {
+      "epley": 120.3333,
+      "brzycki": 117.931,
+      "media": 119.1322
+     },
+     "origen": "Cálculo a mano con las fórmulas publicadas (aritmética exacta con fracciones); peso en libras: la fórmula no depende de la unidad"
+    }
+   ],
+   "calculadora": "repeticion_maxima_1rm",
+   "idioma": "en-gb",
+   "pais": "GB",
+   "referencias": [
+    "Brzycki M. (1993). Strength testing: predicting a one-rep max from reps-to-fatigue. Journal of Physical Education, Recreation & Dance 64(1):88-90. https://doi.org/10.1080/07303084.1993.10606684 (DOI comprobado en Crossref el 19/12/2026)",
+    "Epley B. (1985). Poundage Chart. Boyd Epley Workout. Lincoln, Nebraska. (Sin enlace en línea: cita bibliográfica; no se ha podido comprobar en una fuente digital)"
+   ]
+  },
+  {
+   "id": "ritmo_carrera__en-gb",
+   "descripcion": "Pace, speed and time of a run, and the predicted time at another distance with Riegel's formula (T2 = T1·(D2/D1)^1.06), in miles or kilometres.",
+   "fuente": "Publicación científica (no organismo oficial): Riegel PS (1981), Athletic records and human endurance, American Scientist 69(3):285-290; exponente 1,06 según Blythe DAJ y Király FJ (2016), PLoS ONE 11(6):e0157257",
+   "url_fuente": "https://doi.org/10.1371/journal.pone.0157257",
+   "tipo_fuente": "publicacion_cientifica",
+   "formula": "Pace = time / distance; speed = distance / time; Riegel: T2 = T1 · (D2 / D1)^1.06; 1 mi = 1.609344 km",
+   "verificado_el": "2026-12-19",
+   "modulo": "ritmo_carrera",
+   "avisos_obligatorios": [
+    "This is an estimate, not a promise of a finishing time."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "distancia_mi": 1,
+      "horas": 0,
+      "minutos": 7,
+      "segundos": 0,
+      "distancia_objetivo_mi": 5
+     },
+     "esperado": 38.5484,
+     "esperado_detalle": {
+      "tiempo_s": 420.0,
+      "pred_tiempo_s": 2312.9034,
+      "ritmo_s_mi": 420.0,
+      "velocidad_mph": 8.5714,
+      "pred_ritmo_s_mi": 462.5807,
+      "pred_velocidad_mph": 7.7824
+     },
+     "origen": "1 mi en 0:07:00 = 420 s → ritmo 420 s/mi y 8,571 mph a mano. Predicción con logaritmos de alta precisión: 420·exp(1,06·(ln 5 − ln 1)) = 2312,903 s; 1 mi = 1,609344 km (Riegel solo depende del cociente de distancias)"
+    },
+    {
+     "entrada": {
+      "distancia_mi": 5,
+      "horas": 0,
+      "minutos": 40,
+      "segundos": 0,
+      "distancia_objetivo_mi": 13.1094
+     },
+     "esperado": 111.1193,
+     "esperado_detalle": {
+      "tiempo_s": 2400.0,
+      "pred_tiempo_s": 6667.1591,
+      "ritmo_s_mi": 480.0,
+      "velocidad_mph": 7.5,
+      "pred_ritmo_s_mi": 508.5785,
+      "pred_velocidad_mph": 7.0786
+     },
+     "origen": "5 mi en 0:40:00 = 2400 s → ritmo 480 s/mi y 7,5 mph a mano. Predicción con logaritmos de alta precisión: 2400·exp(1,06·(ln 13,1094 − ln 5)) = 6667,159 s; 1 mi = 1,609344 km (Riegel solo depende del cociente de distancias)"
+    },
+    {
+     "entrada": {
+      "distancia_mi": 13.1094,
+      "horas": 1,
+      "minutos": 55,
+      "segundos": 0,
+      "distancia_objetivo_mi": 26.2188
+     },
+     "esperado": 239.7671,
+     "esperado_detalle": {
+      "tiempo_s": 6900.0,
+      "pred_tiempo_s": 14386.0275,
+      "ritmo_s_mi": 526.3399,
+      "velocidad_mph": 6.8397,
+      "pred_ritmo_s_mi": 548.6913,
+      "pred_velocidad_mph": 6.5611
+     },
+     "origen": "13,1094 mi en 1:55:00 = 6900 s → ritmo 526,34 s/mi y 6,84 mph a mano. Predicción con logaritmos de alta precisión: 6900·exp(1,06·(ln 26,2188 − ln 13,1094)) = 14386,027 s; 1 mi = 1,609344 km (Riegel solo depende del cociente de distancias)"
+    },
+    {
+     "entrada": {
+      "distancia_mi": 3.1,
+      "horas": 0,
+      "minutos": 24,
+      "segundos": 15,
+      "distancia_objetivo_mi": 3.1
+     },
+     "esperado": 24.25,
+     "esperado_detalle": {
+      "tiempo_s": 1455.0,
+      "pred_tiempo_s": 1455.0,
+      "ritmo_s_mi": 469.3548,
+      "velocidad_mph": 7.6701,
+      "pred_ritmo_s_mi": 469.3548,
+      "pred_velocidad_mph": 7.6701
+     },
+     "origen": "Caso límite (misma distancia, D2/D1 = 1, el tiempo previsto es el real). 3,1 mi en 0:24:15 = 1455 s → ritmo 469,35 s/mi y 7,67 mph a mano. Predicción con logaritmos de alta precisión: 1455·exp(1,06·(ln 3,1 − ln 3,1)) = 1455 s; 1 mi = 1,609344 km (Riegel solo depende del cociente de distancias)"
+    },
+    {
+     "entrada": {
+      "distancia_mi": 10,
+      "horas": 1,
+      "minutos": 30,
+      "segundos": 0,
+      "distancia_objetivo_mi": 6.2
+     },
+     "esperado": 54.2223,
+     "esperado_detalle": {
+      "tiempo_s": 5400.0,
+      "pred_tiempo_s": 3253.3362,
+      "ritmo_s_mi": 540.0,
+      "velocidad_mph": 6.6667,
+      "pred_ritmo_s_mi": 524.7317,
+      "pred_velocidad_mph": 6.8606
+     },
+     "origen": "10 mi en 1:30:00 = 5400 s → ritmo 540 s/mi y 6,667 mph a mano. Predicción con logaritmos de alta precisión: 5400·exp(1,06·(ln 6,2 − ln 10)) = 3253,336 s; 1 mi = 1,609344 km (Riegel solo depende del cociente de distancias)"
+    },
+    {
+     "entrada": {
+      "distancia_mi": 26.2188,
+      "horas": 4,
+      "minutos": 5,
+      "segundos": 10,
+      "distancia_objetivo_mi": 13.1094
+     },
+     "esperado": 117.5898,
+     "esperado_detalle": {
+      "tiempo_s": 14710.0,
+      "pred_tiempo_s": 7055.3876,
+      "ritmo_s_mi": 561.0478,
+      "velocidad_mph": 6.4166,
+      "pred_ritmo_s_mi": 538.193,
+      "pred_velocidad_mph": 6.689
+     },
+     "origen": "26,2188 mi en 4:05:10 = 14710 s → ritmo 561,05 s/mi y 6,417 mph a mano. Predicción con logaritmos de alta precisión: 14710·exp(1,06·(ln 13,1094 − ln 26,2188)) = 7055,388 s; 1 mi = 1,609344 km (Riegel solo depende del cociente de distancias)"
+    },
+    {
+     "entrada": {
+      "distancia_km": 10,
+      "horas": 0,
+      "minutos": 50,
+      "segundos": 0,
+      "distancia_objetivo_km": 21.0975
+     },
+     "esperado": 110.3202,
+     "esperado_detalle": {
+      "tiempo_s": 3000.0,
+      "pred_tiempo_s": 6619.2092,
+      "ritmo_s_km": 300.0,
+      "velocidad_kmh": 12.0,
+      "pred_ritmo_s_km": 313.7438,
+      "pred_velocidad_kmh": 11.4743
+     },
+     "origen": "10 km en 0:50:00 = 3000 s → ritmo 300 s/km y 12 km/h a mano. Predicción con logaritmos de alta precisión: 3000·exp(1,06·(ln 21,0975 − ln 10)) = 6619,209 s (mismo cálculo con entradas en kilómetros)"
+    }
+   ],
+   "calculadora": "ritmo_carrera",
+   "idioma": "en-gb",
+   "pais": "GB",
+   "referencias": [
+    "Riegel PS (1981). Athletic records and human endurance. American Scientist 69(3):285-290. PMID 7235349, https://pubmed.ncbi.nlm.nih.gov/7235349 (cita comprobada en PubMed/NCBI E-utilities el 19/12/2026: Am Sci, vol. 69, n.º 3, pp. 285-290, mayo-junio de 1981). Esta publicación no tiene DOI en Crossref ni en OpenAlex; el artículo de JSTOR no se puede abrir de forma automática",
+    "Blythe DAJ, Király FJ (2016). Prediction and Quantification of Individual Athletic Performance of Runners. PLoS ONE 11(6):e0157257. https://doi.org/10.1371/journal.pone.0157257 (DOI comprobado en Europe PMC el 19/12/2026; en su texto completo abierto se lee que la fórmula de Riegel fija el exponente en 1,06 (log t = 1,06·log s + c) y que Riegel estimó 1,06 con récords de corredores veteranos y 1,08 con los de élite)"
+   ]
+  },
+  {
+   "id": "frecuencia_cardiaca_maxima__en-gb",
+   "descripcion": "Estimated maximum heart rate (Tanaka) and beats per percentage of heart rate reserve (Karvonen method).",
+   "fuente": "Publicación científica (no organismo oficial): Tanaka, Monahan y Seals (2001), J Am Coll Cardiol 37(1):153-156; Karvonen, Kentala y Mustala (1957), Ann Med Exp Biol Fenn 35(3):307-315",
+   "url_fuente": "https://doi.org/10.1016/S0735-1097(00)01054-8",
+   "tipo_fuente": "publicacion_cientifica",
+   "formula": "Max HR = 208 − 0.7 × age; reserve = max HR − resting heart rate; beats at p % = resting + p × reserve",
+   "verificado_el": "2026-12-19",
+   "modulo": "frecuencia_cardiaca_maxima",
+   "avisos_obligatorios": [
+    "This is an estimate. It does not replace a health professional."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "edad": 45,
+      "fc_reposo": 62
+     },
+     "esperado": 176.5,
+     "esperado_detalle": {
+      "fcmax": 176.5,
+      "reserva": 114.5,
+      "p50": 119.25,
+      "p60": 130.7,
+      "p70": 142.15,
+      "p80": 153.6,
+      "p90": 165.05
+     },
+     "origen": "A mano: 208 − 0,7·45 = 176,5; reserva 176,5 − 62 = 114,5; reposo + p·reserva: 50 % = 119,25, 90 % = 165,05"
+    },
+    {
+     "entrada": {
+      "edad": 30,
+      "fc_reposo": 55
+     },
+     "esperado": 187.0,
+     "esperado_detalle": {
+      "fcmax": 187.0,
+      "reserva": 132.0,
+      "p50": 121.0,
+      "p60": 134.2,
+      "p70": 147.4,
+      "p80": 160.6,
+      "p90": 173.8
+     },
+     "origen": "A mano: 208 − 0,7·30 = 187; reserva 187 − 55 = 132; reposo + p·reserva: 50 % = 121, 90 % = 173,8"
+    },
+    {
+     "entrada": {
+      "edad": 60,
+      "fc_reposo": 70
+     },
+     "esperado": 166.0,
+     "esperado_detalle": {
+      "fcmax": 166.0,
+      "reserva": 96.0,
+      "p50": 118.0,
+      "p60": 127.6,
+      "p70": 137.2,
+      "p80": 146.8,
+      "p90": 156.4
+     },
+     "origen": "A mano: 208 − 0,7·60 = 166; reserva 166 − 70 = 96; reposo + p·reserva: 50 % = 118, 90 % = 156,4"
+    },
+    {
+     "entrada": {
+      "edad": 18,
+      "fc_reposo": 50
+     },
+     "esperado": 195.4,
+     "esperado_detalle": {
+      "fcmax": 195.4,
+      "reserva": 145.4,
+      "p50": 122.7,
+      "p60": 137.24,
+      "p70": 151.78,
+      "p80": 166.32,
+      "p90": 180.86
+     },
+     "origen": "A mano: 208 − 0,7·18 = 195,4; reserva 195,4 − 50 = 145,4; reposo + p·reserva: 50 % = 122,7, 90 % = 180,86 (límite de edad)"
+    },
+    {
+     "entrada": {
+      "edad": 90,
+      "fc_reposo": 100
+     },
+     "esperado": 145.0,
+     "esperado_detalle": {
+      "fcmax": 145.0,
+      "reserva": 45.0,
+      "p50": 122.5,
+      "p60": 127.0,
+      "p70": 131.5,
+      "p80": 136.0,
+      "p90": 140.5
+     },
+     "origen": "A mano: 208 − 0,7·90 = 145; reserva 145 − 100 = 45; reposo + p·reserva: 50 % = 122,5, 90 % = 140,5 (límite de edad)"
+    },
+    {
+     "entrada": {
+      "edad": 35,
+      "fc_reposo": 120
+     },
+     "esperado": 183.5,
+     "esperado_detalle": {
+      "fcmax": 183.5,
+      "reserva": 63.5,
+      "p50": 151.75,
+      "p60": 158.1,
+      "p70": 164.45,
+      "p80": 170.8,
+      "p90": 177.15
+     },
+     "origen": "A mano: 208 − 0,7·35 = 183,5; reserva 183,5 − 120 = 63,5; reposo + p·reserva: 50 % = 151,75, 90 % = 177,15 (pulso en reposo máximo)"
+    }
+   ],
+   "calculadora": "frecuencia_cardiaca_maxima",
+   "idioma": "en-gb",
+   "pais": "GB",
+   "referencias": [
+    "Tanaka H, Monahan KD, Seals DR (2001). Age-predicted maximal heart rate revisited. Journal of the American College of Cardiology 37(1):153-156. https://doi.org/10.1016/S0735-1097(00)01054-8 (DOI y ecuación 208 − 0,7 × edad comprobados en Crossref y Europe PMC el 19/12/2026)",
+    "Karvonen MJ, Kentala E, Mustala O (1957). The effects of training on heart rate; a longitudinal study. Annales Medicinae Experimentalis et Biologiae Fenniae 35(3):307-315, PMID 13470504 (cita comprobada en Europe PMC el 19/12/2026; sin DOI ni enlace al texto completo: la fórmula de la reserva cardiaca se ha contrastado con fuentes secundarias, no con el original)"
    ]
   }
  ]

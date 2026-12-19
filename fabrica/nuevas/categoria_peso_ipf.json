@@ -1,0 +1,189 @@
+{
+ "formula": {
+  "id": "categoria_peso_ipf",
+  "descripcion": "Categoría de peso y de edad de la Federación Internacional de Powerlifting (IPF) para tu peso en el pesaje, tu sexo y tu año de nacimiento.",
+  "fuente": "International Powerlifting Federation (IPF), «Technical Rulebook» (vigente desde el 1 de marzo de 2026), apartado 1.1 (categorías de edad: subjúnior 14-18, júnior 19-23, open desde 19, máster 1 a 4 desde 40, 50, 60 y 70 años) y apartado 1.2 (categorías de peso: hombres 59, 66, 74, 83, 93, 105, 120 y 120+ kg; mujeres 47, 52, 57, 63, 69, 76, 84 y 84+ kg; subjúnior y júnior además 53 kg hombres y 43 kg mujeres)",
+  "url_fuente": "https://www.powerlifting.sport/fileadmin/ipf/data/rules/technical-rules/english/2026_IPF_Technical_Rulebook__effective_01_March_2026__v3.pdf",
+  "tipo_fuente": "oficial",
+  "formula": "categoría = primer límite de la tabla del apartado 1.2 mayor o igual que el peso (con dos decimales); edad = año de la competición − año de nacimiento, y categoría de edad según el apartado 1.1",
+  "verificado_el": "2026-12-19",
+  "modulo": "categoria_peso_ipf",
+  "avisos_obligatorios": [
+   "Confirma tu categoría con tu federación"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "peso_corporal": 59.0,
+     "sexo": "hombre",
+     "anio_nacimiento": 1995,
+     "anio_competicion": 2027
+    },
+    "esperado": 59,
+    "esperado_detalle": {
+     "mas": false,
+     "limite_inferior": null,
+     "margen": 0.0,
+     "edad": 32,
+     "categoria_edad": "open"
+    },
+    "origen": "Reglamento técnico IPF 2026, apartado 1.2: «59.0 kg Class up to 59.0 kg»: 59,00 kg entra en la de 59 (límite inclusivo); open (edad 32), sin categoría inferior"
+   },
+   {
+    "entrada": {
+     "peso_corporal": 59.01,
+     "sexo": "hombre",
+     "anio_nacimiento": 1995,
+     "anio_competicion": 2027
+    },
+    "esperado": 66,
+    "esperado_detalle": {
+     "mas": false,
+     "limite_inferior": 59,
+     "margen": 6.99,
+     "bajar_para_inferior": 0.01
+    },
+    "origen": "Reglamento técnico IPF 2026, apartado 1.2: «66.0 kg Class from 59.01 kg up to 66.0 kg»: 59,01 kg pasa a la de 66; 66 − 59,01 = 6,99 kg de margen y 0,01 kg sobre la anterior"
+   },
+   {
+    "entrada": {
+     "peso_corporal": 120.01,
+     "sexo": "hombre",
+     "anio_nacimiento": 1980,
+     "anio_competicion": 2027
+    },
+    "esperado": 120,
+    "esperado_detalle": {
+     "mas": true,
+     "limite_superior": null,
+     "margen": null,
+     "bajar_para_inferior": 0.01,
+     "categoria_edad": "master1"
+    },
+    "origen": "Reglamento técnico IPF 2026, apartado 1.2: «120.0+ kg Class from 120.01 kg up to unlimited»: 120,01 kg es la categoría 120+; edad 47 = máster 1"
+   },
+   {
+    "entrada": {
+     "peso_corporal": 84.5,
+     "sexo": "mujer",
+     "anio_nacimiento": 1990,
+     "anio_competicion": 2027
+    },
+    "esperado": 84,
+    "esperado_detalle": {
+     "mas": true,
+     "limite_inferior": 84,
+     "edad": 37,
+     "categoria_edad": "open"
+    },
+    "origen": "Reglamento técnico IPF 2026, apartado 1.2: «84.0+ kg Class from 84.01 kg»: 84,5 kg es la categoría 84+ (mujeres); edad 37 = open"
+   },
+   {
+    "entrada": {
+     "peso_corporal": 43.0,
+     "sexo": "mujer",
+     "anio_nacimiento": 2007,
+     "anio_competicion": 2027
+    },
+    "esperado": 43,
+    "esperado_detalle": {
+     "mas": false,
+     "limite_inferior": null,
+     "categoria_edad": "junior",
+     "edad": 20,
+     "tambien_open": true,
+     "margen": 0.0
+    },
+    "origen": "Reglamento técnico IPF 2026, apartado 1.2: «Sub-Junior & Junior only-up to 43.0 kg»: 43,0 kg a los 20 años (júnior) entra en la categoría 43; también puede competir en open"
+   },
+   {
+    "entrada": {
+     "peso_corporal": 43.01,
+     "sexo": "mujer",
+     "anio_nacimiento": 2012,
+     "anio_competicion": 2027
+    },
+    "esperado": 47,
+    "esperado_detalle": {
+     "mas": false,
+     "limite_inferior": 43,
+     "categoria_edad": "subjunior",
+     "edad": 15,
+     "tambien_open": false,
+     "bajar_para_inferior": 0.01
+    },
+    "origen": "Reglamento técnico IPF 2026, apartado 1.2: 43,01 kg supera la categoría 43 y pasa a la de 47 («47.0 kg Class up to 47.0 kg»); edad 15 = subjúnior (14-18), no open"
+   },
+   {
+    "entrada": {
+     "peso_corporal": 53.0,
+     "sexo": "hombre",
+     "anio_nacimiento": 1995,
+     "anio_competicion": 2027
+    },
+    "esperado": 59,
+    "esperado_detalle": {
+     "limite_inferior": null,
+     "categoria_edad": "open"
+    },
+    "origen": "Reglamento técnico IPF 2026, apartado 1.2: la categoría de 53 kg es solo para subjúnior y júnior: un open de 53,0 kg entra en la de 59"
+   },
+   {
+    "entrada": {
+     "peso_corporal": 53.0,
+     "sexo": "hombre",
+     "anio_nacimiento": 2005,
+     "anio_competicion": 2027
+    },
+    "esperado": 53,
+    "esperado_detalle": {
+     "limite_inferior": null,
+     "categoria_edad": "junior",
+     "edad": 22
+    },
+    "origen": "Reglamento técnico IPF 2026, apartado 1.2: «Sub-Junior & Junior only-up to 53.0 kg»: un júnior de 22 años con 53,0 kg entra en la de 53"
+   },
+   {
+    "entrada": {
+     "peso_corporal": 100.0,
+     "sexo": "hombre",
+     "anio_nacimiento": 1957,
+     "anio_competicion": 2027
+    },
+    "esperado": 105,
+    "esperado_detalle": {
+     "edad": 70,
+     "categoria_edad": "master4",
+     "limite_inferior": 93,
+     "bajar_para_inferior": 7.0,
+     "margen": 5.0
+    },
+    "origen": "Reglamento técnico IPF 2026, apartado 1.2: 93,01 a 105,0 kg es la categoría 105; 100 − 93 = 7 kg sobre la anterior, 105 − 100 = 5 de margen; edad 70 = máster 4 (apartado 1.1: 70 años en adelante)"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-categoria-ipf",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "categoria_peso_ipf",
+  "slug": "calculadora-categoria-peso-powerlifting",
+  "titulo_provisional": "Calculadora de categoría de peso y de edad en powerlifting (IPF)",
+  "palabras_clave": [
+   "categorias de peso powerlifting",
+   "calculadora categoria peso powerlifting",
+   "categoria de peso ipf",
+   "categorias powerlifting ipf",
+   "en que categoria compito powerlifting",
+   "categorias de edad powerlifting",
+   "categoria master powerlifting",
+   "clases de peso powerlifting"
+  ],
+  "grupo": "categoria_peso_ipf",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": [
+  "www.powerlifting.sport"
+ ]
+}

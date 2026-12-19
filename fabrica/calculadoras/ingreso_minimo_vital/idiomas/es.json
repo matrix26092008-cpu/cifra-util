@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora del ingreso mínimo vital",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Estimación orientativa: la cifra oficial la da la Seguridad Social.",
+  "aviso_texto": "Calcula la renta garantizada del ingreso mínimo vital en 2026 y le resta tus ingresos del año anterior. No comprueba si cumples los requisitos (edad, residencia, patrimonio) ni aplica todas las reglas de cómputo de ingresos. Para saber si te corresponde y cuánto, usa el simulador del IMV de la Seguridad Social (seg-social.es) o pide información al INSS.",
+  "nota_metodo": "Art. 13 de la Ley 19/2021 del ingreso mínimo vital (BOE): renta garantizada individual = importe anual de la pensión no contributiva / 12 (8.803,20 € en 2026, Real Decreto-ley 3/2026: 733,60 € al mes); +30 % por cada miembro desde el segundo, hasta el 220 %; +22 % de la cuantía individual si la unidad es monoparental y otro 22 % si alguien tiene una discapacidad del 65 % o más. Cuantía = renta garantizada − ingresos computables del año anterior / 12; si sale menos de 10 € al mes no se reconoce. Coincide con las tablas de cuantías de 2026 publicadas por la Seguridad Social. No incluye el complemento de ayuda para la infancia, el aumento por alquiler, la exención parcial de los ingresos por trabajo ni los requisitos de patrimonio. Tu caso concreto puede variar.",
+  "formula_html": "IMV mensual = 733,60 € × (1 + 0,3 por cada miembro más, máximo 2,2) + 22 % de 733,60 € si es monoparental + 22 % si hay discapacidad ≥ 65 % − ingresos del año anterior ÷ 12."
+ },
+ "t": {
+  "titulo": "Calcula cuánto te corresponde de ingreso mínimo vital",
+  "ejemplo": "Valores de ejemplo: cámbialos por los tuyos.",
+  "adultos": "Adultos en el hogar",
+  "menores": "Menores de edad en el hogar",
+  "mono": "¿Hogar monoparental?",
+  "no": "No",
+  "si": "Sí",
+  "si_mono": "Sí (un solo adulto con los menores a su cargo)",
+  "disc": "¿Alguien con discapacidad del 65 % o más?",
+  "ingresos": "Ingresos del hogar el año anterior",
+  "ayuda_ingresos": "Suma anual de lo que ingresasteis todos (sueldos, pensiones, prestaciones…), según las reglas de la Seguridad Social.",
+  "res": "Ingreso mínimo vital estimado",
+  "por_mes": " al mes",
+  "nota": "Renta garantizada para tu hogar: {r} al mes",
+  "nota_sin": "Tus ingresos alcanzan la renta garantizada",
+  "res_rg": "Renta garantizada",
+  "res_factor": "Escala de tu hogar",
+  "res_ingresos_m": "Tus ingresos al mes",
+  "res_anual": "Al año",
+  "ind_sin": "Con estos ingresos la diferencia es menor de 10 € al mes y no se reconoce la prestación (art. 13.1).",
+  "ind_infancia": "Con menores puede corresponderte además el complemento de ayuda para la infancia, que esta calculadora no incluye: consúltalo en seg-social.es.",
+  "graf_titulo": "Renta garantizada, tus ingresos y el IMV (al mes)",
+  "aria_graf": "Barras con la renta garantizada, los ingresos mensuales y la cuantía del ingreso mínimo vital",
+  "g_rg": "Renta garantizada",
+  "g_ing": "Tus ingresos",
+  "g_imv": "Ingreso mínimo vital",
+  "oficial": "La cifra oficial la da la Seguridad Social: usa el simulador del ingreso mínimo vital en seg-social.es.",
+  "voz": "Ingreso mínimo vital estimado de {c} al mes."
+ },
+ "err": {
+  "adultos": "Debe haber entre 1 y 10 adultos.",
+  "menores": "Los menores deben ser un número entero entre 0 y 15.",
+  "monoparental": "Un hogar monoparental tiene un solo adulto y al menos un menor.",
+  "ingresos_anuales": "Escribe unos ingresos anuales entre 0 y 1.000.000 €.",
+  "discapacidad65": "Elige una opción."
+ },
+ "cfg": {
+  "campos": {
+   "adultos": {
+    "min": 1,
+    "max": 10,
+    "rmin": 1,
+    "rmax": 6,
+    "paso_rango": 1,
+    "step": 1,
+    "valor": 2
+   },
+   "menores": {
+    "min": 0,
+    "max": 15,
+    "rmin": 0,
+    "rmax": 6,
+    "paso_rango": 1,
+    "step": 1,
+    "valor": 1
+   },
+   "ingresos_anuales": {
+    "min": 0,
+    "max": 1000000,
+    "rmin": 0,
+    "rmax": 25000,
+    "paso_rango": 100,
+    "valor": 3000
+   }
+  }
+ }
+}

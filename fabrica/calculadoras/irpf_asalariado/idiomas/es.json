@@ -1,0 +1,95 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora del IRPF para asalariados",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Estimación orientativa: no incluye deducciones. La cifra oficial la da la Agencia Tributaria.",
+  "aviso_texto": "Calcula la cuota íntegra del IRPF de un sueldo (estatal + autonómica) con la escala estatal, que es la misma en 2025 y 2026, y la escala autonómica de 2025 publicada por la AEAT: tu comunidad puede haberla cambiado para 2026. No resta deducciones ni tiene en cuenta otras rentas. Para tu caso, usa Renta WEB o el simulador de retenciones de la Agencia Tributaria.",
+  "nota_metodo": "Ley 35/2006 del IRPF (BOE): rendimiento neto = sueldo bruto − cotizaciones − 2.000 € de otros gastos (art. 19.2), menos la reducción por rendimientos del trabajo (art. 20); mínimo del contribuyente (art. 57) y por descendientes (art. 58), repartido a medias si se comparte (art. 61); cuota = escala aplicada a la base − escala aplicada al mínimo (arts. 63 y 74). Escalas y mínimos autonómicos: Manual práctico de Renta 2025 de la AEAT; los arts. 20, 57, 58 y 63 siguen igual en 2026. Solo rendimientos del trabajo, tributación individual, régimen común (sin País Vasco ni Navarra). No incluye deducciones estatales ni autonómicas (por ejemplo, la de sueldos bajos o la de Ceuta y Melilla), rentas del ahorro, planes de pensiones, mínimos por ascendientes o discapacidad ni las retenciones mensuales. Tu caso concreto puede variar.",
+  "formula_html": "Base = bruto − cotizaciones − 2.000 € − reducción art. 20. Cuota estatal = escala estatal(base) − escala estatal(mínimo). Cuota autonómica = escala de tu comunidad(base) − escala de tu comunidad(mínimo autonómico). IRPF = estatal + autonómica (antes de deducciones)."
+ },
+ "t": {
+  "titulo": "Calcula el IRPF anual de tu sueldo",
+  "ejemplo": "Valores de ejemplo: cámbialos por los tuyos.",
+  "bruto": "Sueldo bruto anual",
+  "ayuda_bruto": "Todo lo que cobras en el año antes de impuestos, pagas extra incluidas.",
+  "cot": "Cotizaciones a la Seguridad Social del año",
+  "ayuda_cot": "Lo que te descuentan en nómina por Seguridad Social (suele rondar el 6,5 % del bruto; míralo en tus nóminas).",
+  "ccaa": "Comunidad autónoma de residencia",
+  "ayuda_ccaa": "País Vasco y Navarra tienen su propio impuesto y no están incluidos.",
+  "edad": "Tu edad",
+  "uni_anios": "años",
+  "hijos": "Hijos que conviven contigo (menores de 25)",
+  "menores3": "De ellos, menores de 3 años",
+  "compartidos": "¿Los hijos son también del otro progenitor que declara?",
+  "no": "No",
+  "si": "Sí, a medias",
+  "res": "IRPF estimado (cuota íntegra)",
+  "al_anio": " al año",
+  "nota": "Tipo medio sobre el bruto: {t}",
+  "res_base": "Base liquidable",
+  "res_estatal": "Parte estatal",
+  "res_autonomica": "Parte autonómica (escala 2025)",
+  "res_tipo": "Tipo medio",
+  "res_neto": "Neto al mes (12 pagas, aprox.)",
+  "ind_cero": "Tu base no supera el mínimo personal y familiar: la cuota íntegra es 0.",
+  "ind_ceuta": "En Ceuta y Melilla hay además una deducción del 60 % de la cuota (art. 68.4) que esta calculadora no resta.",
+  "graf_titulo": "Reparto de tu sueldo bruto anual",
+  "aria_graf": "Barras con el neto, las cotizaciones y las partes estatal y autonómica del IRPF",
+  "g_neto": "Neto",
+  "g_cot": "Cotizaciones",
+  "g_estatal": "IRPF estatal",
+  "g_autonomica": "IRPF autonómico",
+  "oficial": "La cifra oficial la da la Agencia Tributaria: Renta WEB y su simulador, en sede.agenciatributaria.gob.es.",
+  "voz": "IRPF estimado de {c} al año, tipo medio {t}."
+ },
+ "err": {
+  "bruto": "Escribe un sueldo bruto anual entre 0 y 1.000.000 €.",
+  "cotizaciones": "Las cotizaciones deben estar entre 0 y el sueldo bruto.",
+  "ccaa": "Elige una comunidad autónoma.",
+  "edad": "La edad debe ser un número entero entre 16 y 120.",
+  "hijos": "Los hijos deben ser un número entero entre 0 y 15.",
+  "menores3": "Los menores de 3 años no pueden ser más que los hijos.",
+  "hijos_compartidos": "Elige una opción."
+ },
+ "cfg": {
+  "campos": {
+   "bruto": {
+    "min": 0,
+    "max": 1000000,
+    "rmin": 0,
+    "rmax": 120000,
+    "paso_rango": 500,
+    "valor": 30000
+   },
+   "cotizaciones": {
+    "min": 0,
+    "max": 1000000,
+    "rmin": 0,
+    "rmax": 8000,
+    "paso_rango": 10,
+    "valor": 1905
+   },
+   "ccaa": {
+    "valor": "madrid"
+   },
+   "edad": {
+    "min": 16,
+    "max": 120,
+    "step": 1,
+    "valor": 35
+   },
+   "hijos": {
+    "min": 0,
+    "max": 15,
+    "step": 1,
+    "valor": 0
+   },
+   "menores3": {
+    "min": 0,
+    "max": 15,
+    "step": 1,
+    "valor": 0
+   }
+  }
+ }
+}
