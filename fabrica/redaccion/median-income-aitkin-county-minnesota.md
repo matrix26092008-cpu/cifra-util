@@ -8,11 +8,11 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-19
 ---
 
-Minnesota's statewide median household income is $89,062, one of the stronger state figures (14th of 51 among the states and D.C.). Aitkin County reports $60,833 for 2020-2024, which is $28,229 under the state, or 31.7% lower. The nation's median is $80,734, and Aitkin County is $19,901 beneath it, a gap of 24.7%.
+Minnesota's statewide median household income is $89,062, which ranks 14th of 51 among the states and D.C. Aitkin County reports $60,833 for 2020-2024, which is $28,229 under the state, or 31.7% lower. The nation's median is $80,734, and Aitkin County is $19,901 beneath it, a gap of 24.7%.
 
 ### Close to the bottom of the county table
 
-Counting from the top, Aitkin County is 84th of 87 Minnesota counties with an estimate. Wadena County is the next one up at $61,467, and Swift County is next down at $60,412. Only Mahnomen County, at $59,441, posts a lower county median than Swift County. The high end is far away: Carver County reports $125,946.
+Counting from the top, Aitkin County is 84th of 87 Minnesota counties with an estimate. Wadena County is the next one up at $61,467, and Swift County is next down at $60,412. Mahnomen County, at $59,441, has the lowest county median in the state. The high end is far away: Carver County reports $125,946.
 
 ### What the margin of error says
 
