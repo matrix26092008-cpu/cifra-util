@@ -1,0 +1,186 @@
+{
+ "calculadora": {
+  "id": "semana_del_anio__it",
+  "descripcion": "Numero di settimana ISO 8601 di una data (settimane da lunedì a domenica; la settimana 1 contiene il primo giovedì) e date di inizio e fine di una settimana ISO.",
+  "fuente": "NIST, Federal Information Processing Standards Publication 4-1 (1991), che riproduce la ISO 8601:1988, clausola 3.17: «calendar week: A seven day period within a calendar year, starting on a Monday [...]; the first calendar week of the year is the one that includes the first Thursday of that year. In the Gregorian calendar, this is equivalent to the week which includes 4 January»",
+  "url_fuente": "https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub4-1-1991.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "NIST, Federal Information Processing Standards Publication 4-1 (1991), che riproduce la ISO 8601:1988, clausola 3.17: «calendar week: A seven day period within a calendar year, starting on a Monday [...]; the first calendar week of the year is the one that includes the first Thursday of that year. In the Gregorian calendar, this is equivalent to the week which includes 4 January» (documento abierto y comprobado el 19/12/2026)."
+  ],
+  "formula": "jueves de la semana = fecha + (4 − día ISO) días; año ISO = año de ese jueves; semana = ⌊(día del año del jueves − 1)/7⌋ + 1",
+  "verificado_el": "2026-12-19",
+  "modulo": "semana_del_anio",
+  "avisos_obligatorios": [
+   "ISO 8601"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "fecha",
+     "fecha": "2026-12-16"
+    },
+    "esperado": 51,
+    "esperado_detalle": {
+     "anio_iso": 2026,
+     "semanas_en_anio": 53,
+     "dia_semana": 3
+    },
+    "origen": "GNU date +%G-W%V-%u: 2026-W51-3 (miércoles)"
+   },
+   {
+    "entrada": {
+     "modo": "fecha",
+     "fecha": "2021-01-01"
+    },
+    "esperado": 53,
+    "esperado_detalle": {
+     "anio_iso": 2020,
+     "semanas_en_anio": 53,
+     "dia_semana": 5
+    },
+    "origen": "Caso límite: el 1-1-2021 (viernes) pertenece a la semana 53 de 2020 porque su jueves es el 31-12-2020 (GNU date: 2020-W53-5)"
+   },
+   {
+    "entrada": {
+     "modo": "fecha",
+     "fecha": "2024-12-30"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "anio_iso": 2025,
+     "semanas_en_anio": 52,
+     "dia_semana": 1
+    },
+    "origen": "Caso límite: el lunes 30-12-2024 abre la semana 1 de 2025 (su jueves es el 2-1-2025); GNU date: 2025-W01-1"
+   },
+   {
+    "entrada": {
+     "modo": "fecha",
+     "fecha": "2026-01-01"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "anio_iso": 2026,
+     "dia_semana": 4
+    },
+    "origen": "Caso límite: el 1-1-2026 es jueves, el primer jueves del año: semana 1 (FIPS 4-1, 3.17; GNU date: 2026-W01-4)"
+   },
+   {
+    "entrada": {
+     "modo": "fecha",
+     "fecha": "2027-01-03"
+    },
+    "esperado": 53,
+    "esperado_detalle": {
+     "anio_iso": 2026,
+     "semanas_en_anio": 53,
+     "dia_semana": 7
+    },
+    "origen": "Caso límite: el domingo 3-1-2027 cierra la semana 53 de 2026 (2026 empieza en jueves y tiene 53 semanas); GNU date: 2026-W53-7"
+   },
+   {
+    "entrada": {
+     "modo": "fecha",
+     "fecha": "2024-12-29"
+    },
+    "esperado": 52,
+    "esperado_detalle": {
+     "anio_iso": 2024,
+     "semanas_en_anio": 52
+    },
+    "origen": "2024 tiene 52 semanas; el domingo 29-12-2024 cierra la 52 (GNU date: 2024-W52-7)"
+   },
+   {
+    "entrada": {
+     "modo": "fecha",
+     "fecha": "2008-12-29"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "anio_iso": 2009
+    },
+    "origen": "Lunes 29-12-2008: su jueves es el 1-1-2009, semana 1 de 2009 (GNU date: 2009-W01-1)"
+   },
+   {
+    "entrada": {
+     "modo": "fecha",
+     "fecha": "2024-02-29"
+    },
+    "esperado": 9,
+    "esperado_detalle": {
+     "anio_iso": 2024,
+     "dia_semana": 4
+    },
+    "origen": "Día bisiesto: 29-2-2024, jueves, semana 9 (GNU date: 2024-W09-4)"
+   },
+   {
+    "entrada": {
+     "modo": "semana",
+     "anio": 2026,
+     "semana": 53
+    },
+    "esperado": 53,
+    "esperado_detalle": {
+     "anio_iso": 2026,
+     "semanas_en_anio": 53
+    },
+    "origen": "Semana 53 de 2026: del lunes 28-12-2026 al domingo 3-1-2027 (GNU date: 2026-12-28 es 2026-W53-1)"
+   },
+   {
+    "entrada": {
+     "modo": "semana",
+     "anio": 2025,
+     "semana": 1
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "anio_iso": 2025,
+     "semanas_en_anio": 52
+    },
+    "origen": "Semana 1 de 2025: empieza el lunes 30-12-2024 y termina el domingo 5-1-2025 (incluye el 4 de enero; GNU date)"
+   },
+   {
+    "entrada": {
+     "modo": "semana",
+     "anio": 2020,
+     "semana": 53
+    },
+    "esperado": 53,
+    "esperado_detalle": {
+     "anio_iso": 2020,
+     "semanas_en_anio": 53
+    },
+    "origen": "Semana 53 de 2020: del lunes 28-12-2020 al domingo 3-1-2021 (GNU date: 2020-12-28 es 2020-W53-1)"
+   }
+  ],
+  "calculadora": "semana_del_anio",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "cifras_citables": [
+  0.0,
+  1.0,
+  3.0,
+  4.0,
+  5.0,
+  7.0,
+  9.0,
+  12.0,
+  19.0,
+  51.0,
+  52.0,
+  53.0,
+  1988.0,
+  1991.0,
+  2009.0,
+  2020.0,
+  2024.0,
+  2025.0,
+  2026.0,
+  8601.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-19"
+}

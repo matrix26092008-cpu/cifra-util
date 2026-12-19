@@ -1,0 +1,336 @@
+{
+ "calculadora": {
+  "id": "valor_futuro_aportaciones__fr",
+  "descripcion": "Capital final d'un capital de départ avec versements périodiques (annuels, semestriels, trimestriels ou mensuels, en début ou en fin de période) et intérêts composés à la même fréquence.",
+  "fuente": "Ministère de l'Éducation nationale, Programme de mathématiques de la classe terminale professionnelle (annexe 2), module «Calculs commerciaux et financiers»: «Calculer le montant du capital obtenu après n périodes d'un placement à intérêts composés. Formule cn = c0 (1 + t)^n»; Banque de France, Mes questions d'argent (EDUCFI): les intérêts composés s'ajoutent au capital et produisent eux-mêmes des intérêts",
+  "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/Programme%20de%20math%C3%A9matiques%20de%20la%20classe%20de%20terminale%20professionnelle-255150.pdf",
+  "tipo_fuente": "oficial",
+  "formula": "Avec i = t/(100·m) et N = m·années : capital final = C·(1+i)^N + V·((1+i)^N − 1)/i (versement en fin de période ; en début de période, la part des versements est multipliée par (1+i)); si i = 0, C + V·N",
+  "verificado_el": "2026-12-19",
+  "modulo": "valor_futuro_aportaciones",
+  "avisos_obligatorios": [
+   "Le rendement n'est pas garanti"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "capital_inicial": 0,
+     "aportacion": 100,
+     "rentabilidad": 0,
+     "anios": 10,
+     "frecuencia": 12,
+     "momento": "final"
+    },
+    "esperado": 12000.0,
+    "esperado_detalle": {
+     "capital_final": 12000.0,
+     "total_aportado": 12000.0,
+     "intereses": 0.0
+    },
+    "origen": "Sin interés: 100 € · 12 · 10 = 12.000 € (suma simple)"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 0,
+     "aportacion": 1200,
+     "rentabilidad": 5,
+     "anios": 10,
+     "frecuencia": 1,
+     "momento": "final"
+    },
+    "esperado": 15093.471,
+    "esperado_detalle": {
+     "capital_final": 15093.471,
+     "total_aportado": 12000.0,
+     "intereses": 3093.471
+    },
+    "origen": "Simulación año a año con Decimal: s = s·1,05 + 1200 durante 10 años (anualidad de 1200 € al 5 %)"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 1000,
+     "aportacion": 100,
+     "rentabilidad": 6,
+     "anios": 5,
+     "frecuencia": 12,
+     "momento": "final"
+    },
+    "esperado": 8325.8532,
+    "esperado_detalle": {
+     "capital_final": 8325.8532,
+     "total_aportado": 7000.0,
+     "intereses": 1325.8532
+    },
+    "origen": "Simulación mes a mes con Decimal (i = 0,5 %, 60 meses), aportación al final del mes"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 1000,
+     "aportacion": 100,
+     "rentabilidad": 6,
+     "anios": 5,
+     "frecuencia": 12,
+     "momento": "inicio"
+    },
+    "esperado": 8360.7382,
+    "esperado_detalle": {
+     "capital_final": 8360.7382,
+     "total_aportado": 7000.0,
+     "intereses": 1360.7382
+    },
+    "origen": "Misma simulación con la aportación al inicio de cada mes: s = (s + 100)·1,005"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 5000,
+     "aportacion": 500,
+     "rentabilidad": 3.5,
+     "anios": 20,
+     "frecuencia": 4,
+     "momento": "final"
+    },
+    "esperado": 67617.0478,
+    "esperado_detalle": {
+     "capital_final": 67617.0478,
+     "total_aportado": 45000.0,
+     "intereses": 22617.0478
+    },
+    "origen": "Simulación trimestre a trimestre con Decimal (i = 0,875 %, 80 trimestres)"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 0,
+     "aportacion": 2000,
+     "rentabilidad": 4,
+     "anios": 8,
+     "frecuencia": 2,
+     "momento": "inicio"
+    },
+    "esperado": 38024.1419,
+    "esperado_detalle": {
+     "capital_final": 38024.1419,
+     "total_aportado": 32000.0,
+     "intereses": 6024.1419
+    },
+    "origen": "Simulación semestre a semestre con Decimal (i = 2 %, 16 semestres), aportación al inicio"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 10000,
+     "aportacion": 0,
+     "rentabilidad": 3,
+     "anios": 1,
+     "frecuencia": 12,
+     "momento": "final"
+    },
+    "esperado": 10304.1596,
+    "esperado_detalle": {
+     "capital_final": 10304.1596,
+     "total_aportado": 10000.0,
+     "intereses": 304.1596
+    },
+    "origen": "Solo capital: 10.000 · (1+0,03/12)^12 = 10.304,1596 (fórmula del interés compuesto con 12 periodos); simulación mes a mes con Decimal"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 2000,
+     "aportacion": 150,
+     "rentabilidad": -2,
+     "anios": 3,
+     "frecuencia": 12,
+     "momento": "final"
+    },
+    "esperado": 7128.8693,
+    "esperado_detalle": {
+     "capital_final": 7128.8693,
+     "total_aportado": 7400.0,
+     "intereses": -271.1307
+    },
+    "origen": "Rentabilidad negativa: simulación mes a mes con Decimal (i = −0,1667 %)"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 1000,
+     "aportacion": 0,
+     "rentabilidad": 5,
+     "anios": 2,
+     "frecuencia": 1,
+     "momento": "final"
+    },
+    "esperado": 1102.5,
+    "esperado_detalle": {
+     "capital_final": 1102.5,
+     "total_aportado": 1000.0,
+     "intereses": 102.5
+    },
+    "origen": "Ejemplo de Mes questions d'argent (Banque de France): 1 000 € al 5 % con intereses compuestos: 1 050 € tras un año y 1 102,50 € tras el segundo (1.050 · 1,05); aritmética a mano"
+   }
+  ],
+  "calculadora": "valor_futuro_aportaciones",
+  "idioma": "fr",
+  "pais": "FR",
+  "referencias": [
+   "Ministère de l'Éducation nationale, Programme de mathématiques de la classe terminale professionnelle (PDF ouvert et lu avec pdftotext le 19/12/2026), module «Calculs commerciaux et financiers»: capacité «Calculer le montant du capital obtenu après n périodes d'un placement à intérêts composés», connaissance «Formule cn = c0 (1 + t)^n».",
+   "Banque de France, Mes questions d'argent (EDUCFI), «Intérêts simples vs intérêts composés : quelle différence ?» (page ouverte et lue le 19/12/2026): avec des intérêts composés, 1 000 € à 5 % valent 1 050 € après un an et 1 102,50 € après deux ans. La somme de versements périodiques (suite géométrique de cette même formule) et les périodes infra-annuelles (taux par période = taux annuel / périodes) sont une déduction mathématique propre, pas un chiffre de la source; les valeurs attendues viennent d'une simulation période par période."
+  ]
+ },
+ "cifras_citables": [
+  -271.1307,
+  -271.13068534392187,
+  -2.0,
+  0.0,
+  1.0,
+  2.0,
+  3.0,
+  3.5,
+  4.0,
+  5.0,
+  6.0,
+  7.0,
+  8.0,
+  9.0,
+  10.0,
+  11.0,
+  12.0,
+  13.0,
+  14.0,
+  15.0,
+  16.0,
+  17.0,
+  18.0,
+  19.0,
+  20.0,
+  50.0,
+  100.0,
+  102.5,
+  150.0,
+  271.13068534392187,
+  271.1307,
+  304.1595691350667,
+  304.1596,
+  500.0,
+  1000.0,
+  1050.0,
+  1102.5,
+  1200.0,
+  1200.0000000000011,
+  1325.8532,
+  1325.8532035354583,
+  1360.7382,
+  1360.7382187903877,
+  2000.0,
+  2026.0,
+  2200.0,
+  2295.2340491544637,
+  2301.401830340914,
+  2400.0,
+  2460.000000000001,
+  3093.471,
+  3093.471042658608,
+  3400.0,
+  3600.0,
+  3670.355300313166,
+  3683.0712779337046,
+  3743.955961079777,
+  3783.0000000000027,
+  3800.0,
+  4000.0,
+  4120.799999999999,
+  4600.0,
+  4800.0,
+  5000.0,
+  5130.291021291709,
+  5149.959073774049,
+  5172.150000000006,
+  5453.350758589272,
+  5600.0,
+  5800.0,
+  6000.0,
+  6024.1419,
+  6024.14191924248,
+  6630.757500000009,
+  6680.272383003028,
+  6707.321299112566,
+  7000.0,
+  7128.8693,
+  7128.869314656078,
+  7200.0,
+  7203.713762707529,
+  7400.0,
+  8000.0,
+  8162.29537500001,
+  8325.8532,
+  8325.853203535458,
+  8360.7382,
+  8360.738218790388,
+  8400.0,
+  8408.08032,
+  9000.0,
+  9485.575756301549,
+  9600.0,
+  9770.41014375001,
+  10000.0,
+  10304.159569135067,
+  10304.1596,
+  10800.0,
+  11000.0,
+  11458.930650937511,
+  11848.3572780776,
+  12000.0,
+  12868.566764928006,
+  13000.0,
+  13231.877183484388,
+  14294.927901243656,
+  15000.0,
+  15093.471,
+  15093.471042658608,
+  16000.0,
+  16828.258959986626,
+  17000.0,
+  17509.256862231105,
+  19000.0,
+  19451.427158126193,
+  20000.0,
+  21000.0,
+  22167.618305739237,
+  22337.430839465243,
+  22617.0478,
+  22617.04784688611,
+  23000.0,
+  24000.0,
+  24980.13118829244,
+  25000.0,
+  27000.0,
+  27360.66304537964,
+  27892.38157298248,
+  28000.0,
+  29000.0,
+  30907.906357149182,
+  31000.0,
+  32000.0,
+  32586.83383241298,
+  33000.0,
+  34030.36786379995,
+  35000.0,
+  37000.0,
+  37263.55828946248,
+  38024.1419,
+  38024.14191924248,
+  39000.0,
+  40611.40430976733,
+  41000.0,
+  43000.0,
+  44077.971848354035,
+  45000.0,
+  47667.47101489237,
+  51384.26121821623,
+  55232.85646077946,
+  59217.93082086427,
+  63344.32412919994,
+  67617.0478,
+  67617.04784688611
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-19"
+}

@@ -1,0 +1,233 @@
+{
+ "calculadora": {
+  "id": "descuento_y_recargo_precio__en-gb",
+  "descripcion": "Final price after up to four successive percentage discounts or markups, with the step-by-step calculation and the comparison with the mistake of adding the percentages. No taxes.",
+  "fuente": "Department for Education (UK Government), «National curriculum in England: mathematics programmes of study», key stage 3 and key stage 4: key stage 3, ratio, proportion and rates of change: «solve problems involving percentage change, including: percentage increase, decrease and original value problems»",
+  "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+  "tipo_fuente": "oficial",
+  "formula": "price after step i = price after step i−1 · (1 − p_i/100) for a discount, or · (1 + p_i/100) for a markup; total change % = (final price / starting price − 1) · 100",
+  "verificado_el": "2026-12-19",
+  "modulo": "descuento_y_recargo_precio",
+  "avisos_obligatorios": [
+   "Percentages are not added together",
+   "does not include taxes"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "precio_inicial": 200,
+     "tipo_1": "descuento",
+     "porcentaje_1": 20,
+     "tipo_2": "descuento",
+     "porcentaje_2": 10
+    },
+    "esperado": 144.0,
+    "esperado_detalle": {
+     "diferencia": -56.0,
+     "variacion_pct": -28.0,
+     "suma_porcentajes": -30.0,
+     "precio_si_se_suman": 140.0
+    },
+    "origen": "200 · 0,80 = 160; 160 · 0,90 = 144. Sumar 20 + 10 = 30 % daría 140 (error de sumar porcentajes). A mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 100,
+     "tipo_1": "recargo",
+     "porcentaje_1": 10,
+     "tipo_2": "descuento",
+     "porcentaje_2": 10
+    },
+    "esperado": 99.0,
+    "esperado_detalle": {
+     "diferencia": -1.0,
+     "variacion_pct": -1.0,
+     "suma_porcentajes": 0.0,
+     "precio_si_se_suman": 100.0
+    },
+    "origen": "100 · 1,10 = 110; 110 · 0,90 = £99. Subir y bajar un 10 % no devuelve el precio. A mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 80,
+     "tipo_1": "descuento",
+     "porcentaje_1": 25,
+     "tipo_2": "recargo",
+     "porcentaje_2": 5
+    },
+    "esperado": 63.0,
+    "esperado_detalle": {
+     "diferencia": -17.0,
+     "variacion_pct": -21.25,
+     "suma_porcentajes": -20.0,
+     "precio_si_se_suman": 64.0
+    },
+    "origen": "80 · 0,75 = 60; 60 · 1,05 = £63. A mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 100,
+     "tipo_1": "recargo",
+     "porcentaje_1": 12.7,
+     "tipo_2": "recargo",
+     "porcentaje_2": 17.6,
+     "tipo_3": "recargo",
+     "porcentaje_3": 17.1,
+     "tipo_4": "descuento",
+     "porcentaje_4": 3
+    },
+    "esperado": 150.5428,
+    "esperado_detalle": {
+     "diferencia": 50.5428,
+     "variacion_pct": 50.5428,
+     "suma_porcentajes": 44.4,
+     "precio_si_se_suman": 144.4
+    },
+    "origen": "Índices de variación sobre base 100: 1,127 × 1,176 × 1,171 × 0,973 = 1,505428 -> 150,5428 (sumar los porcentajes daría 144,4). Aritmética a mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 59.9,
+     "tipo_1": "descuento",
+     "porcentaje_1": 100
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "diferencia": -59.9,
+     "variacion_pct": -100.0,
+     "suma_porcentajes": -100.0,
+     "precio_si_se_suman": 0.0
+    },
+    "origen": "Descuento del 100 %: 59,90 · (1 − 1) = £0. Caso límite"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 1000,
+     "tipo_1": "descuento",
+     "porcentaje_1": 50,
+     "tipo_2": "recargo",
+     "porcentaje_2": 100
+    },
+    "esperado": 1000.0,
+    "esperado_detalle": {
+     "diferencia": 0.0,
+     "variacion_pct": 0.0,
+     "suma_porcentajes": 50.0,
+     "precio_si_se_suman": 1500.0
+    },
+    "origen": "1000 · 0,50 = 500; 500 · 2 = £1000. Un −50 % y un +100 % se compensan; sumar daría £1500. A mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 49.99,
+     "tipo_1": "recargo",
+     "porcentaje_1": 15
+    },
+    "esperado": 57.4885,
+    "esperado_detalle": {
+     "diferencia": 7.4985,
+     "variacion_pct": 15.0,
+     "suma_porcentajes": 15.0,
+     "precio_si_se_suman": 57.4885
+    },
+    "origen": "Un solo paso: 49,99 · 1,15 = £57,4885. A mano"
+   }
+  ],
+  "calculadora": "descuento_y_recargo_precio",
+  "idioma": "en-gb",
+  "pais": "GB",
+  "referencias": [
+   "Department for Education, National curriculum in England: mathematics programmes of study (page opened on 19/12/2026): key stage 3, ratio, proportion and rates of change, «solve problems involving percentage change, including: percentage increase, decrease and original value problems and simple interest in financial mathematics». The curriculum does not write out the formula; applying each percentage to the previous price follows from the percentage change definition."
+  ]
+ },
+ "cifras_citables": [
+  -500.0,
+  -100.0,
+  -59.9,
+  -56.0,
+  -40.0,
+  -30.0,
+  -28.000000000000004,
+  -28.0,
+  -21.250000000000004,
+  -21.25,
+  -20.0,
+  -17.0,
+  -16.0,
+  -11.0,
+  -4.65596157600001,
+  -1.0,
+  -0.9999999999999898,
+  -0.9999999999999858,
+  0.0,
+  0.9999999999999858,
+  0.9999999999999898,
+  1.0,
+  2.0,
+  3.0,
+  4.0,
+  4.65596157600001,
+  5.0,
+  7.498499999999993,
+  7.4985,
+  10.0,
+  10.000000000000014,
+  11.0,
+  12.0,
+  12.7,
+  12.700000000000003,
+  14.999999999999991,
+  15.0,
+  16.0,
+  17.0,
+  17.1,
+  17.6,
+  19.0,
+  19.8352,
+  20.0,
+  21.25,
+  21.250000000000004,
+  22.663519199999996,
+  25.0,
+  28.0,
+  28.000000000000004,
+  30.0,
+  40.0,
+  44.4,
+  44.400000000000006,
+  49.99,
+  50.0,
+  50.542757623999975,
+  50.54275762399999,
+  50.5428,
+  56.0,
+  57.488499999999995,
+  57.4885,
+  59.9,
+  60.0,
+  63.0,
+  64.0,
+  80.0,
+  99.0,
+  99.00000000000001,
+  100.0,
+  110.00000000000001,
+  112.7,
+  132.5352,
+  140.0,
+  144.0,
+  144.4,
+  150.542757624,
+  150.5428,
+  155.1987192,
+  160.0,
+  200.0,
+  500.0,
+  1000.0,
+  1500.0,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-19"
+}

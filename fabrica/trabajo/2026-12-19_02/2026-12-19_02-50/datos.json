@@ -1,0 +1,248 @@
+{
+ "calculadora": {
+  "id": "ipf_gl_puntos__it",
+  "descripcion": "Punti IPF GL nella powerlifting: il tuo risultato in relazione al peso corporeo con i coefficienti ufficiali della International Powerlifting Federation.",
+  "fuente": "International Powerlifting Federation (IPF), «The IPF GL Coefficients for Relative Scoring» (mayo de 2020): coeficiente = 100 / (A − B · e^(−C · Bwt)), con A, B y C de la tabla 1 por sexo, modalidad y prueba; coeficiente redondeado a 6 decimales y multiplicado por el resultado. Constantes comprobadas también en la hoja oficial de la IPF «Championships-IPF-GL.xlsm»",
+  "url_fuente": "https://www.powerlifting.sport/fileadmin/ipf/data/ipf-formula/IPF_GL_Coefficients-2020.pdf",
+  "tipo_fuente": "oficial",
+  "formula": "puntos = coeficiente × resultado (kg); coeficiente = redondeo a 6 decimales de 100 / (A − B · e^(−C · peso corporal)); A, B, C de la tabla 1 de la IPF según sexo, modalidad (clásico/equipado) y prueba (total/banca)",
+  "verificado_el": "2026-12-19",
+  "modulo": "ipf_gl_puntos",
+  "avisos_obligatorios": [
+   "I coefficienti dell'IPF possono essere aggiornati"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "total": 1035.0,
+     "peso_corporal": 92.04,
+     "sexo": "hombre",
+     "equipo": "equipado",
+     "prueba": "completa"
+    },
+    "esperado": 112.855365,
+    "esperado_detalle": {
+     "coeficiente": 0.109039,
+     "puntos": 112.855365
+    },
+    "origen": "Ejemplo oficial del documento de la IPF «The IPF GL Coefficients for Relative Scoring» (2020), ejemplo 1: Inzarkin (RUS), peso 92,04 kg, total 1035,0 kg: 0,109039 × 1035,0 = 112,855365 puntos"
+   },
+   {
+    "entrada": {
+     "total": 122.5,
+     "peso_corporal": 70.5,
+     "sexo": "mujer",
+     "equipo": "clasico",
+     "prueba": "banca"
+    },
+    "esperado": 96.783453,
+    "esperado_detalle": {
+     "coeficiente": 0.790069,
+     "puntos": 96.783453
+    },
+    "origen": "Ejemplo oficial del documento de la IPF «The IPF GL Coefficients for Relative Scoring» (2020), ejemplo 2: Torronen (FIN), peso 70,50 kg, banca 122,5 kg: 0,790069 × 122,5 = 96,783453 puntos"
+   },
+   {
+    "entrada": {
+     "total": 520.0,
+     "peso_corporal": 58.51,
+     "sexo": "hombre",
+     "equipo": "equipado",
+     "prueba": "completa"
+    },
+    "esperado": 76.20028,
+    "esperado_detalle": {
+     "coeficiente": 0.146539,
+     "puntos": 76.20028
+    },
+    "origen": "Hoja oficial de la IPF «Championships-IPF-GL-example.xlsm» (World Open Championships, Dubái, nov. 2019), valores guardados en la propia hoja: Osmialowski, 58,51 kg, total 520 kg, coef. 0,146539, puntos 76,20028"
+   },
+   {
+    "entrada": {
+     "total": 610.0,
+     "peso_corporal": 58.54,
+     "sexo": "hombre",
+     "equipo": "equipado",
+     "prueba": "completa"
+    },
+    "esperado": 89.35341,
+    "esperado_detalle": {
+     "coeficiente": 0.146481,
+     "puntos": 89.35341
+    },
+    "origen": "Hoja oficial de la IPF «Championships-IPF-GL-example.xlsm» (World Open Championships, Dubái, nov. 2019), valores guardados en la propia hoja: Kubo, 58,54 kg, total 610 kg, coef. 0,146481, puntos 89,35341"
+   },
+   {
+    "entrada": {
+     "total": 497.5,
+     "peso_corporal": 68.0,
+     "sexo": "mujer",
+     "equipo": "equipado",
+     "prueba": "completa"
+    },
+    "esperado": 86.165507,
+    "esperado_detalle": {
+     "coeficiente": 0.173197,
+     "puntos": 86.165507
+    },
+    "origen": "Hoja oficial de la IPF «Championships-IPF-GL-example.xlsm» (World Open Championships, Dubái, nov. 2019), valores guardados en la propia hoja: Widari, 68 kg, total 497,5 kg, coef. 0,173197, puntos 86,165507"
+   },
+   {
+    "entrada": {
+     "total": 487.5,
+     "peso_corporal": 46.15,
+     "sexo": "mujer",
+     "equipo": "equipado",
+     "prueba": "completa"
+    },
+    "esperado": 108.319575,
+    "esperado_detalle": {
+     "coeficiente": 0.222194,
+     "puntos": 108.319575
+    },
+    "origen": "Hoja oficial de la IPF «Championships-IPF-GL-example.xlsm» (World Open Championships, Dubái, nov. 2019), valores guardados en la propia hoja: Fukushima, 46,15 kg, total 487,5 kg, coef. 0,222194, puntos 108,319575"
+   },
+   {
+    "entrada": {
+     "total": 600.0,
+     "peso_corporal": 83.0,
+     "sexo": "hombre",
+     "equipo": "clasico",
+     "prueba": "completa"
+    },
+    "esperado": 83.0562,
+    "esperado_detalle": {
+     "coeficiente": 0.138427,
+     "puntos": 83.0562
+    },
+    "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (hombre clásico, 83 kg, 600 kg)"
+   },
+   {
+    "entrada": {
+     "total": 405.0,
+     "peso_corporal": 57.0,
+     "sexo": "mujer",
+     "equipo": "clasico",
+     "prueba": "completa"
+    },
+    "esperado": 94.99923,
+    "esperado_detalle": {
+     "coeficiente": 0.234566,
+     "puntos": 94.99923
+    },
+    "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (mujer clásica, 57 kg, 405 kg)"
+   },
+   {
+    "entrada": {
+     "total": 200.0,
+     "peso_corporal": 105.5,
+     "sexo": "hombre",
+     "equipo": "clasico",
+     "prueba": "banca"
+    },
+    "esperado": 89.3568,
+    "esperado_detalle": {
+     "coeficiente": 0.446784,
+     "puntos": 89.3568
+    },
+    "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (hombre clásico banca, 105,5 kg, 200 kg)"
+   },
+   {
+    "entrada": {
+     "total": 100.0,
+     "peso_corporal": 40.0,
+     "sexo": "mujer",
+     "equipo": "equipado",
+     "prueba": "banca"
+    },
+    "esperado": 89.6455,
+    "esperado_detalle": {
+     "coeficiente": 0.896455,
+     "puntos": 89.6455
+    },
+    "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (límite inferior de peso corporal: mujer equipada banca, 40 kg, 100 kg)"
+   },
+   {
+    "entrada": {
+     "total": 350.0,
+     "peso_corporal": 200.0,
+     "sexo": "hombre",
+     "equipo": "equipado",
+     "prueba": "banca"
+    },
+    "esperado": 93.29425,
+    "esperado_detalle": {
+     "coeficiente": 0.266555,
+     "puntos": 93.29425
+    },
+    "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (límite superior de peso corporal: hombre equipado banca, 200 kg, 350 kg)"
+   }
+  ],
+  "idioma": "it",
+  "pais": "IT",
+  "calculadora": "ipf_gl_puntos"
+ },
+ "cifras_citables": [
+  0.109039,
+  0.138427,
+  0.146481,
+  0.146539,
+  0.173197,
+  0.222194,
+  0.234566,
+  0.266555,
+  0.446784,
+  0.790069,
+  0.896455,
+  1.0,
+  6.0,
+  40.0,
+  46.15,
+  57.0,
+  58.51,
+  58.54,
+  68.0,
+  70.5,
+  76.20028,
+  83.0,
+  83.0562,
+  86.165507,
+  89.35341,
+  89.3568,
+  89.6455,
+  92.04,
+  93.29425,
+  94.99923,
+  96.783452,
+  96.783453,
+  100.0,
+  105.5,
+  108.319575,
+  111.5504961208315,
+  112.855365,
+  122.5,
+  126.57122352604645,
+  200.0,
+  223.82180203409254,
+  350.0,
+  375.1570970343832,
+  405.0,
+  426.3192449033534,
+  450.05715725897187,
+  487.5,
+  497.5,
+  520.0,
+  577.3772063026496,
+  600.0,
+  610.0,
+  682.412190611373,
+  682.6823956690629,
+  722.4024214929169,
+  917.1030548702757,
+  1035.0,
+  2020.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-19"
+}

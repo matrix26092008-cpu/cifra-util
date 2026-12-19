@@ -1,0 +1,253 @@
+{
+ "calculadora": {
+  "id": "porcentaje_variacion__en-gb",
+  "descripcion": "Percent change between two values, what percent a part is of a total, and increasing or decreasing an amount by a percent (with the rule-of-three solved for the unknown).",
+  "fuente": "Department for Education (UK Government), «National curriculum in England: mathematics programmes of study», key stage 3 and key stage 4: key stage 3, ratio, proportion and rates of change: «express 1 quantity as a percentage of another» and «solve problems involving percentage change, including: percentage increase, decrease and original value problems»",
+  "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+  "tipo_fuente": "oficial",
+  "formula": "percent change % = (final − initial)/initial · 100; share % = part/total · 100; amount after applying p % = value · (1 + p/100); p % of a total = total · p/100",
+  "verificado_el": "2026-12-19",
+  "modulo": "porcentaje_variacion",
+  "avisos_obligatorios": [
+   "base of the percentage"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "variacion",
+     "valor_inicial": 1282970,
+     "valor_final": 1502531
+    },
+    "esperado": 17.1135,
+    "esperado_detalle": {
+     "diferencia": 219561,
+     "factor": 1.171135
+    },
+    "origen": "Matriculaciones de turismos 1998→1999 del Manual básico de estadística del INE (cap. 6): la fuente da 117,1 → +17,1 %; valor exacto con fracciones: 219561/1282970·100 = 17,1135"
+   },
+   {
+    "entrada": {
+     "modo": "variacion",
+     "valor_inicial": 1502531,
+     "valor_final": 1457494
+    },
+    "esperado": -2.9974,
+    "esperado_detalle": {
+     "diferencia": -45037
+    },
+    "origen": "Matriculaciones 1999→2000 del manual del INE: descenso de 45.037 unidades, −3,0 % en la fuente; exacto con fracciones: −45037/1502531·100 = −2,9974"
+   },
+   {
+    "entrada": {
+     "modo": "variacion",
+     "valor_inicial": 821928,
+     "valor_final": 994102
+    },
+    "esperado": 20.9476,
+    "esperado_detalle": {
+     "diferencia": 172174
+    },
+    "origen": "Matriculaciones de importación 1998→1999 del manual del INE (20,9 % en la fuente); exacto: 172174/821928·100 = 20,9476"
+   },
+   {
+    "entrada": {
+     "modo": "variacion",
+     "valor_inicial": 100,
+     "valor_final": 100
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "diferencia": 0,
+     "factor": 1
+    },
+    "origen": "Caso límite: sin cambio, variación 0 %"
+   },
+   {
+    "entrada": {
+     "modo": "variacion",
+     "valor_inicial": 50,
+     "valor_final": 0
+    },
+    "esperado": -100,
+    "esperado_detalle": {
+     "diferencia": -50
+    },
+    "origen": "Caso límite: el valor final es 0, la variación es −100 % (a mano: (0 − 50)/50)"
+   },
+   {
+    "entrada": {
+     "modo": "proporcion",
+     "parte": 566970,
+     "total": 968363
+    },
+    "esperado": 58.5493,
+    "esperado_detalle": {
+     "diferencia": 401393,
+     "factor": 0.585493
+    },
+    "origen": "Turismos de importación en 1996 sobre el total matriculado (manual del INE, 58,5 %); exacto: 566970/968363·100 = 58,5493"
+   },
+   {
+    "entrada": {
+     "modo": "proporcion",
+     "parte": 0,
+     "total": 80
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "diferencia": 80
+    },
+    "origen": "Caso límite: parte 0, 0 % (a mano)"
+   },
+   {
+    "entrada": {
+     "modo": "proporcion",
+     "parte": 150,
+     "total": 100
+    },
+    "esperado": 150,
+    "esperado_detalle": {
+     "diferencia": -50,
+     "factor": 1.5
+    },
+    "origen": "Caso límite: parte mayor que el total, 150 % (a mano: 150/100)"
+   },
+   {
+    "entrada": {
+     "modo": "aplicar",
+     "valor": 200,
+     "porcentaje": 15
+    },
+    "esperado": 230,
+    "esperado_detalle": {
+     "diferencia": 30,
+     "factor": 1.15
+    },
+    "origen": "A mano: 200 + 15 % de 200 (30) = 230; despeje de la fórmula de variación del INE: 230 → (230−200)/200 = 15 %"
+   },
+   {
+    "entrada": {
+     "modo": "aplicar",
+     "valor": 80,
+     "porcentaje": -25
+    },
+    "esperado": 60,
+    "esperado_detalle": {
+     "diferencia": -20,
+     "factor": 0.75
+    },
+    "origen": "A mano: 80 − 25 % de 80 (20) = 60"
+   },
+   {
+    "entrada": {
+     "modo": "aplicar",
+     "valor": 80,
+     "porcentaje": -100
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "diferencia": -80,
+     "factor": 0
+    },
+    "origen": "Caso límite: bajar un 100 % deja 0 (a mano)"
+   },
+   {
+    "entrada": {
+     "modo": "parte",
+     "total": 350,
+     "porcentaje": 20
+    },
+    "esperado": 70,
+    "esperado_detalle": {
+     "diferencia": 280,
+     "factor": 0.2
+    },
+    "origen": "Regla de tres a mano: si 100 % son 350, el 20 % son 350·20/100 = 70"
+   },
+   {
+    "entrada": {
+     "modo": "parte",
+     "total": 1000,
+     "porcentaje": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "diferencia": 1000
+    },
+    "origen": "Caso límite: el 0 % de cualquier cantidad es 0"
+   }
+  ],
+  "calculadora": "porcentaje_variacion",
+  "idioma": "en-gb",
+  "pais": "GB",
+  "referencias": [
+   "Department for Education, National curriculum in England: mathematics programmes of study (page opened on 19/12/2026): key stage 3, ratio, proportion and rates of change, «express 1 quantity as a percentage of another, compare 2 quantities using percentages» and «solve problems involving percentage change, including: percentage increase, decrease and original value problems and simple interest in financial mathematics». The curriculum does not write out the formula; the change relative to the earlier value is the standard definition."
+  ]
+ },
+ "cifras_citables": [
+  -45037.0,
+  -100.0,
+  -80.0,
+  -50.0,
+  -25.0,
+  -20.0,
+  -2.9974090384824006,
+  -2.9974,
+  0.0,
+  0.2,
+  0.585493,
+  0.5854932499486246,
+  0.75,
+  0.970025909615176,
+  1.0,
+  1.15,
+  1.171134944698629,
+  1.171135,
+  1.209475769167129,
+  1.5,
+  2.0,
+  2.9974,
+  2.9974090384824006,
+  3.0,
+  4.0,
+  12.0,
+  15.0,
+  17.113494469862896,
+  17.1135,
+  19.0,
+  20.0,
+  20.947576916712897,
+  20.9476,
+  25.0,
+  30.0,
+  50.0,
+  58.5493,
+  58.54932499486246,
+  60.0,
+  70.0,
+  80.0,
+  100.0,
+  150.0,
+  200.0,
+  229.99999999999997,
+  230.0,
+  280.0,
+  350.0,
+  1000.0,
+  2026.0,
+  45037.0,
+  172174.0,
+  219561.0,
+  401393.0,
+  566970.0,
+  821928.0,
+  968363.0,
+  994102.0,
+  1282970.0,
+  1457494.0,
+  1502531.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-19"
+}
