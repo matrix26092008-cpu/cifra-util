@@ -1,0 +1,205 @@
+{
+ "formula": {
+  "id": "media_mediana_moda__it",
+  "descripcion": "Media aritmetica, mediana e moda di un elenco di valori (da 1 a 500), con un diagramma a punti dei dati.",
+  "fuente": "Istat (Istituto nazionale di statistica), Glossario (Dire Fare Capire: media aritmetica, mediana, moda) e scheda «La mediana» (mediana con numero dispari e pari di dati)",
+  "url_fuente": "https://www.istat.it/storage/Dire-Fare-Capire/Glossario.pdf",
+  "tipo_fuente": "oficial",
+  "formula": "Media = Σx / n; mediana = valore centrale dei dati ordinati (n dispari) o semisomma dei due valori centrali (n pari); moda = valore più frequente (a parità vengono mostrati tutti)",
+  "verificado_el": "2026-12-19",
+  "modulo": "media_mediana_moda",
+  "avisos_obligatorios": [
+   "calcolo orientativo"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "datos": [
+      5,
+      5,
+      6,
+      8,
+      8,
+      10,
+      10
+     ]
+    },
+    "esperado": 7.4286,
+    "esperado_detalle": {
+     "mediana": 8,
+     "n": 7,
+     "suma": 52,
+     "num_modas": 3,
+     "moda_menor": 5,
+     "frecuencia_moda": 2
+    },
+    "origen": "A mano: somma 52 / 7 = 7,4286; ordinati: 5; 5; 6; 8; 8; 10; 10; mediana 8; più frequenti: 5 (2 volte); 8 (2 volte); 10 (2 volte)"
+   },
+   {
+    "entrada": {
+     "datos": [
+      5,
+      5,
+      6,
+      8,
+      8,
+      10
+     ]
+    },
+    "esperado": 7,
+    "esperado_detalle": {
+     "mediana": 7,
+     "n": 6,
+     "suma": 42,
+     "num_modas": 2,
+     "moda_menor": 5,
+     "frecuencia_moda": 2
+    },
+    "origen": "A mano: somma 42 / 6 = 7,0000; ordinati: 5; 5; 6; 8; 8; 10; mediana 7; più frequenti: 5 (2 volte); 8 (2 volte)"
+   },
+   {
+    "entrada": {
+     "datos": [
+      5,
+      5,
+      6,
+      8,
+      8,
+      10,
+      100
+     ]
+    },
+    "esperado": 20.2857,
+    "esperado_detalle": {
+     "mediana": 8,
+     "n": 7,
+     "suma": 142,
+     "num_modas": 2,
+     "moda_menor": 5
+    },
+    "origen": "A mano: somma 142 / 7 = 20,2857; ordinati: 5; 5; 6; 8; 8; 10; 100; mediana 8; più frequenti: 5 (2 volte); 8 (2 volte)"
+   },
+   {
+    "entrada": {
+     "datos": [
+      9,
+      1,
+      5,
+      5,
+      3
+     ]
+    },
+    "esperado": 4.6,
+    "esperado_detalle": {
+     "mediana": 5,
+     "num_modas": 1,
+     "moda_menor": 5,
+     "frecuencia_moda": 2,
+     "minimo": 1,
+     "maximo": 9,
+     "rango": 8
+    },
+    "origen": "A mano: somma 23 / 5 = 4,6000; ordinati: 1; 3; 5; 5; 9; mediana 5; più frequenti: 5 (2 volte)"
+   },
+   {
+    "entrada": {
+     "datos": [
+      1.5,
+      2.5,
+      2.5,
+      4
+     ]
+    },
+    "esperado": 2.625,
+    "esperado_detalle": {
+     "mediana": 2.5,
+     "num_modas": 1,
+     "moda_menor": 2.5,
+     "frecuencia_moda": 2
+    },
+    "origen": "A mano: somma 10,5 / 4 = 2,6250; ordinati: 1,5; 2,5; 2,5; 4; mediana 2,5; più frequenti: 2,5 (2 volte)"
+   },
+   {
+    "entrada": {
+     "datos": [
+      -3,
+      -1,
+      4
+     ]
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "mediana": -1,
+     "num_modas": 3,
+     "moda_menor": -3,
+     "frecuencia_moda": 1,
+     "sin_repetidos": true
+    },
+    "origen": "Caso limite a mano: somma 0 / 3 = 0,0000; ordinati: -3; -1; 4; mediana -1; più frequenti: tutti i valori una volta (nessuna ripetizione)"
+   },
+   {
+    "entrada": {
+     "datos": [
+      7
+     ]
+    },
+    "esperado": 7,
+    "esperado_detalle": {
+     "mediana": 7,
+     "n": 1,
+     "num_modas": 1,
+     "moda_menor": 7,
+     "frecuencia_moda": 1,
+     "sin_repetidos": false,
+     "rango": 0
+    },
+    "origen": "Caso limite a mano: somma 7 / 1 = 7,0000; ordinati: 7; mediana 7; più frequenti: 7 (1 volte)"
+   },
+   {
+    "entrada": {
+     "datos": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "esperado": 2.5,
+    "esperado_detalle": {
+     "mediana": 2.5,
+     "num_modas": 4,
+     "suma": 10
+    },
+    "origen": "A mano: somma 10 / 4 = 2,5000; ordinati: 1; 2; 3; 4; mediana 2,5; più frequenti: tutti i valori una volta (nessuna ripetizione)"
+   }
+  ],
+  "calculadora": "media_mediana_moda",
+  "idioma": "it",
+  "pais": "IT",
+  "referencias": [
+   "Istat, Glossario (Dire Fare Capire). https://www.istat.it/storage/Dire-Fare-Capire/Glossario.pdf (documento aperto il 19/12/2026: media aritmetica = indice che si ottiene sommando tutti i valori osservati e dividendoli per il numero di unità statistiche; mediana = modalità che divide in due parti di uguale numerosità la graduatoria delle osservazioni; moda = modalità che si presenta con la frequenza più elevata).",
+   "Istat, scheda «La mediana». https://www.istat.it/wp-content/uploads/2024/03/mediana.pdf (documento aperto il 19/12/2026: con un numero dispari di dati la mediana è il valore nel posto centrale (n+1)/2; con un numero pari si fa la semisomma dei due valori nelle posizioni n/2 e (n/2)+1). Le fonti Istat aperte non indicano come trattare più mode con la stessa frequenza: la calcolatrice le mostra tutte."
+  ]
+ },
+ "tema": {
+  "id": "calc-media-mediana-moda-it",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "media_mediana_moda__it",
+  "slug": "calcolatore-media-mediana-moda",
+  "titulo_provisional": "Calcolatore di media, mediana e moda per i tuoi dati",
+  "palabras_clave": [
+   "calcolatore media mediana moda",
+   "calcolo mediana",
+   "calcolo moda",
+   "calcolare la media aritmetica",
+   "mediana calcolatore online",
+   "media mediana e moda esercizi",
+   "indici di posizione statistica calcolo"
+  ],
+  "idioma": "it",
+  "pais": "IT",
+  "grupo": "media_mediana_moda"
+ },
+ "dominios_nuevos": []
+}

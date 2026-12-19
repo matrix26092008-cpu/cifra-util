@@ -1,0 +1,133 @@
+{
+ "formula": {
+  "id": "interes_simple",
+  "descripcion": "Intereses de un capital a interés simple: los intereses se calculan siempre sobre el capital inicial y no se suman al capital. Da el interés de cada año, el interés total y el capital final, para años completos.",
+  "fuente": "Banco de España, Portal del Cliente Bancario («Cuestiones generales» sobre tipos de interés): «En operaciones a interés simple, los intereses no se suman al capital», con el ejemplo de 1.000 € al 3 % anual a dos años (30 € cada año). Finanzas para Todos (CNMV y Banco de España), «Interés simple e interés compuesto»: los intereses se calculan «solo sobre el capital invertido al inicio» y el interés de cada periodo «es siempre el mismo»",
+  "url_fuente": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/tiposinteres/guia_textual/cuestionesgenerales/",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Finanzas para Todos (CNMV y Banco de España). Interés simple e interés compuesto: ¿sabes qué es cada uno?: https://www.finanzasparatodos.es/interes-simple-e-interes-compuesto-sabes-que-es-cada-uno (comprobada el 19/12/2026)"
+  ],
+  "formula": "interés de cada año = C · r / 100 (siempre el mismo, porque los intereses no se suman al capital); interés total = C · r / 100 · n; capital final = C + interés total; con C el capital inicial, r el tipo nominal anual en % y n los años completos. Las fuentes oficiales dan la definición y ejemplos con periodos anuales; la fórmula es su consecuencia aritmética",
+  "verificado_el": "2026-12-19",
+  "modulo": "interes_simple",
+  "avisos_obligatorios": [
+   "interés simple"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "capital": 1000,
+     "tipo": 3,
+     "anios": 2
+    },
+    "esperado": 60,
+    "esperado_detalle": {
+     "interes_anual": 30,
+     "capital_final": 1060
+    },
+    "origen": "Ejemplo del Banco de España (Portal del Cliente Bancario, tipos de interés, cuestiones generales): préstamo de 1.000 € a dos años al 3 %: «Los intereses se liquidan al final de cada año, 30 euros cada año»; 30 · 2 = 60 y 1.000 + 60 = 1.060"
+   },
+   {
+    "entrada": {
+     "capital": 1000,
+     "tipo": 5,
+     "anios": 5
+    },
+    "esperado": 250,
+    "esperado_detalle": {
+     "interes_anual": 50,
+     "capital_final": 1250
+    },
+    "origen": "Ejemplo de Finanzas para Todos (1.000 € al 5 % anual dan 50 € cada año) sumado a mano 5 veces: 50 · 5 = 250"
+   },
+   {
+    "entrada": {
+     "capital": 2500,
+     "tipo": 2,
+     "anios": 5
+    },
+    "esperado": 250,
+    "esperado_detalle": {
+     "interes_anual": 50,
+     "capital_final": 2750
+    },
+    "origen": "A mano: 2.500 · 0,02 = 50 € cada año, 5 años = 250 € (el mismo resultado que cita Bankinter/El Club de Inversión para 2.500 € al 2 % a 5 años)"
+   },
+   {
+    "entrada": {
+     "capital": 5000,
+     "tipo": 0,
+     "anios": 10
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "interes_anual": 0,
+     "capital_final": 5000
+    },
+    "origen": "Caso límite a mano: con tipo 0 no hay intereses y el capital no cambia"
+   },
+   {
+    "entrada": {
+     "capital": 20000,
+     "tipo": 1.75,
+     "anios": 3
+    },
+    "esperado": 1050,
+    "esperado_detalle": {
+     "interes_anual": 350,
+     "capital_final": 21050
+    },
+    "origen": "A mano: 20.000 · 0,0175 = 350 € cada año (20.000 · 0,01 = 200 y 20.000 · 0,0075 = 150); 350 · 3 = 1.050"
+   },
+   {
+    "entrada": {
+     "capital": 12345.67,
+     "tipo": 3.25,
+     "anios": 7
+    },
+    "esperado": 2808.639925,
+    "esperado_detalle": {
+     "interes_anual": 401.234275,
+     "capital_final": 15154.309925
+    },
+    "origen": "A mano: 12.345,67 · 0,03 = 370,3701 y 12.345,67 · 0,0025 = 30,864175, suma 401,234275 € al año; · 7 = 2.808,639925"
+   },
+   {
+    "entrada": {
+     "capital": 1,
+     "tipo": 100,
+     "anios": 50
+    },
+    "esperado": 50,
+    "esperado_detalle": {
+     "interes_anual": 1,
+     "capital_final": 51
+    },
+    "origen": "Caso límite a mano: 1 € al 100 % produce 1 € cada año; 50 años = 50 €"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-interes-simple",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "interes_simple",
+  "slug": "calculadora-interes-simple",
+  "titulo_provisional": "Calculadora de interés simple: intereses y capital final",
+  "palabras_clave": [
+   "calculadora interes simple",
+   "interes simple",
+   "como calcular el interes simple",
+   "formula del interes simple",
+   "calcular intereses de un prestamo",
+   "calcular intereses de un capital",
+   "interes simple ejemplos",
+   "diferencia interes simple y compuesto"
+  ],
+  "grupo": "ahorro",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

@@ -1,0 +1,45 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <div class="cx-campo"><label for="c-fecha_nacimiento">{{T_fecha}}</label>
+          <div class="cx-entrada"><input id="c-fecha_nacimiento" type="date" min="2000-01-01" max="2090-12-31"></div>
+          <p class="cx-ayuda">{{T_ayuda_fecha}}</p></div>
+        <fieldset class="cx-modo"><legend>{{T_familia}}</legend>
+          <div class="cx-seg"><label><input type="radio" name="monoparental" value="0" checked><span>{{T_dos}}</span></label><label><input type="radio" name="monoparental" value="1"><span>{{T_mono}}</span></label></div>
+        </fieldset>
+        <div class="cx-campo"><label for="c-hijos">{{T_hijos}}</label>
+          <div class="cx-entrada"><input id="c-hijos" type="number" inputmode="numeric"><span class="cx-uni">{{T_uni_hijos}}</span></div>
+          <input class="cx-rango" id="s-hijos" type="range" aria-label="{{T_hijos}}">
+          <p class="cx-ayuda">{{T_ayuda_hijos}}</p></div>
+        <fieldset class="cx-modo"><legend>{{T_disc}}</legend>
+          <div class="cx-seg"><label><input type="radio" name="discapacidad" value="0" checked><span>{{T_no}}</span></label><label><input type="radio" name="discapacidad" value="1"><span>{{T_si}}</span></label></div>
+        </fieldset>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res_semanas}}</p>
+        <div class="cx-cifra num" id="r-semanas">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_obl}}</span><b id="r-obl">—</b></li>
+          <li><span>{{T_res_12}}</span><b id="r-12">—</b></li>
+          <li><span>{{T_res_8}}</span><b id="r-8">—</b></li>
+          <li id="b-ampl"><span>{{T_res_ampl}}</span><b id="r-ampl">—</b></li>
+          <li><span>{{T_res_familia}}</span><b id="r-familia">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div class="cx-leyenda"><span><i style="background:var(--cx-acento)"></i>{{T_leg_obl}}</span><span><i style="background:var(--cx-suave);opacity:.55"></i>{{T_leg_12}}</span><span><i style="background:var(--cx-tinta);opacity:.8"></i>{{T_leg_8}}</span><span><i style="background:var(--cx-gris)"></i>{{T_leg_ampl}}</span></div>
+          <div id="g-barra"></div>
+        </div>
+        <p class="cx-ayuda">{{T_art}}</p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

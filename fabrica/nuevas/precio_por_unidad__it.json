@@ -1,0 +1,180 @@
+{
+ "formula": {
+  "id": "precio_por_unidad__it",
+  "descripcion": "Prezzo al chilo, al litro o al pezzo di al massimo tre offerte per capire quale costa meno, con conversione tra g, kg, ml, cl, l e pezzi.",
+  "fuente": "Codice del consumo (decreto legislativo 6 settembre 2005, n. 206), art. 13 (definizioni: prezzo di vendita e prezzo per unità di misura), art. 14 (campo di applicazione) e art. 15 (modalità di indicazione)",
+  "url_fuente": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206~art13",
+  "tipo_fuente": "oficial",
+  "formula": "prezzo per unità di misura = prezzo finale (con IVA) / quantità espressa in kg, l o pezzi; 1 kg = 1.000 g; 1 l = 100 cl = 1.000 ml",
+  "verificado_el": "2026-12-19",
+  "modulo": "precio_por_unidad",
+  "avisos_obligatorios": [
+   "Confronta solo prodotti equivalenti"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "precio_a": 2.49,
+     "cantidad_a": 750,
+     "unidad_a": "g",
+     "precio_b": 4.2,
+     "cantidad_b": 1.5,
+     "unidad_b": "kg"
+    },
+    "esperado": 2.8,
+    "esperado_detalle": {
+     "unidad_base": "kg",
+     "ppu_a": 3.32,
+     "ppu_b": 2.8,
+     "mejor": "b",
+     "empate": false,
+     "mejor_ppu": 2.8,
+     "ahorro_pct": 15.6627
+    },
+    "origen": "A mano: A: 2,49 € / 750 g = 0,75 kg = 3,3200 €/kg; B: 4,2 € / 1,5 kg = 2,8000 €/kg"
+   },
+   {
+    "entrada": {
+     "precio_a": 1.35,
+     "cantidad_a": 1,
+     "unidad_a": "l",
+     "precio_b": 0.69,
+     "cantidad_b": 500,
+     "unidad_b": "ml",
+     "precio_c": 2.1,
+     "cantidad_c": 150,
+     "unidad_c": "cl"
+    },
+    "esperado": 1.35,
+    "esperado_detalle": {
+     "unidad_base": "l",
+     "ppu_a": 1.35,
+     "ppu_b": 1.38,
+     "mejor": "a",
+     "empate": false,
+     "mejor_ppu": 1.35,
+     "ahorro_pct": 3.5714,
+     "ppu_c": 1.4
+    },
+    "origen": "A mano: A: 1,35 € / 1 l = 1,3500 €/l; B: 0,69 € / 500 ml = 0,5 l = 1,3800 €/l; C: 2,1 € / 150 cl = 1,5 l = 1,4000 €/l"
+   },
+   {
+    "entrada": {
+     "precio_a": 3.6,
+     "cantidad_a": 12,
+     "unidad_a": "ud",
+     "precio_b": 1.5,
+     "cantidad_b": 6,
+     "unidad_b": "ud"
+    },
+    "esperado": 0.25,
+    "esperado_detalle": {
+     "unidad_base": "ud",
+     "ppu_a": 0.3,
+     "ppu_b": 0.25,
+     "mejor": "b",
+     "empate": false,
+     "mejor_ppu": 0.25,
+     "ahorro_pct": 16.6667
+    },
+    "origen": "A mano: A: 3,6 € / 12 unità = 0,3000 €/unità; B: 1,5 € / 6 unità = 0,2500 €/unità"
+   },
+   {
+    "entrada": {
+     "precio_a": 2,
+     "cantidad_a": 1,
+     "unidad_a": "kg",
+     "precio_b": 1,
+     "cantidad_b": 500,
+     "unidad_b": "g"
+    },
+    "esperado": 2.0,
+    "esperado_detalle": {
+     "unidad_base": "kg",
+     "ppu_a": 2.0,
+     "ppu_b": 2.0,
+     "mejor": "a",
+     "empate": true,
+     "mejor_ppu": 2.0,
+     "ahorro_pct": 0.0
+    },
+    "origen": "Parità a mano: A: 2 € / 1 kg = 2,0000 €/kg; B: 1 € / 500 g = 0,5 kg = 2,0000 €/kg"
+   },
+   {
+    "entrada": {
+     "precio_a": 5,
+     "cantidad_a": 250,
+     "unidad_a": "g",
+     "precio_b": 9,
+     "cantidad_b": 500,
+     "unidad_b": "g",
+     "precio_c": 16,
+     "cantidad_c": 1,
+     "unidad_c": "kg"
+    },
+    "esperado": 16.0,
+    "esperado_detalle": {
+     "unidad_base": "kg",
+     "ppu_a": 20.0,
+     "ppu_b": 18.0,
+     "mejor": "c",
+     "empate": false,
+     "mejor_ppu": 16.0,
+     "ahorro_pct": 20.0,
+     "ppu_c": 16.0
+    },
+    "origen": "A mano: A: 5 € / 250 g = 0,25 kg = 20,0000 €/kg; B: 9 € / 500 g = 0,5 kg = 18,0000 €/kg; C: 16 € / 1 kg = 16,0000 €/kg"
+   },
+   {
+    "entrada": {
+     "precio_a": 0.01,
+     "cantidad_a": 10,
+     "unidad_a": "g",
+     "precio_b": 0.5,
+     "cantidad_b": 1,
+     "unidad_b": "kg"
+    },
+    "esperado": 0.5,
+    "esperado_detalle": {
+     "unidad_base": "kg",
+     "ppu_a": 1.0,
+     "ppu_b": 0.5,
+     "mejor": "b",
+     "empate": false,
+     "mejor_ppu": 0.5,
+     "ahorro_pct": 50.0
+    },
+    "origen": "Caso limite a mano: A: 0,01 € / 10 g = 0,01 kg = 1,0000 €/kg; B: 0,5 € / 1 kg = 0,5000 €/kg"
+   }
+  ],
+  "calculadora": "precio_por_unidad",
+  "idioma": "it",
+  "pais": "IT",
+  "referencias": [
+   "Codice del consumo, art. 13 «Definizioni». https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206~art13 (pagina aperta il 19/12/2026: comma 1, lettera b), prezzo per unità di misura = prezzo finale, comprensivo dell’IVA e di ogni altra imposta, valido per una quantità di un chilogrammo, di un litro, di un metro, di un metro quadrato o di un metro cubo del prodotto o per una singola unità di quantità diversa, se impiegata generalmente e abitualmente per la commercializzazione di prodotti specifici).",
+   "Codice del consumo, art. 14 «Campo di applicazione». https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206~art14 (pagina aperta il 19/12/2026: comma 1, i prodotti recano, oltre al prezzo di vendita, il prezzo per unità di misura, per agevolare il raffronto dei prezzi; comma 2, non va indicato quando è identico al prezzo di vendita)."
+  ]
+ },
+ "tema": {
+  "id": "calc-precio-por-unidad-it",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "precio_por_unidad__it",
+  "slug": "calcolatore-prezzo-al-chilo-al-litro",
+  "titulo_provisional": "Calcolatore del prezzo al chilo o al litro: confronta le offerte",
+  "palabras_clave": [
+   "calcolo prezzo al chilo",
+   "calcolatore prezzo al litro",
+   "prezzo per unità di misura",
+   "confrontare prezzi supermercato",
+   "quale conviene calcolatore",
+   "calcolo prezzo al kg",
+   "prezzo al litro calcolatore",
+   "calcolare prezzo ogni 100 g"
+  ],
+  "idioma": "it",
+  "pais": "IT",
+  "grupo": "precio_por_unidad"
+ },
+ "dominios_nuevos": []
+}

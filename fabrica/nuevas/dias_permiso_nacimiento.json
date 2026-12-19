@@ -1,0 +1,168 @@
+{
+ "formula": {
+  "id": "dias_permiso_nacimiento",
+  "descripcion": "Semanas de suspensión del contrato por nacimiento y cuidado de menor para cada persona progenitora (obligatorias, voluntarias hasta los doce meses y de cuidado hasta los ocho años, con las ampliaciones por discapacidad y parto múltiple) y las fechas límite. Solo semanas y fechas, sin importes.",
+  "fuente": "Estatuto de los Trabajadores (Real Decreto Legislativo 2/2015), artículo 48.4 y 48.6, texto consolidado del BOE (última actualización publicada el 25/11/2026): veinte semanas por progenitor, treinta y cuatro en monoparentalidad; seis obligatorias, once (veintidós) hasta los doce meses y tres (seis) hasta los ocho años; ampliación de dos semanas, una para cada progenitor, por discapacidad y por cada hijo más del primero. Plazos de fecha a fecha: Código Civil, art. 5",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Código Civil, art. 5 (BOE-A-1889-4763): plazos por meses o años, de fecha a fecha; si no hay día equivalente, vence el último del mes. https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763 (comprobada el 19/12/2026)"
+  ],
+  "formula": "semanas por persona = 6 obligatorias + 11 (22 si monoparental) hasta los 12 meses + 3 (6 si monoparental) hasta los 8 años + ampliación; ampliación = (1 si hay discapacidad + hijos − 1) · 1 (2 si monoparental); fin de las 6 semanas obligatorias = nacimiento + 42 días; límites a los 12 meses y a los 8 años = fecha de nacimiento + 1 y + 8 años (de fecha a fecha, último día del mes si no existe)",
+  "verificado_el": "2026-12-19",
+  "modulo": "dias_permiso_nacimiento",
+  "avisos_obligatorios": [
+   "Estatuto de los Trabajadores"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "fecha_nacimiento": "2026-03-10",
+     "monoparental": 0,
+     "hijos": 1,
+     "discapacidad": 0
+    },
+    "esperado": 20,
+    "esperado_detalle": {
+     "semanas_obligatorias": 6,
+     "semanas_hasta_12_meses": 11,
+     "semanas_hasta_8_anios": 3,
+     "semanas_ampliacion": 0,
+     "dias_por_persona": 140,
+     "semanas_familia": 40,
+     "fin_obligatorias": "2026-04-21",
+     "limite_12_meses": "2027-03-10",
+     "limite_8_anios": "2034-03-10"
+    },
+    "origen": "Estatuto de los Trabajadores art. 48.4 (BOE consolidado): 20 semanas por progenitor (6 + 11 + 3), 40 entre los dos. Fechas a mano: 10-03 + 21 días = 31-03, + 21 días más = 21-04 (42 días); doce meses y ocho años de fecha a fecha (CC art. 5)"
+   },
+   {
+    "entrada": {
+     "fecha_nacimiento": "2026-12-19",
+     "monoparental": 1,
+     "hijos": 1,
+     "discapacidad": 0
+    },
+    "esperado": 34,
+    "esperado_detalle": {
+     "semanas_obligatorias": 6,
+     "semanas_hasta_12_meses": 22,
+     "semanas_hasta_8_anios": 6,
+     "semanas_ampliacion": 0,
+     "dias_por_persona": 238,
+     "semanas_familia": 34,
+     "fin_obligatorias": "2027-01-30",
+     "limite_12_meses": "2027-12-19",
+     "limite_8_anios": "2034-12-19"
+    },
+    "origen": "Estatuto de los Trabajadores art. 48.4 (BOE consolidado): monoparentalidad: 34 semanas (6 + 22 + 6). Fechas a mano: 19-12 + 12 días = 31-12, + 30 días más = 30-01-2027 (42 días)"
+   },
+   {
+    "entrada": {
+     "fecha_nacimiento": "2026-05-04",
+     "monoparental": 0,
+     "hijos": 2,
+     "discapacidad": 0
+    },
+    "esperado": 21,
+    "esperado_detalle": {
+     "semanas_obligatorias": 6,
+     "semanas_hasta_12_meses": 11,
+     "semanas_hasta_8_anios": 3,
+     "semanas_ampliacion": 1,
+     "dias_por_persona": 147,
+     "semanas_familia": 42,
+     "fin_obligatorias": "2026-06-15",
+     "limite_12_meses": "2027-05-04",
+     "limite_8_anios": "2034-05-04"
+    },
+    "origen": "Art. 48.6: parto de dos hijos = una ampliación (una semana por progenitor): 20 + 1 = 21; 42 entre los dos. Fechas a mano: 04-05 + 27 días = 31-05, + 15 días más = 15-06 (42 días)"
+   },
+   {
+    "entrada": {
+     "fecha_nacimiento": "2026-01-31",
+     "monoparental": 0,
+     "hijos": 3,
+     "discapacidad": 1
+    },
+    "esperado": 23,
+    "esperado_detalle": {
+     "semanas_obligatorias": 6,
+     "semanas_hasta_12_meses": 11,
+     "semanas_hasta_8_anios": 3,
+     "semanas_ampliacion": 3,
+     "dias_por_persona": 161,
+     "semanas_familia": 46,
+     "fin_obligatorias": "2026-03-14",
+     "limite_12_meses": "2027-01-31",
+     "limite_8_anios": "2034-01-31"
+    },
+    "origen": "Art. 48.6: discapacidad (1 ampliación) + tres hijos (2 ampliaciones más) = 3 semanas más por progenitor: 20 + 3 = 23; 46 entre los dos. Fechas a mano: 31-01 + 28 días = 28-02, + 14 días más = 14-03 (42 días; 2026 no es bisiesto)"
+   },
+   {
+    "entrada": {
+     "fecha_nacimiento": "2028-02-29",
+     "monoparental": 1,
+     "hijos": 2,
+     "discapacidad": 1
+    },
+    "esperado": 38,
+    "esperado_detalle": {
+     "semanas_obligatorias": 6,
+     "semanas_hasta_12_meses": 22,
+     "semanas_hasta_8_anios": 6,
+     "semanas_ampliacion": 4,
+     "dias_por_persona": 266,
+     "semanas_familia": 38,
+     "fin_obligatorias": "2028-04-11",
+     "limite_12_meses": "2029-02-28",
+     "limite_8_anios": "2036-02-29"
+    },
+    "origen": "Art. 48.6: monoparental con discapacidad y dos hijos = 2 ampliaciones, con una única persona progenitora disfruta de las dos semanas de cada una: 34 + 4 = 38. Fechas a mano: 29-02-2028 (bisiesto) + 1 día = 01-03, + 31 = 31-03, + 11 = 11-04 (42 días); doce meses: el 29-02-2029 no existe, vence el último día del mes, 28-02 (CC art. 5); ocho años: 2036 es bisiesto, 29-02-2036"
+   },
+   {
+    "entrada": {
+     "fecha_nacimiento": "2025-12-31",
+     "monoparental": 0,
+     "hijos": 1,
+     "discapacidad": 1
+    },
+    "esperado": 21,
+    "esperado_detalle": {
+     "semanas_obligatorias": 6,
+     "semanas_hasta_12_meses": 11,
+     "semanas_hasta_8_anios": 3,
+     "semanas_ampliacion": 1,
+     "dias_por_persona": 147,
+     "semanas_familia": 42,
+     "fin_obligatorias": "2026-02-11",
+     "limite_12_meses": "2026-12-31",
+     "limite_8_anios": "2033-12-31"
+    },
+    "origen": "Art. 48.6: discapacidad del hijo = una semana más por progenitor: 21. Fechas a mano: 31-12-2025 + 42 días: enero tiene 31, 11 días más = 11-02-2026"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-permiso-nacimiento",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "dias_permiso_nacimiento",
+  "slug": "calculadora-permiso-nacimiento-semanas",
+  "titulo_provisional": "Calculadora del permiso por nacimiento: semanas y fechas",
+  "palabras_clave": [
+   "calculadora permiso por nacimiento",
+   "permiso de paternidad semanas",
+   "permiso de maternidad 20 semanas",
+   "cuantas semanas de baja por nacimiento",
+   "calcular baja de maternidad",
+   "permiso por nacimiento y cuidado de menor",
+   "semanas de permiso por parto multiple",
+   "permiso nacimiento familia monoparental 34 semanas"
+  ],
+  "grupo": "trabajo",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}
