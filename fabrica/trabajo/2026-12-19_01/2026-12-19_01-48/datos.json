@@ -1,0 +1,182 @@
+{
+ "calculadora": {
+  "id": "cintura_altura__de",
+  "descripcion": "Taille-Größe-Verhältnis von Erwachsenen und Kategorie der zentralen Fettverteilung (gesund, erhöht, hoch) nach NICE, in Zentimetern.",
+  "fuente": "NICE (National Institute for Health and Care Excellence, Vereinigtes Königreich), Leitlinie NG246 «Overweight and obesity management», Abschnitt «Identifying and assessing overweight, obesity and central adiposity» (Empfehlungen 1.9.14 und 1.9.15, Box 1)",
+  "url_fuente": "https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity",
+  "tipo_fuente": "oficial",
+  "formula": "Taille-Größe-Verhältnis = Taillenumfang (cm) / Körpergröße (cm); Erwachsene: gesund 0,4 bis < 0,5; erhöht 0,5 bis < 0,6; hoch ≥ 0,6; empfohlener Taillenumfang < Körpergröße / 2",
+  "verificado_el": "2026-12-19",
+  "modulo": "cintura_altura",
+  "avisos_obligatorios": [
+   "ersetzt keine Fachperson im Gesundheitswesen"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "cintura": 96.5,
+     "altura": 170,
+     "edad": 40
+    },
+    "esperado": 0.5676470588,
+    "esperado_detalle": {
+     "ratio": 0.5676470588,
+     "categoria": 2,
+     "mitad_altura": 85.0
+    },
+    "origen": "NICE NG246, Beispiel aus Box 1: 96,5 cm / 170 cm = 0,56765 (von Hand 965/1700 = 0,56765); Kategorie erhöht (0,5 bis 0,59)"
+   },
+   {
+    "entrada": {
+     "cintura": 80,
+     "altura": 180,
+     "edad": 30
+    },
+    "esperado": 0.4444444444,
+    "esperado_detalle": {
+     "ratio": 0.4444444444,
+     "categoria": 1,
+     "mitad_altura": 90.0
+    },
+    "origen": "Von Hand: 80 cm / 180 cm = 0,44444 (80/180 = 4/9); gesund (0,4 bis 0,49)"
+   },
+   {
+    "entrada": {
+     "cintura": 68,
+     "altura": 170,
+     "edad": 25
+    },
+    "esperado": 0.4,
+    "esperado_detalle": {
+     "ratio": 0.4,
+     "categoria": 1,
+     "mitad_altura": 85.0
+    },
+    "origen": "Grenzfall von Hand: 68 cm / 170 cm = 0,40000; 0,4 gehört zu gesund (NICE 1.9.14: 0,4 bis 0,49)"
+   },
+   {
+    "entrada": {
+     "cintura": 85,
+     "altura": 170,
+     "edad": 50
+    },
+    "esperado": 0.5,
+    "esperado_detalle": {
+     "ratio": 0.5,
+     "categoria": 2,
+     "mitad_altura": 85.0
+    },
+    "origen": "Grenzfall von Hand: 85 cm / 170 cm = 0,50000 (Taille gleich der halben Körpergröße); NICE 1.9.15 verlangt weniger als die Hälfte, erhöht beginnt bei 0,5"
+   },
+   {
+    "entrada": {
+     "cintura": 102,
+     "altura": 170,
+     "edad": 45
+    },
+    "esperado": 0.6,
+    "esperado_detalle": {
+     "ratio": 0.6,
+     "categoria": 3,
+     "mitad_altura": 85.0
+    },
+    "origen": "Grenzfall von Hand: 102 cm / 170 cm = 0,60000; hoch (0,6 oder mehr)"
+   },
+   {
+    "entrada": {
+     "cintura": 84,
+     "altura": 170,
+     "edad": 35
+    },
+    "esperado": 0.4941176471,
+    "esperado_detalle": {
+     "ratio": 0.4941176471,
+     "categoria": 1,
+     "mitad_altura": 85.0
+    },
+    "origen": "Von Hand: 84 cm / 170 cm = 0,49412; unter 0,5, gesund (ohne Rundung eingeordnet, passend zu «weniger als die Hälfte der Körpergröße»)"
+   },
+   {
+    "entrada": {
+     "cintura": 60,
+     "altura": 170,
+     "edad": 22
+    },
+    "esperado": 0.3529411765,
+    "esperado_detalle": {
+     "ratio": 0.3529411765,
+     "categoria": 0,
+     "mitad_altura": 85.0
+    },
+    "origen": "Von Hand: 60 cm / 170 cm = 0,35294; unter 0,4, wo die Leitlinie keine Kategorie festlegt"
+   },
+   {
+    "entrada": {
+     "cintura": 120,
+     "altura": 200,
+     "edad": 60
+    },
+    "esperado": 0.6,
+    "esperado_detalle": {
+     "ratio": 0.6,
+     "categoria": 3,
+     "mitad_altura": 100.0
+    },
+    "origen": "Von Hand: 120 cm / 200 cm = 0,60000; hoch; die Hälfte der Körpergröße sind 100 cm"
+   }
+  ],
+  "calculadora": "cintura_altura",
+  "idioma": "de",
+  "pais": "DE",
+  "referencias": [
+   "NICE (2025). Overweight and obesity management (NG246), Abschnitt «Identifying and assessing overweight, obesity and central adiposity». https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity (Seite geöffnet am 19.12.2026: Box 1, in der Mitte zwischen dem unteren Rippenrand und dem oberen Hüftrand messen, normal ausatmen, Taille und Größe in denselben Einheiten, beide in Zentimetern oder beide in Zoll, zum Beispiel 38 Zoll / 67 Zoll = 0,57 oder 96,5 cm / 170 cm = 0,57; 1.9.14: gesunde zentrale Fettverteilung 0,4 bis 0,49, erhöhte 0,5 bis 0,59, hohe 0,6 oder mehr, für Personen mit BMI unter 35 kg/m² beider Geschlechter und aller ethnischen Gruppen; 1.9.15: Taille unter der Hälfte der Größe halten, Verhältnis unter 0,5). Das NICE ist eine britische Stelle: Für diese Kategorien wurde keine deutsche Behördenquelle geöffnet."
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  0.352941176,
+  0.3529411765,
+  0.4,
+  0.444444444,
+  0.4444444444,
+  0.49,
+  0.494117647,
+  0.4941176471,
+  0.5,
+  0.5676470588,
+  0.567647059,
+  0.57,
+  0.59,
+  0.6,
+  1.0,
+  2.0,
+  3.0,
+  19.0,
+  22.0,
+  25.0,
+  30.0,
+  35.0,
+  38.0,
+  40.0,
+  45.0,
+  50.0,
+  60.0,
+  67.0,
+  68.0,
+  80.0,
+  84.0,
+  85.0,
+  90.0,
+  96.5,
+  100.0,
+  102.0,
+  120.0,
+  170.0,
+  180.0,
+  200.0,
+  2025.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-19"
+}

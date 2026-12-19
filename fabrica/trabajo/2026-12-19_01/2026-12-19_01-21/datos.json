@@ -1,0 +1,155 @@
+{
+ "calculadora": {
+  "id": "edad_exacta__it",
+  "descripcion": "Età esatta in anni, mesi e giorni tra una data di nascita e una data di riferimento, con i giorni totali e quelli che mancano al prossimo compleanno.",
+  "fuente": "Codice civile, art. 2963 (Computo dei termini di prescrizione, Normattiva): il termine a mesi si verifica nel giorno del mese di scadenza corrispondente al giorno del mese iniziale, e se tale giorno manca, con l'ultimo giorno dello stesso mese",
+  "url_fuente": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art2963",
+  "tipo_fuente": "oficial",
+  "formula": "anni = anni completi di data in data; mesi = mesi completi di data in data dopo gli anni; giorni = giorni di calendario residui; se nel mese di arrivo manca quel giorno, si prende il suo ultimo giorno",
+  "verificado_el": "2026-12-17",
+  "modulo": "edad_exacta",
+  "avisos_obligatorios": [
+   "di data in data"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "fecha_nacimiento": "2000-01-01",
+     "fecha_referencia": "2026-12-16"
+    },
+    "esperado": 26,
+    "esperado_detalle": {
+     "meses": 11,
+     "dias": 15,
+     "dias_totales": 9846,
+     "dias_hasta_cumple": 16
+    },
+    "origen": "26 años (2026-01-01), 11 meses (2026-12-01) y 15 días; 9846 días y 16 hasta el 1-1-2027 (comprobado con GNU date)"
+   },
+   {
+    "entrada": {
+     "fecha_nacimiento": "1985-06-15",
+     "fecha_referencia": "2026-12-16"
+    },
+    "esperado": 41,
+    "esperado_detalle": {
+     "meses": 6,
+     "dias": 1,
+     "dias_totales": 15159
+    },
+    "origen": "41 años (2026-06-15), 6 meses (2026-12-15) y 1 día; 15159 días (GNU date)"
+   },
+   {
+    "entrada": {
+     "fecha_nacimiento": "2025-12-17",
+     "fecha_referencia": "2026-12-16"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "meses": 11,
+     "dias": 29,
+     "dias_totales": 364
+    },
+    "origen": "Un día antes del primer cumpleaños: 11 meses (hasta 2026-11-17) y 29 días; 364 días (GNU date)"
+   },
+   {
+    "entrada": {
+     "fecha_nacimiento": "2000-02-29",
+     "fecha_referencia": "2004-02-29"
+    },
+    "esperado": 4,
+    "esperado_detalle": {
+     "meses": 0,
+     "dias": 0,
+     "dias_totales": 1461
+    },
+    "origen": "Caso límite: nacido en 29 de febrero, cumple 4 años exactos en 29-2-2004; 1461 días = 4·365 + 1 (GNU date)"
+   },
+   {
+    "entrada": {
+     "fecha_nacimiento": "2026-01-31",
+     "fecha_referencia": "2026-03-31"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "meses": 2,
+     "dias": 0,
+     "dias_totales": 59
+    },
+    "origen": "Mismo día del mes: 2 meses exactos; 31 + 28 = 59 días"
+   },
+   {
+    "entrada": {
+     "fecha_nacimiento": "2026-12-16",
+     "fecha_referencia": "2026-12-16"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "meses": 0,
+     "dias": 0,
+     "dias_totales": 0,
+     "dias_hasta_cumple": 365
+    },
+    "origen": "Caso límite: nacimiento el mismo día de referencia (0 años, 0 meses, 0 días); faltan 365 días para el primer cumpleaños"
+   },
+   {
+    "entrada": {
+     "fecha_nacimiento": "1990-03-10",
+     "fecha_referencia": "2026-12-16"
+    },
+    "esperado": 36,
+    "esperado_detalle": {
+     "meses": 9,
+     "dias": 6,
+     "dias_totales": 13430
+    },
+    "origen": "36 años (2026-03-10), 9 meses (2026-12-10) y 6 días; 13430 días (GNU date)"
+   }
+  ],
+  "calculadora": "edad_exacta",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "cifras_citables": [
+  0.0,
+  1.0,
+  2.0,
+  4.0,
+  6.0,
+  8.0,
+  9.0,
+  11.0,
+  15.0,
+  16.0,
+  26.0,
+  29.0,
+  36.0,
+  41.0,
+  48.0,
+  52.0,
+  59.0,
+  84.0,
+  181.0,
+  184.0,
+  208.0,
+  281.0,
+  306.0,
+  323.0,
+  349.0,
+  364.0,
+  365.0,
+  441.0,
+  498.0,
+  1406.0,
+  1461.0,
+  1918.0,
+  2165.0,
+  2963.0,
+  9846.0,
+  13430.0,
+  15159.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-17"
+}

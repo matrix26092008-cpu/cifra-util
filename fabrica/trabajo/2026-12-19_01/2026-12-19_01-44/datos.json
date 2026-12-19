@@ -1,0 +1,155 @@
+{
+ "calculadora": {
+  "id": "preaviso_dias",
+  "descripcion": "Días de preaviso y fecha límite para comunicarlo según el Estatuto de los Trabajadores: fin de contrato temporal de más de un año (15 días), despido objetivo (15 días) y dimisión (los días que fije tu convenio). Solo días, sin importes.",
+  "fuente": "Estatuto de los Trabajadores (RDL 2/2015), arts. 49.1.c, 49.1.d, 53.1.c y 53.2, BOE-A-2015-11430, texto consolidado",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430",
+  "tipo_fuente": "oficial",
+  "formula": "Fecha de extinción = fecha de comunicación + días de preaviso: 15 días (art. 49.1.c, contrato temporal de más de un año; art. 53.1.c, despido objetivo) o los días del convenio o la costumbre (art. 49.1.d, dimisión)",
+  "verificado_el": "2026-12-19",
+  "modulo": "preaviso_dias",
+  "avisos_obligatorios": [
+   "Cálculo orientativo"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "supuesto": "objetivo",
+     "sentido": "efectos",
+     "fecha": "2026-03-31"
+    },
+    "esperado": 15,
+    "esperado_detalle": {
+     "fecha_comunicacion": "2026-03-16",
+     "fecha_efectos": "2026-03-31",
+     "horas_licencia_semana": 6
+    },
+    "origen": "ET art. 53.1.c: 15 días de la comunicación a la extinción; a mano 31 − 15 = día 16 de marzo; art. 53.2: 6 horas semanales de licencia"
+   },
+   {
+    "entrada": {
+     "supuesto": "objetivo",
+     "sentido": "comunicacion",
+     "fecha": "2026-01-20"
+    },
+    "esperado": 15,
+    "esperado_detalle": {
+     "fecha_efectos": "2026-02-04",
+     "fecha_comunicacion": "2026-01-20"
+    },
+    "origen": "A mano: 20 de enero + 15 días = 35 − 31 = 4 de febrero (enero tiene 31 días)"
+   },
+   {
+    "entrada": {
+     "supuesto": "objetivo",
+     "sentido": "efectos",
+     "fecha": "2026-03-10"
+    },
+    "esperado": 15,
+    "esperado_detalle": {
+     "fecha_comunicacion": "2026-02-23"
+    },
+    "origen": "A mano: del 23 al 28 de febrero de 2026 (no bisiesto) hay 5 días y del 28 de febrero al 10 de marzo otros 10: total 15"
+   },
+   {
+    "entrada": {
+     "supuesto": "objetivo",
+     "sentido": "comunicacion",
+     "fecha": "2028-02-20"
+    },
+    "esperado": 15,
+    "esperado_detalle": {
+     "fecha_efectos": "2028-03-06"
+    },
+    "origen": "Caso límite bisiesto a mano: del 20 al 29 de febrero de 2028 hay 9 días y 6 más hasta el 6 de marzo: total 15"
+   },
+   {
+    "entrada": {
+     "supuesto": "objetivo",
+     "sentido": "comunicacion",
+     "fecha": "2026-12-25"
+    },
+    "esperado": 15,
+    "esperado_detalle": {
+     "fecha_efectos": "2027-01-09"
+    },
+    "origen": "Caso límite fin de año a mano: 25 de diciembre + 15 = 40 − 31 = 9 de enero de 2027"
+   },
+   {
+    "entrada": {
+     "supuesto": "temporal",
+     "sentido": "efectos",
+     "fecha": "2027-01-10",
+     "mas_de_un_ano": 1
+    },
+    "esperado": 15,
+    "esperado_detalle": {
+     "fecha_comunicacion": "2026-12-26",
+     "obligatorio": true,
+     "horas_licencia_semana": 0
+    },
+    "origen": "ET art. 49.1.c (contrato de más de un año: 15 días); a mano: del 26 al 31 de diciembre hay 5 días y 10 más hasta el 10 de enero: 15"
+   },
+   {
+    "entrada": {
+     "supuesto": "temporal",
+     "sentido": "efectos",
+     "fecha": "2026-07-01",
+     "mas_de_un_ano": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "fecha_comunicacion": "2026-07-01",
+     "obligatorio": false
+    },
+    "origen": "ET art. 49.1.c solo obliga si el contrato dura más de un año: sin obligación, 0 días y la misma fecha"
+   },
+   {
+    "entrada": {
+     "supuesto": "dimision",
+     "sentido": "efectos",
+     "fecha": "2026-06-30",
+     "dias_convenio": 30
+    },
+    "esperado": 30,
+    "esperado_detalle": {
+     "fecha_comunicacion": "2026-05-31",
+     "obligatorio": true
+    },
+    "origen": "ET art. 49.1.d remite al convenio: con 30 días de convenio, a mano del 31 de mayo al 30 de junio hay 30 días"
+   },
+   {
+    "entrada": {
+     "supuesto": "dimision",
+     "sentido": "comunicacion",
+     "fecha": "2026-05-05",
+     "dias_convenio": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "fecha_efectos": "2026-05-05",
+     "obligatorio": false
+    },
+    "origen": "Caso límite: convenio sin plazo (0 días): la fecha de efectos coincide con la de comunicación"
+   }
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  1.0,
+  2.0,
+  3.0,
+  5.0,
+  6.0,
+  7.0,
+  15.0,
+  30.0,
+  49.0,
+  53.0,
+  2015.0,
+  11430.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-19"
+}

@@ -1,0 +1,179 @@
+{
+ "calculadora": {
+  "id": "cintura_altura",
+  "descripcion": "Relación cintura/altura de adultos y categoría de adiposidad central (saludable, aumentada, alta) según NICE.",
+  "fuente": "NICE (National Institute for Health and Care Excellence, Reino Unido), guía NG246 «Overweight and obesity management», apartado «Identifying and assessing overweight, obesity and central adiposity» (recomendaciones 1.9.14 y 1.9.15, Box 1)",
+  "url_fuente": "https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "NICE (2025). Overweight and obesity management (NG246), apartado «Identifying and assessing overweight, obesity and central adiposity». https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity (página abierta el 19/12/2026: Box 1, dividir la cintura entre la altura en las mismas unidades, p. ej. 96,5 cm / 170 cm = 0,57; 1.9.14, adiposidad central saludable 0,4 a 0,49, aumentada 0,5 a 0,59, alta 0,6 o más, para personas con IMC < 35 kg/m² de ambos sexos y todas las etnias; 1.9.15, mantener la cintura por debajo de la mitad de la altura, relación < 0,5)"
+  ],
+  "formula": "Relación cintura/altura = cintura (cm) / altura (cm); adultos: saludable 0,4 a < 0,5; aumentada 0,5 a < 0,6; alta ≥ 0,6; cintura recomendada < altura / 2",
+  "verificado_el": "2026-12-19",
+  "modulo": "cintura_altura",
+  "avisos_obligatorios": [
+   "No sustituye a un profesional sanitario"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "cintura": 96.5,
+     "altura": 170,
+     "edad": 40
+    },
+    "esperado": 0.5676470588,
+    "esperado_detalle": {
+     "ratio": 0.5676470588,
+     "categoria": 2,
+     "mitad_altura": 85.0
+    },
+    "origen": "Ejemplo del Box 1 de NICE NG246: 96,5 cm / 170 cm = 0,57 (a mano 965/1700 = 0,56765); categoría aumentada (0,5 a 0,59)"
+   },
+   {
+    "entrada": {
+     "cintura": 80,
+     "altura": 180,
+     "edad": 30
+    },
+    "esperado": 0.4444444444,
+    "esperado_detalle": {
+     "ratio": 0.4444444444,
+     "categoria": 1,
+     "mitad_altura": 90.0
+    },
+    "origen": "A mano: 80 / 180 = 4/9 = 0,4444; saludable (0,4 a 0,49)"
+   },
+   {
+    "entrada": {
+     "cintura": 68,
+     "altura": 170,
+     "edad": 25
+    },
+    "esperado": 0.4,
+    "esperado_detalle": {
+     "ratio": 0.4,
+     "categoria": 1,
+     "mitad_altura": 85.0
+    },
+    "origen": "Caso límite a mano: 68 / 170 = 0,4; la frontera 0,4 pertenece a saludable (NICE 1.9.14: 0,4 a 0,49)"
+   },
+   {
+    "entrada": {
+     "cintura": 85,
+     "altura": 170,
+     "edad": 50
+    },
+    "esperado": 0.5,
+    "esperado_detalle": {
+     "ratio": 0.5,
+     "categoria": 2,
+     "mitad_altura": 85.0
+    },
+    "origen": "Caso límite a mano: 85 / 170 = 0,5 (cintura igual a la mitad de la altura); NICE 1.9.15 pide menos de la mitad, aumentada desde 0,5"
+   },
+   {
+    "entrada": {
+     "cintura": 102,
+     "altura": 170,
+     "edad": 45
+    },
+    "esperado": 0.6,
+    "esperado_detalle": {
+     "ratio": 0.6,
+     "categoria": 3,
+     "mitad_altura": 85.0
+    },
+    "origen": "Caso límite a mano: 102 / 170 = 0,6; alta (0,6 o más)"
+   },
+   {
+    "entrada": {
+     "cintura": 84,
+     "altura": 170,
+     "edad": 35
+    },
+    "esperado": 0.4941176471,
+    "esperado_detalle": {
+     "ratio": 0.4941176471,
+     "categoria": 1,
+     "mitad_altura": 85.0
+    },
+    "origen": "A mano: 84 / 170 = 0,49412; por debajo de 0,5, saludable (se clasifica sin redondear, coherente con «menos de la mitad de la altura»)"
+   },
+   {
+    "entrada": {
+     "cintura": 60,
+     "altura": 170,
+     "edad": 22
+    },
+    "esperado": 0.3529411765,
+    "esperado_detalle": {
+     "ratio": 0.3529411765,
+     "categoria": 0,
+     "mitad_altura": 85.0
+    },
+    "origen": "A mano: 60 / 170 = 0,35294; por debajo de 0,4, donde la guía no define categoría"
+   },
+   {
+    "entrada": {
+     "cintura": 120,
+     "altura": 200,
+     "edad": 60
+    },
+    "esperado": 0.6,
+    "esperado_detalle": {
+     "ratio": 0.6,
+     "categoria": 3,
+     "mitad_altura": 100.0
+    },
+    "origen": "A mano: 120 / 200 = 0,6; alta; mitad de la altura 100 cm"
+   }
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  0.352941176,
+  0.3529411765,
+  0.4,
+  0.444444444,
+  0.4444444444,
+  0.49,
+  0.494117647,
+  0.4941176471,
+  0.5,
+  0.5676470588,
+  0.567647059,
+  0.57,
+  0.59,
+  0.6,
+  1.0,
+  2.0,
+  3.0,
+  12.0,
+  19.0,
+  22.0,
+  25.0,
+  30.0,
+  35.0,
+  40.0,
+  45.0,
+  50.0,
+  60.0,
+  68.0,
+  80.0,
+  84.0,
+  85.0,
+  90.0,
+  96.5,
+  100.0,
+  102.0,
+  120.0,
+  170.0,
+  180.0,
+  200.0,
+  2025.0,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-19"
+}

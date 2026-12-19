@@ -1,0 +1,220 @@
+{
+ "calculadora": {
+  "id": "media_mediana_moda__de",
+  "descripcion": "Arithmetisches Mittel, Median und Modus einer Liste von Werten (1 bis 500), mit einem Punktdiagramm der Daten.",
+  "fuente": "Statistisches Bundesamt (Destatis), eLearning-Modul 14 «Mittelwerte und Durchschnitte», Abschnitte 14.2 (arithmetisches Mittel), 14.5 (Median) und 14.6 (Modalwert)",
+  "url_fuente": "https://service.destatis.de/eLearning/modul14/lm_pg_823.html",
+  "tipo_fuente": "oficial",
+  "formula": "Arithmetisches Mittel = Σx / n; Median = mittlerer Wert der geordneten Daten (n ungerade) oder Mittel der beiden mittleren Werte (n gerade); Modus = häufigster Wert (bei Gleichstand werden alle angezeigt)",
+  "verificado_el": "2026-12-19",
+  "modulo": "media_mediana_moda",
+  "avisos_obligatorios": [
+   "orientierende Berechnung"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "datos": [
+      5,
+      5,
+      6,
+      8,
+      8,
+      10,
+      10
+     ]
+    },
+    "esperado": 7.4286,
+    "esperado_detalle": {
+     "mediana": 8,
+     "n": 7,
+     "suma": 52,
+     "num_modas": 3,
+     "moda_menor": 5,
+     "frecuencia_moda": 2
+    },
+    "origen": "Von Hand: Summe 52 / 7 = 7,4286; geordnet: 5; 5; 6; 8; 8; 10; 10; Median 8; häufigste Werte: 5 (2-mal); 8 (2-mal); 10 (2-mal)"
+   },
+   {
+    "entrada": {
+     "datos": [
+      5,
+      5,
+      6,
+      8,
+      8,
+      10
+     ]
+    },
+    "esperado": 7,
+    "esperado_detalle": {
+     "mediana": 7,
+     "n": 6,
+     "suma": 42,
+     "num_modas": 2,
+     "moda_menor": 5,
+     "frecuencia_moda": 2
+    },
+    "origen": "Von Hand: Summe 42 / 6 = 7,0000; geordnet: 5; 5; 6; 8; 8; 10; Median 7; häufigste Werte: 5 (2-mal); 8 (2-mal)"
+   },
+   {
+    "entrada": {
+     "datos": [
+      5,
+      5,
+      6,
+      8,
+      8,
+      10,
+      100
+     ]
+    },
+    "esperado": 20.2857,
+    "esperado_detalle": {
+     "mediana": 8,
+     "n": 7,
+     "suma": 142,
+     "num_modas": 2,
+     "moda_menor": 5
+    },
+    "origen": "Von Hand: Summe 142 / 7 = 20,2857; geordnet: 5; 5; 6; 8; 8; 10; 100; Median 8; häufigste Werte: 5 (2-mal); 8 (2-mal)"
+   },
+   {
+    "entrada": {
+     "datos": [
+      9,
+      1,
+      5,
+      5,
+      3
+     ]
+    },
+    "esperado": 4.6,
+    "esperado_detalle": {
+     "mediana": 5,
+     "num_modas": 1,
+     "moda_menor": 5,
+     "frecuencia_moda": 2,
+     "minimo": 1,
+     "maximo": 9,
+     "rango": 8
+    },
+    "origen": "Von Hand: Summe 23 / 5 = 4,6000; geordnet: 1; 3; 5; 5; 9; Median 5; häufigste Werte: 5 (2-mal)"
+   },
+   {
+    "entrada": {
+     "datos": [
+      1.5,
+      2.5,
+      2.5,
+      4
+     ]
+    },
+    "esperado": 2.625,
+    "esperado_detalle": {
+     "mediana": 2.5,
+     "num_modas": 1,
+     "moda_menor": 2.5,
+     "frecuencia_moda": 2
+    },
+    "origen": "Von Hand: Summe 10,5 / 4 = 2,6250; geordnet: 1,5; 2,5; 2,5; 4; Median 2,5; häufigste Werte: 2,5 (2-mal)"
+   },
+   {
+    "entrada": {
+     "datos": [
+      -3,
+      -1,
+      4
+     ]
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "mediana": -1,
+     "num_modas": 3,
+     "moda_menor": -3,
+     "frecuencia_moda": 1,
+     "sin_repetidos": true
+    },
+    "origen": "Grenzfall von Hand: Summe 0 / 3 = 0,0000; geordnet: -3; -1; 4; Median -1; häufigste Werte: alle Werte einmal (keine Wiederholung)"
+   },
+   {
+    "entrada": {
+     "datos": [
+      7
+     ]
+    },
+    "esperado": 7,
+    "esperado_detalle": {
+     "mediana": 7,
+     "n": 1,
+     "num_modas": 1,
+     "moda_menor": 7,
+     "frecuencia_moda": 1,
+     "sin_repetidos": false,
+     "rango": 0
+    },
+    "origen": "Grenzfall von Hand: Summe 7 / 1 = 7,0000; geordnet: 7; Median 7; häufigste Werte: 7 (1-mal)"
+   },
+   {
+    "entrada": {
+     "datos": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "esperado": 2.5,
+    "esperado_detalle": {
+     "mediana": 2.5,
+     "num_modas": 4,
+     "suma": 10
+    },
+    "origen": "Von Hand: Summe 10 / 4 = 2,5000; geordnet: 1; 2; 3; 4; Median 2,5; häufigste Werte: alle Werte einmal (keine Wiederholung)"
+   }
+  ],
+  "calculadora": "media_mediana_moda",
+  "idioma": "de",
+  "pais": "DE",
+  "referencias": [
+   "Destatis, eLearning «Mittelwerte und Durchschnitte», 14.5 Median. https://service.destatis.de/eLearning/modul14/lm_pg_823.html (Seite geöffnet am 19.12.2026: Der Median teilt eine der Größe nach geordnete Reihe in gleich große Hälften; bei einer ungeraden Anzahl von Werten liegt er in der Mitte, bei einer geraden Anzahl ist er das arithmetische Mittel der beiden mittleren Werte).",
+   "Destatis, eLearning «Mittelwerte und Durchschnitte», 14.2 Arithmetisches Mittel. https://service.destatis.de/eLearning/modul14/lm_pg_796.html (Seite geöffnet am 19.12.2026: Summe aller Einzelwerte geteilt durch ihre Anzahl).",
+   "Destatis, eLearning «Mittelwerte und Durchschnitte», 14.6 Modalwert. https://service.destatis.de/eLearning/modul14/lm_pg_833.html (Seite geöffnet am 19.12.2026: Modalwert = Merkmalsausprägung mit der größten Häufigkeit; es können mehrere Modalwerte gleichzeitig vorhanden sein)."
+  ]
+ },
+ "cifras_citables": [
+  -3.0,
+  -1.0,
+  0.0,
+  1.0,
+  1.5,
+  2.0,
+  2.5,
+  2.625,
+  3.0,
+  4.0,
+  4.6,
+  5.0,
+  6.0,
+  7.0,
+  7.428571428571429,
+  7.4286,
+  8.0,
+  9.0,
+  10.0,
+  10.5,
+  14.0,
+  19.0,
+  20.2857,
+  20.285714285714285,
+  23.0,
+  42.0,
+  52.0,
+  95.0,
+  100.0,
+  142.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-19"
+}

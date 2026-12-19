@@ -1,0 +1,193 @@
+{
+ "calculadora": {
+  "id": "alcohol_unidades",
+  "descripcion": "Unidades de bebida estándar (UBE) y gramos de alcohol puro de lo que bebes, comparados con los límites de bajo riesgo del Ministerio de Sanidad.",
+  "fuente": "Ministerio de Sanidad, «Límites de Consumo de Bajo Riesgo de Alcohol. Actualización del riesgo relacionado con los niveles de consumo de alcohol, el patrón de consumo y el tipo de bebida» (2020): «Unidad de Bebida Estándar (UBE) de alcohol, en España equivale a 10 gramos de alcohol»; límites de consumo promedio de bajo riesgo de 20 g/día (2 UBE) para hombres y 10 g/día (1 UBE) para mujeres; consumo intensivo de 60 o más gramos (6 UBE) en varones y 40 o más (4 UBE) en mujeres; «No existe un nivel de consumo seguro de alcohol». Densidad del etanol 0,7893 g/cm³ a 20 °C (PubChem, NIH/NLM, registro HSDB), usada como 0,789 g/ml",
+  "url_fuente": "https://www.sanidad.gob.es/areas/promocionPrevencion/alcohol/documentosTecnicos/docs/Limites_Consumo_Bajo_Riesgo_Alcohol_Actualizacion.pdf",
+  "tipo_fuente": "oficial",
+  "formula": "gramos de alcohol puro = ml × (% vol / 100) × 0,789 × número de bebidas; UBE = gramos / 10; límite diario de bajo riesgo: 20 g (hombres) y 10 g (mujeres); consumo intensivo: 60 g o más (hombres) y 40 g o más (mujeres) en una sesión",
+  "verificado_el": "2026-12-16",
+  "modulo": "alcohol_unidades",
+  "avisos_obligatorios": [
+   "No existe un nivel de consumo seguro de alcohol"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "volumen_ml": 250,
+     "graduacion": 5,
+     "bebidas": 1,
+     "sexo": "mujer"
+    },
+    "esperado": 0.98625,
+    "esperado_detalle": {
+     "gramos": 9.8625,
+     "etanol_ml": 12.5,
+     "limite_g": 10,
+     "pct_limite": 98.625,
+     "supera_limite": false,
+     "supera_episodio": false
+    },
+    "origen": "Caña de 250 ml al 5 % (ejemplo del folleto de Sanidad «Conoce cuánto consumes alcohol», abril 2022): 250 × 5 / 100 = 12,5 ml de alcohol; 12,5 × 0,789 = 9,8625 g; / 10 = 0,98625 UBE (≈ 1 UBE, como dice el folleto). Límite de mujeres 10 g: 9,8625 / 10 = 98,625 %, a mano"
+   },
+   {
+    "entrada": {
+     "volumen_ml": 500,
+     "graduacion": 5,
+     "bebidas": 2,
+     "sexo": "hombre"
+    },
+    "esperado": 3.945,
+    "esperado_detalle": {
+     "gramos": 39.45,
+     "etanol_ml": 50,
+     "gramos_bebida": 19.725,
+     "ube_bebida": 1.9725,
+     "limite_g": 20,
+     "pct_limite": 197.25,
+     "supera_limite": true,
+     "supera_episodio": false
+    },
+    "origen": "Dos pintas de 500 ml al 5 %: 500 × 0,05 = 25 ml de alcohol cada una; 25 × 0,789 = 19,725 g cada una; × 2 = 39,45 g = 3,945 UBE. Límite de hombres 20 g: 197,25 %; no llega a los 60 g de consumo intensivo, a mano"
+   },
+   {
+    "entrada": {
+     "volumen_ml": 125,
+     "graduacion": 10,
+     "bebidas": 1,
+     "sexo": "mujer"
+    },
+    "esperado": 0.98625,
+    "esperado_detalle": {
+     "gramos": 9.8625,
+     "etanol_ml": 12.5
+    },
+    "origen": "Media copa de vino de 125 ml al 10 % (ejemplo del folleto de Sanidad): 125 × 0,10 = 12,5 ml; 12,5 × 0,789 = 9,8625 g = 0,98625 UBE, a mano"
+   },
+   {
+    "entrada": {
+     "volumen_ml": 30,
+     "graduacion": 40,
+     "bebidas": 3,
+     "sexo": "hombre"
+    },
+    "esperado": 2.8404,
+    "esperado_detalle": {
+     "gramos": 28.404,
+     "etanol_ml": 36,
+     "limite_ube": 2,
+     "pct_limite": 142.02,
+     "supera_limite": true
+    },
+    "origen": "Tres chupitos de 30 ml al 40 % (ejemplo del folleto de Sanidad): 30 × 0,40 = 12 ml cada uno; 12 × 0,789 = 9,468 g; × 3 = 28,404 g = 2,8404 UBE; 28,404 / 20 = 142,02 %, a mano"
+   },
+   {
+    "entrada": {
+     "volumen_ml": 750,
+     "graduacion": 13,
+     "bebidas": 1,
+     "sexo": "mujer"
+    },
+    "esperado": 7.69275,
+    "esperado_detalle": {
+     "gramos": 76.9275,
+     "etanol_ml": 97.5,
+     "episodio_g": 40,
+     "supera_limite": true,
+     "supera_episodio": true
+    },
+    "origen": "Caso límite alto: una botella de vino de 750 ml al 13 %: 750 × 0,13 = 97,5 ml; × 0,789 = 76,9275 g = 7,69275 UBE. Supera los 40 g de consumo intensivo en mujeres, a mano"
+   },
+   {
+    "entrada": {
+     "volumen_ml": 330,
+     "graduacion": 0.5,
+     "bebidas": 1,
+     "sexo": "hombre"
+    },
+    "esperado": 0.130185,
+    "esperado_detalle": {
+     "gramos": 1.30185,
+     "etanol_ml": 1.65,
+     "supera_limite": false
+    },
+    "origen": "Caso límite bajo: cerveza de 330 ml al 0,5 % vol.: 330 × 0,005 = 1,65 ml; × 0,789 = 1,30185 g = 0,130185 UBE, a mano"
+   },
+   {
+    "entrada": {
+     "volumen_ml": 200,
+     "graduacion": 12.5,
+     "bebidas": 1,
+     "sexo": "hombre"
+    },
+    "esperado": 1.9725,
+    "esperado_detalle": {
+     "gramos": 19.725,
+     "etanol_ml": 25,
+     "supera_limite": false,
+     "pct_limite": 98.625
+    },
+    "origen": "Caso cerca del límite de hombres (20 g): 200 ml al 12,5 % = 25 ml de alcohol; 25 × 0,789 = 19,725 g = 1,9725 UBE; 19,725 / 20 = 98,625 %, a mano"
+   }
+  ]
+ },
+ "cifras_citables": [
+  0.130185,
+  0.5,
+  0.789,
+  0.7893,
+  0.9468,
+  0.98625,
+  0.9862500000000001,
+  1.0,
+  1.30185,
+  1.65,
+  1.9725,
+  1.9725000000000001,
+  2.0,
+  2.8404,
+  3.0,
+  3.945,
+  3.9450000000000003,
+  4.0,
+  5.0,
+  6.0,
+  6.50925,
+  7.69275,
+  7.692750000000001,
+  9.468,
+  9.8625,
+  10.0,
+  12.5,
+  13.0,
+  19.725,
+  20.0,
+  25.0,
+  28.404,
+  30.0,
+  36.0,
+  39.45,
+  40.0,
+  50.0,
+  60.0,
+  76.9275,
+  76.92750000000001,
+  97.5,
+  98.625,
+  100.0,
+  125.0,
+  142.01999999999998,
+  142.02,
+  197.25,
+  200.0,
+  250.0,
+  330.0,
+  500.0,
+  750.0,
+  769.2750000000001,
+  2020.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-16"
+}
