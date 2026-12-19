@@ -262,8 +262,22 @@ def loc_de_ruta(valor: str) -> str | None:
     return LOCS_PREFIJO.get(seg, "es")
 
 
+_SOLO = None  # (slugs permitidos, prefijos de URL permitidos) cuando el titular pide ver solo calculadoras
+
+
+def _permitida(valor: str) -> bool:
+    if _SOLO is None:
+        return True
+    slugs, prefijos = _SOLO
+    v = valor.split("://", 1)[-1]
+    v = "/" + v.split("/", 1)[1] if "://" in valor and "/" in v else valor
+    return any(v.startswith(px) for px in prefijos) or v.strip("/").split("/")[-1] in slugs
+
+
 def cargar_publicadas(esp):
     filas, errores = leer_csv(esp.publicadas_p, ("slug", "url", "fecha_publicacion"))
+    if _SOLO is not None:
+        filas = [(n, f) for n, f in filas if f.get("slug") in _SOLO[0] or _permitida(f.get("url", ""))]
     ok = []
     for n, f in filas:
         rel = f"data/{esp.publicadas_p.name} línea {n}"
@@ -280,6 +294,8 @@ def cargar_publicadas(esp):
 
 def cargar_visitas(esp):
     filas, errores = leer_csv(esp.visitas_p, ("fecha", "url_o_slug", "visitas", "origen"))
+    if _SOLO is not None:
+        filas = [(n, f) for n, f in filas if _permitida(f.get("url_o_slug", ""))]
     ok = []
     for n, f in filas:
         rel = f"data/{esp.visitas_p.name} línea {n}"
@@ -850,9 +866,20 @@ def publicacion(esp) -> dict:
 
 def completar(esp, est: dict) -> dict:
     """Rellena en `est` todo lo que el panel lee (se llama justo antes de escribir estado.json / estado.js)."""
-    global _PUBLICADAS
+    global _PUBLICADAS, _SOLO
     reg = esp.registro()
     piezas = esp.piezas_visibles()
+    solo = esp.config.get("solo_categorias")
+    if solo:  # decisión del titular (19/12/2026): el panel muestra solo calculadoras (y sus visitas)
+        cats = {t.get("slug"): t.get("categoria") for t in catalogo_cache().values()}
+        _SOLO = ({s_ for s_, c in cats.items() if c in solo},
+                 ("/calculadoras/", "/en-us/calculators/", "/en-gb/calculators/", "/de/rechner/", "/fr/calculateurs/", "/it/calcolatori/"))
+        reg = [r for r in reg if r.get("categoria") in solo]
+        piezas = [p for p in piezas if p.get("categoria") in solo]
+        _orig = esp.registro
+        esp.registro = lambda *a, **k: [r for r in _orig(*a, **k) if r.get("categoria") in solo]
+    else:
+        _SOLO = None
     _PUBLICADAS = {f["slug"] for f in cargar_publicadas(esp)[0]}
     est["piezas"] = [pieza_panel(esp, p) for p in piezas]
     # Solo las ÁMBAR esperan tu OK (las verdes salen solas; las rojas no admiten decisión)
@@ -867,6 +894,8 @@ def completar(esp, est: dict) -> dict:
     est["ia"] = esp.ia_conteo()
     est["cola"], est["siguiente_tanda"] = cola_y_tanda(esp, reg)
     est["dashboard"], derivados = dashboard(esp, reg)
+    if solo and isinstance(est["dashboard"].get("por_categoria"), dict):
+        est["dashboard"]["por_categoria"] = {k: v for k, v in est["dashboard"]["por_categoria"].items() if k in solo}
     # avisos = persistentes (topes, errores de aprobaciones...) + los que se recalculan en cada pasada (CSV manuales)
     est["avisos"] = list(est.get("avisos_fijos", [])) + derivados
     return est

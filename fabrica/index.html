@@ -1196,7 +1196,7 @@ html[data-modo=dia] .pal-fondo{background:rgba(20,25,35,.4)}
     <button class="btn" id="btnSeguir" aria-pressed="false" data-ic="eye" title="La cámara acompaña a una pieza de principio a fin"><span class="t">Seguir pieza</span></button>
     <label class="sw"><input type="checkbox" id="swDemo" role="switch"> Modo demo</label>
     <span class="esp"></span>
-    <button class="btn" id="btnRes" data-ic="chart" title="Webs en la web y visitas"><span class="t">Ver visitas</span></button>
+    <button class="btn" id="btnRes" data-ic="chart" title="Calculadoras en la web y visitas"><span class="t">Ver visitas</span></button>
     <button class="btn btn-pri" id="btnResumen" data-ic="clip" title="Abrir el resumen de la fábrica"><span class="t">Resumen</span></button>
     <span id="nota" style="font-size:12px;color:var(--mut)" aria-live="polite"></span>
   </section>
@@ -1283,7 +1283,7 @@ html[data-modo=dia] .pal-fondo{background:rgba(20,25,35,.4)}
       <div class="cnt c-re"><b id="cRec">0</b><span>Rechazadas</span></div>
       <div class="cnt c-pe"><b id="cPen">0</b><span>Pendientes</span></div>
       <div class="cnt"><b><span id="cIa" style="font-size:inherit;color:inherit;text-transform:none;letter-spacing:0">3</span><small>/<span id="cTope" style="font-size:inherit;color:inherit;text-transform:none;letter-spacing:0">10</span></small></b><span>Tareas de IA hoy</span></div>
-      <div class="cnt c-pu"><b id="cPub">0</b><span>Webs publicadas</span></div>
+      <div class="cnt c-pu"><b id="cPub">0</b><span>Calculadoras publicadas</span></div>
       <div class="cnt c-vi"><b id="cVis">0</b><span>Visitas totales</span></div>
     </section>
     <section class="reg card">
@@ -2923,7 +2923,7 @@ document.addEventListener('focusin',function(e){if(rsAbierto&&!rsFondo.contains(
 rsFondo.addEventListener('mousedown',function(e){if(e.target===rsFondo)cerrarResumen()});
 $('#rsX').onclick=cerrarResumen;
 
-/* ---------------- Apartado «Visitas»: webs en la web y visitas de Google ---------------- */
+/* ---------------- Apartado «Visitas»: calculadoras en la web y visitas de Google ---------------- */
 var visKey='',grafs=[],rango=ls.get('fab_rango')||'7';
 if(['7','30','todo'].indexOf(rango)<0)rango='7';
 function nm(x){x=Number(x);return isFinite(x)&&x>=0?x:0}
@@ -3054,12 +3054,12 @@ function pintarVis(E,fuerza){
   if(dm)b.appendChild(el('div',{class:'rs-demo',role:'note'},[el('b',{text:'DEMO · datos de prueba'}),' · Ninguna de estas cifras es real: sirven para ver cómo quedará el panel cuando haya visitas.']));
   /* KPI */
   var wl=W.length?W[W.length-1]:null,webs=wl?wl.total:D.publicadas;
-  var k1=el('section',{class:'kc','aria-labelledby':'k1t'},[el('div',{class:'kc-t'},[el('span',{class:'ico','data-ic':'globe'}),el('span',{id:'k1t',text:'Webs en la web'})]),el('p',{class:'kc-n',text:f0(webs)}),el('p',{class:'kc-s',text:wl?'al acabar el día '+fDia(wl.f,{day:'numeric',month:'long'}):'publicadas por la fábrica'})]);
+  var k1=el('section',{class:'kc','aria-labelledby':'k1t'},[el('div',{class:'kc-t'},[el('span',{class:'ico','data-ic':'globe'}),el('span',{id:'k1t',text:'Calculadoras en la web'})]),el('p',{class:'kc-n',text:f0(webs)}),el('p',{class:'kc-s',text:wl?'al acabar el día '+fDia(wl.f,{day:'numeric',month:'long'}):'publicadas por la fábrica'})]);
   var k2=el('section',{class:'kc','aria-labelledby':'k2t'},[el('div',{class:'kc-t'},[el('span',{class:'ico','data-ic':'search'}),el('span',{id:'k2t',text:'Visitas en total'})]),el('p',{class:'kc-n or',text:f0(D.visitas_total)}),el('p',{class:'kc-s',text:D.serie.length?'en '+D.serie.length+(D.serie.length===1?' día':' días'):'aún sin visitas cargadas'})]);
   b.appendChild(el('div',{class:'kpi2'},[k1,k2]));
   b.appendChild(statsProducir(D));
   /* gráfico 1: webs acumuladas */
-  var g1=el('section',{class:'gc','aria-labelledby':'g1t'}),h1=el('div',{class:'gc-h'},[el('h2',{id:'g1t',text:'Webs en la web'})]);
+  var g1=el('section',{class:'gc','aria-labelledby':'g1t'}),h1=el('div',{class:'gc-h'},[el('h2',{id:'g1t',text:'Calculadoras en la web'})]);
   if(Wf.length>1){var dl=Wf[Wf.length-1].total-Wf[0].total;
     h1.appendChild(dl>0?el('span',{class:'chipv'},['▲ +'+f0(dl)+' desde el día '+Wf[0].d]):el('span',{class:'chipv n'},['= sin cambios desde el día '+Wf[0].d]))}
   g1.appendChild(h1);g1.appendChild(el('p',{class:'leg'},[el('i'),'Al acabar cada día']));
@@ -3094,11 +3094,11 @@ function pintarVis(E,fuerza){
   b.appendChild(pie);
   /* los gráficos necesitan el ancho real: se dibujan ya con el contenido en el documento */
   if(Wf.length)grafBarras(gw1,{id:'gbW',datos:Wf,val:function(x){return x.total},
-    aria:'Gráfico de barras: webs en la web al acabar cada día, de '+fDia(Wf[0].f,{day:'numeric',month:'long'})+' a '+fDia(Wf[Wf.length-1].f,{day:'numeric',month:'long'})+'.',
+    aria:'Gráfico de barras: calculadoras en la web al acabar cada día, de '+fDia(Wf[0].f,{day:'numeric',month:'long'})+' a '+fDia(Wf[Wf.length-1].f,{day:'numeric',month:'long'})+'.',
     txt:function(x){return 'Día '+x.d+', '+fDia(x.f,{day:'numeric',month:'long'})+': '+f0(x.total)+' webs. '+(x.nuevas?'Ese día se publicaron '+f0(x.nuevas)+'.':'Ese día no se publicó ninguna.')},
     tip:function(x){return el('div',{},[el('b',{text:'Día '+x.d}),el('span',{class:'gf',text:fDia(x.f,{day:'numeric',month:'long'})}),el('p',{},[el('i'),'Webs: ',el('b',{text:f0(x.total)})]),
       el('p',{class:'gn'+(x.nuevas?'':' or'),text:x.nuevas?'Ese día se '+(x.nuevas===1?'publicó 1 web':'publicaron '+f0(x.nuevas)+' webs'):'Ese día no se publicó ninguna'})])}});
-  else gw1.appendChild(visVacio('Aún no hay datos de webs','El estado no trae la serie diaria de webs publicadas.','globe'));
+  else gw1.appendChild(visVacio('Aún no hay datos de calculadoras','El estado no trae la serie diaria de calculadoras publicadas.','globe'));
   if(Vf.length)grafBarras(gw2,{id:'gbV',datos:Vf,val:function(x){return x.v},
     aria:'Gráfico de barras: visitas por día, de '+fDia(Vf[0].f,{day:'numeric',month:'long'})+' a '+fDia(Vf[Vf.length-1].f,{day:'numeric',month:'long'})+'.',
     txt:function(x){return 'Día '+x.d+', '+fDia(x.f,{day:'numeric',month:'long'})+': '+f0(x.v)+(x.v===1?' visita':' visitas')+'.'},
@@ -3266,7 +3266,7 @@ function deHash(){var h=location.hash;return h==='#visitas'||h==='#resultados'?'
 function subCab(v){
   var E=actual||{};
   if(v==='fab')return 'Lote '+(E.lote||'—')+' · escena de la fábrica, control de calidad y registro';
-  if(v==='vis')return 'Webs en la web y visitas. Las visitas vienen del contador de la web (data/visitas.csv).';
+  if(v==='vis')return 'Calculadoras en la web y visitas. Las visitas vienen del contador de la web (data/visitas.csv).';
   if(v==='ing')return 'Estimación con tus supuestos. Todavía no son ingresos reales.';
   return 'Pregúntale a la fábrica: responde solo con los datos del estado.'}
 function irA(v,o){
@@ -3421,8 +3421,8 @@ function respLocal(E,id){
     return pre+r.slice(0,5).map(function(p){return '«'+corto(p.titulo,60)+'»: '+String(p.motivo||'sin motivo anotado').replace(/\.\s*$/,'')+'.'}).join(' ')+(r.length>5?' Y '+(r.length-5)+' más.':'')}
   if(id==='visitas'){
     var D=normDash(E),w=D.webs.length?D.webs[D.webs.length-1].total:D.publicadas;
-    if(!D.serie.length&&!D.visitas_total)return pre+'Aún no hay visitas cargadas: la serie de Google está vacía. Hay '+f0(w)+' webs en la web. Las visitas se cargan a mano en data/visitas.csv (fecha, url, visitas, origen).';
-    return pre+'Visitas en total: '+f0(D.visitas_total)+(D.serie.length?' en '+D.serie.length+(D.serie.length===1?' día':' días'):'')+'. Webs en la web: '+f0(w)+'.'}
+    if(!D.serie.length&&!D.visitas_total)return pre+'Aún no hay visitas cargadas: la serie de Google está vacía. Hay '+f0(w)+' calculadoras en la web. Las visitas se cargan a mano en data/visitas.csv (fecha, url, visitas, origen).';
+    return pre+'Visitas en total: '+f0(D.visitas_total)+(D.serie.length?' en '+D.serie.length+(D.serie.length===1?' día':' días'):'')+'. Calculadoras en la web: '+f0(w)+'.'}
   return 'En local solo respondo a las preguntas sugeridas; abre el panel publicado para preguntarme lo que quieras.'}
 /* ---- Asistente: sin IA externa. Entiende la pregunta con reglas y responde SOLO con lo que trae el estado ---- */
 function f2(n){return Number(n).toLocaleString('es-ES',{maximumFractionDigits:2})}
@@ -3529,8 +3529,8 @@ function respVisitas(E){
   var pre=E.demo?'[demo] ':'',D=normDash(E);
   if(!D.hay)return pre+'El estado no trae el dashboard de visitas.';
   var w=D.webs.length?D.webs[D.webs.length-1].total:D.publicadas,L=[];
-  if(!D.serie.length&&!D.visitas_total){L.push('Aún no hay visitas cargadas: la serie de Google está vacía. Hay '+f0(w)+' webs en la web. Las visitas se cargan a mano en data/visitas.csv (fecha, url, visitas, origen).');return {txt:pre+L.join('\n')}}
-  L.push('Visitas en total: '+f0(D.visitas_total)+(D.serie.length?' en '+pl(D.serie.length,'día','días')+' con datos':'')+(D.visitas_30d?'; últimos 30 días: '+f0(D.visitas_30d):'')+'. Webs en la web: '+f0(w)+'.');
+  if(!D.serie.length&&!D.visitas_total){L.push('Aún no hay visitas cargadas: la serie de Google está vacía. Hay '+f0(w)+' calculadoras en la web. Las visitas se cargan a mano en data/visitas.csv (fecha, url, visitas, origen).');return {txt:pre+L.join('\n')}}
+  L.push('Visitas en total: '+f0(D.visitas_total)+(D.serie.length?' en '+pl(D.serie.length,'día','días')+' con datos':'')+(D.visitas_30d?'; últimos 30 días: '+f0(D.visitas_30d):'')+'. Calculadoras en la web: '+f0(w)+'.');
   if(D.serie.length){var u=D.serie[D.serie.length-1];L.push('Último día con datos: '+fFecha(u.f)+' con '+pl(u.v,'visita','visitas')+'.')}
   var o={txt:pre+L.join('\n')};
   var cats=['vivienda','pensiones','impuestos','calculadoras'].filter(function(c){return D.cat[c].creadas||D.cat[c].publicadas||D.cat[c].visitas});
@@ -3585,7 +3585,7 @@ function respuesta(E,id,q){
 
 function resumenIA(E){
   var c=cuentaSem(E),D=normDash(E),l=['PARTE: '+parteNovedades(E),'RECUENTO: verdes '+c.verde+', ámbar '+c.ambar+', rojas '+c.rojo+', páginas que requieren verificación oficial '+nEspera(E)+'.',
-  'WEBS Y VISITAS: webs en la web '+(D.webs.length?D.webs[D.webs.length-1].total:D.publicadas)+'; visitas de Google en total '+D.visitas_total+' ('+(D.serie.length?D.serie.length+' días con datos':'sin serie de visitas cargada')+').'+(sinTope(E)?' No hay tope diario ni escalones de publicación.':'')],
+  'WEBS Y VISITAS: calculadoras en la web '+(D.webs.length?D.webs[D.webs.length-1].total:D.publicadas)+'; visitas de Google en total '+D.visitas_total+' ('+(D.serie.length?D.serie.length+' días con datos':'sin serie de visitas cargada')+').'+(sinTope(E)?' No hay tope diario ni escalones de publicación.':'')],
   pr=E.piezas.filter(function(p){return p.semaforo==='ambar'||p.semaforo==='rojo'}).slice(0,40),rd=rendDe(E),od=ordenesDe(E);
   if(rd)l.push('RENDIMIENTO POR TIPO: '+rd.resumen+' Tipos con páginas publicadas: '+rd.tipos.filter(function(x){return x.publicadas>0}).slice(0,8).map(function(x){return x.nombre+' ('+x.publicadas+' publicadas, '+x.visitas_por_pagina+' visitas/pág.'+(x.ganador?', GANADOR ×'+x.factor:'')+')'}).join('; ')+'.');
   if(od)l.push('ÓRDENES DEL TITULAR: '+(od.length?od.map(function(o){return '['+o.estado+'] '+o.texto+(o.respuesta?' → '+o.respuesta:'')}).join(' | '):'ninguna')+'.');
