@@ -20,10 +20,9 @@ Con 13.300 €, ocupa el puesto 35 de 84. La diferencia es del 4,1 % con la prov
 
 Valdeganga (13.354 €) queda justo arriba y Povedilla (13.135 €) justo abajo. Masegoso (18.902 €) y Socovos (11.119 €) marcan los extremos.
 
-### Cifras de apoyo
-
+### Resumen de apoyo
 - Renta bruta: 15.094 € por persona y 30.968 € por hogar.
-- Mediana por unidad de consumo: 17.150 €, un 5,9 % por debajo de la media (18.231 €).
-- Albacete: puesto 37 de 52 provincias en ambos indicadores.
+- La mediana por unidad de consumo (17.150 €) y la media (18.231 €) difieren en un 5,9 %.
+- Albacete ocupa el puesto 37 de 52 en ambas clasificaciones provinciales.
 
-Se trata de medias municipales de renta tributaria, no del ingreso de un hogar concreto.
+Promedios del municipio basados en registros tributarios.

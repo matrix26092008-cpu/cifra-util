@@ -22,8 +22,7 @@ Los 15.492 € superan a la provincia (13.873 €) en un 11,7 % y a la comunidad
 
 La capital (15.503 €) está inmediatamente por encima y Pozo-Lorente (15.173 €) por debajo. Masegoso encabeza con 18.902 € y Socovos cierra con 11.119 €.
 
-### Cifras de apoyo
+### Brutos y mediana de Corral-Rubio
+Corral-Rubio alcanza 17.940 € brutos por persona y 40.537 € por hogar. La mediana por unidad de consumo (19.950 €) cae un 10,1 % respecto a la media (22.202 €). Albacete es la 37 de 52 provincias por persona y por hogar.
 
-La renta bruta es de 17.940 € por persona y 40.537 € por hogar. La mediana por unidad de consumo (19.950 €) está un 10,1 % por debajo de la media (22.202 €). Albacete es la provincia 37 de 52 en las dos medidas.
-
-El INE publica medias municipales; no sirven para conocer la renta de un hogar en particular.
+Cifras del municipio en conjunto, no de un hogar particular.

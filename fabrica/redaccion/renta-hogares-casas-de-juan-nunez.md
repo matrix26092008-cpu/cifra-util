@@ -22,8 +22,7 @@ La renta del hogar medio es un 20,0 % inferior a la provincial (34.479 €), un 
 
 Riópar (27.592 €) y Tarazona de la Mancha (27.575 €) completan el entorno del municipio. Albacete (39.614 €) y Bogarra (22.452 €) son el máximo y el mínimo.
 
-### Notas finales
+### Datos brutos de Casas de Juan Núñez
+Los ingresos brutos son de 14.001 € por persona y 32.573 € por hogar. Por unidad de consumo, la mediana (15.750 €) se sitúa un 8,4 % por debajo de la media (17.192 €). Albacete es la provincia 37 de 52 en las dos listas.
 
-La renta bruta es de 14.001 € por persona y 32.573 € por hogar. La mediana por unidad de consumo (15.750 €) está un 8,4 % por debajo de la media (17.192 €). Albacete es la provincia 37 de 52 en las dos medidas.
-
-Son promedios municipales de renta tributaria, no un dato sobre un hogar determinado.
+Cifras municipales, extraídas de registros tributarios.

@@ -23,3 +23,7 @@ The region is 6th of 9. Northeastern Connecticut Planning Region sits just above
 ### How to read it
 
 The number is a survey estimate for the middle household, not anyone's wage.
+
+### Why the margin deserves a look
+
+A margin of $2,457 each way is wide relative to the distances to the regions just above and below, so the ordering of these three regions is tentative. The state margin of $732 and the national $166 are tighter, which makes the comparisons with Connecticut and the U.S. firmer than the regional ranking.

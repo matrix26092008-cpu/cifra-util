@@ -22,8 +22,7 @@ Los 33.974 € quedan un 8,0 % por debajo de la media murciana y un 16,3 % por d
 
 Cieza (34.052 €) y Archena (33.685 €) están en torno al municipio. Molina de Segura tiene el máximo (41.727 €) y Albudeite el mínimo (28.291 €).
 
-### Datos que lo completan
+### Más allá de la renta neta
+Antes de impuestos, Caravaca de la Cruz suma 14.840 € por persona y 40.034 € por hogar. La mediana por unidad de consumo (17.150 €) queda un 9,8 % por debajo de la media (19.008 €). Murcia es la provincia 45 de 52 por persona y la 28 por hogar.
 
-La renta bruta es de 14.840 € por persona y 40.034 € por hogar. La mediana por unidad de consumo (17.150 €) queda un 9,8 % por debajo de la media (19.008 €). Murcia es la provincia 45 de 52 por persona y la 28 por hogar.
-
-Son medias municipales de renta tributaria; no dicen cuánto ingresa un hogar concreto.
+Son datos tributarios agregados; no representan un hogar concreto.

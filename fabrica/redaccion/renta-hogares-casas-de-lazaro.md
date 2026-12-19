@@ -20,8 +20,7 @@ La clasificación cambia con los hogares. Los 29.817 € quedan un 13,5 % por de
 
 Robledo (29.855 €) está inmediatamente por encima y Cenizate (29.561 €) por debajo. Albacete (39.614 €) y Bogarra (22.452 €) son los extremos por hogar.
 
-### Algunas cifras más
+### Brutos y valor central
+Casas de Lázaro tiene 20.146 € brutos por persona y 34.841 € por hogar. La media por unidad de consumo (21.755 €) y la mediana (19.250 €) se separan un 11,5 %. Albacete figura 37 de 52 provincias en los dos listados.
 
-La renta bruta es de 20.146 € por persona y 34.841 € por hogar. La mediana por unidad de consumo (19.250 €) queda un 11,5 % por debajo de la media (21.755 €). Albacete ocupa el puesto 37 de 52 provincias en ambas medidas.
-
-Son medias municipales de renta tributaria y no el ingreso de un hogar en concreto.
+Importes promedio del municipio, no el de un hogar cualquiera.

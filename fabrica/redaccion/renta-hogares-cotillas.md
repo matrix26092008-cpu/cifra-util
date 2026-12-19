@@ -22,8 +22,7 @@ Por persona la situación es menos desfavorable: un 6,7 % por debajo de la provi
 
 El Bonillo (12.952 €) y La Gineta (12.822 €) lo rodean. Masegoso (18.902 €) y Socovos (11.119 €) son los extremos.
 
-### Detalle de la ficha
+### Renta bruta, mediana y provincia
+La renta bruta de Cotillas es de 14.636 € por persona y 26.832 € por hogar. Por unidad de consumo, la mediana (14.350 €) queda un 15,3 % por debajo de la media (16.942 €). Albacete ocupa el 37 de 52 en ambas clasificaciones provinciales.
 
-La renta bruta es de 14.636 € por persona y 26.832 € por hogar. La mediana por unidad de consumo (14.350 €) queda un 15,3 % por debajo de la media (16.942 €). Albacete ocupa el puesto 37 de 52 provincias en ambos indicadores.
-
-Esta ficha usa promedios del municipio, no datos de un hogar concreto.
+Datos tributarios agregados del municipio.

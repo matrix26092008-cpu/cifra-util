@@ -22,7 +22,7 @@ La provincia oscila entre los 22.452 € de Bogarra y los 39.614 € de Albacete
 
 ### Complementos de la ficha
 - Antes de impuestos: 12.824 € por persona y 32.096 € por hogar.
-- Por unidad de consumo, la mediana (15.050 €) supera en un 9,2 % hacia abajo a la media (16.581 €).
+- Por unidad de consumo, la mediana (15.050 €) queda un 9,2 % por debajo de la media (16.581 €).
 - Albacete es la provincia 37 de 52 por persona y por hogar.
 
 Los importes son promedios de todo el municipio, basados en registros tributarios.

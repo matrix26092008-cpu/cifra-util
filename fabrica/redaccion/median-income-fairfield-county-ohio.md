@@ -23,3 +23,7 @@ Medina County is one rung higher at $94,968. Greene County is one rung lower at 
 ### Caution
 
 Every figure here is a sample-based estimate of a household median, not what any one person earns.
+
+### Why the margin matters here
+
+With an interval of $88,574 to $93,358, Fairfield County could plausibly sit somewhat closer to or farther from its neighbors than the headline suggests. The county ahead of it and the county behind it are separated from it by amounts comparable to that interval, so the sixth place is a best estimate and not a guarantee. The state's own margin is only $321, and the national one is $166, which makes the benchmarks much firmer than the county figure.

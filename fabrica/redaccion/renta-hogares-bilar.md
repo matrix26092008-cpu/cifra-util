@@ -22,8 +22,7 @@ Con 14.293 €, la distancia con la provincia (18.742 €) es del 23,7 %; con el
 
 Samaniego (14.407 €) y Kripan (14.182 €) están a los lados de Bilar. Zuia (23.404 €) y Navaridas (12.467 €) cierran el abanico provincial.
 
-### Anexo de cifras
+### Qué dice la renta bruta
+La renta bruta de Bilar asciende a 16.380 € por persona y 37.761 € por hogar. Por unidad de consumo, la mediana (17.150 €) retrocede un 14,6 % respecto a la media (20.093 €). Álava ocupa el 4 de 52 en el ranking de provincias por persona y el 9 por hogar.
 
-La renta bruta es de 16.380 € por persona y 37.761 € por hogar. La mediana por unidad de consumo (17.150 €) está un 14,6 % por debajo de la media (20.093 €). Álava ocupa el puesto 4 de 52 provincias por persona y el 9 por hogar.
-
-Son medias del municipio de renta tributaria y no la renta de un hogar en concreto.
+Los importes resumen al municipio y no a un hogar identificable.

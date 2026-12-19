@@ -20,8 +20,7 @@ La renta por persona es de 20.496 €, puesto 8 de 51 en la provincia y 307 de 8
 
 Lagrán (20.565 €) queda justo arriba y Peñacerrada-Urizaharra (20.420 €) justo abajo. Zuia (23.404 €) y Navaridas (12.467 €) son los extremos provinciales.
 
-### Cifras de apoyo
+### Lo que añade la renta bruta
+En Burgelu, la renta bruta llega a 25.021 € por persona y 69.724 € por hogar. La mediana por unidad de consumo (28.350 €) está un 8,1 % por debajo de la media (30.834 €). Entre las 52 provincias, Álava es la 4 por persona y la 9 por hogar.
 
-La renta bruta es de 25.021 € por persona y 69.724 € por hogar. La mediana por unidad de consumo (28.350 €) está un 8,1 % por debajo de la media (30.834 €). Álava es la provincia 4 de 52 por persona y la 9 por hogar.
-
-Son medias municipales de renta tributaria: no revelan el ingreso de un hogar concreto.
+Registros tributarios agregados; no sirven para un hogar suelto.

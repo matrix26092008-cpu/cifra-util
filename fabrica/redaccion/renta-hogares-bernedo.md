@@ -20,10 +20,9 @@ El hogar medio se queda un 11,1 % por debajo de Álava (44.008 €), un 17,2 % p
 
 Asparrena (39.622 €) está inmediatamente por encima e Iekora (38.091 €) por debajo. El máximo provincial es de Arratzua-Ubarrundia (60.289 €) y el mínimo de Navaridas (28.291 €).
 
-### Más cifras
-
+### Otras cifras de Bernedo
 - Renta bruta: 24.130 € por persona y 46.348 € por hogar.
-- Mediana por unidad de consumo: 24.850 €, un 8,2 % por debajo de la media (27.058 €).
-- Álava: puesto 4 de 52 provincias por persona y 9 por hogar.
+- Por unidad de consumo, 27.058 € de media y 24.850 € de mediana: un 8,2 % de diferencia.
+- Álava, 4 de 52 provincias por persona y 9 por hogar.
 
-Son medias municipales de renta tributaria; no describen a una persona o un hogar concretos.
+Estadística tributaria del INE, referida al conjunto del municipio.

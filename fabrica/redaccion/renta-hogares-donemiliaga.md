@@ -20,8 +20,7 @@ La ventaja es del 8,5 % sobre la provincia (44.008 €), del 1,1 % sobre el Paí
 
 Aiara (48.294 €) se sitúa inmediatamente por encima e Iruña de Oca (47.456 €) por debajo. Arratzua-Ubarrundia (60.289 €) y Navaridas (28.291 €) son los extremos por hogar.
 
-### Otras medidas
+### La renta bruta de Donemiliaga
+Antes de impuestos, Donemiliaga registra 24.278 € por persona y 56.784 € por hogar. La mediana por unidad de consumo (26.950 €) queda un 8,1 % por debajo de la media (29.316 €). Araba/Álava es la 4 de 52 provincias por persona y la 9 por hogar.
 
-La renta bruta es de 24.278 € por persona y 56.784 € por hogar. La mediana por unidad de consumo (26.950 €) está un 8,1 % por debajo de la media (29.316 €). Álava es la provincia 4 de 52 por persona y la 9 por hogar.
-
-Los datos describen al municipio en conjunto y proceden de registros tributarios.
+Cifras agregadas del municipio con origen tributario.

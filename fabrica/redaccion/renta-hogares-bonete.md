@@ -22,8 +22,7 @@ Los 13.613 € por persona se quedan un 1,9 % por debajo de la provincia (13.873
 
 Villavaliente (13.715 €) queda justo encima y Molinicos (13.613 €) justo debajo; Masegoso (18.902 €) y Socovos (11.119 €) marcan los extremos.
 
-### Detalles de la ficha
+### Detalle antes de impuestos
+Bonete suma 15.871 € brutos por persona y 37.484 € por hogar. La mediana por unidad de consumo (17.850 €) queda un 8,1 % por debajo de la media (19.430 €). Albacete figura en la posición 37 de 52 provincias por persona y por hogar.
 
-La renta bruta es de 15.871 € por persona y 37.484 € por hogar. La mediana por unidad de consumo (17.850 €) queda un 8,1 % por debajo de la media (19.430 €). Albacete figura en el puesto 37 de 52 provincias en las dos medidas.
-
-Son promedios del municipio basados en datos tributarios, no el ingreso de un hogar determinado.
+Cifras promedio del municipio, no ingresos de un hogar determinado.

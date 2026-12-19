@@ -22,8 +22,7 @@ Por persona hay un 3,6 % menos que en Álava y un 9,6 % menos que en el País Va
 
 Lantarón (18.121 €) y Urkabustaiz (17.831 €) están a ambos lados de la tabla. Zuia (23.404 €) lidera la provincia y Navaridas (12.467 €) la cierra.
 
-### Datos complementarios
+### Renta bruta, mediana y provincia
+Berantevilla declara 21.543 € brutos por persona y 52.781 € por hogar. Entre la media por unidad de consumo (26.003 €) y la mediana (24.150 €) hay un 7,1 % de diferencia. De las 52 provincias, Álava es la 4 por persona y la 9 por hogar.
 
-La renta bruta es de 21.543 € por persona y 52.781 € por hogar. La mediana por unidad de consumo (24.150 €) está un 7,1 % por debajo de la media (26.003 €). Entre las 52 provincias, Álava es la 4 por persona y la 9 por hogar.
-
-Son medias de renta tributaria del municipio; no representan el ingreso de un hogar concreto.
+Son promedios del municipio, con origen en registros tributarios.

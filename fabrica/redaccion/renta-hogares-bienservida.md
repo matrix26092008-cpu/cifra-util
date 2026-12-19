@@ -20,8 +20,7 @@ Aquí la brecha se amplía: un 21,1 % bajo la provincia (34.479 €), un 21,8 % 
 
 Salobre (27.263 €) y Pozohondo (27.169 €) son los vecinos de la tabla. Bogarra (22.452 €) cierra la provincia y Albacete (39.614 €) la encabeza.
 
-### Más detalles
+### La otra cara de la renta
+Antes de impuestos, Bienservida alcanza 15.531 € por persona y 31.293 € por hogar. La mediana por unidad de consumo, 16.800 €, queda un 8,9 % bajo la media de 18.441 €. En la tabla de provincias, Albacete es la 37 de 52 por persona y por hogar.
 
-La renta bruta es de 15.531 € por persona y 31.293 € por hogar. La mediana por unidad de consumo (16.800 €) queda un 8,9 % por debajo de la media (18.441 €). Albacete es la provincia 37 de 52 en las dos medidas.
-
-Son promedios municipales de renta tributaria y no el ingreso de un hogar particular.
+Se trata de medias calculadas por el INE sobre registros tributarios, no de un hogar particular.

@@ -22,10 +22,9 @@ Por persona, la renta es de 12.261 €: un 11,6 % menos que la provincia (13.873
 
 Casas-Ibáñez (12.280 €) está justo por encima y Yeste (12.260 €) justo por debajo. Masegoso lidera con 18.902 € y Socovos cierra con 11.119 €.
 
-### Otros datos
-
+### Para completar el cuadro
 - Renta bruta: 13.635 € por persona y 24.969 € por hogar.
-- Mediana por unidad de consumo: 14.350 €, un 11,2 % por debajo de la media (16.159 €).
-- Albacete es la provincia 37 de 52 en ambas medidas.
+- Por unidad de consumo, 14.350 € de mediana frente a 16.159 € de media: un 11,2 % menos.
+- Provincia de Albacete: 37 de 52 por persona y por hogar.
 
-Son medias municipales de renta tributaria, no el ingreso de ningún hogar concreto.
+Los datos proceden de registros tributarios y describen al municipio en su totalidad.

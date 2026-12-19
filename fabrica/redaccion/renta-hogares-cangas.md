@@ -22,8 +22,7 @@ Los 36.952 € por hogar quedan un 1,3 % por debajo de la media provincial, un 0
 
 Tui (37.031 €) y Mondariz-Balneario (36.880 €) rodean al municipio en la tabla. Nigrán marca el techo provincial (46.949 €) y A Lama el suelo (25.333 €).
 
-### Otros datos del Atlas
+### Brutos y provincia
+Cangas registra 18.029 € brutos por persona y 44.543 € por hogar. Por unidad de consumo, la media es de 21.946 € y la mediana de 19.950 €, un 9,1 % menos. Pontevedra ocupa el puesto 29 de 52 provincias por persona y el 26 por hogar.
 
-La renta bruta es de 18.029 € por persona y 44.543 € por hogar. La mediana por unidad de consumo (19.950 €) está un 9,1 % por debajo de la media (21.946 €). Pontevedra es la provincia 29 de 52 por persona y la 26 por hogar.
-
-Son medias municipales de renta tributaria y no indican lo que ingresa un hogar concreto.
+El INE los calcula con datos tributarios del municipio en su conjunto.

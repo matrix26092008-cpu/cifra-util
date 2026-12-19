@@ -23,3 +23,7 @@ Franklin County is 19th of 67 in Pennsylvania. Lebanon County is directly above 
 ### Reading note
 
 This is a survey-based household median, not a salary figure.
+
+### Practical takeaway for comparing places
+
+If you are weighing Franklin County against another Pennsylvania county, a difference of a few hundred dollars in the median should not drive the decision. Pennsylvania ranks 24th of 51 among states and D.C., and Franklin County lands almost on the state line, so what matters more is how far a candidate county is from $77,971 on either side, and whether that distance is bigger than the two margins of error combined.

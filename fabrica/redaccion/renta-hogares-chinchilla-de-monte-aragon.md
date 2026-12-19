@@ -20,8 +20,7 @@ La renta de 32.941 € sitúa a Chinchilla en el puesto 13 de 84, por delante de
 
 Villapalacios (32.990 €) y Madrigueras (32.835 €) son los municipios contiguos en la tabla. El máximo es de Albacete (39.614 €) y el mínimo de Bogarra (22.452 €).
 
-### Más cifras del Atlas
+### Datos del Atlas antes de impuestos
+En Chinchilla de Monte-Aragón la renta bruta es de 16.565 € por persona y 39.359 € por hogar. La mediana por unidad de consumo (18.550 €) queda un 8,5 % por debajo de la media (20.277 €). Albacete figura en el lugar 37 de 52 provincias en las dos medidas.
 
-La renta bruta es de 16.565 € por persona y 39.359 € por hogar. La mediana por unidad de consumo (18.550 €) queda un 8,5 % por debajo de la media (20.277 €). Albacete figura en el puesto 37 de 52 provincias por persona y por hogar.
-
-Hablamos de promedios del municipio extraídos de registros tributarios.
+Promedios municipales, de base tributaria.

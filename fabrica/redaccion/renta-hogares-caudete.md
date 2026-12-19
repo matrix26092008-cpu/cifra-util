@@ -22,8 +22,7 @@ Los 11.963 € por persona quedan un 13,8 % por debajo de la provincia (13.873 �
 
 Montealegre del Castillo (11.974 €) y Casas de Juan Núñez (11.856 €) rodean al municipio. Masegoso lidera con 18.902 € y Socovos cierra con 11.119 €.
 
-### Otros números
+### Complementos de Caudete
+Caudete declara 14.063 € brutos por persona y 35.606 € por hogar. La mediana por unidad de consumo (16.450 €) queda un 7,2 % bajo la media (17.720 €). Entre las 52 provincias, Albacete es la 37 en las dos medidas.
 
-La renta bruta es de 14.063 € por persona y 35.606 € por hogar. La mediana por unidad de consumo (16.450 €) queda un 7,2 % bajo la media (17.720 €). La provincia ocupa el puesto 37 de 52 en ambas medidas.
-
-Estas cifras describen al municipio en conjunto, no a un hogar cualquiera.
+Son promedios de todo el municipio, sin detalle de hogares.

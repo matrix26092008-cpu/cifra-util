@@ -23,6 +23,6 @@ Por habitante, 13.481 €: un 2,8 % por debajo de Albacete (13.873 €), un 1,7 
 En la provincia, Bienservida (13.499 €) queda por encima y Almansa (13.372 €) por debajo. Masegoso lidera con 18.902 € y Socovos cierra con 11.119 €.
 
 ### Renta bruta y valor central
-Alcaraz presenta 15.784 € brutos por persona y 35.092 € por hogar. Con la unidad de consumo como patrón, el valor central (16.450 €) se queda un 13,9 % corto frente a la media de 19.109 €. En la lista de provincias, Albacete sale en el 37 lugar de 52 por persona y por hogar.
+Alcaraz presenta 15.784 € brutos por persona y 35.092 € por hogar. Con la unidad de consumo como patrón, el valor central (16.450 €) se queda un 13,9 % corto frente a la media de 19.109 €. En la lista de provincias, Albacete sale en el puesto 37 de 52 por persona y por hogar.
 
 Nada de esto equivale a lo que cobra una familia concreta: son promedios municipales.

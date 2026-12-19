@@ -26,3 +26,7 @@ Texas has 254 counties with an estimate, and Galveston County is 27th. Bastrop C
 ### Interpretation
 
 A median household income describes the household in the exact middle of the sample. It is not an asking price or a paycheck, and it carries sampling error.
+
+### Putting the rank in context
+
+Texas ranks 22nd of 51 among states and D.C., and Galveston County lands well within the upper tier of its own 254 counties. Even so, the neighbors in the ranking are so close, at $86,226 and $85,231, that a few hundred dollars of sampling noise could swap places among them.

@@ -22,10 +22,9 @@ La renta por persona está un 11,5 % bajo la provincia (13.873 €), un 10,5 % b
 
 Pozohondo (12.291 €) y Bogarra (12.261 €) están pegados a ambos lados. Masegoso (18.902 €) y Socovos (11.119 €) son los extremos.
 
-### Complementos
-
+### Otras cifras de Casas-Ibáñez
 - Renta bruta: 14.339 € por persona y 35.666 € por hogar.
-- Mediana por unidad de consumo: 16.450 €, un 8,4 % por debajo de la media (17.954 €).
-- Albacete es la provincia 37 de 52 en las dos medidas.
+- Mediana por unidad de consumo: 16.450 €; media: 17.954 €; diferencia: un 8,4 %.
+- Albacete, 37 de 52 provincias en ambas medidas.
 
-Cualquier lectura debe recordar que son promedios del municipio extraídos de registros tributarios.
+Valores promedio de origen tributario, referidos al municipio.

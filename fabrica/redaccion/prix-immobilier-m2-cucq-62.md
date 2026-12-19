@@ -18,6 +18,6 @@ La médiane départementale des maisons est de 1 654 €/m², pour 11 463 ve
 
 L'appartement atteint 4 661 €/m² (69 ventes), 103,1 % au-dessus de la médiane de 2 295 €/m². Wimereux (5 000 €/m²) est au-dessus de Cucq, Merlimont (4 031 €/m²) en dessous. Le Touquet-Paris-Plage monte à 8 762 €/m², Bruay-la-Buissière descend à 1 187 €/m². Rang français : 264e sur 1 776.
 
-### Un cas à part dans le département
+### Un classement à lire type de bien par type de bien
 
-Ici, la maison coûte 10,6 % de moins que l'appartement. Le marché de l'appartement y est le plus cher des deux, bien que la maison ait un meilleur rang départemental.
+Ici, la maison coûte 10,6 % de moins que l'appartement. Le marché de l'appartement y est le plus cher des deux, bien que la maison ait un meilleur rang départemental : les deux classements ne regroupent pas les mêmes communes, et il ne faut pas les superposer.

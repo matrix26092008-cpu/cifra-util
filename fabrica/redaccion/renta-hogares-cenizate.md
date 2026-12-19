@@ -20,8 +20,7 @@ Con 29.561 € por hogar, la diferencia es del 14,3 % con la provincia (34.479 �
 
 Casas de Lázaro (29.817 €) está justo por encima y Montealegre del Castillo (29.460 €) justo por debajo. Albacete (39.614 €) y Bogarra (22.452 €) son el techo y el suelo.
 
-### Notas
+### Cifras brutas y mediana
+Antes de impuestos, Cenizate suma 12.879 € por persona y 33.679 € por hogar. La mediana por unidad de consumo (15.050 €) cede un 11,6 % frente a la media (17.029 €). Albacete es la provincia 37 de 52 tanto por persona como por hogar.
 
-La renta bruta es de 12.879 € por persona y 33.679 € por hogar. La mediana por unidad de consumo (15.050 €) está un 11,6 % por debajo de la media (17.029 €). Albacete es la provincia 37 de 52 por persona y por hogar.
-
-Datos tributarios agregados por municipio: no es la renta de un hogar en particular.
+Los datos agregan al municipio con registros tributarios.

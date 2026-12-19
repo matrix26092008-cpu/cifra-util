@@ -22,8 +22,7 @@ El hogar medio llega a 28.240 €, un 18,1 % menos que la provincia (34.479 €)
 
 Vianos (28.336 €) lo precede en la lista y Alpera (28.226 €) lo sigue. Bogarra (22.452 €) y Albacete (39.614 €) delimitan la provincia.
 
-### Renta bruta y provincia
+### Renta bruta y provincia de Casas de Ves
+Antes de deducciones, Casas de Ves llega a 16.222 € por persona y 32.632 € por hogar. En ambas medidas, Albacete es la provincia 37 de 52.
 
-La renta bruta es de 16.222 € por persona y 32.632 € por hogar. Albacete ocupa el puesto 37 de 52 provincias por persona y por hogar.
-
-Los números son medias municipales de origen tributario, sin información sobre un hogar determinado.
+Detrás hay registros tributarios; los importes describen al municipio completo.
