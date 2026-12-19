@@ -291,7 +291,7 @@ sys.path.insert(0, str(FAB / "estaciones"))
 import idiomas  # noqa: E402
 
 LOCALES = ("en-us", "de", "fr", "it")
-MONEDA = {"en-us": "$", "de": "€", "fr": "€", "it": "€"}
+MONEDA = {"en-us": "$", "de": "€", "fr": "€", "it": "€", "en-gb": "£"}
 
 
 def pagina_de(tema):
@@ -321,7 +321,7 @@ class PaisesEIdiomas(unittest.TestCase):
             alt = idiomas.alternos_de(t, TEMAS, base)
             # solo las versiones que existen (p. ej. agua_diaria no tiene en-us: no hay fuente oficial de EE. UU. abierta)
             hay = {x.get("idioma", "es") for x in TEMAS.values() if x.get("grupo") == t["grupo"]}
-            esperado = [h for h, loc in (("es-ES", "es"), ("en-US", "en-us"), ("de-DE", "de"), ("fr-FR", "fr"), ("it-IT", "it"))
+            esperado = [h for h, loc in (("es-ES", "es"), ("en-US", "en-us"), ("de-DE", "de"), ("fr-FR", "fr"), ("it-IT", "it"), ("en-GB", "en-gb"))
                         if loc in hay] + ["x-default"]
             self.assertEqual([h for h, _ in alt], esperado, t["id"])
             self.assertEqual(dict(alt)["x-default"], dict(alt)["es-ES"])
@@ -331,7 +331,7 @@ class PaisesEIdiomas(unittest.TestCase):
             self.assertIn(idiomas.url_publica(base, t["idioma"], t["slug"]), dict(alt).values())
 
     def test_urls_por_pais(self):
-        pref = {"en-us": "/en-us/calculators/", "de": "/de/rechner/", "fr": "/fr/calculateurs/", "it": "/it/calcolatori/"}
+        pref = {"en-us": "/en-us/calculators/", "de": "/de/rechner/", "fr": "/fr/calculateurs/", "it": "/it/calcolatori/", "en-gb": "/en-gb/calculators/"}
         for t in self.TEMAS_LOC:
             self.assertEqual(idiomas.url_publica("https://x", t["idioma"], t["slug"]), f"https://x{pref[t['idioma']]}{t['slug']}/")
             self.assertEqual(idiomas.ruta_publicacion("calculadoras", t["slug"], t["idioma"]),

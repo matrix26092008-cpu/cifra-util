@@ -2702,7 +2702,7 @@ function arrancar(){if(modoDemo&&!pausado&&!oculto){programar();inspArranca()}}
 /* ---------------- Ficha lateral ---------------- */
 var panel=$('#ficha'),previo=null;
 function fila(dl,k,v){var dt=document.createElement('dt');dt.textContent=k;var dd=document.createElement('dd');dd.textContent=v;dl.appendChild(dt);dl.appendChild(dd)}
-var PAISES={ES:'España','US':'EE. UU.',DE:'Alemania',FR:'Francia',IT:'Italia'},PREF={'en-us':'en-us/calculators','de':'de/rechner','fr':'fr/calculateurs','it':'it/calcolatori'};
+var PAISES={ES:'España','US':'EE. UU.',DE:'Alemania',FR:'Francia',IT:'Italia',GB:'Reino Unido'},PREF={'en-us':'en-us/calculators','en-gb':'en-gb/calculators','de':'de/rechner','fr':'fr/calculateurs','it':'it/calcolatori'};
 function rutaPub(p){return p.idioma&&PREF[p.idioma]?PREF[p.idioma]+'/'+p.slug:p.categoria+'/'+p.slug}
 function chipPais(p){return p.idioma&&p.idioma!=='es'?(PAISES[p.pais]||p.pais)+' · '+p.idioma:''}
 var WEB='https://cifra-util.matrix26092008.workers.dev',DEMOURL=WEB+'/vivienda/precio-vivienda-municipio-adeje/',DEMOLOCAL='demo/ejemplo_cliente.html';
@@ -2994,8 +2994,8 @@ function grafBarras(cont,cfg){
 function visVacio(t,s,ic){return el('div',{class:'g-vacio'},[el('span',{class:'vi','data-ic':ic||'chart'}),el('b',{text:t}),el('p',{},Array.isArray(s)?s:[s])])}
 
 /* ESTADÍSTICAS → QUÉ PRODUCIR: visitas por país y por tipo de web, y a qué idiomas/países se va a producir más (plan_produccion.json) */
-var IDN={es:'Español','en-us':'Inglés (EE. UU.)',de:'Alemán',fr:'Francés',it:'Italiano',otros:'Otro idioma'};
-var BASE5=['es','fr','en-us','de','it'];
+var IDN={es:'Español','en-us':'Inglés (EE. UU.)',de:'Alemán',fr:'Francés',it:'Italiano','en-gb':'Inglés (Reino Unido)',otros:'Otro idioma'};
+var BASE5=['es','fr','en-us','de','it','en-gb'];
 function colPais(idioma,code){return code==='XX'?PAL_PAIS.xx:(PAL_PAIS[idioma]||PAL_PAIS.x1)}
 function bandera(c){return /^[A-Z]{2}$/.test(c)&&c!=='XX'?String.fromCodePoint(127397+c.charCodeAt(0),127397+c.charCodeAt(1)):'🌐'}
 function nomTipo(n){return String(n).replace(/_/g,' ').replace(/^./,function(c){return c.toUpperCase()})}
@@ -3721,9 +3721,9 @@ function actTm(fn,ms,gen){setTimeout(function w(){if(gen!==actGen)return;if(paus
 function actQuita(){Object.keys(nodos).forEach(function(id){if(id.charAt(0)==='~'){nodos[id].remove();delete nodos[id]}});actPal=[]}
 function actParar(){actGen++;actKey='';actQuita();clearInterval(actTic);actTic=null;if(typeof incParar==='function')incParar()}
 function actCats(a){var por=a.producidas_24h_por_categoria||{},l=[];Object.keys(por).forEach(function(k){for(var i=0;i<Math.min(aN(por[k]),6);i++)l.push(k)});return l.length?l:['calculadoras']}
-var PAL_PAIS={es:'#e0302f',fr:'#2f6fe0','en-us':'#8a4fd6',de:'#e6b800',it:'#1fa85a',x1:'#ee7a1c',x2:'#17b3b3',xx:'#8a94a3'};
+var PAL_PAIS={es:'#e0302f',fr:'#2f6fe0','en-us':'#8a4fd6',de:'#e6b800',it:'#1fa85a','en-gb':'#d6336c',x1:'#ee7a1c',x2:'#17b3b3',xx:'#8a94a3'};
 (function(){var c='';Object.keys(PAL_PAIS).forEach(function(k){c+='g.pz[data-i="'+k+'"],.dst [data-i="'+k+'"],.pal-sw[data-i="'+k+'"]{--c:'+PAL_PAIS[k]+'}'});var st=document.createElement('style');st.id='palPais';st.textContent=c;document.head.appendChild(st)})();
-var PAIS={es:['España','🇪🇸'],fr:['Francia','🇫🇷'],'en-us':['EE. UU.','🇺🇸'],de:['Alemania','🇩🇪'],it:['Italia','🇮🇹']},PAIS_X={},PAIS_XN=0;
+var PAIS={es:['España','🇪🇸'],fr:['Francia','🇫🇷'],'en-us':['EE. UU.','🇺🇸'],de:['Alemania','🇩🇪'],it:['Italia','🇮🇹'],'en-gb':['Reino Unido','🇬🇧']},PAIS_X={},PAIS_XN=0;
 function idiOK(i){i=i?String(i).toLowerCase():'';if(!i)return null;if(PAIS[i])return i;if(!PAIS_X[i])PAIS_X[i]='x'+((PAIS_XN++%2)+1);return PAIS_X[i]}
 function idisDe(por){var k=Object.keys(por||{}).filter(function(x){return aN(por[x])>0}),l=[],m=0;k.forEach(function(x){m=Math.max(m,Math.min(aN(por[x]),6))});
   for(var i=0;i<m;i++)k.forEach(function(x){if(i<aN(por[x]))l.push(x)});return l}

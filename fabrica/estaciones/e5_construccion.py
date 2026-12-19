@@ -536,6 +536,7 @@ Lista completa de valores citables (para referencia): {', '.join(f'{c:.2f}'.rstr
 NOTAS_IDIOMA = {
     "es": "español de España (decimales con coma, miles con punto, euros con «€»)",
     "en-us": "inglés de EE. UU. (decimales con punto, miles con coma, dólares con «$», unidades en libras y kilos donde proceda)",
+    "en-gb": "inglés británico del Reino Unido (decimales con punto, miles con coma, libras esterlinas con «£», ortografía británica: calculator, colour, metres; unidades métricas y stones donde proceda)",
     "de": "alemán de Alemania (Sie-Form; decimales con coma, miles con punto, euros con «€»)",
     "fr": "francés de Francia (vouvoiement; decimales con coma, miles con espacio, euros con «€»)",
     "it": "italiano de Italia (forma «tu»; decimales con coma, miles con punto, euros con «€»)",
@@ -622,7 +623,7 @@ def fuentes_calculadora(f, datos, loc="es"):
     return "\n".join(li)
 
 
-SIMBOLOS = {"EUR": "€", "USD": "$"}
+SIMBOLOS = {"EUR": "€", "USD": "$", "GBP": "£"}
 
 
 def construir_calculadora(tema, f, datos, meta, cuerpo_md):

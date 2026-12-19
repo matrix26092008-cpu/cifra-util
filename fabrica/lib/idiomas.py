@@ -1,4 +1,4 @@
-"""Idiomas y países de las páginas de la fábrica (versión española + EE. UU., Alemania, Francia e Italia).
+"""Idiomas y países de las páginas de la fábrica (versión española + EE. UU., Alemania, Francia, Italia y Reino Unido).
 
 Cada «localización» (loc) fija: idioma de la página (<html lang>), hreflang, formato de números y de fechas, moneda,
 estructura de URL, textos fijos de la plantilla (menú, pie, cabeceras de sección) y reglas de control de calidad que
@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-LOCS = ("es", "en-us", "de", "fr", "it")
+LOCS = ("es", "en-us", "de", "fr", "it", "en-gb")
 DEFECTO = "es"
 
 # Estructura de URL (relativa a la raíz del sitio): es → /calculadoras/<slug>/ ; resto → /<prefijo>/<carpeta>/<slug>/
@@ -27,6 +27,13 @@ LOC = {
         "sep_decimal": ".", "sep_miles": ",", "fecha": "%m/%d/%Y",
         "frase_nota": "Your own situation may differ.", "no_oficial": "not an official body",
         "prohibidos": ["zillow", "redfin", "realtor.com", "trulia", "airbnb", "booking.com", "idealista"],
+    },
+    "en-gb": {
+        "lang": "en-GB", "hreflang": "en-GB", "og_locale": "en_GB", "js_locale": "en-GB", "pais": "United Kingdom", "pais_codigo": "GB",
+        "idioma_nombre": "English", "moneda": "GBP", "prefijo": "en-gb", "carpeta": "calculators",
+        "sep_decimal": ".", "sep_miles": ",", "fecha": "%d/%m/%Y",
+        "frase_nota": "Your own circumstances may differ.", "no_oficial": "not an official body",
+        "prohibidos": ["rightmove", "zoopla", "onthemarket", "airbnb", "booking.com", "idealista"],
     },
     "de": {
         "lang": "de-DE", "hreflang": "de-DE", "og_locale": "de_DE", "js_locale": "de-DE", "pais": "Deutschland", "pais_codigo": "DE",
@@ -79,6 +86,19 @@ CHROME = {
         "cookies_banner": "This site does not use first-party or third-party cookies.", "entendido": "Got it",
         "lema": "Calculators with official sources for the United States", "citas": "Each page names its source and the formula it uses.", "idx_h1": "Free calculators for the United States: mortgage, investing, car and fitness",
     },
+    "en-gb": {
+        "inicio": "Home", "vivienda": "House prices", "calculadoras": "Calculators", "como_se_calcula": "How it is calculated", "fuentes": "Sources",
+        "como_calculamos": "", "relacionadas": "Related calculators", "todas": "All calculators (United Kingdom)",
+        "saltar": "Skip to content", "nav_aria": "Sections", "tema_aria": "Switch light or dark theme", "tema_title": "Light / dark theme",
+        "idiomas_aria": "Language and country", "legal": "Legal notice (Spanish)", "privacidad": "Privacy (Spanish)",
+        "pie_texto": "This website is not affiliated with, sponsored by or endorsed by any public body. No cookies and no requests to other servers: every calculation runs in your browser.",
+        "pie_meta": "Last checked: {act} · Page generated: {gen}",
+        "fuente_oficial": "official source", "fuente_cientifica": "scientific publication, not an official body",
+        "formula_comprobada": "Formula checked with {n} test cases on {fecha}.", "enlace_fuente": "Link to the source",
+        "pie_fuentes": "Calculation verified automatically against independently solved test cases. Text drafted with AI assistance and reviewed by the automatic quality control (source, formula, figures and originality).",
+        "cookies_banner": "This site does not use first-party or third-party cookies.", "entendido": "Got it",
+        "lema": "Calculators with official sources for the United Kingdom", "citas": "Each page names its source and the formula it uses.", "idx_h1": "Free calculators for the UK: mortgage, savings, car and fitness",
+    },
     "de": {
         "inicio": "Start", "calculadoras": "Rechner", "como_se_calcula": "So wird gerechnet", "fuentes": "Quellen",
         "como_calculamos": "", "relacionadas": "Weitere Rechner", "todas": "Alle Rechner (Deutschland)",
@@ -127,6 +147,9 @@ INDICE = {
            "entradilla": "Calculadoras que funcionan en tu navegador, sin registro ni cookies. Cada una explica su fórmula, cita su fuente y se comprueba con casos de prueba antes de publicarse."},
     "en-us": {"titulo": "Free Calculators for the US: Mortgage, Investing & More",
               "desc": "Free calculators for the United States with the formula and an official source explained: mortgage payment, compound interest, income needed for a car and one-rep max in pounds or kilograms.",
+              "entradilla": "Calculators that run in your browser, with no sign-up and no cookies. Each one explains its formula, links its source and is checked against test cases before it goes online."},
+    "en-gb": {"titulo": "Free UK Calculators: Mortgage, Savings & More",
+              "desc": "Free calculators for the United Kingdom with the formula and an official source explained: mortgage payment, compound interest, income needed for a car and one-rep max in kilograms or stone.",
               "entradilla": "Calculators that run in your browser, with no sign-up and no cookies. Each one explains its formula, links its source and is checked against test cases before it goes online."},
     "de": {"titulo": "Kostenlose Rechner für Deutschland: Kredit, Zinsen, Auto",
            "desc": "Kostenlose Rechner für Deutschland mit erklärter Formel und amtlicher Quelle: Hypothekenrate, Zinseszins, nötiges Einkommen für ein Auto und Maximalkraft (1RM) fürs Krafttraining.",
@@ -179,7 +202,7 @@ def url_publica(base: str, loc: str, slug: str) -> str:
 
 
 def fecha(iso: str, loc: str) -> str:
-    """Fecha ISO en el formato del país (es 15/12/2026, en-us 12/15/2026, de 15.12.2026...)."""
+    """Fecha ISO en el formato del país (es 15/12/2026, en-us 12/15/2026, en-gb 15/12/2026, de 15.12.2026...)."""
     a, m, d = iso[:10].split("-")
     return info(loc)["fecha"].replace("%d", d).replace("%m", m).replace("%Y", a)
 
@@ -196,7 +219,7 @@ def numero(x: float, dec: int, loc: str) -> str:
 def regex_numeros(loc: str) -> re.Pattern:
     """Patrón de los números tal como se escriben en el texto de cada idioma."""
     loc = loc_de(loc)
-    if loc == "en-us":
+    if loc in ("en-us", "en-gb"):
         return re.compile(r"(?<![\w.,])[-+−]?\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![\d])|(?<![\w.,])[-+−]?\d+(?:\.\d+)?(?![\d])")
     if loc == "fr":
         return re.compile(r"(?<![\w.,])[-+−]?\d{1,3}(?:[  ]\d{3})+(?:,\d+)?(?![\d])|(?<![\w.,])[-+−]?\d+(?:,\d+)?(?![\d])")

@@ -26,9 +26,9 @@ from seleccion import ESTADOS_QUE_CUENTAN, bloqueo, seleccionar
 
 FUENTE_VISITAS = ("Contador propio de páginas vistas de la web, anónimo y sin cookies (lo descarga scripts/leer_visitas.py a "
                   "data/visitas.csv); también puedes añadir a mano clics de Search Console con otro origen.")
-LOCS_PREFIJO = {"en-us": "en-us", "de": "de", "fr": "fr", "it": "it"}  # primer segmento de la URL → idioma/país
+LOCS_PREFIJO = {"en-us": "en-us", "de": "de", "fr": "fr", "it": "it", "en-gb": "en-gb"}  # primer segmento de la URL → idioma/país
 NOMBRE_LOC = {"es": "España · español", "en-us": "EE. UU. · inglés", "de": "Alemania · alemán", "fr": "Francia · francés",
-              "it": "Italia · italiano"}
+              "it": "Italia · italiano", "en-gb": "Reino Unido · inglés"}
 _CATALOGO = None
 
 
@@ -252,7 +252,7 @@ def url_normal(s: str) -> str:
 
 
 def loc_de_ruta(valor: str) -> str | None:
-    """Idioma/país por el primer segmento de la ruta (/en-us/…, /de/…, /fr/…, /it/…; el resto de rutas son «es»).
+    """Idioma/país por el primer segmento de la ruta (/en-us/…, /en-gb/…, /de/…, /fr/…, /it/…; el resto de rutas son «es»).
     Un slug suelto no dice nada (None)."""
     if "://" in valor:
         valor = urlparse(valor).path or "/"
@@ -466,6 +466,7 @@ PALETA_PAIS = {
     "en-us": {"pais": "US", "nombre": "EE. UU.", "color": "#8a4fd6"},
     "de": {"pais": "DE", "nombre": "Alemania", "color": "#e6b800"},
     "it": {"pais": "IT", "nombre": "Italia", "color": "#1fa85a"},
+    "en-gb": {"pais": "GB", "nombre": "Reino Unido", "color": "#d6336c"},
 }
 COLORES_RESERVA = ["#ee7a1c", "#17b3b3"]
 COLOR_DESCONOCIDO = "#8a94a3"
@@ -664,7 +665,7 @@ def calcular_actividad(reg: list[dict], pubs: list[dict], aprobaciones: list[dic
     }
 
 
-PAIS_DE_LOC = {"es": "ES", "fr": "FR", "en-us": "US", "de": "DE", "it": "IT"}
+PAIS_DE_LOC = {"es": "ES", "fr": "FR", "en-us": "US", "de": "DE", "it": "IT", "en-gb": "GB"}
 MAX_PLACAS = 40
 CAT_OFICIAL = ("pensiones", "impuestos")  # única excepción: requieren verificación oficial
 

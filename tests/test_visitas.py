@@ -125,7 +125,7 @@ class HtmlSeguroBeacon(unittest.TestCase):
         self.assertEqual(h.count("sendBeacon('/_c',location.pathname)"), 1)
         self.assertIn("connect-src 'self'", h)
         self.assertEqual(E6.c_html_seguro(h), [])
-        for loc in ("en-us", "de", "fr", "it"):
+        for loc in ("en-us", "de", "fr", "it", "en-gb"):
             self.assertEqual(E6.c_html_seguro(construir.pagina("T", "d", "<p>x</p>", "../", loc=loc)), [])
 
 
@@ -133,7 +133,7 @@ class PanelVisitas(unittest.TestCase):
     def test_loc_de_ruta(self):
         for v, esperado in (("/", "es"), ("/calculadoras/x/", "es"), ("/en-us/calculators/x/", "en-us"), ("/de/rechner/x/", "de"),
                             ("/fr/calculateurs/", "fr"), ("/it/calcolatori/x/", "it"), ("https://a.es/de/rechner/x/", "de"),
-                            ("slug-suelto", None)):
+                            ("/en-gb/calculators/x/", "en-gb"), ("slug-suelto", None)):
             self.assertEqual(EP.loc_de_ruta(v), esperado, v)
 
     def test_dashboard_reparte_por_pagina_categoria_idioma_y_dia(self):
@@ -158,7 +158,7 @@ class PanelVisitas(unittest.TestCase):
         self.assertEqual(dash["visitas_total"], 28)
         self.assertEqual(dash["serie_visitas"], [{"fecha": hoy, "visitas": 28}])
         idi = {x["idioma"]: x["visitas"] for x in dash["por_idioma"]}
-        self.assertEqual(idi, {"es": 10, "en-us": 0, "de": 5, "fr": 6, "it": 7})
+        self.assertEqual(idi, {"es": 10, "en-us": 0, "de": 5, "fr": 6, "it": 7, "en-gb": 0})
         self.assertEqual(dash["por_categoria"]["calculadoras"]["visitas"], 3 + 5 + 6 + 7)  # es + de + fr + it
         top = {t["slug"] or t["titulo"]: t["visitas"] for t in dash["top_paginas"]}
         self.assertEqual(top["calculadora-hipoteca-cuota-mensual"], 3)

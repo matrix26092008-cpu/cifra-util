@@ -196,7 +196,7 @@ class PlanProduccion(unittest.TestCase):
         html = (RAIZ / "fabrica" / "index.html").read_text(encoding="utf-8")
         for idi, v in EP.PALETA_PAIS.items():
             self.assertIn(f"'{idi}':'{v['color']}'" if "-" in idi else f"{idi}:'{v['color']}'", html)
-        self.assertEqual(len({v["color"] for v in EP.PALETA_PAIS.values()}), 5)
+        self.assertEqual(len({v["color"] for v in EP.PALETA_PAIS.values()}), 6)
 
 
 class VisitasPaises(unittest.TestCase):

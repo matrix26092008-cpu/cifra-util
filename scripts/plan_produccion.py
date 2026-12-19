@@ -2,7 +2,7 @@
 
 Escribe fabrica/plan_produccion.json, que leen el turno horario y el panel:
   - grupos: calculadoras ordenadas por visitas de los últimos 7 días (y tendencia frente a los 7 anteriores);
-  - idiomas: visitas por idioma del lector, deducido del país (ES/MX/AR… → es, US/GB… → en-us, DE/AT/CH → de…);
+  - idiomas: visitas por idioma del lector, deducido del país (ES/MX/AR… → es, US/IE… → en-us, GB → en-gb, DE/AT/CH → de…);
   - acciones: lista ordenada de lo siguiente que hay que producir:
       1. «variante»: la calculadora con visitas que aún no existe en un idioma con lectores;
       2. «vecinas»: más calculadoras del mismo tema que la que más crece;
@@ -23,12 +23,13 @@ SALIDA = FAB / "plan_produccion.json"
 
 IDIOMA_DE_PAIS = {
     **{p: "es" for p in "ES MX AR CO CL PE VE EC GT CU BO DO HN PY SV NI CR PA UY PR GQ".split()},
-    **{p: "en-us" for p in "US GB IE CA AU NZ IN ZA PH NG SG".split()},
+    **{p: "en-us" for p in "US IE CA AU NZ IN ZA PH NG SG".split()},
     **{p: "de" for p in "DE AT CH LI LU".split()},
     **{p: "fr" for p in "FR BE MC SN CI MA TN DZ".split()},
+    **{p: "en-gb" for p in "GB".split()},
     **{p: "it" for p in "IT SM VA".split()},
 }
-IDIOMAS = ["es", "en-us", "de", "fr", "it"]
+IDIOMAS = ["es", "en-us", "de", "fr", "it", "en-gb"]
 # Visitas de prueba de Claude al montar el contador (15/12/2026): no cuentan como interés real.
 PRUEBAS = {("2026-12-15", "/calculadoras/"), ("2026-12-15", "/calculadoras/calculadora-1rm-repeticion-maxima/")}
 
@@ -70,7 +71,7 @@ def estilo_de(slug: str, temas_slug: dict) -> str:
 
 
 def idioma_de_url(url: str) -> str:
-    for loc, pref in (("en-us", "/en-us/"), ("de", "/de/"), ("fr", "/fr/"), ("it", "/it/")):
+    for loc, pref in (("en-us", "/en-us/"), ("de", "/de/"), ("fr", "/fr/"), ("it", "/it/"), ("en-gb", "/en-gb/")):
         if pref in url:
             return loc
     return "es"
@@ -162,7 +163,7 @@ def plan(hoy: dt.date | None = None) -> dict:
         if not e["visitas_7d"] or not e["estilo"].startswith("calc:"):
             continue
         g = e["estilo"][5:]
-        for loc in lectores or ["en-us", "de", "fr", "it"]:
+        for loc in lectores or ["en-us", "de", "fr", "it", "en-gb"]:
             if loc not in grupos_idioma.get(g, set()):
                 acciones.append({"tipo": "variante", "grupo": g, "idioma": loc, "reparto_pct": e["reparto_pct"],
                                  "motivo": f"{e['visitas_por_pagina']} visitas/página en 7 días; aún no existe en {loc}"})
