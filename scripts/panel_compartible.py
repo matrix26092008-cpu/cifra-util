@@ -21,6 +21,29 @@ function __cargaParte(fr,ruta){var i=ruta.indexOf('#'),src=ruta.slice(0,i),slug=
  .catch(function(){fr.srcdoc='<p style="font-family:sans-serif">No se ha podido cargar la página.</p>';});}
 </script>
 """
+BOTON_PARADA = """<div id="parada-fab" style="position:fixed;right:18px;bottom:18px;z-index:99999;font-family:system-ui,sans-serif;text-align:center">
+<button id="parada-btn" type="button" disabled style="width:150px;height:150px;border-radius:50%;border:6px solid #7a0000;background:#d00000;color:#fff;font-weight:800;font-size:20px;line-height:1.15;box-shadow:0 6px 0 #7a0000,0 10px 30px rgba(0,0,0,.5);cursor:pointer">PARAR<br>FÁBRICA</button>
+<div id="parada-txt" style="margin-top:8px;font-size:13px;color:#fff;background:rgba(0,0,0,.7);padding:4px 8px;border-radius:6px">Conectando…</div></div>
+<script>
+/* Botón de parada (decisión del titular 19/12/2026). Guarda control/fabrica en la base de datos del panel;
+   el turno automático lo lee al empezar y, si dice «parada», no trabaja ni lanza agentes. */
+(async function(){var b=document.getElementById('parada-btn'),t=document.getElementById('parada-txt'),estado=null;
+ function pinta(){var parada=estado==='parada';b.innerHTML=parada?'ARRANCAR<br>FÁBRICA':'PARAR<br>FÁBRICA';
+  b.style.background=parada?'#1a8f3a':'#d00000';b.style.borderColor=parada?'#0b4d1d':'#7a0000';
+  b.style.boxShadow='0 6px 0 '+(parada?'#0b4d1d':'#7a0000')+',0 10px 30px rgba(0,0,0,.5)';
+  t.textContent=parada?'Fábrica PARADA: no gasta créditos':'Fábrica en marcha';b.disabled=false;}
+ var db=null;try{db=await (window.claude&&window.claude.use?window.claude.use('db'):null);}catch(e){}
+ if(!db){t.textContent='Botón no disponible aquí: escribe «para la fábrica» en el chat';return;}
+ var ref=db.doc('control/fabrica'),timer=setTimeout(function(){t.textContent='Sin conexión: escribe «para la fábrica» en el chat';},10000);
+ ref.onSnapshot(function(s){clearTimeout(timer);var d=s.exists?s.data():null;estado=(d&&d.estado)||'en_marcha';pinta();},
+  function(){clearTimeout(timer);t.textContent='Sin permiso: escribe «para la fábrica» en el chat';});
+ b.addEventListener('click',async function(){var nuevo=estado==='parada'?'en_marcha':'parada';
+  if(nuevo==='parada'&&!confirm('¿Parar la fábrica? Dejará de crear calculadoras y de gastar créditos hasta que pulses ARRANCAR.'))return;
+  b.disabled=true;t.textContent='Guardando…';
+  try{await ref.set({estado:nuevo,cuando:new Date().toISOString()});}catch(e){t.textContent='No se pudo guardar: escribe «para la fábrica» en el chat';b.disabled=false;}});
+})();
+</script>
+"""
 import shutil
 from pathlib import Path
 
@@ -73,6 +96,7 @@ def main() -> int:
     html = html.replace('<script src="estado.js"></script>', CARGADOR + "<script>\n" + js_estado + "\n</script>", 1)
     if "claude:search" not in html:
         html = re.sub(r"<title>[^<]*</title>", '<title>Mi fábrica de páginas</title>\n<meta name="claude:search" content="Panel visual de una fábrica de páginas web: camión de datos, cinta, robot inspector con semáforo, incineradora y motos de reparto en una escena isométrica oscura. Muestra páginas aprobadas, en espera y publicadas, con vista de cliente y un robot encargado al que se le puede preguntar.">', html, count=1)
+    html = html.replace("</body>", BOTON_PARADA + "</body>", 1)
     (OUT / "index.html").write_text(html, encoding="utf-8")
     print(f"{OUT.relative_to(RAIZ)}: index.html + {n_pag} páginas en {len(partes)} partes + ejemplo demo")
     return 0

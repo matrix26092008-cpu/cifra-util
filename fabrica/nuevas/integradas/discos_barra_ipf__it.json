@@ -1,0 +1,191 @@
+{
+ "formula": {
+  "id": "discos_barra_ipf__it",
+  "descripcion": "Dischi da caricare su ogni lato del bilanciere per un peso totale, con bilanciere, fermi e dischi del regolamento tecnico IPF.",
+  "fuente": "International Powerlifting Federation (IPF), «Technical Rulebook» (vigente desde el 1 de marzo de 2026), apartados 2.3 (barra y discos: la barra con los collarines pesa 25 kg; discos admitidos de 1,25, 2,5, 5, 10, 15, 20 y 25 kg) y 2.4 (los collarines pesan 2,5 kg cada uno); el peso de la barra debe ser múltiplo de 2,5 kg",
+  "url_fuente": "https://www.powerlifting.sport/fileadmin/ipf/data/rules/technical-rules/english/2026_IPF_Technical_Rulebook__effective_01_March_2026__v3.pdf",
+  "tipo_fuente": "oficial",
+  "formula": "discos por lado = (peso total − 25 kg) / 2 (sin collarines: − 20 kg), repartido con discos de 25, 20, 15, 10, 5, 2,5 y 1,25 kg, cargando primero los más pesados; el peso total debe ser múltiplo de 2,5 kg",
+  "verificado_el": "2026-12-19",
+  "modulo": "discos_barra_ipf",
+  "avisos_obligatorios": [
+   "Indicativo per le gare IPF"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "peso_total": 100.0,
+     "collares": "si"
+    },
+    "esperado": 3,
+    "esperado_detalle": {
+     "d25": 1,
+     "d20": 0,
+     "d15": 0,
+     "d10": 1,
+     "d5": 0,
+     "d2_5": 1,
+     "d1_25": 0,
+     "por_lado": 37.5,
+     "discos_total": 6,
+     "base": 25
+    },
+    "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (100 − 25)/2 = 37,5 kg por lado = 25 + 10 + 2,5: tres discos, a mano"
+   },
+   {
+    "entrada": {
+     "peso_total": 25.0,
+     "collares": "si"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "d25": 0,
+     "d20": 0,
+     "d15": 0,
+     "d10": 0,
+     "d5": 0,
+     "d2_5": 0,
+     "d1_25": 0,
+     "por_lado": 0,
+     "discos_total": 0
+    },
+    "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; con 25 kg solo está la barra con collarines: 0 discos (límite inferior)"
+   },
+   {
+    "entrada": {
+     "peso_total": 142.5,
+     "collares": "si"
+    },
+    "esperado": 5,
+    "esperado_detalle": {
+     "d25": 2,
+     "d20": 0,
+     "d15": 0,
+     "d10": 0,
+     "d5": 1,
+     "d2_5": 1,
+     "d1_25": 1,
+     "por_lado": 58.75,
+     "discos_total": 10
+    },
+    "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (142,5 − 25)/2 = 58,75 = 25 + 25 + 5 + 2,5 + 1,25: cinco discos, a mano"
+   },
+   {
+    "entrada": {
+     "peso_total": 200.0,
+     "collares": "si"
+    },
+    "esperado": 5,
+    "esperado_detalle": {
+     "d25": 3,
+     "d20": 0,
+     "d15": 0,
+     "d10": 1,
+     "d5": 0,
+     "d2_5": 1,
+     "d1_25": 0,
+     "por_lado": 87.5
+    },
+    "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (200 − 25)/2 = 87,5 = 3 × 25 + 10 + 2,5: cinco discos, a mano"
+   },
+   {
+    "entrada": {
+     "peso_total": 100.0,
+     "collares": "no"
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "d25": 1,
+     "d20": 0,
+     "d15": 1,
+     "d10": 0,
+     "d5": 0,
+     "d2_5": 0,
+     "d1_25": 0,
+     "por_lado": 40.0,
+     "base": 20
+    },
+    "origen": "Sin collarines la barra pesa 20 kg (25 kg − 2 × 2,5 kg del reglamento): (100 − 20)/2 = 40 = 25 + 15: dos discos, a mano"
+   },
+   {
+    "entrada": {
+     "peso_total": 27.5,
+     "collares": "si"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "d25": 0,
+     "d20": 0,
+     "d15": 0,
+     "d10": 0,
+     "d5": 0,
+     "d2_5": 0,
+     "d1_25": 1,
+     "por_lado": 1.25
+    },
+    "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (27,5 − 25)/2 = 1,25 kg por lado: un disco de 1,25 kg (límite del disco más pequeño), a mano"
+   },
+   {
+    "entrada": {
+     "peso_total": 400.0,
+     "collares": "si"
+    },
+    "esperado": 9,
+    "esperado_detalle": {
+     "d25": 7,
+     "d20": 0,
+     "d15": 0,
+     "d10": 1,
+     "d5": 0,
+     "d2_5": 1,
+     "d1_25": 0,
+     "por_lado": 187.5,
+     "discos_total": 18
+    },
+    "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (400 − 25)/2 = 187,5 = 7 × 25 + 10 + 2,5: nueve discos, a mano"
+   },
+   {
+    "entrada": {
+     "peso_total": 60.0
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "d25": 0,
+     "d20": 0,
+     "d15": 1,
+     "d10": 0,
+     "d5": 0,
+     "d2_5": 1,
+     "d1_25": 0,
+     "por_lado": 17.5
+    },
+    "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (60 − 25)/2 = 17,5 = 15 + 2,5: dos discos (sin indicar collarines se asume que los hay), a mano"
+   }
+  ],
+  "idioma": "it",
+  "pais": "IT",
+  "calculadora": "discos_barra_ipf"
+ },
+ "tema": {
+  "id": "calc-discos-barra-it",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "discos_barra_ipf__it",
+  "slug": "calcolatore-dischi-bilanciere",
+  "titulo_provisional": "Calcolatore dei dischi: quali dischi caricare su ogni lato",
+  "palabras_clave": [
+   "calcolatore dischi bilanciere",
+   "calcolatore dischi palestra",
+   "quanti dischi per lato",
+   "calcolare peso bilanciere",
+   "quali dischi mettere sul bilanciere",
+   "calcolatore carichi bilanciere",
+   "caricare il bilanciere",
+   "dischi powerlifting calcolatore"
+  ],
+  "idioma": "it",
+  "pais": "IT",
+  "grupo": "discos_barra_ipf"
+ },
+ "dominios_nuevos": []
+}

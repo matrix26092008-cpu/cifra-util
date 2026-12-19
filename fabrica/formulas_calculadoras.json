@@ -23633,6 +23633,2586 @@
    "referencias": [
     "Department for Education, National curriculum in England: mathematics programmes of study (page opened on 19/12/2026): key stage 3, «derive and apply formulae to calculate and solve problems involving: perimetre and area of triangles, parallelograms, trapezia, volume of cuboids (including cubes) and other prisms (including cylinders)»; key stage 4, «calculate surface areas and volumes of spheres, pyramids, cones and composite solids»."
    ]
+  },
+  {
+   "id": "categoria_peso_ipf__de",
+   "descripcion": "IPF-Gewichts- und Altersklasse für Ihr Wiegegewicht, Ihr Geschlecht und Ihr Geburtsjahr.",
+   "fuente": "International Powerlifting Federation (IPF), «Technical Rulebook» (vigente desde el 1 de marzo de 2026), apartado 1.1 (categorías de edad: subjúnior 14-18, júnior 19-23, open desde 19, máster 1 a 4 desde 40, 50, 60 y 70 años) y apartado 1.2 (categorías de peso: hombres 59, 66, 74, 83, 93, 105, 120 y 120+ kg; mujeres 47, 52, 57, 63, 69, 76, 84 y 84+ kg; subjúnior y júnior además 53 kg hombres y 43 kg mujeres)",
+   "url_fuente": "https://www.powerlifting.sport/fileadmin/ipf/data/rules/technical-rules/english/2026_IPF_Technical_Rulebook__effective_01_March_2026__v3.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "categoría = primer límite de la tabla del apartado 1.2 mayor o igual que el peso (con dos decimales); edad = año de la competición − año de nacimiento, y categoría de edad según el apartado 1.1",
+   "verificado_el": "2026-12-19",
+   "modulo": "categoria_peso_ipf",
+   "avisos_obligatorios": [
+    "Bestätigen Sie Ihre Klasse bei Ihrem Verband"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso_corporal": 59.0,
+      "sexo": "hombre",
+      "anio_nacimiento": 1995,
+      "anio_competicion": 2027
+     },
+     "esperado": 59,
+     "esperado_detalle": {
+      "mas": false,
+      "limite_inferior": null,
+      "margen": 0.0,
+      "edad": 32,
+      "categoria_edad": "open"
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «59.0 kg Class up to 59.0 kg»: 59,00 kg entra en la de 59 (límite inclusivo); open (edad 32), sin categoría inferior"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 59.01,
+      "sexo": "hombre",
+      "anio_nacimiento": 1995,
+      "anio_competicion": 2027
+     },
+     "esperado": 66,
+     "esperado_detalle": {
+      "mas": false,
+      "limite_inferior": 59,
+      "margen": 6.99,
+      "bajar_para_inferior": 0.01
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «66.0 kg Class from 59.01 kg up to 66.0 kg»: 59,01 kg pasa a la de 66; 66 − 59,01 = 6,99 kg de margen y 0,01 kg sobre la anterior"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 120.01,
+      "sexo": "hombre",
+      "anio_nacimiento": 1980,
+      "anio_competicion": 2027
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "mas": true,
+      "limite_superior": null,
+      "margen": null,
+      "bajar_para_inferior": 0.01,
+      "categoria_edad": "master1"
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «120.0+ kg Class from 120.01 kg up to unlimited»: 120,01 kg es la categoría 120+; edad 47 = máster 1"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 84.5,
+      "sexo": "mujer",
+      "anio_nacimiento": 1990,
+      "anio_competicion": 2027
+     },
+     "esperado": 84,
+     "esperado_detalle": {
+      "mas": true,
+      "limite_inferior": 84,
+      "edad": 37,
+      "categoria_edad": "open"
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «84.0+ kg Class from 84.01 kg»: 84,5 kg es la categoría 84+ (mujeres); edad 37 = open"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 43.0,
+      "sexo": "mujer",
+      "anio_nacimiento": 2007,
+      "anio_competicion": 2027
+     },
+     "esperado": 43,
+     "esperado_detalle": {
+      "mas": false,
+      "limite_inferior": null,
+      "categoria_edad": "junior",
+      "edad": 20,
+      "tambien_open": true,
+      "margen": 0.0
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «Sub-Junior & Junior only-up to 43.0 kg»: 43,0 kg a los 20 años (júnior) entra en la categoría 43; también puede competir en open"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 43.01,
+      "sexo": "mujer",
+      "anio_nacimiento": 2012,
+      "anio_competicion": 2027
+     },
+     "esperado": 47,
+     "esperado_detalle": {
+      "mas": false,
+      "limite_inferior": 43,
+      "categoria_edad": "subjunior",
+      "edad": 15,
+      "tambien_open": false,
+      "bajar_para_inferior": 0.01
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: 43,01 kg supera la categoría 43 y pasa a la de 47 («47.0 kg Class up to 47.0 kg»); edad 15 = subjúnior (14-18), no open"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 53.0,
+      "sexo": "hombre",
+      "anio_nacimiento": 1995,
+      "anio_competicion": 2027
+     },
+     "esperado": 59,
+     "esperado_detalle": {
+      "limite_inferior": null,
+      "categoria_edad": "open"
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: la categoría de 53 kg es solo para subjúnior y júnior: un open de 53,0 kg entra en la de 59"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 53.0,
+      "sexo": "hombre",
+      "anio_nacimiento": 2005,
+      "anio_competicion": 2027
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "limite_inferior": null,
+      "categoria_edad": "junior",
+      "edad": 22
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «Sub-Junior & Junior only-up to 53.0 kg»: un júnior de 22 años con 53,0 kg entra en la de 53"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 100.0,
+      "sexo": "hombre",
+      "anio_nacimiento": 1957,
+      "anio_competicion": 2027
+     },
+     "esperado": 105,
+     "esperado_detalle": {
+      "edad": 70,
+      "categoria_edad": "master4",
+      "limite_inferior": 93,
+      "bajar_para_inferior": 7.0,
+      "margen": 5.0
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: 93,01 a 105,0 kg es la categoría 105; 100 − 93 = 7 kg sobre la anterior, 105 − 100 = 5 de margen; edad 70 = máster 4 (apartado 1.1: 70 años en adelante)"
+    }
+   ],
+   "idioma": "de",
+   "pais": "DE",
+   "calculadora": "categoria_peso_ipf"
+  },
+  {
+   "id": "categoria_peso_ipf__en-gb",
+   "descripcion": "IPF weight and age class for your weigh-in weight, sex and year of birth.",
+   "fuente": "International Powerlifting Federation (IPF), «Technical Rulebook» (vigente desde el 1 de marzo de 2026), apartado 1.1 (categorías de edad: subjúnior 14-18, júnior 19-23, open desde 19, máster 1 a 4 desde 40, 50, 60 y 70 años) y apartado 1.2 (categorías de peso: hombres 59, 66, 74, 83, 93, 105, 120 y 120+ kg; mujeres 47, 52, 57, 63, 69, 76, 84 y 84+ kg; subjúnior y júnior además 53 kg hombres y 43 kg mujeres)",
+   "url_fuente": "https://www.powerlifting.sport/fileadmin/ipf/data/rules/technical-rules/english/2026_IPF_Technical_Rulebook__effective_01_March_2026__v3.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "categoría = primer límite de la tabla del apartado 1.2 mayor o igual que el peso (con dos decimales); edad = año de la competición − año de nacimiento, y categoría de edad según el apartado 1.1",
+   "verificado_el": "2026-12-19",
+   "modulo": "categoria_peso_ipf",
+   "avisos_obligatorios": [
+    "Confirm your class with your federation"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso_corporal": 59.0,
+      "sexo": "hombre",
+      "anio_nacimiento": 1995,
+      "anio_competicion": 2027
+     },
+     "esperado": 59,
+     "esperado_detalle": {
+      "mas": false,
+      "limite_inferior": null,
+      "margen": 0.0,
+      "edad": 32,
+      "categoria_edad": "open"
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «59.0 kg Class up to 59.0 kg»: 59,00 kg entra en la de 59 (límite inclusivo); open (edad 32), sin categoría inferior"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 59.01,
+      "sexo": "hombre",
+      "anio_nacimiento": 1995,
+      "anio_competicion": 2027
+     },
+     "esperado": 66,
+     "esperado_detalle": {
+      "mas": false,
+      "limite_inferior": 59,
+      "margen": 6.99,
+      "bajar_para_inferior": 0.01
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «66.0 kg Class from 59.01 kg up to 66.0 kg»: 59,01 kg pasa a la de 66; 66 − 59,01 = 6,99 kg de margen y 0,01 kg sobre la anterior"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 120.01,
+      "sexo": "hombre",
+      "anio_nacimiento": 1980,
+      "anio_competicion": 2027
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "mas": true,
+      "limite_superior": null,
+      "margen": null,
+      "bajar_para_inferior": 0.01,
+      "categoria_edad": "master1"
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «120.0+ kg Class from 120.01 kg up to unlimited»: 120,01 kg es la categoría 120+; edad 47 = máster 1"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 84.5,
+      "sexo": "mujer",
+      "anio_nacimiento": 1990,
+      "anio_competicion": 2027
+     },
+     "esperado": 84,
+     "esperado_detalle": {
+      "mas": true,
+      "limite_inferior": 84,
+      "edad": 37,
+      "categoria_edad": "open"
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «84.0+ kg Class from 84.01 kg»: 84,5 kg es la categoría 84+ (mujeres); edad 37 = open"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 43.0,
+      "sexo": "mujer",
+      "anio_nacimiento": 2007,
+      "anio_competicion": 2027
+     },
+     "esperado": 43,
+     "esperado_detalle": {
+      "mas": false,
+      "limite_inferior": null,
+      "categoria_edad": "junior",
+      "edad": 20,
+      "tambien_open": true,
+      "margen": 0.0
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «Sub-Junior & Junior only-up to 43.0 kg»: 43,0 kg a los 20 años (júnior) entra en la categoría 43; también puede competir en open"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 43.01,
+      "sexo": "mujer",
+      "anio_nacimiento": 2012,
+      "anio_competicion": 2027
+     },
+     "esperado": 47,
+     "esperado_detalle": {
+      "mas": false,
+      "limite_inferior": 43,
+      "categoria_edad": "subjunior",
+      "edad": 15,
+      "tambien_open": false,
+      "bajar_para_inferior": 0.01
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: 43,01 kg supera la categoría 43 y pasa a la de 47 («47.0 kg Class up to 47.0 kg»); edad 15 = subjúnior (14-18), no open"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 53.0,
+      "sexo": "hombre",
+      "anio_nacimiento": 1995,
+      "anio_competicion": 2027
+     },
+     "esperado": 59,
+     "esperado_detalle": {
+      "limite_inferior": null,
+      "categoria_edad": "open"
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: la categoría de 53 kg es solo para subjúnior y júnior: un open de 53,0 kg entra en la de 59"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 53.0,
+      "sexo": "hombre",
+      "anio_nacimiento": 2005,
+      "anio_competicion": 2027
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "limite_inferior": null,
+      "categoria_edad": "junior",
+      "edad": 22
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «Sub-Junior & Junior only-up to 53.0 kg»: un júnior de 22 años con 53,0 kg entra en la de 53"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 100.0,
+      "sexo": "hombre",
+      "anio_nacimiento": 1957,
+      "anio_competicion": 2027
+     },
+     "esperado": 105,
+     "esperado_detalle": {
+      "edad": 70,
+      "categoria_edad": "master4",
+      "limite_inferior": 93,
+      "bajar_para_inferior": 7.0,
+      "margen": 5.0
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: 93,01 a 105,0 kg es la categoría 105; 100 − 93 = 7 kg sobre la anterior, 105 − 100 = 5 de margen; edad 70 = máster 4 (apartado 1.1: 70 años en adelante)"
+    }
+   ],
+   "idioma": "en-gb",
+   "pais": "GB",
+   "calculadora": "categoria_peso_ipf"
+  },
+  {
+   "id": "categoria_peso_ipf__en-us",
+   "descripcion": "IPF weight and age class for your weigh-in weight, sex and year of birth.",
+   "fuente": "International Powerlifting Federation (IPF), «Technical Rulebook» (vigente desde el 1 de marzo de 2026), apartado 1.1 (categorías de edad: subjúnior 14-18, júnior 19-23, open desde 19, máster 1 a 4 desde 40, 50, 60 y 70 años) y apartado 1.2 (categorías de peso: hombres 59, 66, 74, 83, 93, 105, 120 y 120+ kg; mujeres 47, 52, 57, 63, 69, 76, 84 y 84+ kg; subjúnior y júnior además 53 kg hombres y 43 kg mujeres)",
+   "url_fuente": "https://www.powerlifting.sport/fileadmin/ipf/data/rules/technical-rules/english/2026_IPF_Technical_Rulebook__effective_01_March_2026__v3.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "categoría = primer límite de la tabla del apartado 1.2 mayor o igual que el peso (con dos decimales); edad = año de la competición − año de nacimiento, y categoría de edad según el apartado 1.1",
+   "verificado_el": "2026-12-19",
+   "modulo": "categoria_peso_ipf",
+   "avisos_obligatorios": [
+    "Confirm your class with your federation"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso_corporal": 59.0,
+      "sexo": "hombre",
+      "anio_nacimiento": 1995,
+      "anio_competicion": 2027
+     },
+     "esperado": 59,
+     "esperado_detalle": {
+      "mas": false,
+      "limite_inferior": null,
+      "margen": 0.0,
+      "edad": 32,
+      "categoria_edad": "open"
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «59.0 kg Class up to 59.0 kg»: 59,00 kg entra en la de 59 (límite inclusivo); open (edad 32), sin categoría inferior"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 59.01,
+      "sexo": "hombre",
+      "anio_nacimiento": 1995,
+      "anio_competicion": 2027
+     },
+     "esperado": 66,
+     "esperado_detalle": {
+      "mas": false,
+      "limite_inferior": 59,
+      "margen": 6.99,
+      "bajar_para_inferior": 0.01
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «66.0 kg Class from 59.01 kg up to 66.0 kg»: 59,01 kg pasa a la de 66; 66 − 59,01 = 6,99 kg de margen y 0,01 kg sobre la anterior"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 120.01,
+      "sexo": "hombre",
+      "anio_nacimiento": 1980,
+      "anio_competicion": 2027
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "mas": true,
+      "limite_superior": null,
+      "margen": null,
+      "bajar_para_inferior": 0.01,
+      "categoria_edad": "master1"
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «120.0+ kg Class from 120.01 kg up to unlimited»: 120,01 kg es la categoría 120+; edad 47 = máster 1"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 84.5,
+      "sexo": "mujer",
+      "anio_nacimiento": 1990,
+      "anio_competicion": 2027
+     },
+     "esperado": 84,
+     "esperado_detalle": {
+      "mas": true,
+      "limite_inferior": 84,
+      "edad": 37,
+      "categoria_edad": "open"
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «84.0+ kg Class from 84.01 kg»: 84,5 kg es la categoría 84+ (mujeres); edad 37 = open"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 43.0,
+      "sexo": "mujer",
+      "anio_nacimiento": 2007,
+      "anio_competicion": 2027
+     },
+     "esperado": 43,
+     "esperado_detalle": {
+      "mas": false,
+      "limite_inferior": null,
+      "categoria_edad": "junior",
+      "edad": 20,
+      "tambien_open": true,
+      "margen": 0.0
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «Sub-Junior & Junior only-up to 43.0 kg»: 43,0 kg a los 20 años (júnior) entra en la categoría 43; también puede competir en open"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 43.01,
+      "sexo": "mujer",
+      "anio_nacimiento": 2012,
+      "anio_competicion": 2027
+     },
+     "esperado": 47,
+     "esperado_detalle": {
+      "mas": false,
+      "limite_inferior": 43,
+      "categoria_edad": "subjunior",
+      "edad": 15,
+      "tambien_open": false,
+      "bajar_para_inferior": 0.01
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: 43,01 kg supera la categoría 43 y pasa a la de 47 («47.0 kg Class up to 47.0 kg»); edad 15 = subjúnior (14-18), no open"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 53.0,
+      "sexo": "hombre",
+      "anio_nacimiento": 1995,
+      "anio_competicion": 2027
+     },
+     "esperado": 59,
+     "esperado_detalle": {
+      "limite_inferior": null,
+      "categoria_edad": "open"
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: la categoría de 53 kg es solo para subjúnior y júnior: un open de 53,0 kg entra en la de 59"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 53.0,
+      "sexo": "hombre",
+      "anio_nacimiento": 2005,
+      "anio_competicion": 2027
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "limite_inferior": null,
+      "categoria_edad": "junior",
+      "edad": 22
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «Sub-Junior & Junior only-up to 53.0 kg»: un júnior de 22 años con 53,0 kg entra en la de 53"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 100.0,
+      "sexo": "hombre",
+      "anio_nacimiento": 1957,
+      "anio_competicion": 2027
+     },
+     "esperado": 105,
+     "esperado_detalle": {
+      "edad": 70,
+      "categoria_edad": "master4",
+      "limite_inferior": 93,
+      "bajar_para_inferior": 7.0,
+      "margen": 5.0
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: 93,01 a 105,0 kg es la categoría 105; 100 − 93 = 7 kg sobre la anterior, 105 − 100 = 5 de margen; edad 70 = máster 4 (apartado 1.1: 70 años en adelante)"
+    }
+   ],
+   "idioma": "en-us",
+   "pais": "US",
+   "calculadora": "categoria_peso_ipf"
+  },
+  {
+   "id": "categoria_peso_ipf__fr",
+   "descripcion": "Catégorie de poids et d'âge de l'IPF selon votre poids à la pesée, votre sexe et votre année de naissance.",
+   "fuente": "International Powerlifting Federation (IPF), «Technical Rulebook» (vigente desde el 1 de marzo de 2026), apartado 1.1 (categorías de edad: subjúnior 14-18, júnior 19-23, open desde 19, máster 1 a 4 desde 40, 50, 60 y 70 años) y apartado 1.2 (categorías de peso: hombres 59, 66, 74, 83, 93, 105, 120 y 120+ kg; mujeres 47, 52, 57, 63, 69, 76, 84 y 84+ kg; subjúnior y júnior además 53 kg hombres y 43 kg mujeres)",
+   "url_fuente": "https://www.powerlifting.sport/fileadmin/ipf/data/rules/technical-rules/english/2026_IPF_Technical_Rulebook__effective_01_March_2026__v3.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "categoría = primer límite de la tabla del apartado 1.2 mayor o igual que el peso (con dos decimales); edad = año de la competición − año de nacimiento, y categoría de edad según el apartado 1.1",
+   "verificado_el": "2026-12-19",
+   "modulo": "categoria_peso_ipf",
+   "avisos_obligatorios": [
+    "Confirmez votre catégorie auprès de votre fédération"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso_corporal": 59.0,
+      "sexo": "hombre",
+      "anio_nacimiento": 1995,
+      "anio_competicion": 2027
+     },
+     "esperado": 59,
+     "esperado_detalle": {
+      "mas": false,
+      "limite_inferior": null,
+      "margen": 0.0,
+      "edad": 32,
+      "categoria_edad": "open"
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «59.0 kg Class up to 59.0 kg»: 59,00 kg entra en la de 59 (límite inclusivo); open (edad 32), sin categoría inferior"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 59.01,
+      "sexo": "hombre",
+      "anio_nacimiento": 1995,
+      "anio_competicion": 2027
+     },
+     "esperado": 66,
+     "esperado_detalle": {
+      "mas": false,
+      "limite_inferior": 59,
+      "margen": 6.99,
+      "bajar_para_inferior": 0.01
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «66.0 kg Class from 59.01 kg up to 66.0 kg»: 59,01 kg pasa a la de 66; 66 − 59,01 = 6,99 kg de margen y 0,01 kg sobre la anterior"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 120.01,
+      "sexo": "hombre",
+      "anio_nacimiento": 1980,
+      "anio_competicion": 2027
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "mas": true,
+      "limite_superior": null,
+      "margen": null,
+      "bajar_para_inferior": 0.01,
+      "categoria_edad": "master1"
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «120.0+ kg Class from 120.01 kg up to unlimited»: 120,01 kg es la categoría 120+; edad 47 = máster 1"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 84.5,
+      "sexo": "mujer",
+      "anio_nacimiento": 1990,
+      "anio_competicion": 2027
+     },
+     "esperado": 84,
+     "esperado_detalle": {
+      "mas": true,
+      "limite_inferior": 84,
+      "edad": 37,
+      "categoria_edad": "open"
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «84.0+ kg Class from 84.01 kg»: 84,5 kg es la categoría 84+ (mujeres); edad 37 = open"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 43.0,
+      "sexo": "mujer",
+      "anio_nacimiento": 2007,
+      "anio_competicion": 2027
+     },
+     "esperado": 43,
+     "esperado_detalle": {
+      "mas": false,
+      "limite_inferior": null,
+      "categoria_edad": "junior",
+      "edad": 20,
+      "tambien_open": true,
+      "margen": 0.0
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «Sub-Junior & Junior only-up to 43.0 kg»: 43,0 kg a los 20 años (júnior) entra en la categoría 43; también puede competir en open"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 43.01,
+      "sexo": "mujer",
+      "anio_nacimiento": 2012,
+      "anio_competicion": 2027
+     },
+     "esperado": 47,
+     "esperado_detalle": {
+      "mas": false,
+      "limite_inferior": 43,
+      "categoria_edad": "subjunior",
+      "edad": 15,
+      "tambien_open": false,
+      "bajar_para_inferior": 0.01
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: 43,01 kg supera la categoría 43 y pasa a la de 47 («47.0 kg Class up to 47.0 kg»); edad 15 = subjúnior (14-18), no open"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 53.0,
+      "sexo": "hombre",
+      "anio_nacimiento": 1995,
+      "anio_competicion": 2027
+     },
+     "esperado": 59,
+     "esperado_detalle": {
+      "limite_inferior": null,
+      "categoria_edad": "open"
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: la categoría de 53 kg es solo para subjúnior y júnior: un open de 53,0 kg entra en la de 59"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 53.0,
+      "sexo": "hombre",
+      "anio_nacimiento": 2005,
+      "anio_competicion": 2027
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "limite_inferior": null,
+      "categoria_edad": "junior",
+      "edad": 22
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «Sub-Junior & Junior only-up to 53.0 kg»: un júnior de 22 años con 53,0 kg entra en la de 53"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 100.0,
+      "sexo": "hombre",
+      "anio_nacimiento": 1957,
+      "anio_competicion": 2027
+     },
+     "esperado": 105,
+     "esperado_detalle": {
+      "edad": 70,
+      "categoria_edad": "master4",
+      "limite_inferior": 93,
+      "bajar_para_inferior": 7.0,
+      "margen": 5.0
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: 93,01 a 105,0 kg es la categoría 105; 100 − 93 = 7 kg sobre la anterior, 105 − 100 = 5 de margen; edad 70 = máster 4 (apartado 1.1: 70 años en adelante)"
+    }
+   ],
+   "idioma": "fr",
+   "pais": "FR",
+   "calculadora": "categoria_peso_ipf"
+  },
+  {
+   "id": "categoria_peso_ipf__it",
+   "descripcion": "Categoria di peso e di età IPF in base al peso alla pesata, al sesso e all'anno di nascita.",
+   "fuente": "International Powerlifting Federation (IPF), «Technical Rulebook» (vigente desde el 1 de marzo de 2026), apartado 1.1 (categorías de edad: subjúnior 14-18, júnior 19-23, open desde 19, máster 1 a 4 desde 40, 50, 60 y 70 años) y apartado 1.2 (categorías de peso: hombres 59, 66, 74, 83, 93, 105, 120 y 120+ kg; mujeres 47, 52, 57, 63, 69, 76, 84 y 84+ kg; subjúnior y júnior además 53 kg hombres y 43 kg mujeres)",
+   "url_fuente": "https://www.powerlifting.sport/fileadmin/ipf/data/rules/technical-rules/english/2026_IPF_Technical_Rulebook__effective_01_March_2026__v3.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "categoría = primer límite de la tabla del apartado 1.2 mayor o igual que el peso (con dos decimales); edad = año de la competición − año de nacimiento, y categoría de edad según el apartado 1.1",
+   "verificado_el": "2026-12-19",
+   "modulo": "categoria_peso_ipf",
+   "avisos_obligatorios": [
+    "Conferma la tua categoria con la tua federazione"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso_corporal": 59.0,
+      "sexo": "hombre",
+      "anio_nacimiento": 1995,
+      "anio_competicion": 2027
+     },
+     "esperado": 59,
+     "esperado_detalle": {
+      "mas": false,
+      "limite_inferior": null,
+      "margen": 0.0,
+      "edad": 32,
+      "categoria_edad": "open"
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «59.0 kg Class up to 59.0 kg»: 59,00 kg entra en la de 59 (límite inclusivo); open (edad 32), sin categoría inferior"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 59.01,
+      "sexo": "hombre",
+      "anio_nacimiento": 1995,
+      "anio_competicion": 2027
+     },
+     "esperado": 66,
+     "esperado_detalle": {
+      "mas": false,
+      "limite_inferior": 59,
+      "margen": 6.99,
+      "bajar_para_inferior": 0.01
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «66.0 kg Class from 59.01 kg up to 66.0 kg»: 59,01 kg pasa a la de 66; 66 − 59,01 = 6,99 kg de margen y 0,01 kg sobre la anterior"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 120.01,
+      "sexo": "hombre",
+      "anio_nacimiento": 1980,
+      "anio_competicion": 2027
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "mas": true,
+      "limite_superior": null,
+      "margen": null,
+      "bajar_para_inferior": 0.01,
+      "categoria_edad": "master1"
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «120.0+ kg Class from 120.01 kg up to unlimited»: 120,01 kg es la categoría 120+; edad 47 = máster 1"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 84.5,
+      "sexo": "mujer",
+      "anio_nacimiento": 1990,
+      "anio_competicion": 2027
+     },
+     "esperado": 84,
+     "esperado_detalle": {
+      "mas": true,
+      "limite_inferior": 84,
+      "edad": 37,
+      "categoria_edad": "open"
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «84.0+ kg Class from 84.01 kg»: 84,5 kg es la categoría 84+ (mujeres); edad 37 = open"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 43.0,
+      "sexo": "mujer",
+      "anio_nacimiento": 2007,
+      "anio_competicion": 2027
+     },
+     "esperado": 43,
+     "esperado_detalle": {
+      "mas": false,
+      "limite_inferior": null,
+      "categoria_edad": "junior",
+      "edad": 20,
+      "tambien_open": true,
+      "margen": 0.0
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «Sub-Junior & Junior only-up to 43.0 kg»: 43,0 kg a los 20 años (júnior) entra en la categoría 43; también puede competir en open"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 43.01,
+      "sexo": "mujer",
+      "anio_nacimiento": 2012,
+      "anio_competicion": 2027
+     },
+     "esperado": 47,
+     "esperado_detalle": {
+      "mas": false,
+      "limite_inferior": 43,
+      "categoria_edad": "subjunior",
+      "edad": 15,
+      "tambien_open": false,
+      "bajar_para_inferior": 0.01
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: 43,01 kg supera la categoría 43 y pasa a la de 47 («47.0 kg Class up to 47.0 kg»); edad 15 = subjúnior (14-18), no open"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 53.0,
+      "sexo": "hombre",
+      "anio_nacimiento": 1995,
+      "anio_competicion": 2027
+     },
+     "esperado": 59,
+     "esperado_detalle": {
+      "limite_inferior": null,
+      "categoria_edad": "open"
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: la categoría de 53 kg es solo para subjúnior y júnior: un open de 53,0 kg entra en la de 59"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 53.0,
+      "sexo": "hombre",
+      "anio_nacimiento": 2005,
+      "anio_competicion": 2027
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "limite_inferior": null,
+      "categoria_edad": "junior",
+      "edad": 22
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: «Sub-Junior & Junior only-up to 53.0 kg»: un júnior de 22 años con 53,0 kg entra en la de 53"
+    },
+    {
+     "entrada": {
+      "peso_corporal": 100.0,
+      "sexo": "hombre",
+      "anio_nacimiento": 1957,
+      "anio_competicion": 2027
+     },
+     "esperado": 105,
+     "esperado_detalle": {
+      "edad": 70,
+      "categoria_edad": "master4",
+      "limite_inferior": 93,
+      "bajar_para_inferior": 7.0,
+      "margen": 5.0
+     },
+     "origen": "Reglamento técnico IPF 2026, apartado 1.2: 93,01 a 105,0 kg es la categoría 105; 100 − 93 = 7 kg sobre la anterior, 105 − 100 = 5 de margen; edad 70 = máster 4 (apartado 1.1: 70 años en adelante)"
+    }
+   ],
+   "idioma": "it",
+   "pais": "IT",
+   "calculadora": "categoria_peso_ipf"
+  },
+  {
+   "id": "discos_barra_ipf__de",
+   "descripcion": "Scheiben für jede Seite der Stange bei einem Gesamtgewicht, mit Stange, Klemmen und Scheiben des technischen IPF-Regelwerks.",
+   "fuente": "International Powerlifting Federation (IPF), «Technical Rulebook» (vigente desde el 1 de marzo de 2026), apartados 2.3 (barra y discos: la barra con los collarines pesa 25 kg; discos admitidos de 1,25, 2,5, 5, 10, 15, 20 y 25 kg) y 2.4 (los collarines pesan 2,5 kg cada uno); el peso de la barra debe ser múltiplo de 2,5 kg",
+   "url_fuente": "https://www.powerlifting.sport/fileadmin/ipf/data/rules/technical-rules/english/2026_IPF_Technical_Rulebook__effective_01_March_2026__v3.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "discos por lado = (peso total − 25 kg) / 2 (sin collarines: − 20 kg), repartido con discos de 25, 20, 15, 10, 5, 2,5 y 1,25 kg, cargando primero los más pesados; el peso total debe ser múltiplo de 2,5 kg",
+   "verificado_el": "2026-12-19",
+   "modulo": "discos_barra_ipf",
+   "avisos_obligatorios": [
+    "Richtwert für IPF-Wettkämpfe"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso_total": 100.0,
+      "collares": "si"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "d25": 1,
+      "d20": 0,
+      "d15": 0,
+      "d10": 1,
+      "d5": 0,
+      "d2_5": 1,
+      "d1_25": 0,
+      "por_lado": 37.5,
+      "discos_total": 6,
+      "base": 25
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (100 − 25)/2 = 37,5 kg por lado = 25 + 10 + 2,5: tres discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 25.0,
+      "collares": "si"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "d25": 0,
+      "d20": 0,
+      "d15": 0,
+      "d10": 0,
+      "d5": 0,
+      "d2_5": 0,
+      "d1_25": 0,
+      "por_lado": 0,
+      "discos_total": 0
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; con 25 kg solo está la barra con collarines: 0 discos (límite inferior)"
+    },
+    {
+     "entrada": {
+      "peso_total": 142.5,
+      "collares": "si"
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "d25": 2,
+      "d20": 0,
+      "d15": 0,
+      "d10": 0,
+      "d5": 1,
+      "d2_5": 1,
+      "d1_25": 1,
+      "por_lado": 58.75,
+      "discos_total": 10
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (142,5 − 25)/2 = 58,75 = 25 + 25 + 5 + 2,5 + 1,25: cinco discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 200.0,
+      "collares": "si"
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "d25": 3,
+      "d20": 0,
+      "d15": 0,
+      "d10": 1,
+      "d5": 0,
+      "d2_5": 1,
+      "d1_25": 0,
+      "por_lado": 87.5
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (200 − 25)/2 = 87,5 = 3 × 25 + 10 + 2,5: cinco discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 100.0,
+      "collares": "no"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "d25": 1,
+      "d20": 0,
+      "d15": 1,
+      "d10": 0,
+      "d5": 0,
+      "d2_5": 0,
+      "d1_25": 0,
+      "por_lado": 40.0,
+      "base": 20
+     },
+     "origen": "Sin collarines la barra pesa 20 kg (25 kg − 2 × 2,5 kg del reglamento): (100 − 20)/2 = 40 = 25 + 15: dos discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 27.5,
+      "collares": "si"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "d25": 0,
+      "d20": 0,
+      "d15": 0,
+      "d10": 0,
+      "d5": 0,
+      "d2_5": 0,
+      "d1_25": 1,
+      "por_lado": 1.25
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (27,5 − 25)/2 = 1,25 kg por lado: un disco de 1,25 kg (límite del disco más pequeño), a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 400.0,
+      "collares": "si"
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "d25": 7,
+      "d20": 0,
+      "d15": 0,
+      "d10": 1,
+      "d5": 0,
+      "d2_5": 1,
+      "d1_25": 0,
+      "por_lado": 187.5,
+      "discos_total": 18
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (400 − 25)/2 = 187,5 = 7 × 25 + 10 + 2,5: nueve discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 60.0
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "d25": 0,
+      "d20": 0,
+      "d15": 1,
+      "d10": 0,
+      "d5": 0,
+      "d2_5": 1,
+      "d1_25": 0,
+      "por_lado": 17.5
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (60 − 25)/2 = 17,5 = 15 + 2,5: dos discos (sin indicar collarines se asume que los hay), a mano"
+    }
+   ],
+   "idioma": "de",
+   "pais": "DE",
+   "calculadora": "discos_barra_ipf"
+  },
+  {
+   "id": "discos_barra_ipf__en-gb",
+   "descripcion": "Plates to load on each side of the bar for a total weight, using the bar, collars and plates of the IPF Technical Rulebook.",
+   "fuente": "International Powerlifting Federation (IPF), «Technical Rulebook» (vigente desde el 1 de marzo de 2026), apartados 2.3 (barra y discos: la barra con los collarines pesa 25 kg; discos admitidos de 1,25, 2,5, 5, 10, 15, 20 y 25 kg) y 2.4 (los collarines pesan 2,5 kg cada uno); el peso de la barra debe ser múltiplo de 2,5 kg",
+   "url_fuente": "https://www.powerlifting.sport/fileadmin/ipf/data/rules/technical-rules/english/2026_IPF_Technical_Rulebook__effective_01_March_2026__v3.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "discos por lado = (peso total − 25 kg) / 2 (sin collarines: − 20 kg), repartido con discos de 25, 20, 15, 10, 5, 2,5 y 1,25 kg, cargando primero los más pesados; el peso total debe ser múltiplo de 2,5 kg",
+   "verificado_el": "2026-12-19",
+   "modulo": "discos_barra_ipf",
+   "avisos_obligatorios": [
+    "Guidance for IPF competition"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso_total": 100.0,
+      "collares": "si"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "d25": 1,
+      "d20": 0,
+      "d15": 0,
+      "d10": 1,
+      "d5": 0,
+      "d2_5": 1,
+      "d1_25": 0,
+      "por_lado": 37.5,
+      "discos_total": 6,
+      "base": 25
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (100 − 25)/2 = 37,5 kg por lado = 25 + 10 + 2,5: tres discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 25.0,
+      "collares": "si"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "d25": 0,
+      "d20": 0,
+      "d15": 0,
+      "d10": 0,
+      "d5": 0,
+      "d2_5": 0,
+      "d1_25": 0,
+      "por_lado": 0,
+      "discos_total": 0
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; con 25 kg solo está la barra con collarines: 0 discos (límite inferior)"
+    },
+    {
+     "entrada": {
+      "peso_total": 142.5,
+      "collares": "si"
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "d25": 2,
+      "d20": 0,
+      "d15": 0,
+      "d10": 0,
+      "d5": 1,
+      "d2_5": 1,
+      "d1_25": 1,
+      "por_lado": 58.75,
+      "discos_total": 10
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (142,5 − 25)/2 = 58,75 = 25 + 25 + 5 + 2,5 + 1,25: cinco discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 200.0,
+      "collares": "si"
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "d25": 3,
+      "d20": 0,
+      "d15": 0,
+      "d10": 1,
+      "d5": 0,
+      "d2_5": 1,
+      "d1_25": 0,
+      "por_lado": 87.5
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (200 − 25)/2 = 87,5 = 3 × 25 + 10 + 2,5: cinco discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 100.0,
+      "collares": "no"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "d25": 1,
+      "d20": 0,
+      "d15": 1,
+      "d10": 0,
+      "d5": 0,
+      "d2_5": 0,
+      "d1_25": 0,
+      "por_lado": 40.0,
+      "base": 20
+     },
+     "origen": "Sin collarines la barra pesa 20 kg (25 kg − 2 × 2,5 kg del reglamento): (100 − 20)/2 = 40 = 25 + 15: dos discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 27.5,
+      "collares": "si"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "d25": 0,
+      "d20": 0,
+      "d15": 0,
+      "d10": 0,
+      "d5": 0,
+      "d2_5": 0,
+      "d1_25": 1,
+      "por_lado": 1.25
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (27,5 − 25)/2 = 1,25 kg por lado: un disco de 1,25 kg (límite del disco más pequeño), a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 400.0,
+      "collares": "si"
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "d25": 7,
+      "d20": 0,
+      "d15": 0,
+      "d10": 1,
+      "d5": 0,
+      "d2_5": 1,
+      "d1_25": 0,
+      "por_lado": 187.5,
+      "discos_total": 18
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (400 − 25)/2 = 187,5 = 7 × 25 + 10 + 2,5: nueve discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 60.0
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "d25": 0,
+      "d20": 0,
+      "d15": 1,
+      "d10": 0,
+      "d5": 0,
+      "d2_5": 1,
+      "d1_25": 0,
+      "por_lado": 17.5
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (60 − 25)/2 = 17,5 = 15 + 2,5: dos discos (sin indicar collarines se asume que los hay), a mano"
+    }
+   ],
+   "idioma": "en-gb",
+   "pais": "GB",
+   "calculadora": "discos_barra_ipf"
+  },
+  {
+   "id": "discos_barra_ipf__en-us",
+   "descripcion": "Plates to load on each side of the bar for a total weight, using the bar, collars and plates of the IPF Technical Rulebook.",
+   "fuente": "International Powerlifting Federation (IPF), «Technical Rulebook» (vigente desde el 1 de marzo de 2026), apartados 2.3 (barra y discos: la barra con los collarines pesa 25 kg; discos admitidos de 1,25, 2,5, 5, 10, 15, 20 y 25 kg) y 2.4 (los collarines pesan 2,5 kg cada uno); el peso de la barra debe ser múltiplo de 2,5 kg",
+   "url_fuente": "https://www.powerlifting.sport/fileadmin/ipf/data/rules/technical-rules/english/2026_IPF_Technical_Rulebook__effective_01_March_2026__v3.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "discos por lado = (peso total − 25 kg) / 2 (sin collarines: − 20 kg), repartido con discos de 25, 20, 15, 10, 5, 2,5 y 1,25 kg, cargando primero los más pesados; el peso total debe ser múltiplo de 2,5 kg",
+   "verificado_el": "2026-12-19",
+   "modulo": "discos_barra_ipf",
+   "avisos_obligatorios": [
+    "Guidance for IPF competition"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso_total": 100.0,
+      "collares": "si"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "d25": 1,
+      "d20": 0,
+      "d15": 0,
+      "d10": 1,
+      "d5": 0,
+      "d2_5": 1,
+      "d1_25": 0,
+      "por_lado": 37.5,
+      "discos_total": 6,
+      "base": 25
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (100 − 25)/2 = 37,5 kg por lado = 25 + 10 + 2,5: tres discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 25.0,
+      "collares": "si"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "d25": 0,
+      "d20": 0,
+      "d15": 0,
+      "d10": 0,
+      "d5": 0,
+      "d2_5": 0,
+      "d1_25": 0,
+      "por_lado": 0,
+      "discos_total": 0
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; con 25 kg solo está la barra con collarines: 0 discos (límite inferior)"
+    },
+    {
+     "entrada": {
+      "peso_total": 142.5,
+      "collares": "si"
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "d25": 2,
+      "d20": 0,
+      "d15": 0,
+      "d10": 0,
+      "d5": 1,
+      "d2_5": 1,
+      "d1_25": 1,
+      "por_lado": 58.75,
+      "discos_total": 10
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (142,5 − 25)/2 = 58,75 = 25 + 25 + 5 + 2,5 + 1,25: cinco discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 200.0,
+      "collares": "si"
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "d25": 3,
+      "d20": 0,
+      "d15": 0,
+      "d10": 1,
+      "d5": 0,
+      "d2_5": 1,
+      "d1_25": 0,
+      "por_lado": 87.5
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (200 − 25)/2 = 87,5 = 3 × 25 + 10 + 2,5: cinco discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 100.0,
+      "collares": "no"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "d25": 1,
+      "d20": 0,
+      "d15": 1,
+      "d10": 0,
+      "d5": 0,
+      "d2_5": 0,
+      "d1_25": 0,
+      "por_lado": 40.0,
+      "base": 20
+     },
+     "origen": "Sin collarines la barra pesa 20 kg (25 kg − 2 × 2,5 kg del reglamento): (100 − 20)/2 = 40 = 25 + 15: dos discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 27.5,
+      "collares": "si"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "d25": 0,
+      "d20": 0,
+      "d15": 0,
+      "d10": 0,
+      "d5": 0,
+      "d2_5": 0,
+      "d1_25": 1,
+      "por_lado": 1.25
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (27,5 − 25)/2 = 1,25 kg por lado: un disco de 1,25 kg (límite del disco más pequeño), a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 400.0,
+      "collares": "si"
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "d25": 7,
+      "d20": 0,
+      "d15": 0,
+      "d10": 1,
+      "d5": 0,
+      "d2_5": 1,
+      "d1_25": 0,
+      "por_lado": 187.5,
+      "discos_total": 18
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (400 − 25)/2 = 187,5 = 7 × 25 + 10 + 2,5: nueve discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 60.0
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "d25": 0,
+      "d20": 0,
+      "d15": 1,
+      "d10": 0,
+      "d5": 0,
+      "d2_5": 1,
+      "d1_25": 0,
+      "por_lado": 17.5
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (60 − 25)/2 = 17,5 = 15 + 2,5: dos discos (sin indicar collarines se asume que los hay), a mano"
+    }
+   ],
+   "idioma": "en-us",
+   "pais": "US",
+   "calculadora": "discos_barra_ipf"
+  },
+  {
+   "id": "discos_barra_ipf__fr",
+   "descripcion": "Disques à charger de chaque côté de la barre pour un poids total, avec la barre, les colliers et les disques du règlement technique de l'IPF.",
+   "fuente": "International Powerlifting Federation (IPF), «Technical Rulebook» (vigente desde el 1 de marzo de 2026), apartados 2.3 (barra y discos: la barra con los collarines pesa 25 kg; discos admitidos de 1,25, 2,5, 5, 10, 15, 20 y 25 kg) y 2.4 (los collarines pesan 2,5 kg cada uno); el peso de la barra debe ser múltiplo de 2,5 kg",
+   "url_fuente": "https://www.powerlifting.sport/fileadmin/ipf/data/rules/technical-rules/english/2026_IPF_Technical_Rulebook__effective_01_March_2026__v3.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "discos por lado = (peso total − 25 kg) / 2 (sin collarines: − 20 kg), repartido con discos de 25, 20, 15, 10, 5, 2,5 y 1,25 kg, cargando primero los más pesados; el peso total debe ser múltiplo de 2,5 kg",
+   "verificado_el": "2026-12-19",
+   "modulo": "discos_barra_ipf",
+   "avisos_obligatorios": [
+    "Indicatif pour la compétition IPF"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso_total": 100.0,
+      "collares": "si"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "d25": 1,
+      "d20": 0,
+      "d15": 0,
+      "d10": 1,
+      "d5": 0,
+      "d2_5": 1,
+      "d1_25": 0,
+      "por_lado": 37.5,
+      "discos_total": 6,
+      "base": 25
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (100 − 25)/2 = 37,5 kg por lado = 25 + 10 + 2,5: tres discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 25.0,
+      "collares": "si"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "d25": 0,
+      "d20": 0,
+      "d15": 0,
+      "d10": 0,
+      "d5": 0,
+      "d2_5": 0,
+      "d1_25": 0,
+      "por_lado": 0,
+      "discos_total": 0
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; con 25 kg solo está la barra con collarines: 0 discos (límite inferior)"
+    },
+    {
+     "entrada": {
+      "peso_total": 142.5,
+      "collares": "si"
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "d25": 2,
+      "d20": 0,
+      "d15": 0,
+      "d10": 0,
+      "d5": 1,
+      "d2_5": 1,
+      "d1_25": 1,
+      "por_lado": 58.75,
+      "discos_total": 10
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (142,5 − 25)/2 = 58,75 = 25 + 25 + 5 + 2,5 + 1,25: cinco discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 200.0,
+      "collares": "si"
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "d25": 3,
+      "d20": 0,
+      "d15": 0,
+      "d10": 1,
+      "d5": 0,
+      "d2_5": 1,
+      "d1_25": 0,
+      "por_lado": 87.5
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (200 − 25)/2 = 87,5 = 3 × 25 + 10 + 2,5: cinco discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 100.0,
+      "collares": "no"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "d25": 1,
+      "d20": 0,
+      "d15": 1,
+      "d10": 0,
+      "d5": 0,
+      "d2_5": 0,
+      "d1_25": 0,
+      "por_lado": 40.0,
+      "base": 20
+     },
+     "origen": "Sin collarines la barra pesa 20 kg (25 kg − 2 × 2,5 kg del reglamento): (100 − 20)/2 = 40 = 25 + 15: dos discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 27.5,
+      "collares": "si"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "d25": 0,
+      "d20": 0,
+      "d15": 0,
+      "d10": 0,
+      "d5": 0,
+      "d2_5": 0,
+      "d1_25": 1,
+      "por_lado": 1.25
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (27,5 − 25)/2 = 1,25 kg por lado: un disco de 1,25 kg (límite del disco más pequeño), a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 400.0,
+      "collares": "si"
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "d25": 7,
+      "d20": 0,
+      "d15": 0,
+      "d10": 1,
+      "d5": 0,
+      "d2_5": 1,
+      "d1_25": 0,
+      "por_lado": 187.5,
+      "discos_total": 18
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (400 − 25)/2 = 187,5 = 7 × 25 + 10 + 2,5: nueve discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 60.0
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "d25": 0,
+      "d20": 0,
+      "d15": 1,
+      "d10": 0,
+      "d5": 0,
+      "d2_5": 1,
+      "d1_25": 0,
+      "por_lado": 17.5
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (60 − 25)/2 = 17,5 = 15 + 2,5: dos discos (sin indicar collarines se asume que los hay), a mano"
+    }
+   ],
+   "idioma": "fr",
+   "pais": "FR",
+   "calculadora": "discos_barra_ipf"
+  },
+  {
+   "id": "discos_barra_ipf__it",
+   "descripcion": "Dischi da caricare su ogni lato del bilanciere per un peso totale, con bilanciere, fermi e dischi del regolamento tecnico IPF.",
+   "fuente": "International Powerlifting Federation (IPF), «Technical Rulebook» (vigente desde el 1 de marzo de 2026), apartados 2.3 (barra y discos: la barra con los collarines pesa 25 kg; discos admitidos de 1,25, 2,5, 5, 10, 15, 20 y 25 kg) y 2.4 (los collarines pesan 2,5 kg cada uno); el peso de la barra debe ser múltiplo de 2,5 kg",
+   "url_fuente": "https://www.powerlifting.sport/fileadmin/ipf/data/rules/technical-rules/english/2026_IPF_Technical_Rulebook__effective_01_March_2026__v3.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "discos por lado = (peso total − 25 kg) / 2 (sin collarines: − 20 kg), repartido con discos de 25, 20, 15, 10, 5, 2,5 y 1,25 kg, cargando primero los más pesados; el peso total debe ser múltiplo de 2,5 kg",
+   "verificado_el": "2026-12-19",
+   "modulo": "discos_barra_ipf",
+   "avisos_obligatorios": [
+    "Indicativo per le gare IPF"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso_total": 100.0,
+      "collares": "si"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "d25": 1,
+      "d20": 0,
+      "d15": 0,
+      "d10": 1,
+      "d5": 0,
+      "d2_5": 1,
+      "d1_25": 0,
+      "por_lado": 37.5,
+      "discos_total": 6,
+      "base": 25
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (100 − 25)/2 = 37,5 kg por lado = 25 + 10 + 2,5: tres discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 25.0,
+      "collares": "si"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "d25": 0,
+      "d20": 0,
+      "d15": 0,
+      "d10": 0,
+      "d5": 0,
+      "d2_5": 0,
+      "d1_25": 0,
+      "por_lado": 0,
+      "discos_total": 0
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; con 25 kg solo está la barra con collarines: 0 discos (límite inferior)"
+    },
+    {
+     "entrada": {
+      "peso_total": 142.5,
+      "collares": "si"
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "d25": 2,
+      "d20": 0,
+      "d15": 0,
+      "d10": 0,
+      "d5": 1,
+      "d2_5": 1,
+      "d1_25": 1,
+      "por_lado": 58.75,
+      "discos_total": 10
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (142,5 − 25)/2 = 58,75 = 25 + 25 + 5 + 2,5 + 1,25: cinco discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 200.0,
+      "collares": "si"
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "d25": 3,
+      "d20": 0,
+      "d15": 0,
+      "d10": 1,
+      "d5": 0,
+      "d2_5": 1,
+      "d1_25": 0,
+      "por_lado": 87.5
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (200 − 25)/2 = 87,5 = 3 × 25 + 10 + 2,5: cinco discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 100.0,
+      "collares": "no"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "d25": 1,
+      "d20": 0,
+      "d15": 1,
+      "d10": 0,
+      "d5": 0,
+      "d2_5": 0,
+      "d1_25": 0,
+      "por_lado": 40.0,
+      "base": 20
+     },
+     "origen": "Sin collarines la barra pesa 20 kg (25 kg − 2 × 2,5 kg del reglamento): (100 − 20)/2 = 40 = 25 + 15: dos discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 27.5,
+      "collares": "si"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "d25": 0,
+      "d20": 0,
+      "d15": 0,
+      "d10": 0,
+      "d5": 0,
+      "d2_5": 0,
+      "d1_25": 1,
+      "por_lado": 1.25
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (27,5 − 25)/2 = 1,25 kg por lado: un disco de 1,25 kg (límite del disco más pequeño), a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 400.0,
+      "collares": "si"
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "d25": 7,
+      "d20": 0,
+      "d15": 0,
+      "d10": 1,
+      "d5": 0,
+      "d2_5": 1,
+      "d1_25": 0,
+      "por_lado": 187.5,
+      "discos_total": 18
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (400 − 25)/2 = 187,5 = 7 × 25 + 10 + 2,5: nueve discos, a mano"
+    },
+    {
+     "entrada": {
+      "peso_total": 60.0
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "d25": 0,
+      "d20": 0,
+      "d15": 1,
+      "d10": 0,
+      "d5": 0,
+      "d2_5": 1,
+      "d1_25": 0,
+      "por_lado": 17.5
+     },
+     "origen": "Reglamento técnico IPF 2026: barra con collarines 25 kg; (60 − 25)/2 = 17,5 = 15 + 2,5: dos discos (sin indicar collarines se asume que los hay), a mano"
+    }
+   ],
+   "idioma": "it",
+   "pais": "IT",
+   "calculadora": "discos_barra_ipf"
+  },
+  {
+   "id": "ipf_gl_puntos__de",
+   "descripcion": "IPF-GL-Punkte im Kraftdreikampf: Ihr Ergebnis relativ zum Körpergewicht mit den offiziellen Koeffizienten der International Powerlifting Federation.",
+   "fuente": "International Powerlifting Federation (IPF), «The IPF GL Coefficients for Relative Scoring» (mayo de 2020): coeficiente = 100 / (A − B · e^(−C · Bwt)), con A, B y C de la tabla 1 por sexo, modalidad y prueba; coeficiente redondeado a 6 decimales y multiplicado por el resultado. Constantes comprobadas también en la hoja oficial de la IPF «Championships-IPF-GL.xlsm»",
+   "url_fuente": "https://www.powerlifting.sport/fileadmin/ipf/data/ipf-formula/IPF_GL_Coefficients-2020.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "puntos = coeficiente × resultado (kg); coeficiente = redondeo a 6 decimales de 100 / (A − B · e^(−C · peso corporal)); A, B, C de la tabla 1 de la IPF según sexo, modalidad (clásico/equipado) y prueba (total/banca)",
+   "verificado_el": "2026-12-19",
+   "modulo": "ipf_gl_puntos",
+   "avisos_obligatorios": [
+    "Die IPF-Koeffizienten können aktualisiert werden"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "total": 1035.0,
+      "peso_corporal": 92.04,
+      "sexo": "hombre",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 112.855365,
+     "esperado_detalle": {
+      "coeficiente": 0.109039,
+      "puntos": 112.855365
+     },
+     "origen": "Ejemplo oficial del documento de la IPF «The IPF GL Coefficients for Relative Scoring» (2020), ejemplo 1: Inzarkin (RUS), peso 92,04 kg, total 1035,0 kg: 0,109039 × 1035,0 = 112,855365 puntos"
+    },
+    {
+     "entrada": {
+      "total": 122.5,
+      "peso_corporal": 70.5,
+      "sexo": "mujer",
+      "equipo": "clasico",
+      "prueba": "banca"
+     },
+     "esperado": 96.783453,
+     "esperado_detalle": {
+      "coeficiente": 0.790069,
+      "puntos": 96.783453
+     },
+     "origen": "Ejemplo oficial del documento de la IPF «The IPF GL Coefficients for Relative Scoring» (2020), ejemplo 2: Torronen (FIN), peso 70,50 kg, banca 122,5 kg: 0,790069 × 122,5 = 96,783453 puntos"
+    },
+    {
+     "entrada": {
+      "total": 520.0,
+      "peso_corporal": 58.51,
+      "sexo": "hombre",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 76.20028,
+     "esperado_detalle": {
+      "coeficiente": 0.146539,
+      "puntos": 76.20028
+     },
+     "origen": "Hoja oficial de la IPF «Championships-IPF-GL-example.xlsm» (World Open Championships, Dubái, nov. 2019), valores guardados en la propia hoja: Osmialowski, 58,51 kg, total 520 kg, coef. 0,146539, puntos 76,20028"
+    },
+    {
+     "entrada": {
+      "total": 610.0,
+      "peso_corporal": 58.54,
+      "sexo": "hombre",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 89.35341,
+     "esperado_detalle": {
+      "coeficiente": 0.146481,
+      "puntos": 89.35341
+     },
+     "origen": "Hoja oficial de la IPF «Championships-IPF-GL-example.xlsm» (World Open Championships, Dubái, nov. 2019), valores guardados en la propia hoja: Kubo, 58,54 kg, total 610 kg, coef. 0,146481, puntos 89,35341"
+    },
+    {
+     "entrada": {
+      "total": 497.5,
+      "peso_corporal": 68.0,
+      "sexo": "mujer",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 86.165507,
+     "esperado_detalle": {
+      "coeficiente": 0.173197,
+      "puntos": 86.165507
+     },
+     "origen": "Hoja oficial de la IPF «Championships-IPF-GL-example.xlsm» (World Open Championships, Dubái, nov. 2019), valores guardados en la propia hoja: Widari, 68 kg, total 497,5 kg, coef. 0,173197, puntos 86,165507"
+    },
+    {
+     "entrada": {
+      "total": 487.5,
+      "peso_corporal": 46.15,
+      "sexo": "mujer",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 108.319575,
+     "esperado_detalle": {
+      "coeficiente": 0.222194,
+      "puntos": 108.319575
+     },
+     "origen": "Hoja oficial de la IPF «Championships-IPF-GL-example.xlsm» (World Open Championships, Dubái, nov. 2019), valores guardados en la propia hoja: Fukushima, 46,15 kg, total 487,5 kg, coef. 0,222194, puntos 108,319575"
+    },
+    {
+     "entrada": {
+      "total": 600.0,
+      "peso_corporal": 83.0,
+      "sexo": "hombre",
+      "equipo": "clasico",
+      "prueba": "completa"
+     },
+     "esperado": 83.0562,
+     "esperado_detalle": {
+      "coeficiente": 0.138427,
+      "puntos": 83.0562
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (hombre clásico, 83 kg, 600 kg)"
+    },
+    {
+     "entrada": {
+      "total": 405.0,
+      "peso_corporal": 57.0,
+      "sexo": "mujer",
+      "equipo": "clasico",
+      "prueba": "completa"
+     },
+     "esperado": 94.99923,
+     "esperado_detalle": {
+      "coeficiente": 0.234566,
+      "puntos": 94.99923
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (mujer clásica, 57 kg, 405 kg)"
+    },
+    {
+     "entrada": {
+      "total": 200.0,
+      "peso_corporal": 105.5,
+      "sexo": "hombre",
+      "equipo": "clasico",
+      "prueba": "banca"
+     },
+     "esperado": 89.3568,
+     "esperado_detalle": {
+      "coeficiente": 0.446784,
+      "puntos": 89.3568
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (hombre clásico banca, 105,5 kg, 200 kg)"
+    },
+    {
+     "entrada": {
+      "total": 100.0,
+      "peso_corporal": 40.0,
+      "sexo": "mujer",
+      "equipo": "equipado",
+      "prueba": "banca"
+     },
+     "esperado": 89.6455,
+     "esperado_detalle": {
+      "coeficiente": 0.896455,
+      "puntos": 89.6455
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (límite inferior de peso corporal: mujer equipada banca, 40 kg, 100 kg)"
+    },
+    {
+     "entrada": {
+      "total": 350.0,
+      "peso_corporal": 200.0,
+      "sexo": "hombre",
+      "equipo": "equipado",
+      "prueba": "banca"
+     },
+     "esperado": 93.29425,
+     "esperado_detalle": {
+      "coeficiente": 0.266555,
+      "puntos": 93.29425
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (límite superior de peso corporal: hombre equipado banca, 200 kg, 350 kg)"
+    }
+   ],
+   "idioma": "de",
+   "pais": "DE",
+   "calculadora": "ipf_gl_puntos"
+  },
+  {
+   "id": "ipf_gl_puntos__en-gb",
+   "descripcion": "IPF GL points for powerlifting: your result relative to bodyweight, using the official coefficients of the International Powerlifting Federation.",
+   "fuente": "International Powerlifting Federation (IPF), «The IPF GL Coefficients for Relative Scoring» (mayo de 2020): coeficiente = 100 / (A − B · e^(−C · Bwt)), con A, B y C de la tabla 1 por sexo, modalidad y prueba; coeficiente redondeado a 6 decimales y multiplicado por el resultado. Constantes comprobadas también en la hoja oficial de la IPF «Championships-IPF-GL.xlsm»",
+   "url_fuente": "https://www.powerlifting.sport/fileadmin/ipf/data/ipf-formula/IPF_GL_Coefficients-2020.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "puntos = coeficiente × resultado (kg); coeficiente = redondeo a 6 decimales de 100 / (A − B · e^(−C · peso corporal)); A, B, C de la tabla 1 de la IPF según sexo, modalidad (clásico/equipado) y prueba (total/banca)",
+   "verificado_el": "2026-12-19",
+   "modulo": "ipf_gl_puntos",
+   "avisos_obligatorios": [
+    "IPF coefficients may be updated"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "total": 1035.0,
+      "peso_corporal": 92.04,
+      "sexo": "hombre",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 112.855365,
+     "esperado_detalle": {
+      "coeficiente": 0.109039,
+      "puntos": 112.855365
+     },
+     "origen": "Ejemplo oficial del documento de la IPF «The IPF GL Coefficients for Relative Scoring» (2020), ejemplo 1: Inzarkin (RUS), peso 92,04 kg, total 1035,0 kg: 0,109039 × 1035,0 = 112,855365 puntos"
+    },
+    {
+     "entrada": {
+      "total": 122.5,
+      "peso_corporal": 70.5,
+      "sexo": "mujer",
+      "equipo": "clasico",
+      "prueba": "banca"
+     },
+     "esperado": 96.783453,
+     "esperado_detalle": {
+      "coeficiente": 0.790069,
+      "puntos": 96.783453
+     },
+     "origen": "Ejemplo oficial del documento de la IPF «The IPF GL Coefficients for Relative Scoring» (2020), ejemplo 2: Torronen (FIN), peso 70,50 kg, banca 122,5 kg: 0,790069 × 122,5 = 96,783453 puntos"
+    },
+    {
+     "entrada": {
+      "total": 520.0,
+      "peso_corporal": 58.51,
+      "sexo": "hombre",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 76.20028,
+     "esperado_detalle": {
+      "coeficiente": 0.146539,
+      "puntos": 76.20028
+     },
+     "origen": "Hoja oficial de la IPF «Championships-IPF-GL-example.xlsm» (World Open Championships, Dubái, nov. 2019), valores guardados en la propia hoja: Osmialowski, 58,51 kg, total 520 kg, coef. 0,146539, puntos 76,20028"
+    },
+    {
+     "entrada": {
+      "total": 610.0,
+      "peso_corporal": 58.54,
+      "sexo": "hombre",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 89.35341,
+     "esperado_detalle": {
+      "coeficiente": 0.146481,
+      "puntos": 89.35341
+     },
+     "origen": "Hoja oficial de la IPF «Championships-IPF-GL-example.xlsm» (World Open Championships, Dubái, nov. 2019), valores guardados en la propia hoja: Kubo, 58,54 kg, total 610 kg, coef. 0,146481, puntos 89,35341"
+    },
+    {
+     "entrada": {
+      "total": 497.5,
+      "peso_corporal": 68.0,
+      "sexo": "mujer",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 86.165507,
+     "esperado_detalle": {
+      "coeficiente": 0.173197,
+      "puntos": 86.165507
+     },
+     "origen": "Hoja oficial de la IPF «Championships-IPF-GL-example.xlsm» (World Open Championships, Dubái, nov. 2019), valores guardados en la propia hoja: Widari, 68 kg, total 497,5 kg, coef. 0,173197, puntos 86,165507"
+    },
+    {
+     "entrada": {
+      "total": 487.5,
+      "peso_corporal": 46.15,
+      "sexo": "mujer",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 108.319575,
+     "esperado_detalle": {
+      "coeficiente": 0.222194,
+      "puntos": 108.319575
+     },
+     "origen": "Hoja oficial de la IPF «Championships-IPF-GL-example.xlsm» (World Open Championships, Dubái, nov. 2019), valores guardados en la propia hoja: Fukushima, 46,15 kg, total 487,5 kg, coef. 0,222194, puntos 108,319575"
+    },
+    {
+     "entrada": {
+      "total": 600.0,
+      "peso_corporal": 83.0,
+      "sexo": "hombre",
+      "equipo": "clasico",
+      "prueba": "completa"
+     },
+     "esperado": 83.0562,
+     "esperado_detalle": {
+      "coeficiente": 0.138427,
+      "puntos": 83.0562
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (hombre clásico, 83 kg, 600 kg)"
+    },
+    {
+     "entrada": {
+      "total": 405.0,
+      "peso_corporal": 57.0,
+      "sexo": "mujer",
+      "equipo": "clasico",
+      "prueba": "completa"
+     },
+     "esperado": 94.99923,
+     "esperado_detalle": {
+      "coeficiente": 0.234566,
+      "puntos": 94.99923
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (mujer clásica, 57 kg, 405 kg)"
+    },
+    {
+     "entrada": {
+      "total": 200.0,
+      "peso_corporal": 105.5,
+      "sexo": "hombre",
+      "equipo": "clasico",
+      "prueba": "banca"
+     },
+     "esperado": 89.3568,
+     "esperado_detalle": {
+      "coeficiente": 0.446784,
+      "puntos": 89.3568
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (hombre clásico banca, 105,5 kg, 200 kg)"
+    },
+    {
+     "entrada": {
+      "total": 100.0,
+      "peso_corporal": 40.0,
+      "sexo": "mujer",
+      "equipo": "equipado",
+      "prueba": "banca"
+     },
+     "esperado": 89.6455,
+     "esperado_detalle": {
+      "coeficiente": 0.896455,
+      "puntos": 89.6455
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (límite inferior de peso corporal: mujer equipada banca, 40 kg, 100 kg)"
+    },
+    {
+     "entrada": {
+      "total": 350.0,
+      "peso_corporal": 200.0,
+      "sexo": "hombre",
+      "equipo": "equipado",
+      "prueba": "banca"
+     },
+     "esperado": 93.29425,
+     "esperado_detalle": {
+      "coeficiente": 0.266555,
+      "puntos": 93.29425
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (límite superior de peso corporal: hombre equipado banca, 200 kg, 350 kg)"
+    }
+   ],
+   "idioma": "en-gb",
+   "pais": "GB",
+   "calculadora": "ipf_gl_puntos"
+  },
+  {
+   "id": "ipf_gl_puntos__en-us",
+   "descripcion": "IPF GL points for powerlifting: your result relative to bodyweight, using the official coefficients of the International Powerlifting Federation.",
+   "fuente": "International Powerlifting Federation (IPF), «The IPF GL Coefficients for Relative Scoring» (mayo de 2020): coeficiente = 100 / (A − B · e^(−C · Bwt)), con A, B y C de la tabla 1 por sexo, modalidad y prueba; coeficiente redondeado a 6 decimales y multiplicado por el resultado. Constantes comprobadas también en la hoja oficial de la IPF «Championships-IPF-GL.xlsm»",
+   "url_fuente": "https://www.powerlifting.sport/fileadmin/ipf/data/ipf-formula/IPF_GL_Coefficients-2020.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "puntos = coeficiente × resultado (kg); coeficiente = redondeo a 6 decimales de 100 / (A − B · e^(−C · peso corporal)); A, B, C de la tabla 1 de la IPF según sexo, modalidad (clásico/equipado) y prueba (total/banca)",
+   "verificado_el": "2026-12-19",
+   "modulo": "ipf_gl_puntos",
+   "avisos_obligatorios": [
+    "IPF coefficients may be updated"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "total": 1035.0,
+      "peso_corporal": 92.04,
+      "sexo": "hombre",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 112.855365,
+     "esperado_detalle": {
+      "coeficiente": 0.109039,
+      "puntos": 112.855365
+     },
+     "origen": "Ejemplo oficial del documento de la IPF «The IPF GL Coefficients for Relative Scoring» (2020), ejemplo 1: Inzarkin (RUS), peso 92,04 kg, total 1035,0 kg: 0,109039 × 1035,0 = 112,855365 puntos"
+    },
+    {
+     "entrada": {
+      "total": 122.5,
+      "peso_corporal": 70.5,
+      "sexo": "mujer",
+      "equipo": "clasico",
+      "prueba": "banca"
+     },
+     "esperado": 96.783453,
+     "esperado_detalle": {
+      "coeficiente": 0.790069,
+      "puntos": 96.783453
+     },
+     "origen": "Ejemplo oficial del documento de la IPF «The IPF GL Coefficients for Relative Scoring» (2020), ejemplo 2: Torronen (FIN), peso 70,50 kg, banca 122,5 kg: 0,790069 × 122,5 = 96,783453 puntos"
+    },
+    {
+     "entrada": {
+      "total": 520.0,
+      "peso_corporal": 58.51,
+      "sexo": "hombre",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 76.20028,
+     "esperado_detalle": {
+      "coeficiente": 0.146539,
+      "puntos": 76.20028
+     },
+     "origen": "Hoja oficial de la IPF «Championships-IPF-GL-example.xlsm» (World Open Championships, Dubái, nov. 2019), valores guardados en la propia hoja: Osmialowski, 58,51 kg, total 520 kg, coef. 0,146539, puntos 76,20028"
+    },
+    {
+     "entrada": {
+      "total": 610.0,
+      "peso_corporal": 58.54,
+      "sexo": "hombre",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 89.35341,
+     "esperado_detalle": {
+      "coeficiente": 0.146481,
+      "puntos": 89.35341
+     },
+     "origen": "Hoja oficial de la IPF «Championships-IPF-GL-example.xlsm» (World Open Championships, Dubái, nov. 2019), valores guardados en la propia hoja: Kubo, 58,54 kg, total 610 kg, coef. 0,146481, puntos 89,35341"
+    },
+    {
+     "entrada": {
+      "total": 497.5,
+      "peso_corporal": 68.0,
+      "sexo": "mujer",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 86.165507,
+     "esperado_detalle": {
+      "coeficiente": 0.173197,
+      "puntos": 86.165507
+     },
+     "origen": "Hoja oficial de la IPF «Championships-IPF-GL-example.xlsm» (World Open Championships, Dubái, nov. 2019), valores guardados en la propia hoja: Widari, 68 kg, total 497,5 kg, coef. 0,173197, puntos 86,165507"
+    },
+    {
+     "entrada": {
+      "total": 487.5,
+      "peso_corporal": 46.15,
+      "sexo": "mujer",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 108.319575,
+     "esperado_detalle": {
+      "coeficiente": 0.222194,
+      "puntos": 108.319575
+     },
+     "origen": "Hoja oficial de la IPF «Championships-IPF-GL-example.xlsm» (World Open Championships, Dubái, nov. 2019), valores guardados en la propia hoja: Fukushima, 46,15 kg, total 487,5 kg, coef. 0,222194, puntos 108,319575"
+    },
+    {
+     "entrada": {
+      "total": 600.0,
+      "peso_corporal": 83.0,
+      "sexo": "hombre",
+      "equipo": "clasico",
+      "prueba": "completa"
+     },
+     "esperado": 83.0562,
+     "esperado_detalle": {
+      "coeficiente": 0.138427,
+      "puntos": 83.0562
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (hombre clásico, 83 kg, 600 kg)"
+    },
+    {
+     "entrada": {
+      "total": 405.0,
+      "peso_corporal": 57.0,
+      "sexo": "mujer",
+      "equipo": "clasico",
+      "prueba": "completa"
+     },
+     "esperado": 94.99923,
+     "esperado_detalle": {
+      "coeficiente": 0.234566,
+      "puntos": 94.99923
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (mujer clásica, 57 kg, 405 kg)"
+    },
+    {
+     "entrada": {
+      "total": 200.0,
+      "peso_corporal": 105.5,
+      "sexo": "hombre",
+      "equipo": "clasico",
+      "prueba": "banca"
+     },
+     "esperado": 89.3568,
+     "esperado_detalle": {
+      "coeficiente": 0.446784,
+      "puntos": 89.3568
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (hombre clásico banca, 105,5 kg, 200 kg)"
+    },
+    {
+     "entrada": {
+      "total": 100.0,
+      "peso_corporal": 40.0,
+      "sexo": "mujer",
+      "equipo": "equipado",
+      "prueba": "banca"
+     },
+     "esperado": 89.6455,
+     "esperado_detalle": {
+      "coeficiente": 0.896455,
+      "puntos": 89.6455
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (límite inferior de peso corporal: mujer equipada banca, 40 kg, 100 kg)"
+    },
+    {
+     "entrada": {
+      "total": 350.0,
+      "peso_corporal": 200.0,
+      "sexo": "hombre",
+      "equipo": "equipado",
+      "prueba": "banca"
+     },
+     "esperado": 93.29425,
+     "esperado_detalle": {
+      "coeficiente": 0.266555,
+      "puntos": 93.29425
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (límite superior de peso corporal: hombre equipado banca, 200 kg, 350 kg)"
+    }
+   ],
+   "idioma": "en-us",
+   "pais": "US",
+   "calculadora": "ipf_gl_puntos"
+  },
+  {
+   "id": "ipf_gl_puntos__fr",
+   "descripcion": "Points IPF GL en force athlétique : votre résultat relatif au poids de corps avec les coefficients officiels de la Fédération internationale (IPF).",
+   "fuente": "International Powerlifting Federation (IPF), «The IPF GL Coefficients for Relative Scoring» (mayo de 2020): coeficiente = 100 / (A − B · e^(−C · Bwt)), con A, B y C de la tabla 1 por sexo, modalidad y prueba; coeficiente redondeado a 6 decimales y multiplicado por el resultado. Constantes comprobadas también en la hoja oficial de la IPF «Championships-IPF-GL.xlsm»",
+   "url_fuente": "https://www.powerlifting.sport/fileadmin/ipf/data/ipf-formula/IPF_GL_Coefficients-2020.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "puntos = coeficiente × resultado (kg); coeficiente = redondeo a 6 decimales de 100 / (A − B · e^(−C · peso corporal)); A, B, C de la tabla 1 de la IPF según sexo, modalidad (clásico/equipado) y prueba (total/banca)",
+   "verificado_el": "2026-12-19",
+   "modulo": "ipf_gl_puntos",
+   "avisos_obligatorios": [
+    "Les coefficients de l'IPF peuvent être mis à jour"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "total": 1035.0,
+      "peso_corporal": 92.04,
+      "sexo": "hombre",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 112.855365,
+     "esperado_detalle": {
+      "coeficiente": 0.109039,
+      "puntos": 112.855365
+     },
+     "origen": "Ejemplo oficial del documento de la IPF «The IPF GL Coefficients for Relative Scoring» (2020), ejemplo 1: Inzarkin (RUS), peso 92,04 kg, total 1035,0 kg: 0,109039 × 1035,0 = 112,855365 puntos"
+    },
+    {
+     "entrada": {
+      "total": 122.5,
+      "peso_corporal": 70.5,
+      "sexo": "mujer",
+      "equipo": "clasico",
+      "prueba": "banca"
+     },
+     "esperado": 96.783453,
+     "esperado_detalle": {
+      "coeficiente": 0.790069,
+      "puntos": 96.783453
+     },
+     "origen": "Ejemplo oficial del documento de la IPF «The IPF GL Coefficients for Relative Scoring» (2020), ejemplo 2: Torronen (FIN), peso 70,50 kg, banca 122,5 kg: 0,790069 × 122,5 = 96,783453 puntos"
+    },
+    {
+     "entrada": {
+      "total": 520.0,
+      "peso_corporal": 58.51,
+      "sexo": "hombre",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 76.20028,
+     "esperado_detalle": {
+      "coeficiente": 0.146539,
+      "puntos": 76.20028
+     },
+     "origen": "Hoja oficial de la IPF «Championships-IPF-GL-example.xlsm» (World Open Championships, Dubái, nov. 2019), valores guardados en la propia hoja: Osmialowski, 58,51 kg, total 520 kg, coef. 0,146539, puntos 76,20028"
+    },
+    {
+     "entrada": {
+      "total": 610.0,
+      "peso_corporal": 58.54,
+      "sexo": "hombre",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 89.35341,
+     "esperado_detalle": {
+      "coeficiente": 0.146481,
+      "puntos": 89.35341
+     },
+     "origen": "Hoja oficial de la IPF «Championships-IPF-GL-example.xlsm» (World Open Championships, Dubái, nov. 2019), valores guardados en la propia hoja: Kubo, 58,54 kg, total 610 kg, coef. 0,146481, puntos 89,35341"
+    },
+    {
+     "entrada": {
+      "total": 497.5,
+      "peso_corporal": 68.0,
+      "sexo": "mujer",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 86.165507,
+     "esperado_detalle": {
+      "coeficiente": 0.173197,
+      "puntos": 86.165507
+     },
+     "origen": "Hoja oficial de la IPF «Championships-IPF-GL-example.xlsm» (World Open Championships, Dubái, nov. 2019), valores guardados en la propia hoja: Widari, 68 kg, total 497,5 kg, coef. 0,173197, puntos 86,165507"
+    },
+    {
+     "entrada": {
+      "total": 487.5,
+      "peso_corporal": 46.15,
+      "sexo": "mujer",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 108.319575,
+     "esperado_detalle": {
+      "coeficiente": 0.222194,
+      "puntos": 108.319575
+     },
+     "origen": "Hoja oficial de la IPF «Championships-IPF-GL-example.xlsm» (World Open Championships, Dubái, nov. 2019), valores guardados en la propia hoja: Fukushima, 46,15 kg, total 487,5 kg, coef. 0,222194, puntos 108,319575"
+    },
+    {
+     "entrada": {
+      "total": 600.0,
+      "peso_corporal": 83.0,
+      "sexo": "hombre",
+      "equipo": "clasico",
+      "prueba": "completa"
+     },
+     "esperado": 83.0562,
+     "esperado_detalle": {
+      "coeficiente": 0.138427,
+      "puntos": 83.0562
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (hombre clásico, 83 kg, 600 kg)"
+    },
+    {
+     "entrada": {
+      "total": 405.0,
+      "peso_corporal": 57.0,
+      "sexo": "mujer",
+      "equipo": "clasico",
+      "prueba": "completa"
+     },
+     "esperado": 94.99923,
+     "esperado_detalle": {
+      "coeficiente": 0.234566,
+      "puntos": 94.99923
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (mujer clásica, 57 kg, 405 kg)"
+    },
+    {
+     "entrada": {
+      "total": 200.0,
+      "peso_corporal": 105.5,
+      "sexo": "hombre",
+      "equipo": "clasico",
+      "prueba": "banca"
+     },
+     "esperado": 89.3568,
+     "esperado_detalle": {
+      "coeficiente": 0.446784,
+      "puntos": 89.3568
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (hombre clásico banca, 105,5 kg, 200 kg)"
+    },
+    {
+     "entrada": {
+      "total": 100.0,
+      "peso_corporal": 40.0,
+      "sexo": "mujer",
+      "equipo": "equipado",
+      "prueba": "banca"
+     },
+     "esperado": 89.6455,
+     "esperado_detalle": {
+      "coeficiente": 0.896455,
+      "puntos": 89.6455
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (límite inferior de peso corporal: mujer equipada banca, 40 kg, 100 kg)"
+    },
+    {
+     "entrada": {
+      "total": 350.0,
+      "peso_corporal": 200.0,
+      "sexo": "hombre",
+      "equipo": "equipado",
+      "prueba": "banca"
+     },
+     "esperado": 93.29425,
+     "esperado_detalle": {
+      "coeficiente": 0.266555,
+      "puntos": 93.29425
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (límite superior de peso corporal: hombre equipado banca, 200 kg, 350 kg)"
+    }
+   ],
+   "idioma": "fr",
+   "pais": "FR",
+   "calculadora": "ipf_gl_puntos"
+  },
+  {
+   "id": "ipf_gl_puntos__it",
+   "descripcion": "Punti IPF GL nella powerlifting: il tuo risultato in relazione al peso corporeo con i coefficienti ufficiali della International Powerlifting Federation.",
+   "fuente": "International Powerlifting Federation (IPF), «The IPF GL Coefficients for Relative Scoring» (mayo de 2020): coeficiente = 100 / (A − B · e^(−C · Bwt)), con A, B y C de la tabla 1 por sexo, modalidad y prueba; coeficiente redondeado a 6 decimales y multiplicado por el resultado. Constantes comprobadas también en la hoja oficial de la IPF «Championships-IPF-GL.xlsm»",
+   "url_fuente": "https://www.powerlifting.sport/fileadmin/ipf/data/ipf-formula/IPF_GL_Coefficients-2020.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "puntos = coeficiente × resultado (kg); coeficiente = redondeo a 6 decimales de 100 / (A − B · e^(−C · peso corporal)); A, B, C de la tabla 1 de la IPF según sexo, modalidad (clásico/equipado) y prueba (total/banca)",
+   "verificado_el": "2026-12-19",
+   "modulo": "ipf_gl_puntos",
+   "avisos_obligatorios": [
+    "I coefficienti dell'IPF possono essere aggiornati"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "total": 1035.0,
+      "peso_corporal": 92.04,
+      "sexo": "hombre",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 112.855365,
+     "esperado_detalle": {
+      "coeficiente": 0.109039,
+      "puntos": 112.855365
+     },
+     "origen": "Ejemplo oficial del documento de la IPF «The IPF GL Coefficients for Relative Scoring» (2020), ejemplo 1: Inzarkin (RUS), peso 92,04 kg, total 1035,0 kg: 0,109039 × 1035,0 = 112,855365 puntos"
+    },
+    {
+     "entrada": {
+      "total": 122.5,
+      "peso_corporal": 70.5,
+      "sexo": "mujer",
+      "equipo": "clasico",
+      "prueba": "banca"
+     },
+     "esperado": 96.783453,
+     "esperado_detalle": {
+      "coeficiente": 0.790069,
+      "puntos": 96.783453
+     },
+     "origen": "Ejemplo oficial del documento de la IPF «The IPF GL Coefficients for Relative Scoring» (2020), ejemplo 2: Torronen (FIN), peso 70,50 kg, banca 122,5 kg: 0,790069 × 122,5 = 96,783453 puntos"
+    },
+    {
+     "entrada": {
+      "total": 520.0,
+      "peso_corporal": 58.51,
+      "sexo": "hombre",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 76.20028,
+     "esperado_detalle": {
+      "coeficiente": 0.146539,
+      "puntos": 76.20028
+     },
+     "origen": "Hoja oficial de la IPF «Championships-IPF-GL-example.xlsm» (World Open Championships, Dubái, nov. 2019), valores guardados en la propia hoja: Osmialowski, 58,51 kg, total 520 kg, coef. 0,146539, puntos 76,20028"
+    },
+    {
+     "entrada": {
+      "total": 610.0,
+      "peso_corporal": 58.54,
+      "sexo": "hombre",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 89.35341,
+     "esperado_detalle": {
+      "coeficiente": 0.146481,
+      "puntos": 89.35341
+     },
+     "origen": "Hoja oficial de la IPF «Championships-IPF-GL-example.xlsm» (World Open Championships, Dubái, nov. 2019), valores guardados en la propia hoja: Kubo, 58,54 kg, total 610 kg, coef. 0,146481, puntos 89,35341"
+    },
+    {
+     "entrada": {
+      "total": 497.5,
+      "peso_corporal": 68.0,
+      "sexo": "mujer",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 86.165507,
+     "esperado_detalle": {
+      "coeficiente": 0.173197,
+      "puntos": 86.165507
+     },
+     "origen": "Hoja oficial de la IPF «Championships-IPF-GL-example.xlsm» (World Open Championships, Dubái, nov. 2019), valores guardados en la propia hoja: Widari, 68 kg, total 497,5 kg, coef. 0,173197, puntos 86,165507"
+    },
+    {
+     "entrada": {
+      "total": 487.5,
+      "peso_corporal": 46.15,
+      "sexo": "mujer",
+      "equipo": "equipado",
+      "prueba": "completa"
+     },
+     "esperado": 108.319575,
+     "esperado_detalle": {
+      "coeficiente": 0.222194,
+      "puntos": 108.319575
+     },
+     "origen": "Hoja oficial de la IPF «Championships-IPF-GL-example.xlsm» (World Open Championships, Dubái, nov. 2019), valores guardados en la propia hoja: Fukushima, 46,15 kg, total 487,5 kg, coef. 0,222194, puntos 108,319575"
+    },
+    {
+     "entrada": {
+      "total": 600.0,
+      "peso_corporal": 83.0,
+      "sexo": "hombre",
+      "equipo": "clasico",
+      "prueba": "completa"
+     },
+     "esperado": 83.0562,
+     "esperado_detalle": {
+      "coeficiente": 0.138427,
+      "puntos": 83.0562
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (hombre clásico, 83 kg, 600 kg)"
+    },
+    {
+     "entrada": {
+      "total": 405.0,
+      "peso_corporal": 57.0,
+      "sexo": "mujer",
+      "equipo": "clasico",
+      "prueba": "completa"
+     },
+     "esperado": 94.99923,
+     "esperado_detalle": {
+      "coeficiente": 0.234566,
+      "puntos": 94.99923
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (mujer clásica, 57 kg, 405 kg)"
+    },
+    {
+     "entrada": {
+      "total": 200.0,
+      "peso_corporal": 105.5,
+      "sexo": "hombre",
+      "equipo": "clasico",
+      "prueba": "banca"
+     },
+     "esperado": 89.3568,
+     "esperado_detalle": {
+      "coeficiente": 0.446784,
+      "puntos": 89.3568
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (hombre clásico banca, 105,5 kg, 200 kg)"
+    },
+    {
+     "entrada": {
+      "total": 100.0,
+      "peso_corporal": 40.0,
+      "sexo": "mujer",
+      "equipo": "equipado",
+      "prueba": "banca"
+     },
+     "esperado": 89.6455,
+     "esperado_detalle": {
+      "coeficiente": 0.896455,
+      "puntos": 89.6455
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (límite inferior de peso corporal: mujer equipada banca, 40 kg, 100 kg)"
+    },
+    {
+     "entrada": {
+      "total": 350.0,
+      "peso_corporal": 200.0,
+      "sexo": "hombre",
+      "equipo": "equipado",
+      "prueba": "banca"
+     },
+     "esperado": 93.29425,
+     "esperado_detalle": {
+      "coeficiente": 0.266555,
+      "puntos": 93.29425
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 50 cifras (Python Decimal, sin usar el módulo de la calculadora): coeficiente 100/(A−B·e^(−C·peso)) con los A, B, C de la tabla 1 de la IPF, redondeado a 6 decimales y multiplicado por el total (límite superior de peso corporal: hombre equipado banca, 200 kg, 350 kg)"
+    }
+   ],
+   "idioma": "it",
+   "pais": "IT",
+   "calculadora": "ipf_gl_puntos"
   }
  ]
 }
