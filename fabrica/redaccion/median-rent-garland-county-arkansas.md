@@ -12,7 +12,7 @@ Two comparisons tell different stories for Garland County. Against the rest of A
 
 ### A state that is itself low
 
-Arkansas has a median of $947, and the state ranks 49th of 51 places (states and D.C.) That is why a county that looks modest nationally can still be near the front locally. Garland County is $19 above the state figure, a gap of 2.0%. The state's own margin of error is only $6, so that small gap is worth noting, but it is not large.
+Arkansas has a median of $947, and the state ranks 49th of 51 places (states and D.C.). That is why a county that looks modest nationally can still be near the front locally. Garland County is $19 above the state figure, a gap of 2.0%. The state's own margin of error is only $6, so that small gap is worth noting, but it is not large.
 
 ### The counties on either side
 
