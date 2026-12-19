@@ -1,0 +1,135 @@
+{
+ "formula": {
+  "id": "ahorro_objetivo__it",
+  "descripcion": "Risparmio mensile necessario per raggiungere un obiettivo in N anni con un rendimento annuo ipotizzato (annualità, versamento a fine mese).",
+  "fuente": "Banca d'Italia, Quaderni didattici «Tutti per uno, economia per tutti» (guida per gli insegnanti, scuola secondaria di secondo grado), capitolo 4.4 «Matematica finanziaria di base»: «La formula base della capitalizzazione composta è quella già presentata: Ct+n = Ct · (1 + i)^n». La rata mensile e il risultato sono una deduzione matematica propria a partire da questa formula, non cifre della fonte.",
+  "url_fuente": "https://www.bancaditalia.it/pubblicazioni/quaderni-didattici/tuttixuno/72447E_GUIDA_INSEGNANTI_SUPERIORI.pdf",
+  "tipo_fuente": "oficial",
+  "formula": "A = (Objetivo − C0 · (1 + i)^n) · i / ((1 + i)^n − 1), con i = rentabilidad anual / 12 y n = 12 · años (si i = 0, A = (Objetivo − C0) / n; si C0 · (1 + i)^n ya alcanza el objetivo, A = 0)",
+  "verificado_el": "2026-12-19",
+  "modulo": "ahorro_objetivo",
+  "avisos_obligatorios": [
+   "Il rendimento non è garantito"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "objetivo": 12000,
+     "capital_actual": 0,
+     "rentabilidad": 0,
+     "anios": 5
+    },
+    "esperado": 200.0,
+    "esperado_detalle": {
+     "total_aportado": 12000.0,
+     "intereses": 0.0,
+     "capital_final": 12000.0,
+     "ya_alcanzado": false
+    },
+    "origen": "Sin rentabilidad: 12.000 € / 60 meses = 200 €, aritmética directa"
+   },
+   {
+    "entrada": {
+     "objetivo": 12000,
+     "capital_actual": 2000,
+     "rentabilidad": 0,
+     "anios": 5
+    },
+    "esperado": 166.67,
+    "origen": "Sin rentabilidad: (12.000 − 2.000) / 60 meses = 166,67 €, aritmética directa"
+   },
+   {
+    "entrada": {
+     "objetivo": 10000,
+     "capital_actual": 0,
+     "rentabilidad": 3,
+     "anios": 10
+    },
+    "esperado": 71.56,
+    "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "objetivo": 30000,
+     "capital_actual": 5000,
+     "rentabilidad": 4,
+     "anios": 8
+    },
+    "esperado": 204.73,
+    "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "objetivo": 100000,
+     "capital_actual": 0,
+     "rentabilidad": 5,
+     "anios": 20
+    },
+    "esperado": 243.29,
+    "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "objetivo": 10000,
+     "capital_actual": 20000,
+     "rentabilidad": 2,
+     "anios": 3
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "ya_alcanzado": true,
+     "total_aportado": 20000.0
+    },
+    "origen": "Caso límite: 20.000 € ya superan el objetivo de 10.000 € sin aportar nada (con rentabilidad 2 % positiva)"
+   },
+   {
+    "entrada": {
+     "objetivo": 47526.55,
+     "capital_actual": 10000,
+     "rentabilidad": 5,
+     "anios": 10
+    },
+    "esperado": 200.0,
+    "origen": "Inverso del caso verificado de la calculadora de interés compuesto (10.000 € iniciales, 200 €/mes, 5 %, 10 años dan 47.526,55 € por simulación mes a mes)"
+   },
+   {
+    "entrada": {
+     "objetivo": 25000,
+     "capital_actual": 1000,
+     "rentabilidad": -2,
+     "anios": 6
+    },
+    "esperado": 355.12,
+    "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada (rentabilidad negativa)"
+   }
+  ],
+  "calculadora": "ahorro_objetivo",
+  "idioma": "it",
+  "pais": "IT",
+  "referencias": [
+   "Banca d'Italia, Quaderni didattici «Tutti per uno, economia per tutti» (guida per gli insegnanti, scuola secondaria di secondo grado), capitolo 4.4 «Matematica finanziaria di base»: «La formula base della capitalizzazione composta è quella già presentata: Ct+n = Ct · (1 + i)^n». La rata mensile e il risultato sono una deduzione matematica propria a partire da questa formula, non cifre della fonte. (documento abierto y comprobado el 19/12/2026)."
+  ]
+ },
+ "tema": {
+  "id": "calc-ahorro-objetivo-it",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "ahorro_objetivo__it",
+  "slug": "calcolatore-risparmio-obiettivo-quanto-risparmiare-al-mese",
+  "titulo_provisional": "Calcolatore di risparmio: quanto risparmiare al mese per un obiettivo",
+  "palabras_clave": [
+   "quanto risparmiare al mese",
+   "calcolatore risparmio",
+   "calcolo risparmio mensile",
+   "simulatore risparmio obiettivo",
+   "piano di accumulo calcolatore",
+   "risparmiare per un obiettivo",
+   "calcolare rata di risparmio",
+   "simulatore risparmio con interessi"
+  ],
+  "idioma": "it",
+  "pais": "IT",
+  "grupo": "ahorro_objetivo"
+ },
+ "dominios_nuevos": []
+}

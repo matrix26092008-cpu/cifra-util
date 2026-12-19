@@ -1,0 +1,85 @@
+{
+ "meta": {
+  "nombre_corto": "Calculateur du temps pour atteindre un objectif d'épargne",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Le rendement n'est pas garanti et ce n'est pas un conseil financier.",
+  "aviso_texto": "Le rendement n'est pas garanti. La durée dépend du rendement annuel que VOUS supposez et utilise la même valeur chaque mois. Les rendements réels montent et descendent et peuvent être négatifs. Le résultat n'inclut ni frais ni impôts. C'est une simulation indicative, pas une recommandation.",
+  "nota_metodo": "Intérêts composés avec capitalisation mensuelle (cn = c0 (1 + t)^n, programme de mathématiques du ministère de l'Éducation nationale, calculs commerciaux et financiers) et un versement en fin de chaque mois. La durée est le premier mois où le capital atteint l'objectif, calculé mois par mois. Rendement constant et supposé ; sans frais ni impôts. Votre situation personnelle peut différer.",
+  "formula_html": "Capital du mois m = C<sub>0</sub> · (1 + i)<sup>m</sup> + V · ((1 + i)<sup>m</sup> − 1) / i, avec V le versement mensuel, C<sub>0</sub> le capital actuel et i = rendement annuel / 12 (si i = 0 : C<sub>0</sub> + V · m). Le résultat est le premier mois m où ce capital atteint l'objectif (0 si C<sub>0</sub> l'atteint déjà)."
+ },
+ "t": {
+  "titulo": "Combien de temps pour atteindre votre objectif d'épargne ?",
+  "ejemplo": "Valeurs d'exemple : remplacez-les par les vôtres.",
+  "objetivo": "Somme que vous voulez réunir",
+  "capital_actual": "Ce que vous avez déjà épargné",
+  "aportacion_mensual": "Ce que vous épargnez chaque mois",
+  "rentabilidad": "Rendement annuel supposé",
+  "ayuda_rentabilidad": "Le rendement est une hypothèse de votre part, ni une donnée ni une promesse. Le rendement n'est pas garanti.",
+  "res_tiempo": "Temps pour atteindre l'objectif",
+  "res_aportado": "Ce que vous versez vous-même (déjà épargné + versements)",
+  "res_intereses": "Intérêts supposés",
+  "res_final": "Capital à l'arrivée",
+  "ya": "Vous l'avez déjà atteint",
+  "anio_s": "an",
+  "anio_p": "ans",
+  "mes_s": "mois",
+  "mes_p": "mois",
+  "y": "et",
+  "graf_titulo": "Ce que vous versez et ce qui s'ajoute, année par année",
+  "leg_aportado": "Versé",
+  "leg_intereses": "Intérêts",
+  "tabla_resumen": "Voir le tableau par année",
+  "th_anio": "Année",
+  "th_aportado": "Total versé",
+  "th_capital": "Capital cumulé",
+  "th_intereses": "Intérêts",
+  "nota_cifra": "{m} mois au total, avec le versement en fin de chaque mois",
+  "nota_alcanzado": "Avec ce que vous avez déjà, vous atteignez l'objectif sans épargner davantage",
+  "aria_graf": "Total versé et intérêts cumulés par année",
+  "leer": "Année {a} : capital {c} · versé {p} · intérêts {i}",
+  "voz": "Il vous faudra {t} pour atteindre l'objectif ; intérêts supposés {i}."
+ },
+ "err": {
+  "objetivo": "Saisissez un objectif supérieur à 0.",
+  "capital_actual": "Saisissez ce que vous avez déjà épargné (0 si vous partez de zéro).",
+  "aportacion_mensual": "Saisissez ce que vous épargnez par mois (0 si rien).",
+  "rentabilidad": "Le rendement supposé doit être compris entre -50 % et 100 %.",
+  "inalcanzable": "Avec ces données, l'objectif n'est pas atteint en 100 ans. Augmentez l'épargne mensuelle ou le rendement."
+ },
+ "cfg": {
+  "campos": {
+   "objetivo": {
+    "min": 1,
+    "max": 10000000000,
+    "rmin": 1000,
+    "rmax": 500000,
+    "paso_rango": 1000,
+    "valor": 20000
+   },
+   "capital_actual": {
+    "min": 0,
+    "max": 10000000000,
+    "rmin": 0,
+    "rmax": 200000,
+    "paso_rango": 500,
+    "valor": 1000
+   },
+   "aportacion_mensual": {
+    "min": 0,
+    "max": 10000000000,
+    "rmin": 0,
+    "rmax": 5000,
+    "paso_rango": 10,
+    "valor": 200
+   },
+   "rentabilidad": {
+    "min": -50,
+    "max": 100,
+    "rmin": -5,
+    "rmax": 15,
+    "paso_rango": 0.1,
+    "valor": 3
+   }
+  }
+ }
+}

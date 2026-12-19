@@ -1,0 +1,135 @@
+{
+ "formula": {
+  "id": "ahorro_objetivo__en-us",
+  "descripcion": "Monthly savings needed to reach a goal in N years with an assumed annual return (annuity, deposit at the end of each month).",
+  "fuente": "U.S. Securities and Exchange Commission (SEC), Investor.gov, «Savings Goal Calculator»: «Calculate how much money you need to contribute each month in order to arrive at a specific savings goal», with savings goal, initial investment, years to grow, estimated annual interest rate and compounding frequency as inputs. The monthly amount and the result are our own mathematical derivation from that formula, not figures from the source.",
+  "url_fuente": "https://www.investor.gov/financial-tools-calculators/calculators/savings-goal-calculator",
+  "tipo_fuente": "oficial",
+  "formula": "A = (Objetivo − C0 · (1 + i)^n) · i / ((1 + i)^n − 1), con i = rentabilidad anual / 12 y n = 12 · años (si i = 0, A = (Objetivo − C0) / n; si C0 · (1 + i)^n ya alcanza el objetivo, A = 0)",
+  "verificado_el": "2026-12-19",
+  "modulo": "ahorro_objetivo",
+  "avisos_obligatorios": [
+   "Returns are not guaranteed"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "objetivo": 12000,
+     "capital_actual": 0,
+     "rentabilidad": 0,
+     "anios": 5
+    },
+    "esperado": 200.0,
+    "esperado_detalle": {
+     "total_aportado": 12000.0,
+     "intereses": 0.0,
+     "capital_final": 12000.0,
+     "ya_alcanzado": false
+    },
+    "origen": "Sin rentabilidad: 12.000 € / 60 meses = 200 €, aritmética directa"
+   },
+   {
+    "entrada": {
+     "objetivo": 12000,
+     "capital_actual": 2000,
+     "rentabilidad": 0,
+     "anios": 5
+    },
+    "esperado": 166.67,
+    "origen": "Sin rentabilidad: (12.000 − 2.000) / 60 meses = 166,67 €, aritmética directa"
+   },
+   {
+    "entrada": {
+     "objetivo": 10000,
+     "capital_actual": 0,
+     "rentabilidad": 3,
+     "anios": 10
+    },
+    "esperado": 71.56,
+    "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "objetivo": 30000,
+     "capital_actual": 5000,
+     "rentabilidad": 4,
+     "anios": 8
+    },
+    "esperado": 204.73,
+    "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "objetivo": 100000,
+     "capital_actual": 0,
+     "rentabilidad": 5,
+     "anios": 20
+    },
+    "esperado": 243.29,
+    "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "objetivo": 10000,
+     "capital_actual": 20000,
+     "rentabilidad": 2,
+     "anios": 3
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "ya_alcanzado": true,
+     "total_aportado": 20000.0
+    },
+    "origen": "Caso límite: 20.000 € ya superan el objetivo de 10.000 € sin aportar nada (con rentabilidad 2 % positiva)"
+   },
+   {
+    "entrada": {
+     "objetivo": 47526.55,
+     "capital_actual": 10000,
+     "rentabilidad": 5,
+     "anios": 10
+    },
+    "esperado": 200.0,
+    "origen": "Inverso del caso verificado de la calculadora de interés compuesto (10.000 € iniciales, 200 €/mes, 5 %, 10 años dan 47.526,55 € por simulación mes a mes)"
+   },
+   {
+    "entrada": {
+     "objetivo": 25000,
+     "capital_actual": 1000,
+     "rentabilidad": -2,
+     "anios": 6
+    },
+    "esperado": 355.12,
+    "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada (rentabilidad negativa)"
+   }
+  ],
+  "calculadora": "ahorro_objetivo",
+  "idioma": "en-us",
+  "pais": "US",
+  "referencias": [
+   "U.S. Securities and Exchange Commission (SEC), Investor.gov, «Savings Goal Calculator»: «Calculate how much money you need to contribute each month in order to arrive at a specific savings goal», with savings goal, initial investment, years to grow, estimated annual interest rate and compounding frequency as inputs. The monthly amount and the result are our own mathematical derivation from that formula, not figures from the source. (documento abierto y comprobado el 19/12/2026)."
+  ]
+ },
+ "tema": {
+  "id": "calc-ahorro-objetivo-us",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "ahorro_objetivo__en-us",
+  "slug": "savings-goal-calculator-monthly-savings",
+  "titulo_provisional": "Savings goal calculator: how much to save each month",
+  "palabras_clave": [
+   "savings goal calculator",
+   "how much to save per month",
+   "monthly savings calculator",
+   "saving for a goal calculator",
+   "savings plan calculator",
+   "how much should i save a month",
+   "calculate monthly savings goal",
+   "savings calculator with interest"
+  ],
+  "idioma": "en-us",
+  "pais": "US",
+  "grupo": "ahorro_objetivo"
+ },
+ "dominios_nuevos": []
+}

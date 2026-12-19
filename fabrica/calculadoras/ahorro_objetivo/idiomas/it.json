@@ -1,0 +1,78 @@
+{
+ "meta": {
+  "nombre_corto": "Calcolatore di risparmio per un obiettivo",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Il rendimento non è garantito e questa non è consulenza finanziaria.",
+  "aviso_texto": "Il rendimento non è garantito. La rata mensile dipende dal rendimento annuo che TU ipotizzi e usa lo stesso valore ogni anno. I rendimenti reali salgono e scendono e possono essere negativi. Il risultato non include costi né imposte. È una simulazione indicativa, non una raccomandazione.",
+  "nota_metodo": "Formula dell'annualità con capitalizzazione mensile e versamento a fine mese, ricavata dalla formula della capitalizzazione composta Ct+n = Ct · (1 + i)^n spiegata dalla Banca d'Italia (Tutti per uno, economia per tutti, capitolo 4.4). Rendimento costante e ipotizzato; senza costi né imposte. Il tuo caso concreto può essere diverso.",
+  "formula_html": "V = (Obiettivo − C<sub>0</sub> · (1 + i)<sup>n</sup>) · i / ((1 + i)<sup>n</sup> − 1), con V il versamento mensile, C<sub>0</sub> il capitale attuale, i = rendimento annuo / 12 e n = 12 · anni. Se i = 0, V = (Obiettivo − C<sub>0</sub>) / n. Se C<sub>0</sub> · (1 + i)<sup>n</sup> raggiunge già l'obiettivo, V = 0."
+ },
+ "t": {
+  "titulo": "Quanto devi risparmiare al mese?",
+  "ejemplo": "Valori di esempio: sostituiscili con i tuoi.",
+  "objetivo": "Somma che vuoi mettere da parte",
+  "capital_actual": "Quanto hai già risparmiato",
+  "anios": "In quanti anni",
+  "rentabilidad": "Rendimento annuo ipotizzato",
+  "ayuda_rentabilidad": "Il rendimento è un'ipotesi tua, non un dato né una promessa. Il rendimento non è garantito.",
+  "res_cuota": "Risparmio mensile necessario",
+  "res_aportado": "Quanto metti di tasca tua (già risparmiato + rate)",
+  "res_intereses": "Interessi ipotizzati",
+  "res_final": "Capitale finale",
+  "graf_titulo": "Quanto versi e quanto cresce, anno per anno",
+  "leg_aportado": "Versato",
+  "leg_intereses": "Interessi",
+  "tabla_resumen": "Vedi la tabella per anno",
+  "th_anio": "Anno",
+  "th_aportado": "Totale versato",
+  "th_capital": "Capitale accumulato",
+  "th_intereses": "Interessi",
+  "nota_cifra": "Ogni mese per {a} anni, versato a fine mese",
+  "nota_alcanzado": "Con quanto hai già e questo rendimento ipotizzato, raggiungi l'obiettivo senza risparmiare altro",
+  "aria_graf": "Totale versato e interessi accumulati per anno",
+  "leer": "Anno {a}: capitale {c} · versato {p} · interessi {i}",
+  "voz": "Devi risparmiare {c} al mese; interessi ipotizzati {i}."
+ },
+ "err": {
+  "objetivo": "Scrivi un obiettivo maggiore di 0.",
+  "capital_actual": "Scrivi quanto hai già risparmiato (0 se parti da zero).",
+  "rentabilidad": "Il rendimento ipotizzato deve essere tra -50 % e 100 %.",
+  "anios": "Gli anni devono essere un numero intero tra 1 e 60."
+ },
+ "cfg": {
+  "campos": {
+   "objetivo": {
+    "min": 1,
+    "max": 10000000000,
+    "rmin": 1000,
+    "rmax": 500000,
+    "paso_rango": 1000,
+    "valor": 20000
+   },
+   "capital_actual": {
+    "min": 0,
+    "max": 10000000000,
+    "rmin": 0,
+    "rmax": 200000,
+    "paso_rango": 500,
+    "valor": 1000
+   },
+   "rentabilidad": {
+    "min": -50,
+    "max": 100,
+    "rmin": -5,
+    "rmax": 15,
+    "paso_rango": 0.1,
+    "valor": 3
+   },
+   "anios": {
+    "min": 1,
+    "max": 60,
+    "rmin": 1,
+    "rmax": 40,
+    "paso_rango": 1,
+    "valor": 5
+   }
+  }
+ }
+}

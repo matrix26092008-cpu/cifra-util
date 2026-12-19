@@ -1,0 +1,121 @@
+{
+ "formula": {
+  "id": "consumo_combustible_conversion__de",
+  "descripcion": "Rechnet den Kraftstoffverbrauch zwischen Litern auf 100 km, Kilometern pro Liter und Meilen pro US-Gallone (mpg) mit exakten Faktoren um.",
+  "fuente": "NIST SP 811, Anhang B.8: 1 mi = 1,609 344 km (exakt), 1 mpg (US) = 0,425 143 7 km/L und «L/100 km: 235,215 durch Meilen pro Gallone teilen»; US-Gallone = 231 in³ = 3,785 411 784 L (NIST Handbook 44, Anhang C)",
+  "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "NIST SP 811, Anhang B.8: 1 mi = 1,609 344 km (exakt), 1 mpg (US) = 0,425 143 7 km/L und «L/100 km: 235,215 durch Meilen pro Gallone teilen»; US-Gallone = 231 in³ = 3,785 411 784 L (NIST Handbook 44, Anhang C) (documento abierto y comprobado el 19/12/2026)."
+  ],
+  "formula": "km/l = 100 / (l/100 km); mpg = (km/l) · 3,785411784 / 1,609344 = (km/l) / 0,4251437…; l/100 km = 100 / (km/l) = 235,2145833… / mpg",
+  "verificado_el": "2026-12-19",
+  "modulo": "consumo_combustible_conversion",
+  "avisos_obligatorios": [
+   "US-Gallone"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "de": "l100",
+     "valor": 8,
+     "a": "mpg"
+    },
+    "esperado": 29.401822916666667,
+    "esperado_detalle": {
+     "kml": 12.5,
+     "l100": 8.0
+    },
+    "origen": "mpg = 100·3,785411784/(1,609344·8) = 29,4018… (aritmética decimal a mano; NIST da 235,215/8 = 29,4019)"
+   },
+   {
+    "entrada": {
+     "de": "mpg",
+     "valor": 30,
+     "a": "l100"
+    },
+    "esperado": 7.840486111111111,
+    "origen": "100·3,785411784/(1,609344·30) = 7,8405 (NIST: 235,215/30 = 7,8405)"
+   },
+   {
+    "entrada": {
+     "de": "kml",
+     "valor": 12.5,
+     "a": "l100"
+    },
+    "esperado": 8,
+    "origen": "100/12,5 = 8 (definición de litros a los 100 km)"
+   },
+   {
+    "entrada": {
+     "de": "kml",
+     "valor": 12.5,
+     "a": "mpg"
+    },
+    "esperado": 29.401822916666667,
+    "origen": "12,5 km/l = 8 l/100 km, que equivalen a 29,4018 mpg (misma cuenta que arriba)"
+   },
+   {
+    "entrada": {
+     "de": "mpg",
+     "valor": 50,
+     "a": "l100"
+    },
+    "esperado": 4.704291666666667,
+    "origen": "100·3,785411784/(1,609344·50) = 4,7043"
+   },
+   {
+    "entrada": {
+     "de": "l100",
+     "valor": 4,
+     "a": "mpg"
+    },
+    "esperado": 58.80364583333333,
+    "origen": "Caso límite de consumo bajo: 235,2145833/4 = 58,8036"
+   },
+   {
+    "entrada": {
+     "de": "mpg",
+     "valor": 1,
+     "a": "kml"
+    },
+    "esperado": 0.4251437075,
+    "origen": "Valor tabulado NIST SP 811 B.8: 1 mpg = 0,425 143 7 km/L (1,609344/3,785411784 = 0,4251437…)"
+   },
+   {
+    "entrada": {
+     "de": "l100",
+     "valor": 8,
+     "a": "l100"
+    },
+    "esperado": 8,
+    "origen": "Caso límite: misma unidad de origen y destino"
+   }
+  ],
+  "calculadora": "consumo_combustible_conversion",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-consumo-combustible-conversion-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "consumo_combustible_conversion__de",
+  "slug": "verbrauchsrechner-l-100km-mpg-umrechnen",
+  "titulo_provisional": "Verbrauch umrechnen: l/100 km, km/l und mpg",
+  "palabras_clave": [
+   "mpg in l/100km umrechnen",
+   "l/100km in mpg",
+   "miles per gallon umrechnen",
+   "verbrauch umrechnen rechner",
+   "km/l in l/100km",
+   "mpg rechner",
+   "spritverbrauch umrechnen",
+   "us mpg in liter pro 100 km"
+  ],
+  "idioma": "de",
+  "pais": "DE",
+  "grupo": "consumo_combustible_conversion"
+ },
+ "dominios_nuevos": []
+}

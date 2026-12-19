@@ -1,0 +1,85 @@
+{
+ "meta": {
+  "nombre_corto": "Rechner: Wie lange bis zum Sparziel?",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Die Rendite ist nicht garantiert, und das ist keine Anlageberatung.",
+  "aviso_texto": "Die Rendite ist nicht garantiert. Die Dauer hängt vom Jahreszins ab, den SIE annehmen, und rechnet jeden Monat mit demselben Wert. Tatsächliche Renditen schwanken und können negativ sein. Gebühren und Steuern sind nicht enthalten. Es ist eine unverbindliche Simulation, keine Empfehlung.",
+  "nota_metodo": "Zinseszins mit monatlicher Verzinsung (abgeleitet aus KV = KA × (1 + p/100)^n der Deutschen Bundesbank, «Geld verstehen», Abschnitt 4.2) und einer Rate am Ende jedes Monats. Die Dauer ist der erste Monat, in dem das Kapital das Ziel erreicht, Monat für Monat berechnet. Angenommene, konstante Rendite; ohne Gebühren und Steuern. Ihr konkreter Fall kann abweichen.",
+  "formula_html": "Kapital im Monat m = K<sub>0</sub> · (1 + i)<sup>m</sup> + R · ((1 + i)<sup>m</sup> − 1) / i, mit R der Monatsrate, K<sub>0</sub> dem vorhandenen Kapital und i = Jahreszins / 12 (bei i = 0: K<sub>0</sub> + R · m). Das Ergebnis ist der erste Monat m, in dem dieses Kapital das Ziel erreicht (0, wenn K<sub>0</sub> es schon erreicht)."
+ },
+ "t": {
+  "titulo": "Wie lange dauert es bis zu Ihrem Sparziel?",
+  "ejemplo": "Beispielwerte: ersetzen Sie sie durch Ihre eigenen.",
+  "objetivo": "Betrag, den Sie ansparen möchten",
+  "capital_actual": "Was Sie schon gespart haben",
+  "aportacion_mensual": "Was Sie jeden Monat sparen",
+  "rentabilidad": "Angenommene Jahresrendite",
+  "ayuda_rentabilidad": "Die Rendite ist Ihre Annahme, keine Zusage und kein Datenwert. Die Rendite ist nicht garantiert.",
+  "res_tiempo": "Zeit bis zum Ziel",
+  "res_aportado": "Was Sie selbst einzahlen (Vorhandenes + Raten)",
+  "res_intereses": "Angenommene Zinsen",
+  "res_final": "Kapital bei Zielerreichung",
+  "ya": "Sie haben es schon erreicht",
+  "anio_s": "Jahr",
+  "anio_p": "Jahre",
+  "mes_s": "Monat",
+  "mes_p": "Monate",
+  "y": "und",
+  "graf_titulo": "Was Sie einzahlen und wie es wächst, Jahr für Jahr",
+  "leg_aportado": "Eingezahlt",
+  "leg_intereses": "Zinsen",
+  "tabla_resumen": "Tabelle nach Jahr anzeigen",
+  "th_anio": "Jahr",
+  "th_aportado": "Insgesamt eingezahlt",
+  "th_capital": "Angespartes Kapital",
+  "th_intereses": "Zinsen",
+  "nota_cifra": "Insgesamt {m} Monate, mit der Rate am Ende jedes Monats",
+  "nota_alcanzado": "Mit dem Vorhandenen erreichen Sie das Ziel schon ohne weiteres Sparen",
+  "aria_graf": "Insgesamt eingezahlt und angesammelte Zinsen je Jahr",
+  "leer": "Jahr {a}: Kapital {c} · eingezahlt {p} · Zinsen {i}",
+  "voz": "Sie brauchen {t} bis zum Ziel; angenommene Zinsen {i}."
+ },
+ "err": {
+  "objetivo": "Geben Sie einen Zielbetrag größer als 0 ein.",
+  "capital_actual": "Geben Sie ein, was Sie schon gespart haben (0, wenn Sie bei null anfangen).",
+  "aportacion_mensual": "Geben Sie ein, was Sie pro Monat sparen (0, wenn nichts).",
+  "rentabilidad": "Die angenommene Rendite muss zwischen -50 % und 100 % liegen.",
+  "inalcanzable": "Mit diesen Angaben wird das Ziel in 100 Jahren nicht erreicht. Erhöhen Sie die Monatsrate oder die Rendite."
+ },
+ "cfg": {
+  "campos": {
+   "objetivo": {
+    "min": 1,
+    "max": 10000000000,
+    "rmin": 1000,
+    "rmax": 500000,
+    "paso_rango": 1000,
+    "valor": 20000
+   },
+   "capital_actual": {
+    "min": 0,
+    "max": 10000000000,
+    "rmin": 0,
+    "rmax": 200000,
+    "paso_rango": 500,
+    "valor": 1000
+   },
+   "aportacion_mensual": {
+    "min": 0,
+    "max": 10000000000,
+    "rmin": 0,
+    "rmax": 5000,
+    "paso_rango": 10,
+    "valor": 200
+   },
+   "rentabilidad": {
+    "min": -50,
+    "max": 100,
+    "rmin": -5,
+    "rmax": 15,
+    "paso_rango": 0.1,
+    "valor": 3
+   }
+  }
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "meta": {
+  "nombre_corto": "Time to reach a savings goal calculator",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Returns are not guaranteed, and this is not financial advice.",
+  "aviso_texto": "Returns are not guaranteed. The time needed depends on the annual return that YOU assume, and it uses the same rate every month. Real returns go up and down and can be negative. The result does not include fees or taxes. It is an estimate, not a recommendation.",
+  "nota_metodo": "Compound interest with monthly compounding and a deposit at the end of each month, in line with the inputs of the Compound Interest Calculator of the U.S. Securities and Exchange Commission (Investor.gov): initial investment, monthly contribution, length of time, estimated interest rate and compounding frequency. The time is the first month in which the balance reaches the goal, computed month by month. Constant, assumed return; no fees or taxes. Your own situation may differ.",
+  "formula_html": "Balance in month m = P<sub>0</sub> · (1 + i)<sup>m</sup> + D · ((1 + i)<sup>m</sup> − 1) / i, where D is the monthly deposit, P<sub>0</sub> is the amount saved so far and i = annual return / 12 (if i = 0: P<sub>0</sub> + D · m). The result is the first month m in which that balance reaches the goal (0 if P<sub>0</sub> already does)."
+ },
+ "t": {
+  "titulo": "How long will it take to reach your savings goal?",
+  "ejemplo": "Example values: replace them with your own.",
+  "objetivo": "Amount you want to reach",
+  "capital_actual": "What you have already saved",
+  "aportacion_mensual": "What you save each month",
+  "rentabilidad": "Assumed annual return",
+  "ayuda_rentabilidad": "The return is your own assumption, not data or a promise. Returns are not guaranteed.",
+  "res_tiempo": "Time to reach the goal",
+  "res_aportado": "What you put in yourself (already saved + deposits)",
+  "res_intereses": "Assumed interest",
+  "res_final": "Balance on arrival",
+  "ya": "You have already reached it",
+  "anio_s": "year",
+  "anio_p": "years",
+  "mes_s": "month",
+  "mes_p": "months",
+  "y": "and",
+  "graf_titulo": "How much you put in and how much it grows, year by year",
+  "leg_aportado": "Contributed",
+  "leg_intereses": "Interest",
+  "tabla_resumen": "Show the table by year",
+  "th_anio": "Year",
+  "th_aportado": "Total contributed",
+  "th_capital": "Balance",
+  "th_intereses": "Interest",
+  "nota_cifra": "{m} months in total, with the deposit made at the end of each month",
+  "nota_alcanzado": "With what you already have, you reach the goal without saving more",
+  "aria_graf": "Total contributed and accumulated interest by year",
+  "leer": "Year {a}: balance {c} · contributed {p} · interest {i}",
+  "voz": "It will take {t} to reach the goal; assumed interest {i}."
+ },
+ "err": {
+  "objetivo": "Enter a goal amount greater than 0.",
+  "capital_actual": "Enter what you have already saved (0 if you are starting from zero).",
+  "aportacion_mensual": "Enter what you save per month (0 if nothing).",
+  "rentabilidad": "The assumed return must be between -50% and 100%.",
+  "inalcanzable": "With these inputs the goal is not reached in 100 years. Raise the monthly deposit or the return."
+ },
+ "cfg": {
+  "campos": {
+   "objetivo": {
+    "min": 1,
+    "max": 10000000000,
+    "rmin": 1000,
+    "rmax": 500000,
+    "paso_rango": 1000,
+    "valor": 20000
+   },
+   "capital_actual": {
+    "min": 0,
+    "max": 10000000000,
+    "rmin": 0,
+    "rmax": 200000,
+    "paso_rango": 500,
+    "valor": 1000
+   },
+   "aportacion_mensual": {
+    "min": 0,
+    "max": 10000000000,
+    "rmin": 0,
+    "rmax": 5000,
+    "paso_rango": 10,
+    "valor": 200
+   },
+   "rentabilidad": {
+    "min": -50,
+    "max": 100,
+    "rmin": -5,
+    "rmax": 15,
+    "paso_rango": 0.1,
+    "valor": 3
+   }
+  }
+ }
+}

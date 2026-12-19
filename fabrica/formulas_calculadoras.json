@@ -26213,6 +26213,1994 @@
    "idioma": "it",
    "pais": "IT",
    "calculadora": "ipf_gl_puntos"
+  },
+  {
+   "id": "ahorro_objetivo__de",
+   "descripcion": "Monatliche Sparrate bis zu einem Zielbetrag in N Jahren mit angenommener Jahresrendite (Annuität, Einzahlung am Monatsende).",
+   "fuente": "Deutsche Bundesbank, «Geld verstehen» (Schülerbuch, Auflage 2023), Abschnitt 4.2 «Zins und Zinseszins», M6: «KV = KA × (1 + p/100)^n», mit KV dem Endkapital, KA dem Anfangskapital, p dem Zinssatz und n der Zahl der Jahre. Die Monatsrate und das Ergebnis sind eine eigene mathematische Herleitung aus dieser Formel; die Zahlen stammen nicht aus der Quelle.",
+   "url_fuente": "https://www.bundesbank.de/resource/blob/614440/e4ae5aed094f60ac21b0bed7efc668d2/mL/geld-verstehen-data.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "A = (Objetivo − C0 · (1 + i)^n) · i / ((1 + i)^n − 1), con i = rentabilidad anual / 12 y n = 12 · años (si i = 0, A = (Objetivo − C0) / n; si C0 · (1 + i)^n ya alcanza el objetivo, A = 0)",
+   "verificado_el": "2026-12-19",
+   "modulo": "ahorro_objetivo",
+   "avisos_obligatorios": [
+    "Die Rendite ist nicht garantiert"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "objetivo": 12000,
+      "capital_actual": 0,
+      "rentabilidad": 0,
+      "anios": 5
+     },
+     "esperado": 200.0,
+     "esperado_detalle": {
+      "total_aportado": 12000.0,
+      "intereses": 0.0,
+      "capital_final": 12000.0,
+      "ya_alcanzado": false
+     },
+     "origen": "Sin rentabilidad: 12.000 € / 60 meses = 200 €, aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 12000,
+      "capital_actual": 2000,
+      "rentabilidad": 0,
+      "anios": 5
+     },
+     "esperado": 166.67,
+     "origen": "Sin rentabilidad: (12.000 − 2.000) / 60 meses = 166,67 €, aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 10000,
+      "capital_actual": 0,
+      "rentabilidad": 3,
+      "anios": 10
+     },
+     "esperado": 71.56,
+     "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "objetivo": 30000,
+      "capital_actual": 5000,
+      "rentabilidad": 4,
+      "anios": 8
+     },
+     "esperado": 204.73,
+     "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "objetivo": 100000,
+      "capital_actual": 0,
+      "rentabilidad": 5,
+      "anios": 20
+     },
+     "esperado": 243.29,
+     "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "objetivo": 10000,
+      "capital_actual": 20000,
+      "rentabilidad": 2,
+      "anios": 3
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "ya_alcanzado": true,
+      "total_aportado": 20000.0
+     },
+     "origen": "Caso límite: 20.000 € ya superan el objetivo de 10.000 € sin aportar nada (con rentabilidad 2 % positiva)"
+    },
+    {
+     "entrada": {
+      "objetivo": 47526.55,
+      "capital_actual": 10000,
+      "rentabilidad": 5,
+      "anios": 10
+     },
+     "esperado": 200.0,
+     "origen": "Inverso del caso verificado de la calculadora de interés compuesto (10.000 € iniciales, 200 €/mes, 5 %, 10 años dan 47.526,55 € por simulación mes a mes)"
+    },
+    {
+     "entrada": {
+      "objetivo": 25000,
+      "capital_actual": 1000,
+      "rentabilidad": -2,
+      "anios": 6
+     },
+     "esperado": 355.12,
+     "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada (rentabilidad negativa)"
+    }
+   ],
+   "calculadora": "ahorro_objetivo",
+   "idioma": "de",
+   "pais": "DE",
+   "referencias": [
+    "Deutsche Bundesbank, «Geld verstehen» (Schülerbuch, Auflage 2023), Abschnitt 4.2 «Zins und Zinseszins», M6: «KV = KA × (1 + p/100)^n», mit KV dem Endkapital, KA dem Anfangskapital, p dem Zinssatz und n der Zahl der Jahre. Die Monatsrate und das Ergebnis sind eine eigene mathematische Herleitung aus dieser Formel; die Zahlen stammen nicht aus der Quelle. (documento abierto y comprobado el 19/12/2026)."
+   ]
+  },
+  {
+   "id": "ahorro_objetivo__en-us",
+   "descripcion": "Monthly savings needed to reach a goal in N years with an assumed annual return (annuity, deposit at the end of each month).",
+   "fuente": "U.S. Securities and Exchange Commission (SEC), Investor.gov, «Savings Goal Calculator»: «Calculate how much money you need to contribute each month in order to arrive at a specific savings goal», with savings goal, initial investment, years to grow, estimated annual interest rate and compounding frequency as inputs. The monthly amount and the result are our own mathematical derivation from that formula, not figures from the source.",
+   "url_fuente": "https://www.investor.gov/financial-tools-calculators/calculators/savings-goal-calculator",
+   "tipo_fuente": "oficial",
+   "formula": "A = (Objetivo − C0 · (1 + i)^n) · i / ((1 + i)^n − 1), con i = rentabilidad anual / 12 y n = 12 · años (si i = 0, A = (Objetivo − C0) / n; si C0 · (1 + i)^n ya alcanza el objetivo, A = 0)",
+   "verificado_el": "2026-12-19",
+   "modulo": "ahorro_objetivo",
+   "avisos_obligatorios": [
+    "Returns are not guaranteed"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "objetivo": 12000,
+      "capital_actual": 0,
+      "rentabilidad": 0,
+      "anios": 5
+     },
+     "esperado": 200.0,
+     "esperado_detalle": {
+      "total_aportado": 12000.0,
+      "intereses": 0.0,
+      "capital_final": 12000.0,
+      "ya_alcanzado": false
+     },
+     "origen": "Sin rentabilidad: 12.000 € / 60 meses = 200 €, aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 12000,
+      "capital_actual": 2000,
+      "rentabilidad": 0,
+      "anios": 5
+     },
+     "esperado": 166.67,
+     "origen": "Sin rentabilidad: (12.000 − 2.000) / 60 meses = 166,67 €, aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 10000,
+      "capital_actual": 0,
+      "rentabilidad": 3,
+      "anios": 10
+     },
+     "esperado": 71.56,
+     "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "objetivo": 30000,
+      "capital_actual": 5000,
+      "rentabilidad": 4,
+      "anios": 8
+     },
+     "esperado": 204.73,
+     "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "objetivo": 100000,
+      "capital_actual": 0,
+      "rentabilidad": 5,
+      "anios": 20
+     },
+     "esperado": 243.29,
+     "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "objetivo": 10000,
+      "capital_actual": 20000,
+      "rentabilidad": 2,
+      "anios": 3
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "ya_alcanzado": true,
+      "total_aportado": 20000.0
+     },
+     "origen": "Caso límite: 20.000 € ya superan el objetivo de 10.000 € sin aportar nada (con rentabilidad 2 % positiva)"
+    },
+    {
+     "entrada": {
+      "objetivo": 47526.55,
+      "capital_actual": 10000,
+      "rentabilidad": 5,
+      "anios": 10
+     },
+     "esperado": 200.0,
+     "origen": "Inverso del caso verificado de la calculadora de interés compuesto (10.000 € iniciales, 200 €/mes, 5 %, 10 años dan 47.526,55 € por simulación mes a mes)"
+    },
+    {
+     "entrada": {
+      "objetivo": 25000,
+      "capital_actual": 1000,
+      "rentabilidad": -2,
+      "anios": 6
+     },
+     "esperado": 355.12,
+     "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada (rentabilidad negativa)"
+    }
+   ],
+   "calculadora": "ahorro_objetivo",
+   "idioma": "en-us",
+   "pais": "US",
+   "referencias": [
+    "U.S. Securities and Exchange Commission (SEC), Investor.gov, «Savings Goal Calculator»: «Calculate how much money you need to contribute each month in order to arrive at a specific savings goal», with savings goal, initial investment, years to grow, estimated annual interest rate and compounding frequency as inputs. The monthly amount and the result are our own mathematical derivation from that formula, not figures from the source. (documento abierto y comprobado el 19/12/2026)."
+   ]
+  },
+  {
+   "id": "ahorro_objetivo__fr",
+   "descripcion": "Épargne mensuelle nécessaire pour atteindre un objectif en N années avec un rendement annuel supposé (annuité, versement en fin de mois).",
+   "fuente": "Ministère de l'Éducation nationale, Programme de mathématiques de la classe terminale professionnelle (annexe 2), module «Calculs commerciaux et financiers»: «Calculer le montant du capital obtenu après n périodes d'un placement à intérêts composés. Formule cn = c0 (1 + t)^n». La mensualité et le résultat sont une déduction mathématique propre à partir de cette formule, pas des chiffres de la source.",
+   "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/Programme%20de%20math%C3%A9matiques%20de%20la%20classe%20de%20terminale%20professionnelle-255150.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "A = (Objetivo − C0 · (1 + i)^n) · i / ((1 + i)^n − 1), con i = rentabilidad anual / 12 y n = 12 · años (si i = 0, A = (Objetivo − C0) / n; si C0 · (1 + i)^n ya alcanza el objetivo, A = 0)",
+   "verificado_el": "2026-12-19",
+   "modulo": "ahorro_objetivo",
+   "avisos_obligatorios": [
+    "Le rendement n'est pas garanti"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "objetivo": 12000,
+      "capital_actual": 0,
+      "rentabilidad": 0,
+      "anios": 5
+     },
+     "esperado": 200.0,
+     "esperado_detalle": {
+      "total_aportado": 12000.0,
+      "intereses": 0.0,
+      "capital_final": 12000.0,
+      "ya_alcanzado": false
+     },
+     "origen": "Sin rentabilidad: 12.000 € / 60 meses = 200 €, aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 12000,
+      "capital_actual": 2000,
+      "rentabilidad": 0,
+      "anios": 5
+     },
+     "esperado": 166.67,
+     "origen": "Sin rentabilidad: (12.000 − 2.000) / 60 meses = 166,67 €, aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 10000,
+      "capital_actual": 0,
+      "rentabilidad": 3,
+      "anios": 10
+     },
+     "esperado": 71.56,
+     "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "objetivo": 30000,
+      "capital_actual": 5000,
+      "rentabilidad": 4,
+      "anios": 8
+     },
+     "esperado": 204.73,
+     "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "objetivo": 100000,
+      "capital_actual": 0,
+      "rentabilidad": 5,
+      "anios": 20
+     },
+     "esperado": 243.29,
+     "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "objetivo": 10000,
+      "capital_actual": 20000,
+      "rentabilidad": 2,
+      "anios": 3
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "ya_alcanzado": true,
+      "total_aportado": 20000.0
+     },
+     "origen": "Caso límite: 20.000 € ya superan el objetivo de 10.000 € sin aportar nada (con rentabilidad 2 % positiva)"
+    },
+    {
+     "entrada": {
+      "objetivo": 47526.55,
+      "capital_actual": 10000,
+      "rentabilidad": 5,
+      "anios": 10
+     },
+     "esperado": 200.0,
+     "origen": "Inverso del caso verificado de la calculadora de interés compuesto (10.000 € iniciales, 200 €/mes, 5 %, 10 años dan 47.526,55 € por simulación mes a mes)"
+    },
+    {
+     "entrada": {
+      "objetivo": 25000,
+      "capital_actual": 1000,
+      "rentabilidad": -2,
+      "anios": 6
+     },
+     "esperado": 355.12,
+     "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada (rentabilidad negativa)"
+    }
+   ],
+   "calculadora": "ahorro_objetivo",
+   "idioma": "fr",
+   "pais": "FR",
+   "referencias": [
+    "Ministère de l'Éducation nationale, Programme de mathématiques de la classe terminale professionnelle (annexe 2), module «Calculs commerciaux et financiers»: «Calculer le montant du capital obtenu après n périodes d'un placement à intérêts composés. Formule cn = c0 (1 + t)^n». La mensualité et le résultat sont une déduction mathématique propre à partir de cette formule, pas des chiffres de la source. (documento abierto y comprobado el 19/12/2026)."
+   ]
+  },
+  {
+   "id": "ahorro_objetivo__it",
+   "descripcion": "Risparmio mensile necessario per raggiungere un obiettivo in N anni con un rendimento annuo ipotizzato (annualità, versamento a fine mese).",
+   "fuente": "Banca d'Italia, Quaderni didattici «Tutti per uno, economia per tutti» (guida per gli insegnanti, scuola secondaria di secondo grado), capitolo 4.4 «Matematica finanziaria di base»: «La formula base della capitalizzazione composta è quella già presentata: Ct+n = Ct · (1 + i)^n». La rata mensile e il risultato sono una deduzione matematica propria a partire da questa formula, non cifre della fonte.",
+   "url_fuente": "https://www.bancaditalia.it/pubblicazioni/quaderni-didattici/tuttixuno/72447E_GUIDA_INSEGNANTI_SUPERIORI.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "A = (Objetivo − C0 · (1 + i)^n) · i / ((1 + i)^n − 1), con i = rentabilidad anual / 12 y n = 12 · años (si i = 0, A = (Objetivo − C0) / n; si C0 · (1 + i)^n ya alcanza el objetivo, A = 0)",
+   "verificado_el": "2026-12-19",
+   "modulo": "ahorro_objetivo",
+   "avisos_obligatorios": [
+    "Il rendimento non è garantito"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "objetivo": 12000,
+      "capital_actual": 0,
+      "rentabilidad": 0,
+      "anios": 5
+     },
+     "esperado": 200.0,
+     "esperado_detalle": {
+      "total_aportado": 12000.0,
+      "intereses": 0.0,
+      "capital_final": 12000.0,
+      "ya_alcanzado": false
+     },
+     "origen": "Sin rentabilidad: 12.000 € / 60 meses = 200 €, aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 12000,
+      "capital_actual": 2000,
+      "rentabilidad": 0,
+      "anios": 5
+     },
+     "esperado": 166.67,
+     "origen": "Sin rentabilidad: (12.000 − 2.000) / 60 meses = 166,67 €, aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 10000,
+      "capital_actual": 0,
+      "rentabilidad": 3,
+      "anios": 10
+     },
+     "esperado": 71.56,
+     "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "objetivo": 30000,
+      "capital_actual": 5000,
+      "rentabilidad": 4,
+      "anios": 8
+     },
+     "esperado": 204.73,
+     "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "objetivo": 100000,
+      "capital_actual": 0,
+      "rentabilidad": 5,
+      "anios": 20
+     },
+     "esperado": 243.29,
+     "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "objetivo": 10000,
+      "capital_actual": 20000,
+      "rentabilidad": 2,
+      "anios": 3
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "ya_alcanzado": true,
+      "total_aportado": 20000.0
+     },
+     "origen": "Caso límite: 20.000 € ya superan el objetivo de 10.000 € sin aportar nada (con rentabilidad 2 % positiva)"
+    },
+    {
+     "entrada": {
+      "objetivo": 47526.55,
+      "capital_actual": 10000,
+      "rentabilidad": 5,
+      "anios": 10
+     },
+     "esperado": 200.0,
+     "origen": "Inverso del caso verificado de la calculadora de interés compuesto (10.000 € iniciales, 200 €/mes, 5 %, 10 años dan 47.526,55 € por simulación mes a mes)"
+    },
+    {
+     "entrada": {
+      "objetivo": 25000,
+      "capital_actual": 1000,
+      "rentabilidad": -2,
+      "anios": 6
+     },
+     "esperado": 355.12,
+     "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada (rentabilidad negativa)"
+    }
+   ],
+   "calculadora": "ahorro_objetivo",
+   "idioma": "it",
+   "pais": "IT",
+   "referencias": [
+    "Banca d'Italia, Quaderni didattici «Tutti per uno, economia per tutti» (guida per gli insegnanti, scuola secondaria di secondo grado), capitolo 4.4 «Matematica finanziaria di base»: «La formula base della capitalizzazione composta è quella già presentata: Ct+n = Ct · (1 + i)^n». La rata mensile e il risultato sono una deduzione matematica propria a partire da questa formula, non cifre della fonte. (documento abierto y comprobado el 19/12/2026)."
+   ]
+  },
+  {
+   "id": "consumo_combustible_conversion__de",
+   "descripcion": "Rechnet den Kraftstoffverbrauch zwischen Litern auf 100 km, Kilometern pro Liter und Meilen pro US-Gallone (mpg) mit exakten Faktoren um.",
+   "fuente": "NIST SP 811, Anhang B.8: 1 mi = 1,609 344 km (exakt), 1 mpg (US) = 0,425 143 7 km/L und «L/100 km: 235,215 durch Meilen pro Gallone teilen»; US-Gallone = 231 in³ = 3,785 411 784 L (NIST Handbook 44, Anhang C)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, Anhang B.8: 1 mi = 1,609 344 km (exakt), 1 mpg (US) = 0,425 143 7 km/L und «L/100 km: 235,215 durch Meilen pro Gallone teilen»; US-Gallone = 231 in³ = 3,785 411 784 L (NIST Handbook 44, Anhang C) (documento abierto y comprobado el 19/12/2026)."
+   ],
+   "formula": "km/l = 100 / (l/100 km); mpg = (km/l) · 3,785411784 / 1,609344 = (km/l) / 0,4251437…; l/100 km = 100 / (km/l) = 235,2145833… / mpg",
+   "verificado_el": "2026-12-19",
+   "modulo": "consumo_combustible_conversion",
+   "avisos_obligatorios": [
+    "US-Gallone"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "de": "l100",
+      "valor": 8,
+      "a": "mpg"
+     },
+     "esperado": 29.401822916666667,
+     "esperado_detalle": {
+      "kml": 12.5,
+      "l100": 8.0
+     },
+     "origen": "mpg = 100·3,785411784/(1,609344·8) = 29,4018… (aritmética decimal a mano; NIST da 235,215/8 = 29,4019)"
+    },
+    {
+     "entrada": {
+      "de": "mpg",
+      "valor": 30,
+      "a": "l100"
+     },
+     "esperado": 7.840486111111111,
+     "origen": "100·3,785411784/(1,609344·30) = 7,8405 (NIST: 235,215/30 = 7,8405)"
+    },
+    {
+     "entrada": {
+      "de": "kml",
+      "valor": 12.5,
+      "a": "l100"
+     },
+     "esperado": 8,
+     "origen": "100/12,5 = 8 (definición de litros a los 100 km)"
+    },
+    {
+     "entrada": {
+      "de": "kml",
+      "valor": 12.5,
+      "a": "mpg"
+     },
+     "esperado": 29.401822916666667,
+     "origen": "12,5 km/l = 8 l/100 km, que equivalen a 29,4018 mpg (misma cuenta que arriba)"
+    },
+    {
+     "entrada": {
+      "de": "mpg",
+      "valor": 50,
+      "a": "l100"
+     },
+     "esperado": 4.704291666666667,
+     "origen": "100·3,785411784/(1,609344·50) = 4,7043"
+    },
+    {
+     "entrada": {
+      "de": "l100",
+      "valor": 4,
+      "a": "mpg"
+     },
+     "esperado": 58.80364583333333,
+     "origen": "Caso límite de consumo bajo: 235,2145833/4 = 58,8036"
+    },
+    {
+     "entrada": {
+      "de": "mpg",
+      "valor": 1,
+      "a": "kml"
+     },
+     "esperado": 0.4251437075,
+     "origen": "Valor tabulado NIST SP 811 B.8: 1 mpg = 0,425 143 7 km/L (1,609344/3,785411784 = 0,4251437…)"
+    },
+    {
+     "entrada": {
+      "de": "l100",
+      "valor": 8,
+      "a": "l100"
+     },
+     "esperado": 8,
+     "origen": "Caso límite: misma unidad de origen y destino"
+    }
+   ],
+   "calculadora": "consumo_combustible_conversion",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "consumo_combustible_conversion__en-us",
+   "descripcion": "Converts fuel economy between liters per 100 km, kilometers per liter and miles per U.S. gallon (mpg) with exact factors.",
+   "fuente": "NIST SP 811, appendix B.8: 1 mi = 1.609 344 km (exact), 1 mpg (U.S.) = 0.425 143 7 km/L and «L/100 km: divide 235.215 by miles per gallon»; U.S. gallon = 231 in³ = 3.785 411 784 L (NIST Handbook 44, appendix C)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, appendix B.8: 1 mi = 1.609 344 km (exact), 1 mpg (U.S.) = 0.425 143 7 km/L and «L/100 km: divide 235.215 by miles per gallon»; U.S. gallon = 231 in³ = 3.785 411 784 L (NIST Handbook 44, appendix C) (documento abierto y comprobado el 19/12/2026)."
+   ],
+   "formula": "km/l = 100 / (l/100 km); mpg = (km/l) · 3,785411784 / 1,609344 = (km/l) / 0,4251437…; l/100 km = 100 / (km/l) = 235,2145833… / mpg",
+   "verificado_el": "2026-12-19",
+   "modulo": "consumo_combustible_conversion",
+   "avisos_obligatorios": [
+    "U.S. gallon"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "de": "l100",
+      "valor": 8,
+      "a": "mpg"
+     },
+     "esperado": 29.401822916666667,
+     "esperado_detalle": {
+      "kml": 12.5,
+      "l100": 8.0
+     },
+     "origen": "mpg = 100·3,785411784/(1,609344·8) = 29,4018… (aritmética decimal a mano; NIST da 235,215/8 = 29,4019)"
+    },
+    {
+     "entrada": {
+      "de": "mpg",
+      "valor": 30,
+      "a": "l100"
+     },
+     "esperado": 7.840486111111111,
+     "origen": "100·3,785411784/(1,609344·30) = 7,8405 (NIST: 235,215/30 = 7,8405)"
+    },
+    {
+     "entrada": {
+      "de": "kml",
+      "valor": 12.5,
+      "a": "l100"
+     },
+     "esperado": 8,
+     "origen": "100/12,5 = 8 (definición de litros a los 100 km)"
+    },
+    {
+     "entrada": {
+      "de": "kml",
+      "valor": 12.5,
+      "a": "mpg"
+     },
+     "esperado": 29.401822916666667,
+     "origen": "12,5 km/l = 8 l/100 km, que equivalen a 29,4018 mpg (misma cuenta que arriba)"
+    },
+    {
+     "entrada": {
+      "de": "mpg",
+      "valor": 50,
+      "a": "l100"
+     },
+     "esperado": 4.704291666666667,
+     "origen": "100·3,785411784/(1,609344·50) = 4,7043"
+    },
+    {
+     "entrada": {
+      "de": "l100",
+      "valor": 4,
+      "a": "mpg"
+     },
+     "esperado": 58.80364583333333,
+     "origen": "Caso límite de consumo bajo: 235,2145833/4 = 58,8036"
+    },
+    {
+     "entrada": {
+      "de": "mpg",
+      "valor": 1,
+      "a": "kml"
+     },
+     "esperado": 0.4251437075,
+     "origen": "Valor tabulado NIST SP 811 B.8: 1 mpg = 0,425 143 7 km/L (1,609344/3,785411784 = 0,4251437…)"
+    },
+    {
+     "entrada": {
+      "de": "l100",
+      "valor": 8,
+      "a": "l100"
+     },
+     "esperado": 8,
+     "origen": "Caso límite: misma unidad de origen y destino"
+    }
+   ],
+   "calculadora": "consumo_combustible_conversion",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "consumo_combustible_conversion__fr",
+   "descripcion": "Convertit la consommation de carburant entre litres aux 100 km, kilomètres par litre et miles par gallon américain (mpg) avec des facteurs exacts.",
+   "fuente": "NIST SP 811, annexe B.8 : 1 mi = 1,609 344 km (exact), 1 mpg (US) = 0,425 143 7 km/L et « L/100 km : diviser 235,215 par les miles par gallon » ; gallon américain = 231 in³ = 3,785 411 784 L (NIST Handbook 44, annexe C)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, annexe B.8 : 1 mi = 1,609 344 km (exact), 1 mpg (US) = 0,425 143 7 km/L et « L/100 km : diviser 235,215 par les miles par gallon » ; gallon américain = 231 in³ = 3,785 411 784 L (NIST Handbook 44, annexe C) (documento abierto y comprobado el 19/12/2026)."
+   ],
+   "formula": "km/l = 100 / (l/100 km); mpg = (km/l) · 3,785411784 / 1,609344 = (km/l) / 0,4251437…; l/100 km = 100 / (km/l) = 235,2145833… / mpg",
+   "verificado_el": "2026-12-19",
+   "modulo": "consumo_combustible_conversion",
+   "avisos_obligatorios": [
+    "gallon américain"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "de": "l100",
+      "valor": 8,
+      "a": "mpg"
+     },
+     "esperado": 29.401822916666667,
+     "esperado_detalle": {
+      "kml": 12.5,
+      "l100": 8.0
+     },
+     "origen": "mpg = 100·3,785411784/(1,609344·8) = 29,4018… (aritmética decimal a mano; NIST da 235,215/8 = 29,4019)"
+    },
+    {
+     "entrada": {
+      "de": "mpg",
+      "valor": 30,
+      "a": "l100"
+     },
+     "esperado": 7.840486111111111,
+     "origen": "100·3,785411784/(1,609344·30) = 7,8405 (NIST: 235,215/30 = 7,8405)"
+    },
+    {
+     "entrada": {
+      "de": "kml",
+      "valor": 12.5,
+      "a": "l100"
+     },
+     "esperado": 8,
+     "origen": "100/12,5 = 8 (definición de litros a los 100 km)"
+    },
+    {
+     "entrada": {
+      "de": "kml",
+      "valor": 12.5,
+      "a": "mpg"
+     },
+     "esperado": 29.401822916666667,
+     "origen": "12,5 km/l = 8 l/100 km, que equivalen a 29,4018 mpg (misma cuenta que arriba)"
+    },
+    {
+     "entrada": {
+      "de": "mpg",
+      "valor": 50,
+      "a": "l100"
+     },
+     "esperado": 4.704291666666667,
+     "origen": "100·3,785411784/(1,609344·50) = 4,7043"
+    },
+    {
+     "entrada": {
+      "de": "l100",
+      "valor": 4,
+      "a": "mpg"
+     },
+     "esperado": 58.80364583333333,
+     "origen": "Caso límite de consumo bajo: 235,2145833/4 = 58,8036"
+    },
+    {
+     "entrada": {
+      "de": "mpg",
+      "valor": 1,
+      "a": "kml"
+     },
+     "esperado": 0.4251437075,
+     "origen": "Valor tabulado NIST SP 811 B.8: 1 mpg = 0,425 143 7 km/L (1,609344/3,785411784 = 0,4251437…)"
+    },
+    {
+     "entrada": {
+      "de": "l100",
+      "valor": 8,
+      "a": "l100"
+     },
+     "esperado": 8,
+     "origen": "Caso límite: misma unidad de origen y destino"
+    }
+   ],
+   "calculadora": "consumo_combustible_conversion",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "consumo_combustible_conversion__it",
+   "descripcion": "Converte il consumo di carburante tra litri ogni 100 km, chilometri al litro e miglia per gallone statunitense (mpg) con fattori esatti.",
+   "fuente": "NIST SP 811, appendice B.8: 1 mi = 1,609 344 km (esatto), 1 mpg (US) = 0,425 143 7 km/L e «L/100 km: dividere 235,215 per le miglia per gallone»; gallone statunitense = 231 in³ = 3,785 411 784 L (NIST Handbook 44, appendice C)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, appendice B.8: 1 mi = 1,609 344 km (esatto), 1 mpg (US) = 0,425 143 7 km/L e «L/100 km: dividere 235,215 per le miglia per gallone»; gallone statunitense = 231 in³ = 3,785 411 784 L (NIST Handbook 44, appendice C) (documento abierto y comprobado el 19/12/2026)."
+   ],
+   "formula": "km/l = 100 / (l/100 km); mpg = (km/l) · 3,785411784 / 1,609344 = (km/l) / 0,4251437…; l/100 km = 100 / (km/l) = 235,2145833… / mpg",
+   "verificado_el": "2026-12-19",
+   "modulo": "consumo_combustible_conversion",
+   "avisos_obligatorios": [
+    "gallone statunitense"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "de": "l100",
+      "valor": 8,
+      "a": "mpg"
+     },
+     "esperado": 29.401822916666667,
+     "esperado_detalle": {
+      "kml": 12.5,
+      "l100": 8.0
+     },
+     "origen": "mpg = 100·3,785411784/(1,609344·8) = 29,4018… (aritmética decimal a mano; NIST da 235,215/8 = 29,4019)"
+    },
+    {
+     "entrada": {
+      "de": "mpg",
+      "valor": 30,
+      "a": "l100"
+     },
+     "esperado": 7.840486111111111,
+     "origen": "100·3,785411784/(1,609344·30) = 7,8405 (NIST: 235,215/30 = 7,8405)"
+    },
+    {
+     "entrada": {
+      "de": "kml",
+      "valor": 12.5,
+      "a": "l100"
+     },
+     "esperado": 8,
+     "origen": "100/12,5 = 8 (definición de litros a los 100 km)"
+    },
+    {
+     "entrada": {
+      "de": "kml",
+      "valor": 12.5,
+      "a": "mpg"
+     },
+     "esperado": 29.401822916666667,
+     "origen": "12,5 km/l = 8 l/100 km, que equivalen a 29,4018 mpg (misma cuenta que arriba)"
+    },
+    {
+     "entrada": {
+      "de": "mpg",
+      "valor": 50,
+      "a": "l100"
+     },
+     "esperado": 4.704291666666667,
+     "origen": "100·3,785411784/(1,609344·50) = 4,7043"
+    },
+    {
+     "entrada": {
+      "de": "l100",
+      "valor": 4,
+      "a": "mpg"
+     },
+     "esperado": 58.80364583333333,
+     "origen": "Caso límite de consumo bajo: 235,2145833/4 = 58,8036"
+    },
+    {
+     "entrada": {
+      "de": "mpg",
+      "valor": 1,
+      "a": "kml"
+     },
+     "esperado": 0.4251437075,
+     "origen": "Valor tabulado NIST SP 811 B.8: 1 mpg = 0,425 143 7 km/L (1,609344/3,785411784 = 0,4251437…)"
+    },
+    {
+     "entrada": {
+      "de": "l100",
+      "valor": 8,
+      "a": "l100"
+     },
+     "esperado": 8,
+     "origen": "Caso límite: misma unidad de origen y destino"
+    }
+   ],
+   "calculadora": "consumo_combustible_conversion",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "semana_del_anio__de",
+   "descripcion": "ISO-8601-Kalenderwoche eines Datums (Wochen von Montag bis Sonntag; Woche 1 enthält den ersten Donnerstag) sowie Anfang und Ende einer ISO-Woche.",
+   "fuente": "NIST, Federal Information Processing Standards Publication 4-1 (1991), die ISO 8601:1988 wiedergibt, Abschnitt 3.17: «calendar week: A seven day period within a calendar year, starting on a Monday [...]; the first calendar week of the year is the one that includes the first Thursday of that year. In the Gregorian calendar, this is equivalent to the week which includes 4 January»",
+   "url_fuente": "https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub4-1-1991.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST, Federal Information Processing Standards Publication 4-1 (1991), die ISO 8601:1988 wiedergibt, Abschnitt 3.17: «calendar week: A seven day period within a calendar year, starting on a Monday [...]; the first calendar week of the year is the one that includes the first Thursday of that year. In the Gregorian calendar, this is equivalent to the week which includes 4 January» (documento abierto y comprobado el 19/12/2026)."
+   ],
+   "formula": "jueves de la semana = fecha + (4 − día ISO) días; año ISO = año de ese jueves; semana = ⌊(día del año del jueves − 1)/7⌋ + 1",
+   "verificado_el": "2026-12-19",
+   "modulo": "semana_del_anio",
+   "avisos_obligatorios": [
+    "ISO 8601"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2026-12-16"
+     },
+     "esperado": 51,
+     "esperado_detalle": {
+      "anio_iso": 2026,
+      "semanas_en_anio": 53,
+      "dia_semana": 3
+     },
+     "origen": "GNU date +%G-W%V-%u: 2026-W51-3 (miércoles)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2021-01-01"
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "anio_iso": 2020,
+      "semanas_en_anio": 53,
+      "dia_semana": 5
+     },
+     "origen": "Caso límite: el 1-1-2021 (viernes) pertenece a la semana 53 de 2020 porque su jueves es el 31-12-2020 (GNU date: 2020-W53-5)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2024-12-30"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "anio_iso": 2025,
+      "semanas_en_anio": 52,
+      "dia_semana": 1
+     },
+     "origen": "Caso límite: el lunes 30-12-2024 abre la semana 1 de 2025 (su jueves es el 2-1-2025); GNU date: 2025-W01-1"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2026-01-01"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "anio_iso": 2026,
+      "dia_semana": 4
+     },
+     "origen": "Caso límite: el 1-1-2026 es jueves, el primer jueves del año: semana 1 (FIPS 4-1, 3.17; GNU date: 2026-W01-4)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2027-01-03"
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "anio_iso": 2026,
+      "semanas_en_anio": 53,
+      "dia_semana": 7
+     },
+     "origen": "Caso límite: el domingo 3-1-2027 cierra la semana 53 de 2026 (2026 empieza en jueves y tiene 53 semanas); GNU date: 2026-W53-7"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2024-12-29"
+     },
+     "esperado": 52,
+     "esperado_detalle": {
+      "anio_iso": 2024,
+      "semanas_en_anio": 52
+     },
+     "origen": "2024 tiene 52 semanas; el domingo 29-12-2024 cierra la 52 (GNU date: 2024-W52-7)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2008-12-29"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "anio_iso": 2009
+     },
+     "origen": "Lunes 29-12-2008: su jueves es el 1-1-2009, semana 1 de 2009 (GNU date: 2009-W01-1)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2024-02-29"
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "anio_iso": 2024,
+      "dia_semana": 4
+     },
+     "origen": "Día bisiesto: 29-2-2024, jueves, semana 9 (GNU date: 2024-W09-4)"
+    },
+    {
+     "entrada": {
+      "modo": "semana",
+      "anio": 2026,
+      "semana": 53
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "anio_iso": 2026,
+      "semanas_en_anio": 53
+     },
+     "origen": "Semana 53 de 2026: del lunes 28-12-2026 al domingo 3-1-2027 (GNU date: 2026-12-28 es 2026-W53-1)"
+    },
+    {
+     "entrada": {
+      "modo": "semana",
+      "anio": 2025,
+      "semana": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "anio_iso": 2025,
+      "semanas_en_anio": 52
+     },
+     "origen": "Semana 1 de 2025: empieza el lunes 30-12-2024 y termina el domingo 5-1-2025 (incluye el 4 de enero; GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "semana",
+      "anio": 2020,
+      "semana": 53
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "anio_iso": 2020,
+      "semanas_en_anio": 53
+     },
+     "origen": "Semana 53 de 2020: del lunes 28-12-2020 al domingo 3-1-2021 (GNU date: 2020-12-28 es 2020-W53-1)"
+    }
+   ],
+   "calculadora": "semana_del_anio",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "semana_del_anio__en-us",
+   "descripcion": "ISO 8601 week number of a date (weeks run Monday to Sunday; week 1 contains the first Thursday) and the start and end dates of an ISO week.",
+   "fuente": "NIST, Federal Information Processing Standards Publication 4-1 (1991), reproducing ISO 8601:1988, clause 3.17: «calendar week: A seven day period within a calendar year, starting on a Monday [...]; the first calendar week of the year is the one that includes the first Thursday of that year. In the Gregorian calendar, this is equivalent to the week which includes 4 January»",
+   "url_fuente": "https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub4-1-1991.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST, Federal Information Processing Standards Publication 4-1 (1991), reproducing ISO 8601:1988, clause 3.17: «calendar week: A seven day period within a calendar year, starting on a Monday [...]; the first calendar week of the year is the one that includes the first Thursday of that year. In the Gregorian calendar, this is equivalent to the week which includes 4 January» (documento abierto y comprobado el 19/12/2026)."
+   ],
+   "formula": "jueves de la semana = fecha + (4 − día ISO) días; año ISO = año de ese jueves; semana = ⌊(día del año del jueves − 1)/7⌋ + 1",
+   "verificado_el": "2026-12-19",
+   "modulo": "semana_del_anio",
+   "avisos_obligatorios": [
+    "ISO 8601"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2026-12-16"
+     },
+     "esperado": 51,
+     "esperado_detalle": {
+      "anio_iso": 2026,
+      "semanas_en_anio": 53,
+      "dia_semana": 3
+     },
+     "origen": "GNU date +%G-W%V-%u: 2026-W51-3 (miércoles)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2021-01-01"
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "anio_iso": 2020,
+      "semanas_en_anio": 53,
+      "dia_semana": 5
+     },
+     "origen": "Caso límite: el 1-1-2021 (viernes) pertenece a la semana 53 de 2020 porque su jueves es el 31-12-2020 (GNU date: 2020-W53-5)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2024-12-30"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "anio_iso": 2025,
+      "semanas_en_anio": 52,
+      "dia_semana": 1
+     },
+     "origen": "Caso límite: el lunes 30-12-2024 abre la semana 1 de 2025 (su jueves es el 2-1-2025); GNU date: 2025-W01-1"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2026-01-01"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "anio_iso": 2026,
+      "dia_semana": 4
+     },
+     "origen": "Caso límite: el 1-1-2026 es jueves, el primer jueves del año: semana 1 (FIPS 4-1, 3.17; GNU date: 2026-W01-4)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2027-01-03"
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "anio_iso": 2026,
+      "semanas_en_anio": 53,
+      "dia_semana": 7
+     },
+     "origen": "Caso límite: el domingo 3-1-2027 cierra la semana 53 de 2026 (2026 empieza en jueves y tiene 53 semanas); GNU date: 2026-W53-7"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2024-12-29"
+     },
+     "esperado": 52,
+     "esperado_detalle": {
+      "anio_iso": 2024,
+      "semanas_en_anio": 52
+     },
+     "origen": "2024 tiene 52 semanas; el domingo 29-12-2024 cierra la 52 (GNU date: 2024-W52-7)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2008-12-29"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "anio_iso": 2009
+     },
+     "origen": "Lunes 29-12-2008: su jueves es el 1-1-2009, semana 1 de 2009 (GNU date: 2009-W01-1)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2024-02-29"
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "anio_iso": 2024,
+      "dia_semana": 4
+     },
+     "origen": "Día bisiesto: 29-2-2024, jueves, semana 9 (GNU date: 2024-W09-4)"
+    },
+    {
+     "entrada": {
+      "modo": "semana",
+      "anio": 2026,
+      "semana": 53
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "anio_iso": 2026,
+      "semanas_en_anio": 53
+     },
+     "origen": "Semana 53 de 2026: del lunes 28-12-2026 al domingo 3-1-2027 (GNU date: 2026-12-28 es 2026-W53-1)"
+    },
+    {
+     "entrada": {
+      "modo": "semana",
+      "anio": 2025,
+      "semana": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "anio_iso": 2025,
+      "semanas_en_anio": 52
+     },
+     "origen": "Semana 1 de 2025: empieza el lunes 30-12-2024 y termina el domingo 5-1-2025 (incluye el 4 de enero; GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "semana",
+      "anio": 2020,
+      "semana": 53
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "anio_iso": 2020,
+      "semanas_en_anio": 53
+     },
+     "origen": "Semana 53 de 2020: del lunes 28-12-2020 al domingo 3-1-2021 (GNU date: 2020-12-28 es 2020-W53-1)"
+    }
+   ],
+   "calculadora": "semana_del_anio",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "semana_del_anio__fr",
+   "descripcion": "Numéro de semaine ISO 8601 d'une date (semaines du lundi au dimanche ; la semaine 1 contient le premier jeudi) et dates de début et de fin d'une semaine ISO.",
+   "fuente": "NIST, Federal Information Processing Standards Publication 4-1 (1991), qui reproduit l'ISO 8601:1988, clause 3.17 : « calendar week: A seven day period within a calendar year, starting on a Monday [...]; the first calendar week of the year is the one that includes the first Thursday of that year. In the Gregorian calendar, this is equivalent to the week which includes 4 January »",
+   "url_fuente": "https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub4-1-1991.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST, Federal Information Processing Standards Publication 4-1 (1991), qui reproduit l'ISO 8601:1988, clause 3.17 : « calendar week: A seven day period within a calendar year, starting on a Monday [...]; the first calendar week of the year is the one that includes the first Thursday of that year. In the Gregorian calendar, this is equivalent to the week which includes 4 January » (documento abierto y comprobado el 19/12/2026)."
+   ],
+   "formula": "jueves de la semana = fecha + (4 − día ISO) días; año ISO = año de ese jueves; semana = ⌊(día del año del jueves − 1)/7⌋ + 1",
+   "verificado_el": "2026-12-19",
+   "modulo": "semana_del_anio",
+   "avisos_obligatorios": [
+    "ISO 8601"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2026-12-16"
+     },
+     "esperado": 51,
+     "esperado_detalle": {
+      "anio_iso": 2026,
+      "semanas_en_anio": 53,
+      "dia_semana": 3
+     },
+     "origen": "GNU date +%G-W%V-%u: 2026-W51-3 (miércoles)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2021-01-01"
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "anio_iso": 2020,
+      "semanas_en_anio": 53,
+      "dia_semana": 5
+     },
+     "origen": "Caso límite: el 1-1-2021 (viernes) pertenece a la semana 53 de 2020 porque su jueves es el 31-12-2020 (GNU date: 2020-W53-5)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2024-12-30"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "anio_iso": 2025,
+      "semanas_en_anio": 52,
+      "dia_semana": 1
+     },
+     "origen": "Caso límite: el lunes 30-12-2024 abre la semana 1 de 2025 (su jueves es el 2-1-2025); GNU date: 2025-W01-1"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2026-01-01"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "anio_iso": 2026,
+      "dia_semana": 4
+     },
+     "origen": "Caso límite: el 1-1-2026 es jueves, el primer jueves del año: semana 1 (FIPS 4-1, 3.17; GNU date: 2026-W01-4)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2027-01-03"
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "anio_iso": 2026,
+      "semanas_en_anio": 53,
+      "dia_semana": 7
+     },
+     "origen": "Caso límite: el domingo 3-1-2027 cierra la semana 53 de 2026 (2026 empieza en jueves y tiene 53 semanas); GNU date: 2026-W53-7"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2024-12-29"
+     },
+     "esperado": 52,
+     "esperado_detalle": {
+      "anio_iso": 2024,
+      "semanas_en_anio": 52
+     },
+     "origen": "2024 tiene 52 semanas; el domingo 29-12-2024 cierra la 52 (GNU date: 2024-W52-7)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2008-12-29"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "anio_iso": 2009
+     },
+     "origen": "Lunes 29-12-2008: su jueves es el 1-1-2009, semana 1 de 2009 (GNU date: 2009-W01-1)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2024-02-29"
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "anio_iso": 2024,
+      "dia_semana": 4
+     },
+     "origen": "Día bisiesto: 29-2-2024, jueves, semana 9 (GNU date: 2024-W09-4)"
+    },
+    {
+     "entrada": {
+      "modo": "semana",
+      "anio": 2026,
+      "semana": 53
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "anio_iso": 2026,
+      "semanas_en_anio": 53
+     },
+     "origen": "Semana 53 de 2026: del lunes 28-12-2026 al domingo 3-1-2027 (GNU date: 2026-12-28 es 2026-W53-1)"
+    },
+    {
+     "entrada": {
+      "modo": "semana",
+      "anio": 2025,
+      "semana": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "anio_iso": 2025,
+      "semanas_en_anio": 52
+     },
+     "origen": "Semana 1 de 2025: empieza el lunes 30-12-2024 y termina el domingo 5-1-2025 (incluye el 4 de enero; GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "semana",
+      "anio": 2020,
+      "semana": 53
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "anio_iso": 2020,
+      "semanas_en_anio": 53
+     },
+     "origen": "Semana 53 de 2020: del lunes 28-12-2020 al domingo 3-1-2021 (GNU date: 2020-12-28 es 2020-W53-1)"
+    }
+   ],
+   "calculadora": "semana_del_anio",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "semana_del_anio__it",
+   "descripcion": "Numero di settimana ISO 8601 di una data (settimane da lunedì a domenica; la settimana 1 contiene il primo giovedì) e date di inizio e fine di una settimana ISO.",
+   "fuente": "NIST, Federal Information Processing Standards Publication 4-1 (1991), che riproduce la ISO 8601:1988, clausola 3.17: «calendar week: A seven day period within a calendar year, starting on a Monday [...]; the first calendar week of the year is the one that includes the first Thursday of that year. In the Gregorian calendar, this is equivalent to the week which includes 4 January»",
+   "url_fuente": "https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub4-1-1991.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST, Federal Information Processing Standards Publication 4-1 (1991), che riproduce la ISO 8601:1988, clausola 3.17: «calendar week: A seven day period within a calendar year, starting on a Monday [...]; the first calendar week of the year is the one that includes the first Thursday of that year. In the Gregorian calendar, this is equivalent to the week which includes 4 January» (documento abierto y comprobado el 19/12/2026)."
+   ],
+   "formula": "jueves de la semana = fecha + (4 − día ISO) días; año ISO = año de ese jueves; semana = ⌊(día del año del jueves − 1)/7⌋ + 1",
+   "verificado_el": "2026-12-19",
+   "modulo": "semana_del_anio",
+   "avisos_obligatorios": [
+    "ISO 8601"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2026-12-16"
+     },
+     "esperado": 51,
+     "esperado_detalle": {
+      "anio_iso": 2026,
+      "semanas_en_anio": 53,
+      "dia_semana": 3
+     },
+     "origen": "GNU date +%G-W%V-%u: 2026-W51-3 (miércoles)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2021-01-01"
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "anio_iso": 2020,
+      "semanas_en_anio": 53,
+      "dia_semana": 5
+     },
+     "origen": "Caso límite: el 1-1-2021 (viernes) pertenece a la semana 53 de 2020 porque su jueves es el 31-12-2020 (GNU date: 2020-W53-5)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2024-12-30"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "anio_iso": 2025,
+      "semanas_en_anio": 52,
+      "dia_semana": 1
+     },
+     "origen": "Caso límite: el lunes 30-12-2024 abre la semana 1 de 2025 (su jueves es el 2-1-2025); GNU date: 2025-W01-1"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2026-01-01"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "anio_iso": 2026,
+      "dia_semana": 4
+     },
+     "origen": "Caso límite: el 1-1-2026 es jueves, el primer jueves del año: semana 1 (FIPS 4-1, 3.17; GNU date: 2026-W01-4)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2027-01-03"
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "anio_iso": 2026,
+      "semanas_en_anio": 53,
+      "dia_semana": 7
+     },
+     "origen": "Caso límite: el domingo 3-1-2027 cierra la semana 53 de 2026 (2026 empieza en jueves y tiene 53 semanas); GNU date: 2026-W53-7"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2024-12-29"
+     },
+     "esperado": 52,
+     "esperado_detalle": {
+      "anio_iso": 2024,
+      "semanas_en_anio": 52
+     },
+     "origen": "2024 tiene 52 semanas; el domingo 29-12-2024 cierra la 52 (GNU date: 2024-W52-7)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2008-12-29"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "anio_iso": 2009
+     },
+     "origen": "Lunes 29-12-2008: su jueves es el 1-1-2009, semana 1 de 2009 (GNU date: 2009-W01-1)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2024-02-29"
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "anio_iso": 2024,
+      "dia_semana": 4
+     },
+     "origen": "Día bisiesto: 29-2-2024, jueves, semana 9 (GNU date: 2024-W09-4)"
+    },
+    {
+     "entrada": {
+      "modo": "semana",
+      "anio": 2026,
+      "semana": 53
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "anio_iso": 2026,
+      "semanas_en_anio": 53
+     },
+     "origen": "Semana 53 de 2026: del lunes 28-12-2026 al domingo 3-1-2027 (GNU date: 2026-12-28 es 2026-W53-1)"
+    },
+    {
+     "entrada": {
+      "modo": "semana",
+      "anio": 2025,
+      "semana": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "anio_iso": 2025,
+      "semanas_en_anio": 52
+     },
+     "origen": "Semana 1 de 2025: empieza el lunes 30-12-2024 y termina el domingo 5-1-2025 (incluye el 4 de enero; GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "semana",
+      "anio": 2020,
+      "semana": 53
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "anio_iso": 2020,
+      "semanas_en_anio": 53
+     },
+     "origen": "Semana 53 de 2020: del lunes 28-12-2020 al domingo 3-1-2021 (GNU date: 2020-12-28 es 2020-W53-1)"
+    }
+   ],
+   "calculadora": "semana_del_anio",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "tiempo_hasta_objetivo_ahorro_con_interes__de",
+   "descripcion": "Monate und Jahre bis zu einem Sparziel mit monatlicher Rate und angenommener Jahresrendite (Zinseszins, Einzahlung am Monatsende).",
+   "fuente": "Deutsche Bundesbank, «Geld verstehen» (Schülerbuch, Auflage 2023), Abschnitt 4.2 «Zins und Zinseszins», M6: «KV = KA × (1 + p/100)^n», mit KV dem Endkapital, KA dem Anfangskapital, p dem Zinssatz und n der Zahl der Jahre. Die Monatsrate und das Ergebnis sind eine eigene mathematische Herleitung aus dieser Formel; die Zahlen stammen nicht aus der Quelle.",
+   "url_fuente": "https://www.bundesbank.de/resource/blob/614440/e4ae5aed094f60ac21b0bed7efc668d2/mL/geld-verstehen-data.pdf",
+   "referencias": [
+    "Deutsche Bundesbank, «Geld verstehen» (Schülerbuch, Auflage 2023), Abschnitt 4.2 «Zins und Zinseszins», M6: «KV = KA × (1 + p/100)^n», mit KV dem Endkapital, KA dem Anfangskapital, p dem Zinssatz und n der Zahl der Jahre. Die Monatsrate und das Ergebnis sind eine eigene mathematische Herleitung aus dieser Formel; die Zahlen stammen nicht aus der Quelle. (documento abierto y comprobado el 19/12/2026)."
+   ],
+   "tipo_fuente": "oficial",
+   "formula": "capital(m) = C0 · (1 + i)^m + A · ((1 + i)^m − 1) / i, con i = rentabilidad anual / 12 (si i = 0, C0 + A · m); resultado = primer mes m con capital(m) ≥ objetivo (0 si C0 ya lo alcanza; error si no llega en 100 años)",
+   "verificado_el": "2026-12-19",
+   "modulo": "tiempo_hasta_objetivo_ahorro_con_interes",
+   "avisos_obligatorios": [
+    "Die Rendite ist nicht garantiert"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "objetivo": 12000,
+      "capital_actual": 0,
+      "aportacion_mensual": 200,
+      "rentabilidad": 0
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "anios_completos": 5,
+      "meses_sueltos": 0,
+      "total_aportado": 12000.0,
+      "intereses": 0.0,
+      "capital_final": 12000.0,
+      "ya_alcanzado": false
+     },
+     "origen": "Sin rentabilidad: 12.000 € / 200 € al mes = 60 meses, aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 12000,
+      "capital_actual": 2000,
+      "aportacion_mensual": 200,
+      "rentabilidad": 0
+     },
+     "esperado": 50,
+     "origen": "Sin rentabilidad: (12.000 − 2.000) / 200 € = 50 meses, aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 1200,
+      "capital_actual": 0,
+      "aportacion_mensual": 100,
+      "rentabilidad": 0
+     },
+     "esperado": 12,
+     "origen": "Caso límite: 1.200 € / 100 € = 12 meses exactos (el objetivo se alcanza justo en el mes 12), aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 10000,
+      "capital_actual": 0,
+      "aportacion_mensual": 100,
+      "rentabilidad": 3
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "anios_completos": 7,
+      "meses_sueltos": 6,
+      "total_aportado": 9000.0,
+      "intereses": 1078.85,
+      "capital_final": 10078.85
+     },
+     "origen": "Simulación mes a mes con Decimal de 40 cifras (capital × (1 + 0,03/12) + 100 al final de cada mes): el mes 89 aún no llega y mes 90 = 10.078,85 ≥ 10.000; coincide con n = ceil(ln((obj·i + A)/(C0·i + A)) / ln(1 + i)) calculado con logaritmos"
+    },
+    {
+     "entrada": {
+      "objetivo": 20000,
+      "capital_actual": 1000,
+      "aportacion_mensual": 150,
+      "rentabilidad": 4
+     },
+     "esperado": 104,
+     "origen": "Simulación mes a mes con Decimal (capital × (1 + 0,04/12) + 150): mes 104 = 20.022,38 ≥ 20.000; coincide con el cálculo logarítmico"
+    },
+    {
+     "entrada": {
+      "objetivo": 50000,
+      "capital_actual": 5000,
+      "aportacion_mensual": 300,
+      "rentabilidad": 5
+     },
+     "esperado": 111,
+     "origen": "Simulación mes a mes con Decimal (capital × (1 + 0,05/12) + 300): mes 111 = 50.161,57 ≥ 50.000; coincide con el cálculo logarítmico"
+    },
+    {
+     "entrada": {
+      "objetivo": 2000,
+      "capital_actual": 1000,
+      "aportacion_mensual": 0,
+      "rentabilidad": 6
+     },
+     "esperado": 139,
+     "origen": "Caso límite sin aportación: 1.000 · (1 + 0,06/12)^m ≥ 2.000 ⇒ m = ceil(ln 2 / ln 1,005) = 139 (simulación Decimal: mes 139 = 2.000,24)"
+    },
+    {
+     "entrada": {
+      "objetivo": 1000,
+      "capital_actual": 2000,
+      "aportacion_mensual": 50,
+      "rentabilidad": 3
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "ya_alcanzado": true,
+      "total_aportado": 2000.0
+     },
+     "origen": "Caso límite: 2.000 € ya superan el objetivo de 1.000 €, 0 meses"
+    },
+    {
+     "entrada": {
+      "objetivo": 5000,
+      "capital_actual": 0,
+      "aportacion_mensual": 50,
+      "rentabilidad": -2
+     },
+     "esperado": 110,
+     "origen": "Rentabilidad negativa: simulación mes a mes con Decimal (capital × (1 − 0,02/12) + 50): mes 110 = 5.029,10 ≥ 5.000; coincide con el cálculo logarítmico"
+    }
+   ],
+   "calculadora": "tiempo_hasta_objetivo_ahorro_con_interes",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "tiempo_hasta_objetivo_ahorro_con_interes__en-us",
+   "descripcion": "Months and years needed to reach a savings goal with a monthly deposit and an assumed annual return (compound interest, deposit at the end of each month).",
+   "fuente": "U.S. Securities and Exchange Commission (SEC), Investor.gov, «Compound Interest Calculator»: «Determine how much your money can grow using the power of compound interest», with initial investment, monthly contribution, length of time, estimated annual interest rate and compounding frequency as inputs. The monthly amount and the result are our own mathematical derivation from that formula, not figures from the source.",
+   "url_fuente": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
+   "referencias": [
+    "U.S. Securities and Exchange Commission (SEC), Investor.gov, «Compound Interest Calculator»: «Determine how much your money can grow using the power of compound interest», with initial investment, monthly contribution, length of time, estimated annual interest rate and compounding frequency as inputs. The monthly amount and the result are our own mathematical derivation from that formula, not figures from the source. (documento abierto y comprobado el 19/12/2026)."
+   ],
+   "tipo_fuente": "oficial",
+   "formula": "capital(m) = C0 · (1 + i)^m + A · ((1 + i)^m − 1) / i, con i = rentabilidad anual / 12 (si i = 0, C0 + A · m); resultado = primer mes m con capital(m) ≥ objetivo (0 si C0 ya lo alcanza; error si no llega en 100 años)",
+   "verificado_el": "2026-12-19",
+   "modulo": "tiempo_hasta_objetivo_ahorro_con_interes",
+   "avisos_obligatorios": [
+    "Returns are not guaranteed"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "objetivo": 12000,
+      "capital_actual": 0,
+      "aportacion_mensual": 200,
+      "rentabilidad": 0
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "anios_completos": 5,
+      "meses_sueltos": 0,
+      "total_aportado": 12000.0,
+      "intereses": 0.0,
+      "capital_final": 12000.0,
+      "ya_alcanzado": false
+     },
+     "origen": "Sin rentabilidad: 12.000 € / 200 € al mes = 60 meses, aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 12000,
+      "capital_actual": 2000,
+      "aportacion_mensual": 200,
+      "rentabilidad": 0
+     },
+     "esperado": 50,
+     "origen": "Sin rentabilidad: (12.000 − 2.000) / 200 € = 50 meses, aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 1200,
+      "capital_actual": 0,
+      "aportacion_mensual": 100,
+      "rentabilidad": 0
+     },
+     "esperado": 12,
+     "origen": "Caso límite: 1.200 € / 100 € = 12 meses exactos (el objetivo se alcanza justo en el mes 12), aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 10000,
+      "capital_actual": 0,
+      "aportacion_mensual": 100,
+      "rentabilidad": 3
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "anios_completos": 7,
+      "meses_sueltos": 6,
+      "total_aportado": 9000.0,
+      "intereses": 1078.85,
+      "capital_final": 10078.85
+     },
+     "origen": "Simulación mes a mes con Decimal de 40 cifras (capital × (1 + 0,03/12) + 100 al final de cada mes): el mes 89 aún no llega y mes 90 = 10.078,85 ≥ 10.000; coincide con n = ceil(ln((obj·i + A)/(C0·i + A)) / ln(1 + i)) calculado con logaritmos"
+    },
+    {
+     "entrada": {
+      "objetivo": 20000,
+      "capital_actual": 1000,
+      "aportacion_mensual": 150,
+      "rentabilidad": 4
+     },
+     "esperado": 104,
+     "origen": "Simulación mes a mes con Decimal (capital × (1 + 0,04/12) + 150): mes 104 = 20.022,38 ≥ 20.000; coincide con el cálculo logarítmico"
+    },
+    {
+     "entrada": {
+      "objetivo": 50000,
+      "capital_actual": 5000,
+      "aportacion_mensual": 300,
+      "rentabilidad": 5
+     },
+     "esperado": 111,
+     "origen": "Simulación mes a mes con Decimal (capital × (1 + 0,05/12) + 300): mes 111 = 50.161,57 ≥ 50.000; coincide con el cálculo logarítmico"
+    },
+    {
+     "entrada": {
+      "objetivo": 2000,
+      "capital_actual": 1000,
+      "aportacion_mensual": 0,
+      "rentabilidad": 6
+     },
+     "esperado": 139,
+     "origen": "Caso límite sin aportación: 1.000 · (1 + 0,06/12)^m ≥ 2.000 ⇒ m = ceil(ln 2 / ln 1,005) = 139 (simulación Decimal: mes 139 = 2.000,24)"
+    },
+    {
+     "entrada": {
+      "objetivo": 1000,
+      "capital_actual": 2000,
+      "aportacion_mensual": 50,
+      "rentabilidad": 3
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "ya_alcanzado": true,
+      "total_aportado": 2000.0
+     },
+     "origen": "Caso límite: 2.000 € ya superan el objetivo de 1.000 €, 0 meses"
+    },
+    {
+     "entrada": {
+      "objetivo": 5000,
+      "capital_actual": 0,
+      "aportacion_mensual": 50,
+      "rentabilidad": -2
+     },
+     "esperado": 110,
+     "origen": "Rentabilidad negativa: simulación mes a mes con Decimal (capital × (1 − 0,02/12) + 50): mes 110 = 5.029,10 ≥ 5.000; coincide con el cálculo logarítmico"
+    }
+   ],
+   "calculadora": "tiempo_hasta_objetivo_ahorro_con_interes",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "tiempo_hasta_objetivo_ahorro_con_interes__fr",
+   "descripcion": "Mois et années pour atteindre un objectif d'épargne avec un versement mensuel et un rendement annuel supposé (intérêts composés, versement en fin de mois).",
+   "fuente": "Ministère de l'Éducation nationale, Programme de mathématiques de la classe terminale professionnelle (annexe 2), module «Calculs commerciaux et financiers»: «Calculer le montant du capital obtenu après n périodes d'un placement à intérêts composés. Formule cn = c0 (1 + t)^n». La mensualité et le résultat sont une déduction mathématique propre à partir de cette formule, pas des chiffres de la source.",
+   "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/Programme%20de%20math%C3%A9matiques%20de%20la%20classe%20de%20terminale%20professionnelle-255150.pdf",
+   "referencias": [
+    "Ministère de l'Éducation nationale, Programme de mathématiques de la classe terminale professionnelle (annexe 2), module «Calculs commerciaux et financiers»: «Calculer le montant du capital obtenu après n périodes d'un placement à intérêts composés. Formule cn = c0 (1 + t)^n». La mensualité et le résultat sont une déduction mathématique propre à partir de cette formule, pas des chiffres de la source. (documento abierto y comprobado el 19/12/2026)."
+   ],
+   "tipo_fuente": "oficial",
+   "formula": "capital(m) = C0 · (1 + i)^m + A · ((1 + i)^m − 1) / i, con i = rentabilidad anual / 12 (si i = 0, C0 + A · m); resultado = primer mes m con capital(m) ≥ objetivo (0 si C0 ya lo alcanza; error si no llega en 100 años)",
+   "verificado_el": "2026-12-19",
+   "modulo": "tiempo_hasta_objetivo_ahorro_con_interes",
+   "avisos_obligatorios": [
+    "Le rendement n'est pas garanti"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "objetivo": 12000,
+      "capital_actual": 0,
+      "aportacion_mensual": 200,
+      "rentabilidad": 0
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "anios_completos": 5,
+      "meses_sueltos": 0,
+      "total_aportado": 12000.0,
+      "intereses": 0.0,
+      "capital_final": 12000.0,
+      "ya_alcanzado": false
+     },
+     "origen": "Sin rentabilidad: 12.000 € / 200 € al mes = 60 meses, aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 12000,
+      "capital_actual": 2000,
+      "aportacion_mensual": 200,
+      "rentabilidad": 0
+     },
+     "esperado": 50,
+     "origen": "Sin rentabilidad: (12.000 − 2.000) / 200 € = 50 meses, aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 1200,
+      "capital_actual": 0,
+      "aportacion_mensual": 100,
+      "rentabilidad": 0
+     },
+     "esperado": 12,
+     "origen": "Caso límite: 1.200 € / 100 € = 12 meses exactos (el objetivo se alcanza justo en el mes 12), aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 10000,
+      "capital_actual": 0,
+      "aportacion_mensual": 100,
+      "rentabilidad": 3
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "anios_completos": 7,
+      "meses_sueltos": 6,
+      "total_aportado": 9000.0,
+      "intereses": 1078.85,
+      "capital_final": 10078.85
+     },
+     "origen": "Simulación mes a mes con Decimal de 40 cifras (capital × (1 + 0,03/12) + 100 al final de cada mes): el mes 89 aún no llega y mes 90 = 10.078,85 ≥ 10.000; coincide con n = ceil(ln((obj·i + A)/(C0·i + A)) / ln(1 + i)) calculado con logaritmos"
+    },
+    {
+     "entrada": {
+      "objetivo": 20000,
+      "capital_actual": 1000,
+      "aportacion_mensual": 150,
+      "rentabilidad": 4
+     },
+     "esperado": 104,
+     "origen": "Simulación mes a mes con Decimal (capital × (1 + 0,04/12) + 150): mes 104 = 20.022,38 ≥ 20.000; coincide con el cálculo logarítmico"
+    },
+    {
+     "entrada": {
+      "objetivo": 50000,
+      "capital_actual": 5000,
+      "aportacion_mensual": 300,
+      "rentabilidad": 5
+     },
+     "esperado": 111,
+     "origen": "Simulación mes a mes con Decimal (capital × (1 + 0,05/12) + 300): mes 111 = 50.161,57 ≥ 50.000; coincide con el cálculo logarítmico"
+    },
+    {
+     "entrada": {
+      "objetivo": 2000,
+      "capital_actual": 1000,
+      "aportacion_mensual": 0,
+      "rentabilidad": 6
+     },
+     "esperado": 139,
+     "origen": "Caso límite sin aportación: 1.000 · (1 + 0,06/12)^m ≥ 2.000 ⇒ m = ceil(ln 2 / ln 1,005) = 139 (simulación Decimal: mes 139 = 2.000,24)"
+    },
+    {
+     "entrada": {
+      "objetivo": 1000,
+      "capital_actual": 2000,
+      "aportacion_mensual": 50,
+      "rentabilidad": 3
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "ya_alcanzado": true,
+      "total_aportado": 2000.0
+     },
+     "origen": "Caso límite: 2.000 € ya superan el objetivo de 1.000 €, 0 meses"
+    },
+    {
+     "entrada": {
+      "objetivo": 5000,
+      "capital_actual": 0,
+      "aportacion_mensual": 50,
+      "rentabilidad": -2
+     },
+     "esperado": 110,
+     "origen": "Rentabilidad negativa: simulación mes a mes con Decimal (capital × (1 − 0,02/12) + 50): mes 110 = 5.029,10 ≥ 5.000; coincide con el cálculo logarítmico"
+    }
+   ],
+   "calculadora": "tiempo_hasta_objetivo_ahorro_con_interes",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "tiempo_hasta_objetivo_ahorro_con_interes__it",
+   "descripcion": "Mesi e anni per raggiungere un obiettivo di risparmio con una rata mensile e un rendimento annuo ipotizzato (interesse composto, versamento a fine mese).",
+   "fuente": "Banca d'Italia, Quaderni didattici «Tutti per uno, economia per tutti» (guida per gli insegnanti, scuola secondaria di secondo grado), capitolo 4.4 «Matematica finanziaria di base»: «La formula base della capitalizzazione composta è quella già presentata: Ct+n = Ct · (1 + i)^n». La rata mensile e il risultato sono una deduzione matematica propria a partire da questa formula, non cifre della fonte.",
+   "url_fuente": "https://www.bancaditalia.it/pubblicazioni/quaderni-didattici/tuttixuno/72447E_GUIDA_INSEGNANTI_SUPERIORI.pdf",
+   "referencias": [
+    "Banca d'Italia, Quaderni didattici «Tutti per uno, economia per tutti» (guida per gli insegnanti, scuola secondaria di secondo grado), capitolo 4.4 «Matematica finanziaria di base»: «La formula base della capitalizzazione composta è quella già presentata: Ct+n = Ct · (1 + i)^n». La rata mensile e il risultato sono una deduzione matematica propria a partire da questa formula, non cifre della fonte. (documento abierto y comprobado el 19/12/2026)."
+   ],
+   "tipo_fuente": "oficial",
+   "formula": "capital(m) = C0 · (1 + i)^m + A · ((1 + i)^m − 1) / i, con i = rentabilidad anual / 12 (si i = 0, C0 + A · m); resultado = primer mes m con capital(m) ≥ objetivo (0 si C0 ya lo alcanza; error si no llega en 100 años)",
+   "verificado_el": "2026-12-19",
+   "modulo": "tiempo_hasta_objetivo_ahorro_con_interes",
+   "avisos_obligatorios": [
+    "Il rendimento non è garantito"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "objetivo": 12000,
+      "capital_actual": 0,
+      "aportacion_mensual": 200,
+      "rentabilidad": 0
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "anios_completos": 5,
+      "meses_sueltos": 0,
+      "total_aportado": 12000.0,
+      "intereses": 0.0,
+      "capital_final": 12000.0,
+      "ya_alcanzado": false
+     },
+     "origen": "Sin rentabilidad: 12.000 € / 200 € al mes = 60 meses, aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 12000,
+      "capital_actual": 2000,
+      "aportacion_mensual": 200,
+      "rentabilidad": 0
+     },
+     "esperado": 50,
+     "origen": "Sin rentabilidad: (12.000 − 2.000) / 200 € = 50 meses, aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 1200,
+      "capital_actual": 0,
+      "aportacion_mensual": 100,
+      "rentabilidad": 0
+     },
+     "esperado": 12,
+     "origen": "Caso límite: 1.200 € / 100 € = 12 meses exactos (el objetivo se alcanza justo en el mes 12), aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 10000,
+      "capital_actual": 0,
+      "aportacion_mensual": 100,
+      "rentabilidad": 3
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "anios_completos": 7,
+      "meses_sueltos": 6,
+      "total_aportado": 9000.0,
+      "intereses": 1078.85,
+      "capital_final": 10078.85
+     },
+     "origen": "Simulación mes a mes con Decimal de 40 cifras (capital × (1 + 0,03/12) + 100 al final de cada mes): el mes 89 aún no llega y mes 90 = 10.078,85 ≥ 10.000; coincide con n = ceil(ln((obj·i + A)/(C0·i + A)) / ln(1 + i)) calculado con logaritmos"
+    },
+    {
+     "entrada": {
+      "objetivo": 20000,
+      "capital_actual": 1000,
+      "aportacion_mensual": 150,
+      "rentabilidad": 4
+     },
+     "esperado": 104,
+     "origen": "Simulación mes a mes con Decimal (capital × (1 + 0,04/12) + 150): mes 104 = 20.022,38 ≥ 20.000; coincide con el cálculo logarítmico"
+    },
+    {
+     "entrada": {
+      "objetivo": 50000,
+      "capital_actual": 5000,
+      "aportacion_mensual": 300,
+      "rentabilidad": 5
+     },
+     "esperado": 111,
+     "origen": "Simulación mes a mes con Decimal (capital × (1 + 0,05/12) + 300): mes 111 = 50.161,57 ≥ 50.000; coincide con el cálculo logarítmico"
+    },
+    {
+     "entrada": {
+      "objetivo": 2000,
+      "capital_actual": 1000,
+      "aportacion_mensual": 0,
+      "rentabilidad": 6
+     },
+     "esperado": 139,
+     "origen": "Caso límite sin aportación: 1.000 · (1 + 0,06/12)^m ≥ 2.000 ⇒ m = ceil(ln 2 / ln 1,005) = 139 (simulación Decimal: mes 139 = 2.000,24)"
+    },
+    {
+     "entrada": {
+      "objetivo": 1000,
+      "capital_actual": 2000,
+      "aportacion_mensual": 50,
+      "rentabilidad": 3
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "ya_alcanzado": true,
+      "total_aportado": 2000.0
+     },
+     "origen": "Caso límite: 2.000 € ya superan el objetivo de 1.000 €, 0 meses"
+    },
+    {
+     "entrada": {
+      "objetivo": 5000,
+      "capital_actual": 0,
+      "aportacion_mensual": 50,
+      "rentabilidad": -2
+     },
+     "esperado": 110,
+     "origen": "Rentabilidad negativa: simulación mes a mes con Decimal (capital × (1 − 0,02/12) + 50): mes 110 = 5.029,10 ≥ 5.000; coincide con el cálculo logarítmico"
+    }
+   ],
+   "calculadora": "tiempo_hasta_objetivo_ahorro_con_interes",
+   "idioma": "it",
+   "pais": "IT"
   }
  ]
 }

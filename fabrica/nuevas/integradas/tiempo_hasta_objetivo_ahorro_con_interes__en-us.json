@@ -1,0 +1,154 @@
+{
+ "formula": {
+  "id": "tiempo_hasta_objetivo_ahorro_con_interes__en-us",
+  "descripcion": "Months and years needed to reach a savings goal with a monthly deposit and an assumed annual return (compound interest, deposit at the end of each month).",
+  "fuente": "U.S. Securities and Exchange Commission (SEC), Investor.gov, «Compound Interest Calculator»: «Determine how much your money can grow using the power of compound interest», with initial investment, monthly contribution, length of time, estimated annual interest rate and compounding frequency as inputs. The monthly amount and the result are our own mathematical derivation from that formula, not figures from the source.",
+  "url_fuente": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
+  "referencias": [
+   "U.S. Securities and Exchange Commission (SEC), Investor.gov, «Compound Interest Calculator»: «Determine how much your money can grow using the power of compound interest», with initial investment, monthly contribution, length of time, estimated annual interest rate and compounding frequency as inputs. The monthly amount and the result are our own mathematical derivation from that formula, not figures from the source. (documento abierto y comprobado el 19/12/2026)."
+  ],
+  "tipo_fuente": "oficial",
+  "formula": "capital(m) = C0 · (1 + i)^m + A · ((1 + i)^m − 1) / i, con i = rentabilidad anual / 12 (si i = 0, C0 + A · m); resultado = primer mes m con capital(m) ≥ objetivo (0 si C0 ya lo alcanza; error si no llega en 100 años)",
+  "verificado_el": "2026-12-19",
+  "modulo": "tiempo_hasta_objetivo_ahorro_con_interes",
+  "avisos_obligatorios": [
+   "Returns are not guaranteed"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "objetivo": 12000,
+     "capital_actual": 0,
+     "aportacion_mensual": 200,
+     "rentabilidad": 0
+    },
+    "esperado": 60,
+    "esperado_detalle": {
+     "anios_completos": 5,
+     "meses_sueltos": 0,
+     "total_aportado": 12000.0,
+     "intereses": 0.0,
+     "capital_final": 12000.0,
+     "ya_alcanzado": false
+    },
+    "origen": "Sin rentabilidad: 12.000 € / 200 € al mes = 60 meses, aritmética directa"
+   },
+   {
+    "entrada": {
+     "objetivo": 12000,
+     "capital_actual": 2000,
+     "aportacion_mensual": 200,
+     "rentabilidad": 0
+    },
+    "esperado": 50,
+    "origen": "Sin rentabilidad: (12.000 − 2.000) / 200 € = 50 meses, aritmética directa"
+   },
+   {
+    "entrada": {
+     "objetivo": 1200,
+     "capital_actual": 0,
+     "aportacion_mensual": 100,
+     "rentabilidad": 0
+    },
+    "esperado": 12,
+    "origen": "Caso límite: 1.200 € / 100 € = 12 meses exactos (el objetivo se alcanza justo en el mes 12), aritmética directa"
+   },
+   {
+    "entrada": {
+     "objetivo": 10000,
+     "capital_actual": 0,
+     "aportacion_mensual": 100,
+     "rentabilidad": 3
+    },
+    "esperado": 90,
+    "esperado_detalle": {
+     "anios_completos": 7,
+     "meses_sueltos": 6,
+     "total_aportado": 9000.0,
+     "intereses": 1078.85,
+     "capital_final": 10078.85
+    },
+    "origen": "Simulación mes a mes con Decimal de 40 cifras (capital × (1 + 0,03/12) + 100 al final de cada mes): el mes 89 aún no llega y mes 90 = 10.078,85 ≥ 10.000; coincide con n = ceil(ln((obj·i + A)/(C0·i + A)) / ln(1 + i)) calculado con logaritmos"
+   },
+   {
+    "entrada": {
+     "objetivo": 20000,
+     "capital_actual": 1000,
+     "aportacion_mensual": 150,
+     "rentabilidad": 4
+    },
+    "esperado": 104,
+    "origen": "Simulación mes a mes con Decimal (capital × (1 + 0,04/12) + 150): mes 104 = 20.022,38 ≥ 20.000; coincide con el cálculo logarítmico"
+   },
+   {
+    "entrada": {
+     "objetivo": 50000,
+     "capital_actual": 5000,
+     "aportacion_mensual": 300,
+     "rentabilidad": 5
+    },
+    "esperado": 111,
+    "origen": "Simulación mes a mes con Decimal (capital × (1 + 0,05/12) + 300): mes 111 = 50.161,57 ≥ 50.000; coincide con el cálculo logarítmico"
+   },
+   {
+    "entrada": {
+     "objetivo": 2000,
+     "capital_actual": 1000,
+     "aportacion_mensual": 0,
+     "rentabilidad": 6
+    },
+    "esperado": 139,
+    "origen": "Caso límite sin aportación: 1.000 · (1 + 0,06/12)^m ≥ 2.000 ⇒ m = ceil(ln 2 / ln 1,005) = 139 (simulación Decimal: mes 139 = 2.000,24)"
+   },
+   {
+    "entrada": {
+     "objetivo": 1000,
+     "capital_actual": 2000,
+     "aportacion_mensual": 50,
+     "rentabilidad": 3
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "ya_alcanzado": true,
+     "total_aportado": 2000.0
+    },
+    "origen": "Caso límite: 2.000 € ya superan el objetivo de 1.000 €, 0 meses"
+   },
+   {
+    "entrada": {
+     "objetivo": 5000,
+     "capital_actual": 0,
+     "aportacion_mensual": 50,
+     "rentabilidad": -2
+    },
+    "esperado": 110,
+    "origen": "Rentabilidad negativa: simulación mes a mes con Decimal (capital × (1 − 0,02/12) + 50): mes 110 = 5.029,10 ≥ 5.000; coincide con el cálculo logarítmico"
+   }
+  ],
+  "calculadora": "tiempo_hasta_objetivo_ahorro_con_interes",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "tema": {
+  "id": "calc-tiempo-hasta-objetivo-ahorro-con-interes-us",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "tiempo_hasta_objetivo_ahorro_con_interes__en-us",
+  "slug": "how-long-to-reach-savings-goal-calculator",
+  "titulo_provisional": "How long to reach a savings goal calculator",
+  "palabras_clave": [
+   "how long to save calculator",
+   "time to reach savings goal",
+   "how long will it take to save 10000",
+   "savings timeline calculator",
+   "how many months to save calculator",
+   "compound interest time to goal",
+   "monthly savings goal timeline",
+   "savings calculator how long"
+  ],
+  "idioma": "en-us",
+  "pais": "US",
+  "grupo": "tiempo_hasta_objetivo_ahorro_con_interes"
+ },
+ "dominios_nuevos": []
+}

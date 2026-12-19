@@ -1,0 +1,135 @@
+{
+ "formula": {
+  "id": "ahorro_objetivo__de",
+  "descripcion": "Monatliche Sparrate bis zu einem Zielbetrag in N Jahren mit angenommener Jahresrendite (Annuität, Einzahlung am Monatsende).",
+  "fuente": "Deutsche Bundesbank, «Geld verstehen» (Schülerbuch, Auflage 2023), Abschnitt 4.2 «Zins und Zinseszins», M6: «KV = KA × (1 + p/100)^n», mit KV dem Endkapital, KA dem Anfangskapital, p dem Zinssatz und n der Zahl der Jahre. Die Monatsrate und das Ergebnis sind eine eigene mathematische Herleitung aus dieser Formel; die Zahlen stammen nicht aus der Quelle.",
+  "url_fuente": "https://www.bundesbank.de/resource/blob/614440/e4ae5aed094f60ac21b0bed7efc668d2/mL/geld-verstehen-data.pdf",
+  "tipo_fuente": "oficial",
+  "formula": "A = (Objetivo − C0 · (1 + i)^n) · i / ((1 + i)^n − 1), con i = rentabilidad anual / 12 y n = 12 · años (si i = 0, A = (Objetivo − C0) / n; si C0 · (1 + i)^n ya alcanza el objetivo, A = 0)",
+  "verificado_el": "2026-12-19",
+  "modulo": "ahorro_objetivo",
+  "avisos_obligatorios": [
+   "Die Rendite ist nicht garantiert"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "objetivo": 12000,
+     "capital_actual": 0,
+     "rentabilidad": 0,
+     "anios": 5
+    },
+    "esperado": 200.0,
+    "esperado_detalle": {
+     "total_aportado": 12000.0,
+     "intereses": 0.0,
+     "capital_final": 12000.0,
+     "ya_alcanzado": false
+    },
+    "origen": "Sin rentabilidad: 12.000 € / 60 meses = 200 €, aritmética directa"
+   },
+   {
+    "entrada": {
+     "objetivo": 12000,
+     "capital_actual": 2000,
+     "rentabilidad": 0,
+     "anios": 5
+    },
+    "esperado": 166.67,
+    "origen": "Sin rentabilidad: (12.000 − 2.000) / 60 meses = 166,67 €, aritmética directa"
+   },
+   {
+    "entrada": {
+     "objetivo": 10000,
+     "capital_actual": 0,
+     "rentabilidad": 3,
+     "anios": 10
+    },
+    "esperado": 71.56,
+    "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "objetivo": 30000,
+     "capital_actual": 5000,
+     "rentabilidad": 4,
+     "anios": 8
+    },
+    "esperado": 204.73,
+    "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "objetivo": 100000,
+     "capital_actual": 0,
+     "rentabilidad": 5,
+     "anios": 20
+    },
+    "esperado": 243.29,
+    "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "objetivo": 10000,
+     "capital_actual": 20000,
+     "rentabilidad": 2,
+     "anios": 3
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "ya_alcanzado": true,
+     "total_aportado": 20000.0
+    },
+    "origen": "Caso límite: 20.000 € ya superan el objetivo de 10.000 € sin aportar nada (con rentabilidad 2 % positiva)"
+   },
+   {
+    "entrada": {
+     "objetivo": 47526.55,
+     "capital_actual": 10000,
+     "rentabilidad": 5,
+     "anios": 10
+    },
+    "esperado": 200.0,
+    "origen": "Inverso del caso verificado de la calculadora de interés compuesto (10.000 € iniciales, 200 €/mes, 5 %, 10 años dan 47.526,55 € por simulación mes a mes)"
+   },
+   {
+    "entrada": {
+     "objetivo": 25000,
+     "capital_actual": 1000,
+     "rentabilidad": -2,
+     "anios": 6
+    },
+    "esperado": 355.12,
+    "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada (rentabilidad negativa)"
+   }
+  ],
+  "calculadora": "ahorro_objetivo",
+  "idioma": "de",
+  "pais": "DE",
+  "referencias": [
+   "Deutsche Bundesbank, «Geld verstehen» (Schülerbuch, Auflage 2023), Abschnitt 4.2 «Zins und Zinseszins», M6: «KV = KA × (1 + p/100)^n», mit KV dem Endkapital, KA dem Anfangskapital, p dem Zinssatz und n der Zahl der Jahre. Die Monatsrate und das Ergebnis sind eine eigene mathematische Herleitung aus dieser Formel; die Zahlen stammen nicht aus der Quelle. (documento abierto y comprobado el 19/12/2026)."
+  ]
+ },
+ "tema": {
+  "id": "calc-ahorro-objetivo-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "ahorro_objetivo__de",
+  "slug": "sparziel-rechner-monatlich-sparen",
+  "titulo_provisional": "Sparziel-Rechner: Wie viel müssen Sie monatlich sparen?",
+  "palabras_clave": [
+   "sparziel rechner",
+   "sparrate berechnen",
+   "wie viel monatlich sparen",
+   "sparplan rechner",
+   "sparen für ein ziel rechner",
+   "monatliche sparrate berechnen",
+   "sparziel berechnen",
+   "sparrechner mit zinsen"
+  ],
+  "idioma": "de",
+  "pais": "DE",
+  "grupo": "ahorro_objetivo"
+ },
+ "dominios_nuevos": []
+}
