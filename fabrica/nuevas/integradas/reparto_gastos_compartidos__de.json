@@ -1,0 +1,191 @@
+{
+ "formula": {
+  "id": "reparto_gastos_compartidos__de",
+  "descripcion": "Aufteilung gemeinsamer Kosten zu gleichen Teilen auf 2 bis 8 Personen: der Anteil jeder Person, der Saldo jeder Person (Bezahltes minus Anteil) und die Zahlungen, die zum Ausgleich nötig sind.",
+  "fuente": "Bürgerliches Gesetzbuch (BGB), § 742 «Gleiche Anteile»: «Im Zweifel ist anzunehmen, dass den Teilhabern gleiche Anteile zustehen.»; § 748 «Lasten- und Kostentragung»: «Jeder Teilhaber ist den anderen Teilhabern gegenüber verpflichtet, die Lasten des gemeinschaftlichen Gegenstands sowie die Kosten der Erhaltung, der Verwaltung und einer gemeinschaftlichen Benutzung nach dem Verhältnis seines Anteils zu tragen.»",
+  "url_fuente": "https://www.gesetze-im-internet.de/bgb/__742.html",
+  "tipo_fuente": "oficial",
+  "formula": "Summe = Σ bezahlt_i; Anteil jeder Person = Summe / n; Saldo_i = bezahlt_i − Summe/n; wer einen negativen Saldo hat, zahlt an die mit positivem Saldo (größter Schuldner an größten Gläubiger), bis alles ausgeglichen ist",
+  "verificado_el": "2026-12-19",
+  "modulo": "reparto_gastos_compartidos",
+  "avisos_obligatorios": [
+   "zu gleichen Teilen"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "personas": 3,
+     "pagos": [
+      90,
+      30,
+      0
+     ]
+    },
+    "esperado": 40,
+    "esperado_detalle": {
+     "total": 120,
+     "n_transferencias": 2,
+     "importe_transferido": 50,
+     "mayor_saldo": 50
+    },
+    "origen": "A mano: total 90+30+0 = 120; 120/3 = 40 por persona; saldos +50, −10, −40; la persona 3 (−40) paga 40 a la 1 y la 2 (−10) paga 10 a la 1: 2 pagos que suman 50"
+   },
+   {
+    "entrada": {
+     "personas": 4,
+     "pagos": [
+      100,
+      0,
+      0,
+      0
+     ]
+    },
+    "esperado": 25,
+    "esperado_detalle": {
+     "total": 100,
+     "n_transferencias": 3,
+     "importe_transferido": 75,
+     "mayor_saldo": 75
+    },
+    "origen": "A mano: 100/4 = 25; saldos +75, −25, −25, −25; tres pagos de 25 a la persona 1 (suman 75)"
+   },
+   {
+    "entrada": {
+     "personas": 2,
+     "pagos": [
+      50,
+      50
+     ]
+    },
+    "esperado": 50,
+    "esperado_detalle": {
+     "total": 100,
+     "n_transferencias": 0,
+     "importe_transferido": 0,
+     "mayor_saldo": 0
+    },
+    "origen": "Caso límite: ambos han pagado lo mismo, saldos 0 y ningún pago (a mano: 100/2 = 50)"
+   },
+   {
+    "entrada": {
+     "personas": 3,
+     "pagos": [
+      10,
+      20,
+      30
+     ]
+    },
+    "esperado": 20,
+    "esperado_detalle": {
+     "total": 60,
+     "n_transferencias": 1,
+     "importe_transferido": 10,
+     "mayor_saldo": 10
+    },
+    "origen": "A mano: 60/3 = 20; saldos −10, 0, +10; un solo pago de 10 de la persona 1 a la 3"
+   },
+   {
+    "entrada": {
+     "personas": 3,
+     "pagos": [
+      100,
+      0,
+      0
+     ]
+    },
+    "esperado": 33.3333,
+    "esperado_detalle": {
+     "total": 100,
+     "n_transferencias": 2,
+     "importe_transferido": 66.6667,
+     "mayor_saldo": 66.6667
+    },
+    "origen": "Caso límite sin división exacta: 100/3 = 33,3333; saldos +66,6667, −33,3333, −33,3333; dos pagos de 33,3333 a la persona 1 (a mano)"
+   },
+   {
+    "entrada": {
+     "personas": 4,
+     "pagos": [
+      60,
+      40,
+      20,
+      0
+     ]
+    },
+    "esperado": 30,
+    "esperado_detalle": {
+     "total": 120,
+     "n_transferencias": 2,
+     "importe_transferido": 40,
+     "mayor_saldo": 30
+    },
+    "origen": "A mano: 120/4 = 30; saldos +30, +10, −10, −30; la 4 paga 30 a la 1 y la 3 paga 10 a la 2: 2 pagos que suman 40"
+   },
+   {
+    "entrada": {
+     "personas": 5,
+     "pagos": [
+      12.5,
+      7.5,
+      0,
+      0,
+      0
+     ]
+    },
+    "esperado": 4,
+    "esperado_detalle": {
+     "total": 20,
+     "n_transferencias": 4,
+     "importe_transferido": 12,
+     "mayor_saldo": 8.5
+    },
+    "origen": "A mano: 20/5 = 4; saldos +8,5, +3,5, −4, −4, −4; las personas 3 y 4 pagan 4 a la 1, la 5 paga 0,5 a la 1 y 3,5 a la 2: 4 pagos que suman 12 (= 8,5 + 3,5)"
+   },
+   {
+    "entrada": {
+     "personas": 2,
+     "pagos": [
+      0,
+      25.5
+     ]
+    },
+    "esperado": 12.75,
+    "esperado_detalle": {
+     "total": 25.5,
+     "n_transferencias": 1,
+     "importe_transferido": 12.75,
+     "mayor_saldo": 12.75
+    },
+    "origen": "Caso límite: solo paga uno; 25,5/2 = 12,75, y la persona 1 paga 12,75 a la 2 (a mano)"
+   }
+  ],
+  "calculadora": "reparto_gastos_compartidos",
+  "idioma": "de",
+  "pais": "DE",
+  "referencias": [
+   "Gesetze im Internet (BMJ), BGB §§ 742 und 748 (páginas abiertas y leídas el 19/12/2026; texto citado literalmente en el campo fuente). La presunción de partes iguales es lo que respalda la fuente (en el régimen de copropiedad, «Bruchteilsgemeinschaft»); emparejar al que más debe con al que más le deben para minimizar pagos es una elección de la calculadora, no un precepto legal."
+  ]
+ },
+ "tema": {
+  "id": "calc-reparto-gastos-compartidos-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "reparto_gastos_compartidos__de",
+  "slug": "kosten-teilen-rechner-gemeinsame-ausgaben",
+  "titulo_provisional": "Kosten teilen: Rechner für gemeinsame Ausgaben und Ausgleich",
+  "palabras_clave": [
+   "kosten teilen rechner",
+   "ausgaben teilen rechner",
+   "wer zahlt wem",
+   "reisekosten aufteilen",
+   "wg kosten aufteilen",
+   "gemeinsame ausgaben aufteilen",
+   "rechnung teilen rechner",
+   "kostenaufteilung freunde"
+  ],
+  "idioma": "de",
+  "pais": "DE",
+  "grupo": "reparto_gastos_compartidos"
+ },
+ "dominios_nuevos": []
+}

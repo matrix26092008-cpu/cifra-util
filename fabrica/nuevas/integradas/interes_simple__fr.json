@@ -1,0 +1,148 @@
+{
+ "formula": {
+  "id": "interes_simple__fr",
+  "descripcion": "Intérêts simples sur un capital : les intérêts sont toujours calculés sur le capital initial et ne s'y ajoutent pas. Donne les intérêts de chaque année, les intérêts totaux et le capital final, pour des années entières.",
+  "fuente": "Banque de France, Mes questions d'argent (EDUCFI), «Intérêts simples vs intérêts composés : quelle différence ?» : les intérêts simples sont «calculés uniquement sur le capital initial»; avec 1 000 € à 5 %, 50 € d'intérêts chaque année et 1 100 € au bout de deux ans",
+  "url_fuente": "https://www.mesquestionsdargent.fr/epargne-et-placements/interets-simples-vs-interets-composes-quelle-difference",
+  "tipo_fuente": "oficial",
+  "formula": "intérêts d'une année = C · t / 100 (toujours les mêmes, car les intérêts ne s'ajoutent pas au capital); intérêts totaux = C · t / 100 · n; capital final = C + intérêts totaux; avec C le capital initial, t le taux nominal annuel en % et n les années entières",
+  "verificado_el": "2026-12-19",
+  "modulo": "interes_simple",
+  "avisos_obligatorios": [
+   "intérêts simples"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "capital": 1000,
+     "tipo": 3,
+     "anios": 2
+    },
+    "esperado": 60,
+    "esperado_detalle": {
+     "interes_anual": 30,
+     "capital_final": 1060
+    },
+    "origen": "A mano: 1.000 · 0,03 = 30 € cada año; 30 · 2 = 60 y 1.000 + 60 = 1.060"
+   },
+   {
+    "entrada": {
+     "capital": 1000,
+     "tipo": 5,
+     "anios": 5
+    },
+    "esperado": 250,
+    "esperado_detalle": {
+     "interes_anual": 50,
+     "capital_final": 1250
+    },
+    "origen": "A mano: 1.000 · 0,05 = 50 € cada año; 50 · 5 = 250 y 1.000 + 250 = 1.250"
+   },
+   {
+    "entrada": {
+     "capital": 2500,
+     "tipo": 2,
+     "anios": 5
+    },
+    "esperado": 250,
+    "esperado_detalle": {
+     "interes_anual": 50,
+     "capital_final": 2750
+    },
+    "origen": "A mano: 2.500 · 0,02 = 50 € cada año; 50 · 5 = 250 y 2.500 + 250 = 2.750"
+   },
+   {
+    "entrada": {
+     "capital": 5000,
+     "tipo": 0,
+     "anios": 10
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "interes_anual": 0,
+     "capital_final": 5000
+    },
+    "origen": "Caso límite a mano: con tipo 0 no hay intereses y el capital no cambia"
+   },
+   {
+    "entrada": {
+     "capital": 20000,
+     "tipo": 1.75,
+     "anios": 3
+    },
+    "esperado": 1050,
+    "esperado_detalle": {
+     "interes_anual": 350,
+     "capital_final": 21050
+    },
+    "origen": "A mano: 20.000 · 0,0175 = 350 € cada año (20.000 · 0,01 = 200 y 20.000 · 0,0075 = 150); 350 · 3 = 1.050"
+   },
+   {
+    "entrada": {
+     "capital": 12345.67,
+     "tipo": 3.25,
+     "anios": 7
+    },
+    "esperado": 2808.639925,
+    "esperado_detalle": {
+     "interes_anual": 401.234275,
+     "capital_final": 15154.309925
+    },
+    "origen": "A mano: 12.345,67 · 0,03 = 370,3701 y 12.345,67 · 0,0025 = 30,864175, suma 401,234275 € al año; · 7 = 2.808,639925"
+   },
+   {
+    "entrada": {
+     "capital": 1,
+     "tipo": 100,
+     "anios": 50
+    },
+    "esperado": 50,
+    "esperado_detalle": {
+     "interes_anual": 1,
+     "capital_final": 51
+    },
+    "origen": "Caso límite a mano: 1 € al 100 % produce 1 € cada año; 50 años = 50 €"
+   },
+   {
+    "entrada": {
+     "capital": 1000,
+     "tipo": 5,
+     "anios": 2
+    },
+    "esperado": 100,
+    "esperado_detalle": {
+     "interes_anual": 50,
+     "capital_final": 1100
+    },
+    "origen": "Ejemplo de Mes questions d'argent (Banque de France): 1 000 € al 5 %: 50 € al final del primer año y otros 50 € al final del segundo, ahorro de 1 100 €; 50 · 2 = 100 y 1.000 + 100 = 1.100"
+   }
+  ],
+  "calculadora": "interes_simple",
+  "idioma": "fr",
+  "pais": "FR",
+  "referencias": [
+   "Banque de France, Mes questions d'argent (EDUCFI), «Intérêts simples vs intérêts composés : quelle différence ?» (page ouverte et lue le 19/12/2026): «les intérêts simples (calculés uniquement sur le capital initial)»; exemple: 1 000 € à 5 %: 50 € à la fin de la première année, de nouveau 50 € à la fin de la deuxième, épargne de 1 100 €."
+  ]
+ },
+ "tema": {
+  "id": "calc-interes-simple-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "interes_simple__fr",
+  "slug": "calculateur-interets-simples",
+  "titulo_provisional": "Calculateur d'intérêts simples : intérêts et capital final",
+  "palabras_clave": [
+   "calculateur intérêts simples",
+   "calcul intérêts simples",
+   "formule intérêts simples",
+   "intérêts simples exemple",
+   "calculer les intérêts d'un capital",
+   "différence intérêts simples composés",
+   "simulateur intérêts simples"
+  ],
+  "idioma": "fr",
+  "pais": "FR",
+  "grupo": "interes_simple"
+ },
+ "dominios_nuevos": []
+}

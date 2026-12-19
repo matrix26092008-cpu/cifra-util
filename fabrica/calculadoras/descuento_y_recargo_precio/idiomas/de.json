@@ -1,0 +1,93 @@
+{
+ "meta": {
+  "nombre_corto": "Rabattrechner für mehrere Rabatte und Aufschläge",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Prozentsätze werden nicht addiert: Jeder gilt für den vorherigen Preis.",
+  "aviso_texto": "Prozentsätze werden nicht addiert, und das Ergebnis enthält keine Steuern: Wenn der Ausgangspreis schon Steuern enthält, enthält der Endpreis sie auch, und wenn nicht, dann auch nicht. Es ist eine orientierende Rechnung; prüfen Sie die Bedingungen des Angebots, denn manche Händler rechnen alle Rabatte auf den Ausgangspreis statt nacheinander.",
+  "nota_metodo": "Das Statistische Bundesamt (Destatis) definiert die Veränderungsrate als (aktueller Wert − vergangener Wert) / vergangener Wert × 100: Der vergangene Wert ist die Basis. Deshalb nimmt jede Anpassung den Preis aus dem vorherigen Schritt als Basis: Ein Rabatt multipliziert ihn mit 1 − p/100, ein Aufschlag mit 1 + p/100. Prozentsätze aufeinanderfolgender Schritte werden also nicht addiert, sondern über diese Faktoren verkettet. Ihr konkreter Fall kann abweichen.",
+  "formula_html": "Preis nach jeder Anpassung = vorheriger Preis · (1 − p/100) bei einem Rabatt oder · (1 + p/100) bei einem Aufschlag. Gesamtveränderung % = (Endpreis / Ausgangspreis − 1) · 100."
+ },
+ "t": {
+  "titulo": "Endpreis nach mehreren Rabatten und Aufschlägen berechnen",
+  "precio": "Ausgangspreis",
+  "ayuda_precio": "Geben Sie den Preis ohne Steuern oder den Endpreis vom Etikett ein; der Rechner berechnet keine Steuern.",
+  "paso_1": "Erste Anpassung",
+  "paso_2": "Zweite Anpassung (optional)",
+  "paso_3": "Dritte Anpassung (optional)",
+  "paso_4": "Vierte Anpassung (optional)",
+  "tipo": "Art",
+  "descuento": "Rabatt",
+  "recargo": "Aufschlag",
+  "porcentaje": "Prozentsatz",
+  "res_final": "Endpreis",
+  "nota_baja": "Sie zahlen {p} % weniger als den Ausgangspreis",
+  "nota_sube": "Sie zahlen {p} % mehr als den Ausgangspreis",
+  "nota_igual": "Der Endpreis ist gleich dem Ausgangspreis",
+  "res_dif": "Unterschied zum Ausgangspreis",
+  "res_var": "Tatsächliche Gesamtveränderung",
+  "res_suma": "Wenn Sie die Prozentsätze addieren würden (falsch)",
+  "graf_titulo": "Preis nach jeder Anpassung",
+  "aria_graf": "Balken mit dem Ausgangspreis und dem Preis nach jedem Rabatt oder Aufschlag",
+  "graf_inicial": "Anfang",
+  "graf_paso": "Anpassung {n}",
+  "tabla_resumen": "Rechnung Schritt für Schritt anzeigen",
+  "th_paso": "Anpassung",
+  "th_base": "Preis vorher",
+  "th_importe": "Betrag",
+  "th_precio": "Preis nachher",
+  "voz": "Ein Preis von {i} liegt nach den Anpassungen bei {f}."
+ },
+ "err": {
+  "precio_inicial": "Geben Sie einen Ausgangspreis über 0 ein.",
+  "tipo_1": "Wählen Sie Rabatt oder Aufschlag für Anpassung 1.",
+  "porcentaje_1": "Geben Sie mindestens einen Prozentsatz ein. Der Prozentsatz von Anpassung 1 muss bei einem Rabatt zwischen 0 und 100 liegen, bei einem Aufschlag zwischen 0 und 1.000.",
+  "tipo_2": "Wählen Sie Rabatt oder Aufschlag für Anpassung 2.",
+  "porcentaje_2": "Der Prozentsatz von Anpassung 2 muss bei einem Rabatt zwischen 0 und 100 liegen, bei einem Aufschlag zwischen 0 und 1.000.",
+  "tipo_3": "Wählen Sie Rabatt oder Aufschlag für Anpassung 3.",
+  "porcentaje_3": "Der Prozentsatz von Anpassung 3 muss bei einem Rabatt zwischen 0 und 100 liegen, bei einem Aufschlag zwischen 0 und 1.000.",
+  "tipo_4": "Wählen Sie Rabatt oder Aufschlag für Anpassung 4.",
+  "porcentaje_4": "Der Prozentsatz von Anpassung 4 muss bei einem Rabatt zwischen 0 und 100 liegen, bei einem Aufschlag zwischen 0 und 1.000."
+ },
+ "cfg": {
+  "campos": {
+   "precio_inicial": {
+    "min": 0.01,
+    "max": 1000000000,
+    "rmin": 1,
+    "rmax": 1000,
+    "paso_rango": 1,
+    "valor": 200
+   },
+   "porcentaje_1": {
+    "min": 0,
+    "max": 1000,
+    "rmin": 0,
+    "rmax": 100,
+    "paso_rango": 1,
+    "valor": 20
+   },
+   "porcentaje_2": {
+    "min": 0,
+    "max": 1000,
+    "rmin": 0,
+    "rmax": 100,
+    "paso_rango": 1,
+    "valor": 10
+   },
+   "porcentaje_3": {
+    "min": 0,
+    "max": 1000,
+    "rmin": 0,
+    "rmax": 100,
+    "paso_rango": 1
+   },
+   "porcentaje_4": {
+    "min": 0,
+    "max": 1000,
+    "rmin": 0,
+    "rmax": 100,
+    "paso_rango": 1
+   }
+  }
+ }
+}

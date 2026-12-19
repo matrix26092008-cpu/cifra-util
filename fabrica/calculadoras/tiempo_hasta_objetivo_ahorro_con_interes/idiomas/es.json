@@ -1,0 +1,57 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora de tiempo para alcanzar un objetivo de ahorro",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "La rentabilidad no está garantizada y esto no es asesoramiento financiero.",
+  "aviso_texto": "El plazo depende de la rentabilidad anual que TÚ supones y la usa constante todos los meses. Las rentabilidades reales suben y bajan y pueden ser negativas. El resultado no incluye comisiones ni impuestos. Es una simulación orientativa, no una recomendación.",
+  "nota_metodo": "Interés compuesto con capitalización mensual (Cf = C0 (1 + r/n)^(n·t), con n = 12, según el Plan de Educación Financiera de la CNMV y el Banco de España) y una cuota ingresada al final de cada mes. El plazo es el primer mes en que el capital llega al objetivo, calculado mes a mes. Rentabilidad constante y supuesta; sin comisiones ni impuestos. Tu caso concreto puede variar.",
+  "formula_html": "Capital del mes m = C<sub>0</sub> · (1 + i)<sup>m</sup> + A · ((1 + i)<sup>m</sup> − 1) / i, con A la aportación mensual, C<sub>0</sub> el capital actual e i = rentabilidad anual / 12 (si i = 0, C<sub>0</sub> + A · m). El resultado es el primer mes m en que ese capital llega al objetivo (0 si C<sub>0</sub> ya lo alcanza)."
+ },
+ "t": {
+  "titulo": "¿Cuánto tardarás en llegar a tu objetivo de ahorro?",
+  "ejemplo": "Valores de ejemplo: cámbialos por los tuyos.",
+  "objetivo": "Cantidad que quieres reunir",
+  "capital_actual": "Lo que ya tienes ahorrado",
+  "aportacion_mensual": "Lo que ahorras cada mes",
+  "rentabilidad": "Rentabilidad anual supuesta",
+  "ayuda_rentabilidad": "La rentabilidad es una suposición tuya, no un dato ni una promesa. La rentabilidad no está garantizada.",
+  "res_tiempo": "Tiempo para llegar al objetivo",
+  "res_aportado": "Total que pondrás de tu bolsillo (lo ya ahorrado + cuotas)",
+  "res_intereses": "Intereses supuestos",
+  "res_final": "Capital al llegar",
+  "ya": "Ya lo has alcanzado",
+  "anio_s": "año",
+  "anio_p": "años",
+  "mes_s": "mes",
+  "mes_p": "meses",
+  "y": "y",
+  "graf_titulo": "Cuánto pones y cuánto crece, año a año",
+  "leg_aportado": "Aportado",
+  "leg_intereses": "Intereses",
+  "tabla_resumen": "Ver la tabla por año",
+  "th_anio": "Año",
+  "th_aportado": "Total aportado",
+  "th_capital": "Capital acumulado",
+  "th_intereses": "Intereses",
+  "nota_cifra": "{m} meses en total, con la cuota ingresada al final de cada mes",
+  "nota_alcanzado": "Con lo que ya tienes, ya llegas al objetivo sin ahorrar más",
+  "aria_graf": "Total aportado e intereses acumulados por año",
+  "leer": "Año {a}: capital {c} · aportado {p} · intereses {i}",
+  "voz": "Tardarás {t} en llegar al objetivo; intereses supuestos {i}."
+ },
+ "err": {
+  "objetivo": "Escribe una cantidad objetivo mayor que 0.",
+  "capital_actual": "Escribe lo que ya tienes ahorrado (0 si empiezas de cero).",
+  "aportacion_mensual": "Escribe lo que ahorras al mes (0 si no ahorras nada).",
+  "rentabilidad": "La rentabilidad supuesta debe estar entre -50 % y 100 %.",
+  "inalcanzable": "Con esos datos no se llega al objetivo en 100 años. Sube la aportación mensual o la rentabilidad."
+ },
+ "cfg": {
+  "campos": {
+   "objetivo": {"min": 1, "max": 10000000000, "rmin": 1000, "rmax": 500000, "paso_rango": 1000, "valor": 20000},
+   "capital_actual": {"min": 0, "max": 10000000000, "rmin": 0, "rmax": 200000, "paso_rango": 500, "valor": 1000},
+   "aportacion_mensual": {"min": 0, "max": 10000000000, "rmin": 0, "rmax": 5000, "paso_rango": 10, "valor": 200},
+   "rentabilidad": {"min": -50, "max": 100, "rmin": -5, "rmax": 15, "paso_rango": 0.1, "valor": 3}
+  }
+ }
+}

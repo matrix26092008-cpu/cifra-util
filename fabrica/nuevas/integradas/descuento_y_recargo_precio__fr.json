@@ -1,0 +1,165 @@
+{
+ "formula": {
+  "id": "descuento_y_recargo_precio__fr",
+  "descripcion": "Prix final après jusqu'à quatre remises ou majorations en pourcentage successives, avec le calcul pas à pas et la comparaison avec l'erreur d'additionner les pourcentages. Sans taxes.",
+  "fuente": "Ministère de l'Éducation nationale, Programme de mathématiques du cycle 4 (annexe 2), «Calculer avec des pourcentages»: «Rendre compte d'une augmentation ou une diminution exprimée en pourcentages au moyen d'un coefficient multiplicateur»; «Appliquer, dans des cas simples, une augmentation ou une diminution exprimée en pourcentages, en utilisant ou non le coefficient multiplicateur»",
+  "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf",
+  "tipo_fuente": "oficial",
+  "formula": "prix après l'étape i = prix après l'étape i−1 · (1 − t_i/100) pour une remise, ou · (1 + t_i/100) pour une majoration; variation totale % = (prix final / prix de départ − 1) · 100",
+  "verificado_el": "2026-12-19",
+  "modulo": "descuento_y_recargo_precio",
+  "avisos_obligatorios": [
+   "Les pourcentages ne s'additionnent pas",
+   "n'inclut pas les taxes"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "precio_inicial": 200,
+     "tipo_1": "descuento",
+     "porcentaje_1": 20,
+     "tipo_2": "descuento",
+     "porcentaje_2": 10
+    },
+    "esperado": 144.0,
+    "esperado_detalle": {
+     "diferencia": -56.0,
+     "variacion_pct": -28.0,
+     "suma_porcentajes": -30.0,
+     "precio_si_se_suman": 140.0
+    },
+    "origen": "200 · 0,80 = 160; 160 · 0,90 = 144. Sumar 20 + 10 = 30 % daría 140 (error de sumar porcentajes). A mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 100,
+     "tipo_1": "recargo",
+     "porcentaje_1": 10,
+     "tipo_2": "descuento",
+     "porcentaje_2": 10
+    },
+    "esperado": 99.0,
+    "esperado_detalle": {
+     "diferencia": -1.0,
+     "variacion_pct": -1.0,
+     "suma_porcentajes": 0.0,
+     "precio_si_se_suman": 100.0
+    },
+    "origen": "100 · 1,10 = 110; 110 · 0,90 = 99 €. Subir y bajar un 10 % no devuelve el precio. A mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 80,
+     "tipo_1": "descuento",
+     "porcentaje_1": 25,
+     "tipo_2": "recargo",
+     "porcentaje_2": 5
+    },
+    "esperado": 63.0,
+    "esperado_detalle": {
+     "diferencia": -17.0,
+     "variacion_pct": -21.25,
+     "suma_porcentajes": -20.0,
+     "precio_si_se_suman": 64.0
+    },
+    "origen": "80 · 0,75 = 60; 60 · 1,05 = 63 €. A mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 100,
+     "tipo_1": "recargo",
+     "porcentaje_1": 12.7,
+     "tipo_2": "recargo",
+     "porcentaje_2": 17.6,
+     "tipo_3": "recargo",
+     "porcentaje_3": 17.1,
+     "tipo_4": "descuento",
+     "porcentaje_4": 3
+    },
+    "esperado": 150.5428,
+    "esperado_detalle": {
+     "diferencia": 50.5428,
+     "variacion_pct": 50.5428,
+     "suma_porcentajes": 44.4,
+     "precio_si_se_suman": 144.4
+    },
+    "origen": "Índices de variación sobre base 100: 1,127 × 1,176 × 1,171 × 0,973 = 1,505428 -> 150,5428 (sumar los porcentajes daría 144,4). Aritmética a mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 59.9,
+     "tipo_1": "descuento",
+     "porcentaje_1": 100
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "diferencia": -59.9,
+     "variacion_pct": -100.0,
+     "suma_porcentajes": -100.0,
+     "precio_si_se_suman": 0.0
+    },
+    "origen": "Descuento del 100 %: 59,90 · (1 − 1) = 0 €. Caso límite"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 1000,
+     "tipo_1": "descuento",
+     "porcentaje_1": 50,
+     "tipo_2": "recargo",
+     "porcentaje_2": 100
+    },
+    "esperado": 1000.0,
+    "esperado_detalle": {
+     "diferencia": 0.0,
+     "variacion_pct": 0.0,
+     "suma_porcentajes": 50.0,
+     "precio_si_se_suman": 1500.0
+    },
+    "origen": "1000 · 0,50 = 500; 500 · 2 = 1000 €. Un −50 % y un +100 % se compensan; sumar daría 1500 €. A mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 49.99,
+     "tipo_1": "recargo",
+     "porcentaje_1": 15
+    },
+    "esperado": 57.4885,
+    "esperado_detalle": {
+     "diferencia": 7.4985,
+     "variacion_pct": 15.0,
+     "suma_porcentajes": 15.0,
+     "precio_si_se_suman": 57.4885
+    },
+    "origen": "Un solo paso: 49,99 · 1,15 = 57,4885 €. A mano"
+   }
+  ],
+  "calculadora": "descuento_y_recargo_precio",
+  "idioma": "fr",
+  "pais": "FR",
+  "referencias": [
+   "Ministère de l'Éducation nationale, Programme de mathématiques du cycle 4, annexe 2 (PDF ouvert et lu avec pdftotext le 19/12/2026): objectif «Rendre compte d'une augmentation ou une diminution exprimée en pourcentages au moyen d'un coefficient multiplicateur» et automatisme de troisième «Appliquer, dans des cas simples, une augmentation ou une diminution exprimée en pourcentages, en utilisant ou non le coefficient multiplicateur».",
+   "Ministère de l'Éducation nationale, annexe «Automatismes» du bac général et technologique, session 2027 (PDF ouvert et lu le 19/12/2026): «Calculer le taux d'évolution équivalent à plusieurs évolutions successives» et «Appliquer un taux d'évolution pour calculer une valeur finale ou initiale». Les sources n'écrivent pas la formule du prix final; enchaîner les coefficients 1 ± t/100 est la conséquence arithmétique. Elles ne traitent pas les taxes."
+  ]
+ },
+ "tema": {
+  "id": "calc-descuento-y-recargo-precio-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "descuento_y_recargo_precio__fr",
+  "slug": "calculateur-remises-successives-majorations",
+  "titulo_provisional": "Calculateur de remises successives et majorations : prix final",
+  "palabras_clave": [
+   "calculateur remises successives",
+   "calcul remise successive",
+   "deux réductions de suite",
+   "calculer prix après réduction",
+   "remise de 20 % puis 10 %",
+   "calcul de soldes pourcentage",
+   "coefficient multiplicateur réduction"
+  ],
+  "idioma": "fr",
+  "pais": "FR",
+  "grupo": "descuento_y_recargo_precio"
+ },
+ "dominios_nuevos": []
+}

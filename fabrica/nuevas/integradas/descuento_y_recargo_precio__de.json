@@ -1,0 +1,164 @@
+{
+ "formula": {
+  "id": "descuento_y_recargo_precio__de",
+  "descripcion": "Endpreis nach bis zu vier aufeinanderfolgenden prozentualen Rabatten oder Aufschlägen, mit der Rechnung Schritt für Schritt und dem Vergleich mit dem Fehler, die Prozentsätze zu addieren. Ohne Steuern.",
+  "fuente": "Statistisches Bundesamt (Destatis), eLearning-Modul «Bildung von Indikatoren», Abschnitt 12.2 «Veränderungsraten»: Veränderungsrate [%] = ((aktueller Wert − vergangener Wert) / vergangener Wert) × 100, bezogen auf den ursprünglichen Wert im Nenner",
+  "url_fuente": "https://service.destatis.de/eLearning/modul12/lm_pg_1513.html",
+  "tipo_fuente": "oficial",
+  "formula": "Preis nach Schritt i = Preis nach Schritt i−1 · (1 − p_i/100) bei einem Rabatt oder · (1 + p_i/100) bei einem Aufschlag; Gesamtveränderung % = (Endpreis / Ausgangspreis − 1) · 100",
+  "verificado_el": "2026-12-19",
+  "modulo": "descuento_y_recargo_precio",
+  "avisos_obligatorios": [
+   "Prozentsätze werden nicht addiert",
+   "enthält keine Steuern"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "precio_inicial": 200,
+     "tipo_1": "descuento",
+     "porcentaje_1": 20,
+     "tipo_2": "descuento",
+     "porcentaje_2": 10
+    },
+    "esperado": 144.0,
+    "esperado_detalle": {
+     "diferencia": -56.0,
+     "variacion_pct": -28.0,
+     "suma_porcentajes": -30.0,
+     "precio_si_se_suman": 140.0
+    },
+    "origen": "200 · 0,80 = 160; 160 · 0,90 = 144. Sumar 20 + 10 = 30 % daría 140 (error de sumar porcentajes). A mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 100,
+     "tipo_1": "recargo",
+     "porcentaje_1": 10,
+     "tipo_2": "descuento",
+     "porcentaje_2": 10
+    },
+    "esperado": 99.0,
+    "esperado_detalle": {
+     "diferencia": -1.0,
+     "variacion_pct": -1.0,
+     "suma_porcentajes": 0.0,
+     "precio_si_se_suman": 100.0
+    },
+    "origen": "100 · 1,10 = 110; 110 · 0,90 = 99 €. Subir y bajar un 10 % no devuelve el precio. A mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 80,
+     "tipo_1": "descuento",
+     "porcentaje_1": 25,
+     "tipo_2": "recargo",
+     "porcentaje_2": 5
+    },
+    "esperado": 63.0,
+    "esperado_detalle": {
+     "diferencia": -17.0,
+     "variacion_pct": -21.25,
+     "suma_porcentajes": -20.0,
+     "precio_si_se_suman": 64.0
+    },
+    "origen": "80 · 0,75 = 60; 60 · 1,05 = 63 €. A mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 100,
+     "tipo_1": "recargo",
+     "porcentaje_1": 12.7,
+     "tipo_2": "recargo",
+     "porcentaje_2": 17.6,
+     "tipo_3": "recargo",
+     "porcentaje_3": 17.1,
+     "tipo_4": "descuento",
+     "porcentaje_4": 3
+    },
+    "esperado": 150.5428,
+    "esperado_detalle": {
+     "diferencia": 50.5428,
+     "variacion_pct": 50.5428,
+     "suma_porcentajes": 44.4,
+     "precio_si_se_suman": 144.4
+    },
+    "origen": "Índices de variación sobre base 100: 1,127 × 1,176 × 1,171 × 0,973 = 1,505428 -> 150,5428 (sumar los porcentajes daría 144,4). Aritmética a mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 59.9,
+     "tipo_1": "descuento",
+     "porcentaje_1": 100
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "diferencia": -59.9,
+     "variacion_pct": -100.0,
+     "suma_porcentajes": -100.0,
+     "precio_si_se_suman": 0.0
+    },
+    "origen": "Descuento del 100 %: 59,90 · (1 − 1) = 0 €. Caso límite"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 1000,
+     "tipo_1": "descuento",
+     "porcentaje_1": 50,
+     "tipo_2": "recargo",
+     "porcentaje_2": 100
+    },
+    "esperado": 1000.0,
+    "esperado_detalle": {
+     "diferencia": 0.0,
+     "variacion_pct": 0.0,
+     "suma_porcentajes": 50.0,
+     "precio_si_se_suman": 1500.0
+    },
+    "origen": "1000 · 0,50 = 500; 500 · 2 = 1000 €. Un −50 % y un +100 % se compensan; sumar daría 1500 €. A mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 49.99,
+     "tipo_1": "recargo",
+     "porcentaje_1": 15
+    },
+    "esperado": 57.4885,
+    "esperado_detalle": {
+     "diferencia": 7.4985,
+     "variacion_pct": 15.0,
+     "suma_porcentajes": 15.0,
+     "precio_si_se_suman": 57.4885
+    },
+    "origen": "Un solo paso: 49,99 · 1,15 = 57,4885 €. A mano"
+   }
+  ],
+  "calculadora": "descuento_y_recargo_precio",
+  "idioma": "de",
+  "pais": "DE",
+  "referencias": [
+   "Destatis, eLearning «Bildung von Indikatoren», 12.2 Veränderungsraten (página abierta y leída el 19/12/2026): «Veränderungsrate [%] = ((aktueller Wert - vergangener Wert) / vergangener Wert) * 100», con la variación absoluta en el numerador «bezogen auf den ursprünglichen Wert im Nenner». Despejar el valor actual da vergangener Wert · (1 + p/100); encadenar pasos multiplicando esos factores es la consecuencia aritmética. La página no trata sumar porcentajes sucesivos ni impuestos."
+  ]
+ },
+ "tema": {
+  "id": "calc-descuento-y-recargo-precio-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "descuento_y_recargo_precio__de",
+  "slug": "rabattrechner-mehrere-rabatte-aufschlaege",
+  "titulo_provisional": "Rabattrechner: mehrere Rabatte und Aufschläge nacheinander",
+  "palabras_clave": [
+   "rabattrechner",
+   "zwei rabatte hintereinander berechnen",
+   "20 prozent rabatt und 10 prozent",
+   "preis nach rabatt berechnen",
+   "prozentrechner rabatt",
+   "rabatt aufschlag rechner",
+   "doppelter rabatt berechnen"
+  ],
+  "idioma": "de",
+  "pais": "DE",
+  "grupo": "descuento_y_recargo_precio"
+ },
+ "dominios_nuevos": []
+}

@@ -1,0 +1,164 @@
+{
+ "formula": {
+  "id": "descuento_y_recargo_precio__it",
+  "descripcion": "Prezzo finale dopo fino a quattro sconti o maggiorazioni percentuali successivi, con il calcolo passo per passo e il confronto con l'errore di sommare le percentuali. Senza imposte.",
+  "fuente": "Istituto nazionale di statistica (Istat), Nota informativa «Gli indici dei prezzi al consumo» (23 febbraio 2026), «Calcolo delle variazioni degli indici»: «la variazione percentuale tra indici mensili, espressi nella stessa base di riferimento, è pari al rapporto degli indici messi a confronto, per 100, meno 100»; con cambi di base il rapporto si moltiplica per i coefficienti di raccordo (113,2/136,0·1,373·1,071·100−100 = +22,4 %)",
+  "url_fuente": "https://www.istat.it/wp-content/uploads/2026/02/NOTA_INFORMATIVA_PANIERE_2026-1.pdf",
+  "tipo_fuente": "oficial",
+  "formula": "prezzo dopo il passo i = prezzo dopo il passo i−1 · (1 − p_i/100) per uno sconto, o · (1 + p_i/100) per una maggiorazione; variazione totale % = (prezzo finale / prezzo iniziale − 1) · 100",
+  "verificado_el": "2026-12-19",
+  "modulo": "descuento_y_recargo_precio",
+  "avisos_obligatorios": [
+   "Le percentuali non si sommano",
+   "non include le imposte"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "precio_inicial": 200,
+     "tipo_1": "descuento",
+     "porcentaje_1": 20,
+     "tipo_2": "descuento",
+     "porcentaje_2": 10
+    },
+    "esperado": 144.0,
+    "esperado_detalle": {
+     "diferencia": -56.0,
+     "variacion_pct": -28.0,
+     "suma_porcentajes": -30.0,
+     "precio_si_se_suman": 140.0
+    },
+    "origen": "200 · 0,80 = 160; 160 · 0,90 = 144. Sumar 20 + 10 = 30 % daría 140 (error de sumar porcentajes). A mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 100,
+     "tipo_1": "recargo",
+     "porcentaje_1": 10,
+     "tipo_2": "descuento",
+     "porcentaje_2": 10
+    },
+    "esperado": 99.0,
+    "esperado_detalle": {
+     "diferencia": -1.0,
+     "variacion_pct": -1.0,
+     "suma_porcentajes": 0.0,
+     "precio_si_se_suman": 100.0
+    },
+    "origen": "100 · 1,10 = 110; 110 · 0,90 = 99 €. Subir y bajar un 10 % no devuelve el precio. A mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 80,
+     "tipo_1": "descuento",
+     "porcentaje_1": 25,
+     "tipo_2": "recargo",
+     "porcentaje_2": 5
+    },
+    "esperado": 63.0,
+    "esperado_detalle": {
+     "diferencia": -17.0,
+     "variacion_pct": -21.25,
+     "suma_porcentajes": -20.0,
+     "precio_si_se_suman": 64.0
+    },
+    "origen": "80 · 0,75 = 60; 60 · 1,05 = 63 €. A mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 100,
+     "tipo_1": "recargo",
+     "porcentaje_1": 12.7,
+     "tipo_2": "recargo",
+     "porcentaje_2": 17.6,
+     "tipo_3": "recargo",
+     "porcentaje_3": 17.1,
+     "tipo_4": "descuento",
+     "porcentaje_4": 3
+    },
+    "esperado": 150.5428,
+    "esperado_detalle": {
+     "diferencia": 50.5428,
+     "variacion_pct": 50.5428,
+     "suma_porcentajes": 44.4,
+     "precio_si_se_suman": 144.4
+    },
+    "origen": "Índices de variación sobre base 100: 1,127 × 1,176 × 1,171 × 0,973 = 1,505428 -> 150,5428 (sumar los porcentajes daría 144,4). Aritmética a mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 59.9,
+     "tipo_1": "descuento",
+     "porcentaje_1": 100
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "diferencia": -59.9,
+     "variacion_pct": -100.0,
+     "suma_porcentajes": -100.0,
+     "precio_si_se_suman": 0.0
+    },
+    "origen": "Descuento del 100 %: 59,90 · (1 − 1) = 0 €. Caso límite"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 1000,
+     "tipo_1": "descuento",
+     "porcentaje_1": 50,
+     "tipo_2": "recargo",
+     "porcentaje_2": 100
+    },
+    "esperado": 1000.0,
+    "esperado_detalle": {
+     "diferencia": 0.0,
+     "variacion_pct": 0.0,
+     "suma_porcentajes": 50.0,
+     "precio_si_se_suman": 1500.0
+    },
+    "origen": "1000 · 0,50 = 500; 500 · 2 = 1000 €. Un −50 % y un +100 % se compensan; sumar daría 1500 €. A mano"
+   },
+   {
+    "entrada": {
+     "precio_inicial": 49.99,
+     "tipo_1": "recargo",
+     "porcentaje_1": 15
+    },
+    "esperado": 57.4885,
+    "esperado_detalle": {
+     "diferencia": 7.4985,
+     "variacion_pct": 15.0,
+     "suma_porcentajes": 15.0,
+     "precio_si_se_suman": 57.4885
+    },
+    "origen": "Un solo paso: 49,99 · 1,15 = 57,4885 €. A mano"
+   }
+  ],
+  "calculadora": "descuento_y_recargo_precio",
+  "idioma": "it",
+  "pais": "IT",
+  "referencias": [
+   "Istat, Nota informativa sugli indici dei prezzi al consumo, 23/02/2026 (PDF aperto e letto con pdftotext il 19/12/2026), sezione «Calcolo delle variazioni degli indici e uso dei coefficienti di raccordo»: variazione % = rapporto degli indici · 100 − 100 e, con più cambi di base, rapporto moltiplicato per i coefficienti di raccordo (esempio 113,2/136,0 · 1,373 · 1,071 · 100 − 100 = +22,4 %). Applicare un percentuale al prezzo precedente come fattore 1 ± p/100 e concatenare i passaggi moltiplicando è la conseguenza aritmetica; la fonte non tratta sconti dei negozi né imposte."
+  ]
+ },
+ "tema": {
+  "id": "calc-descuento-y-recargo-precio-it",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "descuento_y_recargo_precio__it",
+  "slug": "calcolatore-sconti-successivi-e-maggiorazioni",
+  "titulo_provisional": "Calcolatore di sconti successivi e maggiorazioni: prezzo finale",
+  "palabras_clave": [
+   "calcolatore sconti successivi",
+   "due sconti consecutivi",
+   "sconto del 20 e 10 per cento",
+   "calcolare prezzo scontato",
+   "calcolo sconto percentuale",
+   "sconto e maggiorazione calcolatrice",
+   "calcolo saldi"
+  ],
+  "idioma": "it",
+  "pais": "IT",
+  "grupo": "descuento_y_recargo_precio"
+ },
+ "dominios_nuevos": []
+}

@@ -1,0 +1,85 @@
+{
+ "meta": {
+  "nombre_corto": "Simulateur d'épargne avec versements réguliers",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "C'est une simulation : le rendement n'est pas garanti.",
+  "aviso_texto": "Le résultat suppose que vous obtenez le même rendement chaque année et que la capitalisation suit le rythme de vos versements. Le rendement n'est pas garanti et le montant est avant frais, impôts et inflation. Un rendement négatif peut aussi être simulé.",
+  "nota_metodo": "Le point de départ est la formule des intérêts composés du programme de mathématiques de l'Éducation nationale, c_n = c_0 (1 + t)^n avec n périodes de placement, appliquée à chaque versement selon le nombre de périodes pendant lesquelles il reste placé ; la somme de ces versements est une suite géométrique. Avec des périodes d'un an, d'un semestre, d'un trimestre ou d'un mois, le taux de chaque période est le taux annuel divisé par le nombre de périodes par an. Sans frais ni impôts. Votre situation personnelle peut différer.",
+  "formula_html": "Avec i = t/(100·m) et N = m·années : capital final = C·(1+i)^N + V·((1+i)^N − 1)/i (versement en fin de période ; en début de période, la part des versements est multipliée par 1+i). Si i = 0, C + V·N."
+ },
+ "t": {
+  "titulo": "Capital final avec versements réguliers",
+  "capital_inicial": "Capital que vous avez déjà",
+  "aportacion": "Versement à chaque période",
+  "frecuencia": "À quelle fréquence vous versez",
+  "f_1": "Chaque année",
+  "f_2": "Chaque semestre",
+  "f_4": "Chaque trimestre",
+  "f_12": "Chaque mois",
+  "momento": "Quand vous versez",
+  "m_final": "À la fin de chaque période",
+  "m_inicio": "Au début de chaque période",
+  "anios": "Durée",
+  "rentabilidad": "Rendement annuel supposé",
+  "ayuda_rentabilidad": "C'est une hypothèse, pas un fait : le rendement n'est pas garanti.",
+  "res_final": "Capital final estimé",
+  "nota_cifra": "Au bout de {a} ans, avant impôts et frais",
+  "res_aportado": "Total versé (avec le capital de départ)",
+  "res_intereses": "Intérêts ou gain",
+  "graf_titulo": "Comment votre capital grandit année par année",
+  "leg_aportado": "Versé",
+  "leg_intereses": "Intérêts",
+  "tabla_resumen": "Voir le tableau année par année",
+  "th_anio": "Année",
+  "th_aportado": "Versé",
+  "th_capital": "Capital",
+  "th_intereses": "Intérêts",
+  "aria_graf": "Barres avec les versements et les intérêts cumulés chaque année",
+  "leer": "Année {a} : capital {c}, versé {p}, intérêts {i}.",
+  "voz": "Capital final estimé : {c}. Intérêts : {i}."
+ },
+ "err": {
+  "capital_inicial": "Le capital de départ doit être un nombre supérieur ou égal à 0.",
+  "aportacion": "Le versement doit être un nombre supérieur ou égal à 0.",
+  "rentabilidad": "Le rendement doit être compris entre −50 % et 100 %.",
+  "anios": "La durée doit être un nombre entier d'années entre 1 et 60.",
+  "frecuencia": "Choisissez à quelle fréquence vous versez.",
+  "momento": "Choisissez quand vous versez."
+ },
+ "cfg": {
+  "campos": {
+   "capital_inicial": {
+    "min": 0,
+    "max": 10000000000,
+    "rmin": 0,
+    "rmax": 100000,
+    "paso_rango": 500,
+    "valor": 1000
+   },
+   "aportacion": {
+    "min": 0,
+    "max": 1000000000,
+    "rmin": 0,
+    "rmax": 2000,
+    "paso_rango": 10,
+    "valor": 100
+   },
+   "anios": {
+    "min": 1,
+    "max": 60,
+    "rmin": 1,
+    "rmax": 40,
+    "paso_rango": 1,
+    "valor": 10
+   },
+   "rentabilidad": {
+    "min": -50,
+    "max": 100,
+    "rmin": -5,
+    "rmax": 15,
+    "paso_rango": 0.1,
+    "valor": 3
+   }
+  }
+ }
+}

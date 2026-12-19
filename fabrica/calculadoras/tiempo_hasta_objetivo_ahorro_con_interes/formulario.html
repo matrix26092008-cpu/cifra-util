@@ -1,0 +1,46 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <div class="cx-campo"><label for="c-objetivo">{{T_objetivo}}</label>
+          <div class="cx-entrada"><input id="c-objetivo" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}</span></div>
+          <input class="cx-rango" id="s-objetivo" type="range" aria-label="{{T_objetivo}}"></div>
+        <div class="cx-campo"><label for="c-capital_actual">{{T_capital_actual}}</label>
+          <div class="cx-entrada"><input id="c-capital_actual" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}</span></div>
+          <input class="cx-rango" id="s-capital_actual" type="range" aria-label="{{T_capital_actual}}"></div>
+        <div class="cx-fila2">
+          <div class="cx-campo"><label for="c-aportacion_mensual">{{T_aportacion_mensual}}</label>
+            <div class="cx-entrada"><input id="c-aportacion_mensual" type="number" inputmode="decimal"><span class="cx-uni">{{MONEDA}}</span></div>
+            <input class="cx-rango" id="s-aportacion_mensual" type="range" aria-label="{{T_aportacion_mensual}}"></div>
+          <div class="cx-campo"><label for="c-rentabilidad">{{T_rentabilidad}}</label>
+            <div class="cx-entrada"><input id="c-rentabilidad" type="number" inputmode="decimal"><span class="cx-uni">%</span></div>
+            <input class="cx-rango" id="s-rentabilidad" type="range" aria-label="{{T_rentabilidad}}"></div>
+        </div>
+        <p class="cx-ayuda">{{T_ayuda_rentabilidad}}</p>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res_tiempo}}</p>
+        <div class="cx-cifra num" id="r-tiempo">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_aportado}}</span><b id="r-aportado">—</b></li>
+          <li><span>{{T_res_intereses}}</span><b id="r-intereses">—</b></li>
+          <li><span>{{T_res_final}}</span><b id="r-final">—</b></li>
+        </ul>
+        <div class="cx-graf" id="g-cont">
+          <h3>{{T_graf_titulo}}</h3>
+          <div class="cx-leyenda"><span><i style="background:var(--cx-suave);opacity:.55"></i>{{T_leg_aportado}}</span><span><i style="background:var(--cx-acento)"></i>{{T_leg_intereses}}</span></div>
+          <div id="g-barras"></div>
+          <p class="cx-ayuda cx-leer" id="r-leer" aria-hidden="true"></p>
+        </div>
+        <details class="cx-tabla"><summary>{{T_tabla_resumen}}</summary><div class="tabla-scroll"><table><thead><tr><th>{{T_th_anio}}</th><th class="n">{{T_th_aportado}}</th><th class="n">{{T_th_capital}}</th><th class="n">{{T_th_intereses}}</th></tr></thead><tbody id="r-tabla"></tbody></table></div></details>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

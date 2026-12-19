@@ -1,0 +1,93 @@
+{
+ "meta": {
+  "nombre_corto": "Calcolatore di sconti successivi e maggiorazioni",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Le percentuali non si sommano: ognuna si applica al prezzo precedente.",
+  "aviso_texto": "Le percentuali non si sommano, e il risultato non include le imposte: se il prezzo di partenza comprende già l'IVA, la comprende anche il prezzo finale, e se non la comprende, nemmeno il risultato. È un calcolo aritmetico indicativo; controlla le condizioni dell'offerta, perché alcuni negozi applicano gli sconti al prezzo di partenza anziché uno dopo l'altro.",
+  "nota_metodo": "L'Istat calcola la variazione percentuale come rapporto tra gli indici messi a confronto, per 100, meno 100, e concatena le variazioni moltiplicando i rapporti (nell'esempio sui cambi di base, 113,2/136,0 · 1,373 · 1,071 · 100 − 100). Per questo ogni aggiustamento prende come base il prezzo del passaggio precedente: uno sconto lo moltiplica per 1 − p/100 e una maggiorazione per 1 + p/100. Il tuo caso concreto può essere diverso.",
+  "formula_html": "Prezzo dopo ogni aggiustamento = prezzo precedente · (1 − p/100) per uno sconto, oppure · (1 + p/100) per una maggiorazione. Variazione totale % = (prezzo finale / prezzo iniziale − 1) · 100."
+ },
+ "t": {
+  "titulo": "Calcola il prezzo finale con sconti e maggiorazioni successivi",
+  "precio": "Prezzo iniziale",
+  "ayuda_precio": "Inserisci il prezzo senza imposte o il prezzo finale dell'etichetta; il calcolatore non calcola le imposte.",
+  "paso_1": "Primo aggiustamento",
+  "paso_2": "Secondo aggiustamento (facoltativo)",
+  "paso_3": "Terzo aggiustamento (facoltativo)",
+  "paso_4": "Quarto aggiustamento (facoltativo)",
+  "tipo": "Tipo",
+  "descuento": "Sconto",
+  "recargo": "Maggiorazione",
+  "porcentaje": "Percentuale",
+  "res_final": "Prezzo finale",
+  "nota_baja": "Paghi il {p} % in meno del prezzo iniziale",
+  "nota_sube": "Paghi il {p} % in più del prezzo iniziale",
+  "nota_igual": "Il prezzo finale è uguale a quello iniziale",
+  "res_dif": "Differenza con il prezzo iniziale",
+  "res_var": "Variazione totale reale",
+  "res_suma": "Se sommassi le percentuali (errore)",
+  "graf_titulo": "Prezzo dopo ogni aggiustamento",
+  "aria_graf": "Barre con il prezzo iniziale e il prezzo dopo ogni sconto o maggiorazione",
+  "graf_inicial": "Inizio",
+  "graf_paso": "Aggiustamento {n}",
+  "tabla_resumen": "Vedi il calcolo passo per passo",
+  "th_paso": "Aggiustamento",
+  "th_base": "Prezzo prima",
+  "th_importe": "Importo",
+  "th_precio": "Prezzo dopo",
+  "voz": "Un prezzo di {i} diventa {f} dopo gli aggiustamenti."
+ },
+ "err": {
+  "precio_inicial": "Inserisci un prezzo iniziale maggiore di 0.",
+  "tipo_1": "Scegli sconto o maggiorazione per l'aggiustamento 1.",
+  "porcentaje_1": "Inserisci almeno una percentuale. La percentuale dell'aggiustamento 1 deve essere tra 0 e 100 per uno sconto, o tra 0 e 1.000 per una maggiorazione.",
+  "tipo_2": "Scegli sconto o maggiorazione per l'aggiustamento 2.",
+  "porcentaje_2": "La percentuale dell'aggiustamento 2 deve essere tra 0 e 100 per uno sconto, o tra 0 e 1.000 per una maggiorazione.",
+  "tipo_3": "Scegli sconto o maggiorazione per l'aggiustamento 3.",
+  "porcentaje_3": "La percentuale dell'aggiustamento 3 deve essere tra 0 e 100 per uno sconto, o tra 0 e 1.000 per una maggiorazione.",
+  "tipo_4": "Scegli sconto o maggiorazione per l'aggiustamento 4.",
+  "porcentaje_4": "La percentuale dell'aggiustamento 4 deve essere tra 0 e 100 per uno sconto, o tra 0 e 1.000 per una maggiorazione."
+ },
+ "cfg": {
+  "campos": {
+   "precio_inicial": {
+    "min": 0.01,
+    "max": 1000000000,
+    "rmin": 1,
+    "rmax": 1000,
+    "paso_rango": 1,
+    "valor": 200
+   },
+   "porcentaje_1": {
+    "min": 0,
+    "max": 1000,
+    "rmin": 0,
+    "rmax": 100,
+    "paso_rango": 1,
+    "valor": 20
+   },
+   "porcentaje_2": {
+    "min": 0,
+    "max": 1000,
+    "rmin": 0,
+    "rmax": 100,
+    "paso_rango": 1,
+    "valor": 10
+   },
+   "porcentaje_3": {
+    "min": 0,
+    "max": 1000,
+    "rmin": 0,
+    "rmax": 100,
+    "paso_rango": 1
+   },
+   "porcentaje_4": {
+    "min": 0,
+    "max": 1000,
+    "rmin": 0,
+    "rmax": 100,
+    "paso_rango": 1
+   }
+  }
+ }
+}

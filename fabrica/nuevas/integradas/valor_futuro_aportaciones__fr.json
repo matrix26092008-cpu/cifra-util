@@ -1,0 +1,197 @@
+{
+ "formula": {
+  "id": "valor_futuro_aportaciones__fr",
+  "descripcion": "Capital final d'un capital de départ avec versements périodiques (annuels, semestriels, trimestriels ou mensuels, en début ou en fin de période) et intérêts composés à la même fréquence.",
+  "fuente": "Ministère de l'Éducation nationale, Programme de mathématiques de la classe terminale professionnelle (annexe 2), module «Calculs commerciaux et financiers»: «Calculer le montant du capital obtenu après n périodes d'un placement à intérêts composés. Formule cn = c0 (1 + t)^n»; Banque de France, Mes questions d'argent (EDUCFI): les intérêts composés s'ajoutent au capital et produisent eux-mêmes des intérêts",
+  "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/Programme%20de%20math%C3%A9matiques%20de%20la%20classe%20de%20terminale%20professionnelle-255150.pdf",
+  "tipo_fuente": "oficial",
+  "formula": "Avec i = t/(100·m) et N = m·années : capital final = C·(1+i)^N + V·((1+i)^N − 1)/i (versement en fin de période ; en début de période, la part des versements est multipliée par (1+i)); si i = 0, C + V·N",
+  "verificado_el": "2026-12-19",
+  "modulo": "valor_futuro_aportaciones",
+  "avisos_obligatorios": [
+   "Le rendement n'est pas garanti"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "capital_inicial": 0,
+     "aportacion": 100,
+     "rentabilidad": 0,
+     "anios": 10,
+     "frecuencia": 12,
+     "momento": "final"
+    },
+    "esperado": 12000.0,
+    "esperado_detalle": {
+     "capital_final": 12000.0,
+     "total_aportado": 12000.0,
+     "intereses": 0.0
+    },
+    "origen": "Sin interés: 100 € · 12 · 10 = 12.000 € (suma simple)"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 0,
+     "aportacion": 1200,
+     "rentabilidad": 5,
+     "anios": 10,
+     "frecuencia": 1,
+     "momento": "final"
+    },
+    "esperado": 15093.471,
+    "esperado_detalle": {
+     "capital_final": 15093.471,
+     "total_aportado": 12000.0,
+     "intereses": 3093.471
+    },
+    "origen": "Simulación año a año con Decimal: s = s·1,05 + 1200 durante 10 años (anualidad de 1200 € al 5 %)"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 1000,
+     "aportacion": 100,
+     "rentabilidad": 6,
+     "anios": 5,
+     "frecuencia": 12,
+     "momento": "final"
+    },
+    "esperado": 8325.8532,
+    "esperado_detalle": {
+     "capital_final": 8325.8532,
+     "total_aportado": 7000.0,
+     "intereses": 1325.8532
+    },
+    "origen": "Simulación mes a mes con Decimal (i = 0,5 %, 60 meses), aportación al final del mes"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 1000,
+     "aportacion": 100,
+     "rentabilidad": 6,
+     "anios": 5,
+     "frecuencia": 12,
+     "momento": "inicio"
+    },
+    "esperado": 8360.7382,
+    "esperado_detalle": {
+     "capital_final": 8360.7382,
+     "total_aportado": 7000.0,
+     "intereses": 1360.7382
+    },
+    "origen": "Misma simulación con la aportación al inicio de cada mes: s = (s + 100)·1,005"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 5000,
+     "aportacion": 500,
+     "rentabilidad": 3.5,
+     "anios": 20,
+     "frecuencia": 4,
+     "momento": "final"
+    },
+    "esperado": 67617.0478,
+    "esperado_detalle": {
+     "capital_final": 67617.0478,
+     "total_aportado": 45000.0,
+     "intereses": 22617.0478
+    },
+    "origen": "Simulación trimestre a trimestre con Decimal (i = 0,875 %, 80 trimestres)"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 0,
+     "aportacion": 2000,
+     "rentabilidad": 4,
+     "anios": 8,
+     "frecuencia": 2,
+     "momento": "inicio"
+    },
+    "esperado": 38024.1419,
+    "esperado_detalle": {
+     "capital_final": 38024.1419,
+     "total_aportado": 32000.0,
+     "intereses": 6024.1419
+    },
+    "origen": "Simulación semestre a semestre con Decimal (i = 2 %, 16 semestres), aportación al inicio"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 10000,
+     "aportacion": 0,
+     "rentabilidad": 3,
+     "anios": 1,
+     "frecuencia": 12,
+     "momento": "final"
+    },
+    "esperado": 10304.1596,
+    "esperado_detalle": {
+     "capital_final": 10304.1596,
+     "total_aportado": 10000.0,
+     "intereses": 304.1596
+    },
+    "origen": "Solo capital: 10.000 · (1+0,03/12)^12 = 10.304,1596 (fórmula del interés compuesto con 12 periodos); simulación mes a mes con Decimal"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 2000,
+     "aportacion": 150,
+     "rentabilidad": -2,
+     "anios": 3,
+     "frecuencia": 12,
+     "momento": "final"
+    },
+    "esperado": 7128.8693,
+    "esperado_detalle": {
+     "capital_final": 7128.8693,
+     "total_aportado": 7400.0,
+     "intereses": -271.1307
+    },
+    "origen": "Rentabilidad negativa: simulación mes a mes con Decimal (i = −0,1667 %)"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 1000,
+     "aportacion": 0,
+     "rentabilidad": 5,
+     "anios": 2,
+     "frecuencia": 1,
+     "momento": "final"
+    },
+    "esperado": 1102.5,
+    "esperado_detalle": {
+     "capital_final": 1102.5,
+     "total_aportado": 1000.0,
+     "intereses": 102.5
+    },
+    "origen": "Ejemplo de Mes questions d'argent (Banque de France): 1 000 € al 5 % con intereses compuestos: 1 050 € tras un año y 1 102,50 € tras el segundo (1.050 · 1,05); aritmética a mano"
+   }
+  ],
+  "calculadora": "valor_futuro_aportaciones",
+  "idioma": "fr",
+  "pais": "FR",
+  "referencias": [
+   "Ministère de l'Éducation nationale, Programme de mathématiques de la classe terminale professionnelle (PDF ouvert et lu avec pdftotext le 19/12/2026), module «Calculs commerciaux et financiers»: capacité «Calculer le montant du capital obtenu après n périodes d'un placement à intérêts composés», connaissance «Formule cn = c0 (1 + t)^n».",
+   "Banque de France, Mes questions d'argent (EDUCFI), «Intérêts simples vs intérêts composés : quelle différence ?» (page ouverte et lue le 19/12/2026): avec des intérêts composés, 1 000 € à 5 % valent 1 050 € après un an et 1 102,50 € après deux ans. La somme de versements périodiques (suite géométrique de cette même formule) et les périodes infra-annuelles (taux par période = taux annuel / périodes) sont une déduction mathématique propre, pas un chiffre de la source; les valeurs attendues viennent d'une simulation période par période."
+  ]
+ },
+ "tema": {
+  "id": "calc-valor-futuro-aportaciones-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "valor_futuro_aportaciones__fr",
+  "slug": "simulateur-epargne-versements-reguliers",
+  "titulo_provisional": "Simulateur d'épargne avec versements réguliers : capital final",
+  "palabras_clave": [
+   "simulateur épargne mensuelle",
+   "calcul épargne avec versements réguliers",
+   "intérêts composés versements mensuels",
+   "calculer capital final épargne",
+   "simulateur intérêts composés",
+   "valeur acquise versements réguliers"
+  ],
+  "idioma": "fr",
+  "pais": "FR",
+  "grupo": "valor_futuro_aportaciones"
+ },
+ "dominios_nuevos": []
+}

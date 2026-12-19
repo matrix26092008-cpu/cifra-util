@@ -1,0 +1,85 @@
+{
+ "meta": {
+  "nombre_corto": "Sparplanrechner mit Endkapital",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Das ist eine Modellrechnung: Die Rendite ist nicht garantiert.",
+  "aviso_texto": "Das Ergebnis geht davon aus, dass Sie jedes Jahr dieselbe Rendite erzielen und dass die Verzinsung zum Rhythmus Ihrer Einzahlungen passt. Die Rendite ist nicht garantiert, und der Betrag gilt vor Kosten, Steuern und Inflation. Auch eine negative Rendite lässt sich simulieren.",
+  "nota_metodo": "Ausgangspunkt ist die Zinseszinsformel der Bundesbank (Geld verstehen), Endkapital = Anfangskapital × (1 + Zinssatz/100)^Jahre, angewendet auf jede Einzahlung für die Zahl der Zeiträume, die sie angelegt bleibt; die Summe dieser Einzahlungen ist eine geometrische Reihe. Bei jährlichen, halbjährlichen, vierteljährlichen oder monatlichen Zeiträumen ist der Zinssatz je Zeitraum der Jahreszins geteilt durch die Zahl der Zeiträume pro Jahr. Ohne Kosten und Steuern. Ihr konkreter Fall kann abweichen.",
+  "formula_html": "Mit i = p/(100·m) und N = m·Jahre: Endkapital = K·(1+i)^N + R·((1+i)^N − 1)/i (Einzahlung am Ende jedes Zeitraums; am Anfang wird der Einzahlungsteil mit 1+i multipliziert). Bei i = 0: K + R·N."
+ },
+ "t": {
+  "titulo": "Endkapital mit regelmäßigen Einzahlungen",
+  "capital_inicial": "Vorhandenes Kapital",
+  "aportacion": "Einzahlung je Zeitraum",
+  "frecuencia": "Wie oft Sie einzahlen",
+  "f_1": "Jährlich",
+  "f_2": "Halbjährlich",
+  "f_4": "Vierteljährlich",
+  "f_12": "Monatlich",
+  "momento": "Wann Sie einzahlen",
+  "m_final": "Am Ende jedes Zeitraums",
+  "m_inicio": "Am Anfang jedes Zeitraums",
+  "anios": "Laufzeit",
+  "rentabilidad": "Angenommene Rendite pro Jahr",
+  "ayuda_rentabilidad": "Das ist eine Annahme, keine Tatsache: Die Rendite ist nicht garantiert.",
+  "res_final": "Geschätztes Endkapital",
+  "nota_cifra": "Nach {a} Jahren, vor Steuern und Kosten",
+  "res_aportado": "Insgesamt eingezahlt (mit dem Anfangskapital)",
+  "res_intereses": "Zinsen oder Gewinn",
+  "graf_titulo": "Wie Ihr Kapital Jahr für Jahr wächst",
+  "leg_aportado": "Eingezahlt",
+  "leg_intereses": "Zinsen",
+  "tabla_resumen": "Tabelle nach Jahren anzeigen",
+  "th_anio": "Jahr",
+  "th_aportado": "Eingezahlt",
+  "th_capital": "Kapital",
+  "th_intereses": "Zinsen",
+  "aria_graf": "Balken mit dem eingezahlten Betrag und den angesammelten Zinsen pro Jahr",
+  "leer": "Jahr {a}: Kapital {c}, eingezahlt {p}, Zinsen {i}.",
+  "voz": "Geschätztes Endkapital: {c}. Zinsen: {i}."
+ },
+ "err": {
+  "capital_inicial": "Das Anfangskapital muss eine Zahl von mindestens 0 sein.",
+  "aportacion": "Die Einzahlung muss eine Zahl von mindestens 0 sein.",
+  "rentabilidad": "Die Rendite muss zwischen −50 % und 100 % liegen.",
+  "anios": "Die Laufzeit muss eine ganze Zahl von Jahren zwischen 1 und 60 sein.",
+  "frecuencia": "Wählen Sie, wie oft Sie einzahlen.",
+  "momento": "Wählen Sie, wann Sie einzahlen."
+ },
+ "cfg": {
+  "campos": {
+   "capital_inicial": {
+    "min": 0,
+    "max": 10000000000,
+    "rmin": 0,
+    "rmax": 100000,
+    "paso_rango": 500,
+    "valor": 1000
+   },
+   "aportacion": {
+    "min": 0,
+    "max": 1000000000,
+    "rmin": 0,
+    "rmax": 2000,
+    "paso_rango": 10,
+    "valor": 100
+   },
+   "anios": {
+    "min": 1,
+    "max": 60,
+    "rmin": 1,
+    "rmax": 40,
+    "paso_rango": 1,
+    "valor": 10
+   },
+   "rentabilidad": {
+    "min": -50,
+    "max": 100,
+    "rmin": -5,
+    "rmax": 15,
+    "paso_rango": 0.1,
+    "valor": 3
+   }
+  }
+ }
+}

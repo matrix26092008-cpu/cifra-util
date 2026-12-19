@@ -4,6 +4,7 @@
   "catalog.fdic.gov",
   "clientebancario.bde.es",
   "economiapertutti.bancaditalia.it",
+  "files.consumerfinance.gov",
   "nvlpubs.nist.gov",
   "presse.economie.gouv.fr",
   "revista.dgt.es",
@@ -18955,6 +18956,2186 @@
    "referencias": [
     "Codice del consumo, art. 13 «Definizioni». https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206~art13 (pagina aperta il 19/12/2026: comma 1, lettera b), prezzo per unità di misura = prezzo finale, comprensivo dell’IVA e di ogni altra imposta, valido per una quantità di un chilogrammo, di un litro, di un metro, di un metro quadrato o di un metro cubo del prodotto o per una singola unità di quantità diversa, se impiegata generalmente e abitualmente per la commercializzazione di prodotti specifici).",
     "Codice del consumo, art. 14 «Campo di applicazione». https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206~art14 (pagina aperta il 19/12/2026: comma 1, i prodotti recano, oltre al prezzo di vendita, il prezzo per unità di misura, per agevolare il raffronto dei prezzi; comma 2, non va indicato quando è identico al prezzo di vendita)."
+   ]
+  },
+  {
+   "id": "descuento_y_recargo_precio__de",
+   "descripcion": "Endpreis nach bis zu vier aufeinanderfolgenden prozentualen Rabatten oder Aufschlägen, mit der Rechnung Schritt für Schritt und dem Vergleich mit dem Fehler, die Prozentsätze zu addieren. Ohne Steuern.",
+   "fuente": "Statistisches Bundesamt (Destatis), eLearning-Modul «Bildung von Indikatoren», Abschnitt 12.2 «Veränderungsraten»: Veränderungsrate [%] = ((aktueller Wert − vergangener Wert) / vergangener Wert) × 100, bezogen auf den ursprünglichen Wert im Nenner",
+   "url_fuente": "https://service.destatis.de/eLearning/modul12/lm_pg_1513.html",
+   "tipo_fuente": "oficial",
+   "formula": "Preis nach Schritt i = Preis nach Schritt i−1 · (1 − p_i/100) bei einem Rabatt oder · (1 + p_i/100) bei einem Aufschlag; Gesamtveränderung % = (Endpreis / Ausgangspreis − 1) · 100",
+   "verificado_el": "2026-12-19",
+   "modulo": "descuento_y_recargo_precio",
+   "avisos_obligatorios": [
+    "Prozentsätze werden nicht addiert",
+    "enthält keine Steuern"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "precio_inicial": 200,
+      "tipo_1": "descuento",
+      "porcentaje_1": 20,
+      "tipo_2": "descuento",
+      "porcentaje_2": 10
+     },
+     "esperado": 144.0,
+     "esperado_detalle": {
+      "diferencia": -56.0,
+      "variacion_pct": -28.0,
+      "suma_porcentajes": -30.0,
+      "precio_si_se_suman": 140.0
+     },
+     "origen": "200 · 0,80 = 160; 160 · 0,90 = 144. Sumar 20 + 10 = 30 % daría 140 (error de sumar porcentajes). A mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 100,
+      "tipo_1": "recargo",
+      "porcentaje_1": 10,
+      "tipo_2": "descuento",
+      "porcentaje_2": 10
+     },
+     "esperado": 99.0,
+     "esperado_detalle": {
+      "diferencia": -1.0,
+      "variacion_pct": -1.0,
+      "suma_porcentajes": 0.0,
+      "precio_si_se_suman": 100.0
+     },
+     "origen": "100 · 1,10 = 110; 110 · 0,90 = 99 €. Subir y bajar un 10 % no devuelve el precio. A mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 80,
+      "tipo_1": "descuento",
+      "porcentaje_1": 25,
+      "tipo_2": "recargo",
+      "porcentaje_2": 5
+     },
+     "esperado": 63.0,
+     "esperado_detalle": {
+      "diferencia": -17.0,
+      "variacion_pct": -21.25,
+      "suma_porcentajes": -20.0,
+      "precio_si_se_suman": 64.0
+     },
+     "origen": "80 · 0,75 = 60; 60 · 1,05 = 63 €. A mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 100,
+      "tipo_1": "recargo",
+      "porcentaje_1": 12.7,
+      "tipo_2": "recargo",
+      "porcentaje_2": 17.6,
+      "tipo_3": "recargo",
+      "porcentaje_3": 17.1,
+      "tipo_4": "descuento",
+      "porcentaje_4": 3
+     },
+     "esperado": 150.5428,
+     "esperado_detalle": {
+      "diferencia": 50.5428,
+      "variacion_pct": 50.5428,
+      "suma_porcentajes": 44.4,
+      "precio_si_se_suman": 144.4
+     },
+     "origen": "Índices de variación sobre base 100: 1,127 × 1,176 × 1,171 × 0,973 = 1,505428 -> 150,5428 (sumar los porcentajes daría 144,4). Aritmética a mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 59.9,
+      "tipo_1": "descuento",
+      "porcentaje_1": 100
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "diferencia": -59.9,
+      "variacion_pct": -100.0,
+      "suma_porcentajes": -100.0,
+      "precio_si_se_suman": 0.0
+     },
+     "origen": "Descuento del 100 %: 59,90 · (1 − 1) = 0 €. Caso límite"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 1000,
+      "tipo_1": "descuento",
+      "porcentaje_1": 50,
+      "tipo_2": "recargo",
+      "porcentaje_2": 100
+     },
+     "esperado": 1000.0,
+     "esperado_detalle": {
+      "diferencia": 0.0,
+      "variacion_pct": 0.0,
+      "suma_porcentajes": 50.0,
+      "precio_si_se_suman": 1500.0
+     },
+     "origen": "1000 · 0,50 = 500; 500 · 2 = 1000 €. Un −50 % y un +100 % se compensan; sumar daría 1500 €. A mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 49.99,
+      "tipo_1": "recargo",
+      "porcentaje_1": 15
+     },
+     "esperado": 57.4885,
+     "esperado_detalle": {
+      "diferencia": 7.4985,
+      "variacion_pct": 15.0,
+      "suma_porcentajes": 15.0,
+      "precio_si_se_suman": 57.4885
+     },
+     "origen": "Un solo paso: 49,99 · 1,15 = 57,4885 €. A mano"
+    }
+   ],
+   "calculadora": "descuento_y_recargo_precio",
+   "idioma": "de",
+   "pais": "DE",
+   "referencias": [
+    "Destatis, eLearning «Bildung von Indikatoren», 12.2 Veränderungsraten (página abierta y leída el 19/12/2026): «Veränderungsrate [%] = ((aktueller Wert - vergangener Wert) / vergangener Wert) * 100», con la variación absoluta en el numerador «bezogen auf den ursprünglichen Wert im Nenner». Despejar el valor actual da vergangener Wert · (1 + p/100); encadenar pasos multiplicando esos factores es la consecuencia aritmética. La página no trata sumar porcentajes sucesivos ni impuestos."
+   ]
+  },
+  {
+   "id": "descuento_y_recargo_precio__en-us",
+   "descripcion": "Final price after up to four successive percentage discounts or markups, with the step-by-step calculation and the comparison with the mistake of adding the percentages. No taxes.",
+   "fuente": "U.S. Bureau of Labor Statistics (BLS), «Calculating percent changes»: the percent change is found by subtracting the earlier value from the later one, dividing that difference by the earlier value and multiplying by 100; a change over a long period is «not equal to the sum of the over-the-month changes» in between",
+   "url_fuente": "https://www.bls.gov/cpi/factsheets/calculating-percent-changes.htm",
+   "tipo_fuente": "oficial",
+   "formula": "price after step i = price after step i−1 · (1 − p_i/100) for a discount, or · (1 + p_i/100) for a markup; total change % = (final price / starting price − 1) · 100",
+   "verificado_el": "2026-12-19",
+   "modulo": "descuento_y_recargo_precio",
+   "avisos_obligatorios": [
+    "Percentages are not added together",
+    "does not include taxes"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "precio_inicial": 200,
+      "tipo_1": "descuento",
+      "porcentaje_1": 20,
+      "tipo_2": "descuento",
+      "porcentaje_2": 10
+     },
+     "esperado": 144.0,
+     "esperado_detalle": {
+      "diferencia": -56.0,
+      "variacion_pct": -28.0,
+      "suma_porcentajes": -30.0,
+      "precio_si_se_suman": 140.0
+     },
+     "origen": "200 · 0,80 = 160; 160 · 0,90 = 144. Sumar 20 + 10 = 30 % daría 140 (error de sumar porcentajes). A mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 100,
+      "tipo_1": "recargo",
+      "porcentaje_1": 10,
+      "tipo_2": "descuento",
+      "porcentaje_2": 10
+     },
+     "esperado": 99.0,
+     "esperado_detalle": {
+      "diferencia": -1.0,
+      "variacion_pct": -1.0,
+      "suma_porcentajes": 0.0,
+      "precio_si_se_suman": 100.0
+     },
+     "origen": "100 · 1,10 = 110; 110 · 0,90 = 99 €. Subir y bajar un 10 % no devuelve el precio. A mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 80,
+      "tipo_1": "descuento",
+      "porcentaje_1": 25,
+      "tipo_2": "recargo",
+      "porcentaje_2": 5
+     },
+     "esperado": 63.0,
+     "esperado_detalle": {
+      "diferencia": -17.0,
+      "variacion_pct": -21.25,
+      "suma_porcentajes": -20.0,
+      "precio_si_se_suman": 64.0
+     },
+     "origen": "80 · 0,75 = 60; 60 · 1,05 = 63 €. A mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 100,
+      "tipo_1": "recargo",
+      "porcentaje_1": 12.7,
+      "tipo_2": "recargo",
+      "porcentaje_2": 17.6,
+      "tipo_3": "recargo",
+      "porcentaje_3": 17.1,
+      "tipo_4": "descuento",
+      "porcentaje_4": 3
+     },
+     "esperado": 150.5428,
+     "esperado_detalle": {
+      "diferencia": 50.5428,
+      "variacion_pct": 50.5428,
+      "suma_porcentajes": 44.4,
+      "precio_si_se_suman": 144.4
+     },
+     "origen": "Índices de variación sobre base 100: 1,127 × 1,176 × 1,171 × 0,973 = 1,505428 -> 150,5428 (sumar los porcentajes daría 144,4). Aritmética a mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 59.9,
+      "tipo_1": "descuento",
+      "porcentaje_1": 100
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "diferencia": -59.9,
+      "variacion_pct": -100.0,
+      "suma_porcentajes": -100.0,
+      "precio_si_se_suman": 0.0
+     },
+     "origen": "Descuento del 100 %: 59,90 · (1 − 1) = 0 €. Caso límite"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 1000,
+      "tipo_1": "descuento",
+      "porcentaje_1": 50,
+      "tipo_2": "recargo",
+      "porcentaje_2": 100
+     },
+     "esperado": 1000.0,
+     "esperado_detalle": {
+      "diferencia": 0.0,
+      "variacion_pct": 0.0,
+      "suma_porcentajes": 50.0,
+      "precio_si_se_suman": 1500.0
+     },
+     "origen": "1000 · 0,50 = 500; 500 · 2 = 1000 €. Un −50 % y un +100 % se compensan; sumar daría 1500 €. A mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 49.99,
+      "tipo_1": "recargo",
+      "porcentaje_1": 15
+     },
+     "esperado": 57.4885,
+     "esperado_detalle": {
+      "diferencia": 7.4985,
+      "variacion_pct": 15.0,
+      "suma_porcentajes": 15.0,
+      "precio_si_se_suman": 57.4885
+     },
+     "origen": "Un solo paso: 49,99 · 1,15 = 57,4885 €. A mano"
+    }
+   ],
+   "calculadora": "descuento_y_recargo_precio",
+   "idioma": "en-us",
+   "pais": "US",
+   "referencias": [
+    "BLS, Calculating percent changes (página abierta y leída el 19/12/2026): «To find the percent change, you first subtract the earlier index value from the later one, then divide that difference by the earlier index value, and finally multiply the result by 100» (6,5 % = 17,995 / 278,802 · 100) y «An over-the-year percent change ... is not equal to the sum of the over-the-month changes between those two time periods». Aplicar un porcentaje al precio anterior como factor 1 ± p/100 es la inversa aritmética de esa definición; la página no trata descuentos de tiendas ni impuestos."
+   ]
+  },
+  {
+   "id": "descuento_y_recargo_precio__fr",
+   "descripcion": "Prix final après jusqu'à quatre remises ou majorations en pourcentage successives, avec le calcul pas à pas et la comparaison avec l'erreur d'additionner les pourcentages. Sans taxes.",
+   "fuente": "Ministère de l'Éducation nationale, Programme de mathématiques du cycle 4 (annexe 2), «Calculer avec des pourcentages»: «Rendre compte d'une augmentation ou une diminution exprimée en pourcentages au moyen d'un coefficient multiplicateur»; «Appliquer, dans des cas simples, une augmentation ou une diminution exprimée en pourcentages, en utilisant ou non le coefficient multiplicateur»",
+   "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "prix après l'étape i = prix après l'étape i−1 · (1 − t_i/100) pour une remise, ou · (1 + t_i/100) pour une majoration; variation totale % = (prix final / prix de départ − 1) · 100",
+   "verificado_el": "2026-12-19",
+   "modulo": "descuento_y_recargo_precio",
+   "avisos_obligatorios": [
+    "Les pourcentages ne s'additionnent pas",
+    "n'inclut pas les taxes"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "precio_inicial": 200,
+      "tipo_1": "descuento",
+      "porcentaje_1": 20,
+      "tipo_2": "descuento",
+      "porcentaje_2": 10
+     },
+     "esperado": 144.0,
+     "esperado_detalle": {
+      "diferencia": -56.0,
+      "variacion_pct": -28.0,
+      "suma_porcentajes": -30.0,
+      "precio_si_se_suman": 140.0
+     },
+     "origen": "200 · 0,80 = 160; 160 · 0,90 = 144. Sumar 20 + 10 = 30 % daría 140 (error de sumar porcentajes). A mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 100,
+      "tipo_1": "recargo",
+      "porcentaje_1": 10,
+      "tipo_2": "descuento",
+      "porcentaje_2": 10
+     },
+     "esperado": 99.0,
+     "esperado_detalle": {
+      "diferencia": -1.0,
+      "variacion_pct": -1.0,
+      "suma_porcentajes": 0.0,
+      "precio_si_se_suman": 100.0
+     },
+     "origen": "100 · 1,10 = 110; 110 · 0,90 = 99 €. Subir y bajar un 10 % no devuelve el precio. A mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 80,
+      "tipo_1": "descuento",
+      "porcentaje_1": 25,
+      "tipo_2": "recargo",
+      "porcentaje_2": 5
+     },
+     "esperado": 63.0,
+     "esperado_detalle": {
+      "diferencia": -17.0,
+      "variacion_pct": -21.25,
+      "suma_porcentajes": -20.0,
+      "precio_si_se_suman": 64.0
+     },
+     "origen": "80 · 0,75 = 60; 60 · 1,05 = 63 €. A mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 100,
+      "tipo_1": "recargo",
+      "porcentaje_1": 12.7,
+      "tipo_2": "recargo",
+      "porcentaje_2": 17.6,
+      "tipo_3": "recargo",
+      "porcentaje_3": 17.1,
+      "tipo_4": "descuento",
+      "porcentaje_4": 3
+     },
+     "esperado": 150.5428,
+     "esperado_detalle": {
+      "diferencia": 50.5428,
+      "variacion_pct": 50.5428,
+      "suma_porcentajes": 44.4,
+      "precio_si_se_suman": 144.4
+     },
+     "origen": "Índices de variación sobre base 100: 1,127 × 1,176 × 1,171 × 0,973 = 1,505428 -> 150,5428 (sumar los porcentajes daría 144,4). Aritmética a mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 59.9,
+      "tipo_1": "descuento",
+      "porcentaje_1": 100
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "diferencia": -59.9,
+      "variacion_pct": -100.0,
+      "suma_porcentajes": -100.0,
+      "precio_si_se_suman": 0.0
+     },
+     "origen": "Descuento del 100 %: 59,90 · (1 − 1) = 0 €. Caso límite"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 1000,
+      "tipo_1": "descuento",
+      "porcentaje_1": 50,
+      "tipo_2": "recargo",
+      "porcentaje_2": 100
+     },
+     "esperado": 1000.0,
+     "esperado_detalle": {
+      "diferencia": 0.0,
+      "variacion_pct": 0.0,
+      "suma_porcentajes": 50.0,
+      "precio_si_se_suman": 1500.0
+     },
+     "origen": "1000 · 0,50 = 500; 500 · 2 = 1000 €. Un −50 % y un +100 % se compensan; sumar daría 1500 €. A mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 49.99,
+      "tipo_1": "recargo",
+      "porcentaje_1": 15
+     },
+     "esperado": 57.4885,
+     "esperado_detalle": {
+      "diferencia": 7.4985,
+      "variacion_pct": 15.0,
+      "suma_porcentajes": 15.0,
+      "precio_si_se_suman": 57.4885
+     },
+     "origen": "Un solo paso: 49,99 · 1,15 = 57,4885 €. A mano"
+    }
+   ],
+   "calculadora": "descuento_y_recargo_precio",
+   "idioma": "fr",
+   "pais": "FR",
+   "referencias": [
+    "Ministère de l'Éducation nationale, Programme de mathématiques du cycle 4, annexe 2 (PDF ouvert et lu avec pdftotext le 19/12/2026): objectif «Rendre compte d'une augmentation ou une diminution exprimée en pourcentages au moyen d'un coefficient multiplicateur» et automatisme de troisième «Appliquer, dans des cas simples, une augmentation ou une diminution exprimée en pourcentages, en utilisant ou non le coefficient multiplicateur».",
+    "Ministère de l'Éducation nationale, annexe «Automatismes» du bac général et technologique, session 2027 (PDF ouvert et lu le 19/12/2026): «Calculer le taux d'évolution équivalent à plusieurs évolutions successives» et «Appliquer un taux d'évolution pour calculer une valeur finale ou initiale». Les sources n'écrivent pas la formule du prix final; enchaîner les coefficients 1 ± t/100 est la conséquence arithmétique. Elles ne traitent pas les taxes."
+   ]
+  },
+  {
+   "id": "descuento_y_recargo_precio__it",
+   "descripcion": "Prezzo finale dopo fino a quattro sconti o maggiorazioni percentuali successivi, con il calcolo passo per passo e il confronto con l'errore di sommare le percentuali. Senza imposte.",
+   "fuente": "Istituto nazionale di statistica (Istat), Nota informativa «Gli indici dei prezzi al consumo» (23 febbraio 2026), «Calcolo delle variazioni degli indici»: «la variazione percentuale tra indici mensili, espressi nella stessa base di riferimento, è pari al rapporto degli indici messi a confronto, per 100, meno 100»; con cambi di base il rapporto si moltiplica per i coefficienti di raccordo (113,2/136,0·1,373·1,071·100−100 = +22,4 %)",
+   "url_fuente": "https://www.istat.it/wp-content/uploads/2026/02/NOTA_INFORMATIVA_PANIERE_2026-1.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "prezzo dopo il passo i = prezzo dopo il passo i−1 · (1 − p_i/100) per uno sconto, o · (1 + p_i/100) per una maggiorazione; variazione totale % = (prezzo finale / prezzo iniziale − 1) · 100",
+   "verificado_el": "2026-12-19",
+   "modulo": "descuento_y_recargo_precio",
+   "avisos_obligatorios": [
+    "Le percentuali non si sommano",
+    "non include le imposte"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "precio_inicial": 200,
+      "tipo_1": "descuento",
+      "porcentaje_1": 20,
+      "tipo_2": "descuento",
+      "porcentaje_2": 10
+     },
+     "esperado": 144.0,
+     "esperado_detalle": {
+      "diferencia": -56.0,
+      "variacion_pct": -28.0,
+      "suma_porcentajes": -30.0,
+      "precio_si_se_suman": 140.0
+     },
+     "origen": "200 · 0,80 = 160; 160 · 0,90 = 144. Sumar 20 + 10 = 30 % daría 140 (error de sumar porcentajes). A mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 100,
+      "tipo_1": "recargo",
+      "porcentaje_1": 10,
+      "tipo_2": "descuento",
+      "porcentaje_2": 10
+     },
+     "esperado": 99.0,
+     "esperado_detalle": {
+      "diferencia": -1.0,
+      "variacion_pct": -1.0,
+      "suma_porcentajes": 0.0,
+      "precio_si_se_suman": 100.0
+     },
+     "origen": "100 · 1,10 = 110; 110 · 0,90 = 99 €. Subir y bajar un 10 % no devuelve el precio. A mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 80,
+      "tipo_1": "descuento",
+      "porcentaje_1": 25,
+      "tipo_2": "recargo",
+      "porcentaje_2": 5
+     },
+     "esperado": 63.0,
+     "esperado_detalle": {
+      "diferencia": -17.0,
+      "variacion_pct": -21.25,
+      "suma_porcentajes": -20.0,
+      "precio_si_se_suman": 64.0
+     },
+     "origen": "80 · 0,75 = 60; 60 · 1,05 = 63 €. A mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 100,
+      "tipo_1": "recargo",
+      "porcentaje_1": 12.7,
+      "tipo_2": "recargo",
+      "porcentaje_2": 17.6,
+      "tipo_3": "recargo",
+      "porcentaje_3": 17.1,
+      "tipo_4": "descuento",
+      "porcentaje_4": 3
+     },
+     "esperado": 150.5428,
+     "esperado_detalle": {
+      "diferencia": 50.5428,
+      "variacion_pct": 50.5428,
+      "suma_porcentajes": 44.4,
+      "precio_si_se_suman": 144.4
+     },
+     "origen": "Índices de variación sobre base 100: 1,127 × 1,176 × 1,171 × 0,973 = 1,505428 -> 150,5428 (sumar los porcentajes daría 144,4). Aritmética a mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 59.9,
+      "tipo_1": "descuento",
+      "porcentaje_1": 100
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "diferencia": -59.9,
+      "variacion_pct": -100.0,
+      "suma_porcentajes": -100.0,
+      "precio_si_se_suman": 0.0
+     },
+     "origen": "Descuento del 100 %: 59,90 · (1 − 1) = 0 €. Caso límite"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 1000,
+      "tipo_1": "descuento",
+      "porcentaje_1": 50,
+      "tipo_2": "recargo",
+      "porcentaje_2": 100
+     },
+     "esperado": 1000.0,
+     "esperado_detalle": {
+      "diferencia": 0.0,
+      "variacion_pct": 0.0,
+      "suma_porcentajes": 50.0,
+      "precio_si_se_suman": 1500.0
+     },
+     "origen": "1000 · 0,50 = 500; 500 · 2 = 1000 €. Un −50 % y un +100 % se compensan; sumar daría 1500 €. A mano"
+    },
+    {
+     "entrada": {
+      "precio_inicial": 49.99,
+      "tipo_1": "recargo",
+      "porcentaje_1": 15
+     },
+     "esperado": 57.4885,
+     "esperado_detalle": {
+      "diferencia": 7.4985,
+      "variacion_pct": 15.0,
+      "suma_porcentajes": 15.0,
+      "precio_si_se_suman": 57.4885
+     },
+     "origen": "Un solo paso: 49,99 · 1,15 = 57,4885 €. A mano"
+    }
+   ],
+   "calculadora": "descuento_y_recargo_precio",
+   "idioma": "it",
+   "pais": "IT",
+   "referencias": [
+    "Istat, Nota informativa sugli indici dei prezzi al consumo, 23/02/2026 (PDF aperto e letto con pdftotext il 19/12/2026), sezione «Calcolo delle variazioni degli indici e uso dei coefficienti di raccordo»: variazione % = rapporto degli indici · 100 − 100 e, con più cambi di base, rapporto moltiplicato per i coefficienti di raccordo (esempio 113,2/136,0 · 1,373 · 1,071 · 100 − 100 = +22,4 %). Applicare un percentuale al prezzo precedente come fattore 1 ± p/100 e concatenare i passaggi moltiplicando è la conseguenza aritmetica; la fonte non tratta sconti dei negozi né imposte."
+   ]
+  },
+  {
+   "id": "interes_simple__de",
+   "descripcion": "Einfache Zinsen auf ein Kapital: Die Zinsen werden immer auf das Anfangskapital berechnet und nicht zu ihm addiert. Liefert die Zinsen pro Jahr, die Gesamtzinsen und das Endkapital für volle Jahre.",
+   "fuente": "Deutsche Bundesbank, «Geld verstehen – Arbeitsheft» (2023), Abschnitt 4.2 «Zins und Zinseszins»: Zinsen im ersten Jahr = Anfangskapital × (p/100); bei jährlicher Auszahlung der Zinsen werden die Zinsen fünf Mal ausgezahlt (Zinsen ohne Zinseszins)",
+   "url_fuente": "https://www.bundesbank.de/resource/blob/614456/54a006aa6eec2f9805a11e5154226425/mL/geld-verstehen-arbeitsheft-data.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Zinsen pro Jahr = K · p / 100 (jedes Jahr gleich, weil die Zinsen nicht zum Kapital addiert werden); Gesamtzinsen = K · p / 100 · n; Endkapital = K + Gesamtzinsen; mit K dem Anfangskapital, p dem nominalen Jahreszins in % und n den vollen Jahren",
+   "verificado_el": "2026-12-19",
+   "modulo": "interes_simple",
+   "avisos_obligatorios": [
+    "einfachen Zinsen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital": 1000,
+      "tipo": 3,
+      "anios": 2
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "interes_anual": 30,
+      "capital_final": 1060
+     },
+     "origen": "A mano: 1.000 · 0,03 = 30 € cada año; 30 · 2 = 60 y 1.000 + 60 = 1.060"
+    },
+    {
+     "entrada": {
+      "capital": 1000,
+      "tipo": 5,
+      "anios": 5
+     },
+     "esperado": 250,
+     "esperado_detalle": {
+      "interes_anual": 50,
+      "capital_final": 1250
+     },
+     "origen": "A mano: 1.000 · 0,05 = 50 € cada año; 50 · 5 = 250 y 1.000 + 250 = 1.250"
+    },
+    {
+     "entrada": {
+      "capital": 2500,
+      "tipo": 2,
+      "anios": 5
+     },
+     "esperado": 250,
+     "esperado_detalle": {
+      "interes_anual": 50,
+      "capital_final": 2750
+     },
+     "origen": "A mano: 2.500 · 0,02 = 50 € cada año; 50 · 5 = 250 y 2.500 + 250 = 2.750"
+    },
+    {
+     "entrada": {
+      "capital": 5000,
+      "tipo": 0,
+      "anios": 10
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "interes_anual": 0,
+      "capital_final": 5000
+     },
+     "origen": "Caso límite a mano: con tipo 0 no hay intereses y el capital no cambia"
+    },
+    {
+     "entrada": {
+      "capital": 20000,
+      "tipo": 1.75,
+      "anios": 3
+     },
+     "esperado": 1050,
+     "esperado_detalle": {
+      "interes_anual": 350,
+      "capital_final": 21050
+     },
+     "origen": "A mano: 20.000 · 0,0175 = 350 € cada año (20.000 · 0,01 = 200 y 20.000 · 0,0075 = 150); 350 · 3 = 1.050"
+    },
+    {
+     "entrada": {
+      "capital": 12345.67,
+      "tipo": 3.25,
+      "anios": 7
+     },
+     "esperado": 2808.639925,
+     "esperado_detalle": {
+      "interes_anual": 401.234275,
+      "capital_final": 15154.309925
+     },
+     "origen": "A mano: 12.345,67 · 0,03 = 370,3701 y 12.345,67 · 0,0025 = 30,864175, suma 401,234275 € al año; · 7 = 2.808,639925"
+    },
+    {
+     "entrada": {
+      "capital": 1,
+      "tipo": 100,
+      "anios": 50
+     },
+     "esperado": 50,
+     "esperado_detalle": {
+      "interes_anual": 1,
+      "capital_final": 51
+     },
+     "origen": "Caso límite a mano: 1 € al 100 % produce 1 € cada año; 50 años = 50 €"
+    },
+    {
+     "entrada": {
+      "capital": 2000,
+      "tipo": 5,
+      "anios": 5
+     },
+     "esperado": 500,
+     "esperado_detalle": {
+      "interes_anual": 100,
+      "capital_final": 2500
+     },
+     "origen": "Tarea b) del Arbeitsheft de la Bundesbank (2.000 € al 5 %, 5 años, pago anual de intereses sin Zinseszins): 2.000 · 0,05 = 100 € cada año, pagados cinco veces: 5 · 100 = 500 € (cálculo a mano)"
+    }
+   ],
+   "calculadora": "interes_simple",
+   "idioma": "de",
+   "pais": "DE",
+   "referencias": [
+    "Deutsche Bundesbank, Geld verstehen – Arbeitsheft (2023), S. 24, 4.2 «Zins und Zinseszins» (PDF abierto y leído con pdftotext el 19/12/2026): tarea «Wie viele Zinsen hast du nach 5 Jahren insgesamt bekommen, wenn du 2.000 Euro zu 5 Prozent anlegst: a) mit Zinseszins, b) bei jährlicher Auszahlung der Zinsen» y «Die Zinsen werden fünf Mal ausgezahlt» (Zinsen ohne Zinseszins). La fórmula con años completos es la consecuencia aritmética de esa definición; el texto de la fuente no escribe «Z = K·p·t/100»."
+   ]
+  },
+  {
+   "id": "interes_simple__en-us",
+   "descripcion": "Simple interest on a principal: the interest is always figured on the starting principal and is not added to it. Gives the interest for each year, the total interest and the ending balance, for whole years.",
+   "fuente": "Consumer Financial Protection Bureau (CFPB), Building Blocks teacher guide «Borrowing money for a house»: «an oversimplified interest formula of principal × rate × term ... often written as I = P × R × T», with I the amount of simple interest, P the principal, R the interest rate and T the period of time in years",
+   "url_fuente": "https://files.consumerfinance.gov/f/documents/cfpb_building_block_activities_borrowing-money-for-house_guide.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "interest per year = P · r / 100; total interest = P · r / 100 · n; ending balance = P + total interest; with P the principal, r the nominal annual rate in % and n the whole years (CFPB: I = P × R × T)",
+   "verificado_el": "2026-12-19",
+   "modulo": "interes_simple",
+   "avisos_obligatorios": [
+    "simple interest"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital": 1000,
+      "tipo": 3,
+      "anios": 2
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "interes_anual": 30,
+      "capital_final": 1060
+     },
+     "origen": "A mano: 1.000 · 0,03 = 30 € cada año; 30 · 2 = 60 y 1.000 + 60 = 1.060"
+    },
+    {
+     "entrada": {
+      "capital": 1000,
+      "tipo": 5,
+      "anios": 5
+     },
+     "esperado": 250,
+     "esperado_detalle": {
+      "interes_anual": 50,
+      "capital_final": 1250
+     },
+     "origen": "A mano: 1.000 · 0,05 = 50 € cada año; 50 · 5 = 250 y 1.000 + 250 = 1.250"
+    },
+    {
+     "entrada": {
+      "capital": 2500,
+      "tipo": 2,
+      "anios": 5
+     },
+     "esperado": 250,
+     "esperado_detalle": {
+      "interes_anual": 50,
+      "capital_final": 2750
+     },
+     "origen": "A mano: 2.500 · 0,02 = 50 € cada año; 50 · 5 = 250 y 2.500 + 250 = 2.750"
+    },
+    {
+     "entrada": {
+      "capital": 5000,
+      "tipo": 0,
+      "anios": 10
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "interes_anual": 0,
+      "capital_final": 5000
+     },
+     "origen": "Caso límite a mano: con tipo 0 no hay intereses y el capital no cambia"
+    },
+    {
+     "entrada": {
+      "capital": 20000,
+      "tipo": 1.75,
+      "anios": 3
+     },
+     "esperado": 1050,
+     "esperado_detalle": {
+      "interes_anual": 350,
+      "capital_final": 21050
+     },
+     "origen": "A mano: 20.000 · 0,0175 = 350 € cada año (20.000 · 0,01 = 200 y 20.000 · 0,0075 = 150); 350 · 3 = 1.050"
+    },
+    {
+     "entrada": {
+      "capital": 12345.67,
+      "tipo": 3.25,
+      "anios": 7
+     },
+     "esperado": 2808.639925,
+     "esperado_detalle": {
+      "interes_anual": 401.234275,
+      "capital_final": 15154.309925
+     },
+     "origen": "A mano: 12.345,67 · 0,03 = 370,3701 y 12.345,67 · 0,0025 = 30,864175, suma 401,234275 € al año; · 7 = 2.808,639925"
+    },
+    {
+     "entrada": {
+      "capital": 1,
+      "tipo": 100,
+      "anios": 50
+     },
+     "esperado": 50,
+     "esperado_detalle": {
+      "interes_anual": 1,
+      "capital_final": 51
+     },
+     "origen": "Caso límite a mano: 1 € al 100 % produce 1 € cada año; 50 años = 50 €"
+    }
+   ],
+   "calculadora": "interes_simple",
+   "idioma": "en-us",
+   "pais": "US",
+   "referencias": [
+    "CFPB, Building Blocks teacher guide «Borrowing money for a house» (PDF abierto y leído con pdftotext el 19/12/2026): «I = the amount of simple interest; P = the principal (the amount borrowed); R = the interest rate of the loan; T = the period of time (in years) from the date the money was borrowed to the date it was repaid». La propia guía la presenta como una fórmula simplificada; la calculadora la aplica a años completos sin comisiones ni impuestos."
+   ]
+  },
+  {
+   "id": "interes_simple__fr",
+   "descripcion": "Intérêts simples sur un capital : les intérêts sont toujours calculés sur le capital initial et ne s'y ajoutent pas. Donne les intérêts de chaque année, les intérêts totaux et le capital final, pour des années entières.",
+   "fuente": "Banque de France, Mes questions d'argent (EDUCFI), «Intérêts simples vs intérêts composés : quelle différence ?» : les intérêts simples sont «calculés uniquement sur le capital initial»; avec 1 000 € à 5 %, 50 € d'intérêts chaque année et 1 100 € au bout de deux ans",
+   "url_fuente": "https://www.mesquestionsdargent.fr/epargne-et-placements/interets-simples-vs-interets-composes-quelle-difference",
+   "tipo_fuente": "oficial",
+   "formula": "intérêts d'une année = C · t / 100 (toujours les mêmes, car les intérêts ne s'ajoutent pas au capital); intérêts totaux = C · t / 100 · n; capital final = C + intérêts totaux; avec C le capital initial, t le taux nominal annuel en % et n les années entières",
+   "verificado_el": "2026-12-19",
+   "modulo": "interes_simple",
+   "avisos_obligatorios": [
+    "intérêts simples"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital": 1000,
+      "tipo": 3,
+      "anios": 2
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "interes_anual": 30,
+      "capital_final": 1060
+     },
+     "origen": "A mano: 1.000 · 0,03 = 30 € cada año; 30 · 2 = 60 y 1.000 + 60 = 1.060"
+    },
+    {
+     "entrada": {
+      "capital": 1000,
+      "tipo": 5,
+      "anios": 5
+     },
+     "esperado": 250,
+     "esperado_detalle": {
+      "interes_anual": 50,
+      "capital_final": 1250
+     },
+     "origen": "A mano: 1.000 · 0,05 = 50 € cada año; 50 · 5 = 250 y 1.000 + 250 = 1.250"
+    },
+    {
+     "entrada": {
+      "capital": 2500,
+      "tipo": 2,
+      "anios": 5
+     },
+     "esperado": 250,
+     "esperado_detalle": {
+      "interes_anual": 50,
+      "capital_final": 2750
+     },
+     "origen": "A mano: 2.500 · 0,02 = 50 € cada año; 50 · 5 = 250 y 2.500 + 250 = 2.750"
+    },
+    {
+     "entrada": {
+      "capital": 5000,
+      "tipo": 0,
+      "anios": 10
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "interes_anual": 0,
+      "capital_final": 5000
+     },
+     "origen": "Caso límite a mano: con tipo 0 no hay intereses y el capital no cambia"
+    },
+    {
+     "entrada": {
+      "capital": 20000,
+      "tipo": 1.75,
+      "anios": 3
+     },
+     "esperado": 1050,
+     "esperado_detalle": {
+      "interes_anual": 350,
+      "capital_final": 21050
+     },
+     "origen": "A mano: 20.000 · 0,0175 = 350 € cada año (20.000 · 0,01 = 200 y 20.000 · 0,0075 = 150); 350 · 3 = 1.050"
+    },
+    {
+     "entrada": {
+      "capital": 12345.67,
+      "tipo": 3.25,
+      "anios": 7
+     },
+     "esperado": 2808.639925,
+     "esperado_detalle": {
+      "interes_anual": 401.234275,
+      "capital_final": 15154.309925
+     },
+     "origen": "A mano: 12.345,67 · 0,03 = 370,3701 y 12.345,67 · 0,0025 = 30,864175, suma 401,234275 € al año; · 7 = 2.808,639925"
+    },
+    {
+     "entrada": {
+      "capital": 1,
+      "tipo": 100,
+      "anios": 50
+     },
+     "esperado": 50,
+     "esperado_detalle": {
+      "interes_anual": 1,
+      "capital_final": 51
+     },
+     "origen": "Caso límite a mano: 1 € al 100 % produce 1 € cada año; 50 años = 50 €"
+    },
+    {
+     "entrada": {
+      "capital": 1000,
+      "tipo": 5,
+      "anios": 2
+     },
+     "esperado": 100,
+     "esperado_detalle": {
+      "interes_anual": 50,
+      "capital_final": 1100
+     },
+     "origen": "Ejemplo de Mes questions d'argent (Banque de France): 1 000 € al 5 %: 50 € al final del primer año y otros 50 € al final del segundo, ahorro de 1 100 €; 50 · 2 = 100 y 1.000 + 100 = 1.100"
+    }
+   ],
+   "calculadora": "interes_simple",
+   "idioma": "fr",
+   "pais": "FR",
+   "referencias": [
+    "Banque de France, Mes questions d'argent (EDUCFI), «Intérêts simples vs intérêts composés : quelle différence ?» (page ouverte et lue le 19/12/2026): «les intérêts simples (calculés uniquement sur le capital initial)»; exemple: 1 000 € à 5 %: 50 € à la fin de la première année, de nouveau 50 € à la fin de la deuxième, épargne de 1 100 €."
+   ]
+  },
+  {
+   "id": "interes_simple__it",
+   "descripcion": "Interesse semplice su un capitale: gli interessi si calcolano sempre sul capitale iniziale e non si sommano ad esso. Dà l'interesse di ogni anno, l'interesse totale e il montante, per anni interi.",
+   "fuente": "Banca d'Italia, Economia per tutti, «Tu e l'economia: educazione finanziaria per adulti», glossario: «Interesse semplice: con il metodo dell'interesse semplice, gli interessi vengono calcolati sempre sulla stessa somma, cioè il capitale iniziale. Quindi, per conoscere gli interessi prodotti, bisogna moltiplicare il capitale iniziale per il tasso d'interesse e per il tempo di durata dell'investimento»",
+   "url_fuente": "https://economiapertutti.bancaditalia.it/documenti/percorsi-formativi/tu-e-leconomia/Tu-e-l-economia-educazione-finanziaria-adulti.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "interesse di ogni anno = C · i / 100 (sempre lo stesso, perché gli interessi non si sommano al capitale); interesse totale = C · i / 100 · n; montante = C + interesse totale; con C il capitale iniziale, i il tasso nominale annuo in % e n gli anni interi",
+   "verificado_el": "2026-12-19",
+   "modulo": "interes_simple",
+   "avisos_obligatorios": [
+    "interesse semplice"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital": 1000,
+      "tipo": 3,
+      "anios": 2
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "interes_anual": 30,
+      "capital_final": 1060
+     },
+     "origen": "A mano: 1.000 · 0,03 = 30 € cada año; 30 · 2 = 60 y 1.000 + 60 = 1.060"
+    },
+    {
+     "entrada": {
+      "capital": 1000,
+      "tipo": 5,
+      "anios": 5
+     },
+     "esperado": 250,
+     "esperado_detalle": {
+      "interes_anual": 50,
+      "capital_final": 1250
+     },
+     "origen": "A mano: 1.000 · 0,05 = 50 € cada año; 50 · 5 = 250 y 1.000 + 250 = 1.250"
+    },
+    {
+     "entrada": {
+      "capital": 2500,
+      "tipo": 2,
+      "anios": 5
+     },
+     "esperado": 250,
+     "esperado_detalle": {
+      "interes_anual": 50,
+      "capital_final": 2750
+     },
+     "origen": "A mano: 2.500 · 0,02 = 50 € cada año; 50 · 5 = 250 y 2.500 + 250 = 2.750"
+    },
+    {
+     "entrada": {
+      "capital": 5000,
+      "tipo": 0,
+      "anios": 10
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "interes_anual": 0,
+      "capital_final": 5000
+     },
+     "origen": "Caso límite a mano: con tipo 0 no hay intereses y el capital no cambia"
+    },
+    {
+     "entrada": {
+      "capital": 20000,
+      "tipo": 1.75,
+      "anios": 3
+     },
+     "esperado": 1050,
+     "esperado_detalle": {
+      "interes_anual": 350,
+      "capital_final": 21050
+     },
+     "origen": "A mano: 20.000 · 0,0175 = 350 € cada año (20.000 · 0,01 = 200 y 20.000 · 0,0075 = 150); 350 · 3 = 1.050"
+    },
+    {
+     "entrada": {
+      "capital": 12345.67,
+      "tipo": 3.25,
+      "anios": 7
+     },
+     "esperado": 2808.639925,
+     "esperado_detalle": {
+      "interes_anual": 401.234275,
+      "capital_final": 15154.309925
+     },
+     "origen": "A mano: 12.345,67 · 0,03 = 370,3701 y 12.345,67 · 0,0025 = 30,864175, suma 401,234275 € al año; · 7 = 2.808,639925"
+    },
+    {
+     "entrada": {
+      "capital": 1,
+      "tipo": 100,
+      "anios": 50
+     },
+     "esperado": 50,
+     "esperado_detalle": {
+      "interes_anual": 1,
+      "capital_final": 51
+     },
+     "origen": "Caso límite a mano: 1 € al 100 % produce 1 € cada año; 50 años = 50 €"
+    }
+   ],
+   "calculadora": "interes_simple",
+   "idioma": "it",
+   "pais": "IT",
+   "referencias": [
+    "Banca d'Italia, Economia per tutti, «Tu e l'economia: educazione finanziaria per adulti», Glossario, lezione 6 (PDF aperto e letto con pdftotext il 19/12/2026): definizione di interesse semplice (interessi calcolati sempre sul capitale iniziale; capitale × tasso × durata) e tabella «Interesse semplice e interesse composto»."
+   ]
+  },
+  {
+   "id": "reparto_gastos_compartidos__de",
+   "descripcion": "Aufteilung gemeinsamer Kosten zu gleichen Teilen auf 2 bis 8 Personen: der Anteil jeder Person, der Saldo jeder Person (Bezahltes minus Anteil) und die Zahlungen, die zum Ausgleich nötig sind.",
+   "fuente": "Bürgerliches Gesetzbuch (BGB), § 742 «Gleiche Anteile»: «Im Zweifel ist anzunehmen, dass den Teilhabern gleiche Anteile zustehen.»; § 748 «Lasten- und Kostentragung»: «Jeder Teilhaber ist den anderen Teilhabern gegenüber verpflichtet, die Lasten des gemeinschaftlichen Gegenstands sowie die Kosten der Erhaltung, der Verwaltung und einer gemeinschaftlichen Benutzung nach dem Verhältnis seines Anteils zu tragen.»",
+   "url_fuente": "https://www.gesetze-im-internet.de/bgb/__742.html",
+   "tipo_fuente": "oficial",
+   "formula": "Summe = Σ bezahlt_i; Anteil jeder Person = Summe / n; Saldo_i = bezahlt_i − Summe/n; wer einen negativen Saldo hat, zahlt an die mit positivem Saldo (größter Schuldner an größten Gläubiger), bis alles ausgeglichen ist",
+   "verificado_el": "2026-12-19",
+   "modulo": "reparto_gastos_compartidos",
+   "avisos_obligatorios": [
+    "zu gleichen Teilen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "personas": 3,
+      "pagos": [
+       90,
+       30,
+       0
+      ]
+     },
+     "esperado": 40,
+     "esperado_detalle": {
+      "total": 120,
+      "n_transferencias": 2,
+      "importe_transferido": 50,
+      "mayor_saldo": 50
+     },
+     "origen": "A mano: total 90+30+0 = 120; 120/3 = 40 por persona; saldos +50, −10, −40; la persona 3 (−40) paga 40 a la 1 y la 2 (−10) paga 10 a la 1: 2 pagos que suman 50"
+    },
+    {
+     "entrada": {
+      "personas": 4,
+      "pagos": [
+       100,
+       0,
+       0,
+       0
+      ]
+     },
+     "esperado": 25,
+     "esperado_detalle": {
+      "total": 100,
+      "n_transferencias": 3,
+      "importe_transferido": 75,
+      "mayor_saldo": 75
+     },
+     "origen": "A mano: 100/4 = 25; saldos +75, −25, −25, −25; tres pagos de 25 a la persona 1 (suman 75)"
+    },
+    {
+     "entrada": {
+      "personas": 2,
+      "pagos": [
+       50,
+       50
+      ]
+     },
+     "esperado": 50,
+     "esperado_detalle": {
+      "total": 100,
+      "n_transferencias": 0,
+      "importe_transferido": 0,
+      "mayor_saldo": 0
+     },
+     "origen": "Caso límite: ambos han pagado lo mismo, saldos 0 y ningún pago (a mano: 100/2 = 50)"
+    },
+    {
+     "entrada": {
+      "personas": 3,
+      "pagos": [
+       10,
+       20,
+       30
+      ]
+     },
+     "esperado": 20,
+     "esperado_detalle": {
+      "total": 60,
+      "n_transferencias": 1,
+      "importe_transferido": 10,
+      "mayor_saldo": 10
+     },
+     "origen": "A mano: 60/3 = 20; saldos −10, 0, +10; un solo pago de 10 de la persona 1 a la 3"
+    },
+    {
+     "entrada": {
+      "personas": 3,
+      "pagos": [
+       100,
+       0,
+       0
+      ]
+     },
+     "esperado": 33.3333,
+     "esperado_detalle": {
+      "total": 100,
+      "n_transferencias": 2,
+      "importe_transferido": 66.6667,
+      "mayor_saldo": 66.6667
+     },
+     "origen": "Caso límite sin división exacta: 100/3 = 33,3333; saldos +66,6667, −33,3333, −33,3333; dos pagos de 33,3333 a la persona 1 (a mano)"
+    },
+    {
+     "entrada": {
+      "personas": 4,
+      "pagos": [
+       60,
+       40,
+       20,
+       0
+      ]
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "total": 120,
+      "n_transferencias": 2,
+      "importe_transferido": 40,
+      "mayor_saldo": 30
+     },
+     "origen": "A mano: 120/4 = 30; saldos +30, +10, −10, −30; la 4 paga 30 a la 1 y la 3 paga 10 a la 2: 2 pagos que suman 40"
+    },
+    {
+     "entrada": {
+      "personas": 5,
+      "pagos": [
+       12.5,
+       7.5,
+       0,
+       0,
+       0
+      ]
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "total": 20,
+      "n_transferencias": 4,
+      "importe_transferido": 12,
+      "mayor_saldo": 8.5
+     },
+     "origen": "A mano: 20/5 = 4; saldos +8,5, +3,5, −4, −4, −4; las personas 3 y 4 pagan 4 a la 1, la 5 paga 0,5 a la 1 y 3,5 a la 2: 4 pagos que suman 12 (= 8,5 + 3,5)"
+    },
+    {
+     "entrada": {
+      "personas": 2,
+      "pagos": [
+       0,
+       25.5
+      ]
+     },
+     "esperado": 12.75,
+     "esperado_detalle": {
+      "total": 25.5,
+      "n_transferencias": 1,
+      "importe_transferido": 12.75,
+      "mayor_saldo": 12.75
+     },
+     "origen": "Caso límite: solo paga uno; 25,5/2 = 12,75, y la persona 1 paga 12,75 a la 2 (a mano)"
+    }
+   ],
+   "calculadora": "reparto_gastos_compartidos",
+   "idioma": "de",
+   "pais": "DE",
+   "referencias": [
+    "Gesetze im Internet (BMJ), BGB §§ 742 und 748 (páginas abiertas y leídas el 19/12/2026; texto citado literalmente en el campo fuente). La presunción de partes iguales es lo que respalda la fuente (en el régimen de copropiedad, «Bruchteilsgemeinschaft»); emparejar al que más debe con al que más le deben para minimizar pagos es una elección de la calculadora, no un precepto legal."
+   ]
+  },
+  {
+   "id": "reparto_gastos_compartidos__it",
+   "descripcion": "Divisione in parti uguali delle spese condivise tra 2 e 8 persone: la quota di ciascuna, il saldo di ciascuna (quanto pagato meno la sua quota) e i pagamenti necessari per pareggiare i conti.",
+   "fuente": "Codice civile (R.D. 16 marzo 1942, n. 262), art. 1101 «Quote dei partecipanti»: «Le quote dei partecipanti alla comunione si presumono eguali. Il concorso dei partecipanti, tanto nei vantaggi quanto nei pesi della comunione, è in proporzione delle rispettive quote»; art. 1104 «Obblighi dei partecipanti»: «Ciascun partecipante deve contribuire nelle spese necessarie per la conservazione e per il godimento della cosa comune»",
+   "url_fuente": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art1101",
+   "tipo_fuente": "oficial",
+   "formula": "totale = Σ pagato_i; quota di ciascuno = totale / n; saldo_i = pagato_i − totale/n; chi ha il saldo negativo paga a chi ha il saldo positivo (il maggior debitore al maggior creditore) fino a pareggiare",
+   "verificado_el": "2026-12-19",
+   "modulo": "reparto_gastos_compartidos",
+   "avisos_obligatorios": [
+    "in parti uguali"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "personas": 3,
+      "pagos": [
+       90,
+       30,
+       0
+      ]
+     },
+     "esperado": 40,
+     "esperado_detalle": {
+      "total": 120,
+      "n_transferencias": 2,
+      "importe_transferido": 50,
+      "mayor_saldo": 50
+     },
+     "origen": "A mano: total 90+30+0 = 120; 120/3 = 40 por persona; saldos +50, −10, −40; la persona 3 (−40) paga 40 a la 1 y la 2 (−10) paga 10 a la 1: 2 pagos que suman 50"
+    },
+    {
+     "entrada": {
+      "personas": 4,
+      "pagos": [
+       100,
+       0,
+       0,
+       0
+      ]
+     },
+     "esperado": 25,
+     "esperado_detalle": {
+      "total": 100,
+      "n_transferencias": 3,
+      "importe_transferido": 75,
+      "mayor_saldo": 75
+     },
+     "origen": "A mano: 100/4 = 25; saldos +75, −25, −25, −25; tres pagos de 25 a la persona 1 (suman 75)"
+    },
+    {
+     "entrada": {
+      "personas": 2,
+      "pagos": [
+       50,
+       50
+      ]
+     },
+     "esperado": 50,
+     "esperado_detalle": {
+      "total": 100,
+      "n_transferencias": 0,
+      "importe_transferido": 0,
+      "mayor_saldo": 0
+     },
+     "origen": "Caso límite: ambos han pagado lo mismo, saldos 0 y ningún pago (a mano: 100/2 = 50)"
+    },
+    {
+     "entrada": {
+      "personas": 3,
+      "pagos": [
+       10,
+       20,
+       30
+      ]
+     },
+     "esperado": 20,
+     "esperado_detalle": {
+      "total": 60,
+      "n_transferencias": 1,
+      "importe_transferido": 10,
+      "mayor_saldo": 10
+     },
+     "origen": "A mano: 60/3 = 20; saldos −10, 0, +10; un solo pago de 10 de la persona 1 a la 3"
+    },
+    {
+     "entrada": {
+      "personas": 3,
+      "pagos": [
+       100,
+       0,
+       0
+      ]
+     },
+     "esperado": 33.3333,
+     "esperado_detalle": {
+      "total": 100,
+      "n_transferencias": 2,
+      "importe_transferido": 66.6667,
+      "mayor_saldo": 66.6667
+     },
+     "origen": "Caso límite sin división exacta: 100/3 = 33,3333; saldos +66,6667, −33,3333, −33,3333; dos pagos de 33,3333 a la persona 1 (a mano)"
+    },
+    {
+     "entrada": {
+      "personas": 4,
+      "pagos": [
+       60,
+       40,
+       20,
+       0
+      ]
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "total": 120,
+      "n_transferencias": 2,
+      "importe_transferido": 40,
+      "mayor_saldo": 30
+     },
+     "origen": "A mano: 120/4 = 30; saldos +30, +10, −10, −30; la 4 paga 30 a la 1 y la 3 paga 10 a la 2: 2 pagos que suman 40"
+    },
+    {
+     "entrada": {
+      "personas": 5,
+      "pagos": [
+       12.5,
+       7.5,
+       0,
+       0,
+       0
+      ]
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "total": 20,
+      "n_transferencias": 4,
+      "importe_transferido": 12,
+      "mayor_saldo": 8.5
+     },
+     "origen": "A mano: 20/5 = 4; saldos +8,5, +3,5, −4, −4, −4; las personas 3 y 4 pagan 4 a la 1, la 5 paga 0,5 a la 1 y 3,5 a la 2: 4 pagos que suman 12 (= 8,5 + 3,5)"
+    },
+    {
+     "entrada": {
+      "personas": 2,
+      "pagos": [
+       0,
+       25.5
+      ]
+     },
+     "esperado": 12.75,
+     "esperado_detalle": {
+      "total": 25.5,
+      "n_transferencias": 1,
+      "importe_transferido": 12.75,
+      "mayor_saldo": 12.75
+     },
+     "origen": "Caso límite: solo paga uno; 25,5/2 = 12,75, y la persona 1 paga 12,75 a la 2 (a mano)"
+    }
+   ],
+   "calculadora": "reparto_gastos_compartidos",
+   "idioma": "it",
+   "pais": "IT",
+   "referencias": [
+    "Normattiva, Codice civile, artt. 1101 e 1104 (testo vigente aperto e letto il 19/12/2026; testo citato alla lettera nel campo fonte). La presunzione di quote uguali è ciò che sostiene la fonte (comunione); abbinare chi deve di più con chi deve ricevere di più per ridurre i pagamenti è una scelta del calcolatore, non un precetto di legge."
+   ]
+  },
+  {
+   "id": "tiempo_hasta_objetivo_ahorro_con_interes",
+   "descripcion": "Meses que se tarda en llegar a una cantidad objetivo ahorrando una cuota mensual con interés compuesto (capitalización mensual, cuota al final de cada mes).",
+   "fuente": "Plan de Educación Financiera (CNMV y Banco de España), Finanzas para Todos: actividad «Cálculo de ahorro e intereses» (interés compuesto Cf = C0 (1 + r/n)^(n·t))",
+   "url_fuente": "https://www.finanzasparatodos.es/programa-educacion-financiera/actividades/calculo_ahorro_intereses.pdf",
+   "referencias": [
+    "Plan de Educación Financiera (CNMV, Banco de España y Ministerio de Economía). Actividad «Cálculo de ahorro e intereses», Finanzas para Todos: interés compuesto Cf = C0 (1 + r/n)^(n·t), con n las veces al año que se capitalizan los intereses (PDF abierto y leído el 19/12/2026). La suma de las cuotas mensuales y el cálculo del primer mes que llega al objetivo son deducción matemática propia, no cifras de la fuente; sus esperados se han obtenido con simulación mes a mes con Decimal y con logaritmos."
+   ],
+   "tipo_fuente": "oficial",
+   "formula": "capital(m) = C0 · (1 + i)^m + A · ((1 + i)^m − 1) / i, con i = rentabilidad anual / 12 (si i = 0, C0 + A · m); resultado = primer mes m con capital(m) ≥ objetivo (0 si C0 ya lo alcanza; error si no llega en 100 años)",
+   "verificado_el": "2026-12-19",
+   "modulo": "tiempo_hasta_objetivo_ahorro_con_interes",
+   "avisos_obligatorios": [
+    "La rentabilidad no está garantizada"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "objetivo": 12000,
+      "capital_actual": 0,
+      "aportacion_mensual": 200,
+      "rentabilidad": 0
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "anios_completos": 5,
+      "meses_sueltos": 0,
+      "total_aportado": 12000.0,
+      "intereses": 0.0,
+      "capital_final": 12000.0,
+      "ya_alcanzado": false
+     },
+     "origen": "Sin rentabilidad: 12.000 € / 200 € al mes = 60 meses, aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 12000,
+      "capital_actual": 2000,
+      "aportacion_mensual": 200,
+      "rentabilidad": 0
+     },
+     "esperado": 50,
+     "origen": "Sin rentabilidad: (12.000 − 2.000) / 200 € = 50 meses, aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 1200,
+      "capital_actual": 0,
+      "aportacion_mensual": 100,
+      "rentabilidad": 0
+     },
+     "esperado": 12,
+     "origen": "Caso límite: 1.200 € / 100 € = 12 meses exactos (el objetivo se alcanza justo en el mes 12), aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 10000,
+      "capital_actual": 0,
+      "aportacion_mensual": 100,
+      "rentabilidad": 3
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "anios_completos": 7,
+      "meses_sueltos": 6,
+      "total_aportado": 9000.0,
+      "intereses": 1078.85,
+      "capital_final": 10078.85
+     },
+     "origen": "Simulación mes a mes con Decimal de 40 cifras (capital × (1 + 0,03/12) + 100 al final de cada mes): el mes 89 aún no llega y mes 90 = 10.078,85 ≥ 10.000; coincide con n = ceil(ln((obj·i + A)/(C0·i + A)) / ln(1 + i)) calculado con logaritmos"
+    },
+    {
+     "entrada": {
+      "objetivo": 20000,
+      "capital_actual": 1000,
+      "aportacion_mensual": 150,
+      "rentabilidad": 4
+     },
+     "esperado": 104,
+     "origen": "Simulación mes a mes con Decimal (capital × (1 + 0,04/12) + 150): mes 104 = 20.022,38 ≥ 20.000; coincide con el cálculo logarítmico"
+    },
+    {
+     "entrada": {
+      "objetivo": 50000,
+      "capital_actual": 5000,
+      "aportacion_mensual": 300,
+      "rentabilidad": 5
+     },
+     "esperado": 111,
+     "origen": "Simulación mes a mes con Decimal (capital × (1 + 0,05/12) + 300): mes 111 = 50.161,57 ≥ 50.000; coincide con el cálculo logarítmico"
+    },
+    {
+     "entrada": {
+      "objetivo": 2000,
+      "capital_actual": 1000,
+      "aportacion_mensual": 0,
+      "rentabilidad": 6
+     },
+     "esperado": 139,
+     "origen": "Caso límite sin aportación: 1.000 · (1 + 0,06/12)^m ≥ 2.000 ⇒ m = ceil(ln 2 / ln 1,005) = 139 (simulación Decimal: mes 139 = 2.000,24)"
+    },
+    {
+     "entrada": {
+      "objetivo": 1000,
+      "capital_actual": 2000,
+      "aportacion_mensual": 50,
+      "rentabilidad": 3
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "ya_alcanzado": true,
+      "total_aportado": 2000.0
+     },
+     "origen": "Caso límite: 2.000 € ya superan el objetivo de 1.000 €, 0 meses"
+    },
+    {
+     "entrada": {
+      "objetivo": 5000,
+      "capital_actual": 0,
+      "aportacion_mensual": 50,
+      "rentabilidad": -2
+     },
+     "esperado": 110,
+     "origen": "Rentabilidad negativa: simulación mes a mes con Decimal (capital × (1 − 0,02/12) + 50): mes 110 = 5.029,10 ≥ 5.000; coincide con el cálculo logarítmico"
+    }
+   ]
+  },
+  {
+   "id": "valor_futuro_aportaciones__de",
+   "descripcion": "Endkapital eines Anfangskapitals mit regelmäßigen Einzahlungen (jährlich, halbjährlich, vierteljährlich oder monatlich, am Anfang oder am Ende des Zeitraums) und Zinseszins im selben Rhythmus.",
+   "fuente": "Deutsche Bundesbank, «Geld verstehen» (Schülerbuch, Auflage 2023), Abschnitt 4.2 «Zins und Zinseszins», M6: «KV = KA × (1 + p/100)^n», mit KV dem Endkapital, KA dem Anfangskapital, p dem Zinssatz und n der Zahl der Jahre; Beispiel 1.000 € zu 3 % über 5 Jahre: 1.159,27 €",
+   "url_fuente": "https://www.bundesbank.de/resource/blob/614440/e4ae5aed094f60ac21b0bed7efc668d2/mL/geld-verstehen-data.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Mit i = p/(100·m) und N = m·Jahre: Endkapital = K·(1+i)^N + R·((1+i)^N − 1)/i (Einzahlung am Ende jedes Zeitraums; am Anfang wird der Einzahlungsteil mit (1+i) multipliziert); bei i = 0: K + R·N",
+   "verificado_el": "2026-12-19",
+   "modulo": "valor_futuro_aportaciones",
+   "avisos_obligatorios": [
+    "Die Rendite ist nicht garantiert"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 100,
+      "rentabilidad": 0,
+      "anios": 10,
+      "frecuencia": 12,
+      "momento": "final"
+     },
+     "esperado": 12000.0,
+     "esperado_detalle": {
+      "capital_final": 12000.0,
+      "total_aportado": 12000.0,
+      "intereses": 0.0
+     },
+     "origen": "Sin interés: 100 € · 12 · 10 = 12.000 € (suma simple)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 1200,
+      "rentabilidad": 5,
+      "anios": 10,
+      "frecuencia": 1,
+      "momento": "final"
+     },
+     "esperado": 15093.471,
+     "esperado_detalle": {
+      "capital_final": 15093.471,
+      "total_aportado": 12000.0,
+      "intereses": 3093.471
+     },
+     "origen": "Simulación año a año con Decimal: s = s·1,05 + 1200 durante 10 años (anualidad de 1200 € al 5 %)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 1000,
+      "aportacion": 100,
+      "rentabilidad": 6,
+      "anios": 5,
+      "frecuencia": 12,
+      "momento": "final"
+     },
+     "esperado": 8325.8532,
+     "esperado_detalle": {
+      "capital_final": 8325.8532,
+      "total_aportado": 7000.0,
+      "intereses": 1325.8532
+     },
+     "origen": "Simulación mes a mes con Decimal (i = 0,5 %, 60 meses), aportación al final del mes"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 1000,
+      "aportacion": 100,
+      "rentabilidad": 6,
+      "anios": 5,
+      "frecuencia": 12,
+      "momento": "inicio"
+     },
+     "esperado": 8360.7382,
+     "esperado_detalle": {
+      "capital_final": 8360.7382,
+      "total_aportado": 7000.0,
+      "intereses": 1360.7382
+     },
+     "origen": "Misma simulación con la aportación al inicio de cada mes: s = (s + 100)·1,005"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 5000,
+      "aportacion": 500,
+      "rentabilidad": 3.5,
+      "anios": 20,
+      "frecuencia": 4,
+      "momento": "final"
+     },
+     "esperado": 67617.0478,
+     "esperado_detalle": {
+      "capital_final": 67617.0478,
+      "total_aportado": 45000.0,
+      "intereses": 22617.0478
+     },
+     "origen": "Simulación trimestre a trimestre con Decimal (i = 0,875 %, 80 trimestres)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 2000,
+      "rentabilidad": 4,
+      "anios": 8,
+      "frecuencia": 2,
+      "momento": "inicio"
+     },
+     "esperado": 38024.1419,
+     "esperado_detalle": {
+      "capital_final": 38024.1419,
+      "total_aportado": 32000.0,
+      "intereses": 6024.1419
+     },
+     "origen": "Simulación semestre a semestre con Decimal (i = 2 %, 16 semestres), aportación al inicio"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 10000,
+      "aportacion": 0,
+      "rentabilidad": 3,
+      "anios": 1,
+      "frecuencia": 12,
+      "momento": "final"
+     },
+     "esperado": 10304.1596,
+     "esperado_detalle": {
+      "capital_final": 10304.1596,
+      "total_aportado": 10000.0,
+      "intereses": 304.1596
+     },
+     "origen": "Solo capital: 10.000 · (1+0,03/12)^12 = 10.304,1596 (fórmula del interés compuesto con 12 periodos); simulación mes a mes con Decimal"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 2000,
+      "aportacion": 150,
+      "rentabilidad": -2,
+      "anios": 3,
+      "frecuencia": 12,
+      "momento": "final"
+     },
+     "esperado": 7128.8693,
+     "esperado_detalle": {
+      "capital_final": 7128.8693,
+      "total_aportado": 7400.0,
+      "intereses": -271.1307
+     },
+     "origen": "Rentabilidad negativa: simulación mes a mes con Decimal (i = −0,1667 %)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 1000,
+      "aportacion": 0,
+      "rentabilidad": 3,
+      "anios": 5,
+      "frecuencia": 1,
+      "momento": "final"
+     },
+     "esperado": 1159.2741,
+     "esperado_detalle": {
+      "capital_final": 1159.2741,
+      "total_aportado": 1000.0,
+      "intereses": 159.2741
+     },
+     "origen": "Ejemplo de la Bundesbank (Geld verstehen, M6): 1.000 € al 3 % durante 5 años, KV = 1.000 · 1,03^5 = 1.159,27 €; valor exacto 1.159,274074 con simulación año a año con Decimal"
+    }
+   ],
+   "calculadora": "valor_futuro_aportaciones",
+   "idioma": "de",
+   "pais": "DE",
+   "referencias": [
+    "Deutsche Bundesbank, Geld verstehen (Schülerbuch 2023), S. 48, M6 (PDF abierto y leído con pdftotext el 19/12/2026): KV = KA × (1 + p/100)^n con ejemplo 1.000 € al 3 % durante 5 años = 1.159,27 € (interés anual). La suma de aportaciones periódicas y los periodos semestrales, trimestrales y mensuales (tipo por periodo = tipo anual / periodos) son deducción matemática propia, no una cifra de la fuente; sus esperados se han obtenido con simulación periodo a periodo."
+   ]
+  },
+  {
+   "id": "valor_futuro_aportaciones__en-us",
+   "descripcion": "Ending balance of a starting amount with periodic contributions (yearly, every six months, quarterly or monthly, at the start or the end of the period) and compound interest at the same frequency.",
+   "fuente": "Federal Deposit Insurance Corporation (FDIC), Money Smart for Young People Grades 9-12, Lesson 14 «Increasing the Value of Your Money», Educator Guide: «FV = P (1 + r/n)^(nt), where FV is future value, P is the principal (the initial deposit or loan amount), r is the annual interest rate, n is the number of times interest is compounded, and t is the number of years money is invested or borrowed»",
+   "url_fuente": "https://catalog.fdic.gov/catalog/sfc/servlet.shepherd/document/download/069SJ00000n9ThuYAE",
+   "tipo_fuente": "oficial",
+   "formula": "With i = r/(100·m) and N = m·years: ending balance = P·(1+i)^N + A·((1+i)^N − 1)/i (contribution at the end of each period; at the start, the contribution part is multiplied by (1+i)); if i = 0, P + A·N",
+   "verificado_el": "2026-12-19",
+   "modulo": "valor_futuro_aportaciones",
+   "avisos_obligatorios": [
+    "Returns are not guaranteed"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 100,
+      "rentabilidad": 0,
+      "anios": 10,
+      "frecuencia": 12,
+      "momento": "final"
+     },
+     "esperado": 12000.0,
+     "esperado_detalle": {
+      "capital_final": 12000.0,
+      "total_aportado": 12000.0,
+      "intereses": 0.0
+     },
+     "origen": "Sin interés: 100 € · 12 · 10 = 12.000 € (suma simple)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 1200,
+      "rentabilidad": 5,
+      "anios": 10,
+      "frecuencia": 1,
+      "momento": "final"
+     },
+     "esperado": 15093.471,
+     "esperado_detalle": {
+      "capital_final": 15093.471,
+      "total_aportado": 12000.0,
+      "intereses": 3093.471
+     },
+     "origen": "Simulación año a año con Decimal: s = s·1,05 + 1200 durante 10 años (anualidad de 1200 € al 5 %)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 1000,
+      "aportacion": 100,
+      "rentabilidad": 6,
+      "anios": 5,
+      "frecuencia": 12,
+      "momento": "final"
+     },
+     "esperado": 8325.8532,
+     "esperado_detalle": {
+      "capital_final": 8325.8532,
+      "total_aportado": 7000.0,
+      "intereses": 1325.8532
+     },
+     "origen": "Simulación mes a mes con Decimal (i = 0,5 %, 60 meses), aportación al final del mes"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 1000,
+      "aportacion": 100,
+      "rentabilidad": 6,
+      "anios": 5,
+      "frecuencia": 12,
+      "momento": "inicio"
+     },
+     "esperado": 8360.7382,
+     "esperado_detalle": {
+      "capital_final": 8360.7382,
+      "total_aportado": 7000.0,
+      "intereses": 1360.7382
+     },
+     "origen": "Misma simulación con la aportación al inicio de cada mes: s = (s + 100)·1,005"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 5000,
+      "aportacion": 500,
+      "rentabilidad": 3.5,
+      "anios": 20,
+      "frecuencia": 4,
+      "momento": "final"
+     },
+     "esperado": 67617.0478,
+     "esperado_detalle": {
+      "capital_final": 67617.0478,
+      "total_aportado": 45000.0,
+      "intereses": 22617.0478
+     },
+     "origen": "Simulación trimestre a trimestre con Decimal (i = 0,875 %, 80 trimestres)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 2000,
+      "rentabilidad": 4,
+      "anios": 8,
+      "frecuencia": 2,
+      "momento": "inicio"
+     },
+     "esperado": 38024.1419,
+     "esperado_detalle": {
+      "capital_final": 38024.1419,
+      "total_aportado": 32000.0,
+      "intereses": 6024.1419
+     },
+     "origen": "Simulación semestre a semestre con Decimal (i = 2 %, 16 semestres), aportación al inicio"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 10000,
+      "aportacion": 0,
+      "rentabilidad": 3,
+      "anios": 1,
+      "frecuencia": 12,
+      "momento": "final"
+     },
+     "esperado": 10304.1596,
+     "esperado_detalle": {
+      "capital_final": 10304.1596,
+      "total_aportado": 10000.0,
+      "intereses": 304.1596
+     },
+     "origen": "Solo capital: 10.000 · (1+0,03/12)^12 = 10.304,1596 (fórmula del interés compuesto con 12 periodos); simulación mes a mes con Decimal"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 2000,
+      "aportacion": 150,
+      "rentabilidad": -2,
+      "anios": 3,
+      "frecuencia": 12,
+      "momento": "final"
+     },
+     "esperado": 7128.8693,
+     "esperado_detalle": {
+      "capital_final": 7128.8693,
+      "total_aportado": 7400.0,
+      "intereses": -271.1307
+     },
+     "origen": "Rentabilidad negativa: simulación mes a mes con Decimal (i = −0,1667 %)"
+    }
+   ],
+   "calculadora": "valor_futuro_aportaciones",
+   "idioma": "en-us",
+   "pais": "US",
+   "referencias": [
+    "FDIC, Money Smart for Young People Grades 9-12, Lesson 14 (PDF abierto y leído con pdftotext el 19/12/2026): fórmula del interés compuesto FV = P (1 + r/n)^(nt) con n las veces que se capitalizan los intereses y t los años. La suma de aportaciones periódicas (serie geométrica de esa misma fórmula) es deducción matemática propia, no una cifra de la fuente; sus esperados se han obtenido con simulación periodo a periodo. No se pudo abrir la calculadora de Investor.gov (SEC): el servidor rechaza el acceso automático, por eso no se cita."
+   ]
+  },
+  {
+   "id": "valor_futuro_aportaciones__fr",
+   "descripcion": "Capital final d'un capital de départ avec versements périodiques (annuels, semestriels, trimestriels ou mensuels, en début ou en fin de période) et intérêts composés à la même fréquence.",
+   "fuente": "Ministère de l'Éducation nationale, Programme de mathématiques de la classe terminale professionnelle (annexe 2), module «Calculs commerciaux et financiers»: «Calculer le montant du capital obtenu après n périodes d'un placement à intérêts composés. Formule cn = c0 (1 + t)^n»; Banque de France, Mes questions d'argent (EDUCFI): les intérêts composés s'ajoutent au capital et produisent eux-mêmes des intérêts",
+   "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/Programme%20de%20math%C3%A9matiques%20de%20la%20classe%20de%20terminale%20professionnelle-255150.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Avec i = t/(100·m) et N = m·années : capital final = C·(1+i)^N + V·((1+i)^N − 1)/i (versement en fin de période ; en début de période, la part des versements est multipliée par (1+i)); si i = 0, C + V·N",
+   "verificado_el": "2026-12-19",
+   "modulo": "valor_futuro_aportaciones",
+   "avisos_obligatorios": [
+    "Le rendement n'est pas garanti"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 100,
+      "rentabilidad": 0,
+      "anios": 10,
+      "frecuencia": 12,
+      "momento": "final"
+     },
+     "esperado": 12000.0,
+     "esperado_detalle": {
+      "capital_final": 12000.0,
+      "total_aportado": 12000.0,
+      "intereses": 0.0
+     },
+     "origen": "Sin interés: 100 € · 12 · 10 = 12.000 € (suma simple)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 1200,
+      "rentabilidad": 5,
+      "anios": 10,
+      "frecuencia": 1,
+      "momento": "final"
+     },
+     "esperado": 15093.471,
+     "esperado_detalle": {
+      "capital_final": 15093.471,
+      "total_aportado": 12000.0,
+      "intereses": 3093.471
+     },
+     "origen": "Simulación año a año con Decimal: s = s·1,05 + 1200 durante 10 años (anualidad de 1200 € al 5 %)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 1000,
+      "aportacion": 100,
+      "rentabilidad": 6,
+      "anios": 5,
+      "frecuencia": 12,
+      "momento": "final"
+     },
+     "esperado": 8325.8532,
+     "esperado_detalle": {
+      "capital_final": 8325.8532,
+      "total_aportado": 7000.0,
+      "intereses": 1325.8532
+     },
+     "origen": "Simulación mes a mes con Decimal (i = 0,5 %, 60 meses), aportación al final del mes"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 1000,
+      "aportacion": 100,
+      "rentabilidad": 6,
+      "anios": 5,
+      "frecuencia": 12,
+      "momento": "inicio"
+     },
+     "esperado": 8360.7382,
+     "esperado_detalle": {
+      "capital_final": 8360.7382,
+      "total_aportado": 7000.0,
+      "intereses": 1360.7382
+     },
+     "origen": "Misma simulación con la aportación al inicio de cada mes: s = (s + 100)·1,005"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 5000,
+      "aportacion": 500,
+      "rentabilidad": 3.5,
+      "anios": 20,
+      "frecuencia": 4,
+      "momento": "final"
+     },
+     "esperado": 67617.0478,
+     "esperado_detalle": {
+      "capital_final": 67617.0478,
+      "total_aportado": 45000.0,
+      "intereses": 22617.0478
+     },
+     "origen": "Simulación trimestre a trimestre con Decimal (i = 0,875 %, 80 trimestres)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 2000,
+      "rentabilidad": 4,
+      "anios": 8,
+      "frecuencia": 2,
+      "momento": "inicio"
+     },
+     "esperado": 38024.1419,
+     "esperado_detalle": {
+      "capital_final": 38024.1419,
+      "total_aportado": 32000.0,
+      "intereses": 6024.1419
+     },
+     "origen": "Simulación semestre a semestre con Decimal (i = 2 %, 16 semestres), aportación al inicio"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 10000,
+      "aportacion": 0,
+      "rentabilidad": 3,
+      "anios": 1,
+      "frecuencia": 12,
+      "momento": "final"
+     },
+     "esperado": 10304.1596,
+     "esperado_detalle": {
+      "capital_final": 10304.1596,
+      "total_aportado": 10000.0,
+      "intereses": 304.1596
+     },
+     "origen": "Solo capital: 10.000 · (1+0,03/12)^12 = 10.304,1596 (fórmula del interés compuesto con 12 periodos); simulación mes a mes con Decimal"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 2000,
+      "aportacion": 150,
+      "rentabilidad": -2,
+      "anios": 3,
+      "frecuencia": 12,
+      "momento": "final"
+     },
+     "esperado": 7128.8693,
+     "esperado_detalle": {
+      "capital_final": 7128.8693,
+      "total_aportado": 7400.0,
+      "intereses": -271.1307
+     },
+     "origen": "Rentabilidad negativa: simulación mes a mes con Decimal (i = −0,1667 %)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 1000,
+      "aportacion": 0,
+      "rentabilidad": 5,
+      "anios": 2,
+      "frecuencia": 1,
+      "momento": "final"
+     },
+     "esperado": 1102.5,
+     "esperado_detalle": {
+      "capital_final": 1102.5,
+      "total_aportado": 1000.0,
+      "intereses": 102.5
+     },
+     "origen": "Ejemplo de Mes questions d'argent (Banque de France): 1 000 € al 5 % con intereses compuestos: 1 050 € tras un año y 1 102,50 € tras el segundo (1.050 · 1,05); aritmética a mano"
+    }
+   ],
+   "calculadora": "valor_futuro_aportaciones",
+   "idioma": "fr",
+   "pais": "FR",
+   "referencias": [
+    "Ministère de l'Éducation nationale, Programme de mathématiques de la classe terminale professionnelle (PDF ouvert et lu avec pdftotext le 19/12/2026), module «Calculs commerciaux et financiers»: capacité «Calculer le montant du capital obtenu après n périodes d'un placement à intérêts composés», connaissance «Formule cn = c0 (1 + t)^n».",
+    "Banque de France, Mes questions d'argent (EDUCFI), «Intérêts simples vs intérêts composés : quelle différence ?» (page ouverte et lue le 19/12/2026): avec des intérêts composés, 1 000 € à 5 % valent 1 050 € après un an et 1 102,50 € après deux ans. La somme de versements périodiques (suite géométrique de cette même formule) et les périodes infra-annuelles (taux par période = taux annuel / périodes) sont une déduction mathématique propre, pas un chiffre de la source; les valeurs attendues viennent d'une simulation période par période."
+   ]
+  },
+  {
+   "id": "valor_futuro_aportaciones__it",
+   "descripcion": "Montante di un capitale iniziale con versamenti periodici (annuali, semestrali, trimestrali o mensili, a inizio o a fine periodo) e interesse composto con la stessa periodicità.",
+   "fuente": "Banca d'Italia, Quaderni didattici «Tutti per uno, economia per tutti» (guida per gli insegnanti, scuola secondaria di secondo grado), capitolo 4.4 «Matematica finanziaria di base»: «La formula base della capitalizzazione composta è quella già presentata: Ct+n = Ct · (1 + i)^n», con la capitalizzazione infra annuale (semestre, trimestre, mese) trattata con k periodi per anno",
+   "url_fuente": "https://www.bancaditalia.it/pubblicazioni/quaderni-didattici/tuttixuno/72447E_GUIDA_INSEGNANTI_SUPERIORI.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Con i = r/(100·m) e N = m·anni: montante = C·(1+i)^N + V·((1+i)^N − 1)/i (versamento a fine periodo; a inizio periodo la parte dei versamenti si moltiplica per (1+i)); se i = 0, C + V·N",
+   "verificado_el": "2026-12-19",
+   "modulo": "valor_futuro_aportaciones",
+   "avisos_obligatorios": [
+    "Il rendimento non è garantito"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 100,
+      "rentabilidad": 0,
+      "anios": 10,
+      "frecuencia": 12,
+      "momento": "final"
+     },
+     "esperado": 12000.0,
+     "esperado_detalle": {
+      "capital_final": 12000.0,
+      "total_aportado": 12000.0,
+      "intereses": 0.0
+     },
+     "origen": "Sin interés: 100 € · 12 · 10 = 12.000 € (suma simple)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 1200,
+      "rentabilidad": 5,
+      "anios": 10,
+      "frecuencia": 1,
+      "momento": "final"
+     },
+     "esperado": 15093.471,
+     "esperado_detalle": {
+      "capital_final": 15093.471,
+      "total_aportado": 12000.0,
+      "intereses": 3093.471
+     },
+     "origen": "Simulación año a año con Decimal: s = s·1,05 + 1200 durante 10 años (anualidad de 1200 € al 5 %)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 1000,
+      "aportacion": 100,
+      "rentabilidad": 6,
+      "anios": 5,
+      "frecuencia": 12,
+      "momento": "final"
+     },
+     "esperado": 8325.8532,
+     "esperado_detalle": {
+      "capital_final": 8325.8532,
+      "total_aportado": 7000.0,
+      "intereses": 1325.8532
+     },
+     "origen": "Simulación mes a mes con Decimal (i = 0,5 %, 60 meses), aportación al final del mes"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 1000,
+      "aportacion": 100,
+      "rentabilidad": 6,
+      "anios": 5,
+      "frecuencia": 12,
+      "momento": "inicio"
+     },
+     "esperado": 8360.7382,
+     "esperado_detalle": {
+      "capital_final": 8360.7382,
+      "total_aportado": 7000.0,
+      "intereses": 1360.7382
+     },
+     "origen": "Misma simulación con la aportación al inicio de cada mes: s = (s + 100)·1,005"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 5000,
+      "aportacion": 500,
+      "rentabilidad": 3.5,
+      "anios": 20,
+      "frecuencia": 4,
+      "momento": "final"
+     },
+     "esperado": 67617.0478,
+     "esperado_detalle": {
+      "capital_final": 67617.0478,
+      "total_aportado": 45000.0,
+      "intereses": 22617.0478
+     },
+     "origen": "Simulación trimestre a trimestre con Decimal (i = 0,875 %, 80 trimestres)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 2000,
+      "rentabilidad": 4,
+      "anios": 8,
+      "frecuencia": 2,
+      "momento": "inicio"
+     },
+     "esperado": 38024.1419,
+     "esperado_detalle": {
+      "capital_final": 38024.1419,
+      "total_aportado": 32000.0,
+      "intereses": 6024.1419
+     },
+     "origen": "Simulación semestre a semestre con Decimal (i = 2 %, 16 semestres), aportación al inicio"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 10000,
+      "aportacion": 0,
+      "rentabilidad": 3,
+      "anios": 1,
+      "frecuencia": 12,
+      "momento": "final"
+     },
+     "esperado": 10304.1596,
+     "esperado_detalle": {
+      "capital_final": 10304.1596,
+      "total_aportado": 10000.0,
+      "intereses": 304.1596
+     },
+     "origen": "Solo capital: 10.000 · (1+0,03/12)^12 = 10.304,1596 (fórmula del interés compuesto con 12 periodos); simulación mes a mes con Decimal"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 2000,
+      "aportacion": 150,
+      "rentabilidad": -2,
+      "anios": 3,
+      "frecuencia": 12,
+      "momento": "final"
+     },
+     "esperado": 7128.8693,
+     "esperado_detalle": {
+      "capital_final": 7128.8693,
+      "total_aportado": 7400.0,
+      "intereses": -271.1307
+     },
+     "origen": "Rentabilidad negativa: simulación mes a mes con Decimal (i = −0,1667 %)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 100,
+      "aportacion": 0,
+      "rentabilidad": 6,
+      "anios": 1,
+      "frecuencia": 2,
+      "momento": "final"
+     },
+     "esperado": 106.09,
+     "esperado_detalle": {
+      "capital_final": 106.09,
+      "total_aportado": 100.0,
+      "intereses": 6.09
+     },
+     "origen": "Ejemplo de la Banca d'Italia (tasso del 3 % semestral sobre 100 €): primer semestre 3 €, segundo semestre 3,09 € sobre 103 €, total 106,09 €; aritmética a mano (6 % anual nominal / 2 = 3 % por semestre)"
+    }
+   ],
+   "calculadora": "valor_futuro_aportaciones",
+   "idioma": "it",
+   "pais": "IT",
+   "referencias": [
+    "Banca d'Italia, Tutti per uno, economia per tutti, guida per gli insegnanti (superiori), cap. 4.4 (PDF aperto e letto con pdftotext il 19/12/2026): Ct+n = Ct · (1 + i)^n, e capitalizzazione infra annuale con k periodi nell'anno (esempio: 100 € al 3 % semestrale, interesse del secondo semestre 3,09 €). La somma di versamenti periodici (serie geometrica della stessa formula) è una deduzione matematica propria, non una cifra della fonte; i valori attesi vengono da una simulazione periodo per periodo."
    ]
   }
  ]
