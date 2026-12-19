@@ -1,6 +1,6 @@
 ---
 tema: renta-03902
-titulo: Pilar de la Horadada: más cerca de la provincia por hogar que por persona
+titulo: Pilar de la Horadada: más cerca de la provincia por hogar
 descripcion: Pilar de la Horadada tiene 12.482 € por persona (puesto 94) y 32.827 € por hogar (puesto 55 de 137), según el Atlas de renta del INE de 2024.
 entradilla: Las dos rentas quedan por debajo de la media provincial, pero la de hogar se queda a solo un 1,6 % de ella.
 periodo_datos: 2024

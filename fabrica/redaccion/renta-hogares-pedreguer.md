@@ -18,7 +18,7 @@ Son 13.766 € por persona, un 5,7 % más que la provincia (13.025 €), un 4,0 
 
 ### La mediana, el dato más llamativo
 
-Por unidad de consumo, la media es de 20.245 € y la mediana de 17.150 €. La mediana queda un 15,3 % por debajo, la mayor distancia de este tipo entre los datos de la ficha, lo que indica una media elevada por los valores más altos. La renta bruta media es de 16.873 € por persona y de 41.964 € por hogar.
+Por unidad de consumo, la media es de 20.245 € y la mediana de 17.150 €. La mediana queda un 15,3 % por debajo, lo que indica una media elevada por los valores más altos. La renta bruta media es de 16.873 € por persona y de 41.964 € por hogar.
 
 ### Para encuadrar
 
