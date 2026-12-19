@@ -8,18 +8,16 @@ redactado_por: IA (Claude Sonnet 5.5)
 fecha: 2026-12-19
 ---
 
-The Census Bureau's 2020-2024 American Community Survey estimates the median gross rent in Sauk County at $1,018 a month. Its margin of error is $31 at 90% confidence, which means the true value probably lies between $987 and $1,049.
+Sauk County asks renters for a little less than the typical Wisconsin household pays. The figure is $1,018 a month, taken from the 2020-2024 American Community Survey, and the bureau attaches a margin of error of $31 at 90% confidence. Put differently, the true median probably lies between $987 and $1,049.
 
-### Wisconsin context
+### Against the rest of Wisconsin
 
-Wisconsin's median is $1,087, so Sauk County is $69 below, a gap of 6.3%. In the county ranking it holds 19th place of 72. Brown County is the next one up at $1,031, and Marathon County is the next one down at $999. The top of the state is Dane County at $1,398 and the bottom is Forest County at $594, which shows how much room there is on either side of Sauk County.
+The state median is $1,087, which leaves Sauk County $69 short, or 6.3%. Among the 72 counties that have an estimate it stands 19th. Brown County, one step up, reads $1,031, and Marathon County, one step down, reads $999. The state's extremes are Dane County at $1,398 and Forest County at $594. Wisconsin as a whole ranks 33rd among the states and D.C.
 
-Wisconsin itself ranks 33rd among the states and D.C.
+### Against the country
 
-### Nationally
+Set beside the U.S. median of $1,413, the county is $395 under, a shortfall of 28.0%, and it holds 932nd place of 3,137.
 
-Compared with the U.S. median of $1,413, the county is $395 lower, or 28.0%. It ranks 932nd among 3,137 counties.
+### Before you rely on it
 
-### Method reminder
-
-Gross rent combines contract rent with basic utilities. The estimate is built from survey answers gathered over five years, so it describes a typical renter over that period and not today's listing prices.
+Think of it as a yardstick built from survey answers, not a quote. Utilities are folded in, five years of replies are blended together, and nothing in it speaks to a particular street or building.
