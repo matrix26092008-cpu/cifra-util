@@ -1,0 +1,138 @@
+{
+ "formula": {
+  "id": "interes_simple__en-gb",
+  "descripcion": "Simple interest on a principal: the interest is always figured on the starting principal and is not added to it. Gives the interest for each year, the total interest and the ending balance, for whole years.",
+  "fuente": "Department for Education (UK Government), «National curriculum in England: mathematics programmes of study», key stage 3 and key stage 4: key stage 3, ratio, proportion and rates of change: «solve problems involving percentage change, including: percentage increase, decrease and original value problems and simple interest in financial mathematics»",
+  "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+  "tipo_fuente": "oficial",
+  "formula": "interest per year = P · r / 100; total interest = P · r / 100 · n; ending balance = P + total interest; with P the principal, r the nominal annual rate in % and n the whole years (I = P × R × T)",
+  "verificado_el": "2026-12-19",
+  "modulo": "interes_simple",
+  "avisos_obligatorios": [
+   "simple interest"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "capital": 1000,
+     "tipo": 3,
+     "anios": 2
+    },
+    "esperado": 60,
+    "esperado_detalle": {
+     "interes_anual": 30,
+     "capital_final": 1060
+    },
+    "origen": "A mano: 1.000 · 0,03 = £30 cada año; 30 · 2 = 60 y 1.000 + 60 = 1.060"
+   },
+   {
+    "entrada": {
+     "capital": 1000,
+     "tipo": 5,
+     "anios": 5
+    },
+    "esperado": 250,
+    "esperado_detalle": {
+     "interes_anual": 50,
+     "capital_final": 1250
+    },
+    "origen": "A mano: 1.000 · 0,05 = £50 cada año; 50 · 5 = 250 y 1.000 + 250 = 1.250"
+   },
+   {
+    "entrada": {
+     "capital": 2500,
+     "tipo": 2,
+     "anios": 5
+    },
+    "esperado": 250,
+    "esperado_detalle": {
+     "interes_anual": 50,
+     "capital_final": 2750
+    },
+    "origen": "A mano: 2.500 · 0,02 = £50 cada año; 50 · 5 = 250 y 2.500 + 250 = 2.750"
+   },
+   {
+    "entrada": {
+     "capital": 5000,
+     "tipo": 0,
+     "anios": 10
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "interes_anual": 0,
+     "capital_final": 5000
+    },
+    "origen": "Caso límite a mano: con tipo 0 no hay intereses y el capital no cambia"
+   },
+   {
+    "entrada": {
+     "capital": 20000,
+     "tipo": 1.75,
+     "anios": 3
+    },
+    "esperado": 1050,
+    "esperado_detalle": {
+     "interes_anual": 350,
+     "capital_final": 21050
+    },
+    "origen": "A mano: 20.000 · 0,0175 = £350 cada año (20.000 · 0,01 = 200 y 20.000 · 0,0075 = 150); 350 · 3 = 1.050"
+   },
+   {
+    "entrada": {
+     "capital": 12345.67,
+     "tipo": 3.25,
+     "anios": 7
+    },
+    "esperado": 2808.639925,
+    "esperado_detalle": {
+     "interes_anual": 401.234275,
+     "capital_final": 15154.309925
+    },
+    "origen": "A mano: 12.345,67 · 0,03 = 370,3701 y 12.345,67 · 0,0025 = 30,864175, suma £401,234275 al año; · 7 = 2.808,639925"
+   },
+   {
+    "entrada": {
+     "capital": 1,
+     "tipo": 100,
+     "anios": 50
+    },
+    "esperado": 50,
+    "esperado_detalle": {
+     "interes_anual": 1,
+     "capital_final": 51
+    },
+    "origen": "Caso límite a mano: £1 al 100 % produce £1 cada año; 50 años = £50"
+   }
+  ],
+  "calculadora": "interes_simple",
+  "idioma": "en-gb",
+  "pais": "GB",
+  "referencias": [
+   "Department for Education, National curriculum in England: mathematics programmes of study (page opened on 19/12/2026): key stage 3, ratio, proportion and rates of change, «solve problems involving percentage change, including: percentage increase, decrease and original value problems and simple interest in financial mathematics». The curriculum names simple interest without writing the formula; I = P × r × n is its standard definition and the calculator applies it to whole years without fees or tax."
+  ]
+ },
+ "tema": {
+  "id": "calc-interes-simple-gb",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "interes_simple__en-gb",
+  "slug": "simple-interest-calculator-uk",
+  "titulo_provisional": "Simple interest calculator: interest per year and total",
+  "palabras_clave": [
+   "simple interest calculator",
+   "simple interest formula",
+   "how to calculate simple interest",
+   "simple interest calculator uk",
+   "interest calculator",
+   "savings interest calculator",
+   "simple interest per year",
+   "calculate interest on savings"
+  ],
+  "idioma": "en-gb",
+  "pais": "GB",
+  "grupo": "interes_simple"
+ },
+ "dominios_nuevos": [
+  "www.gov.uk"
+ ]
+}
