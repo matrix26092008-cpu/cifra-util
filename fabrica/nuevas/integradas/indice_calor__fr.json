@@ -1,0 +1,143 @@
+{
+ "formula": {
+  "id": "indice_calor__fr",
+  "descripcion": "Indice de chaleur (température ressentie par temps chaud) à partir de la température de l'air et de l'humidité relative, avec la régression de Rothfusz et les corrections du NWS/NOAA.",
+  "fuente": "NOAA / service météorologique américain (NWS), Weather Prediction Center, «The Heat Index Equation» : régression de Rothfusz (NWS Technical Attachment SR 90-23, 1990) avec les corrections pour l'humidité faible et forte et la formule simple de Steadman",
+  "url_fuente": "https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml",
+  "tipo_fuente": "oficial",
+  "formula": "HI = −42,379 + 2,04901523·T + 10,14333127·HR − 0,22475541·T·HR − 0,00683783·T² − 0,05481717·HR² + 0,00122874·T²·HR + 0,00085282·T·HR² − 0,00000199·T²·HR², avec T en °F et HR en %. Corrections du NWS : on retranche ((13 − HR)/4)·√((17 − |T − 95|)/17) si HR < 13 % et T est entre 80 et 112 °F ; on ajoute ((HR − 85)/10)·((87 − T)/5) si HR > 85 % et T est entre 80 et 87 °F. Si la moyenne de T et de la formule simple 0,5·(T + 61 + 1,2·(T − 68) + 0,094·HR) est inférieure à 80 °F, on utilise la formule simple. °F = 1,8·°C + 32. Exemple : 96 °F et 65 % donnent 121 °F.",
+  "verificado_el": "2026-12-21",
+  "modulo": "indice_calor",
+  "avisos_obligatorios": [
+   "Ceci est une estimation indicative"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "temperatura": 35,
+     "humedad": 50
+    },
+    "esperado": 40.68,
+    "esperado_detalle": {
+     "sensacion_f": 105.22,
+     "aplica_tabla": true
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos sobre la regresión del NWS (95 °F); la tabla de AEMET da 41 °C en 35 °C y 50 % de humedad"
+   },
+   {
+    "entrada": {
+     "temperatura": 27,
+     "humedad": 40
+    },
+    "esperado": 26.86,
+    "esperado_detalle": {
+     "sensacion_f": 80.35,
+     "aplica_tabla": true
+    },
+    "origen": "Esquina de la tabla de AEMET (27 °C, 40 %): 80,6 °F; recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": 30,
+     "humedad": 70
+    },
+    "esperado": 35.04,
+    "esperado_detalle": {
+     "sensacion_f": 95.07,
+     "aplica_tabla": true
+    },
+    "origen": "Regresión de Rothfusz del NWS (86 °F, sin ajustes) recalculada con Decimal de 50 dígitos; la tabla de AEMET da 35 °C"
+   },
+   {
+    "entrada": {
+     "temperatura": 38,
+     "humedad": 10
+    },
+    "esperado": 34.73,
+    "esperado_detalle": {
+     "sensacion_f": 94.51,
+     "aplica_tabla": false
+    },
+    "origen": "Ajuste por aire seco del NWS (HR < 13 % y 80 a 112 °F), recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": 29,
+     "humedad": 90
+    },
+    "esperado": 37.23,
+    "esperado_detalle": {
+     "sensacion_f": 99.02,
+     "aplica_tabla": true
+    },
+    "origen": "Ajuste por aire muy húmedo del NWS (HR > 85 % y 80 a 87 °F), recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": 20,
+     "humedad": 50
+    },
+    "esperado": 19.36,
+    "esperado_detalle": {
+     "sensacion_f": 66.85,
+     "aplica_tabla": false
+    },
+    "origen": "Límite inferior admitido (20 °C = 68 °F): fórmula simple de Steadman, recalculada con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": 43,
+     "humedad": 60
+    },
+    "esperado": 75.78,
+    "esperado_detalle": {
+     "sensacion_f": 168.4,
+     "aplica_tabla": true
+    },
+    "origen": "Cerca del límite superior de la tabla del NWS (109,4 °F), recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": 50,
+     "humedad": 100
+    },
+    "esperado": 206.15,
+    "esperado_detalle": {
+     "sensacion_f": 403.08,
+     "aplica_tabla": false
+    },
+    "origen": "Límite superior admitido (50 °C = 122 °F, 100 %): fuera de la tabla del NWS, solo orientativo; recalculado con Decimal de 50 dígitos"
+   }
+  ],
+  "calculadora": "indice_calor",
+  "idioma": "fr",
+  "pais": "FR",
+  "referencias": [
+   "National Weather Service, «Heat Safety» (page ouverte le 21/12/2026) : exemple officiel, 96 °F et 65 % d'humidité donnent un indice de chaleur de 121 °F. https://www.weather.gov/safety/heat-index"
+  ]
+ },
+ "tema": {
+  "id": "calc-indice-calor-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "indice_calor__fr",
+  "slug": "calculateur-indice-de-chaleur-temperature-ressentie",
+  "titulo_provisional": "Calculateur d'indice de chaleur : température ressentie",
+  "palabras_clave": [
+   "calculateur indice de chaleur",
+   "température ressentie chaleur",
+   "indice de chaleur calcul",
+   "calcul température ressentie humidité",
+   "heat index calcul",
+   "température ressentie canicule",
+   "indice de chaleur formule",
+   "chaleur humide ressenti"
+  ],
+  "idioma": "fr",
+  "pais": "FR",
+  "grupo": "indice_calor"
+ },
+ "dominios_nuevos": [
+  "www.wpc.ncep.noaa.gov"
+ ]
+}

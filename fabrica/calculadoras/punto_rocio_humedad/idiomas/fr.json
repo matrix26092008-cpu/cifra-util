@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "nombre_corto": "Calculateur de point de rosée",
+  "aviso_titulo": "Ceci est un calcul indicatif avec la formule de Magnus, pas une mesure de votre hygromètre.",
+  "aviso_texto": "Le résultat dépend de la précision de la température et de l'humidité saisies, et la formule est une approximation pour la vapeur d'eau au-dessus d'une surface liquide. Il ne remplace ni un hygromètre ni les données d'une station météorologique. Pour les vigilances et les prévisions, consultez Météo-France.",
+  "nota_metodo": "Formule de Magnus-Tetens telle que la publie le service météorologique américain (NWS/NOAA) dans ses calculateurs météorologiques : pression de vapeur es = 6,11 · 10^(7,5·T/(237,3 + T)) hPa. Les résultats sont ceux de cette formule, pas ceux d'autres variantes de Magnus aux coefficients différents, qui s'écartent de quelques dixièmes de degré. Votre situation personnelle peut différer.",
+  "app_categoria": "UtilitiesApplication",
+  "formula_html": "Pression de vapeur saturante : es(T) = 6,11 · 10^(7,5·T / (237,3 + T)) hPa, avec T en °C. Humidité relative : HR = es(Td) / es(T) · 100. Point de rosée : Td = 237,3 · ln(e / 6,11) / (7,5 · ln 10 − ln(e / 6,11)), avec e = es(T) · HR / 100. °C = (°F − 32) / 1,8. Exemple : 20 °C et 50 % donnent un point de rosée de 9,27 °C."
+ },
+ "t": {
+  "titulo": "Calculez le point de rosée ou l'humidité relative",
+  "modo": "Que voulez-vous calculer ?",
+  "modo_rocio": "Point de rosée",
+  "modo_hum": "Humidité relative",
+  "unidad_t": "Unité de température",
+  "temperatura": "Température de l'air",
+  "humedad": "Humidité relative",
+  "ayuda_hum": "De 1 à 100 %.",
+  "rocio": "Point de rosée",
+  "ayuda_rocio": "Doit être inférieur ou égal à la température de l'air.",
+  "res_rocio": "Point de rosée",
+  "res_hum": "Humidité relative",
+  "nota_rocio": "À {t} et {h} % d'humidité",
+  "nota_hum": "À {t} avec un point de rosée de {r}",
+  "res_aire": "Température de l'air",
+  "res_dep": "Air moins point de rosée",
+  "res_ps": "Pression de vapeur saturante",
+  "res_pv": "Pression de vapeur réelle",
+  "graf_titulo": "Point de rosée selon l'humidité relative",
+  "eje_x": "Humidité relative (%)",
+  "aria_graf": "Point de rosée selon l'humidité relative, avec la température de l'air en pointillés",
+  "leer": "Humidité {h} % : point de rosée {s}",
+  "voz_rocio": "Point de rosée : {s}.",
+  "voz_hum": "Humidité relative : {h} %."
+ },
+ "err": {
+  "temperatura": "Saisissez une température comprise entre −40 et 50 °C (−40 à 122 °F).",
+  "humedad": "L'humidité relative doit être comprise entre 1 et 100 %.",
+  "rocio": "Le point de rosée doit être inférieur ou égal à la température de l'air et ne pas descendre sous −60 °C (−76 °F)."
+ },
+ "cfg": {
+  "campos": {
+   "temperatura_c": {
+    "min": -40,
+    "max": 50,
+    "rmin": -10,
+    "rmax": 45,
+    "paso_rango": 1,
+    "valor": 22
+   },
+   "temperatura_f": {
+    "min": -40,
+    "max": 122,
+    "rmin": 15,
+    "rmax": 113,
+    "paso_rango": 1,
+    "valor": 72
+   },
+   "humedad": {
+    "min": 1,
+    "max": 100,
+    "rmin": 5,
+    "rmax": 100,
+    "paso_rango": 1,
+    "valor": 65
+   },
+   "rocio_c": {
+    "min": -60,
+    "max": 50,
+    "rmin": -20,
+    "rmax": 40,
+    "paso_rango": 1,
+    "valor": 15
+   },
+   "rocio_f": {
+    "min": -76,
+    "max": 122,
+    "rmin": -5,
+    "rmax": 105,
+    "paso_rango": 1,
+    "valor": 59
+   }
+  },
+  "unidad_t": "c"
+ }
+}

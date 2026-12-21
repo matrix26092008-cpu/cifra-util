@@ -1,0 +1,120 @@
+{
+ "formula": {
+  "id": "sensacion_termica_viento__en-gb",
+  "descripcion": "Wind chill (feels-like temperature in cold, windy weather) from air temperature and wind speed, using the National Weather Service formula.",
+  "fuente": "NOAA / US National Weather Service (NWS), Weather Prediction Center, Meteorological Calculators and wind chill FAQ: «Wind chill (ºF) = 35.74 + 0.6215T − 35.75(V^0.16) + 0.4275T(V^0.16)», with T in °F and V in mph, defined only for temperatures at or below 50 °F and wind speeds above 3 mph",
+  "url_fuente": "https://www.weather.gov/epz/wxcalc_rh",
+  "tipo_fuente": "oficial",
+  "formula": "Wind chill (°F) = 35.74 + 0.6215·T − 35.75·V^0.16 + 0.4275·T·V^0.16, with T in °F and V in mph (NWS). Defined for T ≤ 50 °F and V > 3 mph. The calculator converts units (°F = 1.8·°C + 32; 1 mph = 1.609344 km/h) and returns the result in the chosen temperature unit. Example: 0 °F and 15 mph give −19 °F.",
+  "verificado_el": "2026-12-21",
+  "modulo": "sensacion_termica_viento",
+  "avisos_obligatorios": [
+   "This is a rough estimate"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "temperatura": -5,
+     "viento_mph": 15
+    },
+    "esperado": -12.19,
+    "esperado_detalle": {
+     "sensacion_f": 10.06,
+     "diferencia": -7.19
+    },
+    "origen": "Temperatura en °C y viento en mph (como en el Reino Unido): conversión exacta (1 mph = 1,609344 km/h) y fórmula del NWS recalculada con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": 0,
+     "viento_mph": 20
+    },
+    "esperado": -6.67,
+    "esperado_detalle": {
+     "sensacion_f": 19.99,
+     "diferencia": -6.67
+    },
+    "origen": "°C y mph: recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": 5,
+     "viento_mph": 10
+    },
+    "esperado": 1.6,
+    "esperado_detalle": {
+     "sensacion_f": 34.88,
+     "diferencia": -3.4
+    },
+    "origen": "°C y mph: recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": 10,
+     "viento_mph": 3.5
+    },
+    "esperado": 9.58,
+    "esperado_detalle": {
+     "sensacion_f": 49.25,
+     "diferencia": -0.42
+    },
+    "origen": "Temperatura límite (10 °C = 50 °F) y viento apenas por encima de 3 mph; recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": -20,
+     "viento_mph": 40
+    },
+    "esperado": -36.85,
+    "esperado_detalle": {
+     "sensacion_f": -34.34,
+     "diferencia": -16.85
+    },
+    "origen": "°C y mph: recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": -50,
+     "viento_mph": 100
+    },
+    "esperado": -88.22,
+    "esperado_detalle": {
+     "sensacion_f": -126.8,
+     "diferencia": -38.22
+    },
+    "origen": "Límites inferior de temperatura (−50 °C) y superior de viento (100 mph) admitidos; recalculado con Decimal de 50 dígitos"
+   }
+  ],
+  "calculadora": "sensacion_termica_viento",
+  "idioma": "en-gb",
+  "pais": "GB",
+  "referencias": [
+   "Met Office, «Wind chill factor» (page opened on 21/12/2026): says it uses the Joint Action Group for Temperature Indices (JAG/TI) model, based on heat loss from a bare face at a walking speed of 3 mph; it does not publish the coefficients, so the formula used here is the NWS one, which matches the metric JAG/TI formula (13.12 + 0.6215T − 11.37V^0.16 + 0.3965TV^0.16, as given by the Royal Meteorological Institute of Belgium at meteo.be) to within 0.06 °C. https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/wind-chill-factor",
+   "National Weather Service, «Cold / Wind Chill Chart» (page opened on 21/12/2026): the official example of 0 °F and 15 mph giving a wind chill of −19 °F. https://www.weather.gov/safety/cold-wind-chill-chart"
+  ]
+ },
+ "tema": {
+  "id": "calc-sensacion-termica-viento-gb",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "sensacion_termica_viento__en-gb",
+  "slug": "wind-chill-calculator-feels-like-temperature-uk",
+  "titulo_provisional": "Wind chill calculator: how cold it really feels",
+  "palabras_clave": [
+   "wind chill calculator",
+   "wind chill factor",
+   "wind chill formula",
+   "how to calculate wind chill",
+   "feels like temperature wind",
+   "wind chill temperature calculator",
+   "wind chill celsius mph",
+   "wind chill chart uk"
+  ],
+  "idioma": "en-gb",
+  "pais": "GB",
+  "grupo": "sensacion_termica_viento"
+ },
+ "dominios_nuevos": [
+  "www.weather.gov"
+ ]
+}

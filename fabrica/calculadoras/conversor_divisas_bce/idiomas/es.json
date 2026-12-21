@@ -1,0 +1,54 @@
+{
+ "meta": {
+  "nombre_corto": "Conversor de divisas (tipos de referencia del BCE)",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Conversión orientativa con los tipos de referencia del BCE.",
+  "aviso_texto": "Usa los tipos de cambio de referencia del euro que publica el Banco Central Europeo (BCE) cada día laborable, normalmente hacia las 16:00 (hora central europea). Son tipos de referencia solo con fines informativos: no son los que te aplica un banco, una casa de cambio o una tarjeta, y el BCE desaconseja usarlos en transacciones. No hay tipos en fines de semana ni en los días de cierre de TARGET.",
+  "nota_metodo": "Cada tipo del BCE indica cuántas unidades de una divisa equivalen a 1 euro. Para convertir de una divisa A a otra B se divide el importe por el tipo de A, lo que da euros, y se multiplica por el tipo de B: es un cruce a través del euro. El resultado depende de la fecha elegida, porque el BCE solo publica tipos los días laborables. Tu caso concreto puede variar.",
+  "formula_html": "Importe en euros = Importe / Tipo<sub>origen</sub>. Importe convertido = Importe en euros · Tipo<sub>destino</sub> = Importe · Tipo<sub>destino</sub> / Tipo<sub>origen</sub>. Tipo = unidades de la divisa por 1 euro (el euro vale 1), tipos de referencia del BCE."
+ },
+ "t": {
+  "titulo": "Convierte un importe entre dos divisas",
+  "importe": "Importe",
+  "de": "De (divisa de origen)",
+  "a": "A (divisa de destino)",
+  "invertir": "Invertir las divisas",
+  "fecha": "Fecha del tipo de cambio",
+  "ultimo": "último día publicado",
+  "rango": "Hay tipos del {a} al {b} (último día publicado por el BCE).",
+  "res": "Importe convertido",
+  "res_tipo": "Tipo de cambio",
+  "res_inverso": "Tipo inverso",
+  "res_eur": "Equivalente en euros (paso intermedio)",
+  "res_fecha": "Fecha del tipo del BCE",
+  "referencia": "Tipo de referencia del BCE: orientativo, no es el que te aplicaría un banco o una casa de cambio.",
+  "graf_titulo": "Evolución del tipo {de} → {a}",
+  "leg_valor": "Tipo de cambio",
+  "tabla_resumen": "Ver los últimos tipos",
+  "th_fecha": "Fecha",
+  "th_tipo": "Tipo",
+  "nota_cifra": "{i} equivalen a {r} con el tipo del BCE del {f}",
+  "aria_graf": "Evolución del tipo de cambio de {de} a {a} según el BCE",
+  "leer": "{f}: 1 {de} = {t} {a}",
+  "voz": "{i} equivalen a {r} con el tipo de referencia del BCE del {f}."
+ },
+ "err": {
+  "importe": "Escribe un importe mayor que 0.",
+  "de": "Elige la divisa de origen.",
+  "a": "Elige la divisa de destino.",
+  "fecha": "Elige una fecha con tipos publicados."
+ },
+ "cfg": {
+  "a_defecto": "USD",
+  "campos": {
+   "importe": {
+    "min": 0.01,
+    "max": 1000000000000,
+    "rmin": 0,
+    "rmax": 10000,
+    "paso_rango": 10,
+    "valor": 100
+   }
+  }
+ }
+}

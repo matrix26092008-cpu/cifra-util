@@ -1,0 +1,131 @@
+{
+ "formula": {
+  "id": "sensacion_termica_viento__it",
+  "descripcion": "Wind chill (temperatura percepita con freddo e vento) dalla temperatura dell'aria e dalla velocità del vento, con la formula del NWS.",
+  "fuente": "NOAA / servizio meteorologico statunitense (NWS), Weather Prediction Center, Meteorological Calculators e FAQ sul wind chill: «Wind chill (ºF) = 35.74 + 0.6215T − 35.75(V^0.16) + 0.4275T(V^0.16)», con T in °F e V in mph, definita solo per temperature fino a 50 °F e vento superiore a 3 mph",
+  "url_fuente": "https://www.weather.gov/epz/wxcalc_rh",
+  "tipo_fuente": "oficial",
+  "formula": "Wind chill (°F) = 35,74 + 0,6215·T − 35,75·V^0,16 + 0,4275·T·V^0,16, con T in °F e V in mph (NWS). Definito per T ≤ 50 °F e V > 3 mph. Il calcolatore converte le unità (°F = 1,8·°C + 32; 1 mph = 1,609344 km/h) e restituisce il risultato nell'unità di temperatura scelta. Esempio: 0 °F e 15 mph danno −19 °F.",
+  "verificado_el": "2026-12-21",
+  "modulo": "sensacion_termica_viento",
+  "avisos_obligatorios": [
+   "È una stima indicativa"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "temperatura": -10,
+     "viento": 30
+    },
+    "esperado": -19.49,
+    "esperado_detalle": {
+     "sensacion_f": -3.09,
+     "diferencia": -9.49
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos; la tabla de AEMET da −19 °C para −10 °C y 30 km/h"
+   },
+   {
+    "entrada": {
+     "temperatura": 0,
+     "viento": 10
+    },
+    "esperado": -3.3,
+    "esperado_detalle": {
+     "sensacion_f": 26.07,
+     "diferencia": -3.3
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS convertida a °C y km/h; la tabla de AEMET da −3 °C"
+   },
+   {
+    "entrada": {
+     "temperatura": -20,
+     "viento": 50
+    },
+    "esperado": -35.37,
+    "esperado_detalle": {
+     "sensacion_f": -31.66,
+     "diferencia": -15.37
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos; la tabla de AEMET da −35 °C"
+   },
+   {
+    "entrada": {
+     "temperatura": 10,
+     "viento": 5
+    },
+    "esperado": 9.77,
+    "esperado_detalle": {
+     "sensacion_f": 49.58,
+     "diferencia": -0.23
+    },
+    "origen": "Límite superior de temperatura (10 °C) con viento de 5 km/h, algo por encima del umbral (4,8 km/h); recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": 5,
+     "viento": 20
+    },
+    "esperado": 1.08,
+    "esperado_detalle": {
+     "sensacion_f": 33.95,
+     "diferencia": -3.92
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS"
+   },
+   {
+    "entrada": {
+     "temperatura": -50,
+     "viento": 80
+    },
+    "esperado": -80.79,
+    "esperado_detalle": {
+     "sensacion_f": -113.42,
+     "diferencia": -30.79
+    },
+    "origen": "Límite inferior de temperatura admitido (−50 °C); la tabla de AEMET da −81 °C para −50 °C y 80 km/h; recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": -30,
+     "viento": 15
+    },
+    "esperado": -41.37,
+    "esperado_detalle": {
+     "sensacion_f": -42.47,
+     "diferencia": -11.37
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS"
+   }
+  ],
+  "calculadora": "sensacion_termica_viento",
+  "idioma": "it",
+  "pais": "IT",
+  "referencias": [
+   "National Weather Service, «Cold / Wind Chill Chart» (pagina aperta il 21/12/2026): esempio ufficiale, 0 °F e 15 mph danno −19 °F. https://www.weather.gov/safety/cold-wind-chill-chart"
+  ]
+ },
+ "tema": {
+  "id": "calc-sensacion-termica-viento-it",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "sensacion_termica_viento__it",
+  "slug": "calcolatore-wind-chill-temperatura-percepita-vento",
+  "titulo_provisional": "Calcolatore del wind chill: temperatura percepita con il vento",
+  "palabras_clave": [
+   "calcolatore wind chill",
+   "temperatura percepita vento",
+   "calcolo temperatura percepita freddo",
+   "wind chill formula",
+   "windchill calcolatore",
+   "temperatura percepita con il vento",
+   "indice wind chill",
+   "freddo e vento temperatura percepita"
+  ],
+  "idioma": "it",
+  "pais": "IT",
+  "grupo": "sensacion_termica_viento"
+ },
+ "dominios_nuevos": [
+  "www.weather.gov"
+ ]
+}

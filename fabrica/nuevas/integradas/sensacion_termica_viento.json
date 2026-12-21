@@ -1,0 +1,128 @@
+{
+ "formula": {
+  "id": "sensacion_termica_viento",
+  "descripcion": "Sensación térmica por viento (wind chill) a partir de la temperatura del aire y la velocidad del viento, con la fórmula del NWS (la misma que AEMET aplica con coeficientes en °C y km/h).",
+  "fuente": "AEMET, «Sensación térmica por frío y calor»: «STF = 13,1267 + 0,6215·T − 11,37·V^0,16 + 0,3965·T·V^0,16», con T en °C y V en km/h a 10 m, para temperaturas entre +10 y −50 °C. Es la fórmula del Servicio Meteorológico Nacional de EE. UU. (NWS) convertida a °C y km/h",
+  "url_fuente": "https://www.aemet.es/documentos/es/conocermas/montana/sensacion_termica/SensacionTermicaPorFrio-Calor-AEMET%20(1).pdf",
+  "tipo_fuente": "oficial",
+  "formula": "Sensación (°F) = 35,74 + 0,6215·T − 35,75·V^0,16 + 0,4275·T·V^0,16, con T en °F y V en mph (NWS). Definida con T ≤ 50 °F y V > 3 mph. La calculadora convierte las unidades (°F = 1,8·°C + 32; 1 mph = 1,609344 km/h) y devuelve el resultado en la unidad de temperatura elegida. Con °C y km/h equivale a la ecuación de AEMET, STF = 13,1267 + 0,6215·T − 11,37·V^0,16 + 0,3965·T·V^0,16. Ejemplo: 0 °F y 15 mph dan −19 °F.",
+  "verificado_el": "2026-12-21",
+  "modulo": "sensacion_termica_viento",
+  "avisos_obligatorios": [
+   "Es una estimación orientativa"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "temperatura": -10,
+     "viento": 30
+    },
+    "esperado": -19.49,
+    "esperado_detalle": {
+     "sensacion_f": -3.09,
+     "diferencia": -9.49
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos; la tabla de AEMET da −19 °C para −10 °C y 30 km/h"
+   },
+   {
+    "entrada": {
+     "temperatura": 0,
+     "viento": 10
+    },
+    "esperado": -3.3,
+    "esperado_detalle": {
+     "sensacion_f": 26.07,
+     "diferencia": -3.3
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS convertida a °C y km/h; la tabla de AEMET da −3 °C"
+   },
+   {
+    "entrada": {
+     "temperatura": -20,
+     "viento": 50
+    },
+    "esperado": -35.37,
+    "esperado_detalle": {
+     "sensacion_f": -31.66,
+     "diferencia": -15.37
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos; la tabla de AEMET da −35 °C"
+   },
+   {
+    "entrada": {
+     "temperatura": 10,
+     "viento": 5
+    },
+    "esperado": 9.77,
+    "esperado_detalle": {
+     "sensacion_f": 49.58,
+     "diferencia": -0.23
+    },
+    "origen": "Límite superior de temperatura (10 °C) con viento de 5 km/h, algo por encima del umbral (4,8 km/h); recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": 5,
+     "viento": 20
+    },
+    "esperado": 1.08,
+    "esperado_detalle": {
+     "sensacion_f": 33.95,
+     "diferencia": -3.92
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS"
+   },
+   {
+    "entrada": {
+     "temperatura": -50,
+     "viento": 80
+    },
+    "esperado": -80.79,
+    "esperado_detalle": {
+     "sensacion_f": -113.42,
+     "diferencia": -30.79
+    },
+    "origen": "Límite inferior de temperatura admitido (−50 °C); la tabla de AEMET da −81 °C para −50 °C y 80 km/h; recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": -30,
+     "viento": 15
+    },
+    "esperado": -41.37,
+    "esperado_detalle": {
+     "sensacion_f": -42.47,
+     "diferencia": -11.37
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS"
+   }
+  ],
+  "referencias": [
+   "Servicio Meteorológico Nacional de EE. UU. (NWS), «Wind Chill Calculator» y su FAQ (abierta el 21/12/2026): «Wind chill (ºF) = 35.74 + 0.6215T − 35.75(V^0.16) + 0.4275T(V^0.16)», con T en °F y V en mph. La ecuación de AEMET es la misma convertida a °C y km/h con coeficientes redondeados (la diferencia entre ambas es inferior a 0,06 °C entre −50 y 10 °C y de 5 a 119 km/h); la calculadora usa la forma del NWS con conversión exacta de unidades. https://www.weather.gov/epz/wxcalc_rh"
+  ]
+ },
+ "tema": {
+  "id": "calc-sensacion-termica-viento",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "sensacion_termica_viento",
+  "slug": "calculadora-sensacion-termica-viento-frio",
+  "titulo_provisional": "Calculadora de sensación térmica por viento (wind chill)",
+  "palabras_clave": [
+   "calculadora sensación térmica viento",
+   "sensación térmica por frío",
+   "wind chill calculadora",
+   "calcular sensación térmica con viento",
+   "temperatura y viento sensación térmica",
+   "fórmula sensación térmica viento",
+   "sensación térmica frío y viento",
+   "windchill"
+  ],
+  "idioma": "es",
+  "pais": "ES",
+  "grupo": "sensacion_termica_viento"
+ },
+ "dominios_nuevos": [
+  "www.aemet.es"
+ ]
+}

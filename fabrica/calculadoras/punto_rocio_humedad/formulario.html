@@ -1,0 +1,45 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <fieldset class="cx-modo"><legend>{{T_modo}}</legend>
+          <div class="cx-seg"><label><input type="radio" name="modo" value="rocio" checked><span>{{T_modo_rocio}}</span></label><label><input type="radio" name="modo" value="humedad"><span>{{T_modo_hum}}</span></label></div>
+        </fieldset>
+        <fieldset class="cx-modo"><legend>{{T_unidad_t}}</legend>
+          <div class="cx-seg"><label><input type="radio" name="ut" value="c" checked><span>°C</span></label><label><input type="radio" name="ut" value="f"><span>°F</span></label></div>
+        </fieldset>
+        <div class="cx-campo"><label for="c-temperatura">{{T_temperatura}}</label>
+          <div class="cx-entrada"><input id="c-temperatura" type="number" inputmode="decimal"><span class="cx-uni" id="u-temperatura">°C</span></div>
+          <input class="cx-rango" id="s-temperatura" type="range" aria-label="{{T_temperatura}}"></div>
+        <div class="cx-campo" id="b-humedad"><label for="c-humedad">{{T_humedad}}</label>
+          <div class="cx-entrada"><input id="c-humedad" type="number" inputmode="decimal"><span class="cx-uni">%</span></div>
+          <input class="cx-rango" id="s-humedad" type="range" aria-label="{{T_humedad}}"><p class="cx-ayuda">{{T_ayuda_hum}}</p></div>
+        <div class="cx-campo" id="b-rocio"><label for="c-rocio">{{T_rocio}}</label>
+          <div class="cx-entrada"><input id="c-rocio" type="number" inputmode="decimal"><span class="cx-uni" id="u-rocio">°C</span></div>
+          <input class="cx-rango" id="s-rocio" type="range" aria-label="{{T_rocio}}"><p class="cx-ayuda">{{T_ayuda_rocio}}</p></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res" id="r-etq">—</p>
+        <div class="cx-cifra num" id="r-cifra">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span id="r-etq2">—</span><b id="r-v2">—</b></li>
+          <li><span>{{T_res_aire}}</span><b id="r-aire">—</b></li>
+          <li><span>{{T_res_dep}}</span><b id="r-dep">—</b></li>
+          <li><span>{{T_res_ps}}</span><b id="r-ps">—</b></li>
+          <li><span>{{T_res_pv}}</span><b id="r-pv">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-curva"></div>
+        </div>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,132 @@
+{
+ "formula": {
+  "id": "sensacion_termica_viento__de",
+  "descripcion": "Windchill (gefühlte Temperatur bei Kälte und Wind) aus Lufttemperatur und Windgeschwindigkeit mit der NWS-Formel.",
+  "fuente": "NOAA / US-Wetterdienst (NWS), Weather Prediction Center, Meteorological Calculators und Windchill-FAQ: «Wind chill (ºF) = 35.74 + 0.6215T − 35.75(V^0.16) + 0.4275T(V^0.16)», mit T in °F und V in mph, nur für Temperaturen bis 50 °F und Wind über 3 mph definiert",
+  "url_fuente": "https://www.weather.gov/epz/wxcalc_rh",
+  "tipo_fuente": "oficial",
+  "formula": "Windchill (°F) = 35,74 + 0,6215·T − 35,75·V^0,16 + 0,4275·T·V^0,16, mit T in °F und V in mph (NWS). Definiert für T ≤ 50 °F und V > 3 mph. Der Rechner wandelt die Einheiten um (°F = 1,8·°C + 32; 1 mph = 1,609344 km/h) und gibt das Ergebnis in der gewählten Temperatureinheit aus. Beispiel: 0 °F und 15 mph ergeben −19 °F.",
+  "verificado_el": "2026-12-21",
+  "modulo": "sensacion_termica_viento",
+  "avisos_obligatorios": [
+   "Dies ist eine grobe Schätzung"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "temperatura": -10,
+     "viento": 30
+    },
+    "esperado": -19.49,
+    "esperado_detalle": {
+     "sensacion_f": -3.09,
+     "diferencia": -9.49
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos; la tabla de AEMET da −19 °C para −10 °C y 30 km/h"
+   },
+   {
+    "entrada": {
+     "temperatura": 0,
+     "viento": 10
+    },
+    "esperado": -3.3,
+    "esperado_detalle": {
+     "sensacion_f": 26.07,
+     "diferencia": -3.3
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS convertida a °C y km/h; la tabla de AEMET da −3 °C"
+   },
+   {
+    "entrada": {
+     "temperatura": -20,
+     "viento": 50
+    },
+    "esperado": -35.37,
+    "esperado_detalle": {
+     "sensacion_f": -31.66,
+     "diferencia": -15.37
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos; la tabla de AEMET da −35 °C"
+   },
+   {
+    "entrada": {
+     "temperatura": 10,
+     "viento": 5
+    },
+    "esperado": 9.77,
+    "esperado_detalle": {
+     "sensacion_f": 49.58,
+     "diferencia": -0.23
+    },
+    "origen": "Límite superior de temperatura (10 °C) con viento de 5 km/h, algo por encima del umbral (4,8 km/h); recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": 5,
+     "viento": 20
+    },
+    "esperado": 1.08,
+    "esperado_detalle": {
+     "sensacion_f": 33.95,
+     "diferencia": -3.92
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS"
+   },
+   {
+    "entrada": {
+     "temperatura": -50,
+     "viento": 80
+    },
+    "esperado": -80.79,
+    "esperado_detalle": {
+     "sensacion_f": -113.42,
+     "diferencia": -30.79
+    },
+    "origen": "Límite inferior de temperatura admitido (−50 °C); la tabla de AEMET da −81 °C para −50 °C y 80 km/h; recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": -30,
+     "viento": 15
+    },
+    "esperado": -41.37,
+    "esperado_detalle": {
+     "sensacion_f": -42.47,
+     "diferencia": -11.37
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS"
+   }
+  ],
+  "calculadora": "sensacion_termica_viento",
+  "idioma": "de",
+  "pais": "DE",
+  "referencias": [
+   "Deutscher Wetterdienst, Wetterlexikon «Wind Chill-Effekt» (Seite am 21.12.2026 geöffnet): beschreibt den Effekt und die Wind-Chill-Äquivalenttemperatur, nennt aber keine Formel; die verwendete Formel stammt daher vom NWS. https://www.dwd.de/DE/service/lexikon/begriffe/W/Wind-Chill-Effekt.html",
+   "National Weather Service, «Cold / Wind Chill Chart» (Seite am 21.12.2026 geöffnet): offizielles Beispiel, 0 °F und 15 mph ergeben −19 °F. https://www.weather.gov/safety/cold-wind-chill-chart"
+  ]
+ },
+ "tema": {
+  "id": "calc-sensacion-termica-viento-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "sensacion_termica_viento__de",
+  "slug": "windchill-rechner-gefuehlte-temperatur",
+  "titulo_provisional": "Windchill-Rechner: gefühlte Temperatur bei Wind",
+  "palabras_clave": [
+   "windchill rechner",
+   "gefühlte temperatur wind berechnen",
+   "windchill berechnen",
+   "gefühlte temperatur rechner kälte",
+   "windchill formel",
+   "gefühlte temperatur bei wind",
+   "windchill tabelle",
+   "temperatur und wind gefühlte temperatur"
+  ],
+  "idioma": "de",
+  "pais": "DE",
+  "grupo": "sensacion_termica_viento"
+ },
+ "dominios_nuevos": [
+  "www.weather.gov"
+ ]
+}

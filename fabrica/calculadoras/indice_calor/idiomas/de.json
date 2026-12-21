@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "nombre_corto": "Hitzeindex-Rechner",
+  "aviso_titulo": "Dies ist eine grobe Schätzung, wie sich die Hitze anfühlt, keine Wetterwarnung.",
+  "aviso_texto": "Der Hitzeindex gilt für Schatten und wenig Wind: In der prallen Sonne kann er nach Angaben des US-Wetterdienstes um bis zu 15 °F (rund 8 °C) höher liegen. Alter, Gesundheit und körperliche Anstrengung berücksichtigt er nicht. Bei starker Hitze beachten Sie die Warnungen des Deutschen Wetterdienstes und die Hinweise der Gesundheitsbehörden.",
+  "nota_metodo": "Hitzeindex des US-Wetterdienstes (NWS/NOAA): Rothfusz-Regression (1990) mit den Anpassungen für sehr niedrige und sehr hohe Luftfeuchtigkeit sowie die einfache Formel bei mäßiger Hitze. Gerechnet wird in °F und anschließend in °C umgerechnet. Sinnvoll ist er nur bei Hitze und mindestens 40 % Luftfeuchtigkeit. Ihr konkreter Fall kann abweichen.",
+  "app_categoria": "UtilitiesApplication",
+  "formula_html": "HI = −42,379 + 2,04901523·T + 10,14333127·rF − 0,22475541·T·rF − 0,00683783·T² − 0,05481717·rF² + 0,00122874·T²·rF + 0,00085282·T·rF² − 0,00000199·T²·rF², mit T in °F und rF in %. NWS-Anpassungen: Abgezogen wird ((13 − rF)/4)·√((17 − |T − 95|)/17), wenn rF < 13 % und T zwischen 80 und 112 °F liegt; addiert wird ((rF − 85)/10)·((87 − T)/5), wenn rF > 85 % und T zwischen 80 und 87 °F liegt. Liegt der Mittelwert aus T und der einfachen Formel 0,5·(T + 61 + 1,2·(T − 68) + 0,094·rF) unter 80 °F, gilt die einfache Formel. °F = 1,8·°C + 32. Beispiel: 96 °F und 65 % ergeben 121 °F."
+ },
+ "t": {
+  "titulo": "Hitzeindex berechnen",
+  "unidad_t": "Temperatureinheit",
+  "temperatura": "Lufttemperatur",
+  "humedad": "Relative Luftfeuchtigkeit",
+  "ayuda_hum": "Von 0 bis 100 %. Den Wert finden Sie an Ihrer Wetterstation oder in der Vorhersage.",
+  "res_sens": "Hitzeindex (gefühlte Temperatur bei Hitze)",
+  "nota_cifra": "Bei {t} und {h} % Luftfeuchtigkeit",
+  "res_aire": "Lufttemperatur",
+  "res_dif": "Unterschied zur Lufttemperatur",
+  "res_en": "Hitzeindex in {u}",
+  "res_metodo": "Angewandtes Verfahren",
+  "metodo_regresion": "Rothfusz-Regression",
+  "metodo_simple": "Einfache Formel (mäßige Hitze)",
+  "fuera": "Außerhalb der NWS-Tabelle (27 bis 43 °C und mindestens 40 % Luftfeuchtigkeit): Das Ergebnis ist nur ein grober Anhaltspunkt.",
+  "graf_titulo": "So ändert sich der Hitzeindex mit der Luftfeuchtigkeit",
+  "eje_x": "Relative Luftfeuchtigkeit (%)",
+  "aria_graf": "Hitzeindex in Abhängigkeit von der relativen Luftfeuchtigkeit, die Lufttemperatur als gestrichelte Linie",
+  "leer": "Luftfeuchtigkeit {h} %: Hitzeindex {s}",
+  "voz": "Hitzeindex: {s}."
+ },
+ "err": {
+  "temperatura": "Geben Sie eine Temperatur zwischen 20 und 50 °C (68 bis 122 °F) ein.",
+  "humedad": "Die relative Luftfeuchtigkeit muss zwischen 0 und 100 % liegen."
+ },
+ "cfg": {
+  "campos": {
+   "temperatura_c": {
+    "min": 20,
+    "max": 50,
+    "rmin": 24,
+    "rmax": 46,
+    "paso_rango": 0.5,
+    "valor": 33
+   },
+   "temperatura_f": {
+    "min": 68,
+    "max": 122,
+    "rmin": 75,
+    "rmax": 115,
+    "paso_rango": 1,
+    "valor": 91
+   },
+   "humedad": {
+    "min": 0,
+    "max": 100,
+    "rmin": 0,
+    "rmax": 100,
+    "paso_rango": 1,
+    "valor": 60
+   }
+  },
+  "unidad_t": "c"
+ }
+}

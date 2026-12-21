@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "nombre_corto": "Calculateur d'indice de chaleur",
+  "aviso_titulo": "Ceci est une estimation indicative du ressenti de la chaleur, pas une alerte météorologique.",
+  "aviso_texto": "L'indice de chaleur est défini à l'ombre et par vent faible : en plein soleil, le service météorologique américain indique qu'il peut augmenter jusqu'à 15 °F (environ 8 °C). Il ne tient compte ni de votre âge, ni de votre santé, ni de l'effort physique. En cas de forte chaleur, suivez les vigilances de Météo-France et les consignes des autorités sanitaires.",
+  "nota_metodo": "Indice de chaleur du service météorologique américain (NWS/NOAA) : régression de Rothfusz (1990) avec les corrections pour une humidité très faible ou très forte, et formule simple quand la chaleur est modérée. Les calculs sont faits en °F puis convertis en °C. Il n'a de sens que par temps chaud avec au moins 40 % d'humidité. Votre situation personnelle peut différer.",
+  "app_categoria": "UtilitiesApplication",
+  "formula_html": "HI = −42,379 + 2,04901523·T + 10,14333127·HR − 0,22475541·T·HR − 0,00683783·T² − 0,05481717·HR² + 0,00122874·T²·HR + 0,00085282·T·HR² − 0,00000199·T²·HR², avec T en °F et HR en %. Corrections du NWS : on retranche ((13 − HR)/4)·√((17 − |T − 95|)/17) si HR < 13 % et T est entre 80 et 112 °F ; on ajoute ((HR − 85)/10)·((87 − T)/5) si HR > 85 % et T est entre 80 et 87 °F. Si la moyenne de T et de la formule simple 0,5·(T + 61 + 1,2·(T − 68) + 0,094·HR) est inférieure à 80 °F, on utilise la formule simple. °F = 1,8·°C + 32. Exemple : 96 °F et 65 % donnent 121 °F."
+ },
+ "t": {
+  "titulo": "Calculez l'indice de chaleur",
+  "unidad_t": "Unité de température",
+  "temperatura": "Température de l'air",
+  "humedad": "Humidité relative",
+  "ayuda_hum": "De 0 à 100 %. Relevez-la sur votre station ou dans la prévision.",
+  "res_sens": "Indice de chaleur (température ressentie)",
+  "nota_cifra": "À {t} et {h} % d'humidité",
+  "res_aire": "Température de l'air",
+  "res_dif": "Écart avec l'air",
+  "res_en": "Indice de chaleur en {u}",
+  "res_metodo": "Méthode appliquée",
+  "metodo_regresion": "Régression de Rothfusz",
+  "metodo_simple": "Formule simple (chaleur modérée)",
+  "fuera": "Hors du tableau du NWS (de 27 à 43 °C et au moins 40 % d'humidité) : le résultat n'est qu'indicatif.",
+  "graf_titulo": "Comment l'indice varie avec l'humidité",
+  "eje_x": "Humidité relative (%)",
+  "aria_graf": "Indice de chaleur selon l'humidité relative, avec la température de l'air en pointillés",
+  "leer": "Humidité {h} % : indice {s}",
+  "voz": "Indice de chaleur : {s}."
+ },
+ "err": {
+  "temperatura": "Saisissez une température comprise entre 20 et 50 °C (68 à 122 °F).",
+  "humedad": "L'humidité relative doit être comprise entre 0 et 100 %."
+ },
+ "cfg": {
+  "campos": {
+   "temperatura_c": {
+    "min": 20,
+    "max": 50,
+    "rmin": 24,
+    "rmax": 46,
+    "paso_rango": 0.5,
+    "valor": 33
+   },
+   "temperatura_f": {
+    "min": 68,
+    "max": 122,
+    "rmin": 75,
+    "rmax": 115,
+    "paso_rango": 1,
+    "valor": 91
+   },
+   "humedad": {
+    "min": 0,
+    "max": 100,
+    "rmin": 0,
+    "rmax": 100,
+    "paso_rango": 1,
+    "valor": 60
+   }
+  },
+  "unidad_t": "c"
+ }
+}

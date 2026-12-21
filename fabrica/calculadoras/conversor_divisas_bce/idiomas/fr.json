@@ -1,0 +1,54 @@
+{
+ "meta": {
+  "nombre_corto": "Convertisseur de devises (taux de référence de la BCE)",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Une estimation fondée sur les taux de change de référence de la BCE.",
+  "aviso_texto": "Utilise les taux de change de référence de l’euro que la Banque centrale européenne (BCE) publie chaque jour ouvrable, en général vers 16 h 00 (heure d’Europe centrale). Ce sont des taux de référence publiés à titre informatif uniquement : ils ne correspondent pas aux taux appliqués par une banque, un bureau de change ou une carte bancaire, et la BCE déconseille de les utiliser pour des transactions. Il n’y a pas de taux le week-end ni les jours de fermeture de TARGET.",
+  "nota_metodo": "Chaque taux de la BCE indique combien d’unités d’une devise valent 1 euro. Pour convertir de la devise A vers la devise B, on divise le montant par le taux de A, ce qui donne des euros, puis on multiplie par le taux de B : c’est un taux croisé via l’euro. Le résultat dépend de la date choisie, car la BCE ne publie des taux que les jours ouvrables. Votre situation personnelle peut différer.",
+  "formula_html": "Montant en euros = Montant / Taux<sub>départ</sub>. Montant converti = Montant en euros · Taux<sub>arrivée</sub> = Montant · Taux<sub>arrivée</sub> / Taux<sub>départ</sub>. Taux = unités de la devise pour 1 euro (l’euro vaut 1), taux de référence de la BCE."
+ },
+ "t": {
+  "titulo": "Convertissez un montant entre deux devises",
+  "importe": "Montant",
+  "de": "De (devise)",
+  "a": "Vers (devise)",
+  "invertir": "Inverser les devises",
+  "fecha": "Date du taux de change",
+  "ultimo": "dernier jour publié",
+  "rango": "Taux disponibles du {a} au {b} (dernier jour publié par la BCE).",
+  "res": "Montant converti",
+  "res_tipo": "Taux de change",
+  "res_inverso": "Taux inverse",
+  "res_eur": "Équivalent en euros (étape intermédiaire)",
+  "res_fecha": "Date du taux de la BCE",
+  "referencia": "Taux de référence de la BCE : indicatif, ce n’est pas le taux qu’appliquerait une banque ou un bureau de change.",
+  "graf_titulo": "Taux {de} → {a} dans le temps",
+  "leg_valor": "Taux de change",
+  "tabla_resumen": "Voir les derniers taux",
+  "th_fecha": "Date",
+  "th_tipo": "Taux",
+  "nota_cifra": "{i} équivalent à {r} au taux de la BCE du {f}",
+  "aria_graf": "Taux de change de {de} vers {a} dans le temps selon la BCE",
+  "leer": "{f} : 1 {de} = {t} {a}",
+  "voz": "{i} équivalent à {r} au taux de référence de la BCE du {f}."
+ },
+ "err": {
+  "importe": "Saisissez un montant supérieur à 0.",
+  "de": "Choisissez la devise de départ.",
+  "a": "Choisissez la devise d’arrivée.",
+  "fecha": "Choisissez une date avec des taux publiés."
+ },
+ "cfg": {
+  "a_defecto": "USD",
+  "campos": {
+   "importe": {
+    "min": 0.01,
+    "max": 1000000000000,
+    "rmin": 0,
+    "rmax": 10000,
+    "paso_rango": 10,
+    "valor": 100
+   }
+  }
+ }
+}

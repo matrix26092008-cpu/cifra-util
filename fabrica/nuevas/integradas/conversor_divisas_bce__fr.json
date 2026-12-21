@@ -1,0 +1,201 @@
+{
+ "formula": {
+  "id": "conversor_divisas_bce__fr",
+  "descripcion": "Convertit un montant entre deux devises avec les taux de change de référence de l’euro publiés par la Banque centrale européenne, en taux croisé via l’euro et avec la date du taux.",
+  "fuente": "Banque centrale européenne (BCE), taux de change de référence de l’euro (euro foreign exchange reference rates), fichier eurofxref-hist",
+  "url_fuente": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Page de la BCE « Euro foreign exchange reference rates » (ouverte et lue le 21/12/2026 ; en anglais) : « The reference rates are usually updated at around 16:00 CET every working day, except on TARGET closing days. They are based on the daily concertation procedure between central banks across Europe, which normally takes place around 14:10 CET. The reference rates are published for information purposes only. Using the rates for transaction purposes is strongly discouraged. » Les taux sont des unités de devise pour 1 euro (« All currencies quoted against the euro (base currency) »). https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+   "Fichier ouvert de la BCE eurofxref-hist.zip (téléchargé et lu le 21/12/2026) : CSV quotidien avec une colonne par devise et la date dans la première colonne ; les valeurs sont des unités de devise pour 1 euro. Le taux croisé entre les devises A et B via l’euro est le quotient de leurs taux avec l’euro ; les valeurs attendues des cas de test viennent d’un calcul exact en fractions sur les valeurs du fichier, pas du module. https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+   "Avis juridique et droits d’auteur de la BCE (ouvert le 21/12/2026 ; en anglais) : les informations du site peuvent être utilisées librement si elles sont reproduites fidèlement et si la BCE est citée comme source. https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html"
+  ],
+  "formula": "Montant en EUR = montant / taux(départ) ; montant converti = montant en EUR · taux(arrivée) = montant · taux(arrivée) / taux(départ). Taux = unités de la devise pour 1 EUR (l’euro vaut 1), taux de référence de la BCE à la date choisie",
+  "verificado_el": "2026-12-21",
+  "modulo": "conversor_divisas_bce",
+  "usa_datos": "bce_tipos_cambio",
+  "avisos_obligatorios": [
+   "à titre informatif uniquement"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "importe": 100,
+     "de": "EUR",
+     "a": "USD",
+     "fecha": "2026-12-21"
+    },
+    "esperado": 107.07,
+    "esperado_detalle": {
+     "importe_eur": 100.0,
+     "tipo_de": 1.0,
+     "tipo_a": 1.0707,
+     "fecha": "2026-12-21",
+     "tipo": 1.0707
+    },
+    "origen": "Fichier de la BCE (eurofxref-hist), 2026-12-21 : EUR = 1 et USD = 1,0707 pour 1 EUR ; 100 / 1 = 100,0 EUR ; 100,0 × 1,0707 = 107,07 USD (calcul exact en fractions sur les taux publiés)"
+   },
+   {
+    "entrada": {
+     "importe": 100,
+     "de": "USD",
+     "a": "EUR",
+     "fecha": "2026-12-21"
+    },
+    "esperado": 93.4,
+    "esperado_detalle": {
+     "importe_eur": 93.4,
+     "tipo_de": 1.0707,
+     "tipo_a": 1.0,
+     "fecha": "2026-12-21",
+     "tipo": 0.934
+    },
+    "origen": "Fichier de la BCE (eurofxref-hist), 2026-12-21 : USD = 1,0707 et EUR = 1 pour 1 EUR ; 100 / 1,0707 = 93,396843 EUR ; 93,396843 × 1 = 93,396843 EUR (calcul exact en fractions sur les taux publiés)"
+   },
+   {
+    "entrada": {
+     "importe": 250,
+     "de": "GBP",
+     "a": "JPY",
+     "fecha": "2026-12-18"
+    },
+    "esperado": 51665.91,
+    "esperado_detalle": {
+     "importe_eur": 298.87,
+     "tipo_de": 0.83648,
+     "tipo_a": 172.87,
+     "fecha": "2026-12-18",
+     "tipo": 206.6636
+    },
+    "origen": "Fichier de la BCE (eurofxref-hist), 2026-12-18 : GBP = 0,83648 et JPY = 172,87 pour 1 EUR ; 250 / 0,83648 = 298,871461 EUR ; 298,871461 × 172,87 = 51665,909526 JPY (calcul exact en fractions sur les taux publiés)"
+   },
+   {
+    "entrada": {
+     "importe": 1000,
+     "de": "USD",
+     "a": "USD",
+     "fecha": "2026-12-21"
+    },
+    "esperado": 1000.0,
+    "esperado_detalle": {
+     "importe_eur": 933.97,
+     "tipo_de": 1.0707,
+     "tipo_a": 1.0707,
+     "fecha": "2026-12-21",
+     "tipo": 1.0
+    },
+    "origen": "Fichier de la BCE (eurofxref-hist), 2026-12-21 : USD = 1,0707 et USD = 1,0707 pour 1 EUR ; 1000 / 1,0707 = 933,968432 EUR ; 933,968432 × 1,0707 = 1000,0 USD (calcul exact en fractions sur les taux publiés); cas limite : même devise de départ et d’arrivée, le montant ne change pas"
+   },
+   {
+    "entrada": {
+     "importe": 50000,
+     "de": "JPY",
+     "a": "CHF",
+     "fecha": "2026-11-20"
+    },
+    "esperado": 264.5,
+    "esperado_detalle": {
+     "importe_eur": 286.78,
+     "tipo_de": 174.35,
+     "tipo_a": 0.9223,
+     "fecha": "2026-11-20",
+     "tipo": 0.0053
+    },
+    "origen": "Fichier de la BCE (eurofxref-hist), 2026-11-20 : JPY = 174,35 et CHF = 0,9223 pour 1 EUR ; 50000 / 174,35 = 286,779467 EUR ; 286,779467 × 0,9223 = 264,496702 CHF (calcul exact en fractions sur les taux publiés)"
+   },
+   {
+    "entrada": {
+     "importe": 0.01,
+     "de": "SEK",
+     "a": "NOK",
+     "fecha": "2026-09-15"
+    },
+    "esperado": 0.0096,
+    "esperado_detalle": {
+     "importe_eur": 0.0,
+     "tipo_de": 11.274,
+     "tipo_a": 10.785,
+     "fecha": "2026-09-15"
+    },
+    "origen": "Fichier de la BCE (eurofxref-hist), 2026-09-15 : SEK = 11,274 et NOK = 10,785 pour 1 EUR ; 0,01 / 11,274 = 0,000887 EUR ; 0,000887 × 10,785 = 0,009566 NOK (calcul exact en fractions sur les taux publiés); cas limite : montant minimal accepté (0,01)"
+   },
+   {
+    "entrada": {
+     "importe": 1000000,
+     "de": "INR",
+     "a": "KRW",
+     "fecha": "2026-10-15"
+    },
+    "esperado": 14158707.27,
+    "esperado_detalle": {
+     "importe_eur": 9386.08,
+     "tipo_de": 106.5408,
+     "tipo_a": 1508.48,
+     "fecha": "2026-10-15",
+     "tipo": 14.1587
+    },
+    "origen": "Fichier de la BCE (eurofxref-hist), 2026-10-15 : INR = 106,5408 et KRW = 1508,48 pour 1 EUR ; 1000000 / 106,5408 = 9386,075569 EUR ; 9386,075569 × 1508,48 = 14158707,274584 KRW (calcul exact en fractions sur les taux publiés); montant élevé"
+   },
+   {
+    "entrada": {
+     "importe": 1234.56,
+     "de": "AUD",
+     "a": "CAD",
+     "fecha": "2026-12-21"
+    },
+    "esperado": 1153.39,
+    "esperado_detalle": {
+     "importe_eur": 747.45,
+     "tipo_de": 1.6517,
+     "tipo_a": 1.5431,
+     "fecha": "2026-12-21",
+     "tipo": 0.9342
+    },
+    "origen": "Fichier de la BCE (eurofxref-hist), 2026-12-21 : AUD = 1,6517 et CAD = 1,5431 pour 1 EUR ; 1234,56 / 1,6517 = 747,448084 EUR ; 747,448084 × 1,5431 = 1153,387138 CAD (calcul exact en fractions sur les taux publiés)"
+   },
+   {
+    "entrada": {
+     "importe": 500,
+     "de": "CHF",
+     "a": "EUR"
+    },
+    "esperado": 538.97,
+    "esperado_detalle": {
+     "importe_eur": 538.97,
+     "tipo_de": 0.9277,
+     "tipo_a": 1.0,
+     "fecha": "2026-12-21",
+     "tipo": 1.0779
+    },
+    "origen": "Fichier de la BCE (eurofxref-hist), 2026-12-21 : CHF = 0,9277 et EUR = 1 pour 1 EUR ; 500 / 0,9277 = 538,967339 EUR ; 538,967339 × 1 = 538,967339 EUR (calcul exact en fractions sur les taux publiés); sans date, on utilise le dernier jour publié (2026-12-21)"
+   }
+  ],
+  "calculadora": "conversor_divisas_bce"
+ },
+ "tema": {
+  "id": "calc-conversor-divisas-bce-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "conversor_divisas_bce__fr",
+  "slug": "convertisseur-devises-taux-bce",
+  "titulo_provisional": "Convertisseur de devises avec les taux de référence de la BCE",
+  "palabras_clave": [
+   "convertisseur de devises",
+   "convertisseur de monnaie",
+   "convertir euros en dollars",
+   "taux de change euro dollar",
+   "calculateur de taux de change",
+   "conversion de devises",
+   "taux de change bce",
+   "euro en livre sterling",
+   "taux de change aujourd’hui",
+   "convertisseur euro franc suisse"
+  ],
+  "grupo": "conversor_divisas_bce",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "dominios_nuevos": [
+  "www.ecb.europa.eu"
+ ]
+}

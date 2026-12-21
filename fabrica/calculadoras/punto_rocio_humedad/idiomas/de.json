@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "nombre_corto": "Taupunkt-Rechner",
+  "aviso_titulo": "Dies ist eine grobe Berechnung mit der Magnus-Formel, keine Messung Ihres Hygrometers.",
+  "aviso_texto": "Das Ergebnis hängt von der Genauigkeit der eingegebenen Temperatur und Luftfeuchtigkeit ab, und die Formel ist eine Näherung für Wasserdampf über einer Wasseroberfläche. Sie ersetzt weder ein Hygrometer noch die Daten einer Wetterstation. Für Warnungen und Vorhersagen wenden Sie sich an den Deutschen Wetterdienst.",
+  "nota_metodo": "Magnus-Tetens-Formel, wie sie der US-Wetterdienst (NWS/NOAA) in seinen meteorologischen Rechnern veröffentlicht: Dampfdruck es = 6,11 · 10^(7,5·T/(237,3 + T)) hPa. Die Ergebnisse stammen aus dieser Formel, nicht aus anderen Magnus-Varianten mit anderen Koeffizienten, die um einige Zehntelgrad abweichen. Ihr konkreter Fall kann abweichen.",
+  "app_categoria": "UtilitiesApplication",
+  "formula_html": "Sättigungsdampfdruck: es(T) = 6,11 · 10^(7,5·T / (237,3 + T)) hPa, mit T in °C. Relative Luftfeuchtigkeit: rF = es(Td) / es(T) · 100. Taupunkt: Td = 237,3 · ln(e / 6,11) / (7,5 · ln 10 − ln(e / 6,11)), mit e = es(T) · rF / 100. °C = (°F − 32) / 1,8. Beispiel: 20 °C und 50 % ergeben einen Taupunkt von 9,27 °C."
+ },
+ "t": {
+  "titulo": "Taupunkt oder relative Luftfeuchtigkeit berechnen",
+  "modo": "Was möchten Sie berechnen?",
+  "modo_rocio": "Taupunkt",
+  "modo_hum": "Relative Luftfeuchtigkeit",
+  "unidad_t": "Temperatureinheit",
+  "temperatura": "Lufttemperatur",
+  "humedad": "Relative Luftfeuchtigkeit",
+  "ayuda_hum": "Von 1 bis 100 %.",
+  "rocio": "Taupunkt",
+  "ayuda_rocio": "Darf nicht höher als die Lufttemperatur sein.",
+  "res_rocio": "Taupunkt",
+  "res_hum": "Relative Luftfeuchtigkeit",
+  "nota_rocio": "Bei {t} und {h} % Luftfeuchtigkeit",
+  "nota_hum": "Bei {t} und einem Taupunkt von {r}",
+  "res_aire": "Lufttemperatur",
+  "res_dep": "Luft minus Taupunkt",
+  "res_ps": "Sättigungsdampfdruck",
+  "res_pv": "Tatsächlicher Dampfdruck",
+  "graf_titulo": "Taupunkt in Abhängigkeit von der relativen Luftfeuchtigkeit",
+  "eje_x": "Relative Luftfeuchtigkeit (%)",
+  "aria_graf": "Taupunkt in Abhängigkeit von der relativen Luftfeuchtigkeit, die Lufttemperatur als gestrichelte Linie",
+  "leer": "Luftfeuchtigkeit {h} %: Taupunkt {s}",
+  "voz_rocio": "Taupunkt: {s}.",
+  "voz_hum": "Relative Luftfeuchtigkeit: {h} %."
+ },
+ "err": {
+  "temperatura": "Geben Sie eine Temperatur zwischen −40 und 50 °C (−40 bis 122 °F) ein.",
+  "humedad": "Die relative Luftfeuchtigkeit muss zwischen 1 und 100 % liegen.",
+  "rocio": "Der Taupunkt darf nicht über der Lufttemperatur und nicht unter −60 °C (−76 °F) liegen."
+ },
+ "cfg": {
+  "campos": {
+   "temperatura_c": {
+    "min": -40,
+    "max": 50,
+    "rmin": -10,
+    "rmax": 45,
+    "paso_rango": 1,
+    "valor": 22
+   },
+   "temperatura_f": {
+    "min": -40,
+    "max": 122,
+    "rmin": 15,
+    "rmax": 113,
+    "paso_rango": 1,
+    "valor": 72
+   },
+   "humedad": {
+    "min": 1,
+    "max": 100,
+    "rmin": 5,
+    "rmax": 100,
+    "paso_rango": 1,
+    "valor": 65
+   },
+   "rocio_c": {
+    "min": -60,
+    "max": 50,
+    "rmin": -20,
+    "rmax": 40,
+    "paso_rango": 1,
+    "valor": 15
+   },
+   "rocio_f": {
+    "min": -76,
+    "max": 122,
+    "rmin": -5,
+    "rmax": 105,
+    "paso_rango": 1,
+    "valor": 59
+   }
+  },
+  "unidad_t": "c"
+ }
+}

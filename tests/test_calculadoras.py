@@ -359,7 +359,7 @@ class PaisesEIdiomas(unittest.TestCase):
             self.assertIn('"priceCurrency": "' + idiomas.info(loc)["moneda"] + '"', html)
             self.assertRegex(html, r'"locale":\s*"' + idiomas.info(loc)["js_locale"] + '"')
             if "cuota" in f["modulo"] or "coche" in f["modulo"] or "interes" in f["modulo"]:
-                self.assertIn(f'<span class="cx-uni">{MONEDA[loc]}</span>', html, t["id"])
+                self.assertIn(f'<span class="cx-uni">{MONEDA[loc]}', html, t["id"])  # «€» o «€/kWh»
             # los textos de la página no son los del español
             self.assertNotIn("Tu caso concreto puede variar.", html)
             # el cálculo, expuesto con el formato del país

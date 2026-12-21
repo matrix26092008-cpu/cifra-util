@@ -15,6 +15,7 @@
   "service.destatis.de",
   "syrte.obspm.fr",
   "technology.blog.gov.uk",
+  "www.aemet.es",
   "www.arera.it",
   "www.bafin.de",
   "www.bancaditalia.it",
@@ -30,6 +31,7 @@
   "www.cnmv.es",
   "www.consumerfinance.gov",
   "www.destatis.de",
+  "www.ecb.europa.eu",
   "www.education.gouv.fr",
   "www.efficienzaenergetica.enea.it",
   "www.efsa.europa.eu",
@@ -71,7 +73,9 @@
   "www.umweltbundesamt.de",
   "www.uscourts.gov",
   "www.vehicle-certification-agency.gov.uk",
+  "www.weather.gov",
   "www.who.int",
+  "www.wpc.ncep.noaa.gov",
   "www1.eere.energy.gov",
   "www2.census.gov"
  ],
@@ -45949,6 +45953,3190 @@
    "calculadora": "velocidad_conversion",
    "idioma": "it",
    "pais": "IT"
+  },
+  {
+   "id": "conversor_divisas_bce",
+   "descripcion": "Convierte un importe entre dos divisas con los tipos de cambio de referencia del euro que publica el Banco Central Europeo, con cruce a través del euro y la fecha del tipo.",
+   "fuente": "Banco Central Europeo (BCE), tipos de cambio de referencia del euro (euro foreign exchange reference rates), fichero eurofxref-hist",
+   "url_fuente": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Página del BCE «Euro foreign exchange reference rates» (abierta y leída el 21/12/2026; en inglés): «The reference rates are usually updated at around 16:00 CET every working day, except on TARGET closing days. They are based on the daily concertation procedure between central banks across Europe, which normally takes place around 14:10 CET. The reference rates are published for information purposes only. Using the rates for transaction purposes is strongly discouraged.» Los tipos se expresan como unidades de divisa por 1 euro («All currencies quoted against the euro (base currency)»). https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+    "Fichero abierto del BCE eurofxref-hist.zip (descargado y leído el 21/12/2026): CSV diario con una columna por divisa y la fecha en la primera columna; los valores son unidades de divisa por 1 euro. El cruce entre dos divisas A y B a través del euro es el cociente de sus tipos con el euro; los esperados de los casos salen de aritmética exacta con fracciones sobre los valores del fichero, no del módulo. https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+    "Aviso legal y copyright del BCE (abierto el 21/12/2026; en inglés): los usuarios pueden hacer uso libre de la información de la web si se reproduce con exactitud y se cita al BCE como fuente. https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html"
+   ],
+   "formula": "Importe en EUR = importe / tipo(origen); importe convertido = importe en EUR · tipo(destino) = importe · tipo(destino) / tipo(origen). Tipo = unidades de la divisa por 1 EUR (el euro vale 1), tipos de referencia del BCE de la fecha elegida",
+   "verificado_el": "2026-12-21",
+   "modulo": "conversor_divisas_bce",
+   "usa_datos": "bce_tipos_cambio",
+   "avisos_obligatorios": [
+    "solo con fines informativos"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "importe": 100,
+      "de": "EUR",
+      "a": "USD",
+      "fecha": "2026-12-21"
+     },
+     "esperado": 107.07,
+     "esperado_detalle": {
+      "importe_eur": 100.0,
+      "tipo_de": 1.0,
+      "tipo_a": 1.0707,
+      "fecha": "2026-12-21",
+      "tipo": 1.0707
+     },
+     "origen": "Fichero del BCE (eurofxref-hist), 2026-12-21: EUR = 1 y USD = 1,0707 por 1 EUR; 100 / 1 = 100,0 EUR; 100,0 × 1,0707 = 107,07 USD (aritmética exacta con fracciones sobre los tipos publicados)"
+    },
+    {
+     "entrada": {
+      "importe": 100,
+      "de": "USD",
+      "a": "EUR",
+      "fecha": "2026-12-21"
+     },
+     "esperado": 93.4,
+     "esperado_detalle": {
+      "importe_eur": 93.4,
+      "tipo_de": 1.0707,
+      "tipo_a": 1.0,
+      "fecha": "2026-12-21",
+      "tipo": 0.934
+     },
+     "origen": "Fichero del BCE (eurofxref-hist), 2026-12-21: USD = 1,0707 y EUR = 1 por 1 EUR; 100 / 1,0707 = 93,396843 EUR; 93,396843 × 1 = 93,396843 EUR (aritmética exacta con fracciones sobre los tipos publicados)"
+    },
+    {
+     "entrada": {
+      "importe": 250,
+      "de": "GBP",
+      "a": "JPY",
+      "fecha": "2026-12-18"
+     },
+     "esperado": 51665.91,
+     "esperado_detalle": {
+      "importe_eur": 298.87,
+      "tipo_de": 0.83648,
+      "tipo_a": 172.87,
+      "fecha": "2026-12-18",
+      "tipo": 206.6636
+     },
+     "origen": "Fichero del BCE (eurofxref-hist), 2026-12-18: GBP = 0,83648 y JPY = 172,87 por 1 EUR; 250 / 0,83648 = 298,871461 EUR; 298,871461 × 172,87 = 51665,909526 JPY (aritmética exacta con fracciones sobre los tipos publicados)"
+    },
+    {
+     "entrada": {
+      "importe": 1000,
+      "de": "USD",
+      "a": "USD",
+      "fecha": "2026-12-21"
+     },
+     "esperado": 1000.0,
+     "esperado_detalle": {
+      "importe_eur": 933.97,
+      "tipo_de": 1.0707,
+      "tipo_a": 1.0707,
+      "fecha": "2026-12-21",
+      "tipo": 1.0
+     },
+     "origen": "Fichero del BCE (eurofxref-hist), 2026-12-21: USD = 1,0707 y USD = 1,0707 por 1 EUR; 1000 / 1,0707 = 933,968432 EUR; 933,968432 × 1,0707 = 1000,0 USD (aritmética exacta con fracciones sobre los tipos publicados); caso límite: misma divisa de origen y destino, el importe no cambia"
+    },
+    {
+     "entrada": {
+      "importe": 50000,
+      "de": "JPY",
+      "a": "CHF",
+      "fecha": "2026-11-20"
+     },
+     "esperado": 264.5,
+     "esperado_detalle": {
+      "importe_eur": 286.78,
+      "tipo_de": 174.35,
+      "tipo_a": 0.9223,
+      "fecha": "2026-11-20",
+      "tipo": 0.0053
+     },
+     "origen": "Fichero del BCE (eurofxref-hist), 2026-11-20: JPY = 174,35 y CHF = 0,9223 por 1 EUR; 50000 / 174,35 = 286,779467 EUR; 286,779467 × 0,9223 = 264,496702 CHF (aritmética exacta con fracciones sobre los tipos publicados)"
+    },
+    {
+     "entrada": {
+      "importe": 0.01,
+      "de": "SEK",
+      "a": "NOK",
+      "fecha": "2026-09-15"
+     },
+     "esperado": 0.0096,
+     "esperado_detalle": {
+      "importe_eur": 0.0,
+      "tipo_de": 11.274,
+      "tipo_a": 10.785,
+      "fecha": "2026-09-15"
+     },
+     "origen": "Fichero del BCE (eurofxref-hist), 2026-09-15: SEK = 11,274 y NOK = 10,785 por 1 EUR; 0,01 / 11,274 = 0,000887 EUR; 0,000887 × 10,785 = 0,009566 NOK (aritmética exacta con fracciones sobre los tipos publicados); caso límite: importe mínimo admitido (0,01)"
+    },
+    {
+     "entrada": {
+      "importe": 1000000,
+      "de": "INR",
+      "a": "KRW",
+      "fecha": "2026-10-15"
+     },
+     "esperado": 14158707.27,
+     "esperado_detalle": {
+      "importe_eur": 9386.08,
+      "tipo_de": 106.5408,
+      "tipo_a": 1508.48,
+      "fecha": "2026-10-15",
+      "tipo": 14.1587
+     },
+     "origen": "Fichero del BCE (eurofxref-hist), 2026-10-15: INR = 106,5408 y KRW = 1508,48 por 1 EUR; 1000000 / 106,5408 = 9386,075569 EUR; 9386,075569 × 1508,48 = 14158707,274584 KRW (aritmética exacta con fracciones sobre los tipos publicados); importe grande"
+    },
+    {
+     "entrada": {
+      "importe": 1234.56,
+      "de": "AUD",
+      "a": "CAD",
+      "fecha": "2026-12-21"
+     },
+     "esperado": 1153.39,
+     "esperado_detalle": {
+      "importe_eur": 747.45,
+      "tipo_de": 1.6517,
+      "tipo_a": 1.5431,
+      "fecha": "2026-12-21",
+      "tipo": 0.9342
+     },
+     "origen": "Fichero del BCE (eurofxref-hist), 2026-12-21: AUD = 1,6517 y CAD = 1,5431 por 1 EUR; 1234,56 / 1,6517 = 747,448084 EUR; 747,448084 × 1,5431 = 1153,387138 CAD (aritmética exacta con fracciones sobre los tipos publicados)"
+    },
+    {
+     "entrada": {
+      "importe": 500,
+      "de": "CHF",
+      "a": "EUR"
+     },
+     "esperado": 538.97,
+     "esperado_detalle": {
+      "importe_eur": 538.97,
+      "tipo_de": 0.9277,
+      "tipo_a": 1.0,
+      "fecha": "2026-12-21",
+      "tipo": 1.0779
+     },
+     "origen": "Fichero del BCE (eurofxref-hist), 2026-12-21: CHF = 0,9277 y EUR = 1 por 1 EUR; 500 / 0,9277 = 538,967339 EUR; 538,967339 × 1 = 538,967339 EUR (aritmética exacta con fracciones sobre los tipos publicados); sin fecha se usa el último día publicado (2026-12-21)"
+    }
+   ]
+  },
+  {
+   "id": "conversor_divisas_bce__de",
+   "descripcion": "Rechnet einen Betrag zwischen zwei Währungen mit den Euro-Referenzkursen der Europäischen Zentralbank um, als Kreuzkurs über den Euro und mit dem Datum des Kurses.",
+   "fuente": "Europäische Zentralbank (EZB), Euro-Referenzkurse (euro foreign exchange reference rates), Datei eurofxref-hist",
+   "url_fuente": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "EZB-Seite «Euro foreign exchange reference rates» (geöffnet und gelesen am 21/12/2026; englisch): «The reference rates are usually updated at around 16:00 CET every working day, except on TARGET closing days. They are based on the daily concertation procedure between central banks across Europe, which normally takes place around 14:10 CET. The reference rates are published for information purposes only. Using the rates for transaction purposes is strongly discouraged.» Die Kurse sind Einheiten der Währung je 1 Euro («All currencies quoted against the euro (base currency)»). https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+    "Offene EZB-Datei eurofxref-hist.zip (heruntergeladen und gelesen am 21/12/2026): tägliche CSV-Datei mit einer Spalte je Währung und dem Datum in der ersten Spalte; die Werte sind Einheiten der Währung je 1 Euro. Der Kreuzkurs zwischen den Währungen A und B über den Euro ist der Quotient ihrer Euro-Kurse; die erwarteten Werte der Testfälle stammen aus exakter Bruchrechnung mit den Werten der Datei, nicht aus dem Modul. https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+    "Haftungsausschluss und Copyright der EZB (geöffnet am 21/12/2026; englisch): Die Informationen der Website dürfen frei verwendet werden, wenn sie korrekt wiedergegeben werden und die EZB als Quelle genannt wird. https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html"
+   ],
+   "formula": "Betrag in EUR = Betrag / Kurs(Ausgang); umgerechneter Betrag = Betrag in EUR · Kurs(Ziel) = Betrag · Kurs(Ziel) / Kurs(Ausgang). Kurs = Einheiten der Währung je 1 EUR (der Euro ist 1), EZB-Referenzkurse des gewählten Datums",
+   "verificado_el": "2026-12-21",
+   "modulo": "conversor_divisas_bce",
+   "usa_datos": "bce_tipos_cambio",
+   "avisos_obligatorios": [
+    "nur zu Informationszwecken"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "importe": 100,
+      "de": "EUR",
+      "a": "USD",
+      "fecha": "2026-12-21"
+     },
+     "esperado": 107.07,
+     "esperado_detalle": {
+      "importe_eur": 100.0,
+      "tipo_de": 1.0,
+      "tipo_a": 1.0707,
+      "fecha": "2026-12-21",
+      "tipo": 1.0707
+     },
+     "origen": "EZB-Datei (eurofxref-hist), 2026-12-21: EUR = 1 und USD = 1,0707 je 1 EUR; 100 / 1 = 100,0 EUR; 100,0 × 1,0707 = 107,07 USD (exakte Bruchrechnung mit den veröffentlichten Kursen)"
+    },
+    {
+     "entrada": {
+      "importe": 100,
+      "de": "USD",
+      "a": "EUR",
+      "fecha": "2026-12-21"
+     },
+     "esperado": 93.4,
+     "esperado_detalle": {
+      "importe_eur": 93.4,
+      "tipo_de": 1.0707,
+      "tipo_a": 1.0,
+      "fecha": "2026-12-21",
+      "tipo": 0.934
+     },
+     "origen": "EZB-Datei (eurofxref-hist), 2026-12-21: USD = 1,0707 und EUR = 1 je 1 EUR; 100 / 1,0707 = 93,396843 EUR; 93,396843 × 1 = 93,396843 EUR (exakte Bruchrechnung mit den veröffentlichten Kursen)"
+    },
+    {
+     "entrada": {
+      "importe": 250,
+      "de": "GBP",
+      "a": "JPY",
+      "fecha": "2026-12-18"
+     },
+     "esperado": 51665.91,
+     "esperado_detalle": {
+      "importe_eur": 298.87,
+      "tipo_de": 0.83648,
+      "tipo_a": 172.87,
+      "fecha": "2026-12-18",
+      "tipo": 206.6636
+     },
+     "origen": "EZB-Datei (eurofxref-hist), 2026-12-18: GBP = 0,83648 und JPY = 172,87 je 1 EUR; 250 / 0,83648 = 298,871461 EUR; 298,871461 × 172,87 = 51665,909526 JPY (exakte Bruchrechnung mit den veröffentlichten Kursen)"
+    },
+    {
+     "entrada": {
+      "importe": 1000,
+      "de": "USD",
+      "a": "USD",
+      "fecha": "2026-12-21"
+     },
+     "esperado": 1000.0,
+     "esperado_detalle": {
+      "importe_eur": 933.97,
+      "tipo_de": 1.0707,
+      "tipo_a": 1.0707,
+      "fecha": "2026-12-21",
+      "tipo": 1.0
+     },
+     "origen": "EZB-Datei (eurofxref-hist), 2026-12-21: USD = 1,0707 und USD = 1,0707 je 1 EUR; 1000 / 1,0707 = 933,968432 EUR; 933,968432 × 1,0707 = 1000,0 USD (exakte Bruchrechnung mit den veröffentlichten Kursen); Grenzfall: gleiche Ausgangs- und Zielwährung, der Betrag ändert sich nicht"
+    },
+    {
+     "entrada": {
+      "importe": 50000,
+      "de": "JPY",
+      "a": "CHF",
+      "fecha": "2026-11-20"
+     },
+     "esperado": 264.5,
+     "esperado_detalle": {
+      "importe_eur": 286.78,
+      "tipo_de": 174.35,
+      "tipo_a": 0.9223,
+      "fecha": "2026-11-20",
+      "tipo": 0.0053
+     },
+     "origen": "EZB-Datei (eurofxref-hist), 2026-11-20: JPY = 174,35 und CHF = 0,9223 je 1 EUR; 50000 / 174,35 = 286,779467 EUR; 286,779467 × 0,9223 = 264,496702 CHF (exakte Bruchrechnung mit den veröffentlichten Kursen)"
+    },
+    {
+     "entrada": {
+      "importe": 0.01,
+      "de": "SEK",
+      "a": "NOK",
+      "fecha": "2026-09-15"
+     },
+     "esperado": 0.0096,
+     "esperado_detalle": {
+      "importe_eur": 0.0,
+      "tipo_de": 11.274,
+      "tipo_a": 10.785,
+      "fecha": "2026-09-15"
+     },
+     "origen": "EZB-Datei (eurofxref-hist), 2026-09-15: SEK = 11,274 und NOK = 10,785 je 1 EUR; 0,01 / 11,274 = 0,000887 EUR; 0,000887 × 10,785 = 0,009566 NOK (exakte Bruchrechnung mit den veröffentlichten Kursen); Grenzfall: kleinster zulässiger Betrag (0,01)"
+    },
+    {
+     "entrada": {
+      "importe": 1000000,
+      "de": "INR",
+      "a": "KRW",
+      "fecha": "2026-10-15"
+     },
+     "esperado": 14158707.27,
+     "esperado_detalle": {
+      "importe_eur": 9386.08,
+      "tipo_de": 106.5408,
+      "tipo_a": 1508.48,
+      "fecha": "2026-10-15",
+      "tipo": 14.1587
+     },
+     "origen": "EZB-Datei (eurofxref-hist), 2026-10-15: INR = 106,5408 und KRW = 1508,48 je 1 EUR; 1000000 / 106,5408 = 9386,075569 EUR; 9386,075569 × 1508,48 = 14158707,274584 KRW (exakte Bruchrechnung mit den veröffentlichten Kursen); großer Betrag"
+    },
+    {
+     "entrada": {
+      "importe": 1234.56,
+      "de": "AUD",
+      "a": "CAD",
+      "fecha": "2026-12-21"
+     },
+     "esperado": 1153.39,
+     "esperado_detalle": {
+      "importe_eur": 747.45,
+      "tipo_de": 1.6517,
+      "tipo_a": 1.5431,
+      "fecha": "2026-12-21",
+      "tipo": 0.9342
+     },
+     "origen": "EZB-Datei (eurofxref-hist), 2026-12-21: AUD = 1,6517 und CAD = 1,5431 je 1 EUR; 1234,56 / 1,6517 = 747,448084 EUR; 747,448084 × 1,5431 = 1153,387138 CAD (exakte Bruchrechnung mit den veröffentlichten Kursen)"
+    },
+    {
+     "entrada": {
+      "importe": 500,
+      "de": "CHF",
+      "a": "EUR"
+     },
+     "esperado": 538.97,
+     "esperado_detalle": {
+      "importe_eur": 538.97,
+      "tipo_de": 0.9277,
+      "tipo_a": 1.0,
+      "fecha": "2026-12-21",
+      "tipo": 1.0779
+     },
+     "origen": "EZB-Datei (eurofxref-hist), 2026-12-21: CHF = 0,9277 und EUR = 1 je 1 EUR; 500 / 0,9277 = 538,967339 EUR; 538,967339 × 1 = 538,967339 EUR (exakte Bruchrechnung mit den veröffentlichten Kursen); ohne Datum gilt der zuletzt veröffentlichte Tag (2026-12-21)"
+    }
+   ],
+   "calculadora": "conversor_divisas_bce",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "conversor_divisas_bce__en-gb",
+   "descripcion": "Converts an amount between two currencies with the euro foreign exchange reference rates published by the European Central Bank, as a cross rate through the euro, showing the date of the rate.",
+   "fuente": "European Central Bank (ECB), euro foreign exchange reference rates, file eurofxref-hist",
+   "url_fuente": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "ECB page «Euro foreign exchange reference rates» (opened and read on 21/12/2026): «The reference rates are usually updated at around 16:00 CET every working day, except on TARGET closing days. They are based on the daily concertation procedure between central banks across Europe, which normally takes place around 14:10 CET. The reference rates are published for information purposes only. Using the rates for transaction purposes is strongly discouraged.» Rates are quoted as units of currency per 1 euro («All currencies quoted against the euro (base currency)»). https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+    "ECB open file eurofxref-hist.zip (downloaded and read on 21/12/2026): daily CSV with one column per currency and the date in the first column; values are units of currency per 1 euro. The cross rate between currencies A and B through the euro is the ratio of their euro rates; the expected values of the test cases come from exact fraction arithmetic on the values in the file, not from the module. https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+    "ECB disclaimer and copyright page (opened on 21/12/2026): users may make free use of the information on the website provided it is reproduced accurately and the ECB is cited as the source. https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html"
+   ],
+   "formula": "Amount in EUR = amount / rate(from); converted amount = amount in EUR · rate(to) = amount · rate(to) / rate(from). Rate = units of the currency per 1 EUR (the euro is 1), ECB reference rates of the chosen date",
+   "verificado_el": "2026-12-21",
+   "modulo": "conversor_divisas_bce",
+   "usa_datos": "bce_tipos_cambio",
+   "avisos_obligatorios": [
+    "for information purposes only"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "importe": 100,
+      "de": "EUR",
+      "a": "USD",
+      "fecha": "2026-12-21"
+     },
+     "esperado": 107.07,
+     "esperado_detalle": {
+      "importe_eur": 100.0,
+      "tipo_de": 1.0,
+      "tipo_a": 1.0707,
+      "fecha": "2026-12-21",
+      "tipo": 1.0707
+     },
+     "origen": "ECB file (eurofxref-hist), 2026-12-21: EUR = 1 and USD = 1.0707 per 1 EUR; 100 / 1 = 100.0 EUR; 100.0 × 1.0707 = 107.07 USD (exact fraction arithmetic on the published rates)"
+    },
+    {
+     "entrada": {
+      "importe": 100,
+      "de": "USD",
+      "a": "EUR",
+      "fecha": "2026-12-21"
+     },
+     "esperado": 93.4,
+     "esperado_detalle": {
+      "importe_eur": 93.4,
+      "tipo_de": 1.0707,
+      "tipo_a": 1.0,
+      "fecha": "2026-12-21",
+      "tipo": 0.934
+     },
+     "origen": "ECB file (eurofxref-hist), 2026-12-21: USD = 1.0707 and EUR = 1 per 1 EUR; 100 / 1.0707 = 93.396843 EUR; 93.396843 × 1 = 93.396843 EUR (exact fraction arithmetic on the published rates)"
+    },
+    {
+     "entrada": {
+      "importe": 250,
+      "de": "GBP",
+      "a": "JPY",
+      "fecha": "2026-12-18"
+     },
+     "esperado": 51665.91,
+     "esperado_detalle": {
+      "importe_eur": 298.87,
+      "tipo_de": 0.83648,
+      "tipo_a": 172.87,
+      "fecha": "2026-12-18",
+      "tipo": 206.6636
+     },
+     "origen": "ECB file (eurofxref-hist), 2026-12-18: GBP = 0.83648 and JPY = 172.87 per 1 EUR; 250 / 0.83648 = 298.871461 EUR; 298.871461 × 172.87 = 51665.909526 JPY (exact fraction arithmetic on the published rates)"
+    },
+    {
+     "entrada": {
+      "importe": 1000,
+      "de": "USD",
+      "a": "USD",
+      "fecha": "2026-12-21"
+     },
+     "esperado": 1000.0,
+     "esperado_detalle": {
+      "importe_eur": 933.97,
+      "tipo_de": 1.0707,
+      "tipo_a": 1.0707,
+      "fecha": "2026-12-21",
+      "tipo": 1.0
+     },
+     "origen": "ECB file (eurofxref-hist), 2026-12-21: USD = 1.0707 and USD = 1.0707 per 1 EUR; 1000 / 1.0707 = 933.968432 EUR; 933.968432 × 1.0707 = 1000.0 USD (exact fraction arithmetic on the published rates); edge case: same source and target currency, the amount does not change"
+    },
+    {
+     "entrada": {
+      "importe": 50000,
+      "de": "JPY",
+      "a": "CHF",
+      "fecha": "2026-11-20"
+     },
+     "esperado": 264.5,
+     "esperado_detalle": {
+      "importe_eur": 286.78,
+      "tipo_de": 174.35,
+      "tipo_a": 0.9223,
+      "fecha": "2026-11-20",
+      "tipo": 0.0053
+     },
+     "origen": "ECB file (eurofxref-hist), 2026-11-20: JPY = 174.35 and CHF = 0.9223 per 1 EUR; 50000 / 174.35 = 286.779467 EUR; 286.779467 × 0.9223 = 264.496702 CHF (exact fraction arithmetic on the published rates)"
+    },
+    {
+     "entrada": {
+      "importe": 0.01,
+      "de": "SEK",
+      "a": "NOK",
+      "fecha": "2026-09-15"
+     },
+     "esperado": 0.0096,
+     "esperado_detalle": {
+      "importe_eur": 0.0,
+      "tipo_de": 11.274,
+      "tipo_a": 10.785,
+      "fecha": "2026-09-15"
+     },
+     "origen": "ECB file (eurofxref-hist), 2026-09-15: SEK = 11.274 and NOK = 10.785 per 1 EUR; 0.01 / 11.274 = 0.000887 EUR; 0.000887 × 10.785 = 0.009566 NOK (exact fraction arithmetic on the published rates); edge case: smallest amount accepted (0.01)"
+    },
+    {
+     "entrada": {
+      "importe": 1000000,
+      "de": "INR",
+      "a": "KRW",
+      "fecha": "2026-10-15"
+     },
+     "esperado": 14158707.27,
+     "esperado_detalle": {
+      "importe_eur": 9386.08,
+      "tipo_de": 106.5408,
+      "tipo_a": 1508.48,
+      "fecha": "2026-10-15",
+      "tipo": 14.1587
+     },
+     "origen": "ECB file (eurofxref-hist), 2026-10-15: INR = 106.5408 and KRW = 1508.48 per 1 EUR; 1000000 / 106.5408 = 9386.075569 EUR; 9386.075569 × 1508.48 = 14158707.274584 KRW (exact fraction arithmetic on the published rates); large amount"
+    },
+    {
+     "entrada": {
+      "importe": 1234.56,
+      "de": "AUD",
+      "a": "CAD",
+      "fecha": "2026-12-21"
+     },
+     "esperado": 1153.39,
+     "esperado_detalle": {
+      "importe_eur": 747.45,
+      "tipo_de": 1.6517,
+      "tipo_a": 1.5431,
+      "fecha": "2026-12-21",
+      "tipo": 0.9342
+     },
+     "origen": "ECB file (eurofxref-hist), 2026-12-21: AUD = 1.6517 and CAD = 1.5431 per 1 EUR; 1234.56 / 1.6517 = 747.448084 EUR; 747.448084 × 1.5431 = 1153.387138 CAD (exact fraction arithmetic on the published rates)"
+    },
+    {
+     "entrada": {
+      "importe": 500,
+      "de": "CHF",
+      "a": "EUR"
+     },
+     "esperado": 538.97,
+     "esperado_detalle": {
+      "importe_eur": 538.97,
+      "tipo_de": 0.9277,
+      "tipo_a": 1.0,
+      "fecha": "2026-12-21",
+      "tipo": 1.0779
+     },
+     "origen": "ECB file (eurofxref-hist), 2026-12-21: CHF = 0.9277 and EUR = 1 per 1 EUR; 500 / 0.9277 = 538.967339 EUR; 538.967339 × 1 = 538.967339 EUR (exact fraction arithmetic on the published rates); with no date the latest published day (2026-12-21) is used"
+    }
+   ],
+   "calculadora": "conversor_divisas_bce",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "conversor_divisas_bce__en-us",
+   "descripcion": "Converts an amount between two currencies with the euro foreign exchange reference rates published by the European Central Bank, as a cross rate through the euro, showing the date of the rate.",
+   "fuente": "European Central Bank (ECB), euro foreign exchange reference rates, file eurofxref-hist",
+   "url_fuente": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "ECB page «Euro foreign exchange reference rates» (opened and read on 12/21/2026): «The reference rates are usually updated at around 16:00 CET every working day, except on TARGET closing days. They are based on the daily concertation procedure between central banks across Europe, which normally takes place around 14:10 CET. The reference rates are published for information purposes only. Using the rates for transaction purposes is strongly discouraged.» Rates are quoted as units of currency per 1 euro («All currencies quoted against the euro (base currency)»). https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+    "ECB open file eurofxref-hist.zip (downloaded and read on 12/21/2026): daily CSV with one column per currency and the date in the first column; values are units of currency per 1 euro. The cross rate between currencies A and B through the euro is the ratio of their euro rates; the expected values of the test cases come from exact fraction arithmetic on the values in the file, not from the module. https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+    "ECB disclaimer and copyright page (opened on 12/21/2026): users may make free use of the information on the website provided it is reproduced accurately and the ECB is cited as the source. https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html"
+   ],
+   "formula": "Amount in EUR = amount / rate(from); converted amount = amount in EUR · rate(to) = amount · rate(to) / rate(from). Rate = units of the currency per 1 EUR (the euro is 1), ECB reference rates of the chosen date",
+   "verificado_el": "2026-12-21",
+   "modulo": "conversor_divisas_bce",
+   "usa_datos": "bce_tipos_cambio",
+   "avisos_obligatorios": [
+    "for information purposes only"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "importe": 100,
+      "de": "EUR",
+      "a": "USD",
+      "fecha": "2026-12-21"
+     },
+     "esperado": 107.07,
+     "esperado_detalle": {
+      "importe_eur": 100.0,
+      "tipo_de": 1.0,
+      "tipo_a": 1.0707,
+      "fecha": "2026-12-21",
+      "tipo": 1.0707
+     },
+     "origen": "ECB file (eurofxref-hist), 2026-12-21: EUR = 1 and USD = 1.0707 per 1 EUR; 100 / 1 = 100.0 EUR; 100.0 × 1.0707 = 107.07 USD (exact fraction arithmetic on the published rates)"
+    },
+    {
+     "entrada": {
+      "importe": 100,
+      "de": "USD",
+      "a": "EUR",
+      "fecha": "2026-12-21"
+     },
+     "esperado": 93.4,
+     "esperado_detalle": {
+      "importe_eur": 93.4,
+      "tipo_de": 1.0707,
+      "tipo_a": 1.0,
+      "fecha": "2026-12-21",
+      "tipo": 0.934
+     },
+     "origen": "ECB file (eurofxref-hist), 2026-12-21: USD = 1.0707 and EUR = 1 per 1 EUR; 100 / 1.0707 = 93.396843 EUR; 93.396843 × 1 = 93.396843 EUR (exact fraction arithmetic on the published rates)"
+    },
+    {
+     "entrada": {
+      "importe": 250,
+      "de": "GBP",
+      "a": "JPY",
+      "fecha": "2026-12-18"
+     },
+     "esperado": 51665.91,
+     "esperado_detalle": {
+      "importe_eur": 298.87,
+      "tipo_de": 0.83648,
+      "tipo_a": 172.87,
+      "fecha": "2026-12-18",
+      "tipo": 206.6636
+     },
+     "origen": "ECB file (eurofxref-hist), 2026-12-18: GBP = 0.83648 and JPY = 172.87 per 1 EUR; 250 / 0.83648 = 298.871461 EUR; 298.871461 × 172.87 = 51665.909526 JPY (exact fraction arithmetic on the published rates)"
+    },
+    {
+     "entrada": {
+      "importe": 1000,
+      "de": "USD",
+      "a": "USD",
+      "fecha": "2026-12-21"
+     },
+     "esperado": 1000.0,
+     "esperado_detalle": {
+      "importe_eur": 933.97,
+      "tipo_de": 1.0707,
+      "tipo_a": 1.0707,
+      "fecha": "2026-12-21",
+      "tipo": 1.0
+     },
+     "origen": "ECB file (eurofxref-hist), 2026-12-21: USD = 1.0707 and USD = 1.0707 per 1 EUR; 1000 / 1.0707 = 933.968432 EUR; 933.968432 × 1.0707 = 1000.0 USD (exact fraction arithmetic on the published rates); edge case: same source and target currency, the amount does not change"
+    },
+    {
+     "entrada": {
+      "importe": 50000,
+      "de": "JPY",
+      "a": "CHF",
+      "fecha": "2026-11-20"
+     },
+     "esperado": 264.5,
+     "esperado_detalle": {
+      "importe_eur": 286.78,
+      "tipo_de": 174.35,
+      "tipo_a": 0.9223,
+      "fecha": "2026-11-20",
+      "tipo": 0.0053
+     },
+     "origen": "ECB file (eurofxref-hist), 2026-11-20: JPY = 174.35 and CHF = 0.9223 per 1 EUR; 50000 / 174.35 = 286.779467 EUR; 286.779467 × 0.9223 = 264.496702 CHF (exact fraction arithmetic on the published rates)"
+    },
+    {
+     "entrada": {
+      "importe": 0.01,
+      "de": "SEK",
+      "a": "NOK",
+      "fecha": "2026-09-15"
+     },
+     "esperado": 0.0096,
+     "esperado_detalle": {
+      "importe_eur": 0.0,
+      "tipo_de": 11.274,
+      "tipo_a": 10.785,
+      "fecha": "2026-09-15"
+     },
+     "origen": "ECB file (eurofxref-hist), 2026-09-15: SEK = 11.274 and NOK = 10.785 per 1 EUR; 0.01 / 11.274 = 0.000887 EUR; 0.000887 × 10.785 = 0.009566 NOK (exact fraction arithmetic on the published rates); edge case: smallest amount accepted (0.01)"
+    },
+    {
+     "entrada": {
+      "importe": 1000000,
+      "de": "INR",
+      "a": "KRW",
+      "fecha": "2026-10-15"
+     },
+     "esperado": 14158707.27,
+     "esperado_detalle": {
+      "importe_eur": 9386.08,
+      "tipo_de": 106.5408,
+      "tipo_a": 1508.48,
+      "fecha": "2026-10-15",
+      "tipo": 14.1587
+     },
+     "origen": "ECB file (eurofxref-hist), 2026-10-15: INR = 106.5408 and KRW = 1508.48 per 1 EUR; 1000000 / 106.5408 = 9386.075569 EUR; 9386.075569 × 1508.48 = 14158707.274584 KRW (exact fraction arithmetic on the published rates); large amount"
+    },
+    {
+     "entrada": {
+      "importe": 1234.56,
+      "de": "AUD",
+      "a": "CAD",
+      "fecha": "2026-12-21"
+     },
+     "esperado": 1153.39,
+     "esperado_detalle": {
+      "importe_eur": 747.45,
+      "tipo_de": 1.6517,
+      "tipo_a": 1.5431,
+      "fecha": "2026-12-21",
+      "tipo": 0.9342
+     },
+     "origen": "ECB file (eurofxref-hist), 2026-12-21: AUD = 1.6517 and CAD = 1.5431 per 1 EUR; 1234.56 / 1.6517 = 747.448084 EUR; 747.448084 × 1.5431 = 1153.387138 CAD (exact fraction arithmetic on the published rates)"
+    },
+    {
+     "entrada": {
+      "importe": 500,
+      "de": "CHF",
+      "a": "EUR"
+     },
+     "esperado": 538.97,
+     "esperado_detalle": {
+      "importe_eur": 538.97,
+      "tipo_de": 0.9277,
+      "tipo_a": 1.0,
+      "fecha": "2026-12-21",
+      "tipo": 1.0779
+     },
+     "origen": "ECB file (eurofxref-hist), 2026-12-21: CHF = 0.9277 and EUR = 1 per 1 EUR; 500 / 0.9277 = 538.967339 EUR; 538.967339 × 1 = 538.967339 EUR (exact fraction arithmetic on the published rates); with no date the latest published day (2026-12-21) is used"
+    }
+   ],
+   "calculadora": "conversor_divisas_bce",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "conversor_divisas_bce__fr",
+   "descripcion": "Convertit un montant entre deux devises avec les taux de change de référence de l’euro publiés par la Banque centrale européenne, en taux croisé via l’euro et avec la date du taux.",
+   "fuente": "Banque centrale européenne (BCE), taux de change de référence de l’euro (euro foreign exchange reference rates), fichier eurofxref-hist",
+   "url_fuente": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Page de la BCE « Euro foreign exchange reference rates » (ouverte et lue le 21/12/2026 ; en anglais) : « The reference rates are usually updated at around 16:00 CET every working day, except on TARGET closing days. They are based on the daily concertation procedure between central banks across Europe, which normally takes place around 14:10 CET. The reference rates are published for information purposes only. Using the rates for transaction purposes is strongly discouraged. » Les taux sont des unités de devise pour 1 euro (« All currencies quoted against the euro (base currency) »). https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+    "Fichier ouvert de la BCE eurofxref-hist.zip (téléchargé et lu le 21/12/2026) : CSV quotidien avec une colonne par devise et la date dans la première colonne ; les valeurs sont des unités de devise pour 1 euro. Le taux croisé entre les devises A et B via l’euro est le quotient de leurs taux avec l’euro ; les valeurs attendues des cas de test viennent d’un calcul exact en fractions sur les valeurs du fichier, pas du module. https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+    "Avis juridique et droits d’auteur de la BCE (ouvert le 21/12/2026 ; en anglais) : les informations du site peuvent être utilisées librement si elles sont reproduites fidèlement et si la BCE est citée comme source. https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html"
+   ],
+   "formula": "Montant en EUR = montant / taux(départ) ; montant converti = montant en EUR · taux(arrivée) = montant · taux(arrivée) / taux(départ). Taux = unités de la devise pour 1 EUR (l’euro vaut 1), taux de référence de la BCE à la date choisie",
+   "verificado_el": "2026-12-21",
+   "modulo": "conversor_divisas_bce",
+   "usa_datos": "bce_tipos_cambio",
+   "avisos_obligatorios": [
+    "à titre informatif uniquement"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "importe": 100,
+      "de": "EUR",
+      "a": "USD",
+      "fecha": "2026-12-21"
+     },
+     "esperado": 107.07,
+     "esperado_detalle": {
+      "importe_eur": 100.0,
+      "tipo_de": 1.0,
+      "tipo_a": 1.0707,
+      "fecha": "2026-12-21",
+      "tipo": 1.0707
+     },
+     "origen": "Fichier de la BCE (eurofxref-hist), 2026-12-21 : EUR = 1 et USD = 1,0707 pour 1 EUR ; 100 / 1 = 100,0 EUR ; 100,0 × 1,0707 = 107,07 USD (calcul exact en fractions sur les taux publiés)"
+    },
+    {
+     "entrada": {
+      "importe": 100,
+      "de": "USD",
+      "a": "EUR",
+      "fecha": "2026-12-21"
+     },
+     "esperado": 93.4,
+     "esperado_detalle": {
+      "importe_eur": 93.4,
+      "tipo_de": 1.0707,
+      "tipo_a": 1.0,
+      "fecha": "2026-12-21",
+      "tipo": 0.934
+     },
+     "origen": "Fichier de la BCE (eurofxref-hist), 2026-12-21 : USD = 1,0707 et EUR = 1 pour 1 EUR ; 100 / 1,0707 = 93,396843 EUR ; 93,396843 × 1 = 93,396843 EUR (calcul exact en fractions sur les taux publiés)"
+    },
+    {
+     "entrada": {
+      "importe": 250,
+      "de": "GBP",
+      "a": "JPY",
+      "fecha": "2026-12-18"
+     },
+     "esperado": 51665.91,
+     "esperado_detalle": {
+      "importe_eur": 298.87,
+      "tipo_de": 0.83648,
+      "tipo_a": 172.87,
+      "fecha": "2026-12-18",
+      "tipo": 206.6636
+     },
+     "origen": "Fichier de la BCE (eurofxref-hist), 2026-12-18 : GBP = 0,83648 et JPY = 172,87 pour 1 EUR ; 250 / 0,83648 = 298,871461 EUR ; 298,871461 × 172,87 = 51665,909526 JPY (calcul exact en fractions sur les taux publiés)"
+    },
+    {
+     "entrada": {
+      "importe": 1000,
+      "de": "USD",
+      "a": "USD",
+      "fecha": "2026-12-21"
+     },
+     "esperado": 1000.0,
+     "esperado_detalle": {
+      "importe_eur": 933.97,
+      "tipo_de": 1.0707,
+      "tipo_a": 1.0707,
+      "fecha": "2026-12-21",
+      "tipo": 1.0
+     },
+     "origen": "Fichier de la BCE (eurofxref-hist), 2026-12-21 : USD = 1,0707 et USD = 1,0707 pour 1 EUR ; 1000 / 1,0707 = 933,968432 EUR ; 933,968432 × 1,0707 = 1000,0 USD (calcul exact en fractions sur les taux publiés); cas limite : même devise de départ et d’arrivée, le montant ne change pas"
+    },
+    {
+     "entrada": {
+      "importe": 50000,
+      "de": "JPY",
+      "a": "CHF",
+      "fecha": "2026-11-20"
+     },
+     "esperado": 264.5,
+     "esperado_detalle": {
+      "importe_eur": 286.78,
+      "tipo_de": 174.35,
+      "tipo_a": 0.9223,
+      "fecha": "2026-11-20",
+      "tipo": 0.0053
+     },
+     "origen": "Fichier de la BCE (eurofxref-hist), 2026-11-20 : JPY = 174,35 et CHF = 0,9223 pour 1 EUR ; 50000 / 174,35 = 286,779467 EUR ; 286,779467 × 0,9223 = 264,496702 CHF (calcul exact en fractions sur les taux publiés)"
+    },
+    {
+     "entrada": {
+      "importe": 0.01,
+      "de": "SEK",
+      "a": "NOK",
+      "fecha": "2026-09-15"
+     },
+     "esperado": 0.0096,
+     "esperado_detalle": {
+      "importe_eur": 0.0,
+      "tipo_de": 11.274,
+      "tipo_a": 10.785,
+      "fecha": "2026-09-15"
+     },
+     "origen": "Fichier de la BCE (eurofxref-hist), 2026-09-15 : SEK = 11,274 et NOK = 10,785 pour 1 EUR ; 0,01 / 11,274 = 0,000887 EUR ; 0,000887 × 10,785 = 0,009566 NOK (calcul exact en fractions sur les taux publiés); cas limite : montant minimal accepté (0,01)"
+    },
+    {
+     "entrada": {
+      "importe": 1000000,
+      "de": "INR",
+      "a": "KRW",
+      "fecha": "2026-10-15"
+     },
+     "esperado": 14158707.27,
+     "esperado_detalle": {
+      "importe_eur": 9386.08,
+      "tipo_de": 106.5408,
+      "tipo_a": 1508.48,
+      "fecha": "2026-10-15",
+      "tipo": 14.1587
+     },
+     "origen": "Fichier de la BCE (eurofxref-hist), 2026-10-15 : INR = 106,5408 et KRW = 1508,48 pour 1 EUR ; 1000000 / 106,5408 = 9386,075569 EUR ; 9386,075569 × 1508,48 = 14158707,274584 KRW (calcul exact en fractions sur les taux publiés); montant élevé"
+    },
+    {
+     "entrada": {
+      "importe": 1234.56,
+      "de": "AUD",
+      "a": "CAD",
+      "fecha": "2026-12-21"
+     },
+     "esperado": 1153.39,
+     "esperado_detalle": {
+      "importe_eur": 747.45,
+      "tipo_de": 1.6517,
+      "tipo_a": 1.5431,
+      "fecha": "2026-12-21",
+      "tipo": 0.9342
+     },
+     "origen": "Fichier de la BCE (eurofxref-hist), 2026-12-21 : AUD = 1,6517 et CAD = 1,5431 pour 1 EUR ; 1234,56 / 1,6517 = 747,448084 EUR ; 747,448084 × 1,5431 = 1153,387138 CAD (calcul exact en fractions sur les taux publiés)"
+    },
+    {
+     "entrada": {
+      "importe": 500,
+      "de": "CHF",
+      "a": "EUR"
+     },
+     "esperado": 538.97,
+     "esperado_detalle": {
+      "importe_eur": 538.97,
+      "tipo_de": 0.9277,
+      "tipo_a": 1.0,
+      "fecha": "2026-12-21",
+      "tipo": 1.0779
+     },
+     "origen": "Fichier de la BCE (eurofxref-hist), 2026-12-21 : CHF = 0,9277 et EUR = 1 pour 1 EUR ; 500 / 0,9277 = 538,967339 EUR ; 538,967339 × 1 = 538,967339 EUR (calcul exact en fractions sur les taux publiés); sans date, on utilise le dernier jour publié (2026-12-21)"
+    }
+   ],
+   "calculadora": "conversor_divisas_bce",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "conversor_divisas_bce__it",
+   "descripcion": "Converte un importo tra due valute con i tassi di cambio di riferimento dell’euro pubblicati dalla Banca centrale europea, come cambio incrociato attraverso l’euro e con la data del tasso.",
+   "fuente": "Banca centrale europea (BCE), tassi di cambio di riferimento dell’euro (euro foreign exchange reference rates), file eurofxref-hist",
+   "url_fuente": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Pagina della BCE «Euro foreign exchange reference rates» (aperta e letta il 21/12/2026; in inglese): «The reference rates are usually updated at around 16:00 CET every working day, except on TARGET closing days. They are based on the daily concertation procedure between central banks across Europe, which normally takes place around 14:10 CET. The reference rates are published for information purposes only. Using the rates for transaction purposes is strongly discouraged.» I tassi sono unità di valuta per 1 euro («All currencies quoted against the euro (base currency)»). https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+    "File aperto della BCE eurofxref-hist.zip (scaricato e letto il 21/12/2026): CSV giornaliero con una colonna per valuta e la data nella prima colonna; i valori sono unità di valuta per 1 euro. Il cambio incrociato tra le valute A e B attraverso l’euro è il quoziente dei loro tassi con l’euro; i valori attesi dei casi di prova derivano da un calcolo esatto con frazioni sui valori del file, non dal modulo. https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+    "Avvertenza legale e copyright della BCE (aperta il 21/12/2026; in inglese): le informazioni del sito possono essere usate liberamente se riprodotte con esattezza e citando la BCE come fonte. https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html"
+   ],
+   "formula": "Importo in EUR = importo / tasso(origine); importo convertito = importo in EUR · tasso(destinazione) = importo · tasso(destinazione) / tasso(origine). Tasso = unità della valuta per 1 EUR (l’euro vale 1), tassi di riferimento della BCE alla data scelta",
+   "verificado_el": "2026-12-21",
+   "modulo": "conversor_divisas_bce",
+   "usa_datos": "bce_tipos_cambio",
+   "avisos_obligatorios": [
+    "solo a scopo informativo"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "importe": 100,
+      "de": "EUR",
+      "a": "USD",
+      "fecha": "2026-12-21"
+     },
+     "esperado": 107.07,
+     "esperado_detalle": {
+      "importe_eur": 100.0,
+      "tipo_de": 1.0,
+      "tipo_a": 1.0707,
+      "fecha": "2026-12-21",
+      "tipo": 1.0707
+     },
+     "origen": "File della BCE (eurofxref-hist), 2026-12-21: EUR = 1 e USD = 1,0707 per 1 EUR; 100 / 1 = 100,0 EUR; 100,0 × 1,0707 = 107,07 USD (calcolo esatto con frazioni sui tassi pubblicati)"
+    },
+    {
+     "entrada": {
+      "importe": 100,
+      "de": "USD",
+      "a": "EUR",
+      "fecha": "2026-12-21"
+     },
+     "esperado": 93.4,
+     "esperado_detalle": {
+      "importe_eur": 93.4,
+      "tipo_de": 1.0707,
+      "tipo_a": 1.0,
+      "fecha": "2026-12-21",
+      "tipo": 0.934
+     },
+     "origen": "File della BCE (eurofxref-hist), 2026-12-21: USD = 1,0707 e EUR = 1 per 1 EUR; 100 / 1,0707 = 93,396843 EUR; 93,396843 × 1 = 93,396843 EUR (calcolo esatto con frazioni sui tassi pubblicati)"
+    },
+    {
+     "entrada": {
+      "importe": 250,
+      "de": "GBP",
+      "a": "JPY",
+      "fecha": "2026-12-18"
+     },
+     "esperado": 51665.91,
+     "esperado_detalle": {
+      "importe_eur": 298.87,
+      "tipo_de": 0.83648,
+      "tipo_a": 172.87,
+      "fecha": "2026-12-18",
+      "tipo": 206.6636
+     },
+     "origen": "File della BCE (eurofxref-hist), 2026-12-18: GBP = 0,83648 e JPY = 172,87 per 1 EUR; 250 / 0,83648 = 298,871461 EUR; 298,871461 × 172,87 = 51665,909526 JPY (calcolo esatto con frazioni sui tassi pubblicati)"
+    },
+    {
+     "entrada": {
+      "importe": 1000,
+      "de": "USD",
+      "a": "USD",
+      "fecha": "2026-12-21"
+     },
+     "esperado": 1000.0,
+     "esperado_detalle": {
+      "importe_eur": 933.97,
+      "tipo_de": 1.0707,
+      "tipo_a": 1.0707,
+      "fecha": "2026-12-21",
+      "tipo": 1.0
+     },
+     "origen": "File della BCE (eurofxref-hist), 2026-12-21: USD = 1,0707 e USD = 1,0707 per 1 EUR; 1000 / 1,0707 = 933,968432 EUR; 933,968432 × 1,0707 = 1000,0 USD (calcolo esatto con frazioni sui tassi pubblicati); caso limite: stessa valuta di partenza e di arrivo, l’importo non cambia"
+    },
+    {
+     "entrada": {
+      "importe": 50000,
+      "de": "JPY",
+      "a": "CHF",
+      "fecha": "2026-11-20"
+     },
+     "esperado": 264.5,
+     "esperado_detalle": {
+      "importe_eur": 286.78,
+      "tipo_de": 174.35,
+      "tipo_a": 0.9223,
+      "fecha": "2026-11-20",
+      "tipo": 0.0053
+     },
+     "origen": "File della BCE (eurofxref-hist), 2026-11-20: JPY = 174,35 e CHF = 0,9223 per 1 EUR; 50000 / 174,35 = 286,779467 EUR; 286,779467 × 0,9223 = 264,496702 CHF (calcolo esatto con frazioni sui tassi pubblicati)"
+    },
+    {
+     "entrada": {
+      "importe": 0.01,
+      "de": "SEK",
+      "a": "NOK",
+      "fecha": "2026-09-15"
+     },
+     "esperado": 0.0096,
+     "esperado_detalle": {
+      "importe_eur": 0.0,
+      "tipo_de": 11.274,
+      "tipo_a": 10.785,
+      "fecha": "2026-09-15"
+     },
+     "origen": "File della BCE (eurofxref-hist), 2026-09-15: SEK = 11,274 e NOK = 10,785 per 1 EUR; 0,01 / 11,274 = 0,000887 EUR; 0,000887 × 10,785 = 0,009566 NOK (calcolo esatto con frazioni sui tassi pubblicati); caso limite: importo minimo ammesso (0,01)"
+    },
+    {
+     "entrada": {
+      "importe": 1000000,
+      "de": "INR",
+      "a": "KRW",
+      "fecha": "2026-10-15"
+     },
+     "esperado": 14158707.27,
+     "esperado_detalle": {
+      "importe_eur": 9386.08,
+      "tipo_de": 106.5408,
+      "tipo_a": 1508.48,
+      "fecha": "2026-10-15",
+      "tipo": 14.1587
+     },
+     "origen": "File della BCE (eurofxref-hist), 2026-10-15: INR = 106,5408 e KRW = 1508,48 per 1 EUR; 1000000 / 106,5408 = 9386,075569 EUR; 9386,075569 × 1508,48 = 14158707,274584 KRW (calcolo esatto con frazioni sui tassi pubblicati); importo elevato"
+    },
+    {
+     "entrada": {
+      "importe": 1234.56,
+      "de": "AUD",
+      "a": "CAD",
+      "fecha": "2026-12-21"
+     },
+     "esperado": 1153.39,
+     "esperado_detalle": {
+      "importe_eur": 747.45,
+      "tipo_de": 1.6517,
+      "tipo_a": 1.5431,
+      "fecha": "2026-12-21",
+      "tipo": 0.9342
+     },
+     "origen": "File della BCE (eurofxref-hist), 2026-12-21: AUD = 1,6517 e CAD = 1,5431 per 1 EUR; 1234,56 / 1,6517 = 747,448084 EUR; 747,448084 × 1,5431 = 1153,387138 CAD (calcolo esatto con frazioni sui tassi pubblicati)"
+    },
+    {
+     "entrada": {
+      "importe": 500,
+      "de": "CHF",
+      "a": "EUR"
+     },
+     "esperado": 538.97,
+     "esperado_detalle": {
+      "importe_eur": 538.97,
+      "tipo_de": 0.9277,
+      "tipo_a": 1.0,
+      "fecha": "2026-12-21",
+      "tipo": 1.0779
+     },
+     "origen": "File della BCE (eurofxref-hist), 2026-12-21: CHF = 0,9277 e EUR = 1 per 1 EUR; 500 / 0,9277 = 538,967339 EUR; 538,967339 × 1 = 538,967339 EUR (calcolo esatto con frazioni sui tassi pubblicati); senza data si usa l’ultimo giorno pubblicato (2026-12-21)"
+    }
+   ],
+   "calculadora": "conversor_divisas_bce",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "indice_calor",
+   "descripcion": "Índice de calor (sensación térmica por calor) a partir de la temperatura del aire y la humedad relativa, con la regresión de Rothfusz y los ajustes del NWS/NOAA.",
+   "fuente": "NOAA / Servicio Meteorológico Nacional de EE. UU. (NWS), Centro de Predicción Meteorológica (WPC), «The Heat Index Equation»: regresión de Rothfusz (NWS Technical Attachment SR 90-23, 1990) con los ajustes por humedad baja y alta y la fórmula simple de Steadman",
+   "url_fuente": "https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml",
+   "tipo_fuente": "oficial",
+   "formula": "HI = −42,379 + 2,04901523·T + 10,14333127·HR − 0,22475541·T·HR − 0,00683783·T² − 0,05481717·HR² + 0,00122874·T²·HR + 0,00085282·T·HR² − 0,00000199·T²·HR², con T en °F y HR en %. Ajustes del NWS: se resta ((13 − HR)/4)·√((17 − |T − 95|)/17) si HR < 13 % y T está entre 80 y 112 °F; se suma ((HR − 85)/10)·((87 − T)/5) si HR > 85 % y T está entre 80 y 87 °F. Si la media entre T y la fórmula simple 0,5·(T + 61 + 1,2·(T − 68) + 0,094·HR) es menor de 80 °F, se usa esa fórmula simple. °F = 1,8·°C + 32. Ejemplo: 96 °F y 65 % dan 121 °F.",
+   "verificado_el": "2026-12-21",
+   "modulo": "indice_calor",
+   "avisos_obligatorios": [
+    "Es una estimación orientativa"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "temperatura": 35,
+      "humedad": 50
+     },
+     "esperado": 40.68,
+     "esperado_detalle": {
+      "sensacion_f": 105.22,
+      "aplica_tabla": true
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos sobre la regresión del NWS (95 °F); la tabla de AEMET da 41 °C en 35 °C y 50 % de humedad"
+    },
+    {
+     "entrada": {
+      "temperatura": 27,
+      "humedad": 40
+     },
+     "esperado": 26.86,
+     "esperado_detalle": {
+      "sensacion_f": 80.35,
+      "aplica_tabla": true
+     },
+     "origen": "Esquina de la tabla de AEMET (27 °C, 40 %): 80,6 °F; recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 30,
+      "humedad": 70
+     },
+     "esperado": 35.04,
+     "esperado_detalle": {
+      "sensacion_f": 95.07,
+      "aplica_tabla": true
+     },
+     "origen": "Regresión de Rothfusz del NWS (86 °F, sin ajustes) recalculada con Decimal de 50 dígitos; la tabla de AEMET da 35 °C"
+    },
+    {
+     "entrada": {
+      "temperatura": 38,
+      "humedad": 10
+     },
+     "esperado": 34.73,
+     "esperado_detalle": {
+      "sensacion_f": 94.51,
+      "aplica_tabla": false
+     },
+     "origen": "Ajuste por aire seco del NWS (HR < 13 % y 80 a 112 °F), recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 29,
+      "humedad": 90
+     },
+     "esperado": 37.23,
+     "esperado_detalle": {
+      "sensacion_f": 99.02,
+      "aplica_tabla": true
+     },
+     "origen": "Ajuste por aire muy húmedo del NWS (HR > 85 % y 80 a 87 °F), recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 20,
+      "humedad": 50
+     },
+     "esperado": 19.36,
+     "esperado_detalle": {
+      "sensacion_f": 66.85,
+      "aplica_tabla": false
+     },
+     "origen": "Límite inferior admitido (20 °C = 68 °F): fórmula simple de Steadman, recalculada con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 43,
+      "humedad": 60
+     },
+     "esperado": 75.78,
+     "esperado_detalle": {
+      "sensacion_f": 168.4,
+      "aplica_tabla": true
+     },
+     "origen": "Cerca del límite superior de la tabla del NWS (109,4 °F), recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 50,
+      "humedad": 100
+     },
+     "esperado": 206.15,
+     "esperado_detalle": {
+      "sensacion_f": 403.08,
+      "aplica_tabla": false
+     },
+     "origen": "Límite superior admitido (50 °C = 122 °F, 100 %): fuera de la tabla del NWS, solo orientativo; recalculado con Decimal de 50 dígitos"
+    }
+   ],
+   "referencias": [
+    "AEMET, «Sensación térmica por frío y calor» (documento abierto el 21/12/2026): publica la sensación térmica por calor (Heat Index) con una ecuación propia en °C, válida con más de 26 °C y más de 40 % de humedad, y una tabla de 27 a 44 °C. Esta calculadora usa la regresión original del NWS: redondeada a enteros, coincide con 139 de las 143 casillas de esa tabla y en el resto difiere en 1 °C. AEMET indica además que al sol el índice puede aumentar unos 8 °C. https://www.aemet.es/documentos/es/conocermas/montana/sensacion_termica/SensacionTermicaPorFrio-Calor-AEMET%20(1).pdf"
+   ]
+  },
+  {
+   "id": "indice_calor__de",
+   "descripcion": "Hitzeindex (gefühlte Temperatur bei Hitze) aus Lufttemperatur und relativer Luftfeuchtigkeit mit der Rothfusz-Regression und den Anpassungen des NWS/NOAA.",
+   "fuente": "NOAA / US-Wetterdienst (NWS), Weather Prediction Center, «The Heat Index Equation»: Rothfusz-Regression (NWS Technical Attachment SR 90-23, 1990) mit den Anpassungen für niedrige und hohe Luftfeuchtigkeit und der einfachen Steadman-Formel",
+   "url_fuente": "https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml",
+   "tipo_fuente": "oficial",
+   "formula": "HI = −42,379 + 2,04901523·T + 10,14333127·rF − 0,22475541·T·rF − 0,00683783·T² − 0,05481717·rF² + 0,00122874·T²·rF + 0,00085282·T·rF² − 0,00000199·T²·rF², mit T in °F und rF in %. NWS-Anpassungen: Abgezogen wird ((13 − rF)/4)·√((17 − |T − 95|)/17), wenn rF < 13 % und T zwischen 80 und 112 °F liegt; addiert wird ((rF − 85)/10)·((87 − T)/5), wenn rF > 85 % und T zwischen 80 und 87 °F liegt. Liegt der Mittelwert aus T und der einfachen Formel 0,5·(T + 61 + 1,2·(T − 68) + 0,094·rF) unter 80 °F, gilt die einfache Formel. °F = 1,8·°C + 32. Beispiel: 96 °F und 65 % ergeben 121 °F.",
+   "verificado_el": "2026-12-21",
+   "modulo": "indice_calor",
+   "avisos_obligatorios": [
+    "Dies ist eine grobe Schätzung"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "temperatura": 35,
+      "humedad": 50
+     },
+     "esperado": 40.68,
+     "esperado_detalle": {
+      "sensacion_f": 105.22,
+      "aplica_tabla": true
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos sobre la regresión del NWS (95 °F); la tabla de AEMET da 41 °C en 35 °C y 50 % de humedad"
+    },
+    {
+     "entrada": {
+      "temperatura": 27,
+      "humedad": 40
+     },
+     "esperado": 26.86,
+     "esperado_detalle": {
+      "sensacion_f": 80.35,
+      "aplica_tabla": true
+     },
+     "origen": "Esquina de la tabla de AEMET (27 °C, 40 %): 80,6 °F; recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 30,
+      "humedad": 70
+     },
+     "esperado": 35.04,
+     "esperado_detalle": {
+      "sensacion_f": 95.07,
+      "aplica_tabla": true
+     },
+     "origen": "Regresión de Rothfusz del NWS (86 °F, sin ajustes) recalculada con Decimal de 50 dígitos; la tabla de AEMET da 35 °C"
+    },
+    {
+     "entrada": {
+      "temperatura": 38,
+      "humedad": 10
+     },
+     "esperado": 34.73,
+     "esperado_detalle": {
+      "sensacion_f": 94.51,
+      "aplica_tabla": false
+     },
+     "origen": "Ajuste por aire seco del NWS (HR < 13 % y 80 a 112 °F), recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 29,
+      "humedad": 90
+     },
+     "esperado": 37.23,
+     "esperado_detalle": {
+      "sensacion_f": 99.02,
+      "aplica_tabla": true
+     },
+     "origen": "Ajuste por aire muy húmedo del NWS (HR > 85 % y 80 a 87 °F), recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 20,
+      "humedad": 50
+     },
+     "esperado": 19.36,
+     "esperado_detalle": {
+      "sensacion_f": 66.85,
+      "aplica_tabla": false
+     },
+     "origen": "Límite inferior admitido (20 °C = 68 °F): fórmula simple de Steadman, recalculada con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 43,
+      "humedad": 60
+     },
+     "esperado": 75.78,
+     "esperado_detalle": {
+      "sensacion_f": 168.4,
+      "aplica_tabla": true
+     },
+     "origen": "Cerca del límite superior de la tabla del NWS (109,4 °F), recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 50,
+      "humedad": 100
+     },
+     "esperado": 206.15,
+     "esperado_detalle": {
+      "sensacion_f": 403.08,
+      "aplica_tabla": false
+     },
+     "origen": "Límite superior admitido (50 °C = 122 °F, 100 %): fuera de la tabla del NWS, solo orientativo; recalculado con Decimal de 50 dígitos"
+    }
+   ],
+   "calculadora": "indice_calor",
+   "idioma": "de",
+   "pais": "DE",
+   "referencias": [
+    "National Weather Service, «Heat Safety» (Seite am 21.12.2026 geöffnet): offizielles Beispiel, 96 °F und 65 % Luftfeuchtigkeit ergeben einen Hitzeindex von 121 °F. https://www.weather.gov/safety/heat-index"
+   ]
+  },
+  {
+   "id": "indice_calor__en-gb",
+   "descripcion": "Heat index (feels-like temperature in hot weather) from air temperature and relative humidity, using the Rothfusz regression and the NWS/NOAA adjustments.",
+   "fuente": "NOAA / US National Weather Service (NWS), Weather Prediction Center, «The Heat Index Equation»: the Rothfusz regression (NWS Technical Attachment SR 90-23, 1990) with the low- and high-humidity adjustments and the simple Steadman formula",
+   "url_fuente": "https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml",
+   "tipo_fuente": "oficial",
+   "formula": "HI = −42.379 + 2.04901523·T + 10.14333127·RH − 0.22475541·T·RH − 0.00683783·T² − 0.05481717·RH² + 0.00122874·T²·RH + 0.00085282·T·RH² − 0.00000199·T²·RH², with T in °F and RH in %. NWS adjustments: subtract ((13 − RH)/4)·√((17 − |T − 95|)/17) if RH < 13% and T is between 80 and 112 °F; add ((RH − 85)/10)·((87 − T)/5) if RH > 85% and T is between 80 and 87 °F. If the average of T and the simple formula 0.5·(T + 61 + 1.2·(T − 68) + 0.094·RH) is below 80 °F, the simple formula is used. °F = 1.8·°C + 32. Example: 96 °F and 65% give 121 °F.",
+   "verificado_el": "2026-12-21",
+   "modulo": "indice_calor",
+   "avisos_obligatorios": [
+    "This is a rough estimate"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "temperatura": 35,
+      "humedad": 50
+     },
+     "esperado": 40.68,
+     "esperado_detalle": {
+      "sensacion_f": 105.22,
+      "aplica_tabla": true
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos sobre la regresión del NWS (95 °F); la tabla de AEMET da 41 °C en 35 °C y 50 % de humedad"
+    },
+    {
+     "entrada": {
+      "temperatura": 27,
+      "humedad": 40
+     },
+     "esperado": 26.86,
+     "esperado_detalle": {
+      "sensacion_f": 80.35,
+      "aplica_tabla": true
+     },
+     "origen": "Esquina de la tabla de AEMET (27 °C, 40 %): 80,6 °F; recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 30,
+      "humedad": 70
+     },
+     "esperado": 35.04,
+     "esperado_detalle": {
+      "sensacion_f": 95.07,
+      "aplica_tabla": true
+     },
+     "origen": "Regresión de Rothfusz del NWS (86 °F, sin ajustes) recalculada con Decimal de 50 dígitos; la tabla de AEMET da 35 °C"
+    },
+    {
+     "entrada": {
+      "temperatura": 38,
+      "humedad": 10
+     },
+     "esperado": 34.73,
+     "esperado_detalle": {
+      "sensacion_f": 94.51,
+      "aplica_tabla": false
+     },
+     "origen": "Ajuste por aire seco del NWS (HR < 13 % y 80 a 112 °F), recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 29,
+      "humedad": 90
+     },
+     "esperado": 37.23,
+     "esperado_detalle": {
+      "sensacion_f": 99.02,
+      "aplica_tabla": true
+     },
+     "origen": "Ajuste por aire muy húmedo del NWS (HR > 85 % y 80 a 87 °F), recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 20,
+      "humedad": 50
+     },
+     "esperado": 19.36,
+     "esperado_detalle": {
+      "sensacion_f": 66.85,
+      "aplica_tabla": false
+     },
+     "origen": "Límite inferior admitido (20 °C = 68 °F): fórmula simple de Steadman, recalculada con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 43,
+      "humedad": 60
+     },
+     "esperado": 75.78,
+     "esperado_detalle": {
+      "sensacion_f": 168.4,
+      "aplica_tabla": true
+     },
+     "origen": "Cerca del límite superior de la tabla del NWS (109,4 °F), recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 50,
+      "humedad": 100
+     },
+     "esperado": 206.15,
+     "esperado_detalle": {
+      "sensacion_f": 403.08,
+      "aplica_tabla": false
+     },
+     "origen": "Límite superior admitido (50 °C = 122 °F, 100 %): fuera de la tabla del NWS, solo orientativo; recalculado con Decimal de 50 dígitos"
+    }
+   ],
+   "calculadora": "indice_calor",
+   "idioma": "en-gb",
+   "pais": "GB",
+   "referencias": [
+    "Met Office, «Wind chill factor» (page opened on 21/12/2026): says its «feels like» temperature applies the heat index when temperatures are higher; it does not publish the coefficients, so the formula used here is the NWS one. https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/wind-chill-factor",
+    "National Weather Service, «Heat Safety» (page opened on 21/12/2026): the official example of 96 °F and 65% humidity giving a heat index of 121 °F. https://www.weather.gov/safety/heat-index"
+   ]
+  },
+  {
+   "id": "indice_calor__en-us",
+   "descripcion": "Heat index (feels-like temperature in hot weather) from air temperature and relative humidity, using the Rothfusz regression and the NWS/NOAA adjustments.",
+   "fuente": "NOAA / National Weather Service (NWS), Weather Prediction Center, «The Heat Index Equation»: the Rothfusz regression (NWS Technical Attachment SR 90-23, 1990) with the low- and high-humidity adjustments and the simple Steadman formula",
+   "url_fuente": "https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml",
+   "tipo_fuente": "oficial",
+   "formula": "HI = −42.379 + 2.04901523·T + 10.14333127·RH − 0.22475541·T·RH − 0.00683783·T² − 0.05481717·RH² + 0.00122874·T²·RH + 0.00085282·T·RH² − 0.00000199·T²·RH², with T in °F and RH in %. NWS adjustments: subtract ((13 − RH)/4)·√((17 − |T − 95|)/17) if RH < 13% and T is between 80 and 112 °F; add ((RH − 85)/10)·((87 − T)/5) if RH > 85% and T is between 80 and 87 °F. If the average of T and the simple formula 0.5·(T + 61 + 1.2·(T − 68) + 0.094·RH) is below 80 °F, the simple formula is used. °F = 1.8·°C + 32. Example: 96 °F and 65% give 121 °F.",
+   "verificado_el": "2026-12-21",
+   "modulo": "indice_calor",
+   "avisos_obligatorios": [
+    "This is a rough estimate"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "temperatura_f": 96,
+      "humedad": 65
+     },
+     "esperado": 121.03,
+     "esperado_detalle": {
+      "sensacion_f": 121.03,
+      "aplica_tabla": true
+     },
+     "origen": "Ejemplo oficial del NWS (weather.gov/safety/heat-index): 96 °F y 65 % dan 121 °F; aquí, el valor exacto de la regresión de Rothfusz con ajustes recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura_f": 80,
+      "humedad": 40
+     },
+     "esperado": 79.58,
+     "esperado_detalle": {
+      "sensacion_f": 79.58,
+      "aplica_tabla": true
+     },
+     "origen": "Caso límite de la tabla del NWS (80 °F, 40 %): la media entre la fórmula simple y T es menor de 80, así que se usa la fórmula simple de Steadman; recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura_f": 90,
+      "humedad": 70
+     },
+     "esperado": 105.92,
+     "esperado_detalle": {
+      "sensacion_f": 105.92,
+      "aplica_tabla": true
+     },
+     "origen": "Regresión de Rothfusz del NWS (sin ajustes) recalculada con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura_f": 100,
+      "humedad": 10
+     },
+     "esperado": 94.12,
+     "esperado_detalle": {
+      "sensacion_f": 94.12,
+      "aplica_tabla": false
+     },
+     "origen": "Ajuste por aire seco del NWS (HR < 13 % y 80 a 112 °F), recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura_f": 85,
+      "humedad": 90
+     },
+     "esperado": 101.78,
+     "esperado_detalle": {
+      "sensacion_f": 101.78,
+      "aplica_tabla": true
+     },
+     "origen": "Ajuste por aire muy húmedo del NWS (HR > 85 % y 80 a 87 °F), recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura_f": 68,
+      "humedad": 50
+     },
+     "esperado": 66.85,
+     "esperado_detalle": {
+      "sensacion_f": 66.85,
+      "aplica_tabla": false
+     },
+     "origen": "Límite inferior admitido (68 °F): fórmula simple de Steadman, recalculada con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura_f": 110,
+      "humedad": 50
+     },
+     "esperado": 151.96,
+     "esperado_detalle": {
+      "sensacion_f": 151.96,
+      "aplica_tabla": true
+     },
+     "origen": "Límite superior de la tabla del NWS (110 °F), recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura_f": 122,
+      "humedad": 100
+     },
+     "esperado": 403.08,
+     "esperado_detalle": {
+      "sensacion_f": 403.08,
+      "aplica_tabla": false
+     },
+     "origen": "Límite superior admitido (122 °F, 100 %): fuera de la tabla del NWS, solo orientativo; recalculado con Decimal de 50 dígitos"
+    }
+   ],
+   "calculadora": "indice_calor",
+   "idioma": "en-us",
+   "pais": "US",
+   "referencias": [
+    "National Weather Service, «Heat Safety» (weather.gov/safety/heat-index, page opened on 12/21/2026): the official example of 96 °F and 65% humidity giving a heat index of 121 °F, and the note that full sunshine can add up to 15 °F. https://www.weather.gov/safety/heat-index"
+   ]
+  },
+  {
+   "id": "indice_calor__fr",
+   "descripcion": "Indice de chaleur (température ressentie par temps chaud) à partir de la température de l'air et de l'humidité relative, avec la régression de Rothfusz et les corrections du NWS/NOAA.",
+   "fuente": "NOAA / service météorologique américain (NWS), Weather Prediction Center, «The Heat Index Equation» : régression de Rothfusz (NWS Technical Attachment SR 90-23, 1990) avec les corrections pour l'humidité faible et forte et la formule simple de Steadman",
+   "url_fuente": "https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml",
+   "tipo_fuente": "oficial",
+   "formula": "HI = −42,379 + 2,04901523·T + 10,14333127·HR − 0,22475541·T·HR − 0,00683783·T² − 0,05481717·HR² + 0,00122874·T²·HR + 0,00085282·T·HR² − 0,00000199·T²·HR², avec T en °F et HR en %. Corrections du NWS : on retranche ((13 − HR)/4)·√((17 − |T − 95|)/17) si HR < 13 % et T est entre 80 et 112 °F ; on ajoute ((HR − 85)/10)·((87 − T)/5) si HR > 85 % et T est entre 80 et 87 °F. Si la moyenne de T et de la formule simple 0,5·(T + 61 + 1,2·(T − 68) + 0,094·HR) est inférieure à 80 °F, on utilise la formule simple. °F = 1,8·°C + 32. Exemple : 96 °F et 65 % donnent 121 °F.",
+   "verificado_el": "2026-12-21",
+   "modulo": "indice_calor",
+   "avisos_obligatorios": [
+    "Ceci est une estimation indicative"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "temperatura": 35,
+      "humedad": 50
+     },
+     "esperado": 40.68,
+     "esperado_detalle": {
+      "sensacion_f": 105.22,
+      "aplica_tabla": true
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos sobre la regresión del NWS (95 °F); la tabla de AEMET da 41 °C en 35 °C y 50 % de humedad"
+    },
+    {
+     "entrada": {
+      "temperatura": 27,
+      "humedad": 40
+     },
+     "esperado": 26.86,
+     "esperado_detalle": {
+      "sensacion_f": 80.35,
+      "aplica_tabla": true
+     },
+     "origen": "Esquina de la tabla de AEMET (27 °C, 40 %): 80,6 °F; recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 30,
+      "humedad": 70
+     },
+     "esperado": 35.04,
+     "esperado_detalle": {
+      "sensacion_f": 95.07,
+      "aplica_tabla": true
+     },
+     "origen": "Regresión de Rothfusz del NWS (86 °F, sin ajustes) recalculada con Decimal de 50 dígitos; la tabla de AEMET da 35 °C"
+    },
+    {
+     "entrada": {
+      "temperatura": 38,
+      "humedad": 10
+     },
+     "esperado": 34.73,
+     "esperado_detalle": {
+      "sensacion_f": 94.51,
+      "aplica_tabla": false
+     },
+     "origen": "Ajuste por aire seco del NWS (HR < 13 % y 80 a 112 °F), recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 29,
+      "humedad": 90
+     },
+     "esperado": 37.23,
+     "esperado_detalle": {
+      "sensacion_f": 99.02,
+      "aplica_tabla": true
+     },
+     "origen": "Ajuste por aire muy húmedo del NWS (HR > 85 % y 80 a 87 °F), recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 20,
+      "humedad": 50
+     },
+     "esperado": 19.36,
+     "esperado_detalle": {
+      "sensacion_f": 66.85,
+      "aplica_tabla": false
+     },
+     "origen": "Límite inferior admitido (20 °C = 68 °F): fórmula simple de Steadman, recalculada con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 43,
+      "humedad": 60
+     },
+     "esperado": 75.78,
+     "esperado_detalle": {
+      "sensacion_f": 168.4,
+      "aplica_tabla": true
+     },
+     "origen": "Cerca del límite superior de la tabla del NWS (109,4 °F), recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 50,
+      "humedad": 100
+     },
+     "esperado": 206.15,
+     "esperado_detalle": {
+      "sensacion_f": 403.08,
+      "aplica_tabla": false
+     },
+     "origen": "Límite superior admitido (50 °C = 122 °F, 100 %): fuera de la tabla del NWS, solo orientativo; recalculado con Decimal de 50 dígitos"
+    }
+   ],
+   "calculadora": "indice_calor",
+   "idioma": "fr",
+   "pais": "FR",
+   "referencias": [
+    "National Weather Service, «Heat Safety» (page ouverte le 21/12/2026) : exemple officiel, 96 °F et 65 % d'humidité donnent un indice de chaleur de 121 °F. https://www.weather.gov/safety/heat-index"
+   ]
+  },
+  {
+   "id": "indice_calor__it",
+   "descripcion": "Indice di calore (temperatura percepita con il caldo) dalla temperatura dell'aria e dall'umidità relativa, con la regressione di Rothfusz e le correzioni del NWS/NOAA.",
+   "fuente": "NOAA / servizio meteorologico statunitense (NWS), Weather Prediction Center, «The Heat Index Equation»: regressione di Rothfusz (NWS Technical Attachment SR 90-23, 1990) con le correzioni per umidità bassa e alta e la formula semplice di Steadman",
+   "url_fuente": "https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml",
+   "tipo_fuente": "oficial",
+   "formula": "HI = −42,379 + 2,04901523·T + 10,14333127·UR − 0,22475541·T·UR − 0,00683783·T² − 0,05481717·UR² + 0,00122874·T²·UR + 0,00085282·T·UR² − 0,00000199·T²·UR², con T in °F e UR in %. Correzioni del NWS: si sottrae ((13 − UR)/4)·√((17 − |T − 95|)/17) se UR < 13% e T è tra 80 e 112 °F; si somma ((UR − 85)/10)·((87 − T)/5) se UR > 85% e T è tra 80 e 87 °F. Se la media tra T e la formula semplice 0,5·(T + 61 + 1,2·(T − 68) + 0,094·UR) è inferiore a 80 °F, si usa la formula semplice. °F = 1,8·°C + 32. Esempio: 96 °F e 65% danno 121 °F.",
+   "verificado_el": "2026-12-21",
+   "modulo": "indice_calor",
+   "avisos_obligatorios": [
+    "È una stima indicativa"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "temperatura": 35,
+      "humedad": 50
+     },
+     "esperado": 40.68,
+     "esperado_detalle": {
+      "sensacion_f": 105.22,
+      "aplica_tabla": true
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos sobre la regresión del NWS (95 °F); la tabla de AEMET da 41 °C en 35 °C y 50 % de humedad"
+    },
+    {
+     "entrada": {
+      "temperatura": 27,
+      "humedad": 40
+     },
+     "esperado": 26.86,
+     "esperado_detalle": {
+      "sensacion_f": 80.35,
+      "aplica_tabla": true
+     },
+     "origen": "Esquina de la tabla de AEMET (27 °C, 40 %): 80,6 °F; recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 30,
+      "humedad": 70
+     },
+     "esperado": 35.04,
+     "esperado_detalle": {
+      "sensacion_f": 95.07,
+      "aplica_tabla": true
+     },
+     "origen": "Regresión de Rothfusz del NWS (86 °F, sin ajustes) recalculada con Decimal de 50 dígitos; la tabla de AEMET da 35 °C"
+    },
+    {
+     "entrada": {
+      "temperatura": 38,
+      "humedad": 10
+     },
+     "esperado": 34.73,
+     "esperado_detalle": {
+      "sensacion_f": 94.51,
+      "aplica_tabla": false
+     },
+     "origen": "Ajuste por aire seco del NWS (HR < 13 % y 80 a 112 °F), recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 29,
+      "humedad": 90
+     },
+     "esperado": 37.23,
+     "esperado_detalle": {
+      "sensacion_f": 99.02,
+      "aplica_tabla": true
+     },
+     "origen": "Ajuste por aire muy húmedo del NWS (HR > 85 % y 80 a 87 °F), recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 20,
+      "humedad": 50
+     },
+     "esperado": 19.36,
+     "esperado_detalle": {
+      "sensacion_f": 66.85,
+      "aplica_tabla": false
+     },
+     "origen": "Límite inferior admitido (20 °C = 68 °F): fórmula simple de Steadman, recalculada con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 43,
+      "humedad": 60
+     },
+     "esperado": 75.78,
+     "esperado_detalle": {
+      "sensacion_f": 168.4,
+      "aplica_tabla": true
+     },
+     "origen": "Cerca del límite superior de la tabla del NWS (109,4 °F), recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 50,
+      "humedad": 100
+     },
+     "esperado": 206.15,
+     "esperado_detalle": {
+      "sensacion_f": 403.08,
+      "aplica_tabla": false
+     },
+     "origen": "Límite superior admitido (50 °C = 122 °F, 100 %): fuera de la tabla del NWS, solo orientativo; recalculado con Decimal de 50 dígitos"
+    }
+   ],
+   "calculadora": "indice_calor",
+   "idioma": "it",
+   "pais": "IT",
+   "referencias": [
+    "National Weather Service, «Heat Safety» (pagina aperta il 21/12/2026): esempio ufficiale, 96 °F e 65% di umidità danno un indice di calore di 121 °F. https://www.weather.gov/safety/heat-index"
+   ]
+  },
+  {
+   "id": "punto_rocio_humedad",
+   "descripcion": "Punto de rocío a partir de la temperatura del aire y la humedad relativa, o humedad relativa a partir del punto de rocío, con la fórmula de Magnus-Tetens del NWS/NOAA.",
+   "fuente": "NOAA / Servicio Meteorológico Nacional de EE. UU. (NWS), calculadoras meteorológicas, «Vapor Pressure»: es = 6.11 × 10^(7.5·T / (237.3 + T)) hPa y HR = e / es × 100, con T en °C",
+   "url_fuente": "https://www.weather.gov/media/epz/wxcalc/vaporPressure.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Presión de vapor de saturación: es(T) = 6,11 · 10^(7,5·T / (237,3 + T)) hPa, con T en °C. Humedad relativa: HR = es(Td) / es(T) · 100. Punto de rocío: Td = 237,3 · ln(e / 6,11) / (7,5 · ln 10 − ln(e / 6,11)), con e = es(T) · HR / 100. °C = (°F − 32) / 1,8. Ejemplo: 20 °C y 50 % dan un punto de rocío de 9,27 °C.",
+   "verificado_el": "2026-12-21",
+   "modulo": "punto_rocio_humedad",
+   "avisos_obligatorios": [
+    "Es un cálculo orientativo"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "temperatura": 20,
+      "humedad": 50
+     },
+     "esperado": 9.27,
+     "esperado_detalle": {
+      "presion_vapor": 11.69,
+      "rocio_c": 9.27
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos: el rocío se halla por bisección sobre es(Td) = HR · es(T), sin usar la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "temperatura": 25,
+      "humedad": 100
+     },
+     "esperado": 25.0,
+     "esperado_detalle": {
+      "presion_vapor": 31.69,
+      "rocio_c": 25.0
+     },
+     "origen": "Caso límite: con 100 % de humedad el punto de rocío es la propia temperatura (25 °C)"
+    },
+    {
+     "entrada": {
+      "temperatura": 30,
+      "humedad": 60
+     },
+     "esperado": 21.38,
+     "esperado_detalle": {
+      "presion_vapor": 25.46,
+      "rocio_c": 21.38
+     },
+     "origen": "Rocío por bisección sobre la presión de vapor del NWS, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": -10,
+      "humedad": 80
+     },
+     "esperado": -12.78,
+     "esperado_detalle": {
+      "presion_vapor": 2.29,
+      "rocio_c": -12.78
+     },
+     "origen": "Temperatura bajo cero: rocío por bisección, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 40,
+      "humedad": 1
+     },
+     "esperado": -25.88,
+     "esperado_detalle": {
+      "presion_vapor": 0.74,
+      "rocio_c": -25.88
+     },
+     "origen": "Humedad mínima admitida (1 %): rocío por bisección, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 5,
+      "humedad": 30
+     },
+     "esperado": -11.1,
+     "esperado_detalle": {
+      "presion_vapor": 2.62,
+      "rocio_c": -11.1
+     },
+     "origen": "Rocío por bisección sobre la presión de vapor del NWS, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 20,
+      "rocio": 10
+     },
+     "esperado": 52.52,
+     "esperado_detalle": {
+      "presion_vapor": 12.28,
+      "rocio_c": 10.0
+     },
+     "origen": "Humedad relativa = es(Td)/es(T) · 100 con la presión de vapor del NWS, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 30,
+      "rocio": 20
+     },
+     "esperado": 55.11,
+     "esperado_detalle": {
+      "presion_vapor": 23.39,
+      "rocio_c": 20.0
+     },
+     "origen": "Humedad relativa por cociente de presiones de vapor, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 25,
+      "rocio": 25
+     },
+     "esperado": 100.0,
+     "esperado_detalle": {
+      "presion_vapor": 31.69,
+      "rocio_c": 25.0
+     },
+     "origen": "Caso límite: punto de rocío igual a la temperatura, humedad del 100 %"
+    },
+    {
+     "entrada": {
+      "temperatura": 0,
+      "rocio": -5
+     },
+     "esperado": 68.96,
+     "esperado_detalle": {
+      "presion_vapor": 4.21,
+      "rocio_c": -5.0
+     },
+     "origen": "Temperatura de 0 °C y rocío bajo cero, Decimal de 50 dígitos"
+    }
+   ],
+   "referencias": [
+    "National Weather Service, «Wet-bulb Temperature and Dewpoint Temperature from Air Temperature and Relative Humidity» (weather.gov/media/epz/wxcalc/wetBulbTdFromRh.pdf, documento abierto el 21/12/2026): da el punto de rocío a partir de la temperatura y la humedad relativa como inversión de la misma fórmula de presión de vapor (constantes 237,3 y 7,5; presión de referencia 611 Pa = 6,11 hPa). https://www.weather.gov/media/epz/wxcalc/wetBulbTdFromRh.pdf"
+   ]
+  },
+  {
+   "id": "punto_rocio_humedad__de",
+   "descripcion": "Taupunkt aus Lufttemperatur und relativer Luftfeuchtigkeit oder relative Luftfeuchtigkeit aus dem Taupunkt, mit der Magnus-Tetens-Formel des NWS/NOAA.",
+   "fuente": "NOAA / US-Wetterdienst (NWS), meteorologische Rechner, «Vapor Pressure»: es = 6.11 × 10^(7.5·T / (237.3 + T)) hPa und rF = e / es × 100, mit T in °C",
+   "url_fuente": "https://www.weather.gov/media/epz/wxcalc/vaporPressure.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Sättigungsdampfdruck: es(T) = 6,11 · 10^(7,5·T / (237,3 + T)) hPa, mit T in °C. Relative Luftfeuchtigkeit: rF = es(Td) / es(T) · 100. Taupunkt: Td = 237,3 · ln(e / 6,11) / (7,5 · ln 10 − ln(e / 6,11)), mit e = es(T) · rF / 100. °C = (°F − 32) / 1,8. Beispiel: 20 °C und 50 % ergeben einen Taupunkt von 9,27 °C.",
+   "verificado_el": "2026-12-21",
+   "modulo": "punto_rocio_humedad",
+   "avisos_obligatorios": [
+    "Dies ist eine grobe Berechnung"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "temperatura": 20,
+      "humedad": 50
+     },
+     "esperado": 9.27,
+     "esperado_detalle": {
+      "presion_vapor": 11.69,
+      "rocio_c": 9.27
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos: el rocío se halla por bisección sobre es(Td) = HR · es(T), sin usar la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "temperatura": 25,
+      "humedad": 100
+     },
+     "esperado": 25.0,
+     "esperado_detalle": {
+      "presion_vapor": 31.69,
+      "rocio_c": 25.0
+     },
+     "origen": "Caso límite: con 100 % de humedad el punto de rocío es la propia temperatura (25 °C)"
+    },
+    {
+     "entrada": {
+      "temperatura": 30,
+      "humedad": 60
+     },
+     "esperado": 21.38,
+     "esperado_detalle": {
+      "presion_vapor": 25.46,
+      "rocio_c": 21.38
+     },
+     "origen": "Rocío por bisección sobre la presión de vapor del NWS, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": -10,
+      "humedad": 80
+     },
+     "esperado": -12.78,
+     "esperado_detalle": {
+      "presion_vapor": 2.29,
+      "rocio_c": -12.78
+     },
+     "origen": "Temperatura bajo cero: rocío por bisección, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 40,
+      "humedad": 1
+     },
+     "esperado": -25.88,
+     "esperado_detalle": {
+      "presion_vapor": 0.74,
+      "rocio_c": -25.88
+     },
+     "origen": "Humedad mínima admitida (1 %): rocío por bisección, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 5,
+      "humedad": 30
+     },
+     "esperado": -11.1,
+     "esperado_detalle": {
+      "presion_vapor": 2.62,
+      "rocio_c": -11.1
+     },
+     "origen": "Rocío por bisección sobre la presión de vapor del NWS, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 20,
+      "rocio": 10
+     },
+     "esperado": 52.52,
+     "esperado_detalle": {
+      "presion_vapor": 12.28,
+      "rocio_c": 10.0
+     },
+     "origen": "Humedad relativa = es(Td)/es(T) · 100 con la presión de vapor del NWS, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 30,
+      "rocio": 20
+     },
+     "esperado": 55.11,
+     "esperado_detalle": {
+      "presion_vapor": 23.39,
+      "rocio_c": 20.0
+     },
+     "origen": "Humedad relativa por cociente de presiones de vapor, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 25,
+      "rocio": 25
+     },
+     "esperado": 100.0,
+     "esperado_detalle": {
+      "presion_vapor": 31.69,
+      "rocio_c": 25.0
+     },
+     "origen": "Caso límite: punto de rocío igual a la temperatura, humedad del 100 %"
+    },
+    {
+     "entrada": {
+      "temperatura": 0,
+      "rocio": -5
+     },
+     "esperado": 68.96,
+     "esperado_detalle": {
+      "presion_vapor": 4.21,
+      "rocio_c": -5.0
+     },
+     "origen": "Temperatura de 0 °C y rocío bajo cero, Decimal de 50 dígitos"
+    }
+   ],
+   "calculadora": "punto_rocio_humedad",
+   "idioma": "de",
+   "pais": "DE",
+   "referencias": [
+    "National Weather Service, «Wet-bulb Temperature and Dewpoint Temperature from Air Temperature and Relative Humidity» (weather.gov/media/epz/wxcalc/wetBulbTdFromRh.pdf, Dokument am 21.12.2026 geöffnet): liefert den Taupunkt aus Temperatur und relativer Luftfeuchtigkeit als Umkehrung derselben Dampfdruckformel (Konstanten 237,3 und 7,5; Bezugsdruck 611 Pa = 6,11 hPa). https://www.weather.gov/media/epz/wxcalc/wetBulbTdFromRh.pdf"
+   ]
+  },
+  {
+   "id": "punto_rocio_humedad__en-gb",
+   "descripcion": "Dew point from air temperature and relative humidity, or relative humidity from the dew point, using the Magnus-Tetens formula published by the NWS/NOAA.",
+   "fuente": "NOAA / US National Weather Service (NWS), meteorological calculators, «Vapor Pressure»: es = 6.11 × 10^(7.5·T / (237.3 + T)) hPa and RH = e / es × 100, with T in °C",
+   "url_fuente": "https://www.weather.gov/media/epz/wxcalc/vaporPressure.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Saturation vapour pressure: es(T) = 6.11 · 10^(7.5·T / (237.3 + T)) hPa, with T in °C. Relative humidity: RH = es(Td) / es(T) · 100. Dew point: Td = 237.3 · ln(e / 6.11) / (7.5 · ln 10 − ln(e / 6.11)), with e = es(T) · RH / 100. °C = (°F − 32) / 1.8. Example: 20 °C and 50% give a dew point of 9.27 °C.",
+   "verificado_el": "2026-12-21",
+   "modulo": "punto_rocio_humedad",
+   "avisos_obligatorios": [
+    "This is a rough calculation"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "temperatura": 20,
+      "humedad": 50
+     },
+     "esperado": 9.27,
+     "esperado_detalle": {
+      "presion_vapor": 11.69,
+      "rocio_c": 9.27
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos: el rocío se halla por bisección sobre es(Td) = HR · es(T), sin usar la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "temperatura": 25,
+      "humedad": 100
+     },
+     "esperado": 25.0,
+     "esperado_detalle": {
+      "presion_vapor": 31.69,
+      "rocio_c": 25.0
+     },
+     "origen": "Caso límite: con 100 % de humedad el punto de rocío es la propia temperatura (25 °C)"
+    },
+    {
+     "entrada": {
+      "temperatura": 30,
+      "humedad": 60
+     },
+     "esperado": 21.38,
+     "esperado_detalle": {
+      "presion_vapor": 25.46,
+      "rocio_c": 21.38
+     },
+     "origen": "Rocío por bisección sobre la presión de vapor del NWS, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": -10,
+      "humedad": 80
+     },
+     "esperado": -12.78,
+     "esperado_detalle": {
+      "presion_vapor": 2.29,
+      "rocio_c": -12.78
+     },
+     "origen": "Temperatura bajo cero: rocío por bisección, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 40,
+      "humedad": 1
+     },
+     "esperado": -25.88,
+     "esperado_detalle": {
+      "presion_vapor": 0.74,
+      "rocio_c": -25.88
+     },
+     "origen": "Humedad mínima admitida (1 %): rocío por bisección, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 5,
+      "humedad": 30
+     },
+     "esperado": -11.1,
+     "esperado_detalle": {
+      "presion_vapor": 2.62,
+      "rocio_c": -11.1
+     },
+     "origen": "Rocío por bisección sobre la presión de vapor del NWS, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 20,
+      "rocio": 10
+     },
+     "esperado": 52.52,
+     "esperado_detalle": {
+      "presion_vapor": 12.28,
+      "rocio_c": 10.0
+     },
+     "origen": "Humedad relativa = es(Td)/es(T) · 100 con la presión de vapor del NWS, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 30,
+      "rocio": 20
+     },
+     "esperado": 55.11,
+     "esperado_detalle": {
+      "presion_vapor": 23.39,
+      "rocio_c": 20.0
+     },
+     "origen": "Humedad relativa por cociente de presiones de vapor, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 25,
+      "rocio": 25
+     },
+     "esperado": 100.0,
+     "esperado_detalle": {
+      "presion_vapor": 31.69,
+      "rocio_c": 25.0
+     },
+     "origen": "Caso límite: punto de rocío igual a la temperatura, humedad del 100 %"
+    },
+    {
+     "entrada": {
+      "temperatura": 0,
+      "rocio": -5
+     },
+     "esperado": 68.96,
+     "esperado_detalle": {
+      "presion_vapor": 4.21,
+      "rocio_c": -5.0
+     },
+     "origen": "Temperatura de 0 °C y rocío bajo cero, Decimal de 50 dígitos"
+    }
+   ],
+   "calculadora": "punto_rocio_humedad",
+   "idioma": "en-gb",
+   "pais": "GB",
+   "referencias": [
+    "National Weather Service, «Wet-bulb Temperature and Dewpoint Temperature from Air Temperature and Relative Humidity» (weather.gov/media/epz/wxcalc/wetBulbTdFromRh.pdf, document opened on 21/12/2026): gives the dew point from temperature and relative humidity as the inversion of the same vapour-pressure formula (constants 237.3 and 7.5, reference pressure 611 Pa = 6.11 hPa). https://www.weather.gov/media/epz/wxcalc/wetBulbTdFromRh.pdf"
+   ]
+  },
+  {
+   "id": "punto_rocio_humedad__en-us",
+   "descripcion": "Dew point from air temperature and relative humidity, or relative humidity from the dew point, using the Magnus-Tetens formula published by the NWS/NOAA.",
+   "fuente": "NOAA / National Weather Service (NWS), meteorological calculators, «Vapor Pressure»: es = 6.11 × 10^(7.5·T / (237.3 + T)) hPa and RH = e / es × 100, with T in °C",
+   "url_fuente": "https://www.weather.gov/media/epz/wxcalc/vaporPressure.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Saturation vapor pressure: es(T) = 6.11 · 10^(7.5·T / (237.3 + T)) hPa, with T in °C. Relative humidity: RH = es(Td) / es(T) · 100. Dew point: Td = 237.3 · ln(e / 6.11) / (7.5 · ln 10 − ln(e / 6.11)), with e = es(T) · RH / 100. °C = (°F − 32) / 1.8. Example: 68 °F and 50% give a dew point of 48.68 °F.",
+   "verificado_el": "2026-12-21",
+   "modulo": "punto_rocio_humedad",
+   "avisos_obligatorios": [
+    "This is a rough calculation"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "temperatura_f": 68,
+      "humedad": 50
+     },
+     "esperado": 48.68,
+     "esperado_detalle": {
+      "presion_vapor": 11.69,
+      "rocio_c": 9.27
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos: se halla el rocío por bisección sobre es(Td) = HR · es(T), sin usar la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "temperatura_f": 95,
+      "humedad": 40
+     },
+     "esperado": 66.87,
+     "esperado_detalle": {
+      "presion_vapor": 22.5,
+      "rocio_c": 19.37
+     },
+     "origen": "Rocío por bisección sobre la presión de vapor del NWS, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura_f": 32,
+      "humedad": 100
+     },
+     "esperado": 32.0,
+     "esperado_detalle": {
+      "presion_vapor": 6.11,
+      "rocio_c": -0.0
+     },
+     "origen": "Caso límite: con 100 % de humedad el punto de rocío es la propia temperatura (32 °F)"
+    },
+    {
+     "entrada": {
+      "temperatura_f": 86,
+      "humedad": 70
+     },
+     "esperado": 75.06,
+     "esperado_detalle": {
+      "presion_vapor": 29.71,
+      "rocio_c": 23.92
+     },
+     "origen": "Rocío por bisección sobre la presión de vapor del NWS, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura_f": 14,
+      "humedad": 80
+     },
+     "esperado": 9.0,
+     "esperado_detalle": {
+      "presion_vapor": 2.29,
+      "rocio_c": -12.78
+     },
+     "origen": "Temperatura bajo cero: rocío por bisección, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura_f": 77,
+      "rocio_f": 59
+     },
+     "esperado": 53.84,
+     "esperado_detalle": {
+      "presion_vapor": 17.06,
+      "rocio_c": 15.0
+     },
+     "origen": "Humedad relativa = es(Td)/es(T) · 100 con la presión de vapor del NWS, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura_f": 104,
+      "rocio_f": 50
+     },
+     "esperado": 16.65,
+     "esperado_detalle": {
+      "presion_vapor": 12.28,
+      "rocio_c": 10.0
+     },
+     "origen": "Humedad relativa por cociente de presiones de vapor, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura_f": 50,
+      "rocio_f": 50
+     },
+     "esperado": 100.0,
+     "esperado_detalle": {
+      "presion_vapor": 12.28,
+      "rocio_c": 10.0
+     },
+     "origen": "Caso límite: punto de rocío igual a la temperatura, humedad del 100 %"
+    }
+   ],
+   "calculadora": "punto_rocio_humedad",
+   "idioma": "en-us",
+   "pais": "US",
+   "referencias": [
+    "National Weather Service, «Wet-bulb Temperature and Dewpoint Temperature from Air Temperature and Relative Humidity» (weather.gov/media/epz/wxcalc/wetBulbTdFromRh.pdf, document opened on 12/21/2026): gives the dew point from temperature and relative humidity as the inversion of the same vapor-pressure formula (constants 237.3 and 7.5, reference pressure 611 Pa = 6.11 hPa). https://www.weather.gov/media/epz/wxcalc/wetBulbTdFromRh.pdf"
+   ]
+  },
+  {
+   "id": "punto_rocio_humedad__fr",
+   "descripcion": "Point de rosée à partir de la température de l'air et de l'humidité relative, ou humidité relative à partir du point de rosée, avec la formule de Magnus-Tetens du NWS/NOAA.",
+   "fuente": "NOAA / service météorologique américain (NWS), calculateurs météorologiques, «Vapor Pressure» : es = 6.11 × 10^(7.5·T / (237.3 + T)) hPa et HR = e / es × 100, avec T en °C",
+   "url_fuente": "https://www.weather.gov/media/epz/wxcalc/vaporPressure.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Pression de vapeur saturante : es(T) = 6,11 · 10^(7,5·T / (237,3 + T)) hPa, avec T en °C. Humidité relative : HR = es(Td) / es(T) · 100. Point de rosée : Td = 237,3 · ln(e / 6,11) / (7,5 · ln 10 − ln(e / 6,11)), avec e = es(T) · HR / 100. °C = (°F − 32) / 1,8. Exemple : 20 °C et 50 % donnent un point de rosée de 9,27 °C.",
+   "verificado_el": "2026-12-21",
+   "modulo": "punto_rocio_humedad",
+   "avisos_obligatorios": [
+    "Ceci est un calcul indicatif"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "temperatura": 20,
+      "humedad": 50
+     },
+     "esperado": 9.27,
+     "esperado_detalle": {
+      "presion_vapor": 11.69,
+      "rocio_c": 9.27
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos: el rocío se halla por bisección sobre es(Td) = HR · es(T), sin usar la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "temperatura": 25,
+      "humedad": 100
+     },
+     "esperado": 25.0,
+     "esperado_detalle": {
+      "presion_vapor": 31.69,
+      "rocio_c": 25.0
+     },
+     "origen": "Caso límite: con 100 % de humedad el punto de rocío es la propia temperatura (25 °C)"
+    },
+    {
+     "entrada": {
+      "temperatura": 30,
+      "humedad": 60
+     },
+     "esperado": 21.38,
+     "esperado_detalle": {
+      "presion_vapor": 25.46,
+      "rocio_c": 21.38
+     },
+     "origen": "Rocío por bisección sobre la presión de vapor del NWS, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": -10,
+      "humedad": 80
+     },
+     "esperado": -12.78,
+     "esperado_detalle": {
+      "presion_vapor": 2.29,
+      "rocio_c": -12.78
+     },
+     "origen": "Temperatura bajo cero: rocío por bisección, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 40,
+      "humedad": 1
+     },
+     "esperado": -25.88,
+     "esperado_detalle": {
+      "presion_vapor": 0.74,
+      "rocio_c": -25.88
+     },
+     "origen": "Humedad mínima admitida (1 %): rocío por bisección, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 5,
+      "humedad": 30
+     },
+     "esperado": -11.1,
+     "esperado_detalle": {
+      "presion_vapor": 2.62,
+      "rocio_c": -11.1
+     },
+     "origen": "Rocío por bisección sobre la presión de vapor del NWS, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 20,
+      "rocio": 10
+     },
+     "esperado": 52.52,
+     "esperado_detalle": {
+      "presion_vapor": 12.28,
+      "rocio_c": 10.0
+     },
+     "origen": "Humedad relativa = es(Td)/es(T) · 100 con la presión de vapor del NWS, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 30,
+      "rocio": 20
+     },
+     "esperado": 55.11,
+     "esperado_detalle": {
+      "presion_vapor": 23.39,
+      "rocio_c": 20.0
+     },
+     "origen": "Humedad relativa por cociente de presiones de vapor, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 25,
+      "rocio": 25
+     },
+     "esperado": 100.0,
+     "esperado_detalle": {
+      "presion_vapor": 31.69,
+      "rocio_c": 25.0
+     },
+     "origen": "Caso límite: punto de rocío igual a la temperatura, humedad del 100 %"
+    },
+    {
+     "entrada": {
+      "temperatura": 0,
+      "rocio": -5
+     },
+     "esperado": 68.96,
+     "esperado_detalle": {
+      "presion_vapor": 4.21,
+      "rocio_c": -5.0
+     },
+     "origen": "Temperatura de 0 °C y rocío bajo cero, Decimal de 50 dígitos"
+    }
+   ],
+   "calculadora": "punto_rocio_humedad",
+   "idioma": "fr",
+   "pais": "FR",
+   "referencias": [
+    "National Weather Service, «Wet-bulb Temperature and Dewpoint Temperature from Air Temperature and Relative Humidity» (weather.gov/media/epz/wxcalc/wetBulbTdFromRh.pdf, document ouvert le 21/12/2026) : donne le point de rosée à partir de la température et de l'humidité relative comme l'inversion de la même formule de pression de vapeur (constantes 237,3 et 7,5 ; pression de référence 611 Pa = 6,11 hPa). https://www.weather.gov/media/epz/wxcalc/wetBulbTdFromRh.pdf"
+   ]
+  },
+  {
+   "id": "punto_rocio_humedad__it",
+   "descripcion": "Punto di rugiada dalla temperatura dell'aria e dall'umidità relativa, o umidità relativa dal punto di rugiada, con la formula di Magnus-Tetens del NWS/NOAA.",
+   "fuente": "NOAA / servizio meteorologico statunitense (NWS), calcolatori meteorologici, «Vapor Pressure»: es = 6.11 × 10^(7.5·T / (237.3 + T)) hPa e UR = e / es × 100, con T in °C",
+   "url_fuente": "https://www.weather.gov/media/epz/wxcalc/vaporPressure.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Pressione di vapore saturo: es(T) = 6,11 · 10^(7,5·T / (237,3 + T)) hPa, con T in °C. Umidità relativa: UR = es(Td) / es(T) · 100. Punto di rugiada: Td = 237,3 · ln(e / 6,11) / (7,5 · ln 10 − ln(e / 6,11)), con e = es(T) · UR / 100. °C = (°F − 32) / 1,8. Esempio: 20 °C e 50% danno un punto di rugiada di 9,27 °C.",
+   "verificado_el": "2026-12-21",
+   "modulo": "punto_rocio_humedad",
+   "avisos_obligatorios": [
+    "È un calcolo indicativo"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "temperatura": 20,
+      "humedad": 50
+     },
+     "esperado": 9.27,
+     "esperado_detalle": {
+      "presion_vapor": 11.69,
+      "rocio_c": 9.27
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos: el rocío se halla por bisección sobre es(Td) = HR · es(T), sin usar la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "temperatura": 25,
+      "humedad": 100
+     },
+     "esperado": 25.0,
+     "esperado_detalle": {
+      "presion_vapor": 31.69,
+      "rocio_c": 25.0
+     },
+     "origen": "Caso límite: con 100 % de humedad el punto de rocío es la propia temperatura (25 °C)"
+    },
+    {
+     "entrada": {
+      "temperatura": 30,
+      "humedad": 60
+     },
+     "esperado": 21.38,
+     "esperado_detalle": {
+      "presion_vapor": 25.46,
+      "rocio_c": 21.38
+     },
+     "origen": "Rocío por bisección sobre la presión de vapor del NWS, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": -10,
+      "humedad": 80
+     },
+     "esperado": -12.78,
+     "esperado_detalle": {
+      "presion_vapor": 2.29,
+      "rocio_c": -12.78
+     },
+     "origen": "Temperatura bajo cero: rocío por bisección, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 40,
+      "humedad": 1
+     },
+     "esperado": -25.88,
+     "esperado_detalle": {
+      "presion_vapor": 0.74,
+      "rocio_c": -25.88
+     },
+     "origen": "Humedad mínima admitida (1 %): rocío por bisección, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 5,
+      "humedad": 30
+     },
+     "esperado": -11.1,
+     "esperado_detalle": {
+      "presion_vapor": 2.62,
+      "rocio_c": -11.1
+     },
+     "origen": "Rocío por bisección sobre la presión de vapor del NWS, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 20,
+      "rocio": 10
+     },
+     "esperado": 52.52,
+     "esperado_detalle": {
+      "presion_vapor": 12.28,
+      "rocio_c": 10.0
+     },
+     "origen": "Humedad relativa = es(Td)/es(T) · 100 con la presión de vapor del NWS, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 30,
+      "rocio": 20
+     },
+     "esperado": 55.11,
+     "esperado_detalle": {
+      "presion_vapor": 23.39,
+      "rocio_c": 20.0
+     },
+     "origen": "Humedad relativa por cociente de presiones de vapor, Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 25,
+      "rocio": 25
+     },
+     "esperado": 100.0,
+     "esperado_detalle": {
+      "presion_vapor": 31.69,
+      "rocio_c": 25.0
+     },
+     "origen": "Caso límite: punto de rocío igual a la temperatura, humedad del 100 %"
+    },
+    {
+     "entrada": {
+      "temperatura": 0,
+      "rocio": -5
+     },
+     "esperado": 68.96,
+     "esperado_detalle": {
+      "presion_vapor": 4.21,
+      "rocio_c": -5.0
+     },
+     "origen": "Temperatura de 0 °C y rocío bajo cero, Decimal de 50 dígitos"
+    }
+   ],
+   "calculadora": "punto_rocio_humedad",
+   "idioma": "it",
+   "pais": "IT",
+   "referencias": [
+    "National Weather Service, «Wet-bulb Temperature and Dewpoint Temperature from Air Temperature and Relative Humidity» (weather.gov/media/epz/wxcalc/wetBulbTdFromRh.pdf, documento aperto il 21/12/2026): dà il punto di rugiada da temperatura e umidità relativa come inversione della stessa formula della pressione di vapore (costanti 237,3 e 7,5; pressione di riferimento 611 Pa = 6,11 hPa). https://www.weather.gov/media/epz/wxcalc/wetBulbTdFromRh.pdf"
+   ]
+  },
+  {
+   "id": "sensacion_termica_viento",
+   "descripcion": "Sensación térmica por viento (wind chill) a partir de la temperatura del aire y la velocidad del viento, con la fórmula del NWS (la misma que AEMET aplica con coeficientes en °C y km/h).",
+   "fuente": "AEMET, «Sensación térmica por frío y calor»: «STF = 13,1267 + 0,6215·T − 11,37·V^0,16 + 0,3965·T·V^0,16», con T en °C y V en km/h a 10 m, para temperaturas entre +10 y −50 °C. Es la fórmula del Servicio Meteorológico Nacional de EE. UU. (NWS) convertida a °C y km/h",
+   "url_fuente": "https://www.aemet.es/documentos/es/conocermas/montana/sensacion_termica/SensacionTermicaPorFrio-Calor-AEMET%20(1).pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Sensación (°F) = 35,74 + 0,6215·T − 35,75·V^0,16 + 0,4275·T·V^0,16, con T en °F y V en mph (NWS). Definida con T ≤ 50 °F y V > 3 mph. La calculadora convierte las unidades (°F = 1,8·°C + 32; 1 mph = 1,609344 km/h) y devuelve el resultado en la unidad de temperatura elegida. Con °C y km/h equivale a la ecuación de AEMET, STF = 13,1267 + 0,6215·T − 11,37·V^0,16 + 0,3965·T·V^0,16. Ejemplo: 0 °F y 15 mph dan −19 °F.",
+   "verificado_el": "2026-12-21",
+   "modulo": "sensacion_termica_viento",
+   "avisos_obligatorios": [
+    "Es una estimación orientativa"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "temperatura": -10,
+      "viento": 30
+     },
+     "esperado": -19.49,
+     "esperado_detalle": {
+      "sensacion_f": -3.09,
+      "diferencia": -9.49
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos; la tabla de AEMET da −19 °C para −10 °C y 30 km/h"
+    },
+    {
+     "entrada": {
+      "temperatura": 0,
+      "viento": 10
+     },
+     "esperado": -3.3,
+     "esperado_detalle": {
+      "sensacion_f": 26.07,
+      "diferencia": -3.3
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS convertida a °C y km/h; la tabla de AEMET da −3 °C"
+    },
+    {
+     "entrada": {
+      "temperatura": -20,
+      "viento": 50
+     },
+     "esperado": -35.37,
+     "esperado_detalle": {
+      "sensacion_f": -31.66,
+      "diferencia": -15.37
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos; la tabla de AEMET da −35 °C"
+    },
+    {
+     "entrada": {
+      "temperatura": 10,
+      "viento": 5
+     },
+     "esperado": 9.77,
+     "esperado_detalle": {
+      "sensacion_f": 49.58,
+      "diferencia": -0.23
+     },
+     "origen": "Límite superior de temperatura (10 °C) con viento de 5 km/h, algo por encima del umbral (4,8 km/h); recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 5,
+      "viento": 20
+     },
+     "esperado": 1.08,
+     "esperado_detalle": {
+      "sensacion_f": 33.95,
+      "diferencia": -3.92
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS"
+    },
+    {
+     "entrada": {
+      "temperatura": -50,
+      "viento": 80
+     },
+     "esperado": -80.79,
+     "esperado_detalle": {
+      "sensacion_f": -113.42,
+      "diferencia": -30.79
+     },
+     "origen": "Límite inferior de temperatura admitido (−50 °C); la tabla de AEMET da −81 °C para −50 °C y 80 km/h; recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": -30,
+      "viento": 15
+     },
+     "esperado": -41.37,
+     "esperado_detalle": {
+      "sensacion_f": -42.47,
+      "diferencia": -11.37
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS"
+    }
+   ],
+   "referencias": [
+    "Servicio Meteorológico Nacional de EE. UU. (NWS), «Wind Chill Calculator» y su FAQ (abierta el 21/12/2026): «Wind chill (ºF) = 35.74 + 0.6215T − 35.75(V^0.16) + 0.4275T(V^0.16)», con T en °F y V en mph. La ecuación de AEMET es la misma convertida a °C y km/h con coeficientes redondeados (la diferencia entre ambas es inferior a 0,06 °C entre −50 y 10 °C y de 5 a 119 km/h); la calculadora usa la forma del NWS con conversión exacta de unidades. https://www.weather.gov/epz/wxcalc_rh"
+   ]
+  },
+  {
+   "id": "sensacion_termica_viento__de",
+   "descripcion": "Windchill (gefühlte Temperatur bei Kälte und Wind) aus Lufttemperatur und Windgeschwindigkeit mit der NWS-Formel.",
+   "fuente": "NOAA / US-Wetterdienst (NWS), Weather Prediction Center, Meteorological Calculators und Windchill-FAQ: «Wind chill (ºF) = 35.74 + 0.6215T − 35.75(V^0.16) + 0.4275T(V^0.16)», mit T in °F und V in mph, nur für Temperaturen bis 50 °F und Wind über 3 mph definiert",
+   "url_fuente": "https://www.weather.gov/epz/wxcalc_rh",
+   "tipo_fuente": "oficial",
+   "formula": "Windchill (°F) = 35,74 + 0,6215·T − 35,75·V^0,16 + 0,4275·T·V^0,16, mit T in °F und V in mph (NWS). Definiert für T ≤ 50 °F und V > 3 mph. Der Rechner wandelt die Einheiten um (°F = 1,8·°C + 32; 1 mph = 1,609344 km/h) und gibt das Ergebnis in der gewählten Temperatureinheit aus. Beispiel: 0 °F und 15 mph ergeben −19 °F.",
+   "verificado_el": "2026-12-21",
+   "modulo": "sensacion_termica_viento",
+   "avisos_obligatorios": [
+    "Dies ist eine grobe Schätzung"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "temperatura": -10,
+      "viento": 30
+     },
+     "esperado": -19.49,
+     "esperado_detalle": {
+      "sensacion_f": -3.09,
+      "diferencia": -9.49
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos; la tabla de AEMET da −19 °C para −10 °C y 30 km/h"
+    },
+    {
+     "entrada": {
+      "temperatura": 0,
+      "viento": 10
+     },
+     "esperado": -3.3,
+     "esperado_detalle": {
+      "sensacion_f": 26.07,
+      "diferencia": -3.3
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS convertida a °C y km/h; la tabla de AEMET da −3 °C"
+    },
+    {
+     "entrada": {
+      "temperatura": -20,
+      "viento": 50
+     },
+     "esperado": -35.37,
+     "esperado_detalle": {
+      "sensacion_f": -31.66,
+      "diferencia": -15.37
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos; la tabla de AEMET da −35 °C"
+    },
+    {
+     "entrada": {
+      "temperatura": 10,
+      "viento": 5
+     },
+     "esperado": 9.77,
+     "esperado_detalle": {
+      "sensacion_f": 49.58,
+      "diferencia": -0.23
+     },
+     "origen": "Límite superior de temperatura (10 °C) con viento de 5 km/h, algo por encima del umbral (4,8 km/h); recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 5,
+      "viento": 20
+     },
+     "esperado": 1.08,
+     "esperado_detalle": {
+      "sensacion_f": 33.95,
+      "diferencia": -3.92
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS"
+    },
+    {
+     "entrada": {
+      "temperatura": -50,
+      "viento": 80
+     },
+     "esperado": -80.79,
+     "esperado_detalle": {
+      "sensacion_f": -113.42,
+      "diferencia": -30.79
+     },
+     "origen": "Límite inferior de temperatura admitido (−50 °C); la tabla de AEMET da −81 °C para −50 °C y 80 km/h; recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": -30,
+      "viento": 15
+     },
+     "esperado": -41.37,
+     "esperado_detalle": {
+      "sensacion_f": -42.47,
+      "diferencia": -11.37
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS"
+    }
+   ],
+   "calculadora": "sensacion_termica_viento",
+   "idioma": "de",
+   "pais": "DE",
+   "referencias": [
+    "Deutscher Wetterdienst, Wetterlexikon «Wind Chill-Effekt» (Seite am 21.12.2026 geöffnet): beschreibt den Effekt und die Wind-Chill-Äquivalenttemperatur, nennt aber keine Formel; die verwendete Formel stammt daher vom NWS. https://www.dwd.de/DE/service/lexikon/begriffe/W/Wind-Chill-Effekt.html",
+    "National Weather Service, «Cold / Wind Chill Chart» (Seite am 21.12.2026 geöffnet): offizielles Beispiel, 0 °F und 15 mph ergeben −19 °F. https://www.weather.gov/safety/cold-wind-chill-chart"
+   ]
+  },
+  {
+   "id": "sensacion_termica_viento__en-gb",
+   "descripcion": "Wind chill (feels-like temperature in cold, windy weather) from air temperature and wind speed, using the National Weather Service formula.",
+   "fuente": "NOAA / US National Weather Service (NWS), Weather Prediction Center, Meteorological Calculators and wind chill FAQ: «Wind chill (ºF) = 35.74 + 0.6215T − 35.75(V^0.16) + 0.4275T(V^0.16)», with T in °F and V in mph, defined only for temperatures at or below 50 °F and wind speeds above 3 mph",
+   "url_fuente": "https://www.weather.gov/epz/wxcalc_rh",
+   "tipo_fuente": "oficial",
+   "formula": "Wind chill (°F) = 35.74 + 0.6215·T − 35.75·V^0.16 + 0.4275·T·V^0.16, with T in °F and V in mph (NWS). Defined for T ≤ 50 °F and V > 3 mph. The calculator converts units (°F = 1.8·°C + 32; 1 mph = 1.609344 km/h) and returns the result in the chosen temperature unit. Example: 0 °F and 15 mph give −19 °F.",
+   "verificado_el": "2026-12-21",
+   "modulo": "sensacion_termica_viento",
+   "avisos_obligatorios": [
+    "This is a rough estimate"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "temperatura": -5,
+      "viento_mph": 15
+     },
+     "esperado": -12.19,
+     "esperado_detalle": {
+      "sensacion_f": 10.06,
+      "diferencia": -7.19
+     },
+     "origen": "Temperatura en °C y viento en mph (como en el Reino Unido): conversión exacta (1 mph = 1,609344 km/h) y fórmula del NWS recalculada con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 0,
+      "viento_mph": 20
+     },
+     "esperado": -6.67,
+     "esperado_detalle": {
+      "sensacion_f": 19.99,
+      "diferencia": -6.67
+     },
+     "origen": "°C y mph: recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 5,
+      "viento_mph": 10
+     },
+     "esperado": 1.6,
+     "esperado_detalle": {
+      "sensacion_f": 34.88,
+      "diferencia": -3.4
+     },
+     "origen": "°C y mph: recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 10,
+      "viento_mph": 3.5
+     },
+     "esperado": 9.58,
+     "esperado_detalle": {
+      "sensacion_f": 49.25,
+      "diferencia": -0.42
+     },
+     "origen": "Temperatura límite (10 °C = 50 °F) y viento apenas por encima de 3 mph; recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": -20,
+      "viento_mph": 40
+     },
+     "esperado": -36.85,
+     "esperado_detalle": {
+      "sensacion_f": -34.34,
+      "diferencia": -16.85
+     },
+     "origen": "°C y mph: recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": -50,
+      "viento_mph": 100
+     },
+     "esperado": -88.22,
+     "esperado_detalle": {
+      "sensacion_f": -126.8,
+      "diferencia": -38.22
+     },
+     "origen": "Límites inferior de temperatura (−50 °C) y superior de viento (100 mph) admitidos; recalculado con Decimal de 50 dígitos"
+    }
+   ],
+   "calculadora": "sensacion_termica_viento",
+   "idioma": "en-gb",
+   "pais": "GB",
+   "referencias": [
+    "Met Office, «Wind chill factor» (page opened on 21/12/2026): says it uses the Joint Action Group for Temperature Indices (JAG/TI) model, based on heat loss from a bare face at a walking speed of 3 mph; it does not publish the coefficients, so the formula used here is the NWS one, which matches the metric JAG/TI formula (13.12 + 0.6215T − 11.37V^0.16 + 0.3965TV^0.16, as given by the Royal Meteorological Institute of Belgium at meteo.be) to within 0.06 °C. https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/wind-chill-factor",
+    "National Weather Service, «Cold / Wind Chill Chart» (page opened on 21/12/2026): the official example of 0 °F and 15 mph giving a wind chill of −19 °F. https://www.weather.gov/safety/cold-wind-chill-chart"
+   ]
+  },
+  {
+   "id": "sensacion_termica_viento__en-us",
+   "descripcion": "Wind chill (feels-like temperature in cold, windy weather) from air temperature and wind speed, using the National Weather Service formula.",
+   "fuente": "NOAA / National Weather Service (NWS), Weather Prediction Center, Meteorological Calculators and wind chill FAQ: «Wind chill (ºF) = 35.74 + 0.6215T − 35.75(V^0.16) + 0.4275T(V^0.16)», with T in °F and V in mph, defined only for temperatures at or below 50 °F and wind speeds above 3 mph",
+   "url_fuente": "https://www.weather.gov/epz/wxcalc_rh",
+   "tipo_fuente": "oficial",
+   "formula": "Wind chill (°F) = 35.74 + 0.6215·T − 35.75·V^0.16 + 0.4275·T·V^0.16, with T in °F and V in mph (NWS). Defined for T ≤ 50 °F and V > 3 mph. The calculator converts units (°F = 1.8·°C + 32; 1 mph = 1.609344 km/h) and returns the result in the chosen temperature unit. Example: 0 °F and 15 mph give −19 °F.",
+   "verificado_el": "2026-12-21",
+   "modulo": "sensacion_termica_viento",
+   "avisos_obligatorios": [
+    "This is a rough estimate"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "temperatura_f": 0,
+      "viento_mph": 15
+     },
+     "esperado": -19.4,
+     "esperado_detalle": {
+      "sensacion_f": -19.4,
+      "diferencia": -19.4
+     },
+     "origen": "Ejemplo oficial del NWS (weather.gov/safety/cold-wind-chill-chart): 0 °F con viento de 15 mph da −19 °F; valor exacto recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura_f": 50,
+      "viento_mph": 4
+     },
+     "esperado": 48.87,
+     "esperado_detalle": {
+      "sensacion_f": 48.87,
+      "diferencia": -1.13
+     },
+     "origen": "Límite superior de la fórmula (50 °F) con viento algo mayor de 3 mph; recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura_f": 32,
+      "viento_mph": 10
+     },
+     "esperado": 23.73,
+     "esperado_detalle": {
+      "sensacion_f": 23.73,
+      "diferencia": -8.27
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS"
+    },
+    {
+     "entrada": {
+      "temperatura_f": -20,
+      "viento_mph": 30
+     },
+     "esperado": -53.03,
+     "esperado_detalle": {
+      "sensacion_f": -53.03,
+      "diferencia": -33.03
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS"
+    },
+    {
+     "entrada": {
+      "temperatura_f": 20,
+      "viento_mph": 25
+     },
+     "esperado": 2.65,
+     "esperado_detalle": {
+      "sensacion_f": 2.65,
+      "diferencia": -17.35
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS"
+    },
+    {
+     "entrada": {
+      "temperatura_f": -58,
+      "viento_mph": 100
+     },
+     "esperado": -126.8,
+     "esperado_detalle": {
+      "sensacion_f": -126.8,
+      "diferencia": -68.8
+     },
+     "origen": "Límites inferior de temperatura (−58 °F) y superior de viento (100 mph) admitidos; recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura_f": 10,
+      "viento_mph": 3.5
+     },
+     "esperado": 3.49,
+     "esperado_detalle": {
+      "sensacion_f": 3.49,
+      "diferencia": -6.51
+     },
+     "origen": "Viento apenas por encima del umbral de 3 mph; recalculado con Decimal de 50 dígitos"
+    }
+   ],
+   "calculadora": "sensacion_termica_viento",
+   "idioma": "en-us",
+   "pais": "US",
+   "referencias": [
+    "National Weather Service, «Cold / Wind Chill Chart» (weather.gov/safety/cold-wind-chill-chart, page opened on 12/21/2026): the official example of 0 °F and 15 mph giving a wind chill of −19 °F. https://www.weather.gov/safety/cold-wind-chill-chart"
+   ]
+  },
+  {
+   "id": "sensacion_termica_viento__fr",
+   "descripcion": "Refroidissement éolien (température ressentie par temps froid et venteux) à partir de la température de l'air et de la vitesse du vent, avec la formule du NWS.",
+   "fuente": "NOAA / service météorologique américain (NWS), Weather Prediction Center, Meteorological Calculators et FAQ sur le refroidissement éolien : «Wind chill (ºF) = 35.74 + 0.6215T − 35.75(V^0.16) + 0.4275T(V^0.16)», avec T en °F et V en mph, définie seulement pour des températures de 50 °F ou moins et un vent supérieur à 3 mph",
+   "url_fuente": "https://www.weather.gov/epz/wxcalc_rh",
+   "tipo_fuente": "oficial",
+   "formula": "Refroidissement éolien (°F) = 35,74 + 0,6215·T − 35,75·V^0,16 + 0,4275·T·V^0,16, avec T en °F et V en mph (NWS). Défini pour T ≤ 50 °F et V > 3 mph. Le calculateur convertit les unités (°F = 1,8·°C + 32 ; 1 mph = 1,609344 km/h) et rend le résultat dans l'unité de température choisie. Exemple : 0 °F et 15 mph donnent −19 °F.",
+   "verificado_el": "2026-12-21",
+   "modulo": "sensacion_termica_viento",
+   "avisos_obligatorios": [
+    "Ceci est une estimation indicative"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "temperatura": -10,
+      "viento": 30
+     },
+     "esperado": -19.49,
+     "esperado_detalle": {
+      "sensacion_f": -3.09,
+      "diferencia": -9.49
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos; la tabla de AEMET da −19 °C para −10 °C y 30 km/h"
+    },
+    {
+     "entrada": {
+      "temperatura": 0,
+      "viento": 10
+     },
+     "esperado": -3.3,
+     "esperado_detalle": {
+      "sensacion_f": 26.07,
+      "diferencia": -3.3
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS convertida a °C y km/h; la tabla de AEMET da −3 °C"
+    },
+    {
+     "entrada": {
+      "temperatura": -20,
+      "viento": 50
+     },
+     "esperado": -35.37,
+     "esperado_detalle": {
+      "sensacion_f": -31.66,
+      "diferencia": -15.37
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos; la tabla de AEMET da −35 °C"
+    },
+    {
+     "entrada": {
+      "temperatura": 10,
+      "viento": 5
+     },
+     "esperado": 9.77,
+     "esperado_detalle": {
+      "sensacion_f": 49.58,
+      "diferencia": -0.23
+     },
+     "origen": "Límite superior de temperatura (10 °C) con viento de 5 km/h, algo por encima del umbral (4,8 km/h); recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 5,
+      "viento": 20
+     },
+     "esperado": 1.08,
+     "esperado_detalle": {
+      "sensacion_f": 33.95,
+      "diferencia": -3.92
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS"
+    },
+    {
+     "entrada": {
+      "temperatura": -50,
+      "viento": 80
+     },
+     "esperado": -80.79,
+     "esperado_detalle": {
+      "sensacion_f": -113.42,
+      "diferencia": -30.79
+     },
+     "origen": "Límite inferior de temperatura admitido (−50 °C); la tabla de AEMET da −81 °C para −50 °C y 80 km/h; recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": -30,
+      "viento": 15
+     },
+     "esperado": -41.37,
+     "esperado_detalle": {
+      "sensacion_f": -42.47,
+      "diferencia": -11.37
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS"
+    }
+   ],
+   "calculadora": "sensacion_termica_viento",
+   "idioma": "fr",
+   "pais": "FR",
+   "referencias": [
+    "Institut royal météorologique de Belgique, «Température sensible» (page ouverte le 21/12/2026): même formule en °C et km/h, «Tg = 13.12 + 0.6215T – 11.37(V0.16) + 0.3965T(V0.16)». https://www.meteo.be/fr/infos/dico-meteo/temperature-sensible",
+    "National Weather Service, «Cold / Wind Chill Chart» (page ouverte le 21/12/2026) : exemple officiel, 0 °F et 15 mph donnent −19 °F. https://www.weather.gov/safety/cold-wind-chill-chart"
+   ]
+  },
+  {
+   "id": "sensacion_termica_viento__it",
+   "descripcion": "Wind chill (temperatura percepita con freddo e vento) dalla temperatura dell'aria e dalla velocità del vento, con la formula del NWS.",
+   "fuente": "NOAA / servizio meteorologico statunitense (NWS), Weather Prediction Center, Meteorological Calculators e FAQ sul wind chill: «Wind chill (ºF) = 35.74 + 0.6215T − 35.75(V^0.16) + 0.4275T(V^0.16)», con T in °F e V in mph, definita solo per temperature fino a 50 °F e vento superiore a 3 mph",
+   "url_fuente": "https://www.weather.gov/epz/wxcalc_rh",
+   "tipo_fuente": "oficial",
+   "formula": "Wind chill (°F) = 35,74 + 0,6215·T − 35,75·V^0,16 + 0,4275·T·V^0,16, con T in °F e V in mph (NWS). Definito per T ≤ 50 °F e V > 3 mph. Il calcolatore converte le unità (°F = 1,8·°C + 32; 1 mph = 1,609344 km/h) e restituisce il risultato nell'unità di temperatura scelta. Esempio: 0 °F e 15 mph danno −19 °F.",
+   "verificado_el": "2026-12-21",
+   "modulo": "sensacion_termica_viento",
+   "avisos_obligatorios": [
+    "È una stima indicativa"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "temperatura": -10,
+      "viento": 30
+     },
+     "esperado": -19.49,
+     "esperado_detalle": {
+      "sensacion_f": -3.09,
+      "diferencia": -9.49
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos; la tabla de AEMET da −19 °C para −10 °C y 30 km/h"
+    },
+    {
+     "entrada": {
+      "temperatura": 0,
+      "viento": 10
+     },
+     "esperado": -3.3,
+     "esperado_detalle": {
+      "sensacion_f": 26.07,
+      "diferencia": -3.3
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS convertida a °C y km/h; la tabla de AEMET da −3 °C"
+    },
+    {
+     "entrada": {
+      "temperatura": -20,
+      "viento": 50
+     },
+     "esperado": -35.37,
+     "esperado_detalle": {
+      "sensacion_f": -31.66,
+      "diferencia": -15.37
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos; la tabla de AEMET da −35 °C"
+    },
+    {
+     "entrada": {
+      "temperatura": 10,
+      "viento": 5
+     },
+     "esperado": 9.77,
+     "esperado_detalle": {
+      "sensacion_f": 49.58,
+      "diferencia": -0.23
+     },
+     "origen": "Límite superior de temperatura (10 °C) con viento de 5 km/h, algo por encima del umbral (4,8 km/h); recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": 5,
+      "viento": 20
+     },
+     "esperado": 1.08,
+     "esperado_detalle": {
+      "sensacion_f": 33.95,
+      "diferencia": -3.92
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS"
+    },
+    {
+     "entrada": {
+      "temperatura": -50,
+      "viento": 80
+     },
+     "esperado": -80.79,
+     "esperado_detalle": {
+      "sensacion_f": -113.42,
+      "diferencia": -30.79
+     },
+     "origen": "Límite inferior de temperatura admitido (−50 °C); la tabla de AEMET da −81 °C para −50 °C y 80 km/h; recalculado con Decimal de 50 dígitos"
+    },
+    {
+     "entrada": {
+      "temperatura": -30,
+      "viento": 15
+     },
+     "esperado": -41.37,
+     "esperado_detalle": {
+      "sensacion_f": -42.47,
+      "diferencia": -11.37
+     },
+     "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS"
+    }
+   ],
+   "calculadora": "sensacion_termica_viento",
+   "idioma": "it",
+   "pais": "IT",
+   "referencias": [
+    "National Weather Service, «Cold / Wind Chill Chart» (pagina aperta il 21/12/2026): esempio ufficiale, 0 °F e 15 mph danno −19 °F. https://www.weather.gov/safety/cold-wind-chill-chart"
+   ]
   }
  ]
 }

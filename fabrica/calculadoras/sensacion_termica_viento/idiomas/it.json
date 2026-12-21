@@ -1,0 +1,71 @@
+{
+ "meta": {
+  "nombre_corto": "Calcolatore del wind chill",
+  "aviso_titulo": "È una stima indicativa del freddo percepito, non un'allerta meteorologica.",
+  "aviso_texto": "L'indice presuppone una persona che cammina, con il viso esposto, in una notte serena: in pieno sole la temperatura percepita può salire di 10-18 °F (circa 6-10 °C) secondo il servizio meteorologico statunitense. Il vento non abbassa la temperatura reale dell'aria. In caso di freddo intenso, segui le allerte delle autorità competenti.",
+  "nota_metodo": "Formula del wind chill usata dal servizio meteorologico statunitense (NWS). I calcoli sono fatti in °F e mph e convertiti nell'unità scelta. È definita solo per temperature fino a 10 °C e vento superiore a 3 mph (circa 4,8 km/h). Il tuo caso concreto può essere diverso.",
+  "app_categoria": "UtilitiesApplication",
+  "formula_html": "Wind chill (°F) = 35,74 + 0,6215·T − 35,75·V^0,16 + 0,4275·T·V^0,16, con T in °F e V in mph (NWS). Definito per T ≤ 50 °F e V > 3 mph. Il calcolatore converte le unità (°F = 1,8·°C + 32; 1 mph = 1,609344 km/h) e restituisce il risultato nell'unità di temperatura scelta. Esempio: 0 °F e 15 mph danno −19 °F."
+ },
+ "t": {
+  "titulo": "Calcola la temperatura percepita con il vento",
+  "unidad_t": "Unità di temperatura",
+  "unidad_v": "Unità del vento",
+  "temperatura": "Temperatura dell'aria",
+  "viento": "Velocità del vento",
+  "ayuda_viento": "Vento medio a 10 m di altezza, la misura standard delle previsioni.",
+  "res_sens": "Wind chill (temperatura percepita con il vento)",
+  "nota_cifra": "A {t} con vento a {v}",
+  "res_aire": "Temperatura dell'aria",
+  "res_dif": "Differenza rispetto all'aria",
+  "res_en": "Percepita in {u}",
+  "res_viento_en": "Vento in {u}",
+  "graf_titulo": "Come cambia la temperatura percepita con il vento",
+  "eje_x": "Vento ({u})",
+  "aria_graf": "Temperatura percepita in base alla velocità del vento, con la temperatura dell'aria come linea tratteggiata",
+  "leer": "Vento {v}: percepita {s}",
+  "voz": "Wind chill: {s}."
+ },
+ "err": {
+  "temperatura": "Inserisci una temperatura tra −50 e 10 °C (da −58 a 50 °F). La formula è definita solo con il freddo.",
+  "viento": "Il vento deve superare 4,8 km/h (3 mph) e non oltre 160 km/h (100 mph)."
+ },
+ "cfg": {
+  "campos": {
+   "temperatura_c": {
+    "min": -50,
+    "max": 10,
+    "rmin": -30,
+    "rmax": 10,
+    "paso_rango": 1,
+    "valor": -5
+   },
+   "temperatura_f": {
+    "min": -58,
+    "max": 50,
+    "rmin": -20,
+    "rmax": 50,
+    "paso_rango": 1,
+    "valor": 23
+   },
+   "viento_kmh": {
+    "min": 5,
+    "max": 160,
+    "rmin": 5,
+    "rmax": 80,
+    "paso_rango": 1,
+    "valor": 25
+   },
+   "viento_mph": {
+    "min": 3.1,
+    "max": 100,
+    "rmin": 3.5,
+    "rmax": 50,
+    "paso_rango": 0.5,
+    "valor": 15
+   }
+  },
+  "unidad_t": "c",
+  "unidad_v": "kmh"
+ }
+}

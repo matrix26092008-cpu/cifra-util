@@ -337,6 +337,26 @@ def datos_ipc_pais(conjunto: str) -> dict:
     return _datos_ipc(*IPC_PAISES[conjunto])
 
 
+def datos_bce_tipos_cambio() -> dict:
+    """Tipos de cambio de referencia del euro del BCE (data/bce_tipos_cambio.json) para el conversor de divisas, como
+    DATOS = {ultimo:"AAAA-MM-DD", monedas:["AUD",...], fechas:[fechas publicadas en orden], v:[[unidades de cada divisa por 1 EUR, en el orden de
+    «monedas»] por fecha]}. El euro (tipo 1) no se incluye. Devuelve {datos, fuentes, periodo}, con el periodo = mes de la última fecha."""
+    d = leer_json(RAIZ / "data" / "bce_tipos_cambio.json")
+    serie = d["series"][0]
+    obs = serie["observaciones"]
+    monedas = list(d["monedas"])
+    fechas = [o["periodo"] for o in obs]
+    assert fechas == sorted(set(fechas)), "fechas del BCE repetidas o desordenadas"
+    fu = serie["fuente"]
+    fuente = {"id": "bce_tipos_referencia", "organismo": fu["organismo"], "operacion": fu["operacion"],
+              "tabla": f"{serie['nombre']}: {d['unidad']}, del {fechas[0]} al {fechas[-1]}", "unidad": d["unidad"],
+              "url": fu["url"], "url_pagina": fu["url_pagina"], "licencia": fu["licencia"], "cita": fu["cita"],
+              "fecha_descarga": fu["fecha_descarga"], "ultima_actualizacion_fuente": fu["ultima_actualizacion_fuente"],
+              "sha256": fu["sha256"]}
+    return {"datos": {"ultimo": fechas[-1], "monedas": monedas, "fechas": fechas, "v": [[o[m] for m in monedas] for o in obs]},
+            "fuentes": [fuente], "periodo": fechas[-1][:7]}
+
+
 def datos_euribor_bde() -> dict:
     """Euríbor a 12 meses, media mensual en % (data/euribor_12m_bde.json, Banco de España) que incrusta la calculadora de revisión
     de hipoteca como DATOS = {primero:"AAAA-MM", ultimo:"AAAA-MM", v:[valores consecutivos]}. Devuelve {datos, fuentes, periodo}."""
@@ -421,6 +441,8 @@ def conjunto_datos(f: dict) -> str | None:
             return "ipc_espana"
         if n in IPC_PAISES:
             return n
+        if n in ("bce_tipos_cambio", "bce_fx"):
+            return "bce_tipos_cambio"
         if n in ("euribor_bde", "euribor_12m_bde"):
             return "euribor_bde"
         if n in ("who_crecimiento", "who_crecimiento_lms"):
@@ -434,7 +456,8 @@ def datos_calculadora(f: dict) -> dict | None:
     """Despacha al cargador de datos que pide la fórmula (None si no usa datos): {datos, fuentes, periodo}."""
     c = conjunto_datos(f)
     return None if c is None else ({"vivienda": datos_vivienda, "ipc_espana": datos_ipc_espana, "euribor_bde": datos_euribor_bde,
-                                          "who_crecimiento": datos_who_crecimiento, "who_imc": datos_who_imc}.get(c) or (lambda: datos_ipc_pais(c)))()
+                                          "who_crecimiento": datos_who_crecimiento, "who_imc": datos_who_imc,
+                                          "bce_tipos_cambio": datos_bce_tipos_cambio}.get(c) or (lambda: datos_ipc_pais(c)))()
 
 
 def periodo_brief(f: dict) -> str:

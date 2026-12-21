@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "nombre_corto": "Dew point calculator",
+  "aviso_titulo": "This is a rough calculation with the Magnus formula, not a reading from your hygrometer.",
+  "aviso_texto": "The result depends on how accurate the temperature and humidity you enter are, and the formula is an approximation for water vapor over a liquid surface. It does not replace a hygrometer or the data from a weather station. For alerts and forecasts, check the National Weather Service.",
+  "nota_metodo": "Magnus-Tetens formula as published by the National Weather Service (NOAA) in its meteorological calculators: vapor pressure es = 6.11 · 10^(7.5·T/(237.3 + T)) hPa. Results are those of that formula, not of other Magnus variants with different coefficients, which differ by a few tenths of a degree. Your own situation may differ.",
+  "app_categoria": "UtilitiesApplication",
+  "formula_html": "Saturation vapor pressure: es(T) = 6.11 · 10^(7.5·T / (237.3 + T)) hPa, with T in °C. Relative humidity: RH = es(Td) / es(T) · 100. Dew point: Td = 237.3 · ln(e / 6.11) / (7.5 · ln 10 − ln(e / 6.11)), with e = es(T) · RH / 100. °C = (°F − 32) / 1.8. Example: 68 °F and 50% give a dew point of 48.68 °F."
+ },
+ "t": {
+  "titulo": "Work out the dew point or relative humidity",
+  "modo": "What do you want to calculate?",
+  "modo_rocio": "Dew point",
+  "modo_hum": "Relative humidity",
+  "unidad_t": "Temperature unit",
+  "temperatura": "Air temperature",
+  "humedad": "Relative humidity",
+  "ayuda_hum": "From 1 to 100%.",
+  "rocio": "Dew point",
+  "ayuda_rocio": "Must be equal to or lower than the air temperature.",
+  "res_rocio": "Dew point",
+  "res_hum": "Relative humidity",
+  "nota_rocio": "At {t} and {h}% humidity",
+  "nota_hum": "At {t} with a dew point of {r}",
+  "res_aire": "Air temperature",
+  "res_dep": "Air minus dew point",
+  "res_ps": "Saturation vapor pressure",
+  "res_pv": "Actual vapor pressure",
+  "graf_titulo": "Dew point by relative humidity",
+  "eje_x": "Relative humidity (%)",
+  "aria_graf": "Dew point by relative humidity, with the air temperature as a dashed line",
+  "leer": "Humidity {h}%: dew point {s}",
+  "voz_rocio": "Dew point: {s}.",
+  "voz_hum": "Relative humidity: {h}%."
+ },
+ "err": {
+  "temperatura": "Enter a temperature between −40 and 122 °F (−40 to 50 °C).",
+  "humedad": "Relative humidity must be between 1 and 100%.",
+  "rocio": "The dew point must be equal to or lower than the air temperature and not below −76 °F (−60 °C)."
+ },
+ "cfg": {
+  "campos": {
+   "temperatura_c": {
+    "min": -40,
+    "max": 50,
+    "rmin": -10,
+    "rmax": 45,
+    "paso_rango": 1,
+    "valor": 22
+   },
+   "temperatura_f": {
+    "min": -40,
+    "max": 122,
+    "rmin": 15,
+    "rmax": 113,
+    "paso_rango": 1,
+    "valor": 72
+   },
+   "humedad": {
+    "min": 1,
+    "max": 100,
+    "rmin": 5,
+    "rmax": 100,
+    "paso_rango": 1,
+    "valor": 65
+   },
+   "rocio_c": {
+    "min": -60,
+    "max": 50,
+    "rmin": -20,
+    "rmax": 40,
+    "paso_rango": 1,
+    "valor": 15
+   },
+   "rocio_f": {
+    "min": -76,
+    "max": 122,
+    "rmin": -5,
+    "rmax": 105,
+    "paso_rango": 1,
+    "valor": 59
+   }
+  },
+  "unidad_t": "f"
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora de índice de calor",
+  "aviso_titulo": "Es una estimación orientativa de cómo se siente el calor, no un aviso meteorológico.",
+  "aviso_texto": "El índice de calor se define para la sombra y con poco viento: al sol, AEMET indica que puede aumentar unos 8 °C. No tiene en cuenta tu edad, tu salud ni el esfuerzo físico. Ante calor intenso, sigue los avisos de AEMET y de las autoridades sanitarias.",
+  "nota_metodo": "Índice de calor del Servicio Meteorológico Nacional de EE. UU. (NWS/NOAA): regresión de Rothfusz (1990) con los ajustes por humedad muy baja o muy alta, y la fórmula simple cuando el calor es moderado. Los cálculos se hacen en °F y se convierten a °C. AEMET publica el mismo índice con una ecuación propia en °C y una tabla (en las fuentes se detalla la comparación). Solo tiene sentido con calor y humedad de al menos 40 %. Tu caso concreto puede variar.",
+  "app_categoria": "UtilitiesApplication",
+  "formula_html": "HI = −42,379 + 2,04901523·T + 10,14333127·HR − 0,22475541·T·HR − 0,00683783·T² − 0,05481717·HR² + 0,00122874·T²·HR + 0,00085282·T·HR² − 0,00000199·T²·HR², con T en °F y HR en %. Ajustes del NWS: se resta ((13 − HR)/4)·√((17 − |T − 95|)/17) si HR < 13 % y T está entre 80 y 112 °F; se suma ((HR − 85)/10)·((87 − T)/5) si HR > 85 % y T está entre 80 y 87 °F. Si la media entre T y la fórmula simple 0,5·(T + 61 + 1,2·(T − 68) + 0,094·HR) es menor de 80 °F, se usa esa fórmula simple. °F = 1,8·°C + 32. Ejemplo: 96 °F y 65 % dan 121 °F."
+ },
+ "t": {
+  "titulo": "Calcula la sensación térmica por calor",
+  "unidad_t": "Unidad de temperatura",
+  "temperatura": "Temperatura del aire",
+  "humedad": "Humedad relativa",
+  "ayuda_hum": "De 0 a 100 %. Mira el dato en tu estación o en la predicción.",
+  "res_sens": "Sensación térmica por calor (índice de calor)",
+  "nota_cifra": "Con {t} y {h} % de humedad",
+  "res_aire": "Temperatura del aire",
+  "res_dif": "Diferencia con el aire",
+  "res_en": "Sensación en {u}",
+  "res_metodo": "Método aplicado",
+  "metodo_regresion": "Regresión de Rothfusz",
+  "metodo_simple": "Fórmula simple (calor moderado)",
+  "fuera": "Fuera de la tabla del NWS (de 27 a 43 °C y humedad de al menos 40 %): el resultado es solo orientativo.",
+  "graf_titulo": "Cómo cambia la sensación con la humedad",
+  "eje_x": "Humedad relativa (%)",
+  "aria_graf": "Sensación térmica por calor según la humedad relativa, con la temperatura del aire como línea discontinua",
+  "leer": "Humedad {h} %: sensación {s}",
+  "voz": "Sensación térmica por calor: {s}."
+ },
+ "err": {
+  "temperatura": "Introduce una temperatura entre 20 y 50 °C (68 a 122 °F).",
+  "humedad": "La humedad relativa debe estar entre 0 y 100 %."
+ },
+ "cfg": {
+  "campos": {
+   "temperatura_c": {
+    "min": 20,
+    "max": 50,
+    "rmin": 24,
+    "rmax": 46,
+    "paso_rango": 0.5,
+    "valor": 33
+   },
+   "temperatura_f": {
+    "min": 68,
+    "max": 122,
+    "rmin": 75,
+    "rmax": 115,
+    "paso_rango": 1,
+    "valor": 91
+   },
+   "humedad": {
+    "min": 0,
+    "max": 100,
+    "rmin": 0,
+    "rmax": 100,
+    "paso_rango": 1,
+    "valor": 60
+   }
+  },
+  "unidad_t": "c"
+ }
+}

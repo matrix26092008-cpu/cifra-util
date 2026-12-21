@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora de punto de rocío y humedad relativa",
+  "aviso_titulo": "Es un cálculo orientativo con la fórmula de Magnus, no una medida de tu higrómetro.",
+  "aviso_texto": "El resultado depende de la exactitud de la temperatura y la humedad que introduzcas, y la fórmula es una aproximación al vapor de agua sobre superficie líquida. No sustituye a un higrómetro ni a los datos de una estación meteorológica. Para avisos y predicciones, consulta AEMET.",
+  "nota_metodo": "Fórmula de Magnus-Tetens tal como la publica el Servicio Meteorológico Nacional de EE. UU. (NWS/NOAA) en sus calculadoras meteorológicas: presión de vapor es = 6,11 · 10^(7,5·T/(237,3 + T)) hPa. Los resultados son los de esa fórmula, no los de otras variantes de Magnus con coeficientes distintos, que difieren unas décimas de grado. Tu caso concreto puede variar.",
+  "app_categoria": "UtilitiesApplication",
+  "formula_html": "Presión de vapor de saturación: es(T) = 6,11 · 10^(7,5·T / (237,3 + T)) hPa, con T en °C. Humedad relativa: HR = es(Td) / es(T) · 100. Punto de rocío: Td = 237,3 · ln(e / 6,11) / (7,5 · ln 10 − ln(e / 6,11)), con e = es(T) · HR / 100. °C = (°F − 32) / 1,8. Ejemplo: 20 °C y 50 % dan un punto de rocío de 9,27 °C."
+ },
+ "t": {
+  "titulo": "Calcula el punto de rocío o la humedad relativa",
+  "modo": "¿Qué quieres calcular?",
+  "modo_rocio": "Punto de rocío",
+  "modo_hum": "Humedad relativa",
+  "unidad_t": "Unidad de temperatura",
+  "temperatura": "Temperatura del aire",
+  "humedad": "Humedad relativa",
+  "ayuda_hum": "De 1 a 100 %.",
+  "rocio": "Punto de rocío",
+  "ayuda_rocio": "Debe ser igual o menor que la temperatura del aire.",
+  "res_rocio": "Punto de rocío",
+  "res_hum": "Humedad relativa",
+  "nota_rocio": "Con {t} y {h} % de humedad",
+  "nota_hum": "Con {t} y un punto de rocío de {r}",
+  "res_aire": "Temperatura del aire",
+  "res_dep": "Aire menos punto de rocío",
+  "res_ps": "Presión de vapor de saturación",
+  "res_pv": "Presión de vapor real",
+  "graf_titulo": "Punto de rocío según la humedad relativa",
+  "eje_x": "Humedad relativa (%)",
+  "aria_graf": "Punto de rocío según la humedad relativa, con la temperatura del aire como línea discontinua",
+  "leer": "Humedad {h} %: punto de rocío {s}",
+  "voz_rocio": "Punto de rocío: {s}.",
+  "voz_hum": "Humedad relativa: {h} %."
+ },
+ "err": {
+  "temperatura": "Introduce una temperatura entre −40 y 50 °C (−40 a 122 °F).",
+  "humedad": "La humedad relativa debe estar entre 1 y 100 %.",
+  "rocio": "El punto de rocío debe ser igual o menor que la temperatura del aire y no inferior a −60 °C (−76 °F)."
+ },
+ "cfg": {
+  "campos": {
+   "temperatura_c": {
+    "min": -40,
+    "max": 50,
+    "rmin": -10,
+    "rmax": 45,
+    "paso_rango": 1,
+    "valor": 22
+   },
+   "temperatura_f": {
+    "min": -40,
+    "max": 122,
+    "rmin": 15,
+    "rmax": 113,
+    "paso_rango": 1,
+    "valor": 72
+   },
+   "humedad": {
+    "min": 1,
+    "max": 100,
+    "rmin": 5,
+    "rmax": 100,
+    "paso_rango": 1,
+    "valor": 65
+   },
+   "rocio_c": {
+    "min": -60,
+    "max": 50,
+    "rmin": -20,
+    "rmax": 40,
+    "paso_rango": 1,
+    "valor": 15
+   },
+   "rocio_f": {
+    "min": -76,
+    "max": 122,
+    "rmin": -5,
+    "rmax": 105,
+    "paso_rango": 1,
+    "valor": 59
+   }
+  },
+  "unidad_t": "c"
+ }
+}

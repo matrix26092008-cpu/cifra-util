@@ -1,0 +1,41 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <fieldset class="cx-modo"><legend>{{T_unidad_t}}</legend>
+          <div class="cx-seg"><label><input type="radio" name="ut" value="c" checked><span>°C</span></label><label><input type="radio" name="ut" value="f"><span>°F</span></label></div>
+        </fieldset>
+        <fieldset class="cx-modo"><legend>{{T_unidad_v}}</legend>
+          <div class="cx-seg"><label><input type="radio" name="uv" value="kmh" checked><span>km/h</span></label><label><input type="radio" name="uv" value="mph"><span>mph</span></label></div>
+        </fieldset>
+        <div class="cx-campo"><label for="c-temperatura">{{T_temperatura}}</label>
+          <div class="cx-entrada"><input id="c-temperatura" type="number" inputmode="decimal"><span class="cx-uni" id="u-temperatura">°C</span></div>
+          <input class="cx-rango" id="s-temperatura" type="range" aria-label="{{T_temperatura}}"></div>
+        <div class="cx-campo"><label for="c-viento">{{T_viento}}</label>
+          <div class="cx-entrada"><input id="c-viento" type="number" inputmode="decimal"><span class="cx-uni" id="u-viento">km/h</span></div>
+          <input class="cx-rango" id="s-viento" type="range" aria-label="{{T_viento}}"><p class="cx-ayuda">{{T_ayuda_viento}}</p></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res_sens}}</p>
+        <div class="cx-cifra num" id="r-sens">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_aire}}</span><b id="r-aire">—</b></li>
+          <li><span>{{T_res_dif}}</span><b id="r-dif">—</b></li>
+          <li><span id="r-etq-otra">—</span><b id="r-otra">—</b></li>
+          <li><span id="r-etq-viento">—</span><b id="r-viento">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-curva"></div>
+        </div>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

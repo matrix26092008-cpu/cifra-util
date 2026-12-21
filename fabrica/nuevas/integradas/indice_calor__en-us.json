@@ -1,0 +1,143 @@
+{
+ "formula": {
+  "id": "indice_calor__en-us",
+  "descripcion": "Heat index (feels-like temperature in hot weather) from air temperature and relative humidity, using the Rothfusz regression and the NWS/NOAA adjustments.",
+  "fuente": "NOAA / National Weather Service (NWS), Weather Prediction Center, «The Heat Index Equation»: the Rothfusz regression (NWS Technical Attachment SR 90-23, 1990) with the low- and high-humidity adjustments and the simple Steadman formula",
+  "url_fuente": "https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml",
+  "tipo_fuente": "oficial",
+  "formula": "HI = −42.379 + 2.04901523·T + 10.14333127·RH − 0.22475541·T·RH − 0.00683783·T² − 0.05481717·RH² + 0.00122874·T²·RH + 0.00085282·T·RH² − 0.00000199·T²·RH², with T in °F and RH in %. NWS adjustments: subtract ((13 − RH)/4)·√((17 − |T − 95|)/17) if RH < 13% and T is between 80 and 112 °F; add ((RH − 85)/10)·((87 − T)/5) if RH > 85% and T is between 80 and 87 °F. If the average of T and the simple formula 0.5·(T + 61 + 1.2·(T − 68) + 0.094·RH) is below 80 °F, the simple formula is used. °F = 1.8·°C + 32. Example: 96 °F and 65% give 121 °F.",
+  "verificado_el": "2026-12-21",
+  "modulo": "indice_calor",
+  "avisos_obligatorios": [
+   "This is a rough estimate"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "temperatura_f": 96,
+     "humedad": 65
+    },
+    "esperado": 121.03,
+    "esperado_detalle": {
+     "sensacion_f": 121.03,
+     "aplica_tabla": true
+    },
+    "origen": "Ejemplo oficial del NWS (weather.gov/safety/heat-index): 96 °F y 65 % dan 121 °F; aquí, el valor exacto de la regresión de Rothfusz con ajustes recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura_f": 80,
+     "humedad": 40
+    },
+    "esperado": 79.58,
+    "esperado_detalle": {
+     "sensacion_f": 79.58,
+     "aplica_tabla": true
+    },
+    "origen": "Caso límite de la tabla del NWS (80 °F, 40 %): la media entre la fórmula simple y T es menor de 80, así que se usa la fórmula simple de Steadman; recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura_f": 90,
+     "humedad": 70
+    },
+    "esperado": 105.92,
+    "esperado_detalle": {
+     "sensacion_f": 105.92,
+     "aplica_tabla": true
+    },
+    "origen": "Regresión de Rothfusz del NWS (sin ajustes) recalculada con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura_f": 100,
+     "humedad": 10
+    },
+    "esperado": 94.12,
+    "esperado_detalle": {
+     "sensacion_f": 94.12,
+     "aplica_tabla": false
+    },
+    "origen": "Ajuste por aire seco del NWS (HR < 13 % y 80 a 112 °F), recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura_f": 85,
+     "humedad": 90
+    },
+    "esperado": 101.78,
+    "esperado_detalle": {
+     "sensacion_f": 101.78,
+     "aplica_tabla": true
+    },
+    "origen": "Ajuste por aire muy húmedo del NWS (HR > 85 % y 80 a 87 °F), recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura_f": 68,
+     "humedad": 50
+    },
+    "esperado": 66.85,
+    "esperado_detalle": {
+     "sensacion_f": 66.85,
+     "aplica_tabla": false
+    },
+    "origen": "Límite inferior admitido (68 °F): fórmula simple de Steadman, recalculada con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura_f": 110,
+     "humedad": 50
+    },
+    "esperado": 151.96,
+    "esperado_detalle": {
+     "sensacion_f": 151.96,
+     "aplica_tabla": true
+    },
+    "origen": "Límite superior de la tabla del NWS (110 °F), recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura_f": 122,
+     "humedad": 100
+    },
+    "esperado": 403.08,
+    "esperado_detalle": {
+     "sensacion_f": 403.08,
+     "aplica_tabla": false
+    },
+    "origen": "Límite superior admitido (122 °F, 100 %): fuera de la tabla del NWS, solo orientativo; recalculado con Decimal de 50 dígitos"
+   }
+  ],
+  "calculadora": "indice_calor",
+  "idioma": "en-us",
+  "pais": "US",
+  "referencias": [
+   "National Weather Service, «Heat Safety» (weather.gov/safety/heat-index, page opened on 12/21/2026): the official example of 96 °F and 65% humidity giving a heat index of 121 °F, and the note that full sunshine can add up to 15 °F. https://www.weather.gov/safety/heat-index"
+  ]
+ },
+ "tema": {
+  "id": "calc-indice-calor-us",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "indice_calor__en-us",
+  "slug": "heat-index-calculator-feels-like-temperature",
+  "titulo_provisional": "Heat index calculator: what the temperature really feels like",
+  "palabras_clave": [
+   "heat index calculator",
+   "feels like temperature calculator",
+   "heat index chart",
+   "heat index formula",
+   "how to calculate heat index",
+   "heat index temperature humidity",
+   "apparent temperature heat",
+   "heat index in fahrenheit"
+  ],
+  "idioma": "en-us",
+  "pais": "US",
+  "grupo": "indice_calor"
+ },
+ "dominios_nuevos": [
+  "www.wpc.ncep.noaa.gov"
+ ]
+}

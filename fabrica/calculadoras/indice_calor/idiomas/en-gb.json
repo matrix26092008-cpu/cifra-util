@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "nombre_corto": "Heat index calculator",
+  "aviso_titulo": "This is a rough estimate of how the heat feels, not a weather warning.",
+  "aviso_texto": "The heat index is defined for shade and light wind: in full sunshine the US National Weather Service says it can rise by up to 15 °F (about 8 °C). It does not account for your age, health or physical effort. In dangerous heat, follow Met Office warnings and UK Health Security Agency advice.",
+  "nota_metodo": "Heat index from the US National Weather Service (NOAA): the Rothfusz regression (1990) with the adjustments for very low or very high humidity, and the simple formula when the heat is moderate. Calculations are done in °F and converted to °C. It only makes sense in hot weather with humidity of at least 40%. Your own circumstances may differ.",
+  "app_categoria": "UtilitiesApplication",
+  "formula_html": "HI = −42.379 + 2.04901523·T + 10.14333127·RH − 0.22475541·T·RH − 0.00683783·T² − 0.05481717·RH² + 0.00122874·T²·RH + 0.00085282·T·RH² − 0.00000199·T²·RH², with T in °F and RH in %. NWS adjustments: subtract ((13 − RH)/4)·√((17 − |T − 95|)/17) if RH < 13% and T is between 80 and 112 °F; add ((RH − 85)/10)·((87 − T)/5) if RH > 85% and T is between 80 and 87 °F. If the average of T and the simple formula 0.5·(T + 61 + 1.2·(T − 68) + 0.094·RH) is below 80 °F, the simple formula is used. °F = 1.8·°C + 32. Example: 96 °F and 65% give 121 °F."
+ },
+ "t": {
+  "titulo": "Work out the heat index",
+  "unidad_t": "Temperature unit",
+  "temperatura": "Air temperature",
+  "humedad": "Relative humidity",
+  "ayuda_hum": "From 0 to 100%. Check your weather station or the forecast.",
+  "res_sens": "Heat index (feels-like temperature)",
+  "nota_cifra": "At {t} and {h}% humidity",
+  "res_aire": "Air temperature",
+  "res_dif": "Difference from the air",
+  "res_en": "Heat index in {u}",
+  "res_metodo": "Method used",
+  "metodo_regresion": "Rothfusz regression",
+  "metodo_simple": "Simple formula (moderate heat)",
+  "fuera": "Outside the NWS chart (27 to 43 °C and humidity of at least 40%): the result is only a rough guide.",
+  "graf_titulo": "How the heat index changes with humidity",
+  "eje_x": "Relative humidity (%)",
+  "aria_graf": "Heat index by relative humidity, with the air temperature as a dashed line",
+  "leer": "Humidity {h}%: heat index {s}",
+  "voz": "Heat index: {s}."
+ },
+ "err": {
+  "temperatura": "Enter a temperature between 20 and 50 °C (68 to 122 °F).",
+  "humedad": "Relative humidity must be between 0 and 100%."
+ },
+ "cfg": {
+  "campos": {
+   "temperatura_c": {
+    "min": 20,
+    "max": 50,
+    "rmin": 24,
+    "rmax": 46,
+    "paso_rango": 0.5,
+    "valor": 33
+   },
+   "temperatura_f": {
+    "min": 68,
+    "max": 122,
+    "rmin": 75,
+    "rmax": 115,
+    "paso_rango": 1,
+    "valor": 91
+   },
+   "humedad": {
+    "min": 0,
+    "max": 100,
+    "rmin": 0,
+    "rmax": 100,
+    "paso_rango": 1,
+    "valor": 60
+   }
+  },
+  "unidad_t": "c"
+ }
+}

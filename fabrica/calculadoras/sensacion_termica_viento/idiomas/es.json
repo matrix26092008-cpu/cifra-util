@@ -1,0 +1,71 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora de sensación térmica por viento",
+  "aviso_titulo": "Es una estimación orientativa del frío que se siente, no un aviso meteorológico.",
+  "aviso_texto": "El índice se calcula para una persona caminando, con la cara expuesta y de noche, sin sol: con sol la sensación sube entre 10 y 18 °F (el NWS da ese rango). El viento no baja la temperatura real del aire ni causa congelaciones por encima de 0 °C. Ante frío intenso, sigue los avisos de AEMET.",
+  "nota_metodo": "Fórmula de sensación térmica por frío (wind chill) del Servicio Meteorológico Nacional de EE. UU., la misma que usa AEMET con coeficientes redondeados en °C y km/h. Los cálculos se hacen en °F y mph y se convierten a la unidad elegida. Solo está definida con temperaturas de 10 °C o menos y viento superior a 3 mph (unos 4,8 km/h). Tu caso concreto puede variar.",
+  "app_categoria": "UtilitiesApplication",
+  "formula_html": "Sensación (°F) = 35,74 + 0,6215·T − 35,75·V^0,16 + 0,4275·T·V^0,16, con T en °F y V en mph (NWS). Definida con T ≤ 50 °F y V > 3 mph. La calculadora convierte las unidades (°F = 1,8·°C + 32; 1 mph = 1,609344 km/h) y devuelve el resultado en la unidad de temperatura elegida. Con °C y km/h equivale a la ecuación de AEMET, STF = 13,1267 + 0,6215·T − 11,37·V^0,16 + 0,3965·T·V^0,16. Ejemplo: 0 °F y 15 mph dan −19 °F."
+ },
+ "t": {
+  "titulo": "Calcula la sensación térmica por viento",
+  "unidad_t": "Unidad de temperatura",
+  "unidad_v": "Unidad de viento",
+  "temperatura": "Temperatura del aire",
+  "viento": "Velocidad del viento",
+  "ayuda_viento": "Viento medio a 10 m de altura, la medida estándar de las predicciones.",
+  "res_sens": "Sensación térmica por viento (wind chill)",
+  "nota_cifra": "Con {t} y viento de {v}",
+  "res_aire": "Temperatura del aire",
+  "res_dif": "Diferencia con el aire",
+  "res_en": "Sensación en {u}",
+  "res_viento_en": "Viento en {u}",
+  "graf_titulo": "Cómo cambia la sensación con el viento",
+  "eje_x": "Viento ({u})",
+  "aria_graf": "Sensación térmica por viento según la velocidad del viento, con la temperatura del aire como línea discontinua",
+  "leer": "Viento {v}: sensación {s}",
+  "voz": "Sensación térmica por viento: {s}."
+ },
+ "err": {
+  "temperatura": "Introduce una temperatura entre −50 y 10 °C (−58 a 50 °F). La fórmula solo está definida con frío.",
+  "viento": "El viento debe ser superior a 4,8 km/h (3 mph) y no pasar de 160 km/h (100 mph)."
+ },
+ "cfg": {
+  "campos": {
+   "temperatura_c": {
+    "min": -50,
+    "max": 10,
+    "rmin": -30,
+    "rmax": 10,
+    "paso_rango": 1,
+    "valor": -5
+   },
+   "temperatura_f": {
+    "min": -58,
+    "max": 50,
+    "rmin": -20,
+    "rmax": 50,
+    "paso_rango": 1,
+    "valor": 23
+   },
+   "viento_kmh": {
+    "min": 5,
+    "max": 160,
+    "rmin": 5,
+    "rmax": 80,
+    "paso_rango": 1,
+    "valor": 25
+   },
+   "viento_mph": {
+    "min": 3.1,
+    "max": 100,
+    "rmin": 3.5,
+    "rmax": 50,
+    "paso_rango": 0.5,
+    "valor": 15
+   }
+  },
+  "unidad_t": "c",
+  "unidad_v": "kmh"
+ }
+}

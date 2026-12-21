@@ -1,0 +1,54 @@
+{
+ "meta": {
+  "nombre_corto": "Currency converter (ECB reference rates)",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "An estimate based on the ECB euro foreign exchange reference rates.",
+  "aviso_texto": "Uses the euro foreign exchange reference rates that the European Central Bank (ECB) publishes every working day, usually around 16:00 CET. They are reference rates for information purposes only: they are not the rates a bank, a currency exchange or a card issuer will give you, and the ECB strongly discourages using them for transactions. There are no rates at weekends or on TARGET closing days.",
+  "nota_metodo": "Each ECB rate says how many units of a currency are worth 1 euro. To convert from currency A to currency B, the amount is divided by the rate of A, which gives euros, and multiplied by the rate of B: a cross rate through the euro. The result depends on the date you choose, because the ECB only publishes rates on business days. Your own situation may differ.",
+  "formula_html": "Amount in euros = Amount / Rate<sub>from</sub>. Converted amount = Amount in euros · Rate<sub>to</sub> = Amount · Rate<sub>to</sub> / Rate<sub>from</sub>. Rate = units of the currency per 1 euro (the euro is 1), ECB reference rates."
+ },
+ "t": {
+  "titulo": "Convert an amount between two currencies",
+  "importe": "Amount",
+  "de": "From (currency)",
+  "a": "To (currency)",
+  "invertir": "Swap the currencies",
+  "fecha": "Date of the exchange rate",
+  "ultimo": "latest published day",
+  "rango": "Rates available from {a} to {b} (latest day published by the ECB).",
+  "res": "Converted amount",
+  "res_tipo": "Exchange rate",
+  "res_inverso": "Inverse rate",
+  "res_eur": "Equivalent in euros (intermediate step)",
+  "res_fecha": "Date of the ECB rate",
+  "referencia": "ECB reference rate: an estimate, not the rate a bank or a currency exchange would give you.",
+  "graf_titulo": "{de} → {a} rate over time",
+  "leg_valor": "Exchange rate",
+  "tabla_resumen": "Show the latest rates",
+  "th_fecha": "Date",
+  "th_tipo": "Rate",
+  "nota_cifra": "{i} equals {r} at the ECB rate of {f}",
+  "aria_graf": "Exchange rate from {de} to {a} over time according to the ECB",
+  "leer": "{f}: 1 {de} = {t} {a}",
+  "voz": "{i} equals {r} at the ECB reference rate of {f}."
+ },
+ "err": {
+  "importe": "Enter an amount greater than 0.",
+  "de": "Choose the currency to convert from.",
+  "a": "Choose the currency to convert to.",
+  "fecha": "Choose a date with published rates."
+ },
+ "cfg": {
+  "a_defecto": "EUR",
+  "campos": {
+   "importe": {
+    "min": 0.01,
+    "max": 1000000000000,
+    "rmin": 0,
+    "rmax": 10000,
+    "paso_rango": 10,
+    "valor": 100
+   }
+  }
+ }
+}

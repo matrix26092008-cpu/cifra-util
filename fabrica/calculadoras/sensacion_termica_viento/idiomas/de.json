@@ -1,0 +1,71 @@
+{
+ "meta": {
+  "nombre_corto": "Windchill-Rechner",
+  "aviso_titulo": "Dies ist eine grobe Schätzung der gefühlten Kälte, keine Wetterwarnung.",
+  "aviso_texto": "Der Index geht von einer gehenden Person mit ungeschütztem Gesicht in einer klaren Nacht aus: Bei Sonne kann der Windchill nach Angaben des US-Wetterdienstes um 10 bis 18 °F (etwa 6 bis 10 °C) höher liegen. Wind senkt nicht die tatsächliche Lufttemperatur. Bei strenger Kälte beachten Sie die Warnungen des Deutschen Wetterdienstes.",
+  "nota_metodo": "Windchill-Formel des US-Wetterdienstes (NWS). Gerechnet wird in °F und mph und in die gewählte Einheit umgerechnet. Sie ist nur für Temperaturen bis 10 °C und Wind über 3 mph (rund 4,8 km/h) definiert. Ihr konkreter Fall kann abweichen.",
+  "app_categoria": "UtilitiesApplication",
+  "formula_html": "Windchill (°F) = 35,74 + 0,6215·T − 35,75·V^0,16 + 0,4275·T·V^0,16, mit T in °F und V in mph (NWS). Definiert für T ≤ 50 °F und V > 3 mph. Der Rechner wandelt die Einheiten um (°F = 1,8·°C + 32; 1 mph = 1,609344 km/h) und gibt das Ergebnis in der gewählten Temperatureinheit aus. Beispiel: 0 °F und 15 mph ergeben −19 °F."
+ },
+ "t": {
+  "titulo": "Windchill berechnen",
+  "unidad_t": "Temperatureinheit",
+  "unidad_v": "Einheit der Windgeschwindigkeit",
+  "temperatura": "Lufttemperatur",
+  "viento": "Windgeschwindigkeit",
+  "ayuda_viento": "Mittlerer Wind in der Standardmesshöhe von 10 m, wie in Wettervorhersagen.",
+  "res_sens": "Windchill (gefühlte Temperatur bei Wind)",
+  "nota_cifra": "Bei {t} und Wind mit {v}",
+  "res_aire": "Lufttemperatur",
+  "res_dif": "Unterschied zur Lufttemperatur",
+  "res_en": "Windchill in {u}",
+  "res_viento_en": "Wind in {u}",
+  "graf_titulo": "So ändert sich der Windchill mit dem Wind",
+  "eje_x": "Wind ({u})",
+  "aria_graf": "Windchill in Abhängigkeit von der Windgeschwindigkeit, die Lufttemperatur als gestrichelte Linie",
+  "leer": "Wind {v}: Windchill {s}",
+  "voz": "Windchill: {s}."
+ },
+ "err": {
+  "temperatura": "Geben Sie eine Temperatur zwischen −50 und 10 °C (−58 bis 50 °F) ein. Die Formel gilt nur bei Kälte.",
+  "viento": "Der Wind muss über 4,8 km/h (3 mph) liegen und darf höchstens 160 km/h (100 mph) betragen."
+ },
+ "cfg": {
+  "campos": {
+   "temperatura_c": {
+    "min": -50,
+    "max": 10,
+    "rmin": -30,
+    "rmax": 10,
+    "paso_rango": 1,
+    "valor": -5
+   },
+   "temperatura_f": {
+    "min": -58,
+    "max": 50,
+    "rmin": -20,
+    "rmax": 50,
+    "paso_rango": 1,
+    "valor": 23
+   },
+   "viento_kmh": {
+    "min": 5,
+    "max": 160,
+    "rmin": 5,
+    "rmax": 80,
+    "paso_rango": 1,
+    "valor": 25
+   },
+   "viento_mph": {
+    "min": 3.1,
+    "max": 100,
+    "rmin": 3.5,
+    "rmax": 50,
+    "paso_rango": 0.5,
+    "valor": 15
+   }
+  },
+  "unidad_t": "c",
+  "unidad_v": "kmh"
+ }
+}

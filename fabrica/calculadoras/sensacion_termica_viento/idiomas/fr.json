@@ -1,0 +1,71 @@
+{
+ "meta": {
+  "nombre_corto": "Calculateur de refroidissement éolien",
+  "aviso_titulo": "Ceci est une estimation indicative du froid ressenti, pas une alerte météorologique.",
+  "aviso_texto": "L'indice suppose une personne qui marche, le visage exposé, par nuit claire : en plein soleil, le ressenti peut remonter de 10 à 18 °F (environ 6 à 10 °C) selon le service météorologique américain. Le vent n'abaisse pas la température réelle de l'air. En cas de grand froid, suivez les vigilances de Météo-France.",
+  "nota_metodo": "Formule du refroidissement éolien utilisée par le service météorologique américain (NWS), celle que reprend aussi l'IRM belge. Les calculs sont faits en °F et mph puis convertis dans l'unité choisie. Elle n'est définie que pour des températures de 10 °C ou moins et un vent supérieur à 3 mph (environ 4,8 km/h). Votre situation personnelle peut différer.",
+  "app_categoria": "UtilitiesApplication",
+  "formula_html": "Refroidissement éolien (°F) = 35,74 + 0,6215·T − 35,75·V^0,16 + 0,4275·T·V^0,16, avec T en °F et V en mph (NWS). Défini pour T ≤ 50 °F et V > 3 mph. Le calculateur convertit les unités (°F = 1,8·°C + 32 ; 1 mph = 1,609344 km/h) et rend le résultat dans l'unité de température choisie. Exemple : 0 °F et 15 mph donnent −19 °F."
+ },
+ "t": {
+  "titulo": "Calculez le refroidissement éolien",
+  "unidad_t": "Unité de température",
+  "unidad_v": "Unité de vitesse du vent",
+  "temperatura": "Température de l'air",
+  "viento": "Vitesse du vent",
+  "ayuda_viento": "Vent moyen à 10 m de hauteur, la mesure standard des prévisions.",
+  "res_sens": "Refroidissement éolien (température ressentie)",
+  "nota_cifra": "À {t} avec un vent de {v}",
+  "res_aire": "Température de l'air",
+  "res_dif": "Écart avec l'air",
+  "res_en": "Ressenti en {u}",
+  "res_viento_en": "Vent en {u}",
+  "graf_titulo": "Comment le ressenti varie avec le vent",
+  "eje_x": "Vent ({u})",
+  "aria_graf": "Température ressentie selon la vitesse du vent, avec la température de l'air en pointillés",
+  "leer": "Vent {v} : ressenti {s}",
+  "voz": "Température ressentie avec le vent : {s}."
+ },
+ "err": {
+  "temperatura": "Saisissez une température comprise entre −50 et 10 °C (−58 à 50 °F). La formule n'est définie que par temps froid.",
+  "viento": "Le vent doit dépasser 4,8 km/h (3 mph) et ne pas excéder 160 km/h (100 mph)."
+ },
+ "cfg": {
+  "campos": {
+   "temperatura_c": {
+    "min": -50,
+    "max": 10,
+    "rmin": -30,
+    "rmax": 10,
+    "paso_rango": 1,
+    "valor": -5
+   },
+   "temperatura_f": {
+    "min": -58,
+    "max": 50,
+    "rmin": -20,
+    "rmax": 50,
+    "paso_rango": 1,
+    "valor": 23
+   },
+   "viento_kmh": {
+    "min": 5,
+    "max": 160,
+    "rmin": 5,
+    "rmax": 80,
+    "paso_rango": 1,
+    "valor": 25
+   },
+   "viento_mph": {
+    "min": 3.1,
+    "max": 100,
+    "rmin": 3.5,
+    "rmax": 50,
+    "paso_rango": 0.5,
+    "valor": 15
+   }
+  },
+  "unidad_t": "c",
+  "unidad_v": "kmh"
+ }
+}

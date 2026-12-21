@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "nombre_corto": "Calcolatore del punto di rugiada",
+  "aviso_titulo": "È un calcolo indicativo con la formula di Magnus, non una misura del tuo igrometro.",
+  "aviso_texto": "Il risultato dipende dall'accuratezza della temperatura e dell'umidità inserite, e la formula è un'approssimazione per il vapore acqueo sopra una superficie liquida. Non sostituisce un igrometro né i dati di una stazione meteorologica. Per allerte e previsioni, consulta il servizio meteorologico nazionale.",
+  "nota_metodo": "Formula di Magnus-Tetens come la pubblica il servizio meteorologico statunitense (NWS/NOAA) nei suoi calcolatori meteorologici: pressione di vapore es = 6,11 · 10^(7,5·T/(237,3 + T)) hPa. I risultati sono quelli di questa formula, non di altre varianti di Magnus con coefficienti diversi, che differiscono di qualche decimo di grado. Il tuo caso concreto può essere diverso.",
+  "app_categoria": "UtilitiesApplication",
+  "formula_html": "Pressione di vapore saturo: es(T) = 6,11 · 10^(7,5·T / (237,3 + T)) hPa, con T in °C. Umidità relativa: UR = es(Td) / es(T) · 100. Punto di rugiada: Td = 237,3 · ln(e / 6,11) / (7,5 · ln 10 − ln(e / 6,11)), con e = es(T) · UR / 100. °C = (°F − 32) / 1,8. Esempio: 20 °C e 50% danno un punto di rugiada di 9,27 °C."
+ },
+ "t": {
+  "titulo": "Calcola il punto di rugiada o l'umidità relativa",
+  "modo": "Cosa vuoi calcolare?",
+  "modo_rocio": "Punto di rugiada",
+  "modo_hum": "Umidità relativa",
+  "unidad_t": "Unità di temperatura",
+  "temperatura": "Temperatura dell'aria",
+  "humedad": "Umidità relativa",
+  "ayuda_hum": "Da 1 a 100%.",
+  "rocio": "Punto di rugiada",
+  "ayuda_rocio": "Deve essere uguale o inferiore alla temperatura dell'aria.",
+  "res_rocio": "Punto di rugiada",
+  "res_hum": "Umidità relativa",
+  "nota_rocio": "A {t} e {h}% di umidità",
+  "nota_hum": "A {t} con punto di rugiada di {r}",
+  "res_aire": "Temperatura dell'aria",
+  "res_dep": "Aria meno punto di rugiada",
+  "res_ps": "Pressione di vapore saturo",
+  "res_pv": "Pressione di vapore reale",
+  "graf_titulo": "Punto di rugiada in base all'umidità relativa",
+  "eje_x": "Umidità relativa (%)",
+  "aria_graf": "Punto di rugiada in base all'umidità relativa, con la temperatura dell'aria come linea tratteggiata",
+  "leer": "Umidità {h}%: punto di rugiada {s}",
+  "voz_rocio": "Punto di rugiada: {s}.",
+  "voz_hum": "Umidità relativa: {h}%."
+ },
+ "err": {
+  "temperatura": "Inserisci una temperatura tra −40 e 50 °C (da −40 a 122 °F).",
+  "humedad": "L'umidità relativa deve essere compresa tra 1 e 100%.",
+  "rocio": "Il punto di rugiada deve essere uguale o inferiore alla temperatura dell'aria e non inferiore a −60 °C (−76 °F)."
+ },
+ "cfg": {
+  "campos": {
+   "temperatura_c": {
+    "min": -40,
+    "max": 50,
+    "rmin": -10,
+    "rmax": 45,
+    "paso_rango": 1,
+    "valor": 22
+   },
+   "temperatura_f": {
+    "min": -40,
+    "max": 122,
+    "rmin": 15,
+    "rmax": 113,
+    "paso_rango": 1,
+    "valor": 72
+   },
+   "humedad": {
+    "min": 1,
+    "max": 100,
+    "rmin": 5,
+    "rmax": 100,
+    "paso_rango": 1,
+    "valor": 65
+   },
+   "rocio_c": {
+    "min": -60,
+    "max": 50,
+    "rmin": -20,
+    "rmax": 40,
+    "paso_rango": 1,
+    "valor": 15
+   },
+   "rocio_f": {
+    "min": -76,
+    "max": 122,
+    "rmin": -5,
+    "rmax": 105,
+    "paso_rango": 1,
+    "valor": 59
+   }
+  },
+  "unidad_t": "c"
+ }
+}
