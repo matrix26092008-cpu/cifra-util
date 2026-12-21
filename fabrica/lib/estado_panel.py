@@ -869,6 +869,16 @@ def publicacion(esp) -> dict:
 
 
 def completar(esp, est: dict) -> dict:
+    """Envoltorio: el filtro «solo calculadoras» cambia esp.registro SOLO mientras se calcula el panel; se restaura siempre,
+    porque anotar_registro() lee esp.registro() para reescribir registro.json (si quedara filtrado, borraría las demás fichas)."""
+    orig = esp.registro
+    try:
+        return _completar(esp, est)
+    finally:
+        esp.registro = orig
+
+
+def _completar(esp, est: dict) -> dict:
     """Rellena en `est` todo lo que el panel lee (se llama justo antes de escribir estado.json / estado.js)."""
     global _PUBLICADAS, _SOLO
     reg = esp.registro()
@@ -881,7 +891,7 @@ def completar(esp, est: dict) -> dict:
         reg = [r for r in reg if r.get("categoria") in solo]
         piezas = [p for p in piezas if p.get("categoria") in solo]
         _orig = esp.registro
-        esp.registro = lambda *a, **k: [r for r in _orig(*a, **k) if r.get("categoria") in solo]
+        esp.registro = lambda *a, **k: [r for r in _orig(*a, **k) if r.get("categoria") in solo]  # se restaura en completar()
     else:
         _SOLO = None
     _PUBLICADAS = {f["slug"] for f in cargar_publicadas(esp)[0]}
