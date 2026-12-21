@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percentage Change Calculator: Increase and Decrease</title>
+<meta name="description" content="Work out the percentage change between two values, what percentage one number is of another, or the result of adding or taking off a percentage.">
+<link rel="canonical" href="https://cifra-util.matrix26092008.workers.dev/en-gb/calculators/percentage-change-calculator-uk/">
+<link rel="alternate" hreflang="es-ES" href="https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-porcentaje-variacion/">
+<link rel="alternate" hreflang="en-GB" href="https://cifra-util.matrix26092008.workers.dev/en-gb/calculators/percentage-change-calculator-uk/">
+<link rel="alternate" hreflang="x-default" href="https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-porcentaje-variacion/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Cifra Útil">
+<meta property="og:title" content="Percentage Change Calculator: Increase and Decrease">
+<meta property="og:description" content="Work out the percentage change between two values, what percentage one number is of another, or the result of adding or taking off a percentage.">
+<meta property="og:url" content="https://cifra-util.matrix26092008.workers.dev/en-gb/calculators/percentage-change-calculator-uk/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculators", "item": "https://cifra-util.matrix26092008.workers.dev/en-gb/calculators/"}, {"@type": "ListItem", "position": 2, "name": "Percentage Change Calculator: Increase, Decrease and Share", "item": "https://cifra-util.matrix26092008.workers.dev/en-gb/calculators/percentage-change-calculator-uk/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Percentage Change Calculator: Increase and Decrease", "url": "https://cifra-util.matrix26092008.workers.dev/en-gb/calculators/percentage-change-calculator-uk/", "description": "Work out the percentage change between two values, what percentage one number is of another, or the result of adding or taking off a percentage.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "en-GB", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}}</script>
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<script>/* tema antes de pintar: evita el parpadeo. Se guarda en localStorage (no es una cookie). */
+(function(){try{var t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<style>
+/* ===== Tokens ===== */
+:root{
+  color-scheme: light;
+  --fondo:#f6f7f9; --superficie:#ffffff; --superficie-2:#f0f2f5; --borde:#dfe3e8; --borde-fuerte:#c5ccd5;
+  --texto:#191919; --texto-2:#555b63; --texto-3:#737a83;
+  --acento:#1b64be; --acento-suave:#e6f0fc; --acento-texto:#ffffff;
+  --aviso-fondo:#fff6db; --aviso-borde:#e0a800; --aviso-texto:#4d3800;
+  --ok:#0a7a28; --mal:#b42318;
+  --serie-1:#257de0; --serie-2:#f47230; --serie-3:#00b894; --serie-4:#f2a600;
+  --barra:#c9d1db; --rejilla:#e9ecf0;
+  --radio:12px; --radio-s:8px; --sombra:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+  --fuente: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --fondo:#121416; --superficie:#191b1e; --superficie-2:#22252a; --borde:#2f343a; --borde-fuerte:#444b53;
+    --texto:#efefef; --texto-2:#b4bac2; --texto-3:#9c9c9c;
+    --acento:#5aa2f2; --acento-suave:#17304f; --acento-texto:#0b1420;
+    --aviso-fondo:#2e2507; --aviso-borde:#d29b00; --aviso-texto:#ffe39a;
+    --ok:#4cc26a; --mal:#ff8a80;
+    --serie-1:#338ced; --serie-2:#e76624; --serie-3:#00a888; --serie-4:#d28e05;
+    --barra:#3a4048; --rejilla:#262a2f;
+    --sombra:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --fondo:#121416; --superficie:#191b1e; --superficie-2:#22252a; --borde:#2f343a; --borde-fuerte:#444b53;
+  --texto:#efefef; --texto-2:#b4bac2; --texto-3:#9c9c9c;
+  --acento:#5aa2f2; --acento-suave:#17304f; --acento-texto:#0b1420;
+  --aviso-fondo:#2e2507; --aviso-borde:#d29b00; --aviso-texto:#ffe39a;
+  --ok:#4cc26a; --mal:#ff8a80;
+  --serie-1:#338ced; --serie-2:#e76624; --serie-3:#00a888; --serie-4:#d28e05;
+  --barra:#3a4048; --rejilla:#262a2f;
+  --sombra:0 1px 2px rgba(0,0,0,.4);
+}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.55 var(--fuente)}
+a{color:var(--acento)}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(1.6rem,1.1rem + 2vw,2.3rem);letter-spacing:-.01em}
+h2{font-size:1.3rem}
+h3{font-size:1.05rem}
+p{margin:0 0 .8em}
+small,.peq{font-size:.85rem}
+.contenedor{width:min(1120px,100% - 2rem);margin-inline:auto}
+.saltar{position:absolute;left:-999px;top:0;background:var(--acento);color:var(--acento-texto);padding:.5rem 1rem;z-index:10}
+.saltar:focus{left:1rem}
+:focus-visible{outline:3px solid var(--acento);outline-offset:2px;border-radius:4px}
+.oculto-visual{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+
+/* ===== Cabecera / pie ===== */
+.cabecera{background:var(--superficie);border-bottom:1px solid var(--borde);position:sticky;top:0;z-index:5}
+.cabecera__fila{display:flex;align-items:center;gap:1rem;min-height:56px}
+.marca{display:flex;align-items:center;gap:.5rem;font-weight:700;color:var(--texto);text-decoration:none;font-size:1.05rem}
+.marca svg{fill:var(--acento)}
+.nav{display:flex;gap:1rem;margin-left:auto;flex-wrap:wrap}
+.nav a{color:var(--texto-2);text-decoration:none;font-size:.95rem}
+.nav a:hover{color:var(--texto)}
+.boton-tema{border:1px solid var(--borde);background:var(--superficie-2);color:var(--texto);border-radius:999px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer}
+.boton-tema svg{fill:currentColor;stroke:currentColor}
+.ico-luna{display:none}
+:root[data-theme="dark"] .ico-sol{display:none} :root[data-theme="dark"] .ico-luna{display:block}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ico-sol{display:none}:root:not([data-theme="light"]) .ico-luna{display:block}}
+@media (max-width:640px){.nav{display:none}.boton-tema{margin-left:auto}}
+.pie{margin-top:3rem;border-top:1px solid var(--borde);background:var(--superficie);color:var(--texto-2);font-size:.9rem;padding:1.5rem 0}
+.pie__meta{color:var(--texto-3)}
+.hueco-anuncio[hidden],.banner-cookies[hidden]{display:none!important}
+.hueco-anuncio{min-height:90px;margin:1rem auto;width:min(1120px,100% - 2rem);border:1px dashed var(--borde-fuerte);border-radius:var(--radio-s)}
+.banner-cookies{position:fixed;inset:auto 1rem 1rem 1rem;background:var(--superficie);border:1px solid var(--borde);padding:1rem;border-radius:var(--radio);box-shadow:var(--sombra);display:flex;gap:1rem;align-items:center}
+
+/* ===== Componentes ===== */
+.cabeza-pagina{padding:2rem 0 1rem}
+.cabeza-pagina .entradilla{color:var(--texto-2);font-size:1.08rem;max-width:62ch}
+.migas{font-size:.85rem;color:var(--texto-3);margin-bottom:.6rem}
+.migas a{color:var(--texto-3)}
+.aviso{display:flex;gap:.8rem;align-items:flex-start;background:var(--aviso-fondo);border:1px solid var(--aviso-borde);border-left-width:6px;color:var(--aviso-texto);border-radius:var(--radio-s);padding:.9rem 1rem;margin:1rem 0}
+.aviso svg{flex:none;fill:currentColor;margin-top:2px}
+.aviso strong{font-size:1.05rem}
+.aviso p{margin:.2rem 0 0}
+.tarjeta{background:var(--superficie);border:1px solid var(--borde);border-radius:var(--radio);padding:1.25rem;box-shadow:var(--sombra)}
+.seccion{margin-top:1.5rem}
+.seccion > h2{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.seccion > h2 .sub{font-size:.9rem;font-weight:400;color:var(--texto-3)}
+.rejilla{display:grid;gap:1rem}
+.rejilla-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.rejilla-4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+label,.etiqueta{display:block;font-size:.85rem;font-weight:600;color:var(--texto-2);margin-bottom:.3rem}
+select,input[type="number"]{width:100%;font:inherit;color:var(--texto);background:var(--superficie);border:1px solid var(--borde-fuerte);border-radius:var(--radio-s);padding:.55rem .7rem;min-height:44px}
+select:disabled{opacity:.6}
+.ayuda{font-size:.8rem;color:var(--texto-3);margin-top:.3rem}
+.segmentado{display:inline-flex;border:1px solid var(--borde-fuerte);border-radius:var(--radio-s);overflow:hidden;flex-wrap:wrap}
+.segmentado button{font:inherit;font-size:.9rem;border:0;background:var(--superficie);color:var(--texto-2);padding:.45rem .8rem;cursor:pointer;min-height:38px}
+.segmentado button+button{border-left:1px solid var(--borde-fuerte)}
+.segmentado button[aria-pressed="true"]{background:var(--acento);color:var(--acento-texto)}
+.boton{font:inherit;border:1px solid var(--borde-fuerte);background:var(--superficie-2);color:var(--texto);border-radius:var(--radio-s);padding:.5rem .9rem;cursor:pointer;min-height:40px}
+.boton:hover{border-color:var(--acento)}
+.cifra{font-size:clamp(1.8rem,1.3rem + 1.6vw,2.4rem);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.cifra .ud{font-size:.5em;font-weight:600;color:var(--texto-2);margin-left:.2rem}
+.dato-meta{font-size:.82rem;color:var(--texto-3);margin-top:.5rem}
+.dato-meta a{color:var(--texto-3)}
+.cambio{display:inline-block;font-weight:600;font-size:.9rem;margin-top:.4rem}
+.cambio.sube{color:var(--ok)} .cambio.baja{color:var(--mal)}
+.chip{display:inline-block;font-size:.75rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;background:var(--superficie-2);color:var(--texto-2);border:1px solid var(--borde)}
+.chip.alerta{background:var(--aviso-fondo);color:var(--aviso-texto);border-color:var(--aviso-borde)}
+.estimacion{border:2px solid var(--aviso-borde)}
+.estimacion .resultado{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.1rem);font-weight:700}
+.formula{font-family:var(--mono);font-size:.85rem;background:var(--superficie-2);border-radius:6px;padding:.4rem .6rem;display:inline-block;margin-top:.4rem;color:var(--texto-2)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--borde);vertical-align:top}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:var(--texto-3);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.mia td{background:var(--acento-suave);font-weight:600}
+.tabla-scroll{overflow-x:auto}
+details{margin-top:.8rem}
+summary{cursor:pointer;color:var(--acento);font-weight:600}
+.leyenda{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.88rem;color:var(--texto-2);margin:.2rem 0 .6rem}
+.leyenda span{display:inline-flex;align-items:center;gap:.4rem}
+.leyenda i{display:inline-block;width:14px;height:3px;border-radius:2px}
+.grafico{position:relative}
+.grafico svg{display:block;width:100%;height:auto;overflow:visible}
+.grafico .eje text{fill:var(--texto-3);font-size:11px}
+.grafico .rejilla-l{stroke:var(--rejilla);stroke-width:1}
+.grafico .linea{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.grafico .etq-fin{font-size:11px;font-weight:600;fill:var(--texto-2)}
+.grafico .cruz{stroke:var(--texto-3);stroke-width:1;stroke-dasharray:3 3}
+.tooltip{position:absolute;pointer-events:none;background:var(--superficie);border:1px solid var(--borde-fuerte);border-radius:var(--radio-s);box-shadow:var(--sombra);padding:.5rem .65rem;font-size:.82rem;min-width:160px;z-index:3}
+.tooltip[hidden]{display:none}
+.tooltip b{display:block;margin-bottom:.2rem}
+.tooltip .fila{display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.tooltip .fila i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:.35rem;vertical-align:middle}
+.ranking{list-style:none;margin:0;padding:0;columns:2 320px;column-gap:2rem}
+.ranking li{display:grid;grid-template-columns:1.6rem minmax(7rem,9.5rem) 1fr auto;align-items:center;gap:.5rem;padding:.18rem 0;font-size:.86rem;break-inside:avoid}
+.ranking .pos{color:var(--texto-3);text-align:right;font-variant-numeric:tabular-nums}
+.ranking .nom{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ranking .barra{height:10px;border-radius:0 4px 4px 0;background:var(--barra);min-width:2px}
+.ranking li.mia .barra{background:var(--serie-1)}
+.ranking li.mia{font-weight:700}
+.ranking .val{font-variant-numeric:tabular-nums;color:var(--texto-2)}
+.lista-fuentes li{margin-bottom:.6rem}
+.tarjetas-herr{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.tarjeta-herr{display:block;text-decoration:none;color:inherit}
+.tarjeta-herr:hover{border-color:var(--acento)}
+.pronto{opacity:.65}
+@media print{.cabecera,.boton-tema,.pie,.hueco-anuncio{display:none}.tarjeta{box-shadow:none}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.lista-analisis{columns:2 260px;column-gap:2rem;padding-left:1.1rem;margin:.4rem 0 0}
+.lista-analisis li{break-inside:avoid;margin:.2rem 0}
+
+/* Nota de método: discreta, pequeña y en color neutro (sin iconos ni alarmas) */
+.nota-metodo{font-size:.82rem;color:var(--texto-suave,#667);margin:.7rem 0 0;line-height:1.45}
+.nota-metodo a{color:inherit}
+.relacionadas ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))}
+
+/* Calculadora de las páginas de zona */
+.calc-fila{display:flex;flex-wrap:wrap;gap:1rem}
+.calc-campo{display:flex;flex-direction:column;gap:.35rem;flex:1 1 14rem;font-size:.9rem;color:var(--texto-2)}
+.calc-campo input,.calc-campo select{font:inherit;font-size:1rem;padding:.6rem .7rem;border:1px solid var(--borde);border-radius:.5rem;background:var(--superficie);color:var(--texto)}
+.calc-res{margin:1rem 0 .2rem;font-size:1rem}
+.calc-res strong{display:block;font-size:2rem;line-height:1.15;color:var(--texto)}
+
+/* Calculadoras de la fábrica (fabrica/calculadoras/) */
+.calc-error{margin:1rem 0 0;padding:.7rem .9rem;border-radius:var(--radio-s);background:var(--aviso-fondo);border:1px solid var(--aviso-borde);color:var(--aviso-texto);font-size:.95rem}
+.calc-res-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-top:1.2rem}
+.calc-res-grid .cifra{font-size:1.45rem;overflow-wrap:anywhere}
+.calc-res-grid .principal{grid-column:1/-1}
+.calc-res-grid .principal .cifra{font-size:clamp(1.9rem,1.4rem + 2vw,2.6rem)}
+.calc-res-grid>div{padding:.2rem 0}
+.calc-modo{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin:0 0 1rem;padding:0;border:0}
+.calc-modo legend{font-size:.85rem;font-weight:600;color:var(--texto-2);margin-bottom:.4rem;padding:0}
+.calc-modo label{display:inline-flex;align-items:center;gap:.5rem;font-weight:500;color:var(--texto);margin:0;min-height:44px}
+.calc-modo input{width:auto;min-height:0;margin:0}
+.calc-campo.oculto{display:none}
+.grafico text{font-family:inherit}
+.tabla-calc{margin-top:1rem}
+.formula-calc{font-size:1.05rem;line-height:1.7;margin:.2rem 0 .4rem}
+.lista-fuentes li{overflow-wrap:anywhere}
+
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a class="marca" href="../../../en-gb/calculators/index.html" aria-label="Cifra Útil, Home">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="11" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg>
+      <span>Cifra Útil</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../../../en-gb/calculators/index.html">Calculators</a>
+    </nav>
+    <button class="boton-tema" type="button" id="boton-tema" aria-label="Switch light or dark theme" title="Light / dark theme">
+      <svg class="ico-sol" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+      <svg class="ico-luna" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- HUECO DE ANUNCIO (cabecera). Desactivado: se activa en web/plantilla/config.json -->
+<aside class="hueco-anuncio" data-hueco="cabecera" data-activo="false" hidden aria-hidden="true"></aside>
+
+<main id="contenido" class="contenedor">
+<div class="cabeza-pagina">
+  <div class="migas"><a href="../../../en-gb/calculators/index.html">Calculators</a> › Percent change calculator</div>
+  <h1>Percentage Change Calculator: Increase, Decrease and Share</h1>
+  <p class="entradilla">Four everyday percentage questions in one place: how much did it change, what share is it, what is it after a rise or fall, and what is a given percentage of a total.</p>
+  <div class="aviso aviso-sobrio" role="note">
+    <div><strong>Plain arithmetic: mind the base of the percentage.</strong>
+      <p>A percentage depends on which amount you take as the base of the percentage. A 50% rise followed by a 50% drop does not bring you back to the start, and percentages from different periods cannot simply be added. Results are rounded to two decimals only when displayed.</p></div>
+  </div>
+</div>
+
+<style>
+/* Calculadoras de la fábrica · diseño minimalista de tres colores: tinta/gris (neutro), un acento y un color de alerta.
+   Usa las variables del sitio (claro y oscuro). Sin fuentes web ni recursos externos. */
+.cx{--cx-tinta:var(--texto);--cx-gris:var(--texto-2);--cx-suave:var(--texto-3);--cx-linea:var(--borde);--cx-acento:var(--acento);--cx-alerta:var(--mal);
+  --cx-fondo:var(--superficie);--cx-sub:var(--superficie-2);margin-top:1.5rem}
+.cx *{box-sizing:border-box}
+.cx-cab{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.cx-cab h2{margin:0;font-size:1.25rem;font-weight:650;letter-spacing:-.01em}
+.cx-ejemplo{margin:0;font-size:.82rem;color:var(--cx-suave)}
+.cx-grid{display:grid;gap:1.25rem;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}
+@media (max-width:820px){.cx-grid{grid-template-columns:minmax(0,1fr)}}
+.cx-panel,.cx-resultado{background:var(--cx-fondo);border:1px solid var(--cx-linea);border-radius:16px;padding:1.5rem}
+@media (max-width:520px){.cx-panel,.cx-resultado{padding:1.1rem;border-radius:14px}}
+.cx-resultado{position:sticky;top:72px}
+@media (max-width:820px){.cx-resultado{position:static}}
+.cx-campos{display:grid;gap:1.35rem}
+.cx-fila2{display:grid;gap:1.35rem;grid-template-columns:1fr 1fr}
+@media (max-width:520px){.cx-fila2{grid-template-columns:1fr}}
+.cx-campo label,.cx-campo .cx-etq{display:block;font-size:.86rem;font-weight:600;color:var(--cx-gris);margin:0 0 .4rem}
+.cx-entrada{display:flex;align-items:center;border:1px solid var(--borde-fuerte);border-radius:10px;background:var(--cx-fondo);padding:0 .8rem;transition:border-color .15s,box-shadow .15s}
+.cx-entrada:focus-within{border-color:var(--cx-acento);box-shadow:0 0 0 3px var(--acento-suave)}
+.cx-entrada input{flex:1;min-width:0;border:0;background:transparent;color:var(--cx-tinta);font:inherit;font-size:1.15rem;font-weight:600;padding:.6rem 0;min-height:46px;outline:0;font-variant-numeric:tabular-nums;width:100%}
+.cx-entrada input::-webkit-inner-spin-button{opacity:.4}
+.cx-uni{color:var(--cx-suave);font-weight:600;margin-left:.5rem;white-space:nowrap}
+.cx-campo select{width:100%;font:inherit;font-size:1rem;color:var(--cx-tinta);background:var(--cx-fondo);border:1px solid var(--borde-fuerte);border-radius:10px;padding:.6rem .8rem;min-height:46px}
+.cx-campo select:focus-visible,.cx-campo select:focus{border-color:var(--cx-acento);outline:3px solid var(--acento-suave)}
+.cx-rango{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:.35rem 0 0;cursor:pointer;display:block}
+.cx-rango::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--cx-acento) var(--cx-p,0%),var(--cx-linea) var(--cx-p,0%))}
+.cx-rango::-moz-range-track{height:4px;border-radius:2px;background:var(--cx-linea)}
+.cx-rango::-moz-range-progress{height:4px;border-radius:2px;background:var(--cx-acento)}
+.cx-rango::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--cx-fondo);border:2px solid var(--cx-acento);margin-top:-9px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.cx-rango::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--cx-fondo);border:2px solid var(--cx-acento)}
+.cx-rango:focus-visible{outline:3px solid var(--acento-suave);outline-offset:2px;border-radius:6px}
+.cx-rango:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--acento-suave)}
+.cx-ayuda{font-size:.8rem;color:var(--cx-suave);margin:.35rem 0 0}
+.cx-sub{margin:1.6rem 0 .9rem;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cx-suave);font-weight:700}
+.cx-seg{display:inline-flex;border:1px solid var(--borde-fuerte);border-radius:10px;padding:3px;gap:2px;background:var(--cx-sub);flex-wrap:wrap}
+.cx-seg label{margin:0;cursor:pointer}
+.cx-seg input{position:absolute;opacity:0;pointer-events:none}
+.cx-seg span{display:block;padding:.45rem .9rem;border-radius:7px;font-size:.9rem;font-weight:600;color:var(--cx-gris);min-height:36px;display:flex;align-items:center}
+.cx-seg input:checked+span{background:var(--cx-fondo);color:var(--cx-acento);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.cx-seg input:focus-visible+span{outline:3px solid var(--cx-acento);outline-offset:1px}
+.cx-modo{margin:0 0 1.35rem;padding:0;border:0}
+.cx-modo legend{font-size:.86rem;font-weight:600;color:var(--cx-gris);padding:0;margin-bottom:.45rem}
+/* resultado */
+.cx-etq-res{font-size:.86rem;font-weight:600;color:var(--cx-gris);margin:0}
+.cx-cifra{font-size:clamp(2.5rem,1.6rem + 4vw,3.6rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:.25rem 0 .2rem;color:var(--cx-acento);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cx-cifra small{font-size:.38em;font-weight:600;color:var(--cx-gris);letter-spacing:0;margin-left:.3rem}
+.cx-nota-cifra{margin:0;font-size:.86rem;color:var(--cx-suave)}
+.cx-desglose{margin:1.3rem 0 0;padding:0;list-style:none;border-top:1px solid var(--cx-linea)}
+.cx-desglose li{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--cx-linea);font-size:.95rem}
+.cx-desglose span{color:var(--cx-gris)}
+.cx-desglose b{font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
+.cx-error{margin:0;padding:.8rem 1rem;border-radius:10px;border:1px solid var(--cx-alerta);color:var(--cx-alerta);font-size:.95rem;background:transparent}
+.cx-indicador{margin:1.2rem 0 0;padding:.85rem 1rem;border-radius:12px;background:var(--cx-sub);border-left:4px solid var(--cx-acento);font-size:.92rem}
+.cx-indicador.fuera{border-left-color:var(--cx-alerta)}
+.cx-indicador b{font-variant-numeric:tabular-nums}
+.cx-indicador p{margin:0}
+.cx-indicador p+p{margin-top:.4rem}
+.cx-indicador small{display:block;margin-top:.45rem;color:var(--cx-suave);font-size:.78rem;line-height:1.4}
+/* gráficos */
+.cx-graf{margin-top:1.5rem}
+.cx-graf h3{margin:0 0 .6rem;font-size:.95rem;font-weight:650}
+.cx-graf svg{display:block;width:100%;height:auto;overflow:visible}
+.cx-leyenda{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin:0 0 .6rem;font-size:.84rem;color:var(--cx-gris)}
+.cx-leyenda span{display:inline-flex;align-items:center;gap:.4rem}
+.cx-leyenda i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.cx-a{fill:var(--cx-acento)}.cx-b{fill:var(--cx-suave);opacity:.55}.cx-c{fill:var(--cx-tinta);opacity:.8}
+.cx-la{stroke:var(--cx-acento);fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.cx-lb{stroke:var(--cx-suave);fill:none;stroke-width:2;stroke-dasharray:5 4}
+.cx-eje{stroke:var(--cx-linea);stroke-width:1}
+.cx-txt{fill:var(--cx-suave);font-size:11px;font-family:inherit}
+.cx-txt-f{fill:var(--cx-tinta);font-size:12px;font-weight:600;font-family:inherit}
+.cx-barra{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--cx-linea)}
+.cx-barra i{display:block;height:100%}
+.cx-tabla{margin-top:1.2rem}
+.cx-tabla summary{cursor:pointer;color:var(--cx-acento);font-weight:600;font-size:.92rem}
+.cx-tabla table{margin-top:.6rem;font-size:.88rem}
+.cx-acciones{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.cx-boton{font:inherit;font-size:.9rem;font-weight:600;color:var(--cx-acento);background:transparent;border:1px solid var(--cx-acento);border-radius:10px;padding:.5rem 1rem;min-height:42px;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem}
+.cx-boton:hover{background:var(--acento-suave)}
+.cx-boton:focus-visible{outline:3px solid var(--acento-suave);outline-offset:2px}
+.cx-estado{font-size:.86rem;color:var(--cx-gris)}
+.cx-oculto{display:none!important}
+/* aviso sobrio (sustituye al recuadro amarillo) */
+.aviso.aviso-sobrio{background:transparent;border:0;border-left:3px solid var(--acento);border-radius:0;color:var(--texto-2);padding:.2rem 0 .2rem 1rem;margin:1.2rem 0}
+.aviso.aviso-sobrio svg{display:none}
+.aviso.aviso-sobrio strong{display:block;color:var(--texto);font-size:1rem;font-weight:650}
+.aviso.aviso-sobrio p{font-size:.92rem;margin:.25rem 0 0;max-width:70ch}
+.cx-seccion{margin-top:2.2rem}
+.cx-seccion .tarjeta{border-radius:16px;box-shadow:none}
+.cx .num{font-variant-numeric:tabular-nums}
+.cx-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
+.cx-chip{font-size:.78rem;font-weight:600;padding:.2rem .6rem;border-radius:999px;background:var(--acento-suave);color:var(--cx-acento)}
+@media print{.cx-boton,.cx-rango{display:none}}
+
+</style>
+
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">Calculate percentages: percent change, share and more</h2><p class="cx-ejemplo">Example values: replace them with your own.</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <fieldset class="cx-modo"><legend>What do you want to calculate?</legend>
+          <div class="cx-seg"><label><input type="radio" name="modo" value="variacion" checked><span>Change between two values</span></label><label><input type="radio" name="modo" value="proporcion"><span>What percent a part is</span></label><label><input type="radio" name="modo" value="aplicar"><span>Increase or decrease by a percent</span></label><label><input type="radio" name="modo" value="parte"><span>A percent of an amount</span></label></div>
+        </fieldset>
+        <div class="cx-campo" data-modos="variacion"><label for="c-valor_inicial">Starting value</label>
+          <div class="cx-entrada"><input id="c-valor_inicial" type="number" inputmode="decimal"></div>
+          <p class="cx-ayuda">This is the base of the percentage: it must be greater than 0.</p></div>
+        <div class="cx-campo" data-modos="variacion"><label for="c-valor_final">Final value</label>
+          <div class="cx-entrada"><input id="c-valor_final" type="number" inputmode="decimal"></div></div>
+        <div class="cx-campo cx-oculto" data-modos="proporcion"><label for="c-parte">The part</label>
+          <div class="cx-entrada"><input id="c-parte" type="number" inputmode="decimal"></div></div>
+        <div class="cx-campo cx-oculto" data-modos="proporcion parte"><label for="c-total">The total</label>
+          <div class="cx-entrada"><input id="c-total" type="number" inputmode="decimal"></div></div>
+        <div class="cx-campo cx-oculto" data-modos="aplicar"><label for="c-valor">Starting amount</label>
+          <div class="cx-entrada"><input id="c-valor" type="number" inputmode="decimal"></div></div>
+        <div class="cx-campo cx-oculto" data-modos="aplicar parte"><label for="c-porcentaje">Percentage</label>
+          <div class="cx-entrada"><input id="c-porcentaje" type="number" inputmode="decimal"><span class="cx-uni">%</span></div>
+          <input class="cx-rango" id="s-porcentaje" type="range" aria-label="Percentage">
+          <p class="cx-ayuda" id="a-porcentaje">Positive increases, negative decreases.</p></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res" id="e-principal">—</p>
+        <div class="cx-cifra num" id="r-principal">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span id="e-dif">—</span><b id="r-dif">—</b></li>
+          <li><span id="e-factor">—</span><b id="r-factor">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>As bars</h3>
+          <div id="g-barras"></div>
+        </div>
+        <p class="cx-ayuda">Standard definition: percentage change = (later value − earlier value) / earlier value × 100, where the earlier value is the base.</p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">Copy link with my numbers</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="seccion" aria-labelledby="t-metodo">
+  <h2 id="t-metodo">How it is calculated</h2>
+  <div class="tarjeta">
+    <p class="formula-calc">Percent change = (final − initial) / initial × 100. Share = part / total × 100. Amount after applying p% = value × (1 + p/100). p% of a total = total × p / 100.</p>
+    <p class="nota-metodo">The national curriculum in England (Department for Education, key stage 3) includes expressing one quantity as a percentage of another and solving problems involving percentage change: percentage increase, decrease and original value problems. The percentage change from an earlier value to a later one is (later − earlier) / earlier × 100. The share of a part in a total is part / total × 100, and the other two modes are the same formulas solved for the unknown. Your own circumstances may differ.</p>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="t-texto">
+  <h2 id="t-texto">Percentage change, share of a total and applying a percentage</h2>
+  <div class="tarjeta texto-redactado">
+<p>Percentages come up in prices, pay rises, exam marks and statistics, and the same four questions keep returning. The calculator has one mode for each, so you do not have to remember which way round the division goes.</p>
+<h3>The four modes</h3>
+<p>1. <strong>Percentage change</strong>: from an initial value to a final one. Formula: (final − initial) / initial × 100. 2. <strong>Share</strong>: what percentage a part is of a total. Formula: part / total × 100. 3. <strong>Apply a percentage</strong>: increase or decrease a value by p per cent. Formula: value × (1 + p / 100). 4. <strong>Part of a total</strong>: p per cent of a given total. Formula: total × p / 100.</p>
+<p>Each result also shows the difference between the two amounts and the factor you would multiply by. Expressing one quantity as a percentage of another, and solving percentage increase and decrease problems, both appear in the key stage 3 mathematics programme of study for England.</p>
+<h3>Examples with real numbers</h3>
+<p><strong>Change.</strong> A figure that rises from 1,282,970 to 1,502,531 has gone up by 17.11 per cent. The gap is 219,561 and the factor is 1.17. A further move from 1,502,531 down to 1,457,494 is a fall of 3 per cent. A rise from 821,928 to 994,102 is 20.95 per cent. Going from 50 to 0 is a fall of 100 per cent.</p>
+<p><strong>Share.</strong> 566,970 out of 968,363 is 58.55 per cent. 0 out of 80 is 0 per cent. 150 out of 100 is 150 per cent, which is allowed because a part can be larger than the total.</p>
+<p><strong>Apply.</strong> Add 15 per cent to 200 and you get 230. Take 25 per cent off 80 and you get 60. Take 100 per cent off 80 and you reach 0.</p>
+<p><strong>Part of a total.</strong> 20 per cent of 350 is 70, and 0 per cent of 1,000 is 0.</p>
+<h3>Common slips</h3>
+<ul><li>Dividing by the wrong value. Change is always measured against the <strong>starting</strong> figure.</li><li>Thinking an increase and a matching decrease cancel out. A rise of 50 per cent is not undone by a fall of 50 per cent.</li><li>Mixing up percentage points and per cent. This tool handles per cent only.</li></ul>
+<h3>Limits</h3>
+<p>A percentage change from a starting value of 0 cannot be defined mathematically, so do not expect a meaningful figure there. The tool reports arithmetic only and makes no judgement about whether a change is large or small.</p>
+  </div>
+</section>
+
+<section class="seccion relacionadas" aria-labelledby="t-rel"><h2 id="t-rel">Related calculators</h2><div class="tarjeta"><ul><li><a href="../area-and-perimeter-calculator-uk/index.html">Area and Perimeter Calculator for Four Common Shapes</a></li><li><a href="../barbell-plate-calculator-uk/index.html">Barbell Plate Calculator for Powerlifting Weights in Kilograms</a></li><li><a href="../calories-burned-exercise-calculator/index.html">Calories Burned Calculator: Estimate Energy Use by Activity</a></li><li><a href="../index.html">All calculators (United Kingdom)</a></li><li><a href="../../../calculadoras/calculadora-porcentaje-variacion/index.html" hreflang="es" lang="es">Español (España)</a></li></ul></div></section>
+<section class="seccion" aria-labelledby="t-fuentes">
+  <h2 id="t-fuentes">Sources</h2>
+  <div class="tarjeta"><ul class="lista-fuentes">
+<li><strong>Department for Education (UK Government), «National curriculum in England: mathematics programmes of study», key stage 3 and key stage 4: key stage 3, ratio, proportion and rates of change: «express 1 quantity as a percentage of another» and «solve problems involving percentage change, including: percentage increase, decrease and original value problems»</strong>. <a href="https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study" rel="noopener noreferrer">Link to the source</a> (official source). Formula checked with 13 test cases on 19/12/2026.</li>
+<li>Department for Education, National curriculum in England: mathematics programmes of study (page opened on 19/12/2026): key stage 3, ratio, proportion and rates of change, «express 1 quantity as a percentage of another, compare 2 quantities using percentages» and «solve problems involving percentage change, including: percentage increase, decrease and original value problems and simple interest in financial mathematics». The curriculum does not write out the formula; the change relative to the earlier value is the standard definition.</li>
+  </ul>
+  <p class="ayuda">Calculation verified automatically against independently solved test cases. Text drafted with AI assistance and reviewed by the automatic quality control (source, formula, figures and originality).</p></div>
+</section>
+
+</main>
+
+<!-- HUECO DE ANUNCIO (pie). Desactivado. -->
+<aside class="hueco-anuncio" data-hueco="pie" data-activo="false" hidden aria-hidden="true"></aside>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p><strong>Cifra Útil</strong> · Calculators with official sources for the United Kingdom.</p>
+    <p>Each page names its source and the formula it uses.</p>
+    <p>This website is not affiliated with, sponsored by or endorsed by any public body. No cookies and no requests to other servers: every calculation runs in your browser.</p>
+    <p class="pie__meta">Last checked: 19/12/2026 · Page generated: 21/12/2026 · <a href="../../../aviso-legal.html" hreflang="es" lang="es">Legal notice (Spanish)</a> · <a href="../../../privacidad.html" hreflang="es" lang="es">Privacy (Spanish)</a></p>
+  </div>
+</footer>
+
+<!-- BANNER DE COOKIES. Desactivado: el sitio no usa cookies. Solo se mostraría si se activa en config.json. -->
+<div class="banner-cookies" id="banner-cookies" data-activo="false" role="dialog" aria-label="This site does not use first-party or third-party cookies." hidden>
+  <p>This site does not use first-party or third-party cookies.</p>
+  <button type="button" data-cerrar-banner>Got it</button>
+</div>
+
+<script>
+/* JS común a todas las páginas. Sin red, sin cookies. */
+(function () {
+  var raiz = document.documentElement;
+  var boton = document.getElementById('boton-tema');
+  function temaEfectivo() {
+    if (raiz.dataset.theme) return raiz.dataset.theme;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  if (boton) {
+    boton.addEventListener('click', function () {
+      var nuevo = temaEfectivo() === 'dark' ? 'light' : 'dark';
+      raiz.dataset.theme = nuevo;
+      try { localStorage.setItem('tema', nuevo); } catch (e) { /* modo privado: sin persistencia */ }
+      document.dispatchEvent(new CustomEvent('tema-cambiado'));
+    });
+  }
+  // Huecos de anuncio y banner de cookies: solo se muestran si la plantilla los activa.
+  document.querySelectorAll('.hueco-anuncio').forEach(function (h) {
+    if (h.dataset.activo === 'true') { h.hidden = false; h.removeAttribute('aria-hidden'); }
+  });
+  var banner = document.getElementById('banner-cookies');
+  if (banner && banner.dataset.activo === 'true') {
+    banner.hidden = false;
+    banner.querySelector('[data-cerrar-banner]').addEventListener('click', function () { banner.hidden = true; });
+  }
+})();
+
+</script>
+<script id="calc-puro">
+/* Cálculo puro (sin DOM). Misma lógica que fabrica/formulas/porcentaje_variacion.py.
+   INE, Manual básico de estadística, cap. 6: cambio porcentual = (A − B) / B · 100; proporción = parte / total · 100. */
+function num(x){return (x===''||x===null||x===undefined||typeof x==='boolean')?NaN:Number(x);}
+function en(x,mn,mx,estricto){return x===x&&(estricto?x>mn:x>=mn)&&x<=mx;}
+function detalle(e){
+  var L=1e12,m=e.modo,a,b,p,t,v;
+  if(m==='variacion'){
+    b=num(e.valor_inicial);a=num(e.valor_final);
+    if(!en(b,0,L,true))return {error:'valor_inicial'};
+    if(!en(a,0,L,false))return {error:'valor_final'};
+    return {modo:m,resultado:(a-b)/b*100,diferencia:a-b,factor:a/b};
+  }
+  if(m==='proporcion'){
+    p=num(e.parte);t=num(e.total);
+    if(!en(p,0,L,false))return {error:'parte'};
+    if(!en(t,0,L,true))return {error:'total'};
+    return {modo:m,resultado:p/t*100,diferencia:t-p,factor:p/t};
+  }
+  if(m==='aplicar'){
+    v=num(e.valor);p=num(e.porcentaje);
+    if(!en(v,0,L,false))return {error:'valor'};
+    if(!en(p,-100,1e6,false))return {error:'porcentaje'};
+    return {modo:m,resultado:v*(1+p/100),diferencia:v*p/100,factor:1+p/100};
+  }
+  if(m==='parte'){
+    t=num(e.total);p=num(e.porcentaje);
+    if(!en(t,0,L,false))return {error:'total'};
+    if(!en(p,-1e6,1e6,false))return {error:'porcentaje'};
+    return {modo:m,resultado:t*p/100,diferencia:t-t*p/100,factor:p/100};
+  }
+  return {error:'modo'};
+}
+function calcular(e){var d=detalle(e);return d.error?null:d.resultado;}
+
+</script>
+<script id="calc-i18n">var I18N={"t":{"titulo":"Calculate percentages: percent change, share and more","ejemplo":"Example values: replace them with your own.","modo":"What do you want to calculate?","modo_variacion":"Change between two values","modo_proporcion":"What percent a part is","modo_aplicar":"Increase or decrease by a percent","modo_parte":"A percent of an amount","valor_inicial":"Starting value","ayuda_inicial":"This is the base of the percentage: it must be greater than 0.","valor_final":"Final value","parte":"The part","total":"The total","valor":"Starting amount","porcentaje":"Percentage","ayuda_porcentaje":"Positive increases, negative decreases.","res_variacion":"Percent change","res_proporcion":"The part is this percent of the total","res_aplicar":"Resulting amount","res_parte":"Result","nota_sube":"The final value is higher than the starting value","nota_baja":"The final value is lower than the starting value","nota_igual":"No change","nota_proporcion":"{p} out of a total of {t}","nota_aplicar":"Applying {p}% to {v}","nota_parte":"{p}% of {t}","dif_variacion":"Absolute change (final − initial)","factor_variacion":"Final divided by initial","dif_proporcion":"What is left to reach the total","factor_proporcion":"Part divided by total","dif_aplicar":"How much it changes","factor_aplicar":"Multiplied by","dif_parte":"What remains of the total","factor_parte":"Percentage as a decimal","b_inicial":"Starting","b_final":"Final","b_parte":"Part","b_total":"Total","graf_titulo":"As bars","aria_graf":"Bars comparing the two values of the calculation","formula_ine":"Standard definition: percentage change = (later value − earlier value) / earlier value × 100, where the earlier value is the base.","voz_variacion":"Change of {r}.","voz_proporcion":"The part is {r} of the total.","voz_aplicar":"Resulting amount: {r}.","voz_parte":"Result: {r}.","copiar":"Copy link with my numbers","enlace_copiado":"Link copied. Your numbers live only in the address; nothing is sent anywhere.","uni_anios":"years","por_mes":"/month"},"err":{"modo":"Choose what you want to calculate.","valor_inicial":"The starting value must be greater than 0 (it is the base of the percentage).","valor_final":"The final value must be a number equal to or greater than 0.","parte":"The part must be a number equal to or greater than 0.","total":"The total must be greater than 0.","valor":"The starting amount must be a number equal to or greater than 0.","porcentaje":"Enter a valid percentage (when decreasing, it cannot be below −100)."},"c":{"copiar":"Copy link with my numbers","enlace_copiado":"Link copied. Your numbers live only in the address; nothing is sent anywhere.","ejemplo":"Example values: replace them with your own.","uni_anios":"years","por_mes":"/month"}};var CFG={"campos":{"valor_inicial":{"min":0,"max":1000000000000,"valor":80},"valor_final":{"min":0,"max":1000000000000,"valor":100},"parte":{"min":0,"max":1000000000000,"valor":45},"total":{"min":0,"max":1000000000000,"valor":150},"valor":{"min":0,"max":1000000000000,"valor":200},"porcentaje":{"min":-1000000,"max":1000000,"rmin":-100,"rmax":100,"paso_rango":1,"valor":15}},"pct":"%","locale":"en-GB","moneda":"GBP"};</script>
+<script id="calc-ui">
+/* Ayudas de interfaz comunes a las calculadoras (sin red, sin cookies, sin fetch).
+   Necesita las variables I18N (textos del idioma) y CFG (locale, moneda, campos, norma) que incrusta la página. */
+function $(id){return document.getElementById(id);}
+var _nf={};
+function _formato(o){var k=JSON.stringify(o);return _nf[k]||(_nf[k]=new Intl.NumberFormat(CFG.locale,o));}
+function fmt(x,d){d=d===undefined?0:d;return _formato({minimumFractionDigits:d,maximumFractionDigits:d}).format(x);}
+function dinero(x,d){d=d===undefined?2:d;return _formato({style:'currency',currency:CFG.moneda,minimumFractionDigits:d,maximumFractionDigits:d}).format(x);}
+function corto(x){return _formato({notation:'compact',maximumFractionDigits:1}).format(x);}
+function pct(x,d){return fmt(x,d===undefined?1:d)+' %';}
+function escapar(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function T(k,v){var s=(I18N.t&&I18N.t[k]!==undefined)?I18N.t[k]:(I18N.c&&I18N.c[k]!==undefined?I18N.c[k]:k);if(v)for(var n in v)s=s.split('{'+n+'}').join(v[n]);return s;}
+function nodo(id){return $(id);}
+
+/* Campos numéricos con deslizador sincronizado: #c-<id> (número) y #s-<id> (deslizador, opcional). Los rangos salen de CFG.campos. */
+function conf(id){return (CFG.campos&&CFG.campos[id])||{};}
+function pintarRango(s){var mn=+s.min,mx=+s.max,v=+s.value;s.style.setProperty('--cx-p',(mx>mn?Math.max(0,Math.min(100,(v-mn)/(mx-mn)*100)):0)+'%');}
+function iniciarCampo(id){
+  var n=$('c-'+id),s=$('s-'+id),c=conf(id);if(!n)return;
+  if(c.min!==undefined)n.min=c.min;if(c.max!==undefined)n.max=c.max;n.step=c.step||'any';
+  if(c.valor!==undefined&&n.value==='')n.value=c.valor;
+  if(s){s.min=c.rmin!==undefined?c.rmin:c.min;s.max=c.rmax!==undefined?c.rmax:c.max;s.step=c.paso_rango||1;s.value=n.value;pintarRango(s);}
+}
+function ligarCampo(id,alCambiar){
+  var n=$('c-'+id),s=$('s-'+id);if(!n)return;
+  n.addEventListener('input',function(){if(s){s.value=n.value;pintarRango(s);}alCambiar();});
+  n.addEventListener('change',alCambiar);
+  if(s)s.addEventListener('input',function(){n.value=s.value;pintarRango(s);alCambiar();});
+}
+function sincronizar(id){var n=$('c-'+id),s=$('s-'+id);if(n&&s){s.value=n.value;pintarRango(s);}}
+function leerCampos(prefijo,ids){var e={};ids.forEach(function(k){var el=$(prefijo+k);if(el)e[k]=el.value;});return e;}
+function escuchar(prefijo,ids,fn){ids.forEach(function(k){var el=$(prefijo+k);if(el){el.addEventListener('input',fn);el.addEventListener('change',fn);}});}
+
+/* Errores: puro.js devuelve un código (el nombre del campo); el texto sale de I18N.err */
+function mostrarError(cod){
+  var er=$('c-error'),rs=$('c-res');
+  if(cod){er.textContent=(I18N.err&&I18N.err[cod])||cod;er.classList.remove('cx-oculto');rs.classList.add('cx-oculto');}
+  else{er.classList.add('cx-oculto');rs.classList.remove('cx-oculto');}
+}
+
+/* Enlace con tus datos: los parámetros van en la URL (?precio=...), se leen y se escriben solo en el navegador. */
+function parametrosUrl(ids,radios){
+  var p;try{p=new URLSearchParams(location.search);}catch(e){return;}
+  ids.forEach(function(k){if(p.has(k)){var el=$('c-'+k);if(el){el.value=p.get(k);}}});
+  (radios||[]).forEach(function(r){if(p.has(r)){var el=document.querySelector('input[name="'+r+'"][value="'+p.get(r)+'"]');if(el)el.checked=true;}});
+}
+function enlaceActual(ids,radios){
+  var q=[];ids.forEach(function(k){var el=$('c-'+k);if(el&&el.value!=='')q.push(k+'='+encodeURIComponent(el.value));});
+  (radios||[]).forEach(function(r){var el=document.querySelector('input[name="'+r+'"]:checked');if(el)q.push(r+'='+encodeURIComponent(el.value));});
+  return location.origin+location.pathname+(q.length?'?'+q.join('&'):'');
+}
+function iniciarCopiar(ids,radios){
+  var b=$('c-copiar'),est=$('c-copiado');if(!b)return;
+  b.addEventListener('click',function(){
+    var u=enlaceActual(ids,radios),ok=function(){est.textContent=T('enlace_copiado');setTimeout(function(){est.textContent='';},3500);};
+    function respaldo(){var t=document.createElement('textarea');t.value=u;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var r=false;try{r=document.execCommand('copy');}catch(e){}document.body.removeChild(t);if(r)ok();else est.textContent=u;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,respaldo);}else respaldo();
+  });
+}
+
+/* Gráficos SVG propios */
+function escala(max){if(!(max>0))return {paso:1,tope:1};var paso=Math.pow(10,Math.floor(Math.log(max/4)/Math.LN10)),m=[1,2,2.5,5,10];for(var i=0;i<m.length;i++){if(max/(paso*m[i])<=5){paso*=m[i];break;}}return {paso:paso,tope:Math.ceil(max/paso-1e-9)*paso};}
+function ejeY(W,H,ml,mr,mt,mb,tope,paso,Y){var h='';for(var v=0;v<=tope+1e-9;v+=paso){h+='<line class="cx-eje" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'"/><text class="cx-txt" x="'+(ml-8)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end">'+corto(v)+'</text>';}return h;}
+/* Lectura al pasar el ratón o al tocar: llama a cb(indice) que devuelve {x, texto}; mueve la guía vertical y escribe la lectura */
+function interactivo(cont,svgW,n,xDe,cb){
+  var svg=cont.querySelector('svg'),guia=cont.querySelector('.cx-guia'),leer=cont.querySelector('.cx-leer');if(!svg||!guia||!leer)return;
+  function ir(ev){var r=svg.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*svgW,best=0,bd=1e9;for(var i=0;i<n;i++){var d=Math.abs(xDe(i)-x);if(d<bd){bd=d;best=i;}}
+    var o=cb(best);guia.setAttribute('x1',o.x);guia.setAttribute('x2',o.x);guia.style.display='';leer.textContent=o.texto;}
+  svg.addEventListener('pointermove',ir);svg.addEventListener('pointerdown',ir);
+  svg.addEventListener('pointerleave',function(){guia.style.display='none';leer.textContent=leer.getAttribute('data-defecto')||'';});
+}
+
+(function(){
+  var ids=['valor_inicial','valor_final','parte','total','valor','porcentaje'],voz=null,PCT=CFG.pct!==undefined?CFG.pct:' %';
+  ids.forEach(iniciarCampo);parametrosUrl(ids,['modo']);ids.forEach(sincronizar);
+  function modo(){var r=document.querySelector('input[name="modo"]:checked');return r?r.value:'variacion';}
+  function num(x,d){return fmt(x,d===undefined?2:d);}
+  function pc(x){return num(x,2)+PCT;}
+  function barras(filas,max){
+    var W=640,H=30+filas.length*44,ml=170,mr=16,s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+escapar(T('aria_graf'))+'">';
+    filas.forEach(function(f,i){
+      var y=14+i*44,w=Math.max(2,(W-ml-mr)*Math.max(0,f.v)/max);
+      s+='<text class="cx-txt-f" x="'+(ml-10)+'" y="'+(y+18)+'" text-anchor="end">'+escapar(f.etq)+'</text>';
+      s+='<rect class="'+(f.clase||'cx-a')+'" x="'+ml+'" y="'+y+'" width="'+w.toFixed(1)+'" height="26" rx="4"/>';
+      s+='<text class="cx-txt-f" x="'+(ml+w+6).toFixed(1)+'" y="'+(y+18)+'">'+escapar(f.txt)+'</text>';
+    });
+    $('g-barras').innerHTML=s+'</svg>';
+  }
+  function pintar(){
+    var m=modo(),e=leerCampos('c-',ids);e.modo=m;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-modos]'),function(el){el.classList.toggle('cx-oculto',el.getAttribute('data-modos').split(' ').indexOf(m)<0);});
+    var d=detalle(e);
+    if(d.error){mostrarError(d.error);return;}
+    mostrarError('');
+    var r=d.resultado;
+    $('e-principal').textContent=T('res_'+m);
+    if(m==='variacion'||m==='proporcion'){$('r-principal').textContent=(m==='variacion'&&r>0?'+':'')+num(r,2)+PCT;}
+    else $('r-principal').textContent=num(r,2);
+    if(m==='variacion'){
+      $('r-nota').textContent=r>0?T('nota_sube'):(r<0?T('nota_baja'):T('nota_igual'));
+      $('e-dif').textContent=T('dif_variacion');$('r-dif').textContent=(d.diferencia>0?'+':'')+num(d.diferencia,2);
+      $('e-factor').textContent=T('factor_variacion');$('r-factor').textContent=num(d.factor,4);
+      barras([{etq:T('b_inicial'),v:+e.valor_inicial,txt:num(+e.valor_inicial,2),clase:'cx-b'},{etq:T('b_final'),v:+e.valor_final,txt:num(+e.valor_final,2)}],Math.max(+e.valor_inicial,+e.valor_final,1e-9)*1.25);
+    }else if(m==='proporcion'){
+      $('r-nota').textContent=T('nota_proporcion',{p:num(+e.parte,2),t:num(+e.total,2)});
+      $('e-dif').textContent=T('dif_proporcion');$('r-dif').textContent=num(d.diferencia,2);
+      $('e-factor').textContent=T('factor_proporcion');$('r-factor').textContent=num(d.factor,4);
+      barras([{etq:T('b_total'),v:+e.total,txt:num(+e.total,2),clase:'cx-b'},{etq:T('b_parte'),v:+e.parte,txt:num(+e.parte,2)}],Math.max(+e.total,+e.parte,1e-9)*1.25);
+    }else if(m==='aplicar'){
+      $('r-nota').textContent=T('nota_aplicar',{p:num(+e.porcentaje,2),v:num(+e.valor,2)});
+      $('e-dif').textContent=T('dif_aplicar');$('r-dif').textContent=(d.diferencia>0?'+':'')+num(d.diferencia,2);
+      $('e-factor').textContent=T('factor_aplicar');$('r-factor').textContent=num(d.factor,4);
+      barras([{etq:T('b_inicial'),v:+e.valor,txt:num(+e.valor,2),clase:'cx-b'},{etq:T('b_final'),v:r,txt:num(r,2)}],Math.max(+e.valor,r,1e-9)*1.25);
+    }else{
+      $('r-nota').textContent=T('nota_parte',{p:num(+e.porcentaje,2),t:num(+e.total,2)});
+      $('e-dif').textContent=T('dif_parte');$('r-dif').textContent=num(d.diferencia,2);
+      $('e-factor').textContent=T('factor_parte');$('r-factor').textContent=num(d.factor,4);
+      barras([{etq:T('b_total'),v:+e.total,txt:num(+e.total,2),clase:'cx-b'},{etq:T('b_parte'),v:r,txt:num(r,2)}],Math.max(+e.total,r,1e-9)*1.25);
+    }
+    clearTimeout(voz);voz=setTimeout(function(){$('r-voz').textContent=T('voz_'+m,{r:m==='variacion'||m==='proporcion'?pc(r):num(r,2)});},700);
+  }
+  ids.forEach(function(k){ligarCampo(k,pintar);});
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="modo"]'),function(r){r.addEventListener('change',pintar);});
+  iniciarCopiar(ids,['modo']);pintar();
+})();
+
+</script>
+<script>/* contador anónimo de páginas vistas: solo la ruta, al mismo servidor, sin cookies ni identificadores */
+if(!navigator.webdriver&&/^https?:$/.test(location.protocol)&&navigator.sendBeacon){try{navigator.sendBeacon('/_c',location.pathname)}catch(e){}}</script>
+</body>
+</html>
