@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur CO₂ trajet voiture ou moto : kg par personne</title>
+<meta name="description" content="Calculez les kg de CO₂ équivalent d&#x27;un trajet en voiture ou à moto avec les facteurs 2026 de la Base Carbone de l&#x27;ADEME, aller simple ou retour, par occupant.">
+<link rel="canonical" href="https://cifra-util.matrix26092008.workers.dev/fr/calculateurs/calculateur-emissions-co2-trajet-voiture-moto/">
+<link rel="alternate" hreflang="es-ES" href="https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-emisiones-co2-trayecto-coche/">
+<link rel="alternate" hreflang="de-DE" href="https://cifra-util.matrix26092008.workers.dev/de/rechner/co2-rechner-strecke-auto-bahn-bus-flug/">
+<link rel="alternate" hreflang="fr-FR" href="https://cifra-util.matrix26092008.workers.dev/fr/calculateurs/calculateur-emissions-co2-trajet-voiture-moto/">
+<link rel="alternate" hreflang="en-GB" href="https://cifra-util.matrix26092008.workers.dev/en-gb/calculators/car-journey-co2-emissions-calculator-uk/">
+<link rel="alternate" hreflang="x-default" href="https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-emisiones-co2-trayecto-coche/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Cifra Útil">
+<meta property="og:title" content="Calculateur CO₂ trajet voiture ou moto : kg par personne">
+<meta property="og:description" content="Calculez les kg de CO₂ équivalent d&#x27;un trajet en voiture ou à moto avec les facteurs 2026 de la Base Carbone de l&#x27;ADEME, aller simple ou retour, par occupant.">
+<meta property="og:url" content="https://cifra-util.matrix26092008.workers.dev/fr/calculateurs/calculateur-emissions-co2-trajet-voiture-moto/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculateurs", "item": "https://cifra-util.matrix26092008.workers.dev/fr/calculateurs/"}, {"@type": "ListItem", "position": 2, "name": "Calculateur d'émissions de CO₂ d'un trajet en voiture ou à moto", "item": "https://cifra-util.matrix26092008.workers.dev/fr/calculateurs/calculateur-emissions-co2-trajet-voiture-moto/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculateur CO₂ trajet voiture ou moto : kg par personne", "url": "https://cifra-util.matrix26092008.workers.dev/fr/calculateurs/calculateur-emissions-co2-trajet-voiture-moto/", "description": "Calculez les kg de CO₂ équivalent d'un trajet en voiture ou à moto avec les facteurs 2026 de la Base Carbone de l'ADEME, aller simple ou retour, par occupant.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "fr-FR", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<script>/* tema antes de pintar: evita el parpadeo. Se guarda en localStorage (no es una cookie). */
+(function(){try{var t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<style>
+/* ===== Tokens ===== */
+:root{
+  color-scheme: light;
+  --fondo:#f6f7f9; --superficie:#ffffff; --superficie-2:#f0f2f5; --borde:#dfe3e8; --borde-fuerte:#c5ccd5;
+  --texto:#191919; --texto-2:#555b63; --texto-3:#737a83;
+  --acento:#1b64be; --acento-suave:#e6f0fc; --acento-texto:#ffffff;
+  --aviso-fondo:#fff6db; --aviso-borde:#e0a800; --aviso-texto:#4d3800;
+  --ok:#0a7a28; --mal:#b42318;
+  --serie-1:#257de0; --serie-2:#f47230; --serie-3:#00b894; --serie-4:#f2a600;
+  --barra:#c9d1db; --rejilla:#e9ecf0;
+  --radio:12px; --radio-s:8px; --sombra:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+  --fuente: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --fondo:#121416; --superficie:#191b1e; --superficie-2:#22252a; --borde:#2f343a; --borde-fuerte:#444b53;
+    --texto:#efefef; --texto-2:#b4bac2; --texto-3:#9c9c9c;
+    --acento:#5aa2f2; --acento-suave:#17304f; --acento-texto:#0b1420;
+    --aviso-fondo:#2e2507; --aviso-borde:#d29b00; --aviso-texto:#ffe39a;
+    --ok:#4cc26a; --mal:#ff8a80;
+    --serie-1:#338ced; --serie-2:#e76624; --serie-3:#00a888; --serie-4:#d28e05;
+    --barra:#3a4048; --rejilla:#262a2f;
+    --sombra:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --fondo:#121416; --superficie:#191b1e; --superficie-2:#22252a; --borde:#2f343a; --borde-fuerte:#444b53;
+  --texto:#efefef; --texto-2:#b4bac2; --texto-3:#9c9c9c;
+  --acento:#5aa2f2; --acento-suave:#17304f; --acento-texto:#0b1420;
+  --aviso-fondo:#2e2507; --aviso-borde:#d29b00; --aviso-texto:#ffe39a;
+  --ok:#4cc26a; --mal:#ff8a80;
+  --serie-1:#338ced; --serie-2:#e76624; --serie-3:#00a888; --serie-4:#d28e05;
+  --barra:#3a4048; --rejilla:#262a2f;
+  --sombra:0 1px 2px rgba(0,0,0,.4);
+}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.55 var(--fuente)}
+a{color:var(--acento)}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(1.6rem,1.1rem + 2vw,2.3rem);letter-spacing:-.01em}
+h2{font-size:1.3rem}
+h3{font-size:1.05rem}
+p{margin:0 0 .8em}
+small,.peq{font-size:.85rem}
+.contenedor{width:min(1120px,100% - 2rem);margin-inline:auto}
+.saltar{position:absolute;left:-999px;top:0;background:var(--acento);color:var(--acento-texto);padding:.5rem 1rem;z-index:10}
+.saltar:focus{left:1rem}
+:focus-visible{outline:3px solid var(--acento);outline-offset:2px;border-radius:4px}
+.oculto-visual{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+
+/* ===== Cabecera / pie ===== */
+.cabecera{background:var(--superficie);border-bottom:1px solid var(--borde);position:sticky;top:0;z-index:5}
+.cabecera__fila{display:flex;align-items:center;gap:1rem;min-height:56px}
+.marca{display:flex;align-items:center;gap:.5rem;font-weight:700;color:var(--texto);text-decoration:none;font-size:1.05rem}
+.marca svg{fill:var(--acento)}
+.nav{display:flex;gap:1rem;margin-left:auto;flex-wrap:wrap}
+.nav a{color:var(--texto-2);text-decoration:none;font-size:.95rem}
+.nav a:hover{color:var(--texto)}
+.boton-tema{border:1px solid var(--borde);background:var(--superficie-2);color:var(--texto);border-radius:999px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer}
+.boton-tema svg{fill:currentColor;stroke:currentColor}
+.ico-luna{display:none}
+:root[data-theme="dark"] .ico-sol{display:none} :root[data-theme="dark"] .ico-luna{display:block}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ico-sol{display:none}:root:not([data-theme="light"]) .ico-luna{display:block}}
+@media (max-width:640px){.nav{display:none}.boton-tema{margin-left:auto}}
+.pie{margin-top:3rem;border-top:1px solid var(--borde);background:var(--superficie);color:var(--texto-2);font-size:.9rem;padding:1.5rem 0}
+.pie__meta{color:var(--texto-3)}
+.hueco-anuncio[hidden],.banner-cookies[hidden]{display:none!important}
+.hueco-anuncio{min-height:90px;margin:1rem auto;width:min(1120px,100% - 2rem);border:1px dashed var(--borde-fuerte);border-radius:var(--radio-s)}
+.banner-cookies{position:fixed;inset:auto 1rem 1rem 1rem;background:var(--superficie);border:1px solid var(--borde);padding:1rem;border-radius:var(--radio);box-shadow:var(--sombra);display:flex;gap:1rem;align-items:center}
+
+/* ===== Componentes ===== */
+.cabeza-pagina{padding:2rem 0 1rem}
+.cabeza-pagina .entradilla{color:var(--texto-2);font-size:1.08rem;max-width:62ch}
+.migas{font-size:.85rem;color:var(--texto-3);margin-bottom:.6rem}
+.migas a{color:var(--texto-3)}
+.aviso{display:flex;gap:.8rem;align-items:flex-start;background:var(--aviso-fondo);border:1px solid var(--aviso-borde);border-left-width:6px;color:var(--aviso-texto);border-radius:var(--radio-s);padding:.9rem 1rem;margin:1rem 0}
+.aviso svg{flex:none;fill:currentColor;margin-top:2px}
+.aviso strong{font-size:1.05rem}
+.aviso p{margin:.2rem 0 0}
+.tarjeta{background:var(--superficie);border:1px solid var(--borde);border-radius:var(--radio);padding:1.25rem;box-shadow:var(--sombra)}
+.seccion{margin-top:1.5rem}
+.seccion > h2{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.seccion > h2 .sub{font-size:.9rem;font-weight:400;color:var(--texto-3)}
+.rejilla{display:grid;gap:1rem}
+.rejilla-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.rejilla-4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+label,.etiqueta{display:block;font-size:.85rem;font-weight:600;color:var(--texto-2);margin-bottom:.3rem}
+select,input[type="number"]{width:100%;font:inherit;color:var(--texto);background:var(--superficie);border:1px solid var(--borde-fuerte);border-radius:var(--radio-s);padding:.55rem .7rem;min-height:44px}
+select:disabled{opacity:.6}
+.ayuda{font-size:.8rem;color:var(--texto-3);margin-top:.3rem}
+.segmentado{display:inline-flex;border:1px solid var(--borde-fuerte);border-radius:var(--radio-s);overflow:hidden;flex-wrap:wrap}
+.segmentado button{font:inherit;font-size:.9rem;border:0;background:var(--superficie);color:var(--texto-2);padding:.45rem .8rem;cursor:pointer;min-height:38px}
+.segmentado button+button{border-left:1px solid var(--borde-fuerte)}
+.segmentado button[aria-pressed="true"]{background:var(--acento);color:var(--acento-texto)}
+.boton{font:inherit;border:1px solid var(--borde-fuerte);background:var(--superficie-2);color:var(--texto);border-radius:var(--radio-s);padding:.5rem .9rem;cursor:pointer;min-height:40px}
+.boton:hover{border-color:var(--acento)}
+.cifra{font-size:clamp(1.8rem,1.3rem + 1.6vw,2.4rem);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.cifra .ud{font-size:.5em;font-weight:600;color:var(--texto-2);margin-left:.2rem}
+.dato-meta{font-size:.82rem;color:var(--texto-3);margin-top:.5rem}
+.dato-meta a{color:var(--texto-3)}
+.cambio{display:inline-block;font-weight:600;font-size:.9rem;margin-top:.4rem}
+.cambio.sube{color:var(--ok)} .cambio.baja{color:var(--mal)}
+.chip{display:inline-block;font-size:.75rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;background:var(--superficie-2);color:var(--texto-2);border:1px solid var(--borde)}
+.chip.alerta{background:var(--aviso-fondo);color:var(--aviso-texto);border-color:var(--aviso-borde)}
+.estimacion{border:2px solid var(--aviso-borde)}
+.estimacion .resultado{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.1rem);font-weight:700}
+.formula{font-family:var(--mono);font-size:.85rem;background:var(--superficie-2);border-radius:6px;padding:.4rem .6rem;display:inline-block;margin-top:.4rem;color:var(--texto-2)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--borde);vertical-align:top}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:var(--texto-3);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.mia td{background:var(--acento-suave);font-weight:600}
+.tabla-scroll{overflow-x:auto}
+details{margin-top:.8rem}
+summary{cursor:pointer;color:var(--acento);font-weight:600}
+.leyenda{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.88rem;color:var(--texto-2);margin:.2rem 0 .6rem}
+.leyenda span{display:inline-flex;align-items:center;gap:.4rem}
+.leyenda i{display:inline-block;width:14px;height:3px;border-radius:2px}
+.grafico{position:relative}
+.grafico svg{display:block;width:100%;height:auto;overflow:visible}
+.grafico .eje text{fill:var(--texto-3);font-size:11px}
+.grafico .rejilla-l{stroke:var(--rejilla);stroke-width:1}
+.grafico .linea{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.grafico .etq-fin{font-size:11px;font-weight:600;fill:var(--texto-2)}
+.grafico .cruz{stroke:var(--texto-3);stroke-width:1;stroke-dasharray:3 3}
+.tooltip{position:absolute;pointer-events:none;background:var(--superficie);border:1px solid var(--borde-fuerte);border-radius:var(--radio-s);box-shadow:var(--sombra);padding:.5rem .65rem;font-size:.82rem;min-width:160px;z-index:3}
+.tooltip[hidden]{display:none}
+.tooltip b{display:block;margin-bottom:.2rem}
+.tooltip .fila{display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.tooltip .fila i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:.35rem;vertical-align:middle}
+.ranking{list-style:none;margin:0;padding:0;columns:2 320px;column-gap:2rem}
+.ranking li{display:grid;grid-template-columns:1.6rem minmax(7rem,9.5rem) 1fr auto;align-items:center;gap:.5rem;padding:.18rem 0;font-size:.86rem;break-inside:avoid}
+.ranking .pos{color:var(--texto-3);text-align:right;font-variant-numeric:tabular-nums}
+.ranking .nom{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ranking .barra{height:10px;border-radius:0 4px 4px 0;background:var(--barra);min-width:2px}
+.ranking li.mia .barra{background:var(--serie-1)}
+.ranking li.mia{font-weight:700}
+.ranking .val{font-variant-numeric:tabular-nums;color:var(--texto-2)}
+.lista-fuentes li{margin-bottom:.6rem}
+.tarjetas-herr{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.tarjeta-herr{display:block;text-decoration:none;color:inherit}
+.tarjeta-herr:hover{border-color:var(--acento)}
+.pronto{opacity:.65}
+@media print{.cabecera,.boton-tema,.pie,.hueco-anuncio{display:none}.tarjeta{box-shadow:none}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.lista-analisis{columns:2 260px;column-gap:2rem;padding-left:1.1rem;margin:.4rem 0 0}
+.lista-analisis li{break-inside:avoid;margin:.2rem 0}
+
+/* Nota de método: discreta, pequeña y en color neutro (sin iconos ni alarmas) */
+.nota-metodo{font-size:.82rem;color:var(--texto-suave,#667);margin:.7rem 0 0;line-height:1.45}
+.nota-metodo a{color:inherit}
+.relacionadas ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))}
+
+/* Calculadora de las páginas de zona */
+.calc-fila{display:flex;flex-wrap:wrap;gap:1rem}
+.calc-campo{display:flex;flex-direction:column;gap:.35rem;flex:1 1 14rem;font-size:.9rem;color:var(--texto-2)}
+.calc-campo input,.calc-campo select{font:inherit;font-size:1rem;padding:.6rem .7rem;border:1px solid var(--borde);border-radius:.5rem;background:var(--superficie);color:var(--texto)}
+.calc-res{margin:1rem 0 .2rem;font-size:1rem}
+.calc-res strong{display:block;font-size:2rem;line-height:1.15;color:var(--texto)}
+
+/* Calculadoras de la fábrica (fabrica/calculadoras/) */
+.calc-error{margin:1rem 0 0;padding:.7rem .9rem;border-radius:var(--radio-s);background:var(--aviso-fondo);border:1px solid var(--aviso-borde);color:var(--aviso-texto);font-size:.95rem}
+.calc-res-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-top:1.2rem}
+.calc-res-grid .cifra{font-size:1.45rem;overflow-wrap:anywhere}
+.calc-res-grid .principal{grid-column:1/-1}
+.calc-res-grid .principal .cifra{font-size:clamp(1.9rem,1.4rem + 2vw,2.6rem)}
+.calc-res-grid>div{padding:.2rem 0}
+.calc-modo{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin:0 0 1rem;padding:0;border:0}
+.calc-modo legend{font-size:.85rem;font-weight:600;color:var(--texto-2);margin-bottom:.4rem;padding:0}
+.calc-modo label{display:inline-flex;align-items:center;gap:.5rem;font-weight:500;color:var(--texto);margin:0;min-height:44px}
+.calc-modo input{width:auto;min-height:0;margin:0}
+.calc-campo.oculto{display:none}
+.grafico text{font-family:inherit}
+.tabla-calc{margin-top:1rem}
+.formula-calc{font-size:1.05rem;line-height:1.7;margin:.2rem 0 .4rem}
+.lista-fuentes li{overflow-wrap:anywhere}
+
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Aller au contenu</a>
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a class="marca" href="../../../fr/calculateurs/index.html" aria-label="Cifra Útil, Accueil">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="11" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg>
+      <span>Cifra Útil</span>
+    </a>
+    <nav class="nav" aria-label="Rubriques">
+      <a href="../../../fr/calculateurs/index.html">Calculateurs</a>
+    </nav>
+    <button class="boton-tema" type="button" id="boton-tema" aria-label="Choisir le thème clair ou sombre" title="Thème clair / sombre">
+      <svg class="ico-sol" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+      <svg class="ico-luna" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- HUECO DE ANUNCIO (cabecera). Desactivado: se activa en web/plantilla/config.json -->
+<aside class="hueco-anuncio" data-hueco="cabecera" data-activo="false" hidden aria-hidden="true"></aside>
+
+<main id="contenido" class="contenedor">
+<div class="cabeza-pagina">
+  <div class="migas"><a href="../../../fr/calculateurs/index.html">Calculateurs</a> › Calculateur d&#x27;émissions de CO₂ d&#x27;un trajet</div>
+  <h1>Calculateur d&#x27;émissions de CO₂ d&#x27;un trajet en voiture ou à moto</h1>
+  <p class="entradilla">Choisissez le véhicule, la distance, aller simple ou aller-retour, et le nombre de personnes à bord. Le calculateur donne le total en kg de CO₂e et la part de chacun.</p>
+  <div class="aviso aviso-sobrio" role="note">
+    <div><strong>Valeur indicative : ce sont des facteurs moyens, pas votre consommation réelle.</strong>
+      <p>Valeur indicative. Le résultat multiplie les kilomètres par un facteur moyen officiel pour chaque type de véhicule. Votre véhicule, sa consommation, la circulation, la vitesse et la charge peuvent donner un chiffre différent. Les facteurs additionnent l&#x27;amont (production du carburant), la combustion et la fabrication du véhicule, selon les postes publiés par l&#x27;ADEME ; ce tableau ne comprend ni les véhicules électriques ni les autres motorisations.</p></div>
+  </div>
+</div>
+
+<style>
+/* Calculadoras de la fábrica · diseño minimalista de tres colores: tinta/gris (neutro), un acento y un color de alerta.
+   Usa las variables del sitio (claro y oscuro). Sin fuentes web ni recursos externos. */
+.cx{--cx-tinta:var(--texto);--cx-gris:var(--texto-2);--cx-suave:var(--texto-3);--cx-linea:var(--borde);--cx-acento:var(--acento);--cx-alerta:var(--mal);
+  --cx-fondo:var(--superficie);--cx-sub:var(--superficie-2);margin-top:1.5rem}
+.cx *{box-sizing:border-box}
+.cx-cab{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.cx-cab h2{margin:0;font-size:1.25rem;font-weight:650;letter-spacing:-.01em}
+.cx-ejemplo{margin:0;font-size:.82rem;color:var(--cx-suave)}
+.cx-grid{display:grid;gap:1.25rem;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}
+@media (max-width:820px){.cx-grid{grid-template-columns:minmax(0,1fr)}}
+.cx-panel,.cx-resultado{background:var(--cx-fondo);border:1px solid var(--cx-linea);border-radius:16px;padding:1.5rem}
+@media (max-width:520px){.cx-panel,.cx-resultado{padding:1.1rem;border-radius:14px}}
+.cx-resultado{position:sticky;top:72px}
+@media (max-width:820px){.cx-resultado{position:static}}
+.cx-campos{display:grid;gap:1.35rem}
+.cx-fila2{display:grid;gap:1.35rem;grid-template-columns:1fr 1fr}
+@media (max-width:520px){.cx-fila2{grid-template-columns:1fr}}
+.cx-campo label,.cx-campo .cx-etq{display:block;font-size:.86rem;font-weight:600;color:var(--cx-gris);margin:0 0 .4rem}
+.cx-entrada{display:flex;align-items:center;border:1px solid var(--borde-fuerte);border-radius:10px;background:var(--cx-fondo);padding:0 .8rem;transition:border-color .15s,box-shadow .15s}
+.cx-entrada:focus-within{border-color:var(--cx-acento);box-shadow:0 0 0 3px var(--acento-suave)}
+.cx-entrada input{flex:1;min-width:0;border:0;background:transparent;color:var(--cx-tinta);font:inherit;font-size:1.15rem;font-weight:600;padding:.6rem 0;min-height:46px;outline:0;font-variant-numeric:tabular-nums;width:100%}
+.cx-entrada input::-webkit-inner-spin-button{opacity:.4}
+.cx-uni{color:var(--cx-suave);font-weight:600;margin-left:.5rem;white-space:nowrap}
+.cx-campo select{width:100%;font:inherit;font-size:1rem;color:var(--cx-tinta);background:var(--cx-fondo);border:1px solid var(--borde-fuerte);border-radius:10px;padding:.6rem .8rem;min-height:46px}
+.cx-campo select:focus-visible,.cx-campo select:focus{border-color:var(--cx-acento);outline:3px solid var(--acento-suave)}
+.cx-rango{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:.35rem 0 0;cursor:pointer;display:block}
+.cx-rango::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--cx-acento) var(--cx-p,0%),var(--cx-linea) var(--cx-p,0%))}
+.cx-rango::-moz-range-track{height:4px;border-radius:2px;background:var(--cx-linea)}
+.cx-rango::-moz-range-progress{height:4px;border-radius:2px;background:var(--cx-acento)}
+.cx-rango::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--cx-fondo);border:2px solid var(--cx-acento);margin-top:-9px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.cx-rango::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--cx-fondo);border:2px solid var(--cx-acento)}
+.cx-rango:focus-visible{outline:3px solid var(--acento-suave);outline-offset:2px;border-radius:6px}
+.cx-rango:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--acento-suave)}
+.cx-ayuda{font-size:.8rem;color:var(--cx-suave);margin:.35rem 0 0}
+.cx-sub{margin:1.6rem 0 .9rem;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cx-suave);font-weight:700}
+.cx-seg{display:inline-flex;border:1px solid var(--borde-fuerte);border-radius:10px;padding:3px;gap:2px;background:var(--cx-sub);flex-wrap:wrap}
+.cx-seg label{margin:0;cursor:pointer}
+.cx-seg input{position:absolute;opacity:0;pointer-events:none}
+.cx-seg span{display:block;padding:.45rem .9rem;border-radius:7px;font-size:.9rem;font-weight:600;color:var(--cx-gris);min-height:36px;display:flex;align-items:center}
+.cx-seg input:checked+span{background:var(--cx-fondo);color:var(--cx-acento);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.cx-seg input:focus-visible+span{outline:3px solid var(--cx-acento);outline-offset:1px}
+.cx-modo{margin:0 0 1.35rem;padding:0;border:0}
+.cx-modo legend{font-size:.86rem;font-weight:600;color:var(--cx-gris);padding:0;margin-bottom:.45rem}
+/* resultado */
+.cx-etq-res{font-size:.86rem;font-weight:600;color:var(--cx-gris);margin:0}
+.cx-cifra{font-size:clamp(2.5rem,1.6rem + 4vw,3.6rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:.25rem 0 .2rem;color:var(--cx-acento);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cx-cifra small{font-size:.38em;font-weight:600;color:var(--cx-gris);letter-spacing:0;margin-left:.3rem}
+.cx-nota-cifra{margin:0;font-size:.86rem;color:var(--cx-suave)}
+.cx-desglose{margin:1.3rem 0 0;padding:0;list-style:none;border-top:1px solid var(--cx-linea)}
+.cx-desglose li{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--cx-linea);font-size:.95rem}
+.cx-desglose span{color:var(--cx-gris)}
+.cx-desglose b{font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
+.cx-error{margin:0;padding:.8rem 1rem;border-radius:10px;border:1px solid var(--cx-alerta);color:var(--cx-alerta);font-size:.95rem;background:transparent}
+.cx-indicador{margin:1.2rem 0 0;padding:.85rem 1rem;border-radius:12px;background:var(--cx-sub);border-left:4px solid var(--cx-acento);font-size:.92rem}
+.cx-indicador.fuera{border-left-color:var(--cx-alerta)}
+.cx-indicador b{font-variant-numeric:tabular-nums}
+.cx-indicador p{margin:0}
+.cx-indicador p+p{margin-top:.4rem}
+.cx-indicador small{display:block;margin-top:.45rem;color:var(--cx-suave);font-size:.78rem;line-height:1.4}
+/* gráficos */
+.cx-graf{margin-top:1.5rem}
+.cx-graf h3{margin:0 0 .6rem;font-size:.95rem;font-weight:650}
+.cx-graf svg{display:block;width:100%;height:auto;overflow:visible}
+.cx-leyenda{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin:0 0 .6rem;font-size:.84rem;color:var(--cx-gris)}
+.cx-leyenda span{display:inline-flex;align-items:center;gap:.4rem}
+.cx-leyenda i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.cx-a{fill:var(--cx-acento)}.cx-b{fill:var(--cx-suave);opacity:.55}.cx-c{fill:var(--cx-tinta);opacity:.8}
+.cx-la{stroke:var(--cx-acento);fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.cx-lb{stroke:var(--cx-suave);fill:none;stroke-width:2;stroke-dasharray:5 4}
+.cx-eje{stroke:var(--cx-linea);stroke-width:1}
+.cx-txt{fill:var(--cx-suave);font-size:11px;font-family:inherit}
+.cx-txt-f{fill:var(--cx-tinta);font-size:12px;font-weight:600;font-family:inherit}
+.cx-barra{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--cx-linea)}
+.cx-barra i{display:block;height:100%}
+.cx-tabla{margin-top:1.2rem}
+.cx-tabla summary{cursor:pointer;color:var(--cx-acento);font-weight:600;font-size:.92rem}
+.cx-tabla table{margin-top:.6rem;font-size:.88rem}
+.cx-acciones{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.cx-boton{font:inherit;font-size:.9rem;font-weight:600;color:var(--cx-acento);background:transparent;border:1px solid var(--cx-acento);border-radius:10px;padding:.5rem 1rem;min-height:42px;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem}
+.cx-boton:hover{background:var(--acento-suave)}
+.cx-boton:focus-visible{outline:3px solid var(--acento-suave);outline-offset:2px}
+.cx-estado{font-size:.86rem;color:var(--cx-gris)}
+.cx-oculto{display:none!important}
+/* aviso sobrio (sustituye al recuadro amarillo) */
+.aviso.aviso-sobrio{background:transparent;border:0;border-left:3px solid var(--acento);border-radius:0;color:var(--texto-2);padding:.2rem 0 .2rem 1rem;margin:1.2rem 0}
+.aviso.aviso-sobrio svg{display:none}
+.aviso.aviso-sobrio strong{display:block;color:var(--texto);font-size:1rem;font-weight:650}
+.aviso.aviso-sobrio p{font-size:.92rem;margin:.25rem 0 0;max-width:70ch}
+.cx-seccion{margin-top:2.2rem}
+.cx-seccion .tarjeta{border-radius:16px;box-shadow:none}
+.cx .num{font-variant-numeric:tabular-nums}
+.cx-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
+.cx-chip{font-size:.78rem;font-weight:600;padding:.2rem .6rem;border-radius:999px;background:var(--acento-suave);color:var(--cx-acento)}
+@media print{.cx-boton,.cx-rango{display:none}}
+
+</style>
+
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">Calculez les émissions de CO₂ de votre trajet</h2><p class="cx-ejemplo">Valeurs d&#x27;exemple : remplacez-les par les vôtres.</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <div class="cx-campo"><label for="c-vehiculo">Type de véhicule</label>
+          <select id="c-vehiculo"><option value="voiture_moyenne">Voiture particulière (motorisation moyenne du parc)</option><option value="moto_250">Moto jusqu&#x27;à 250 cm³</option><option value="moto_plus_250">Moto de plus de 250 cm³</option></select></div>
+        <div class="cx-campo"><label for="c-distancia_km">Distance du trajet</label>
+          <div class="cx-entrada"><input id="c-distancia_km" type="number" inputmode="decimal"><span class="cx-uni">km</span></div>
+          <input class="cx-rango" id="s-distancia_km" type="range" aria-label="Distance du trajet"></div>
+        <fieldset class="cx-modo"><legend>Type de trajet</legend>
+          <div class="cx-seg"><label><input type="radio" name="trayecto" value="ida" checked><span>Aller simple</span></label><label><input type="radio" name="trayecto" value="ida_vuelta"><span>Aller-retour</span></label></div>
+        </fieldset>
+        <div class="cx-campo"><label for="c-ocupantes">Personnes dans le véhicule</label>
+          <div class="cx-entrada"><input id="c-ocupantes" type="number" inputmode="numeric"><span class="cx-uni">personnes</span></div>
+          <input class="cx-rango" id="s-ocupantes" type="range" aria-label="Personnes dans le véhicule">
+          <p class="cx-ayuda">Sert à répartir les émissions du véhicule entre les personnes qui voyagent.</p></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">Émissions du véhicule pour le trajet</p>
+        <div class="cx-cifra num" id="r-total">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>Par personne</span><b id="r-persona">—</b></li>
+          <li><span>Distance totale parcourue</span><b id="r-km">—</b></li>
+          <li><span>Facteur d&#x27;émission de l&#x27;ADEME</span><b id="r-factor">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>Le même trajet avec chaque type de véhicule</h3>
+          <div id="g-barras"></div>
+        </div>
+        <details class="cx-tabla"><summary>Voir les facteurs d&#x27;émission</summary><div class="tabla-scroll"><table><thead><tr><th>Véhicule</th><th class="n">kg CO₂e/km</th><th class="n">kg CO₂e</th></tr></thead><tbody id="r-tabla"></tbody></table></div></details>
+        <p class="cx-ayuda">Facteurs 2026 par véhicule et par kilomètre de la Base Carbone® de l&#x27;ADEME (Base Empreinte®) : total de l&#x27;élément, qui additionne l&#x27;amont (production du carburant), la combustion et la fabrication du véhicule. Ce sont des moyennes du parc, pas la consommation de votre véhicule.</p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">Copier le lien avec mes données</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="seccion" aria-labelledby="t-metodo">
+  <h2 id="t-metodo">Comment c&#x27;est calculé</h2>
+  <div class="tarjeta">
+    <p class="formula-calc">kg CO₂e = facteur (kg CO₂e/km) × km. Par personne = kg CO₂e ÷ personnes. Exemple de facteur : voiture particulière, motorisation moyenne, 0,256 kg CO₂e/km (ADEME, Base Carbone®, 2026).</p>
+    <p class="nota-metodo">Émissions = facteur d&#x27;émission × kilomètres (le double pour un aller-retour). Les facteurs sont ceux de la Base Carbone® de l&#x27;ADEME (version V23.6, publiée sur data.ademe.fr et accessible dans la Base Empreinte®), éléments « Voiture – Moyenne parc – Motorisation moyenne » et « Deux roues – Moto ≤ 250 cm³ / &gt; 250 cm³ – Mixte », en kg de CO₂ équivalent par kilomètre et par véhicule, valeur 2026 (frontière 2023), total des postes Amont, Combustion et Fabrication. Par personne = émissions du véhicule ÷ personnes qui voyagent. Votre situation personnelle peut différer.</p>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="t-texto">
+  <h2 id="t-texto">Émissions de CO₂ d&#x27;un trajet : comprendre le calcul par kilomètre</h2>
+  <div class="tarjeta texto-redactado">
+<p>Avant de partir en week-end ou de choisir entre la voiture et la moto pour aller travailler, il est utile de savoir ce que pèse un trajet en gaz à effet de serre. Ce calculateur multiplie la distance parcourue par un facteur d'émission exprimé en kg de CO₂ équivalent par kilomètre, puis répartit le résultat entre les personnes à bord.</p>
+<h3>Le principe de calcul</h3>
+<p>La formule est la suivante : <strong>kg de CO₂e = facteur × kilomètres du trajet</strong>, doublé si vous cochez l'aller-retour. La part par personne est ce total divisé par le nombre d'occupants du véhicule.</p>
+<p>Les facteurs viennent de la Base Carbone® de l'ADEME, valeurs 2026, et additionnent l'amont, la combustion et la fabrication. Arrondis à deux décimales, ils valent environ 0,26 pour une voiture moyenne (toutes motorisations confondues), 0,09 pour une moto de 250 cm³ ou moins et 0,22 pour une moto de plus de 250 cm³.</p>
+<h3>Exemples résolus</h3>
+<ul><li>Une voiture moyenne sur 100 km, aller simple, seul à bord : 25,60 kg de CO₂e.</li><li>Un aller-retour de 450 km à deux dans la même voiture fait 900 km au compteur, soit 230,40 kg au total et 115,20 kg chacun.</li><li>Une moto de 250 cm³ ou moins sur 35,5 km : 3,09 kg.</li><li>Une grosse moto sur 200 km avec un passager : 43,40 kg pour l'ensemble, donc 21,70 kg par personne.</li></ul>
+<p>Pour comparer deux trajets, regardez la ligne « par personne » plutôt que le total : c'est elle qui tient compte du nombre d'occupants.</p>
+<h3>Les limites de l'outil</h3>
+<ul><li>Le facteur voiture est une moyenne du parc : il ne tient compte ni de votre modèle, ni de votre style de conduite, ni du chargement.</li><li>Le calcul répartit le total en parts égales entre les occupants ; il n'attribue rien de plus au conducteur.</li><li>Plus il y a d'occupants, plus la part individuelle baisse, mais le total du véhicule ne change pas.</li><li>Les trains, les avions et les bus ne sont pas couverts ici.</li></ul>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="t-fuentes">
+  <h2 id="t-fuentes">Sources</h2>
+  <div class="tarjeta"><ul class="lista-fuentes">
+<li><strong>Agence de la transition écologique (ADEME), Base Carbone® V23.6 (Base Empreinte®), données ouvertes sur data.ademe.fr, jeu «base-carboner», facteurs d&#x27;émission en kgCO2e/km, valeur 2026 (frontière 2023), total des postes Amont + Combustion + Fabrication: Voiture, Moyenne parc - toutes motorisations, Motorisation moyenne 0,256 (élément 43791); Moto =&lt; 250 cm3, Mixte 0,087 (43779); Moto &gt; 250 cm3, Mixte 0,217 (43782)</strong>. <a href="https://data.ademe.fr/datasets/base-carboner" rel="noopener noreferrer">Lien vers la source</a> (source officielle). Formule vérifiée avec 7 cas de test le 21/12/2026.</li>
+<li>ADEME, Base Carbone® V23.6, jeu de données «base-carboner» de data.ademe.fr (API de lignes consultée le 21/12/2026; licence ouverte): éléments 43791 (Voiture, motorisation moyenne: total 0,256 = Amont 0,0532 + Combustion 0,161 + Fabrication 0,041), 43779 (Moto =&lt; 250 cm3, Mixte: total 0,087 = 0,0166 + 0,0529 + 0,0175) et 43782 (Moto &gt; 250 cm3, Mixte: total 0,217 = 0,0455 + 0,142 + 0,0292), unité kgCO2e/km, statut «Valide générique». Los factores por motorización de la voiture (essence, gazole, GPL, GNV, E85) del mismo jeu no se usan: sus postes de combustión (p. ej. gazole 0,112 frente a essence 0,24 kgCO2e/km) no se han podido contrastar con la documentación de la Base Empreinte. Autobuses y utilitarios no se incluyen (factores por pasajero-km o por carga).</li>
+  </ul>
+  <p class="ayuda">Calcul vérifié automatiquement avec des cas de test résolus de façon indépendante. Texte rédigé avec l&#x27;aide d&#x27;une IA et relu par le contrôle qualité automatique (source, formule, chiffres et originalité).</p></div>
+</section>
+
+</main>
+
+<!-- HUECO DE ANUNCIO (pie). Desactivado. -->
+<aside class="hueco-anuncio" data-hueco="pie" data-activo="false" hidden aria-hidden="true"></aside>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p><strong>Cifra Útil</strong> · Calculateurs avec sources officielles pour la France.</p>
+    <p>Chaque page indique sa source et la formule utilisée.</p>
+    <p>Ce site n&#x27;est lié à aucun organisme public et n&#x27;est ni parrainé ni approuvé par aucun. Pas de cookies et aucune requête vers d&#x27;autres serveurs : tous les calculs se font dans votre navigateur.</p>
+    <p class="pie__meta">Sources vérifiées le : 21/12/2026 · Page générée le : 21/12/2026 · <a href="../../../aviso-legal.html" hreflang="es" lang="es">Mentions légales (en espagnol)</a> · <a href="../../../privacidad.html" hreflang="es" lang="es">Confidentialité (en espagnol)</a></p>
+  </div>
+</footer>
+
+<!-- BANNER DE COOKIES. Desactivado: el sitio no usa cookies. Solo se mostraría si se activa en config.json. -->
+<div class="banner-cookies" id="banner-cookies" data-activo="false" role="dialog" aria-label="Ce site n&#x27;utilise aucun cookie, ni propre ni tiers." hidden>
+  <p>Ce site n&#x27;utilise aucun cookie, ni propre ni tiers.</p>
+  <button type="button" data-cerrar-banner>Compris</button>
+</div>
+
+<script>
+/* JS común a todas las páginas. Sin red, sin cookies. */
+(function () {
+  var raiz = document.documentElement;
+  var boton = document.getElementById('boton-tema');
+  function temaEfectivo() {
+    if (raiz.dataset.theme) return raiz.dataset.theme;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  if (boton) {
+    boton.addEventListener('click', function () {
+      var nuevo = temaEfectivo() === 'dark' ? 'light' : 'dark';
+      raiz.dataset.theme = nuevo;
+      try { localStorage.setItem('tema', nuevo); } catch (e) { /* modo privado: sin persistencia */ }
+      document.dispatchEvent(new CustomEvent('tema-cambiado'));
+    });
+  }
+  // Huecos de anuncio y banner de cookies: solo se muestran si la plantilla los activa.
+  document.querySelectorAll('.hueco-anuncio').forEach(function (h) {
+    if (h.dataset.activo === 'true') { h.hidden = false; h.removeAttribute('aria-hidden'); }
+  });
+  var banner = document.getElementById('banner-cookies');
+  if (banner && banner.dataset.activo === 'true') {
+    banner.hidden = false;
+    banner.querySelector('[data-cerrar-banner]').addEventListener('click', function () { banner.hidden = true; });
+  }
+})();
+
+</script>
+<script id="calc-puro">
+/* Cálculo puro (sin DOM). Misma lógica que fabrica/formulas/emisiones_co2_trayecto_fr.py.
+   Factores en kgCO2e por km, valor 2026: ADEME, Base Carbone® V23.6 (data.ademe.fr), elementos 43791, 43779 y 43782. */
+function num(x){return (x===''||x===null||x===undefined)?NaN:Number(x);}
+var FACTORES=[['voiture_moyenne',0.256],['moto_250',0.087],['moto_plus_250',0.217]];
+function factorDe(v){for(var i=0;i<FACTORES.length;i++)if(FACTORES[i][0]===v)return FACTORES[i][1];return null;}
+function detalle(e){
+  var f=factorDe(e.vehiculo),d=num(e.distancia_km),o=num(e.ocupantes);
+  if(f===null)return {error:'vehiculo'};
+  if(!(d>0&&d<=20000))return {error:'distancia_km'};
+  if(e.trayecto!=='ida'&&e.trayecto!=='ida_vuelta')return {error:'trayecto'};
+  if(!(o>=1&&o<=9&&o===Math.floor(o)))return {error:'ocupantes'};
+  var km=d*(e.trayecto==='ida_vuelta'?2:1),kg=f*km;
+  return {factor:f,km_totales:km,kg_total:kg,kg_persona:kg/o,
+    tabla:FACTORES.map(function(p){return {vehiculo:p[0],factor:p[1],kg:p[1]*km};})};
+}
+function calcular(e){var d=detalle(e);return d.error?null:d.kg_total;}
+
+</script>
+<script id="calc-i18n">var I18N={"t":{"titulo":"Calculez les émissions de CO₂ de votre trajet","ejemplo":"Valeurs d'exemple : remplacez-les par les vôtres.","vehiculo":"Type de véhicule","distancia":"Distance du trajet","trayecto":"Type de trajet","ida":"Aller simple","ida_vuelta":"Aller-retour","ocupantes":"Personnes dans le véhicule","uni_ocupantes":"personnes","ayuda_ocupantes":"Sert à répartir les émissions du véhicule entre les personnes qui voyagent.","res_total":"Émissions du véhicule pour le trajet","nota_cifra":"{v}, facteurs 2026","res_persona":"Par personne","res_km":"Distance totale parcourue","res_factor":"Facteur d'émission de l'ADEME","graf_titulo":"Le même trajet avec chaque type de véhicule","tabla_resumen":"Voir les facteurs d'émission","th_vehiculo":"Véhicule","th_factor":"kg CO₂e/km","th_kg":"kg CO₂e","aria_graf":"Barres avec les kilogrammes de CO2 équivalent du même trajet avec chaque type de véhicule ; le véhicule choisi est mis en évidence","fuente_nota":"Facteurs 2026 par véhicule et par kilomètre de la Base Carbone® de l'ADEME (Base Empreinte®) : total de l'élément, qui additionne l'amont (production du carburant), la combustion et la fabrication du véhicule. Ce sont des moyennes du parc, pas la consommation de votre véhicule.","voz":"Émissions du trajet : {k} kilogrammes de CO2 équivalent, {p} par personne avec {n} personnes.","uni_dist":"km","uni_factor":"kg CO₂e/km","v_voiture_moyenne":"Voiture particulière (motorisation moyenne du parc)","c_voiture_moyenne":"Voiture particulière","v_moto_250":"Moto jusqu'à 250 cm³","c_moto_250":"Moto ≤ 250 cm³","v_moto_plus_250":"Moto de plus de 250 cm³","c_moto_plus_250":"Moto > 250 cm³","copiar":"Copier le lien avec mes données","enlace_copiado":"Lien copié. Vos données sont uniquement dans l'adresse, rien n'est envoyé ailleurs.","uni_anios":"ans","por_mes":"/mois"},"err":{"vehiculo":"Choisissez un type de véhicule.","distancia_km":"Saisissez une distance supérieure à 0 et jusqu'à 20 000 km.","trayecto":"Choisissez aller simple ou aller-retour.","ocupantes":"Le nombre de personnes doit être un entier compris entre 1 et 9."},"c":{"copiar":"Copier le lien avec mes données","enlace_copiado":"Lien copié. Vos données sont uniquement dans l'adresse, rien n'est envoyé ailleurs.","ejemplo":"Valeurs d'exemple : remplacez-les par les vôtres.","uni_anios":"ans","por_mes":"/mois"}};var CFG={"campos":{"distancia_km":{"min":0.1,"max":20000,"rmin":1,"rmax":1500,"paso_rango":1,"valor":100},"ocupantes":{"min":1,"max":9,"rmin":1,"rmax":9,"paso_rango":1,"valor":1}},"locale":"fr-FR","moneda":"EUR"};</script>
+<script id="calc-ui">
+/* Ayudas de interfaz comunes a las calculadoras (sin red, sin cookies, sin fetch).
+   Necesita las variables I18N (textos del idioma) y CFG (locale, moneda, campos, norma) que incrusta la página. */
+function $(id){return document.getElementById(id);}
+var _nf={};
+function _formato(o){var k=JSON.stringify(o);return _nf[k]||(_nf[k]=new Intl.NumberFormat(CFG.locale,o));}
+function fmt(x,d){d=d===undefined?0:d;return _formato({minimumFractionDigits:d,maximumFractionDigits:d}).format(x);}
+function dinero(x,d){d=d===undefined?2:d;return _formato({style:'currency',currency:CFG.moneda,minimumFractionDigits:d,maximumFractionDigits:d}).format(x);}
+function corto(x){return _formato({notation:'compact',maximumFractionDigits:1}).format(x);}
+function pct(x,d){return fmt(x,d===undefined?1:d)+' %';}
+function escapar(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function T(k,v){var s=(I18N.t&&I18N.t[k]!==undefined)?I18N.t[k]:(I18N.c&&I18N.c[k]!==undefined?I18N.c[k]:k);if(v)for(var n in v)s=s.split('{'+n+'}').join(v[n]);return s;}
+function nodo(id){return $(id);}
+
+/* Campos numéricos con deslizador sincronizado: #c-<id> (número) y #s-<id> (deslizador, opcional). Los rangos salen de CFG.campos. */
+function conf(id){return (CFG.campos&&CFG.campos[id])||{};}
+function pintarRango(s){var mn=+s.min,mx=+s.max,v=+s.value;s.style.setProperty('--cx-p',(mx>mn?Math.max(0,Math.min(100,(v-mn)/(mx-mn)*100)):0)+'%');}
+function iniciarCampo(id){
+  var n=$('c-'+id),s=$('s-'+id),c=conf(id);if(!n)return;
+  if(c.min!==undefined)n.min=c.min;if(c.max!==undefined)n.max=c.max;n.step=c.step||'any';
+  if(c.valor!==undefined&&n.value==='')n.value=c.valor;
+  if(s){s.min=c.rmin!==undefined?c.rmin:c.min;s.max=c.rmax!==undefined?c.rmax:c.max;s.step=c.paso_rango||1;s.value=n.value;pintarRango(s);}
+}
+function ligarCampo(id,alCambiar){
+  var n=$('c-'+id),s=$('s-'+id);if(!n)return;
+  n.addEventListener('input',function(){if(s){s.value=n.value;pintarRango(s);}alCambiar();});
+  n.addEventListener('change',alCambiar);
+  if(s)s.addEventListener('input',function(){n.value=s.value;pintarRango(s);alCambiar();});
+}
+function sincronizar(id){var n=$('c-'+id),s=$('s-'+id);if(n&&s){s.value=n.value;pintarRango(s);}}
+function leerCampos(prefijo,ids){var e={};ids.forEach(function(k){var el=$(prefijo+k);if(el)e[k]=el.value;});return e;}
+function escuchar(prefijo,ids,fn){ids.forEach(function(k){var el=$(prefijo+k);if(el){el.addEventListener('input',fn);el.addEventListener('change',fn);}});}
+
+/* Errores: puro.js devuelve un código (el nombre del campo); el texto sale de I18N.err */
+function mostrarError(cod){
+  var er=$('c-error'),rs=$('c-res');
+  if(cod){er.textContent=(I18N.err&&I18N.err[cod])||cod;er.classList.remove('cx-oculto');rs.classList.add('cx-oculto');}
+  else{er.classList.add('cx-oculto');rs.classList.remove('cx-oculto');}
+}
+
+/* Enlace con tus datos: los parámetros van en la URL (?precio=...), se leen y se escriben solo en el navegador. */
+function parametrosUrl(ids,radios){
+  var p;try{p=new URLSearchParams(location.search);}catch(e){return;}
+  ids.forEach(function(k){if(p.has(k)){var el=$('c-'+k);if(el){el.value=p.get(k);}}});
+  (radios||[]).forEach(function(r){if(p.has(r)){var el=document.querySelector('input[name="'+r+'"][value="'+p.get(r)+'"]');if(el)el.checked=true;}});
+}
+function enlaceActual(ids,radios){
+  var q=[];ids.forEach(function(k){var el=$('c-'+k);if(el&&el.value!=='')q.push(k+'='+encodeURIComponent(el.value));});
+  (radios||[]).forEach(function(r){var el=document.querySelector('input[name="'+r+'"]:checked');if(el)q.push(r+'='+encodeURIComponent(el.value));});
+  return location.origin+location.pathname+(q.length?'?'+q.join('&'):'');
+}
+function iniciarCopiar(ids,radios){
+  var b=$('c-copiar'),est=$('c-copiado');if(!b)return;
+  b.addEventListener('click',function(){
+    var u=enlaceActual(ids,radios),ok=function(){est.textContent=T('enlace_copiado');setTimeout(function(){est.textContent='';},3500);};
+    function respaldo(){var t=document.createElement('textarea');t.value=u;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var r=false;try{r=document.execCommand('copy');}catch(e){}document.body.removeChild(t);if(r)ok();else est.textContent=u;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,respaldo);}else respaldo();
+  });
+}
+
+/* Gráficos SVG propios */
+function escala(max){if(!(max>0))return {paso:1,tope:1};var paso=Math.pow(10,Math.floor(Math.log(max/4)/Math.LN10)),m=[1,2,2.5,5,10];for(var i=0;i<m.length;i++){if(max/(paso*m[i])<=5){paso*=m[i];break;}}return {paso:paso,tope:Math.ceil(max/paso-1e-9)*paso};}
+function ejeY(W,H,ml,mr,mt,mb,tope,paso,Y){var h='';for(var v=0;v<=tope+1e-9;v+=paso){h+='<line class="cx-eje" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'"/><text class="cx-txt" x="'+(ml-8)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end">'+corto(v)+'</text>';}return h;}
+/* Lectura al pasar el ratón o al tocar: llama a cb(indice) que devuelve {x, texto}; mueve la guía vertical y escribe la lectura */
+function interactivo(cont,svgW,n,xDe,cb){
+  var svg=cont.querySelector('svg'),guia=cont.querySelector('.cx-guia'),leer=cont.querySelector('.cx-leer');if(!svg||!guia||!leer)return;
+  function ir(ev){var r=svg.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*svgW,best=0,bd=1e9;for(var i=0;i<n;i++){var d=Math.abs(xDe(i)-x);if(d<bd){bd=d;best=i;}}
+    var o=cb(best);guia.setAttribute('x1',o.x);guia.setAttribute('x2',o.x);guia.style.display='';leer.textContent=o.texto;}
+  svg.addEventListener('pointermove',ir);svg.addEventListener('pointerdown',ir);
+  svg.addEventListener('pointerleave',function(){guia.style.display='none';leer.textContent=leer.getAttribute('data-defecto')||'';});
+}
+
+(function(){
+  var num=['distancia_km','ocupantes'],ids=num.concat(['vehiculo']),voz=null;
+  num.forEach(iniciarCampo);parametrosUrl(ids,['trayecto']);num.forEach(sincronizar);
+  function trayecto(){var r=document.querySelector('input[name="trayecto"]:checked');return r?r.value:'ida';}
+  function kg(x){return fmt(x,x<10?2:x<100?1:0);}
+  function barras(d,sel){
+    var W=640,fila=26,ml=10,mr=84,H=d.tabla.length*fila+8,max=0,h;
+    d.tabla.forEach(function(r){max=Math.max(max,r.kg);});
+    h='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+escapar(T('aria_graf'))+'">';
+    d.tabla.forEach(function(r,k){
+      var y=k*fila+4,w=Math.max(2,(W-ml-mr-150)*r.kg/max);
+      h+='<text class="cx-txt-f" x="'+(ml+146)+'" y="'+(y+14)+'" text-anchor="end">'+escapar(T('c_'+r.vehiculo))+'</text><rect class="'+(r.vehiculo===sel?'cx-a':'cx-b')+'" x="'+(ml+154)+'" y="'+y+'" width="'+w.toFixed(1)+'" height="18" rx="3"/>'
+        +'<text class="cx-txt-f" x="'+(ml+154+w+8).toFixed(1)+'" y="'+(y+14)+'">'+kg(r.kg)+' kg</text>';
+    });
+    $('g-barras').innerHTML=h+'</svg>';
+  }
+  function pintar(){
+    var e=leerCampos('c-',ids);e.trayecto=trayecto();
+    var d=detalle(e);
+    if(d.error){mostrarError(d.error);return;}
+    mostrarError('');
+    var n=+e.ocupantes;
+    $('r-total').innerHTML=kg(d.kg_total)+'<small>kg CO₂e</small>';
+    $('r-nota').textContent=T('nota_cifra',{v:T('c_'+e.vehiculo)});
+    $('r-persona').textContent=kg(d.kg_persona)+' kg CO₂e';
+    $('r-km').textContent=fmt(d.km_totales,d.km_totales<100?1:0)+' '+T('uni_dist');
+    $('r-factor').textContent=fmt(d.factor,3)+' '+T('uni_factor');
+    barras(d,e.vehiculo);
+    $('r-tabla').innerHTML=d.tabla.map(function(r){return '<tr><td>'+escapar(T('c_'+r.vehiculo))+'</td><td class="n">'+fmt(r.factor,3)+'</td><td class="n">'+kg(r.kg)+'</td></tr>';}).join('');
+    clearTimeout(voz);voz=setTimeout(function(){$('r-voz').textContent=T('voz',{k:kg(d.kg_total),p:kg(d.kg_persona),n:fmt(n,0)});},700);
+  }
+  num.forEach(function(k){ligarCampo(k,pintar);});escuchar('c-',['vehiculo'],pintar);
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="trayecto"]'),function(r){r.addEventListener('change',pintar);});
+  iniciarCopiar(ids,['trayecto']);pintar();
+})();
+
+</script>
+<script>/* contador anónimo de páginas vistas: solo la ruta, al mismo servidor, sin cookies ni identificadores */
+if(!navigator.webdriver&&/^https?:$/.test(location.protocol)&&navigator.sendBeacon){try{navigator.sendBeacon('/_c',location.pathname)}catch(e){}}</script>
+</body>
+</html>
