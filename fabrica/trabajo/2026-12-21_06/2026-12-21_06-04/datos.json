@@ -1,0 +1,208 @@
+{
+ "calculadora": {
+  "id": "diferencia_horaria__en-us",
+  "descripcion": "Time in another city and the time difference between two cities, using the IANA time zone database, daylight saving time and date changes.",
+  "fuente": "NIST (National Institute of Standards and Technology), «Daylight Saving Time Rules»: «daylight saving time in the United States begins at 2:00 a.m. on the second Sunday of March» and ends «at 2:00 a.m. on the first Sunday of November»; it is not observed in Hawaii, American Samoa, Guam, Puerto Rico, the Virgin Islands and most of Arizona, and «daylight saving time and time zones are regulated by the U. S. Department of Transportation, not by NIST». Offsets for other zones come from the IANA Time Zone Database.",
+  "url_fuente": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst",
+  "tipo_fuente": "oficial",
+  "formula": "destination time = origin time − origin offset + destination offset; time difference = destination offset − origin offset (offsets from UTC on that date and time, from the IANA database)",
+  "verificado_el": "2026-12-21",
+  "modulo": "diferencia_horaria",
+  "avisos_obligatorios": [
+   "Governments can change their clock rules"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "origen": "America/New_York",
+     "destino": "Europe/London",
+     "fecha": "2026-01-15",
+     "hora": "09:00"
+    },
+    "esperado": 5.0,
+    "esperado_detalle": {
+     "diferencia_min": 300,
+     "desfase_origen_min": -300,
+     "desfase_destino_min": 0,
+     "hora_destino": "14:00",
+     "fecha_destino": "2026-01-15",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 09:00 en Nueva York (UTC-05:00) son las 14:00 del 2026-01-15 en Londres (UTC+00:00); diferencia +5 h. Invierno en ambos lados: -5 y 0 respecto a UTC"
+   },
+   {
+    "entrada": {
+     "origen": "America/New_York",
+     "destino": "Europe/London",
+     "fecha": "2026-03-20",
+     "hora": "09:00"
+    },
+    "esperado": 4.0,
+    "esperado_detalle": {
+     "diferencia_min": 240,
+     "desfase_origen_min": -240,
+     "desfase_destino_min": 0,
+     "hora_destino": "13:00",
+     "fecha_destino": "2026-03-20",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 09:00 en Nueva York (UTC-04:00) son las 13:00 del 2026-03-20 en Londres (UTC+00:00); diferencia +4 h. Caso límite: EE. UU. ya está en horario de verano (8 de marzo, NIST) y el Reino Unido todavía no (29 de marzo): 4 h"
+   },
+   {
+    "entrada": {
+     "origen": "America/New_York",
+     "destino": "Asia/Tokyo",
+     "fecha": "2026-07-15",
+     "hora": "12:00"
+    },
+    "esperado": 13.0,
+    "esperado_detalle": {
+     "diferencia_min": 780,
+     "desfase_origen_min": -240,
+     "desfase_destino_min": 540,
+     "hora_destino": "01:00",
+     "fecha_destino": "2026-07-16",
+     "dia_relativo": 1,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Nueva York (UTC-04:00) son las 01:00 del 2026-07-16 en Tokio (UTC+09:00); diferencia +13 h. Verano en Nueva York (-4) frente a Japón +9"
+   },
+   {
+    "entrada": {
+     "origen": "America/Phoenix",
+     "destino": "America/Denver",
+     "fecha": "2026-07-15",
+     "hora": "12:00"
+    },
+    "esperado": 1.0,
+    "esperado_detalle": {
+     "diferencia_min": 60,
+     "desfase_origen_min": -420,
+     "desfase_destino_min": -360,
+     "hora_destino": "13:00",
+     "fecha_destino": "2026-07-15",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Phoenix (UTC-07:00) son las 13:00 del 2026-07-15 en Denver (UTC-06:00); diferencia +1 h. Arizona no cambia de hora, Denver sí: 1 h en verano"
+   },
+   {
+    "entrada": {
+     "origen": "America/Phoenix",
+     "destino": "America/Denver",
+     "fecha": "2026-01-15",
+     "hora": "12:00"
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "diferencia_min": 0,
+     "desfase_origen_min": -420,
+     "desfase_destino_min": -420,
+     "hora_destino": "12:00",
+     "fecha_destino": "2026-01-15",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Phoenix (UTC-07:00) son las 12:00 del 2026-01-15 en Denver (UTC-07:00); diferencia +0 h. Caso límite: en invierno Arizona y Denver coinciden, 0 h"
+   },
+   {
+    "entrada": {
+     "origen": "Pacific/Honolulu",
+     "destino": "America/New_York",
+     "fecha": "2026-07-15",
+     "hora": "06:00"
+    },
+    "esperado": 6.0,
+    "esperado_detalle": {
+     "diferencia_min": 360,
+     "desfase_origen_min": -600,
+     "desfase_destino_min": -240,
+     "hora_destino": "12:00",
+     "fecha_destino": "2026-07-15",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 06:00 en Honolulu (UTC-10:00) son las 12:00 del 2026-07-15 en Nueva York (UTC-04:00); diferencia +6 h. Hawái no cambia de hora: -10 frente a -4"
+   },
+   {
+    "entrada": {
+     "origen": "America/New_York",
+     "destino": "Asia/Kolkata",
+     "fecha": "2026-07-15",
+     "hora": "12:00"
+    },
+    "esperado": 9.5,
+    "esperado_detalle": {
+     "diferencia_min": 570,
+     "desfase_origen_min": -240,
+     "desfase_destino_min": 330,
+     "hora_destino": "21:30",
+     "fecha_destino": "2026-07-15",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Nueva York (UTC-04:00) son las 21:30 del 2026-07-15 en Calcuta / Bombay (India) (UTC+05:30); diferencia +9.5 h. Zona con desfase de 30 minutos: +5:30"
+   },
+   {
+    "entrada": {
+     "origen": "America/New_York",
+     "destino": "Europe/London",
+     "fecha": "2026-11-01",
+     "hora": "01:30"
+    },
+    "esperado": 4.0,
+    "esperado_detalle": {
+     "diferencia_min": 240,
+     "desfase_origen_min": -240,
+     "desfase_destino_min": 0,
+     "hora_destino": "05:30",
+     "fecha_destino": "2026-11-01",
+     "dia_relativo": 0,
+     "ambigua": 1
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 01:30 en Nueva York (UTC-04:00) son las 05:30 del 2026-11-01 en Londres (UTC+00:00); diferencia +4 h. Caso límite: la hora 01:30 se repite el 1 de noviembre; se toma la primera aparición (UTC-4)"
+   }
+  ],
+  "calculadora": "diferencia_horaria",
+  "idioma": "en-us",
+  "pais": "US",
+  "referencias": [
+   "IANA, Time Zone Database («Time Zones»): «contains code and data that represent the history of local time for many representative locations worldwide» and «is updated periodically to reflect changes made by political bodies to time zone boundaries, UTC offsets, and daylight-saving rules» (https://www.iana.org/time-zones; página abierta y comprobada el 21/12/2026, versión 2026f)",
+   "NIST, «Daylight Saving Time Rules», Time and Frequency Division (https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst), página abierta y comprobada el 21/12/2026: reglas de 2026 (8 de marzo a 1 de noviembre), regulación por el Departamento de Transporte y territorios sin horario de verano"
+  ]
+ },
+ "cifras_citables": [
+  -600.0,
+  -420.0,
+  -360.0,
+  -300.0,
+  -240.0,
+  0.0,
+  1.0,
+  2.0,
+  4.0,
+  5.0,
+  6.0,
+  8.0,
+  9.5,
+  12.0,
+  13.0,
+  21.0,
+  60.0,
+  240.0,
+  300.0,
+  330.0,
+  360.0,
+  420.0,
+  540.0,
+  570.0,
+  600.0,
+  780.0,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}

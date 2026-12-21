@@ -1,0 +1,217 @@
+{
+ "calculadora": {
+  "id": "diferencia_horaria__fr",
+  "descripcion": "Heure dans une autre ville et décalage horaire entre deux villes, avec la base de données de fuseaux horaires IANA, l’heure d’été et le changement de jour.",
+  "fuente": "Observatoire de Paris, SYRTE (Références Nationales de Temps), «Heure d’été, heure d’hiver, saut de seconde dans UTC(OP)»: «L’heure d’hiver correspond en France à UTC+1 et l’heure d’été à UTC+2», avec le calendrier fixé par la Commission européenne jusqu’à 2031 (2027 : 28 mars et 31 octobre). Les décalages des autres zones viennent de la base de données IANA.",
+  "url_fuente": "https://syrte.obspm.fr/spip/fr/services/ref-temps/article/heure-d-ete-heure-d-hiver-saut-de-seconde-dans-utc-op-differences-tai-utc.html",
+  "tipo_fuente": "oficial",
+  "formula": "heure d’arrivée = heure de départ − décalage de départ + décalage d’arrivée ; décalage horaire = décalage d’arrivée − décalage de départ (décalages par rapport à UTC à cette date et cette heure, selon la base IANA)",
+  "verificado_el": "2026-12-21",
+  "modulo": "diferencia_horaria",
+  "avisos_obligatorios": [
+   "Les États peuvent modifier leurs règles horaires"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "origen": "Europe/Paris",
+     "destino": "America/Toronto",
+     "fecha": "2026-03-25",
+     "hora": "09:00"
+    },
+    "esperado": -5.0,
+    "esperado_detalle": {
+     "diferencia_min": -300,
+     "desfase_origen_min": 60,
+     "desfase_destino_min": -240,
+     "hora_destino": "04:00",
+     "fecha_destino": "2026-03-25",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 09:00 en París (UTC+01:00) son las 04:00 del 2026-03-25 en Toronto (UTC-04:00); diferencia -5 h. Caso límite: Canadá ya está en horario de verano (8 de marzo) y Francia todavía no (29 de marzo): 5 h"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/Paris",
+     "destino": "Asia/Tokyo",
+     "fecha": "2026-01-15",
+     "hora": "12:00"
+    },
+    "esperado": 8.0,
+    "esperado_detalle": {
+     "diferencia_min": 480,
+     "desfase_origen_min": 60,
+     "desfase_destino_min": 540,
+     "hora_destino": "20:00",
+     "fecha_destino": "2026-01-15",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en París (UTC+01:00) son las 20:00 del 2026-01-15 en Tokio (UTC+09:00); diferencia +8 h. Invierno en Francia (+1) frente a Japón +9"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/Paris",
+     "destino": "America/Santiago",
+     "fecha": "2026-01-15",
+     "hora": "12:00"
+    },
+    "esperado": -4.0,
+    "esperado_detalle": {
+     "diferencia_min": -240,
+     "desfase_origen_min": 60,
+     "desfase_destino_min": -180,
+     "hora_destino": "08:00",
+     "fecha_destino": "2026-01-15",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en París (UTC+01:00) son las 08:00 del 2026-01-15 en Santiago de Chile (UTC-03:00); diferencia -4 h. Hemisferio sur en verano: Chile -3"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/Paris",
+     "destino": "America/St_Johns",
+     "fecha": "2026-01-15",
+     "hora": "12:00"
+    },
+    "esperado": -4.5,
+    "esperado_detalle": {
+     "diferencia_min": -270,
+     "desfase_origen_min": 60,
+     "desfase_destino_min": -210,
+     "hora_destino": "07:30",
+     "fecha_destino": "2026-01-15",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en París (UTC+01:00) son las 07:30 del 2026-01-15 en San Juan de Terranova (UTC-03:30); diferencia -4.5 h. Zona con desfase de 30 minutos: -3:30"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/Paris",
+     "destino": "America/Sao_Paulo",
+     "fecha": "2026-07-15",
+     "hora": "12:00"
+    },
+    "esperado": -5.0,
+    "esperado_detalle": {
+     "diferencia_min": -300,
+     "desfase_origen_min": 120,
+     "desfase_destino_min": -180,
+     "hora_destino": "07:00",
+     "fecha_destino": "2026-07-15",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en París (UTC+02:00) son las 07:00 del 2026-07-15 en São Paulo (UTC-03:00); diferencia -5 h. Verano en Francia (+2) frente a Brasil -3"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/Paris",
+     "destino": "Australia/Sydney",
+     "fecha": "2026-07-15",
+     "hora": "22:00"
+    },
+    "esperado": 8.0,
+    "esperado_detalle": {
+     "diferencia_min": 480,
+     "desfase_origen_min": 120,
+     "desfase_destino_min": 600,
+     "hora_destino": "06:00",
+     "fecha_destino": "2026-07-16",
+     "dia_relativo": 1,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 22:00 en París (UTC+02:00) son las 06:00 del 2026-07-16 en Sídney (UTC+10:00); diferencia +8 h. Caso límite: cambia el día, Sídney +10 en invierno austral"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/Paris",
+     "destino": "America/Mexico_City",
+     "fecha": "2026-07-15",
+     "hora": "12:00"
+    },
+    "esperado": -8.0,
+    "esperado_detalle": {
+     "diferencia_min": -480,
+     "desfase_origen_min": 120,
+     "desfase_destino_min": -360,
+     "hora_destino": "04:00",
+     "fecha_destino": "2026-07-15",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en París (UTC+02:00) son las 04:00 del 2026-07-15 en Ciudad de México (UTC-06:00); diferencia -8 h. México no cambia de hora desde 2022: -6"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/Paris",
+     "destino": "Europe/Paris",
+     "fecha": "2026-10-25",
+     "hora": "02:30"
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "diferencia_min": 0,
+     "desfase_origen_min": 120,
+     "desfase_destino_min": 120,
+     "hora_destino": "02:30",
+     "fecha_destino": "2026-10-25",
+     "dia_relativo": 0,
+     "ambigua": 1
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 02:30 en París (UTC+02:00) son las 02:30 del 2026-10-25 en París (UTC+02:00); diferencia +0 h. Caso límite: la hora 02:30 se repite el 25 de octubre; se toma la primera aparición (UTC+2)"
+   }
+  ],
+  "calculadora": "diferencia_horaria",
+  "idioma": "fr",
+  "pais": "FR",
+  "referencias": [
+   "IANA, Time Zone Database («Time Zones»): «contains code and data that represent the history of local time for many representative locations worldwide» and «is updated periodically to reflect changes made by political bodies to time zone boundaries, UTC offsets, and daylight-saving rules» (https://www.iana.org/time-zones; página abierta y comprobada el 21/12/2026, versión 2026f)",
+   "Observatoire de Paris, SYRTE, «Heure d’été, heure d’hiver, saut de seconde dans UTC(OP), différences TAI-UTC» (https://syrte.obspm.fr/spip/fr/services/ref-temps/article/heure-d-ete-heure-d-hiver-saut-de-seconde-dans-utc-op-differences-tai-utc.html), página abierta y comprobada el 21/12/2026: UTC+1 en invierno, UTC+2 en verano y calendario 2027-2031"
+  ]
+ },
+ "cifras_citables": [
+  -480.0,
+  -360.0,
+  -300.0,
+  -270.0,
+  -240.0,
+  -210.0,
+  -180.0,
+  -8.0,
+  -5.0,
+  -4.5,
+  -4.0,
+  0.0,
+  1.0,
+  2.0,
+  4.0,
+  4.5,
+  5.0,
+  8.0,
+  12.0,
+  21.0,
+  28.0,
+  31.0,
+  60.0,
+  120.0,
+  180.0,
+  210.0,
+  240.0,
+  270.0,
+  300.0,
+  360.0,
+  480.0,
+  540.0,
+  600.0,
+  2026.0,
+  2027.0,
+  2031.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}
