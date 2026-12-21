@@ -1,0 +1,222 @@
+{
+ "calculadora": {
+  "id": "fecha_mas_meses_semanas__en-us",
+  "descripcion": "Date you get by adding or subtracting months, weeks and days to a date, with month lengths and seven-day weeks from the Gregorian calendar and a stated end-of-month convention.",
+  "fuente": "NIST, Federal Information Processing Standards Publication 4-1 (1991), reproducing ISO 8601:1988, clause 3.12 (the months of the Gregorian calendar: January 31, February 28 or 29, March 31, April 30 and so on) and clause 3.17 (a calendar week is a seven day period); the rule for a day missing from a shorter month is a stated convention, not an official rule (PDF opened on 21/12/2026)",
+  "url_fuente": "https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub4-1-1991.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "NIST FIPS PUB 4-1 (1991), clauses 3.8 and 3.12 (Gregorian calendar and the number of days of each month) and 3.17 (calendar week: a seven day period). Withdrawn publication that reproduces ISO 8601:1988; the current ISO standard is paywalled and was not consulted. FRCP Rule 6(a) was also checked: it only covers periods stated in days, hours and minutes, not months. No U.S. official source fixing end-of-month rules for months was found, so clamping to the last day of the shorter month is a convention declared in the note; applying it when subtracting and doing months before weeks and days are conventions too. Expected values come from hand arithmetic, the Justice.fr worked example and GNU date (day counts and weekdays)."
+  ],
+  "formula": "date after the months = same day of the month you land in (or the last day of that month if it does not exist); result = that date ± (weeks × 7 + days); days between = |result − start|",
+  "verificado_el": "2026-12-21",
+  "modulo": "fecha_mas_meses_semanas",
+  "avisos_obligatorios": [
+   "same day of the month"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2026-01-15",
+     "meses": 3,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 90,
+    "esperado_detalle": {
+     "fecha_fin": "2026-04-15",
+     "ajustado": 0,
+     "dia_semana_inicio": 4,
+     "dia_semana_fin": 3
+    },
+    "origen": "From 15 Jan 2026 to 15 Apr 2026: 16 + 28 + 31 + 15 = 90 days, by hand; 15 Apr 2026 is a Wednesday (GNU date)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2026-01-31",
+     "meses": 1,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 28,
+    "esperado_detalle": {
+     "fecha_fin": "2026-02-28",
+     "ajustado": 1,
+     "dia_semana_inicio": 6,
+     "dia_semana_fin": 6
+    },
+    "origen": "End-of-month edge case: February 2026 has 28 days, so 31 Jan 2026 + 1 month = 28 Feb 2026 (stated convention); 28 days by hand (GNU date: both dates are Saturdays)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2024-01-31",
+     "meses": 1,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 29,
+    "esperado_detalle": {
+     "fecha_fin": "2024-02-29",
+     "ajustado": 1,
+     "dia_semana_fin": 4
+    },
+    "origen": "Leap year: February 2024 has 29 days, so 31 Jan 2024 + 1 month = 29 Feb 2024 (stated convention); 29 days by hand; 29 Feb 2024 is a Thursday (GNU date)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2026-07-31",
+     "meses": 4,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 122,
+    "esperado_detalle": {
+     "fecha_fin": "2026-11-30",
+     "ajustado": 1,
+     "dia_semana_inicio": 5,
+     "dia_semana_fin": 1
+    },
+    "origen": "Official example on Justice.fr (4-month period from 31 Jul 2026 ends 30 Nov 2026, «dernier jour du mois»); 31 + 30 + 31 + 30 = 122 days by hand"
+   },
+   {
+    "entrada": {
+     "operacion": "restar",
+     "fecha_inicio": "2026-03-31",
+     "meses": 1,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 31,
+    "esperado_detalle": {
+     "fecha_fin": "2026-02-28",
+     "ajustado": 1,
+     "dia_semana_inicio": 2,
+     "dia_semana_fin": 6
+    },
+    "origen": "Subtracting a month at month end: 31 Mar 2026 − 1 month = 28 Feb 2026 (same end-of-month rule, a convention when subtracting); 3 + 28 = 31 days by hand"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2026-01-15",
+     "meses": 2,
+     "semanas": 3,
+     "dias": 2
+    },
+    "esperado": 82,
+    "esperado_detalle": {
+     "fecha_fin": "2026-04-07",
+     "fecha_tras_meses": "2026-03-15",
+     "ajustado": 0,
+     "dia_semana_fin": 2
+    },
+    "origen": "Months first: 15 Jan 2026 + 2 months = 15 Mar 2026; then 3 weeks and 2 days = 23 days: 15 Mar + 23 = 7 Apr 2026; 59 + 23 = 82 days by hand (GNU date: Tuesday)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2024-02-29",
+     "meses": 12,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 365,
+    "esperado_detalle": {
+     "fecha_fin": "2025-02-28",
+     "ajustado": 1,
+     "dia_semana_inicio": 4,
+     "dia_semana_fin": 5
+    },
+    "origen": "Edge case: 29 Feb 2024 + 12 months lands in a year without 29 February, so 28 Feb 2025 (stated convention); from 29 Feb 2024 to 28 Feb 2025 is 365 days (by hand: 366 − 1)"
+   },
+   {
+    "entrada": {
+     "operacion": "restar",
+     "fecha_inicio": "2026-01-01",
+     "meses": 0,
+     "semanas": 1,
+     "dias": 0
+    },
+    "esperado": 7,
+    "esperado_detalle": {
+     "fecha_fin": "2025-12-25",
+     "ajustado": 0,
+     "dia_semana_inicio": 4,
+     "dia_semana_fin": 4
+    },
+    "origen": "Subtracting a week across the new year: 1 Jan 2026 − 7 days = 25 Dec 2025, both Thursdays (GNU date)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2026-05-10",
+     "meses": 0,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "fecha_fin": "2026-05-10",
+     "ajustado": 0
+    },
+    "origen": "Edge case: adding 0 months, 0 weeks and 0 days leaves the same date (0 days)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2026-12-31",
+     "meses": 2,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 59,
+    "esperado_detalle": {
+     "fecha_fin": "2027-02-28",
+     "ajustado": 1,
+     "dia_semana_fin": 7
+    },
+    "origen": "Year change and month end: 31 Dec 2026 + 2 months = 28 Feb 2027 (stated convention); 31 + 28 = 59 days by hand; 28 Feb 2027 is a Sunday (GNU date)"
+   }
+  ],
+  "calculadora": "fecha_mas_meses_semanas",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "cifras_citables": [
+  -1.0,
+  0.0,
+  1.0,
+  2.0,
+  3.0,
+  4.0,
+  5.0,
+  6.0,
+  7.0,
+  8.0,
+  11.0,
+  12.0,
+  17.0,
+  21.0,
+  28.0,
+  29.0,
+  30.0,
+  31.0,
+  52.0,
+  59.0,
+  82.0,
+  90.0,
+  122.0,
+  365.0,
+  1988.0,
+  1991.0,
+  2026.0,
+  8601.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}

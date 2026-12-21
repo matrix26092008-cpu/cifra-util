@@ -1,0 +1,218 @@
+{
+ "calculadora": {
+  "id": "fecha_mas_meses_semanas",
+  "descripcion": "Fecha resultante de sumar o restar meses, semanas y días a una fecha, con la regla de «fecha a fecha» y de fin de mes del Código Civil.",
+  "fuente": "Código Civil, artículo 5 (BOE-A-1889-4763): «si los plazos estuviesen fijados por meses o años, se computarán de fecha a fecha. Cuando en el mes del vencimiento no hubiera día equivalente al inicial del cómputo, se entenderá que el plazo expira el último del mes» (página abierta y comprobada el 21/12/2026)",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "BOE, Código Civil (Real Decreto de 24 de julio de 1889, BOE-A-1889-4763), art. 5.1, texto consolidado abierto el 21/12/2026: «si los plazos estuviesen fijados por meses o años, se computarán de fecha a fecha. Cuando en el mes del vencimiento no hubiera día equivalente al inicial del cómputo, se entenderá que el plazo expira el último del mes». La regla está fijada hacia delante; aplicarla al restar meses, hacer primero los meses y después las semanas y los días, y contar la semana como 7 días son convenciones declaradas de la calculadora. Los esperados salen de aritmética a mano y de GNU date (días y día de la semana)."
+  ],
+  "formula": "fecha tras los meses = mismo día del mes de llegada (o el último día de ese mes si no existe); fecha resultante = esa fecha ± (semanas × 7 + días); días entre ambas fechas = |resultado − inicio|",
+  "verificado_el": "2026-12-21",
+  "modulo": "fecha_mas_meses_semanas",
+  "avisos_obligatorios": [
+   "de fecha a fecha"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2026-01-15",
+     "meses": 3,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 90,
+    "esperado_detalle": {
+     "fecha_fin": "2026-04-15",
+     "ajustado": 0,
+     "dia_semana_inicio": 4,
+     "dia_semana_fin": 3
+    },
+    "origen": "Del 15-1-2026 al 15-4-2026: 16 + 28 + 31 + 15 = 90 días, a mano; el 15-4-2026 es miércoles (GNU date)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2026-01-31",
+     "meses": 1,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 28,
+    "esperado_detalle": {
+     "fecha_fin": "2026-02-28",
+     "ajustado": 1,
+     "dia_semana_inicio": 6,
+     "dia_semana_fin": 6
+    },
+    "origen": "Caso límite de fin de mes: febrero de 2026 tiene 28 días, así que 31-1-2026 + 1 mes = 28-2-2026 (art. 5 CC); 28 días a mano (GNU date: ambas fechas son sábado)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2024-01-31",
+     "meses": 1,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 29,
+    "esperado_detalle": {
+     "fecha_fin": "2024-02-29",
+     "ajustado": 1,
+     "dia_semana_fin": 4
+    },
+    "origen": "Año bisiesto: febrero de 2024 tiene 29 días, así que 31-1-2024 + 1 mes = 29-2-2024 (art. 5 CC); 29 días a mano; el 29-2-2024 es jueves (GNU date)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2026-07-31",
+     "meses": 4,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 122,
+    "esperado_detalle": {
+     "fecha_fin": "2026-11-30",
+     "ajustado": 1,
+     "dia_semana_inicio": 5,
+     "dia_semana_fin": 1
+    },
+    "origen": "Ejemplo oficial de Justice.fr (délai de 4 mois desde el 31-7-2026: último día 30-11-2026, «dernier jour du mois»); 31 + 30 + 31 + 30 = 122 días a mano"
+   },
+   {
+    "entrada": {
+     "operacion": "restar",
+     "fecha_inicio": "2026-03-31",
+     "meses": 1,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 31,
+    "esperado_detalle": {
+     "fecha_fin": "2026-02-28",
+     "ajustado": 1,
+     "dia_semana_inicio": 2,
+     "dia_semana_fin": 6
+    },
+    "origen": "Restar un mes a fin de mes: 31-3-2026 − 1 mes = 28-2-2026 (misma regla de fin de mes, convención al restar); 3 + 28 = 31 días a mano"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2026-01-15",
+     "meses": 2,
+     "semanas": 3,
+     "dias": 2
+    },
+    "esperado": 82,
+    "esperado_detalle": {
+     "fecha_fin": "2026-04-07",
+     "fecha_tras_meses": "2026-03-15",
+     "ajustado": 0,
+     "dia_semana_fin": 2
+    },
+    "origen": "Primero los meses: 15-1-2026 + 2 meses = 15-3-2026; después 3 semanas y 2 días = 23 días: 15-3 + 23 = 7-4-2026; 59 + 23 = 82 días a mano (GNU date: martes)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2024-02-29",
+     "meses": 12,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 365,
+    "esperado_detalle": {
+     "fecha_fin": "2025-02-28",
+     "ajustado": 1,
+     "dia_semana_inicio": 4,
+     "dia_semana_fin": 5
+    },
+    "origen": "Caso límite: 29-2-2024 + 12 meses cae en un año sin 29 de febrero, así que 28-2-2025 (art. 5 CC); de 29-2-2024 a 28-2-2025 hay 365 días (a mano: 366 − 1)"
+   },
+   {
+    "entrada": {
+     "operacion": "restar",
+     "fecha_inicio": "2026-01-01",
+     "meses": 0,
+     "semanas": 1,
+     "dias": 0
+    },
+    "esperado": 7,
+    "esperado_detalle": {
+     "fecha_fin": "2025-12-25",
+     "ajustado": 0,
+     "dia_semana_inicio": 4,
+     "dia_semana_fin": 4
+    },
+    "origen": "Restar una semana cruzando el año: 1-1-2026 − 7 días = 25-12-2025, ambos jueves (GNU date)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2026-05-10",
+     "meses": 0,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "fecha_fin": "2026-05-10",
+     "ajustado": 0
+    },
+    "origen": "Caso límite: sumar 0 meses, 0 semanas y 0 días deja la misma fecha (0 días)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2026-12-31",
+     "meses": 2,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 59,
+    "esperado_detalle": {
+     "fecha_fin": "2027-02-28",
+     "ajustado": 1,
+     "dia_semana_fin": 7
+    },
+    "origen": "Cambio de año y fin de mes: 31-12-2026 + 2 meses = 28-2-2027 (art. 5 CC); 31 + 28 = 59 días a mano; el 28-2-2027 es domingo (GNU date)"
+   }
+  ]
+ },
+ "cifras_citables": [
+  -1.0,
+  0.0,
+  1.0,
+  2.0,
+  3.0,
+  4.0,
+  5.0,
+  6.0,
+  7.0,
+  8.0,
+  11.0,
+  12.0,
+  17.0,
+  21.0,
+  24.0,
+  28.0,
+  29.0,
+  31.0,
+  52.0,
+  59.0,
+  82.0,
+  90.0,
+  122.0,
+  365.0,
+  1889.0,
+  2026.0,
+  4763.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}

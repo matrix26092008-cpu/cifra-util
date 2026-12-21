@@ -1,0 +1,243 @@
+{
+ "calculadora": {
+  "id": "superficie_conversion__en-us",
+  "descripcion": "Converts an area between square meters, hectares, square kilometers, square feet, square yards, acres and square miles using exact factors.",
+  "fuente": "NIST (National Institute of Standards and Technology): Guide for the Use of the International System of Units, SP 811, appendix B.8, conversion factors (square foot = 0.09290304 m², square yard = 0.83612736 m², hectare = 10⁴ m²; international acre = 4840 square yards per the Weights and Measures Act 1985)",
+  "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "NIST SP 811, appendix B.8 (page opened and read on December 21, 2026): «square foot (ft²) → square meter (m²): 9.290 304 E-02», «square yard (yd²) → m²: 8.361 274 E-01», «square mile (mi²) → m²: 2.589 988 E+06», «hectare (ha) → m²: 1.0 E+04» and «acre (based on U.S. survey foot) → m²: 4.046 873 E+03» (the survey acre, which this tool does not use). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "legislation.gov.uk, Weights and Measures Act 1985, Schedule 1, Part VI (page opened and read on December 21, 2026): «YARD = 0.9144 metre», «Acre = 4840 square yards», «Square mile = 640 acres», «Square foot = 1/9 square yard» (the international acre used here). https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+   "BIPM, The International System of Units (SI), 9th edition, table 8 (PDF opened and read on): «hectare ha 1 ha = 1 hm² = 10⁴ m²». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+  ],
+  "formula": "Everything goes through the square meter: 1 ha = 10,000 m²; 1 ft² = 0.3048² m² = 0.09290304 m²; 1 yd² = 0.9144² m² = 0.83612736 m²; 1 ac = 4,840 yd² = 4,046.8564224 m²; 1 mi² = (1,760 · 0.9144)² m² = 2,589,988.110336 m². Result = value · (m² of the source unit) / (m² of the target unit)",
+  "verificado_el": "2026-12-21",
+  "modulo": "superficie_conversion",
+  "avisos_obligatorios": [
+   "Your own situation may differ"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "ha",
+     "a": "m2"
+    },
+    "esperado": 10000.0,
+    "esperado_detalle": {
+     "m2": 10000.0,
+     "ha": 1.0,
+     "km2": 0.01,
+     "ft2": 107639.104167,
+     "yd2": 11959.900463,
+     "ac": 2.471054,
+     "mi2": 0.003861
+    },
+    "origen": "BOE RD 2032/2009 tabla 6 y BIPM tabla 8: 1 ha = 1 hm² = 10⁴ m² = 10 000 m²; 10 000 / 0,09290304 = 107 639,104167 ft² (NIST B.8: 1 ft² = 9.290 304 E-02 m²); 10 000 / 4046,8564224 = 2,471054 ac"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "ac",
+     "a": "m2"
+    },
+    "esperado": 4046.856422,
+    "esperado_detalle": {
+     "m2": 4046.856422,
+     "ha": 0.404686,
+     "km2": 0.004047,
+     "ft2": 43560.0,
+     "yd2": 4840.0,
+     "ac": 1.0,
+     "mi2": 0.001562
+    },
+    "origen": "Weights and Measures Act 1985: 1 acre = 4840 yd² y 1 yd = 0,9144 m, luego 4840 · 0,9144² = 4840 · 0,83612736 = 4046,8564224 m²; 4840 · 9 = 43 560 ft²; 4046,8564224 / 10 000 = 0,404686 ha"
+   },
+   {
+    "entrada": {
+     "valor": 100,
+     "de": "m2",
+     "a": "ft2"
+    },
+    "esperado": 1076.391042,
+    "esperado_detalle": {
+     "m2": 100.0,
+     "ha": 0.01,
+     "km2": 0.0001,
+     "ft2": 1076.391042,
+     "yd2": 119.599005,
+     "ac": 0.024711,
+     "mi2": 3.9e-05
+    },
+    "origen": "NIST SP 811 B.8: 1 ft² = 0,09290304 m² exacto; 100 / 0,09290304 = 1076,391042 ft²; 100 / 0,83612736 = 119,599005 yd²; 100 m² = 0,01 ha"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "mi2",
+     "a": "km2"
+    },
+    "esperado": 2.589988,
+    "esperado_detalle": {
+     "m2": 2589988.110336,
+     "ha": 258.998811,
+     "km2": 2.589988,
+     "ft2": 27878400.0,
+     "yd2": 3097600.0,
+     "ac": 640.0,
+     "mi2": 1.0
+    },
+    "origen": "NIST SP 811 B.8: 1 mi² = 2.589 988 E+06 m²; exacto (1760 · 0,9144)² = 1609,344² = 2 589 988,110336 m²; WMA 1985: 1 mi² = 640 acres; 3 097 600 yd² = 640 · 4840"
+   },
+   {
+    "entrada": {
+     "valor": 0,
+     "de": "m2",
+     "a": "ha"
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "m2": 0.0,
+     "ha": 0.0,
+     "km2": 0.0,
+     "ft2": 0.0,
+     "yd2": 0.0,
+     "ac": 0.0,
+     "mi2": 0.0
+    },
+    "origen": "Límite: superficie 0; cualquier factor por 0 da 0 en todas las unidades"
+   },
+   {
+    "entrada": {
+     "valor": 250,
+     "de": "ft2",
+     "a": "m2"
+    },
+    "esperado": 23.22576,
+    "esperado_detalle": {
+     "m2": 23.22576,
+     "ha": 0.002323,
+     "km2": 2.3e-05,
+     "ft2": 250.0,
+     "yd2": 27.777778,
+     "ac": 0.005739,
+     "mi2": 9e-06
+    },
+    "origen": "NIST SP 811 B.8: 250 · 0,09290304 = 23,22576 m²; 250 / 9 = 27,777778 yd² (WMA 1985: 1 ft² = 1/9 yd²)"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "km2",
+     "a": "ha"
+    },
+    "esperado": 100.0,
+    "esperado_detalle": {
+     "m2": 1000000.0,
+     "ha": 100.0,
+     "km2": 1.0,
+     "ft2": 10763910.41671,
+     "yd2": 1195990.046301,
+     "ac": 247.105381,
+     "mi2": 0.386102
+    },
+    "origen": "1 km² = 10⁶ m² = 100 ha (1 ha = 10⁴ m²); 10⁶ / 4046,8564224 = 247,105381 ac; 10⁶ / 0,09290304 = 10 763 910,41671 ft²"
+   }
+  ],
+  "calculadora": "superficie_conversion",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "cifras_citables": [
+  0.0,
+  8.967516069788797e-06,
+  9e-06,
+  2.3e-05,
+  2.322576e-05,
+  3.8610215854244585e-05,
+  3.9e-05,
+  0.0001,
+  0.001562,
+  0.0015625,
+  0.002322576,
+  0.002323,
+  0.003861,
+  0.0038610215854244585,
+  0.0040468564224,
+  0.004047,
+  0.005739,
+  0.00573921028466483,
+  0.01,
+  0.024710538146716535,
+  0.024711,
+  0.386102,
+  0.38610215854244584,
+  0.40468564224,
+  0.404686,
+  1.0,
+  1.76,
+  2.0,
+  2.4710538146716536,
+  2.471054,
+  2.589,
+  2.589988,
+  2.589988110336,
+  3.0,
+  4.0,
+  4.046,
+  4.84,
+  6.0,
+  8.0,
+  9.0,
+  10.0,
+  21.0,
+  23.22576,
+  27.77777777777778,
+  27.777778,
+  72.0,
+  100.0,
+  119.59900463010803,
+  119.599005,
+  247.105381,
+  247.10538146716533,
+  250.0,
+  258.998811,
+  258.9988110336,
+  274.0,
+  304.0,
+  640.0,
+  811.0,
+  873.0,
+  988.0,
+  1076.3910416709723,
+  1076.391042,
+  1985.0,
+  2026.0,
+  2589.0,
+  4046.0,
+  4046.856422,
+  4046.8564224,
+  4840.0,
+  8361.0,
+  9290.0,
+  10000.0,
+  11959.900463,
+  11959.900463010803,
+  20126.0,
+  43560.0,
+  107639.104167,
+  107639.10416709722,
+  1000000.0,
+  1195990.046301,
+  1195990.0463010801,
+  2589988.110336,
+  3097600.0,
+  10763910.416709723,
+  10763910.41671,
+  27878400.0,
+  41483022.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}
