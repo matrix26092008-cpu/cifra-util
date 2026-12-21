@@ -1,0 +1,145 @@
+{
+ "calculadora": {
+  "id": "consumo_combustible_conversion_uk__en-gb",
+  "descripcion": "Converts fuel economy between litres per 100 km, kilometres per litre and miles per imperial gallon (mpg) with the exact legal definitions of the mile and the imperial gallon.",
+  "fuente": "UK Government (legislation.gov.uk), Weights and Measures Act 1985, Schedule 1: «Mile = 1760 yards», «YARD = 0.9144 metre», «GALLON = 4.54609 cubic decimetres» (Part VI, units that may be used as supplementary indications)",
+  "url_fuente": "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Weights and Measures Act 1985 (c. 72), Schedule 1, legislation.gov.uk. https://www.legislation.gov.uk/ukpga/1985/72/schedule/1 (documento abierto y comprobado el 21/12/2026): «Mile = 1760 yards», «YARD = 0.9144 metre» (por tanto 1 milla = 1,609 344 km exactos) y «GALLON = 4.54609 cubic decimetres» (1 dm³ = 1 litro). La conversión l/100 km ↔ mpg es aritmética sobre esas definiciones; la ley no la enuncia."
+  ],
+  "formula": "km/l = 100 / (l/100 km); mpg = (km/l) · 4,54609 / 1,609344 = (km/l) / 0,354006…; l/100 km = 100 / (km/l) = 282,4809363… / mpg",
+  "verificado_el": "2026-12-21",
+  "modulo": "consumo_combustible_conversion_uk",
+  "avisos_obligatorios": [
+   "imperial gallon"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "de": "mpg",
+     "valor": 30,
+     "a": "l100"
+    },
+    "esperado": 9.416031211060739,
+    "origen": "100·4,54609/(1,609344·30) = 454,609/48,28032 = 9,4160 (aritmética decimal a mano; 282,481/30 = 9,416)"
+   },
+   {
+    "entrada": {
+     "de": "l100",
+     "valor": 8,
+     "a": "mpg"
+    },
+    "esperado": 35.31011704147777,
+    "origen": "100·4,54609/(1,609344·8) = 454,609/12,874752 = 35,3101 mpg imperial",
+    "esperado_detalle": {
+     "kml": 12.5,
+     "l100": 8.0
+    }
+   },
+   {
+    "entrada": {
+     "de": "mpg",
+     "valor": 40,
+     "a": "l100"
+    },
+    "esperado": 7.062023408295554,
+    "origen": "454,609/(1,609344·40) = 7,0620 (282,481/40)"
+   },
+   {
+    "entrada": {
+     "de": "kml",
+     "valor": 12.5,
+     "a": "l100"
+    },
+    "esperado": 8.0,
+    "origen": "100/12,5 = 8 (definición de litros a los 100 km)"
+   },
+   {
+    "entrada": {
+     "de": "kml",
+     "valor": 12.5,
+     "a": "mpg"
+    },
+    "esperado": 35.31011704147777,
+    "origen": "12,5 km/l = 8 l/100 km = 35,3101 mpg imperial (misma cuenta)"
+   },
+   {
+    "entrada": {
+     "de": "mpg",
+     "valor": 1,
+     "a": "kml"
+    },
+    "esperado": 0.3540061899346471,
+    "origen": "1,609344/4,54609 = 0,354006 km/l (milla = 1760 yardas · 0,9144 m; galón = 4,54609 dm³, Weights and Measures Act 1985, anexo 1)"
+   },
+   {
+    "entrada": {
+     "de": "mpg",
+     "valor": 100,
+     "a": "l100"
+    },
+    "esperado": 2.8248093633182214,
+    "origen": "Caso límite de consumo muy bajo: 282,4809/100 = 2,8248 l/100 km"
+   },
+   {
+    "entrada": {
+     "de": "l100",
+     "valor": 8,
+     "a": "l100"
+    },
+    "esperado": 8.0,
+    "origen": "Caso límite: misma unidad de origen y destino"
+   },
+   {
+    "entrada": {
+     "de": "mpg",
+     "valor": 20,
+     "a": "l100"
+    },
+    "esperado": 14.124046816591108,
+    "origen": "Caso límite de consumo alto: 282,4809/20 = 14,1240 l/100 km"
+   }
+  ],
+  "calculadora": "consumo_combustible_conversion_uk",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "cifras_citables": [
+  0.0,
+  0.354006,
+  0.3540061899346471,
+  1.0,
+  1.609,
+  1.609344,
+  2.8248093633182214,
+  4.0,
+  4.54609,
+  7.062023408295554,
+  7.080123798692942,
+  8.0,
+  9.416031211060739,
+  10.620185698039414,
+  12.0,
+  12.5,
+  14.124046816591108,
+  14.160247597385885,
+  20.0,
+  21.0,
+  30.0,
+  35.31011704147777,
+  35.40061899346471,
+  40.0,
+  72.0,
+  100.0,
+  282.4809363,
+  282.48093633182214,
+  344.0,
+  1760.0,
+  1985.0,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}

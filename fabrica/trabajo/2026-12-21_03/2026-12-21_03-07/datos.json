@@ -1,0 +1,257 @@
+{
+ "calculadora": {
+  "id": "tae_desde_tin__it",
+  "descripcion": "TAEG di un prestito a partire dal TAN, dalla frequenza di pagamento e dalle spese iniziali (rate di uguale importo).",
+  "fuente": "Banca d'Italia, Disposizioni sulla trasparenza delle operazioni e dei servizi bancari e finanziari, Allegato 5B «TAEG per i contratti di credito ai consumatori», parti I e II lett. g): «L'equazione di base, da cui risulta il TAEG, esprime su base annua l'eguaglianza fra la somma dei valori attualizzati di tutti i prelievi e la somma dei valori attualizzati dei rimborsi e dei pagamenti delle spese»",
+  "url_fuente": "https://www.bancaditalia.it/compiti/vigilanza/normativa/archivio-norme/disposizioni/trasparenza_operazioni/Allegato_5B.pdf",
+  "tipo_fuente": "oficial",
+  "formula": "cuota = C·i/(1 − (1+i)^−n), con i = TIN/p y n = años·p; la TAE X cumple C = comisiones + Σ_{k=1..n} cuota·(1+X)^(−k/p). Sin comisiones X = (1+i)^p − 1; con comisiones se resuelve por bisección numérica (200 pasos)",
+  "verificado_el": "2026-12-21",
+  "modulo": "tae_desde_tin",
+  "avisos_obligatorios": [
+   "Valore indicativo"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "importe": 1000,
+     "anios": 1,
+     "tin": 12,
+     "comisiones": 0,
+     "pagos_anio": 12
+    },
+    "esperado": 12.68,
+    "esperado_detalle": {
+     "cuota": 88.85,
+     "tae": 12.68
+    },
+    "origen": "Senza spese il TAEG ha una soluzione chiusa (1 + TAN/12)^12 − 1: 1,01^12 − 1 = 12,6825 % (a mano). Verificato anche con il metodo di Newton a 50 cifre"
+   },
+   {
+    "entrada": {
+     "importe": 1000,
+     "anios": 1,
+     "tin": 0,
+     "comisiones": 50,
+     "pagos_anio": 12
+    },
+    "esperado": 10.01,
+    "esperado_detalle": {
+     "cuota": 83.33,
+     "tae": 10.01
+    },
+    "origen": "Caso limite TAN 0 % con 50 € di spese: 12 rate da 83,33 €; il TAEG (10,0088 %) si ottiene con il metodo di Newton in aritmetica Decimal a 50 cifre e il valore attuale delle rate a quel TAEG è pari a 950 € (residuo < 1e-40)"
+   },
+   {
+    "entrada": {
+     "importe": 5000,
+     "anios": 10,
+     "tin": 5,
+     "comisiones": 0,
+     "pagos_anio": 1
+    },
+    "esperado": 5.0,
+    "esperado_detalle": {
+     "cuota": 647.52,
+     "tae": 5.0
+    },
+    "origen": "Pagamenti annuali senza spese: TAEG = TAN = 5 % (a mano: (1 + 0,05/1)^1 − 1)"
+   },
+   {
+    "entrada": {
+     "importe": 3000,
+     "anios": 3,
+     "tin": 8,
+     "comisiones": 0,
+     "pagos_anio": 4
+    },
+    "esperado": 8.24,
+    "esperado_detalle": {
+     "cuota": 283.68,
+     "tae": 8.24
+    },
+    "origen": "Pagamenti trimestrali senza spese: (1 + 0,08/4)^4 − 1 = 1,02^4 − 1 = 8,2432 % (a mano)"
+   },
+   {
+    "entrada": {
+     "importe": 10000,
+     "anios": 5,
+     "tin": 6,
+     "comisiones": 300,
+     "pagos_anio": 12
+    },
+    "esperado": 7.52,
+    "esperado_detalle": {
+     "cuota": 193.33,
+     "tae": 7.52
+    },
+    "origen": "Con 300 € di spese iniziali: TAEG con il metodo di Newton in aritmetica Decimal a 50 cifre; il valore attuale delle rate a quel TAEG è pari a 9.700 € (residuo < 1e-40)"
+   },
+   {
+    "entrada": {
+     "importe": 20000,
+     "anios": 8,
+     "tin": 4,
+     "comisiones": 200,
+     "pagos_anio": 12
+    },
+    "esperado": 4.35,
+    "esperado_detalle": {
+     "cuota": 243.79,
+     "tae": 4.35
+    },
+    "origen": "Con 200 € di spese iniziali: TAEG con il metodo di Newton in aritmetica Decimal a 50 cifre; il valore attuale delle rate a quel TAEG è pari a 19.800 € (residuo < 1e-40)"
+   },
+   {
+    "entrada": {
+     "importe": 15000,
+     "anios": 4,
+     "tin": 9.5,
+     "comisiones": 450,
+     "pagos_anio": 12
+    },
+    "esperado": 11.7,
+    "esperado_detalle": {
+     "cuota": 376.85,
+     "tae": 11.7
+    },
+    "origen": "Con 450 € di spese iniziali: TAEG con il metodo di Newton in aritmetica Decimal a 50 cifre; il valore attuale delle rate a quel TAEG è pari a 14.550 € (residuo < 1e-40)"
+   },
+   {
+    "entrada": {
+     "importe": 2000,
+     "anios": 2,
+     "tin": 0,
+     "comisiones": 0,
+     "pagos_anio": 2
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "cuota": 500.0,
+     "tae": 0.0
+    },
+    "origen": "Caso limite TAN 0 % senza spese: TAEG 0 % (si restituisce esattamente quanto ricevuto)"
+   },
+   {
+    "entrada": {
+     "importe": 8000,
+     "anios": 6,
+     "tin": 7,
+     "comisiones": 160,
+     "pagos_anio": 4
+    },
+    "esperado": 7.93,
+    "esperado_detalle": {
+     "cuota": 411.09,
+     "tae": 7.93
+    },
+    "origen": "Con 160 € di spese iniziali: TAEG con il metodo di Newton in aritmetica Decimal a 50 cifre; il valore attuale delle rate a quel TAEG è pari a 7.840 € (residuo < 1e-40)"
+   }
+  ],
+  "calculadora": "tae_desde_tin",
+  "idioma": "it",
+  "pais": "IT",
+  "referencias": [
+   "Banca d'Italia, Allegato 5B «TAEG per i contratti di credito ai consumatori» (PDF aperto il 21/12/2026): equazione di base (eguaglianza dei valori attualizzati di prelievi e di rimborsi e pagamenti delle spese), osservazione c) «un anno [è] composto da 365 giorni [...], 52 settimane o 12 mesi di uguale durata, ciascuno dei quali costituito da 30,41666 giorni (vale a dire 365/12)» e ipotesi II g) ii) «una spesa diversa dagli interessi espressa come somma unica è pagata alla data di conclusione dell'accordo di credito». Rate di uguale importo con la prima dopo un periodo dall'erogazione sono un'ipotesi di questo calcolatore (come nel simulatore della Banca di Spagna della versione spagnola). I casi di prova provengono da calcolo a mano o dal metodo di Newton in aritmetica Decimal a 50 cifre, indipendenti dal modulo."
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  1.0,
+  2.0,
+  3.0,
+  4.0,
+  4.07415429197906,
+  4.348180885008823,
+  4.35,
+  5.0,
+  5.000000000000004,
+  6.0,
+  6.167781186449828,
+  7.0,
+  7.185903128906279,
+  7.52,
+  7.5214673773004055,
+  7.93,
+  7.933284123274687,
+  8.0,
+  8.24,
+  8.243215999999997,
+  9.5,
+  9.924758408100764,
+  10.0,
+  10.008818685277598,
+  10.01,
+  11.69621364184742,
+  11.7,
+  12.0,
+  12.68,
+  12.682503013196978,
+  21.0,
+  24.0,
+  30.41666,
+  48.0,
+  50.0,
+  52.0,
+  60.0,
+  66.18546414009916,
+  83.33,
+  83.33333333333333,
+  88.8487886783416,
+  88.85,
+  96.0,
+  160.0,
+  193.32801529428275,
+  193.33,
+  200.0,
+  243.7855060461327,
+  243.79,
+  283.67878986885427,
+  283.68,
+  300.0,
+  365.0,
+  376.84705006403937,
+  376.85,
+  404.14547842625143,
+  411.0852076725804,
+  411.09,
+  450.0,
+  500.0,
+  647.52,
+  647.522874827283,
+  950.0,
+  1000.0,
+  1050.0,
+  1066.1854641400992,
+  1475.2287482728298,
+  1599.680917656966,
+  1866.0449841419286,
+  1899.680917656966,
+  2000.0,
+  2026.0,
+  2026.0449841419286,
+  3000.0,
+  3088.6584030738886,
+  3403.408580428739,
+  3404.1454784262514,
+  3538.6584030738886,
+  3603.408580428739,
+  5000.0,
+  6475.22874827283,
+  7840.0,
+  8000.0,
+  9700.0,
+  10000.0,
+  10026.044984141929,
+  11899.680917656966,
+  14550.0,
+  15000.0,
+  18538.65840307389,
+  19800.0,
+  20000.0,
+  23603.40858042874
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}
