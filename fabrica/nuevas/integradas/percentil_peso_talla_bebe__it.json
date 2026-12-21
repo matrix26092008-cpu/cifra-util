@@ -1,0 +1,182 @@
+{
+ "formula": {
+  "id": "percentil_peso_talla_bebe__it",
+  "descripcion": "Percentile e punteggio z di peso e altezza di un bambino o una bambina da 0 a 5 anni con gli standard di crescita dell'OMS (metodo LMS, tabelle ufficiali per sesso e mese di età).",
+  "fuente": "Organización Mundial de la Salud (OMS), «WHO Child Growth Standards: Methods and development» (2006), capítulo «Computation of centiles and z-scores» (pp. 301-303), y tablas oficiales L, M, S por sexo y mes de edad (weight-for-age y length/height-for-age)",
+  "url_fuente": "https://www.who.int/publications/i/item/924154693X",
+  "tipo_fuente": "oficial",
+  "formula": "z = ((y/M)^L − 1) / (L·S) si L ≠ 0 (talla: L = 1, z = (y − M)/(M·S)); peso: si z > 3, z* = 3 + (y − SD3)/(SD3 − SD2); si z < −3, z* = −3 + (y − SD−3)/(SD−2 − SD−3), con SDk = M·(1 + L·S·k)^(1/L); percentil = 100·Φ(z); L, M, S de las tablas de la OMS por sexo y mes de edad (0 a 60 meses)",
+  "verificado_el": "2026-12-21",
+  "modulo": "percentil_peso_talla_bebe",
+  "usa_datos": "who_crecimiento",
+  "avisos_obligatorios": [
+   "Non è una diagnosi"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "sexo": "nino",
+     "meses": 0,
+     "peso": 3.3464,
+     "talla": 49.8842
+    },
+    "esperado": 50.0,
+    "esperado_detalle": {
+     "z_peso": 0.0,
+     "percentil_talla": 50.0,
+     "z_talla": 0.0
+    },
+    "origen": "Cálculo independiente con aritmética decimal de 50 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS del informe técnico de la OMS (2006, pp. 301-303) y de L, M, S leídos directamente del xlsx oficial: peso wfa_boys_0-to-5-years_zscores.xlsx mes 0: L=0.3487, M=3.3464, S=0.14602; talla lhfa_boys_0-to-2-years_zscores.xlsx mes 0: L=1, M=49.8842, S=0.03795. Percentil = 100·Φ(z) con Φ por serie de Taylor. Caso base: peso y talla iguales a la mediana M de la OMS al nacer."
+   },
+   {
+    "entrada": {
+     "sexo": "nina",
+     "meses": 12,
+     "peso": 8.9,
+     "talla": 74
+    },
+    "esperado": 48.2469,
+    "esperado_detalle": {
+     "z_peso": -0.044,
+     "percentil_talla": 49.7676,
+     "z_talla": -0.0058
+    },
+    "origen": "Cálculo independiente con aritmética decimal de 50 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS del informe técnico de la OMS (2006, pp. 301-303) y de L, M, S leídos directamente del xlsx oficial: peso wfa_girls_0-to-5-years_zscores.xlsx mes 12: L=-0.2024, M=8.9481, S=0.12268; talla lhfa_girls_0-to-2-years_zscores.xlsx mes 12: L=1, M=74.015, S=0.03479. Percentil = 100·Φ(z) con Φ por serie de Taylor. "
+   },
+   {
+    "entrada": {
+     "sexo": "nino",
+     "meses": 6,
+     "peso": 6.5,
+     "talla": 66
+    },
+    "esperado": 3.6195,
+    "esperado_detalle": {
+     "z_peso": -1.7967,
+     "percentil_talla": 22.4049,
+     "z_talla": -0.7586
+    },
+    "origen": "Cálculo independiente con aritmética decimal de 50 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS del informe técnico de la OMS (2006, pp. 301-303) y de L, M, S leídos directamente del xlsx oficial: peso wfa_boys_0-to-5-years_zscores.xlsx mes 6: L=0.1257, M=7.934, S=0.10958; talla lhfa_boys_0-to-2-years_zscores.xlsx mes 6: L=1, M=67.6236, S=0.03165. Percentil = 100·Φ(z) con Φ por serie de Taylor. "
+   },
+   {
+    "entrada": {
+     "sexo": "nina",
+     "meses": 23,
+     "peso": 11.0,
+     "talla": 85
+    },
+    "esperado": 42.2355,
+    "esperado_detalle": {
+     "z_peso": -0.1959,
+     "percentil_talla": 43.49,
+     "z_talla": -0.1639
+    },
+    "origen": "Cálculo independiente con aritmética decimal de 50 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS del informe técnico de la OMS (2006, pp. 301-303) y de L, M, S leídos directamente del xlsx oficial: peso wfa_girls_0-to-5-years_zscores.xlsx mes 23: L=-0.2903, M=11.2688, S=0.12369; talla lhfa_girls_0-to-2-years_zscores.xlsx mes 23: L=1, M=85.5202, S=0.03711. Percentil = 100·Φ(z) con Φ por serie de Taylor. Último mes con tabla de longitud (tumbado)."
+   },
+   {
+    "entrada": {
+     "sexo": "nina",
+     "meses": 24,
+     "peso": 12.0,
+     "talla": 85.7153
+    },
+    "esperado": 63.9441,
+    "esperado_detalle": {
+     "z_peso": 0.357,
+     "percentil_talla": 50.0,
+     "z_talla": 0.0
+    },
+    "origen": "Cálculo independiente con aritmética decimal de 50 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS del informe técnico de la OMS (2006, pp. 301-303) y de L, M, S leídos directamente del xlsx oficial: peso wfa_girls_0-to-5-years_zscores.xlsx mes 24: L=-0.2941, M=11.4775, S=0.1239; talla lhfa_girls_2-to-5-years_zscores.xlsx mes 24: L=1, M=85.7153, S=0.03764. Percentil = 100·Φ(z) con Φ por serie de Taylor. Límite: desde los 24 meses la talla usa la tabla de estatura de pie; talla igual a su mediana."
+   },
+   {
+    "entrada": {
+     "sexo": "nino",
+     "meses": 60,
+     "peso": 18.3366,
+     "talla": 109.9638
+    },
+    "esperado": 50.0,
+    "esperado_detalle": {
+     "z_peso": 0.0,
+     "percentil_talla": 50.0,
+     "z_talla": 0.0
+    },
+    "origen": "Cálculo independiente con aritmética decimal de 50 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS del informe técnico de la OMS (2006, pp. 301-303) y de L, M, S leídos directamente del xlsx oficial: peso wfa_boys_0-to-5-years_zscores.xlsx mes 60: L=-0.1506, M=18.3366, S=0.13517; talla lhfa_boys_2-to-5-years_zscores.xlsx mes 60: L=1, M=109.9638, S=0.04214. Percentil = 100·Φ(z) con Φ por serie de Taylor. Límite superior de edad (60 meses): peso y talla iguales a la mediana."
+   },
+   {
+    "entrada": {
+     "sexo": "nino",
+     "meses": 3,
+     "peso": 4.0,
+     "talla": 55
+    },
+    "esperado": 0.009,
+    "esperado_detalle": {
+     "z_peso": -3.7458,
+     "percentil_talla": 0.0831,
+     "z_talla": -3.1448
+    },
+    "origen": "Cálculo independiente con aritmética decimal de 50 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS del informe técnico de la OMS (2006, pp. 301-303) y de L, M, S leídos directamente del xlsx oficial: peso wfa_boys_0-to-5-years_zscores.xlsx mes 3: L=0.1738, M=6.3762, S=0.11727; talla lhfa_boys_0-to-2-years_zscores.xlsx mes 3: L=1, M=61.4292, S=0.03328. Percentil = 100·Φ(z) con Φ por serie de Taylor. Caso límite: peso por debajo de −3 DE (z restringido del informe técnico)."
+   },
+   {
+    "entrada": {
+     "sexo": "nina",
+     "meses": 36,
+     "peso": 23,
+     "talla": 90
+    },
+    "esperado": 99.9904,
+    "esperado_detalle": {
+     "z_peso": 3.7293,
+     "percentil_talla": 9.2315,
+     "z_talla": -1.3266
+    },
+    "origen": "Cálculo independiente con aritmética decimal de 50 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS del informe técnico de la OMS (2006, pp. 301-303) y de L, M, S leídos directamente del xlsx oficial: peso wfa_girls_0-to-5-years_zscores.xlsx mes 36: L=-0.3201, M=13.8503, S=0.12919; talla lhfa_girls_2-to-5-years_zscores.xlsx mes 36: L=1, M=95.0515, S=0.04006. Percentil = 100·Φ(z) con Φ por serie de Taylor. Caso límite: peso por encima de +3 DE (z restringido del informe técnico)."
+   },
+   {
+    "entrada": {
+     "sexo": "nino",
+     "meses": 1,
+     "peso": 3.3,
+     "talla": 50
+    },
+    "esperado": 1.4271,
+    "esperado_detalle": {
+     "z_peso": -2.1898,
+     "percentil_talla": 0.7611,
+     "z_talla": -2.4271
+    },
+    "origen": "Cálculo independiente con aritmética decimal de 50 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS del informe técnico de la OMS (2006, pp. 301-303) y de L, M, S leídos directamente del xlsx oficial: peso wfa_boys_0-to-5-years_zscores.xlsx mes 1: L=0.2297, M=4.4709, S=0.13395; talla lhfa_boys_0-to-2-years_zscores.xlsx mes 1: L=1, M=54.7244, S=0.03557. Percentil = 100·Φ(z) con Φ por serie de Taylor. "
+   }
+  ],
+  "calculadora": "percentil_peso_talla_bebe",
+  "idioma": "it",
+  "pais": "IT",
+  "referencias": [
+   "OMS (2006). WHO Child Growth Standards: Length/height-for-age, weight-for-age, weight-for-length, weight-for-height and body mass index-for-age. Methods and development, capítulo «Computation of centiles and z-scores», pp. 301-303 (centiles C = M·[1 + L·S·Zα]^(1/L); z = [(y/M)^L − 1]/(S·L); z restringido fuera de ±3 DE en los indicadores de peso). https://www.who.int/publications/i/item/924154693X (informe abierto y comprobado el 21/12/2026).",
+   "OMS, tablas oficiales L, M, S mensuales de peso para la edad (0 a 5 años) y de longitud/estatura para la edad (0 a 2 años y 2 a 5 años), niños y niñas: https://www.who.int/tools/child-growth-standards/standards/weight-for-age y https://www.who.int/tools/child-growth-standards/standards/length-height-for-age (ficheros xlsx descargados y comprobados el 21/12/2026; copia en data/who_crecimiento_lms.json)."
+  ]
+ },
+ "tema": {
+  "id": "calc-percentil-bebe-it",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "percentil_peso_talla_bebe__it",
+  "slug": "calcolatore-percentili-peso-altezza-neonato",
+  "titulo_provisional": "Calcolatore dei percentili di peso e altezza del neonato (0-5 anni)",
+  "palabras_clave": [
+   "calcolo percentili neonato",
+   "percentili peso neonato",
+   "calcolatore percentili bambino",
+   "curve di crescita oms calcolatore",
+   "percentile altezza bambino",
+   "percentili crescita neonati",
+   "calcolo percentile peso e altezza",
+   "tabelle di crescita oms"
+  ],
+  "grupo": "percentil_peso_talla_bebe",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "dominios_nuevos": []
+}

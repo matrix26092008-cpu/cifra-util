@@ -12,13 +12,13 @@ function zLms(y,L,M,S,restringido){
   return z;
 }
 function erf(x){
-  /* Función de error: serie de Maclaurin si |x|<3, fracción de erfc (Numerical Recipes, erfccheb) si no */
+  /* Función de error: serie de Maclaurin si |x|<3, fracción de erfc (aproximación de Numerical Recipes, error relativo menor de 1,2e-7) si no */
   var ax=Math.abs(x),r;
   if(ax<3){var t=ax,s=ax,n=0;while(Math.abs(t)>1e-17*Math.abs(s)){n++;t*=-ax*ax/n;s+=t/(2*n+1);if(n>200)break;}r=2/Math.sqrt(Math.PI)*s;}
   else{var tt=1/(1+0.5*ax),p=tt*Math.exp(-ax*ax-1.26551223+tt*(1.00002368+tt*(0.37409196+tt*(0.09678418+tt*(-0.18628806+tt*(0.27886807+tt*(-1.13520398+tt*(1.48851587+tt*(-0.82215223+tt*0.17087277)))))))));r=1-p;}
   return x<0?-r:r;
 }
-function pct(z){return 100*0.5*(1+erf(z/Math.SQRT2));}
+function percentilDe(z){return 100*0.5*(1+erf(z/Math.SQRT2));}
 function detalle(e){
   if(!(e.sexo==='nino'||e.sexo==='nina'))return {error:'sexo'};
   var m=num(e.meses),p=num(e.peso),t=num(e.talla);
@@ -28,6 +28,6 @@ function detalle(e){
   if(!(t>=35&&t<=125))return {error:'talla'};
   var P=DATOS.peso[e.sexo][m],T=DATOS.talla[e.sexo][m];
   var zp=zLms(p,P[0],P[1],P[2],true),zt=zLms(t,T[0],T[1],T[2],false);
-  return {percentil_peso:pct(zp),z_peso:zp,mediana_peso:P[1],percentil_talla:pct(zt),z_talla:zt,mediana_talla:T[1],peso_kg:p,talla_cm:t};
+  return {percentil_peso:percentilDe(zp),z_peso:zp,mediana_peso:P[1],percentil_talla:percentilDe(zt),z_talla:zt,mediana_talla:T[1],peso_kg:p,talla_cm:t};
 }
 function calcular(e){var d=detalle(e);return d.error?null:d.percentil_peso;}

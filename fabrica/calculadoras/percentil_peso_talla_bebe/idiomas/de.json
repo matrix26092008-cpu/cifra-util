@@ -1,0 +1,70 @@
+{
+ "meta": {
+  "nombre_corto": "Perzentilrechner für Gewicht und Größe",
+  "app_categoria": "HealthApplication",
+  "aviso_titulo": "Allgemeine Orientierung. Sie ersetzt keine medizinische Fachperson.",
+  "aviso_texto": "Das Perzentil vergleicht Gewicht und Größe eines Kindes mit den WHO-Wachstumsstandards. Das ist keine Diagnose und keine Beurteilung der Gesundheit oder der Ernährung des Kindes: Ein hohes oder niedriges Perzentil bedeutet für sich allein nicht, dass etwas nicht stimmt, und jedes Kind wächst in seinem eigenen Tempo. Bei Fragen zum Wachstum Ihres Kindes wenden Sie sich an die Kinderärztin oder den Kinderarzt.",
+  "nota_metodo": "LMS-Methode der WHO mit den offiziellen Tabellen für L, M und S nach Geschlecht und Alter in Monaten (WHO-Wachstumsstandards für Kinder, 2006): z = ((Messwert / M)^L − 1) / (L · S); das Perzentil ist die Fläche unter der Standardnormalverteilung bis zu diesem z. Beim Gewicht korrigiert die WHO den z-Wert oberhalb von +3 und unterhalb von −3 Standardabweichungen; außerhalb dieses Bereichs ist das Perzentil nur ein Anhaltspunkt. Bis zum 23. Monat wird die Größe mit der Körperlänge (im Liegen gemessen) verglichen, ab dem 24. Monat mit der Körperhöhe (im Stehen). Das Alter zählt in vollendeten Monaten. Ihr konkreter Fall kann abweichen.",
+  "formula_html": "z = ((y / M)<sup>L</sup> − 1) / (L · S) für L ≠ 0 (bei Länge und Höhe ist L = 1 und z = (y − M) / (M · S)); Perzentil = 100 · Φ(z), mit Φ als Standardnormalverteilung. y ist das Gewicht (kg) oder die Größe (cm); L, M und S stammen aus den WHO-Tabellen für Geschlecht und Alter in Monaten. Beim Gewicht gilt für z &gt; 3: z* = 3 + (y − SD<sub>3</sub>) / (SD<sub>3</sub> − SD<sub>2</sub>); für z &lt; −3: z* = −3 + (y − SD<sub>−3</sub>) / (SD<sub>−2</sub> − SD<sub>−3</sub>), mit SD<sub>k</sub> = M · (1 + L · S · k)<sup>1/L</sup>."
+ },
+ "t": {
+  "titulo": "Auf welchem Perzentil liegt Ihr Kind?",
+  "ejemplo": "Beispielwerte: ersetzen Sie sie durch die Ihres Kindes.",
+  "sexo": "Geschlecht",
+  "nino": "Junge",
+  "nina": "Mädchen",
+  "meses": "Alter in vollendeten Monaten",
+  "uni_meses": "Monate",
+  "ayuda_meses": "Von 0 bis 60 Monaten (bis 5 Jahre).",
+  "peso": "Gewicht",
+  "talla": "Größe (bis zum 23. Monat Länge im Liegen; ab dem 24. Monat Körperhöhe im Stehen)",
+  "ayuda_talla": "Bis zum 23. Monat im Liegen gemessen, ab dem 24. Monat im Stehen.",
+  "res_peso": "Gewichts-Perzentil für das Alter",
+  "res_zpeso": "z-Wert des Gewichts",
+  "res_talla": "Größen-Perzentil für das Alter",
+  "res_ztalla": "z-Wert der Größe",
+  "res_mediana": "WHO-Median in diesem Alter (Gewicht · Größe)",
+  "graf_titulo": "Wo jeder Messwert zwischen dem 3. und dem 97. Perzentil liegt",
+  "g_peso": "Gewicht",
+  "g_talla": "Größe",
+  "nota_cifra": "Von 100 Kindern gleichen Geschlechts mit {m} Monaten in den WHO-Standards zeigt dieses Perzentil, wie viele gleich viel oder weniger wiegen.",
+  "nota_fuera": "Außerhalb von ±3 Standardabweichungen definiert die WHO Perzentile nicht genau: Das ist nur ein Anhaltspunkt.",
+  "edad_txt": "{a} Jahre und {m} Monate",
+  "aria_graf": "Lage von Gewicht und Größe zwischen dem 3., 15., 50., 85. und 97. WHO-Perzentil",
+  "voz": "Gewichts-Perzentil {p}; Größen-Perzentil {t}."
+ },
+ "err": {
+  "sexo": "Wählen Sie Junge oder Mädchen.",
+  "meses": "Das Alter muss eine ganze Zahl von Monaten zwischen 0 und 60 sein.",
+  "peso": "Geben Sie ein Gewicht zwischen 1 und 30 kg ein.",
+  "talla": "Geben Sie eine Größe zwischen 35 und 125 cm ein."
+ },
+ "cfg": {
+  "campos": {
+   "meses": {
+    "min": 0,
+    "max": 60,
+    "rmin": 0,
+    "rmax": 60,
+    "paso_rango": 1,
+    "valor": 6
+   },
+   "peso": {
+    "min": 1,
+    "max": 30,
+    "rmin": 2,
+    "rmax": 22,
+    "paso_rango": 0.1,
+    "valor": 7.5
+   },
+   "talla": {
+    "min": 35,
+    "max": 125,
+    "rmin": 45,
+    "rmax": 115,
+    "paso_rango": 0.5,
+    "valor": 67
+   }
+  }
+ }
+}

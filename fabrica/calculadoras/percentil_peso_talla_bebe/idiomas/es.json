@@ -1,0 +1,70 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora de percentil de peso y talla del bebé",
+  "app_categoria": "HealthApplication",
+  "aviso_titulo": "Orientación general. No sustituye a un profesional sanitario.",
+  "aviso_texto": "El percentil compara el peso y la talla de un niño con los Patrones de Crecimiento Infantil de la OMS. No es un diagnóstico ni una valoración de su salud o de su alimentación: un percentil alto o bajo no indica por sí solo que algo vaya mal, y cada niño tiene su propio ritmo. Para cualquier duda sobre su crecimiento, consulta con su pediatra.",
+  "nota_metodo": "Método LMS de la OMS con las tablas oficiales L, M y S por sexo y mes de edad (Patrones de Crecimiento Infantil de la OMS, 2006): z = ((medida / M)^L − 1) / (L · S), y el percentil es el área de la normal estándar hasta ese z. En el peso, por encima de +3 y por debajo de −3 desviaciones la OMS corrige el z, y fuera de ese tramo el percentil es solo una referencia. Hasta los 23 meses la talla se compara con la longitud (medida tumbado) y desde los 24 con la estatura (de pie). La edad son meses cumplidos. Tu caso concreto puede variar.",
+  "formula_html": "z = ((y / M)<sup>L</sup> − 1) / (L · S) si L ≠ 0 (en la talla L = 1 y z = (y − M) / (M · S)); percentil = 100 · Φ(z), con Φ la distribución normal estándar. y es el peso (kg) o la talla (cm); L, M y S salen de las tablas de la OMS para su sexo y su edad en meses. En el peso, si z &gt; 3: z* = 3 + (y − SD<sub>3</sub>) / (SD<sub>3</sub> − SD<sub>2</sub>); si z &lt; −3: z* = −3 + (y − SD<sub>−3</sub>) / (SD<sub>−2</sub> − SD<sub>−3</sub>), con SD<sub>k</sub> = M · (1 + L · S · k)<sup>1/L</sup>."
+ },
+ "t": {
+  "titulo": "¿En qué percentil está tu bebé?",
+  "ejemplo": "Valores de ejemplo: cámbialos por los de tu hijo o hija.",
+  "sexo": "Sexo",
+  "nino": "Niño",
+  "nina": "Niña",
+  "meses": "Edad en meses cumplidos",
+  "uni_meses": "meses",
+  "ayuda_meses": "De 0 a 60 meses (hasta 5 años).",
+  "peso": "Peso",
+  "talla": "Talla (longitud tumbado hasta los 23 meses; estatura de pie desde los 24)",
+  "ayuda_talla": "Hasta los 23 meses se mide tumbado; desde los 24 meses, de pie.",
+  "res_peso": "Percentil de peso para su edad",
+  "res_zpeso": "Puntuación z del peso",
+  "res_talla": "Percentil de talla para su edad",
+  "res_ztalla": "Puntuación z de la talla",
+  "res_mediana": "Mediana de la OMS a su edad (peso · talla)",
+  "graf_titulo": "Dónde cae cada medida entre los percentiles 3 y 97",
+  "g_peso": "Peso",
+  "g_talla": "Talla",
+  "nota_cifra": "De cada 100 niños de su sexo y de {m} meses en los patrones de la OMS, este percentil indica cuántos pesan igual o menos.",
+  "nota_fuera": "Fuera de ±3 desviaciones la OMS no define percentiles con precisión: es solo una referencia.",
+  "edad_txt": "{a} años y {m} meses",
+  "aria_graf": "Posición del peso y de la talla entre los percentiles 3, 15, 50, 85 y 97 de la OMS",
+  "voz": "Percentil de peso {p}; percentil de talla {t}."
+ },
+ "err": {
+  "sexo": "Elige niño o niña.",
+  "meses": "La edad debe ser un número entero de meses entre 0 y 60.",
+  "peso": "Escribe un peso entre 1 y 30 kg.",
+  "talla": "Escribe una talla entre 35 y 125 cm."
+ },
+ "cfg": {
+  "campos": {
+   "meses": {
+    "min": 0,
+    "max": 60,
+    "rmin": 0,
+    "rmax": 60,
+    "paso_rango": 1,
+    "valor": 6
+   },
+   "peso": {
+    "min": 1,
+    "max": 30,
+    "rmin": 2,
+    "rmax": 22,
+    "paso_rango": 0.1,
+    "valor": 7.5
+   },
+   "talla": {
+    "min": 35,
+    "max": 125,
+    "rmin": 45,
+    "rmax": 115,
+    "paso_rango": 0.5,
+    "valor": 67
+   }
+  }
+ }
+}

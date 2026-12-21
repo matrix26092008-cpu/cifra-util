@@ -1,0 +1,70 @@
+{
+ "meta": {
+  "nombre_corto": "Baby weight and length percentile calculator",
+  "app_categoria": "HealthApplication",
+  "aviso_titulo": "General guidance. It does not replace a health professional.",
+  "aviso_texto": "The percentile compares a child's weight and length or height with the WHO Child Growth Standards. This is not a diagnosis and not an assessment of the child's health or feeding: a high or low percentile does not by itself mean something is wrong, and every child grows at their own pace. If you have questions about your child's growth, speak to your health visitor or GP.",
+  "nota_metodo": "WHO LMS method with the official L, M and S tables by sex and age in months (WHO Child Growth Standards, 2006): z = ((measurement / M)^L − 1) / (L · S), and the percentile is the area under the standard normal curve up to that z. For weight, beyond +3 and −3 standard deviations the WHO adjusts the z-score, and outside that range the percentile is only a rough reference. Up to 23 months length is compared with lying length and from 24 months with standing height. Age is in completed months. Your own circumstances may differ.",
+  "formula_html": "z = ((y / M)<sup>L</sup> − 1) / (L · S) if L ≠ 0 (for length and height L = 1 and z = (y − M) / (M · S)); percentile = 100 · Φ(z), where Φ is the standard normal distribution. y is weight (kg) or length (cm); L, M and S come from the WHO tables for the child's sex and age in months. For weight, if z &gt; 3: z* = 3 + (y − SD<sub>3</sub>) / (SD<sub>3</sub> − SD<sub>2</sub>); if z &lt; −3: z* = −3 + (y − SD<sub>−3</sub>) / (SD<sub>−2</sub> − SD<sub>−3</sub>), with SD<sub>k</sub> = M · (1 + L · S · k)<sup>1/L</sup>."
+ },
+ "t": {
+  "titulo": "What percentile is your baby on?",
+  "ejemplo": "Example values: replace them with your child's.",
+  "sexo": "Sex",
+  "nino": "Boy",
+  "nina": "Girl",
+  "meses": "Age in completed months",
+  "uni_meses": "months",
+  "ayuda_meses": "From 0 to 60 months (up to 5 years).",
+  "peso": "Weight",
+  "talla": "Length (lying down up to 23 months; standing height from 24)",
+  "ayuda_talla": "Measured lying down up to 23 months, standing from 24 months.",
+  "res_peso": "Weight-for-age percentile",
+  "res_zpeso": "Weight z-score",
+  "res_talla": "Length/height-for-age percentile",
+  "res_ztalla": "Length/height z-score",
+  "res_mediana": "WHO median at this age (weight · length)",
+  "graf_titulo": "Where each measurement falls between the 3rd and 97th percentiles",
+  "g_peso": "Weight",
+  "g_talla": "Length",
+  "nota_cifra": "Out of 100 children of the same sex and {m} months in the WHO standards, this percentile is how many weigh the same or less.",
+  "nota_fuera": "Beyond ±3 standard deviations the WHO does not define percentiles precisely: this is only a rough reference.",
+  "edad_txt": "{a} years and {m} months",
+  "aria_graf": "Position of weight and length between the WHO 3rd, 15th, 50th, 85th and 97th percentiles",
+  "voz": "Weight percentile {p}; length percentile {t}."
+ },
+ "err": {
+  "sexo": "Choose boy or girl.",
+  "meses": "Age must be a whole number of months from 0 to 60.",
+  "peso": "Enter a weight between 1 and 30 kg.",
+  "talla": "Enter a length between 35 and 125 cm."
+ },
+ "cfg": {
+  "campos": {
+   "meses": {
+    "min": 0,
+    "max": 60,
+    "rmin": 0,
+    "rmax": 60,
+    "paso_rango": 1,
+    "valor": 6
+   },
+   "peso": {
+    "min": 1,
+    "max": 30,
+    "rmin": 2,
+    "rmax": 22,
+    "paso_rango": 0.1,
+    "valor": 7.5
+   },
+   "talla": {
+    "min": 35,
+    "max": 125,
+    "rmin": 45,
+    "rmax": 115,
+    "paso_rango": 0.5,
+    "valor": 67
+   }
+  }
+ }
+}

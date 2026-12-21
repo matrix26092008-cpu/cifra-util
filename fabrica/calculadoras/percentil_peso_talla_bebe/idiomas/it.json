@@ -1,0 +1,70 @@
+{
+ "meta": {
+  "nombre_corto": "Calcolatore dei percentili di peso e altezza",
+  "app_categoria": "HealthApplication",
+  "aviso_titulo": "Indicazione generale. Non sostituisce un professionista sanitario.",
+  "aviso_texto": "Il percentile confronta peso e altezza di un bambino con gli standard di crescita dell'OMS. Non è una diagnosi né una valutazione della sua salute o della sua alimentazione: un percentile alto o basso non indica da solo che qualcosa non va, e ogni bambino cresce con il proprio ritmo. Per qualsiasi dubbio sulla crescita di tuo figlio, parlane con il suo pediatra.",
+  "nota_metodo": "Metodo LMS dell'OMS con le tabelle ufficiali L, M e S per sesso e mese di età (standard di crescita infantile dell'OMS, 2006): z = ((misura / M)^L − 1) / (L · S), e il percentile è l'area sotto la normale standard fino a quello z. Per il peso, oltre +3 e sotto −3 deviazioni standard l'OMS corregge lo z, e fuori da quell'intervallo il percentile è solo un riferimento. Fino a 23 mesi l'altezza è confrontata con la lunghezza (misurata sdraiato) e da 24 mesi con la statura (in piedi). L'età è in mesi compiuti. Il tuo caso concreto può essere diverso.",
+  "formula_html": "z = ((y / M)<sup>L</sup> − 1) / (L · S) se L ≠ 0 (per la lunghezza e la statura L = 1 e z = (y − M) / (M · S)); percentile = 100 · Φ(z), con Φ la distribuzione normale standard. y è il peso (kg) o l'altezza (cm); L, M e S provengono dalle tabelle dell'OMS per sesso ed età in mesi. Per il peso, se z &gt; 3: z* = 3 + (y − SD<sub>3</sub>) / (SD<sub>3</sub> − SD<sub>2</sub>); se z &lt; −3: z* = −3 + (y − SD<sub>−3</sub>) / (SD<sub>−2</sub> − SD<sub>−3</sub>), con SD<sub>k</sub> = M · (1 + L · S · k)<sup>1/L</sup>."
+ },
+ "t": {
+  "titulo": "A quale percentile si trova il tuo bambino?",
+  "ejemplo": "Valori di esempio: sostituiscili con quelli di tuo figlio o tua figlia.",
+  "sexo": "Sesso",
+  "nino": "Maschio",
+  "nina": "Femmina",
+  "meses": "Età in mesi compiuti",
+  "uni_meses": "mesi",
+  "ayuda_meses": "Da 0 a 60 mesi (fino a 5 anni).",
+  "peso": "Peso",
+  "talla": "Altezza (lunghezza da sdraiato fino a 23 mesi; statura in piedi da 24 mesi)",
+  "ayuda_talla": "Misurata da sdraiato fino a 23 mesi, in piedi da 24 mesi.",
+  "res_peso": "Percentile del peso per l'età",
+  "res_zpeso": "Punteggio z del peso",
+  "res_talla": "Percentile dell'altezza per l'età",
+  "res_ztalla": "Punteggio z dell'altezza",
+  "res_mediana": "Mediana OMS a questa età (peso · altezza)",
+  "graf_titulo": "Dove si colloca ogni misura tra il 3° e il 97° percentile",
+  "g_peso": "Peso",
+  "g_talla": "Altezza",
+  "nota_cifra": "Su 100 bambini dello stesso sesso e di {m} mesi negli standard dell'OMS, questo percentile indica quanti pesano uguale o meno.",
+  "nota_fuera": "Oltre ±3 deviazioni standard l'OMS non definisce percentili precisi: è solo un riferimento.",
+  "edad_txt": "{a} anni e {m} mesi",
+  "aria_graf": "Posizione di peso e altezza tra il 3°, 15°, 50°, 85° e 97° percentile dell'OMS",
+  "voz": "Percentile del peso {p}; percentile dell'altezza {t}."
+ },
+ "err": {
+  "sexo": "Scegli maschio o femmina.",
+  "meses": "L'età deve essere un numero intero di mesi tra 0 e 60.",
+  "peso": "Inserisci un peso tra 1 e 30 kg.",
+  "talla": "Inserisci un'altezza tra 35 e 125 cm."
+ },
+ "cfg": {
+  "campos": {
+   "meses": {
+    "min": 0,
+    "max": 60,
+    "rmin": 0,
+    "rmax": 60,
+    "paso_rango": 1,
+    "valor": 6
+   },
+   "peso": {
+    "min": 1,
+    "max": 30,
+    "rmin": 2,
+    "rmax": 22,
+    "paso_rango": 0.1,
+    "valor": 7.5
+   },
+   "talla": {
+    "min": 35,
+    "max": 125,
+    "rmin": 45,
+    "rmax": 115,
+    "paso_rango": 0.5,
+    "valor": 67
+   }
+  }
+ }
+}
