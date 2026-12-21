@@ -1,0 +1,113 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora de ahorro al cambiar de tarifa de luz",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Es una estimación con los precios que escribes tú.",
+  "aviso_texto": "Los precios de ejemplo no son ofertas reales: sustitúyelos por los de tu factura y los de la oferta que te proponen. El cálculo solo suma el término de potencia y el de energía, sin impuestos, bono social, alquiler de contador ni otros conceptos de la factura, y supone el mismo consumo todo el año. Es orientativo y no sustituye al comparador oficial de la CNMC.",
+  "nota_metodo": "La Circular 3/2020 de la CNMC (BOE) explica que la facturación por potencia contratada multiplica los kW por el precio del término de potencia, prorrateado por los días del periodo, y que la de energía multiplica los kWh consumidos por el precio de la energía. Aquí el coste anual es potencia × precio por kW y día × 365 + consumo anual × precio por kWh, y el ahorro es la diferencia entre tu tarifa y la nueva. La CNMC recomienda comparar por importe anual y revisar las cláusulas de permanencia, por eso puedes añadir una penalización única. No incluye impuestos ni otros conceptos. Tu caso concreto puede variar.",
+  "formula_html": "Coste anual = potencia (kW) · precio del kW y día · 365 + consumo anual (kWh) · precio del kWh. Ahorro anual = coste actual − coste con la oferta nueva. Meses para recuperar la penalización = penalización / (ahorro anual / 12)."
+ },
+ "t": {
+  "titulo": "Cuánto ahorras al cambiar de tarifa de luz",
+  "ejemplo": "Valores de ejemplo, no son ofertas reales: cámbialos por los de tus facturas.",
+  "potencia": "Potencia contratada",
+  "consumo_anual": "Consumo anual",
+  "grupo_actual": "Tu tarifa actual",
+  "grupo_nueva": "La oferta nueva",
+  "precio_potencia": "Precio de la potencia",
+  "precio_energia": "Precio de la energía",
+  "uni_potencia": "€/kW·día",
+  "uni_energia": "€/kWh",
+  "penalizacion": "Penalización por salir de tu contrato (si la hay)",
+  "ayuda": "Los precios y los kWh están en tu factura o en la ficha de la oferta. El cálculo no incluye impuestos ni otros conceptos de la factura.",
+  "res_ahorro": "Ahorro anual estimado",
+  "nota_ahorra": "La oferta nueva sería un {p} % más barata",
+  "nota_mas_cara": "La oferta nueva saldría un {p} % más cara",
+  "nota_igual": "Las dos tarifas cuestan lo mismo",
+  "res_actual": "Coste anual con tu tarifa actual",
+  "res_nuevo": "Coste anual con la oferta nueva",
+  "res_mensual": "Ahorro medio al mes",
+  "res_neto": "Ahorro del primer año tras la penalización",
+  "res_meses": "Tiempo para recuperar la penalización",
+  "sin_penalizacion": "Sin penalización",
+  "no_se_recupera": "No se recupera: no hay ahorro",
+  "uni_meses": "meses",
+  "graf_titulo": "Coste anual de cada tarifa",
+  "leg_potencia": "Término de potencia",
+  "leg_energia": "Término de energía",
+  "barra_actual": "Tarifa actual",
+  "barra_nueva": "Oferta nueva",
+  "aria_graf": "Barras con el coste anual de la tarifa actual y de la oferta nueva, divididas en potencia y energía",
+  "leer": "{n}: {t} al año ({p} de potencia y {e} de energía).",
+  "voz": "Ahorro anual estimado: {a}."
+ },
+ "err": {
+  "potencia": "La potencia debe estar entre 0,1 y 50 kW.",
+  "consumo_anual": "El consumo anual debe ser un número entre 0 y 1.000.000 kWh.",
+  "precio_potencia_actual": "El precio de la potencia actual debe estar entre 0 y 5 €/kW·día.",
+  "precio_energia_actual": "El precio de la energía actual debe estar entre 0 y 5 €/kWh.",
+  "precio_potencia_nueva": "El precio de la potencia de la oferta nueva debe estar entre 0 y 5 €/kW·día.",
+  "precio_energia_nueva": "El precio de la energía de la oferta nueva debe estar entre 0 y 5 €/kWh.",
+  "penalizacion": "La penalización debe ser un número entre 0 y 100.000 €."
+ },
+ "cfg": {
+  "campos": {
+   "potencia": {
+    "min": 0.1,
+    "max": 50,
+    "rmin": 1,
+    "rmax": 15,
+    "paso_rango": 0.05,
+    "valor": 4.6
+   },
+   "consumo_anual": {
+    "min": 0,
+    "max": 1000000,
+    "rmin": 0,
+    "rmax": 10000,
+    "paso_rango": 50,
+    "valor": 3000
+   },
+   "precio_potencia_actual": {
+    "min": 0,
+    "max": 5,
+    "rmin": 0,
+    "rmax": 0.3,
+    "paso_rango": 0.001,
+    "valor": 0.1
+   },
+   "precio_energia_actual": {
+    "min": 0,
+    "max": 5,
+    "rmin": 0,
+    "rmax": 0.5,
+    "paso_rango": 0.001,
+    "valor": 0.15
+   },
+   "precio_potencia_nueva": {
+    "min": 0,
+    "max": 5,
+    "rmin": 0,
+    "rmax": 0.3,
+    "paso_rango": 0.001,
+    "valor": 0.09
+   },
+   "precio_energia_nueva": {
+    "min": 0,
+    "max": 5,
+    "rmin": 0,
+    "rmax": 0.5,
+    "paso_rango": 0.001,
+    "valor": 0.12
+   },
+   "penalizacion": {
+    "min": 0,
+    "max": 100000,
+    "rmin": 0,
+    "rmax": 300,
+    "paso_rango": 5,
+    "valor": 0
+   }
+  }
+ }
+}

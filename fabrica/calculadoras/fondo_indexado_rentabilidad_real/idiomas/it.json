@@ -1,0 +1,88 @@
+{
+ "meta": {
+  "nombre_corto": "Calcolatore del rendimento reale di un fondo indicizzato",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "È una simulazione: il rendimento non è garantito.",
+  "aviso_texto": "Rendimento e inflazione sono ipotesi che inserisci tu: il calcolatore non usa dati di mercato né un fondo specifico. Il rendimento non è garantito, un fondo può perdere valore e la cifra è al lordo di costi e imposte. Il risultato suppone lo stesso rendimento e la stessa inflazione ogni anno e versamenti a fine mese.",
+  "nota_metodo": "Il calcolatore ottiene il capitale finale con interesse composto mensile e lo esprime in euro di oggi dividendolo per (1 + inflazione)^anni. La Banca d'Italia (quaderno didattico «Tutti x uno») definisce il tasso reale come TR = (1 + TN)/(1 + I) − 1 e indica la regola empirica TR ≈ TN − I, con l'esempio del 3 % nominale e del 2 % di inflazione. Qui compaiono entrambi, il tasso reale approssimato e quello esatto. La conversione del capitale finale è una deduzione propria, non una formula letterale della fonte. Il tuo caso concreto può essere diverso.",
+  "formula_html": "Con i = (1+r)^(1/12) − 1 e N = 12·anni: capitale finale = C0·(1+i)^N + V·((1+i)^N − 1)/i; valore in euro di oggi = capitale finale / (1+inflazione)^anni. Tasso reale approssimato ≈ r − inflazione; tasso reale esatto = (1+r)/(1+inflazione) − 1."
+ },
+ "t": {
+  "titulo": "Quanto varrà il tuo fondo in euro di oggi",
+  "capital_inicial": "Capitale già investito",
+  "aportacion": "Versamento ogni mese",
+  "anios": "Durata",
+  "rentabilidad": "Rendimento annuo ipotizzato",
+  "inflacion": "Inflazione annua ipotizzata",
+  "ayuda": "Entrambe le cifre sono ipotesi tue, non dati: il rendimento non è garantito e l'inflazione futura non è nota.",
+  "res_real": "Valore stimato in euro di oggi",
+  "nota_cifra": "Dopo {a} anni, al netto dell'inflazione e al lordo di imposte e costi",
+  "res_nominal": "Capitale finale in euro di allora",
+  "res_aportado": "Totale versato (con il capitale iniziale)",
+  "res_perdida": "Potere d'acquisto che si porta via l'inflazione",
+  "res_tipo_bde": "Tasso reale approssimato (rendimento − inflazione)",
+  "res_tipo_exacto": "Tasso reale esatto all'anno",
+  "graf_titulo": "Il capitale anno per anno: in euro di allora e in euro di oggi",
+  "leg_nominal": "In euro di ogni anno",
+  "leg_real": "In euro di oggi",
+  "tabla_resumen": "Vedi la tabella anno per anno",
+  "th_anio": "Anno",
+  "th_aportado": "Versato",
+  "th_nominal": "Euro di allora",
+  "th_real": "Euro di oggi",
+  "aria_graf": "Barre con il capitale di ogni anno in euro di allora e in euro di oggi",
+  "leer": "Anno {a}: {n} in euro di allora, {r} in euro di oggi, versato {p}.",
+  "voz": "Valore stimato in euro di oggi: {r}. Capitale finale senza togliere l'inflazione: {n}."
+ },
+ "err": {
+  "capital_inicial": "Il capitale iniziale deve essere un numero uguale o maggiore di 0.",
+  "aportacion": "Il versamento deve essere un numero uguale o maggiore di 0.",
+  "rentabilidad": "Il rendimento deve essere compreso tra −50 % e 100 %.",
+  "inflacion": "L'inflazione deve essere compresa tra −10 % e 50 %.",
+  "anios": "La durata deve essere un numero intero di anni tra 1 e 60."
+ },
+ "cfg": {
+  "campos": {
+   "capital_inicial": {
+    "min": 0,
+    "max": 10000000000,
+    "rmin": 0,
+    "rmax": 100000,
+    "paso_rango": 500,
+    "valor": 5000
+   },
+   "aportacion": {
+    "min": 0,
+    "max": 1000000000,
+    "rmin": 0,
+    "rmax": 2000,
+    "paso_rango": 10,
+    "valor": 200
+   },
+   "anios": {
+    "min": 1,
+    "max": 60,
+    "rmin": 1,
+    "rmax": 40,
+    "paso_rango": 1,
+    "valor": 20
+   },
+   "rentabilidad": {
+    "min": -50,
+    "max": 100,
+    "rmin": -5,
+    "rmax": 15,
+    "paso_rango": 0.1,
+    "valor": 6
+   },
+   "inflacion": {
+    "min": -10,
+    "max": 50,
+    "rmin": -2,
+    "rmax": 10,
+    "paso_rango": 0.1,
+    "valor": 2.5
+   }
+  }
+ }
+}

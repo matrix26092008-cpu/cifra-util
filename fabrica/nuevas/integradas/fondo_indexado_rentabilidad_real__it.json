@@ -1,0 +1,180 @@
+{
+ "formula": {
+  "id": "fondo_indexado_rentabilidad_real__it",
+  "descripcion": "Valore in euro di oggi (al netto dell'inflazione) del capitale raggiunto da un fondo con capitale iniziale e versamenti mensili; rendimento annuo e inflazione inseriti dall'utente; con tasso reale approssimato ed esatto.",
+  "fuente": "Banca d'Italia, quaderno didattico «Tutti x uno», guida per gli insegnanti della scuola secondaria di secondo grado: «TR = (1 + TN)/(1 + I) − 1» e regola empirica «TR = TN − I»; esempio: TN 3 %, I 2 %",
+  "url_fuente": "https://www.bancaditalia.it/pubblicazioni/quaderni-didattici/tuttixuno/72447E_GUIDA_INSEGNANTI_SUPERIORI.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Banca d'Italia, I quaderni didattici, «Tutti x uno», guida per gli insegnanti (scuola secondaria di secondo grado), riquadro «La regola del pollice» (PDF aperto e letto con pdftotext il 21/12/2026): «Il tasso di interesse reale (TR) si calcola tenendo conto del tasso di interesse nominale (TN) e dell'inflazione (I), secondo la formula: TR = (1 + TN)/(1 + I) - 1»; regola empirica TR = TN - I; esempio con TN 3 % e I 2 %: (1+0,03)/(1+0,02) − 1 = 0,0098. La conversione del capitale finale per (1+inflazione)^anni, l'interesse composto mensile e la somma dei versamenti (serie geometrica) sono deduzione matematica propria, non cifre della fonte; i valori attesi vengono da una simulazione mensile indipendente con Decimal."
+  ],
+  "formula": "Con i = (1+r)^(1/12) − 1 e N = 12·anni: capitale finale = C0·(1+i)^N + V·((1+i)^N − 1)/i (se i = 0: C0 + V·N); valore in euro di oggi = capitale finale / (1+inflazione)^anni; tasso reale approssimato = r − inflazione; tasso reale esatto = (1+r)/(1+inflazione) − 1",
+  "verificado_el": "2026-12-21",
+  "modulo": "fondo_indexado_rentabilidad_real",
+  "avisos_obligatorios": [
+   "Il rendimento non è garantito"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "capital_inicial": 1000,
+     "aportacion": 100,
+     "rentabilidad": 0,
+     "inflacion": 0,
+     "anios": 10
+    },
+    "esperado": 13000.0,
+    "esperado_detalle": {
+     "capital_final": 13000.0,
+     "total_aportado": 13000.0,
+     "tipo_real_bde": 0.0,
+     "tipo_real_exacto": 0.0
+    },
+    "origen": "Senza rendimento né inflazione: 1.000 + 100·120 mesi = 13.000 € (somma semplice)"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 100,
+     "aportacion": 0,
+     "rentabilidad": 5,
+     "inflacion": 2,
+     "anios": 1
+    },
+    "esperado": 102.9412,
+    "esperado_detalle": {
+     "capital_final": 105.0,
+     "total_aportado": 100.0,
+     "tipo_real_bde": 3.0,
+     "tipo_real_exacto": 2.9412
+    },
+    "origen": "Calcolo: 100 € al 5 % nominale e 2 % di inflazione dopo 1 anno: 105 €; 105/1,02 = 102,94 € di oggi; tasso reale 5−2 = 3 % (approssimato) e 2,94 % (esatto)"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 10000,
+     "aportacion": 0,
+     "rentabilidad": 7,
+     "inflacion": 2.5,
+     "anios": 20
+    },
+    "esperado": 23615.5599,
+    "esperado_detalle": {
+     "capital_final": 38696.8446,
+     "total_aportado": 10000.0,
+     "tipo_real_bde": 4.5,
+     "tipo_real_exacto": 4.3902
+    },
+    "origen": "Simulazione con Decimal: 10.000·1,07^20 = 38.696,84 € e prezzi ×1,025 all'anno per 20 anni"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 0,
+     "aportacion": 200,
+     "rentabilidad": 6,
+     "inflacion": 3,
+     "anios": 30
+    },
+    "esperado": 80297.2884,
+    "esperado_detalle": {
+     "capital_final": 194902.5946,
+     "total_aportado": 72000.0,
+     "tipo_real_bde": 3.0,
+     "tipo_real_exacto": 2.9126
+    },
+    "origen": "Simulazione mensile con Decimal (i = 1,06^(1/12)−1, 360 mesi, versamento a fine mese) e prezzi ×1,03 all'anno per 30 anni"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 5000,
+     "aportacion": 50,
+     "rentabilidad": 2,
+     "inflacion": 4,
+     "anios": 15
+    },
+    "esperado": 9550.6414,
+    "esperado_detalle": {
+     "capital_final": 17200.1656,
+     "total_aportado": 14000.0,
+     "tipo_real_bde": -2.0,
+     "tipo_real_exacto": -1.9231
+    },
+    "origen": "Simulazione mensile con Decimal, inflazione superiore al rendimento (tasso reale negativo)"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 2000,
+     "aportacion": 150,
+     "rentabilidad": 3,
+     "inflacion": -1,
+     "anios": 5
+    },
+    "esperado": 12624.4144,
+    "esperado_detalle": {
+     "capital_final": 12005.6924,
+     "total_aportado": 11000.0,
+     "tipo_real_bde": 4.0,
+     "tipo_real_exacto": 4.0404
+    },
+    "origen": "Simulazione mensile con Decimal con inflazione negativa (deflazione dell'1 %)"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 3000,
+     "aportacion": 0,
+     "rentabilidad": -5,
+     "inflacion": 2,
+     "anios": 3
+    },
+    "esperado": 2423.7708,
+    "esperado_detalle": {
+     "capital_final": 2572.125,
+     "total_aportado": 3000.0,
+     "tipo_real_bde": -7.0,
+     "tipo_real_exacto": -6.8627
+    },
+    "origen": "Rendimento negativo (−5 % annuo) senza versamenti: 3.000·0,95^3 = 2.572,125 € e prezzi ×1,02 per tre anni"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 0,
+     "aportacion": 100,
+     "rentabilidad": 100,
+     "inflacion": 50,
+     "anios": 1
+    },
+    "esperado": 1121.1436,
+    "esperado_detalle": {
+     "capital_final": 1681.7154,
+     "total_aportado": 1200.0,
+     "tipo_real_bde": 50.0,
+     "tipo_real_exacto": 33.3333
+    },
+    "origen": "Limite superiore: 100 % di rendimento e 50 % di inflazione in 1 anno, simulazione mensile con Decimal (i = 2^(1/12)−1)"
+   }
+  ],
+  "calculadora": "fondo_indexado_rentabilidad_real",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "tema": {
+  "id": "calc-fondo-indexado-rentabilidad-real-it",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "fondo_indexado_rentabilidad_real__it",
+  "slug": "calcolatore-rendimento-reale-fondo-indicizzato-inflazione",
+  "titulo_provisional": "Calcolatore del rendimento reale di un fondo (al netto dell'inflazione)",
+  "palabras_clave": [
+   "calcolatore rendimento reale",
+   "rendimento reale al netto dell'inflazione",
+   "simulatore etf pac inflazione",
+   "potere d'acquisto investimento calcolo",
+   "rendimento nominale e reale",
+   "valore in euro di oggi investimento",
+   "simulatore risparmio con inflazione"
+  ],
+  "idioma": "it",
+  "pais": "IT",
+  "grupo": "fondo_indexado_rentabilidad_real"
+ },
+ "dominios_nuevos": []
+}

@@ -1,0 +1,181 @@
+{
+ "formula": {
+  "id": "diferencia_horaria__de",
+  "descripcion": "Uhrzeit in einer anderen Stadt und Zeitunterschied zwischen zwei Städten mit der IANA-Zeitzonendatenbank, Sommerzeit und Datumswechsel.",
+  "fuente": "Physikalisch-Technische Bundesanstalt (PTB), «Realisation of Legal Time in Germany»: das Zeitgesetz legt die Mitteleuropäische Zeit MEZ bzw. Sommerzeit MESZ als gesetzliche Zeit fest, «CET = UTC + 1h, CEST = UTC + 2h», und seit 2002 gilt die Sommerzeit «between the last Sunday of March and the last Sunday of October»; die PTB ist vom Zeitgesetz mit der Realisierung der gesetzlichen Zeit beauftragt. Die Versätze anderer Zonen stammen aus der IANA-Zeitzonendatenbank.",
+  "url_fuente": "https://www.ptb.de/cms/en/ptb/fachabteilungen/abt4/fb-44/ag-441/realisation-of-legal-time-in-germany.html",
+  "tipo_fuente": "oficial",
+  "formula": "Zielzeit = Ausgangszeit − Versatz Ausgangsort + Versatz Zielort; Zeitunterschied = Versatz Zielort − Versatz Ausgangsort (Versatz zu UTC an diesem Datum und dieser Uhrzeit, aus der IANA-Datenbank)",
+  "verificado_el": "2026-12-21",
+  "modulo": "diferencia_horaria",
+  "avisos_obligatorios": [
+   "Staaten können ihre Zeitregeln"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "origen": "Europe/Berlin",
+     "destino": "Asia/Tokyo",
+     "fecha": "2026-07-15",
+     "hora": "12:00"
+    },
+    "esperado": 7.0,
+    "esperado_detalle": {
+     "diferencia_min": 420,
+     "desfase_origen_min": 120,
+     "desfase_destino_min": 540,
+     "hora_destino": "19:00",
+     "fecha_destino": "2026-07-15",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Berlín (UTC+02:00) son las 19:00 del 2026-07-15 en Tokio (UTC+09:00); diferencia +7 h. CEST (+2) frente a Japón +9"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/Berlin",
+     "destino": "America/New_York",
+     "fecha": "2026-01-15",
+     "hora": "12:00"
+    },
+    "esperado": -6.0,
+    "esperado_detalle": {
+     "diferencia_min": -360,
+     "desfase_origen_min": 60,
+     "desfase_destino_min": -300,
+     "hora_destino": "06:00",
+     "fecha_destino": "2026-01-15",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Berlín (UTC+01:00) son las 06:00 del 2026-01-15 en Nueva York (UTC-05:00); diferencia -6 h. Invierno: +1 y -5"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/Berlin",
+     "destino": "Asia/Kolkata",
+     "fecha": "2026-01-15",
+     "hora": "12:00"
+    },
+    "esperado": 4.5,
+    "esperado_detalle": {
+     "diferencia_min": 270,
+     "desfase_origen_min": 60,
+     "desfase_destino_min": 330,
+     "hora_destino": "16:30",
+     "fecha_destino": "2026-01-15",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Berlín (UTC+01:00) son las 16:30 del 2026-01-15 en Calcuta / Bombay (India) (UTC+05:30); diferencia +4.5 h. Zona con desfase de 30 minutos: +5:30"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/Berlin",
+     "destino": "Pacific/Auckland",
+     "fecha": "2026-12-21",
+     "hora": "20:00"
+    },
+    "esperado": 12.0,
+    "esperado_detalle": {
+     "diferencia_min": 720,
+     "desfase_origen_min": 60,
+     "desfase_destino_min": 780,
+     "hora_destino": "08:00",
+     "fecha_destino": "2026-12-22",
+     "dia_relativo": 1,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 20:00 en Berlín (UTC+01:00) son las 08:00 del 2026-12-22 en Auckland (UTC+13:00); diferencia +12 h. Caso límite: cambia el día, Nueva Zelanda +13 en diciembre"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/Berlin",
+     "destino": "Europe/London",
+     "fecha": "2026-03-29",
+     "hora": "01:30"
+    },
+    "esperado": -1.0,
+    "esperado_detalle": {
+     "diferencia_min": -60,
+     "desfase_origen_min": 60,
+     "desfase_destino_min": 0,
+     "hora_destino": "00:30",
+     "fecha_destino": "2026-03-29",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 01:30 en Berlín (UTC+01:00) son las 00:30 del 2026-03-29 en Londres (UTC+00:00); diferencia -1 h. Caso límite: media hora antes del cambio a la hora de verano (ese día dura 23 horas)"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/Berlin",
+     "destino": "Europe/Berlin",
+     "fecha": "2026-07-15",
+     "hora": "12:00"
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "diferencia_min": 0,
+     "desfase_origen_min": 120,
+     "desfase_destino_min": 120,
+     "hora_destino": "12:00",
+     "fecha_destino": "2026-07-15",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Berlín (UTC+02:00) son las 12:00 del 2026-07-15 en Berlín (UTC+02:00); diferencia +0 h. Caso límite: mismo lugar, 0 h"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/Berlin",
+     "destino": "America/New_York",
+     "fecha": "2026-10-25",
+     "hora": "02:30"
+    },
+    "esperado": -6.0,
+    "esperado_detalle": {
+     "diferencia_min": -360,
+     "desfase_origen_min": 120,
+     "desfase_destino_min": -240,
+     "hora_destino": "20:30",
+     "fecha_destino": "2026-10-24",
+     "dia_relativo": -1,
+     "ambigua": 1
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 02:30 en Berlín (UTC+02:00) son las 20:30 del 2026-10-24 en Nueva York (UTC-04:00); diferencia -6 h. Caso límite: la hora 02:30 se repite el 25 de octubre; se toma la primera aparición (CEST, UTC+2)"
+   }
+  ],
+  "calculadora": "diferencia_horaria",
+  "idioma": "de",
+  "pais": "DE",
+  "referencias": [
+   "IANA, Time Zone Database («Time Zones»): «contains code and data that represent the history of local time for many representative locations worldwide» and «is updated periodically to reflect changes made by political bodies to time zone boundaries, UTC offsets, and daylight-saving rules» (https://www.iana.org/time-zones; página abierta y comprobada el 21/12/2026, versión 2026f)",
+   "PTB, «Realisation of Legal Time in Germany» (https://www.ptb.de/cms/en/ptb/fachabteilungen/abt4/fb-44/ag-441/realisation-of-legal-time-in-germany.html), página abierta y comprobada el 21/12/2026: MEZ/MESZ como hora legal, UTC+1 y UTC+2, Sommerzeit desde 2002"
+  ]
+ },
+ "tema": {
+  "id": "calc-diferencia-horaria-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "diferencia_horaria__de",
+  "slug": "zeitunterschied-rechner-zeitzonen",
+  "titulo_provisional": "Zeitunterschied-Rechner: Uhrzeit in einer anderen Stadt",
+  "palabras_clave": [
+   "zeitunterschied rechner",
+   "zeitverschiebung rechner",
+   "zeitzonen umrechner",
+   "zeitunterschied deutschland new york",
+   "wie spät ist es in tokio",
+   "zeitunterschied berechnen",
+   "uhrzeit in anderen ländern",
+   "zeitverschiebung usa deutschland"
+  ],
+  "grupo": "diferencia_horaria",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": [
+  "www.ptb.de"
+ ]
+}

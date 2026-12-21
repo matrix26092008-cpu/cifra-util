@@ -1,0 +1,179 @@
+{
+ "formula": {
+  "id": "diferencia_horaria__en-gb",
+  "descripcion": "Time in another city and the time difference between two cities, using the IANA time zone database, summer time and date changes.",
+  "fuente": "Summer Time Act 1972, section 1 (legislation.gov.uk): «The time for general purposes in Great Britain shall, during the period of summer time, be one hour in advance of Greenwich mean time», the period being «the period beginning at one o’clock, Greenwich mean time, in the morning of the last Sunday in March and ending at one o’clock, Greenwich mean time, in the morning of the last Sunday in October». Offsets for other zones come from the IANA Time Zone Database.",
+  "url_fuente": "https://www.legislation.gov.uk/ukpga/1972/6/section/1",
+  "tipo_fuente": "oficial",
+  "formula": "destination time = origin time − origin offset + destination offset; time difference = destination offset − origin offset (offsets from UTC on that date and time, from the IANA database)",
+  "verificado_el": "2026-12-21",
+  "modulo": "diferencia_horaria",
+  "avisos_obligatorios": [
+   "Governments can change their clock rules"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "origen": "Europe/London",
+     "destino": "America/New_York",
+     "fecha": "2026-01-15",
+     "hora": "12:00"
+    },
+    "esperado": -5.0,
+    "esperado_detalle": {
+     "diferencia_min": -300,
+     "desfase_origen_min": 0,
+     "desfase_destino_min": -300,
+     "hora_destino": "07:00",
+     "fecha_destino": "2026-01-15",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Londres (UTC+00:00) son las 07:00 del 2026-01-15 en Nueva York (UTC-05:00); diferencia -5 h. Invierno en ambos: 0 y -5"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/London",
+     "destino": "America/New_York",
+     "fecha": "2026-10-28",
+     "hora": "12:00"
+    },
+    "esperado": -4.0,
+    "esperado_detalle": {
+     "diferencia_min": -240,
+     "desfase_origen_min": 0,
+     "desfase_destino_min": -240,
+     "hora_destino": "08:00",
+     "fecha_destino": "2026-10-28",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Londres (UTC+00:00) son las 08:00 del 2026-10-28 en Nueva York (UTC-04:00); diferencia -4 h. Caso límite: el Reino Unido ya volvió a la hora de invierno (25 de octubre) y EE. UU. todavía no (1 de noviembre): 4 h"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/London",
+     "destino": "Europe/Paris",
+     "fecha": "2026-07-15",
+     "hora": "12:00"
+    },
+    "esperado": 1.0,
+    "esperado_detalle": {
+     "diferencia_min": 60,
+     "desfase_origen_min": 60,
+     "desfase_destino_min": 120,
+     "hora_destino": "13:00",
+     "fecha_destino": "2026-07-15",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Londres (UTC+01:00) son las 13:00 del 2026-07-15 en París (UTC+02:00); diferencia +1 h. Verano en ambos: +1 y +2, diferencia 1 h"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/London",
+     "destino": "Australia/Sydney",
+     "fecha": "2026-01-15",
+     "hora": "22:00"
+    },
+    "esperado": 11.0,
+    "esperado_detalle": {
+     "diferencia_min": 660,
+     "desfase_origen_min": 0,
+     "desfase_destino_min": 660,
+     "hora_destino": "09:00",
+     "fecha_destino": "2026-01-16",
+     "dia_relativo": 1,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 22:00 en Londres (UTC+00:00) son las 09:00 del 2026-01-16 en Sídney (UTC+11:00); diferencia +11 h. Cambia el día: Sídney +11 en enero"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/London",
+     "destino": "Asia/Kolkata",
+     "fecha": "2026-01-15",
+     "hora": "12:00"
+    },
+    "esperado": 5.5,
+    "esperado_detalle": {
+     "diferencia_min": 330,
+     "desfase_origen_min": 0,
+     "desfase_destino_min": 330,
+     "hora_destino": "17:30",
+     "fecha_destino": "2026-01-15",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Londres (UTC+00:00) son las 17:30 del 2026-01-15 en Calcuta / Bombay (India) (UTC+05:30); diferencia +5.5 h. Zona con desfase de 30 minutos: +5:30"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/London",
+     "destino": "Europe/Lisbon",
+     "fecha": "2026-07-15",
+     "hora": "12:00"
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "diferencia_min": 0,
+     "desfase_origen_min": 60,
+     "desfase_destino_min": 60,
+     "hora_destino": "12:00",
+     "fecha_destino": "2026-07-15",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Londres (UTC+01:00) son las 12:00 del 2026-07-15 en Lisboa (UTC+01:00); diferencia +0 h. Caso límite: Lisboa y Londres comparten hora, 0 h"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/London",
+     "destino": "Europe/Paris",
+     "fecha": "2026-10-25",
+     "hora": "01:30"
+    },
+    "esperado": 1.0,
+    "esperado_detalle": {
+     "diferencia_min": 60,
+     "desfase_origen_min": 60,
+     "desfase_destino_min": 120,
+     "hora_destino": "02:30",
+     "fecha_destino": "2026-10-25",
+     "dia_relativo": 0,
+     "ambigua": 1
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 01:30 en Londres (UTC+01:00) son las 02:30 del 2026-10-25 en París (UTC+02:00); diferencia +1 h. Caso límite: la hora 01:30 se repite el 25 de octubre (Summer Time Act 1972, art. 1(2)); se toma la primera aparición (UTC+1)"
+   }
+  ],
+  "calculadora": "diferencia_horaria",
+  "idioma": "en-gb",
+  "pais": "GB",
+  "referencias": [
+   "IANA, Time Zone Database («Time Zones»): «contains code and data that represent the history of local time for many representative locations worldwide» and «is updated periodically to reflect changes made by political bodies to time zone boundaries, UTC offsets, and daylight-saving rules» (https://www.iana.org/time-zones; página abierta y comprobada el 21/12/2026, versión 2026f)",
+   "Summer Time Act 1972 (c. 6), section 1, legislation.gov.uk (https://www.legislation.gov.uk/ukpga/1972/6/section/1), texto abierto y comprobado el 21/12/2026; apartado 2 sustituido el 11/3/2002 por S.I. 2002/262"
+  ]
+ },
+ "tema": {
+  "id": "calc-diferencia-horaria-gb",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "diferencia_horaria__en-gb",
+  "slug": "time-difference-calculator-uk",
+  "titulo_provisional": "Time difference calculator: what time is it in another city",
+  "palabras_clave": [
+   "time difference calculator",
+   "time zone converter",
+   "what time is it in new york",
+   "time difference between london and new york",
+   "uk time difference calculator",
+   "time difference between uk and australia",
+   "convert gmt to local time",
+   "how many hours ahead is sydney"
+  ],
+  "grupo": "diferencia_horaria",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "dominios_nuevos": []
+}

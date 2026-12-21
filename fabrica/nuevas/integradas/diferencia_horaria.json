@@ -1,0 +1,197 @@
+{
+ "formula": {
+  "id": "diferencia_horaria",
+  "descripcion": "Hora en otra ciudad y diferencia horaria entre dos ciudades, con la base de datos de zonas horarias IANA, el cambio de hora de verano y el cambio de día.",
+  "fuente": "Real Decreto 236/2002, de 1 de marzo, por el que se establece la hora de verano (BOE-A-2002-4221), artículos 1 a 3: el período de la hora de verano «comenzará el último domingo del mes de marzo de cada año a las dos horas de la madrugada (la una hora de la madrugada en Canarias)» y «terminará el último domingo del mes de octubre de cada año, a las tres horas de la madrugada (las dos horas de la madrugada en Canarias)», con adelanto y retraso de sesenta minutos. Los desfases de otras zonas salen de la base de datos de zonas horarias IANA.",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-4221",
+  "tipo_fuente": "oficial",
+  "formula": "hora en destino = hora en origen − desfase de origen + desfase de destino; diferencia horaria = desfase de destino − desfase de origen (desfases respecto a UTC en esa fecha y hora, según la base de datos IANA)",
+  "verificado_el": "2026-12-21",
+  "modulo": "diferencia_horaria",
+  "avisos_obligatorios": [
+   "Los gobiernos pueden cambiar sus horarios"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "origen": "Europe/Madrid",
+     "destino": "America/New_York",
+     "fecha": "2026-01-15",
+     "hora": "12:00"
+    },
+    "esperado": -6.0,
+    "esperado_detalle": {
+     "diferencia_min": -360,
+     "desfase_origen_min": 60,
+     "desfase_destino_min": -300,
+     "hora_destino": "06:00",
+     "fecha_destino": "2026-01-15",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Madrid (UTC+01:00) son las 06:00 del 2026-01-15 en Nueva York (UTC-05:00); diferencia -6 h. Invierno en ambos lados: 1 y −5 respecto a UTC"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/Madrid",
+     "destino": "Asia/Tokyo",
+     "fecha": "2026-07-15",
+     "hora": "12:00"
+    },
+    "esperado": 7.0,
+    "esperado_detalle": {
+     "diferencia_min": 420,
+     "desfase_origen_min": 120,
+     "desfase_destino_min": 540,
+     "hora_destino": "19:00",
+     "fecha_destino": "2026-07-15",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Madrid (UTC+02:00) son las 19:00 del 2026-07-15 en Tokio (UTC+09:00); diferencia +7 h. Verano en España (RD 236/2002): +2 frente a Japón +9, que no cambia de hora"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/Madrid",
+     "destino": "America/New_York",
+     "fecha": "2026-03-25",
+     "hora": "09:00"
+    },
+    "esperado": -5.0,
+    "esperado_detalle": {
+     "diferencia_min": -300,
+     "desfase_origen_min": 60,
+     "desfase_destino_min": -240,
+     "hora_destino": "04:00",
+     "fecha_destino": "2026-03-25",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 09:00 en Madrid (UTC+01:00) son las 04:00 del 2026-03-25 en Nueva York (UTC-04:00); diferencia -5 h. Caso límite: EE. UU. ya está en horario de verano (8 de marzo) y España todavía no (29 de marzo), la diferencia es de 5 h"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/Madrid",
+     "destino": "Asia/Kathmandu",
+     "fecha": "2026-01-15",
+     "hora": "12:00"
+    },
+    "esperado": 4.75,
+    "esperado_detalle": {
+     "diferencia_min": 285,
+     "desfase_origen_min": 60,
+     "desfase_destino_min": 345,
+     "hora_destino": "16:45",
+     "fecha_destino": "2026-01-15",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Madrid (UTC+01:00) son las 16:45 del 2026-01-15 en Katmandú (UTC+05:45); diferencia +4.75 h. Zona con desfase de 45 minutos: +5:45"
+   },
+   {
+    "entrada": {
+     "origen": "Asia/Tokyo",
+     "destino": "Europe/Madrid",
+     "fecha": "2026-01-01",
+     "hora": "02:00"
+    },
+    "esperado": -8.0,
+    "esperado_detalle": {
+     "diferencia_min": -480,
+     "desfase_origen_min": 540,
+     "desfase_destino_min": 60,
+     "hora_destino": "18:00",
+     "fecha_destino": "2025-12-31",
+     "dia_relativo": -1,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 02:00 en Tokio (UTC+09:00) son las 18:00 del 2025-12-31 en Madrid (UTC+01:00); diferencia -8 h. Caso límite: cambia el día (31 de diciembre)"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/Madrid",
+     "destino": "Europe/Madrid",
+     "fecha": "2026-07-15",
+     "hora": "12:00"
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "diferencia_min": 0,
+     "desfase_origen_min": 120,
+     "desfase_destino_min": 120,
+     "hora_destino": "12:00",
+     "fecha_destino": "2026-07-15",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Madrid (UTC+02:00) son las 12:00 del 2026-07-15 en Madrid (UTC+02:00); diferencia +0 h. Caso límite: mismo lugar, diferencia 0"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/Madrid",
+     "destino": "Atlantic/Canary",
+     "fecha": "2026-03-29",
+     "hora": "01:30"
+    },
+    "esperado": -1.0,
+    "esperado_detalle": {
+     "diferencia_min": -60,
+     "desfase_origen_min": 60,
+     "desfase_destino_min": 0,
+     "hora_destino": "00:30",
+     "fecha_destino": "2026-03-29",
+     "dia_relativo": 0,
+     "ambigua": 0
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 01:30 en Madrid (UTC+01:00) son las 00:30 del 2026-03-29 en Canarias (Las Palmas) (UTC+00:00); diferencia -1 h. Caso límite: media hora antes del cambio de hora de primavera; Canarias va siempre una hora por detrás"
+   },
+   {
+    "entrada": {
+     "origen": "Europe/Madrid",
+     "destino": "America/New_York",
+     "fecha": "2026-10-25",
+     "hora": "02:30"
+    },
+    "esperado": -6.0,
+    "esperado_detalle": {
+     "diferencia_min": -360,
+     "desfase_origen_min": 120,
+     "desfase_destino_min": -240,
+     "hora_destino": "20:30",
+     "fecha_destino": "2026-10-24",
+     "dia_relativo": -1,
+     "ambigua": 1
+    },
+    "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 02:30 en Madrid (UTC+02:00) son las 20:30 del 2026-10-24 en Nueva York (UTC-04:00); diferencia -6 h. Caso límite: la hora 02:30 se repite el 25 de octubre (RD 236/2002, art. 3); se toma la primera aparición (UTC+2)"
+   }
+  ],
+  "referencias": [
+   "IANA, Time Zone Database («Time Zones»): «contains code and data that represent the history of local time for many representative locations worldwide» and «is updated periodically to reflect changes made by political bodies to time zone boundaries, UTC offsets, and daylight-saving rules» (https://www.iana.org/time-zones; página abierta y comprobada el 21/12/2026, versión 2026f)",
+   "Real Decreto 236/2002, de 1 de marzo, por el que se establece la hora de verano, BOE núm. 53, de 2 de marzo de 2002, BOE-A-2002-4221, artículos 1 a 3 (texto abierto y comprobado el 21/12/2026) https://www.boe.es/buscar/act.php?id=BOE-A-2002-4221"
+  ]
+ },
+ "tema": {
+  "id": "calc-diferencia-horaria",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "diferencia_horaria",
+  "slug": "calculadora-diferencia-horaria-entre-ciudades",
+  "titulo_provisional": "Calculadora de diferencia horaria: qué hora es en otra ciudad",
+  "palabras_clave": [
+   "calculadora diferencia horaria",
+   "diferencia horaria entre ciudades",
+   "que hora es en nueva york",
+   "diferencia horaria españa nueva york",
+   "calcular hora en otro pais",
+   "conversor de zonas horarias",
+   "diferencia horaria con japon",
+   "cuantas horas de diferencia hay con mexico"
+  ],
+  "grupo": "diferencia_horaria",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": [
+  "www.iana.org"
+ ]
+}

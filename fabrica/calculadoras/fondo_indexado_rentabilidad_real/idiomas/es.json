@@ -1,0 +1,89 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora de rentabilidad real de un fondo indexado",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Es una simulación: la rentabilidad no está garantizada.",
+  "aviso_texto": "Tanto la rentabilidad como la inflación son hipótesis que escribes tú: la calculadora no usa datos de mercado ni de ningún fondo concreto. La rentabilidad no está garantizada, un fondo puede perder valor y la cifra es antes de comisiones e impuestos. El resultado supone la misma rentabilidad e inflación todos los años y aportaciones al final de cada mes.",
+  "nota_metodo": "Calcula el capital final con interés compuesto mensual y lo expresa en euros de hoy dividiéndolo por (1 + inflación)^años, el mismo razonamiento del ejemplo del Banco de España: con un 2 % de inflación hacen falta 102 euros para comprar lo que antes costaba 100. El Banco de España define el tipo de interés real como el tipo nominal menos la inflación; esa resta es una aproximación que se muestra junto al tipo real exacto. Esta deflactación de la cifra final es una deducción propia a partir de ese ejemplo, no una fórmula literal de la fuente. Tu caso concreto puede variar.",
+  "formula_html": "Con i = (1+r)^(1/12) − 1 y N = 12·años: capital final = C0·(1+i)^N + A·((1+i)^N − 1)/i; valor en euros de hoy = capital final / (1+inflación)^años. Tipo real según el Banco de España ≈ r − inflación; tipo real exacto = (1+r)/(1+inflación) − 1."
+ },
+ "t": {
+  "titulo": "Cuánto valdrá tu fondo en euros de hoy",
+  "ejemplo": "Valores de ejemplo: cámbialos por los tuyos.",
+  "capital_inicial": "Capital que ya tienes invertido",
+  "aportacion": "Aportación cada mes",
+  "anios": "Plazo",
+  "rentabilidad": "Rentabilidad anual supuesta",
+  "inflacion": "Inflación anual supuesta",
+  "ayuda": "Ambas cifras son hipótesis tuyas, no datos: la rentabilidad no está garantizada y la inflación futura no se conoce.",
+  "res_real": "Valor estimado en euros de hoy",
+  "nota_cifra": "Tras {a} años, descontada la inflación y antes de impuestos y comisiones",
+  "res_nominal": "Capital final en euros de entonces",
+  "res_aportado": "Total aportado (con el capital inicial)",
+  "res_perdida": "Poder adquisitivo que se lleva la inflación",
+  "res_tipo_bde": "Tipo real aproximado (rentabilidad − inflación)",
+  "res_tipo_exacto": "Tipo real exacto por año",
+  "graf_titulo": "Capital año a año: en euros de entonces y en euros de hoy",
+  "leg_nominal": "En euros de cada año",
+  "leg_real": "En euros de hoy",
+  "tabla_resumen": "Ver la tabla año a año",
+  "th_anio": "Año",
+  "th_aportado": "Aportado",
+  "th_nominal": "Euros de entonces",
+  "th_real": "Euros de hoy",
+  "aria_graf": "Barras con el capital de cada año en euros de entonces y en euros de hoy",
+  "leer": "Año {a}: {n} en euros de entonces, {r} en euros de hoy, aportado {p}.",
+  "voz": "Valor estimado en euros de hoy: {r}. Capital final sin descontar la inflación: {n}."
+ },
+ "err": {
+  "capital_inicial": "El capital inicial debe ser un número igual o mayor que 0.",
+  "aportacion": "La aportación debe ser un número igual o mayor que 0.",
+  "rentabilidad": "La rentabilidad debe estar entre −50 % y 100 %.",
+  "inflacion": "La inflación debe estar entre −10 % y 50 %.",
+  "anios": "El plazo debe ser un número entero de años entre 1 y 60."
+ },
+ "cfg": {
+  "campos": {
+   "capital_inicial": {
+    "min": 0,
+    "max": 10000000000,
+    "rmin": 0,
+    "rmax": 100000,
+    "paso_rango": 500,
+    "valor": 5000
+   },
+   "aportacion": {
+    "min": 0,
+    "max": 1000000000,
+    "rmin": 0,
+    "rmax": 2000,
+    "paso_rango": 10,
+    "valor": 200
+   },
+   "anios": {
+    "min": 1,
+    "max": 60,
+    "rmin": 1,
+    "rmax": 40,
+    "paso_rango": 1,
+    "valor": 20
+   },
+   "rentabilidad": {
+    "min": -50,
+    "max": 100,
+    "rmin": -5,
+    "rmax": 15,
+    "paso_rango": 0.1,
+    "valor": 6
+   },
+   "inflacion": {
+    "min": -10,
+    "max": 50,
+    "rmin": -2,
+    "rmax": 10,
+    "paso_rango": 0.1,
+    "valor": 2.5
+   }
+  }
+ }
+}

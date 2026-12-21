@@ -1,0 +1,179 @@
+{
+ "formula": {
+  "id": "fondo_indexado_rentabilidad_real",
+  "descripcion": "Valor en euros de hoy (descontada la inflación) del capital que alcanzará un fondo con capital inicial y aportaciones mensuales, con rentabilidad e inflación anuales que escribe el usuario; incluye el tipo real aproximado y el exacto.",
+  "fuente": "Banco de España, preguntas frecuentes de política monetaria: «Tipos de interés nominales y reales» (el tipo de interés real es el nominal menos la inflación; ejemplo del 5 % nominal y 2 % de inflación)",
+  "url_fuente": "https://www.bde.es/wbe/es/areas-actuacion/politica-monetaria/preguntas-frecuentes/papel-tipos-interes/tipos-de-interes-nominales-y-reales.html",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Banco de España, «Tipos de interés nominales y reales» (página abierta y leída el 21/12/2026): «El tipo de interés real se define como el tipo de interés nominal menos la inflación» y ejemplo: 100 € al 5 % nominal dan 105 € al año; con un 2 % de inflación hacen falta 102 € para comprar lo que costaba 100 €, y el tipo real es del 3 %. Ese ejemplo se reproduce como caso de prueba. La deflactación del capital final entre (1+inflación)^años, el interés compuesto mensual y la suma de aportaciones (serie geométrica) son deducción matemática propia, no cifras de la fuente; los esperados salen de una simulación independiente mes a mes con Decimal.",
+   "Buscadas sin éxito: no se halló en CNMV ni finanzasparatodos.es una página abierta que defina la rentabilidad real; por eso solo se cita al Banco de España."
+  ],
+  "formula": "Con i = (1+r)^(1/12) − 1 y N = 12·años: capital final = C0·(1+i)^N + A·((1+i)^N − 1)/i (si i = 0, C0 + A·N); valor en euros de hoy = capital final / (1+inflación)^años; tipo real aproximado = r − inflación; tipo real exacto = (1+r)/(1+inflación) − 1",
+  "verificado_el": "2026-12-21",
+  "modulo": "fondo_indexado_rentabilidad_real",
+  "avisos_obligatorios": [
+   "La rentabilidad no está garantizada"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "capital_inicial": 1000,
+     "aportacion": 100,
+     "rentabilidad": 0,
+     "inflacion": 0,
+     "anios": 10
+    },
+    "esperado": 13000.0,
+    "esperado_detalle": {
+     "capital_final": 13000.0,
+     "total_aportado": 13000.0,
+     "tipo_real_bde": 0.0,
+     "tipo_real_exacto": 0.0
+    },
+    "origen": "Sin rentabilidad ni inflación: 1.000 + 100·120 meses = 13.000 € (suma simple)"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 100,
+     "aportacion": 0,
+     "rentabilidad": 5,
+     "inflacion": 2,
+     "anios": 1
+    },
+    "esperado": 102.9412,
+    "esperado_detalle": {
+     "capital_final": 105.0,
+     "total_aportado": 100.0,
+     "tipo_real_bde": 3.0,
+     "tipo_real_exacto": 2.9412
+    },
+    "origen": "Ejemplo del Banco de España (100 € al 5 % nominal, 2 % de inflación, 1 año): 105 €; 105/1,02 = 102,94 € de hoy; tipo real 5−2 = 3 % (aproximado, BdE) y 2,94 % (exacto)"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 10000,
+     "aportacion": 0,
+     "rentabilidad": 7,
+     "inflacion": 2.5,
+     "anios": 20
+    },
+    "esperado": 23615.5599,
+    "esperado_detalle": {
+     "capital_final": 38696.8446,
+     "total_aportado": 10000.0,
+     "tipo_real_bde": 4.5,
+     "tipo_real_exacto": 4.3902
+    },
+    "origen": "Simulación con Decimal: 10.000·1,07^20 = 38.696,84 € y precios ×1,025 cada año durante 20 años"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 0,
+     "aportacion": 200,
+     "rentabilidad": 6,
+     "inflacion": 3,
+     "anios": 30
+    },
+    "esperado": 80297.2884,
+    "esperado_detalle": {
+     "capital_final": 194902.5946,
+     "total_aportado": 72000.0,
+     "tipo_real_bde": 3.0,
+     "tipo_real_exacto": 2.9126
+    },
+    "origen": "Simulación mes a mes con Decimal (i = 1,06^(1/12)−1, 360 meses, aportación al final del mes) y precios ×1,03 cada año durante 30 años"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 5000,
+     "aportacion": 50,
+     "rentabilidad": 2,
+     "inflacion": 4,
+     "anios": 15
+    },
+    "esperado": 9550.6414,
+    "esperado_detalle": {
+     "capital_final": 17200.1656,
+     "total_aportado": 14000.0,
+     "tipo_real_bde": -2.0,
+     "tipo_real_exacto": -1.9231
+    },
+    "origen": "Simulación mes a mes con Decimal, inflación mayor que la rentabilidad (tipo real negativo)"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 2000,
+     "aportacion": 150,
+     "rentabilidad": 3,
+     "inflacion": -1,
+     "anios": 5
+    },
+    "esperado": 12624.4144,
+    "esperado_detalle": {
+     "capital_final": 12005.6924,
+     "total_aportado": 11000.0,
+     "tipo_real_bde": 4.0,
+     "tipo_real_exacto": 4.0404
+    },
+    "origen": "Simulación mes a mes con Decimal con inflación negativa (deflación del 1 %)"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 3000,
+     "aportacion": 0,
+     "rentabilidad": -5,
+     "inflacion": 2,
+     "anios": 3
+    },
+    "esperado": 2423.7708,
+    "esperado_detalle": {
+     "capital_final": 2572.125,
+     "total_aportado": 3000.0,
+     "tipo_real_bde": -7.0,
+     "tipo_real_exacto": -6.8627
+    },
+    "origen": "Rentabilidad negativa (−5 % anual) sin aportaciones: 3.000·0,95^3 = 2.572,125 € y precios ×1,02 tres años"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 0,
+     "aportacion": 100,
+     "rentabilidad": 100,
+     "inflacion": 50,
+     "anios": 1
+    },
+    "esperado": 1121.1436,
+    "esperado_detalle": {
+     "capital_final": 1681.7154,
+     "total_aportado": 1200.0,
+     "tipo_real_bde": 50.0,
+     "tipo_real_exacto": 33.3333
+    },
+    "origen": "Límite superior: 100 % de rentabilidad y 50 % de inflación en 1 año, simulación mes a mes con Decimal (i = 2^(1/12)−1)"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-fondo-indexado-rentabilidad-real",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "fondo_indexado_rentabilidad_real",
+  "slug": "calculadora-fondo-indexado-rentabilidad-real-inflacion",
+  "titulo_provisional": "Calculadora de rentabilidad real de un fondo indexado (descontando la inflación)",
+  "palabras_clave": [
+   "calculadora rentabilidad real inversion",
+   "rentabilidad real descontando inflacion",
+   "calculadora fondo indexado con inflacion",
+   "cuanto valdra mi inversion con la inflacion",
+   "rentabilidad nominal y real",
+   "simulador fondo indexado aportaciones mensuales",
+   "poder adquisitivo de mis ahorros invertidos",
+   "inversion a largo plazo ajustada a inflacion"
+  ],
+  "grupo": "fondo_indexado_rentabilidad_real",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

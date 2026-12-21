@@ -1,0 +1,88 @@
+{
+ "meta": {
+  "nombre_corto": "Realrendite-Rechner für Indexfonds",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Das ist eine Simulation: Die Rendite ist nicht garantiert.",
+  "aviso_texto": "Rendite und Inflation sind Annahmen, die Sie selbst eingeben: Der Rechner verwendet keine Marktdaten und keinen bestimmten Fonds. Die Rendite ist nicht garantiert, ein Fonds kann an Wert verlieren, und die Zahl gilt vor Kosten und Steuern. Das Ergebnis unterstellt jedes Jahr dieselbe Rendite und Inflation sowie Einzahlungen am Ende jedes Monats.",
+  "nota_metodo": "Der Rechner berechnet das Endkapital mit monatlicher Verzinsung und rechnet es in heutige Euro um, indem er es durch (1 + Inflation)^Jahre teilt. Die Deutsche Bundesbank beschreibt Realzinsen als um die Geldentwertung bereinigte Nominalzinsen (Monatsbericht Juli 2017). Die einfache Differenz Rendite minus Inflation wird als Näherung neben dem exakten Realzins angezeigt. Die Umrechnung des Endkapitals ist eine eigene Ableitung, keine wörtliche Formel der Quelle. Ihr konkreter Fall kann abweichen.",
+  "formula_html": "Mit i = (1+r)^(1/12) − 1 und N = 12·Jahre: Endkapital = K0·(1+i)^N + E·((1+i)^N − 1)/i; Wert in heutigen Euro = Endkapital / (1+Inflation)^Jahre. Realzins näherungsweise ≈ r − Inflation; exakter Realzins = (1+r)/(1+Inflation) − 1."
+ },
+ "t": {
+  "titulo": "Was Ihr Fonds in heutigen Euro wert sein wird",
+  "capital_inicial": "Bereits angelegtes Kapital",
+  "aportacion": "Einzahlung pro Monat",
+  "anios": "Laufzeit",
+  "rentabilidad": "Angenommene jährliche Rendite",
+  "inflacion": "Angenommene jährliche Inflation",
+  "ayuda": "Beide Werte sind Ihre Annahmen, keine Daten: Die Rendite ist nicht garantiert, und die künftige Inflation ist unbekannt.",
+  "res_real": "Geschätzter Wert in heutigen Euro",
+  "nota_cifra": "Nach {a} Jahren, inflationsbereinigt und vor Steuern und Kosten",
+  "res_nominal": "Endkapital in Euro von dann",
+  "res_aportado": "Summe der Einzahlungen (mit Startkapital)",
+  "res_perdida": "Kaufkraft, die die Inflation kostet",
+  "res_tipo_bde": "Realzins näherungsweise (Rendite − Inflation)",
+  "res_tipo_exacto": "Exakter Realzins pro Jahr",
+  "graf_titulo": "Kapital Jahr für Jahr: in Euro von dann und in heutigen Euro",
+  "leg_nominal": "In Euro des jeweiligen Jahres",
+  "leg_real": "In heutigen Euro",
+  "tabla_resumen": "Tabelle Jahr für Jahr anzeigen",
+  "th_anio": "Jahr",
+  "th_aportado": "Eingezahlt",
+  "th_nominal": "Euro von dann",
+  "th_real": "Heutige Euro",
+  "aria_graf": "Balken mit dem Kapital jedes Jahres in Euro von dann und in heutigen Euro",
+  "leer": "Jahr {a}: {n} in Euro von dann, {r} in heutigen Euro, eingezahlt {p}.",
+  "voz": "Geschätzter Wert in heutigen Euro: {r}. Endkapital ohne Inflationsabzug: {n}."
+ },
+ "err": {
+  "capital_inicial": "Das Startkapital muss eine Zahl von 0 oder mehr sein.",
+  "aportacion": "Die Einzahlung muss eine Zahl von 0 oder mehr sein.",
+  "rentabilidad": "Die Rendite muss zwischen −50 % und 100 % liegen.",
+  "inflacion": "Die Inflation muss zwischen −10 % und 50 % liegen.",
+  "anios": "Die Laufzeit muss eine ganze Zahl zwischen 1 und 60 Jahren sein."
+ },
+ "cfg": {
+  "campos": {
+   "capital_inicial": {
+    "min": 0,
+    "max": 10000000000,
+    "rmin": 0,
+    "rmax": 100000,
+    "paso_rango": 500,
+    "valor": 5000
+   },
+   "aportacion": {
+    "min": 0,
+    "max": 1000000000,
+    "rmin": 0,
+    "rmax": 2000,
+    "paso_rango": 10,
+    "valor": 200
+   },
+   "anios": {
+    "min": 1,
+    "max": 60,
+    "rmin": 1,
+    "rmax": 40,
+    "paso_rango": 1,
+    "valor": 20
+   },
+   "rentabilidad": {
+    "min": -50,
+    "max": 100,
+    "rmin": -5,
+    "rmax": 15,
+    "paso_rango": 0.1,
+    "valor": 6
+   },
+   "inflacion": {
+    "min": -10,
+    "max": 50,
+    "rmin": -2,
+    "rmax": 10,
+    "paso_rango": 0.1,
+    "valor": 2.5
+   }
+  }
+ }
+}

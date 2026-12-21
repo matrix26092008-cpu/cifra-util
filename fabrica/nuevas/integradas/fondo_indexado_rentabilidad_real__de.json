@@ -1,0 +1,180 @@
+{
+ "formula": {
+  "id": "fondo_indexado_rentabilidad_real__de",
+  "descripcion": "Wert in heutigen Euro (nach Abzug der Inflation) des Kapitals, das ein Fonds mit Startkapital und monatlichen Einzahlungen erreicht; jährliche Rendite und Inflation gibt der Nutzer vor; mit näherungsweisem und exaktem Realzins.",
+  "fuente": "Deutsche Bundesbank, Monatsbericht Juli 2017, «Zur Verzinsung privater Finanzanlagen unter Berücksichtigung von Inflation und Steuern», S. 71: «Realzinsen (Nominalzinsen bereinigt um die Geldentwertung)»",
+  "url_fuente": "https://www.bundesbank.de/resource/blob/693428/7556a1e8cac093fb0ebe73f6e0d4f275/mL/2017-07-zinsbesteuerung-data.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Deutsche Bundesbank, Monatsbericht Juli 2017, Aufsatz «Zur Verzinsung privater Finanzanlagen unter Berücksichtigung von Inflation und Steuern» (PDF geöffnet und mit pdftotext gelesen am 21.12.2026): «die kurzfristigen Realzinsen (Nominalzinsen bereinigt um die Geldentwertung)». Die Quelle enthält keine Formel und kein Zahlenbeispiel dieser Rechnung: die Umrechnung des Endkapitals durch (1+Inflation)^Jahre, die monatliche Verzinsung und die Summe der Einzahlungen (geometrische Reihe) sind eigene mathematische Ableitung; die erwarteten Werte stammen aus einer unabhängigen Monatssimulation mit Decimal."
+  ],
+  "formula": "Mit i = (1+r)^(1/12) − 1 und N = 12·Jahre: Endkapital = K0·(1+i)^N + E·((1+i)^N − 1)/i (bei i = 0: K0 + E·N); Wert in heutigen Euro = Endkapital / (1+Inflation)^Jahre; Realzins näherungsweise = r − Inflation; exakter Realzins = (1+r)/(1+Inflation) − 1",
+  "verificado_el": "2026-12-21",
+  "modulo": "fondo_indexado_rentabilidad_real",
+  "avisos_obligatorios": [
+   "Die Rendite ist nicht garantiert"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "capital_inicial": 1000,
+     "aportacion": 100,
+     "rentabilidad": 0,
+     "inflacion": 0,
+     "anios": 10
+    },
+    "esperado": 13000.0,
+    "esperado_detalle": {
+     "capital_final": 13000.0,
+     "total_aportado": 13000.0,
+     "tipo_real_bde": 0.0,
+     "tipo_real_exacto": 0.0
+    },
+    "origen": "Ohne Rendite und Inflation: 1.000 + 100·120 Monate = 13.000 € (einfache Summe)"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 100,
+     "aportacion": 0,
+     "rentabilidad": 5,
+     "inflacion": 2,
+     "anios": 1
+    },
+    "esperado": 102.9412,
+    "esperado_detalle": {
+     "capital_final": 105.0,
+     "total_aportado": 100.0,
+     "tipo_real_bde": 3.0,
+     "tipo_real_exacto": 2.9412
+    },
+    "origen": "Rechnung: 100 € bei 5 % nominal und 2 % Inflation nach 1 Jahr: 105 €; 105/1,02 = 102,94 € in heutigen Euro; Realzins 5−2 = 3 % (Näherung) und 2,94 % (exakt)"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 10000,
+     "aportacion": 0,
+     "rentabilidad": 7,
+     "inflacion": 2.5,
+     "anios": 20
+    },
+    "esperado": 23615.5599,
+    "esperado_detalle": {
+     "capital_final": 38696.8446,
+     "total_aportado": 10000.0,
+     "tipo_real_bde": 4.5,
+     "tipo_real_exacto": 4.3902
+    },
+    "origen": "Simulation mit Decimal: 10.000·1,07^20 = 38.696,84 € und Preise ×1,025 pro Jahr über 20 Jahre"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 0,
+     "aportacion": 200,
+     "rentabilidad": 6,
+     "inflacion": 3,
+     "anios": 30
+    },
+    "esperado": 80297.2884,
+    "esperado_detalle": {
+     "capital_final": 194902.5946,
+     "total_aportado": 72000.0,
+     "tipo_real_bde": 3.0,
+     "tipo_real_exacto": 2.9126
+    },
+    "origen": "Monatssimulation mit Decimal (i = 1,06^(1/12)−1, 360 Monate, Einzahlung am Monatsende) und Preise ×1,03 pro Jahr über 30 Jahre"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 5000,
+     "aportacion": 50,
+     "rentabilidad": 2,
+     "inflacion": 4,
+     "anios": 15
+    },
+    "esperado": 9550.6414,
+    "esperado_detalle": {
+     "capital_final": 17200.1656,
+     "total_aportado": 14000.0,
+     "tipo_real_bde": -2.0,
+     "tipo_real_exacto": -1.9231
+    },
+    "origen": "Monatssimulation mit Decimal, Inflation höher als die Rendite (negativer Realzins)"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 2000,
+     "aportacion": 150,
+     "rentabilidad": 3,
+     "inflacion": -1,
+     "anios": 5
+    },
+    "esperado": 12624.4144,
+    "esperado_detalle": {
+     "capital_final": 12005.6924,
+     "total_aportado": 11000.0,
+     "tipo_real_bde": 4.0,
+     "tipo_real_exacto": 4.0404
+    },
+    "origen": "Monatssimulation mit Decimal bei negativer Inflation (Deflation von 1 %)"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 3000,
+     "aportacion": 0,
+     "rentabilidad": -5,
+     "inflacion": 2,
+     "anios": 3
+    },
+    "esperado": 2423.7708,
+    "esperado_detalle": {
+     "capital_final": 2572.125,
+     "total_aportado": 3000.0,
+     "tipo_real_bde": -7.0,
+     "tipo_real_exacto": -6.8627
+    },
+    "origen": "Negative Rendite (−5 % pro Jahr) ohne Einzahlungen: 3.000·0,95^3 = 2.572,125 € und Preise ×1,02 über drei Jahre"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 0,
+     "aportacion": 100,
+     "rentabilidad": 100,
+     "inflacion": 50,
+     "anios": 1
+    },
+    "esperado": 1121.1436,
+    "esperado_detalle": {
+     "capital_final": 1681.7154,
+     "total_aportado": 1200.0,
+     "tipo_real_bde": 50.0,
+     "tipo_real_exacto": 33.3333
+    },
+    "origen": "Obergrenze: 100 % Rendite und 50 % Inflation in 1 Jahr, Monatssimulation mit Decimal (i = 2^(1/12)−1)"
+   }
+  ],
+  "calculadora": "fondo_indexado_rentabilidad_real",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-fondo-indexado-rentabilidad-real-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "fondo_indexado_rentabilidad_real__de",
+  "slug": "realrendite-rechner-indexfonds-inflation",
+  "titulo_provisional": "Realrendite-Rechner: Indexfonds nach Inflation",
+  "palabras_clave": [
+   "realrendite rechner",
+   "realrendite berechnen inflation",
+   "indexfonds rechner mit inflation",
+   "etf sparplan inflationsbereinigt",
+   "kaufkraft sparplan rechner",
+   "nominalrendite realrendite",
+   "wert in heutigen euro berechnen"
+  ],
+  "idioma": "de",
+  "pais": "DE",
+  "grupo": "fondo_indexado_rentabilidad_real"
+ },
+ "dominios_nuevos": []
+}

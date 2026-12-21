@@ -12,9 +12,11 @@
   "revista.dgt.es",
   "sede.agenciatributaria.gob.es",
   "service.destatis.de",
+  "syrte.obspm.fr",
   "technology.blog.gov.uk",
   "www.bafin.de",
   "www.bancaditalia.it",
+  "www.banque-france.fr",
   "www.bde.es",
   "www.bipm.org",
   "www.bls.gov",
@@ -33,6 +35,7 @@
   "www.finanzasparatodos.es",
   "www.gesetze-im-internet.de",
   "www.gov.uk",
+  "www.iana.org",
   "www.idae.es",
   "www.inc-conso.fr",
   "www.ine.es",
@@ -54,6 +57,7 @@
   "www.normattiva.it",
   "www.ofgem.gov.uk",
   "www.powerlifting.sport",
+  "www.ptb.de",
   "www.sanidad.gob.es",
   "www.seg-social.es",
   "www.umweltbundesamt.de",
@@ -33036,6 +33040,1647 @@
      "origen": "A mano: in un anno 10.000 € × 0,024 = 240 € e il tasso equivalente coincide con il tasso, 2,4 %"
     }
    ]
+  },
+  {
+   "id": "diferencia_horaria",
+   "descripcion": "Hora en otra ciudad y diferencia horaria entre dos ciudades, con la base de datos de zonas horarias IANA, el cambio de hora de verano y el cambio de día.",
+   "fuente": "Real Decreto 236/2002, de 1 de marzo, por el que se establece la hora de verano (BOE-A-2002-4221), artículos 1 a 3: el período de la hora de verano «comenzará el último domingo del mes de marzo de cada año a las dos horas de la madrugada (la una hora de la madrugada en Canarias)» y «terminará el último domingo del mes de octubre de cada año, a las tres horas de la madrugada (las dos horas de la madrugada en Canarias)», con adelanto y retraso de sesenta minutos. Los desfases de otras zonas salen de la base de datos de zonas horarias IANA.",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-4221",
+   "tipo_fuente": "oficial",
+   "formula": "hora en destino = hora en origen − desfase de origen + desfase de destino; diferencia horaria = desfase de destino − desfase de origen (desfases respecto a UTC en esa fecha y hora, según la base de datos IANA)",
+   "verificado_el": "2026-12-21",
+   "modulo": "diferencia_horaria",
+   "avisos_obligatorios": [
+    "Los gobiernos pueden cambiar sus horarios"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "origen": "Europe/Madrid",
+      "destino": "America/New_York",
+      "fecha": "2026-01-15",
+      "hora": "12:00"
+     },
+     "esperado": -6.0,
+     "esperado_detalle": {
+      "diferencia_min": -360,
+      "desfase_origen_min": 60,
+      "desfase_destino_min": -300,
+      "hora_destino": "06:00",
+      "fecha_destino": "2026-01-15",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Madrid (UTC+01:00) son las 06:00 del 2026-01-15 en Nueva York (UTC-05:00); diferencia -6 h. Invierno en ambos lados: 1 y −5 respecto a UTC"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/Madrid",
+      "destino": "Asia/Tokyo",
+      "fecha": "2026-07-15",
+      "hora": "12:00"
+     },
+     "esperado": 7.0,
+     "esperado_detalle": {
+      "diferencia_min": 420,
+      "desfase_origen_min": 120,
+      "desfase_destino_min": 540,
+      "hora_destino": "19:00",
+      "fecha_destino": "2026-07-15",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Madrid (UTC+02:00) son las 19:00 del 2026-07-15 en Tokio (UTC+09:00); diferencia +7 h. Verano en España (RD 236/2002): +2 frente a Japón +9, que no cambia de hora"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/Madrid",
+      "destino": "America/New_York",
+      "fecha": "2026-03-25",
+      "hora": "09:00"
+     },
+     "esperado": -5.0,
+     "esperado_detalle": {
+      "diferencia_min": -300,
+      "desfase_origen_min": 60,
+      "desfase_destino_min": -240,
+      "hora_destino": "04:00",
+      "fecha_destino": "2026-03-25",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 09:00 en Madrid (UTC+01:00) son las 04:00 del 2026-03-25 en Nueva York (UTC-04:00); diferencia -5 h. Caso límite: EE. UU. ya está en horario de verano (8 de marzo) y España todavía no (29 de marzo), la diferencia es de 5 h"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/Madrid",
+      "destino": "Asia/Kathmandu",
+      "fecha": "2026-01-15",
+      "hora": "12:00"
+     },
+     "esperado": 4.75,
+     "esperado_detalle": {
+      "diferencia_min": 285,
+      "desfase_origen_min": 60,
+      "desfase_destino_min": 345,
+      "hora_destino": "16:45",
+      "fecha_destino": "2026-01-15",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Madrid (UTC+01:00) son las 16:45 del 2026-01-15 en Katmandú (UTC+05:45); diferencia +4.75 h. Zona con desfase de 45 minutos: +5:45"
+    },
+    {
+     "entrada": {
+      "origen": "Asia/Tokyo",
+      "destino": "Europe/Madrid",
+      "fecha": "2026-01-01",
+      "hora": "02:00"
+     },
+     "esperado": -8.0,
+     "esperado_detalle": {
+      "diferencia_min": -480,
+      "desfase_origen_min": 540,
+      "desfase_destino_min": 60,
+      "hora_destino": "18:00",
+      "fecha_destino": "2025-12-31",
+      "dia_relativo": -1,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 02:00 en Tokio (UTC+09:00) son las 18:00 del 2025-12-31 en Madrid (UTC+01:00); diferencia -8 h. Caso límite: cambia el día (31 de diciembre)"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/Madrid",
+      "destino": "Europe/Madrid",
+      "fecha": "2026-07-15",
+      "hora": "12:00"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "diferencia_min": 0,
+      "desfase_origen_min": 120,
+      "desfase_destino_min": 120,
+      "hora_destino": "12:00",
+      "fecha_destino": "2026-07-15",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Madrid (UTC+02:00) son las 12:00 del 2026-07-15 en Madrid (UTC+02:00); diferencia +0 h. Caso límite: mismo lugar, diferencia 0"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/Madrid",
+      "destino": "Atlantic/Canary",
+      "fecha": "2026-03-29",
+      "hora": "01:30"
+     },
+     "esperado": -1.0,
+     "esperado_detalle": {
+      "diferencia_min": -60,
+      "desfase_origen_min": 60,
+      "desfase_destino_min": 0,
+      "hora_destino": "00:30",
+      "fecha_destino": "2026-03-29",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 01:30 en Madrid (UTC+01:00) son las 00:30 del 2026-03-29 en Canarias (Las Palmas) (UTC+00:00); diferencia -1 h. Caso límite: media hora antes del cambio de hora de primavera; Canarias va siempre una hora por detrás"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/Madrid",
+      "destino": "America/New_York",
+      "fecha": "2026-10-25",
+      "hora": "02:30"
+     },
+     "esperado": -6.0,
+     "esperado_detalle": {
+      "diferencia_min": -360,
+      "desfase_origen_min": 120,
+      "desfase_destino_min": -240,
+      "hora_destino": "20:30",
+      "fecha_destino": "2026-10-24",
+      "dia_relativo": -1,
+      "ambigua": 1
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 02:30 en Madrid (UTC+02:00) son las 20:30 del 2026-10-24 en Nueva York (UTC-04:00); diferencia -6 h. Caso límite: la hora 02:30 se repite el 25 de octubre (RD 236/2002, art. 3); se toma la primera aparición (UTC+2)"
+    }
+   ],
+   "referencias": [
+    "IANA, Time Zone Database («Time Zones»): «contains code and data that represent the history of local time for many representative locations worldwide» and «is updated periodically to reflect changes made by political bodies to time zone boundaries, UTC offsets, and daylight-saving rules» (https://www.iana.org/time-zones; página abierta y comprobada el 21/12/2026, versión 2026f)",
+    "Real Decreto 236/2002, de 1 de marzo, por el que se establece la hora de verano, BOE núm. 53, de 2 de marzo de 2002, BOE-A-2002-4221, artículos 1 a 3 (texto abierto y comprobado el 21/12/2026) https://www.boe.es/buscar/act.php?id=BOE-A-2002-4221"
+   ]
+  },
+  {
+   "id": "diferencia_horaria__de",
+   "descripcion": "Uhrzeit in einer anderen Stadt und Zeitunterschied zwischen zwei Städten mit der IANA-Zeitzonendatenbank, Sommerzeit und Datumswechsel.",
+   "fuente": "Physikalisch-Technische Bundesanstalt (PTB), «Realisation of Legal Time in Germany»: das Zeitgesetz legt die Mitteleuropäische Zeit MEZ bzw. Sommerzeit MESZ als gesetzliche Zeit fest, «CET = UTC + 1h, CEST = UTC + 2h», und seit 2002 gilt die Sommerzeit «between the last Sunday of March and the last Sunday of October»; die PTB ist vom Zeitgesetz mit der Realisierung der gesetzlichen Zeit beauftragt. Die Versätze anderer Zonen stammen aus der IANA-Zeitzonendatenbank.",
+   "url_fuente": "https://www.ptb.de/cms/en/ptb/fachabteilungen/abt4/fb-44/ag-441/realisation-of-legal-time-in-germany.html",
+   "tipo_fuente": "oficial",
+   "formula": "Zielzeit = Ausgangszeit − Versatz Ausgangsort + Versatz Zielort; Zeitunterschied = Versatz Zielort − Versatz Ausgangsort (Versatz zu UTC an diesem Datum und dieser Uhrzeit, aus der IANA-Datenbank)",
+   "verificado_el": "2026-12-21",
+   "modulo": "diferencia_horaria",
+   "avisos_obligatorios": [
+    "Staaten können ihre Zeitregeln"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "origen": "Europe/Berlin",
+      "destino": "Asia/Tokyo",
+      "fecha": "2026-07-15",
+      "hora": "12:00"
+     },
+     "esperado": 7.0,
+     "esperado_detalle": {
+      "diferencia_min": 420,
+      "desfase_origen_min": 120,
+      "desfase_destino_min": 540,
+      "hora_destino": "19:00",
+      "fecha_destino": "2026-07-15",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Berlín (UTC+02:00) son las 19:00 del 2026-07-15 en Tokio (UTC+09:00); diferencia +7 h. CEST (+2) frente a Japón +9"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/Berlin",
+      "destino": "America/New_York",
+      "fecha": "2026-01-15",
+      "hora": "12:00"
+     },
+     "esperado": -6.0,
+     "esperado_detalle": {
+      "diferencia_min": -360,
+      "desfase_origen_min": 60,
+      "desfase_destino_min": -300,
+      "hora_destino": "06:00",
+      "fecha_destino": "2026-01-15",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Berlín (UTC+01:00) son las 06:00 del 2026-01-15 en Nueva York (UTC-05:00); diferencia -6 h. Invierno: +1 y -5"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/Berlin",
+      "destino": "Asia/Kolkata",
+      "fecha": "2026-01-15",
+      "hora": "12:00"
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "diferencia_min": 270,
+      "desfase_origen_min": 60,
+      "desfase_destino_min": 330,
+      "hora_destino": "16:30",
+      "fecha_destino": "2026-01-15",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Berlín (UTC+01:00) son las 16:30 del 2026-01-15 en Calcuta / Bombay (India) (UTC+05:30); diferencia +4.5 h. Zona con desfase de 30 minutos: +5:30"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/Berlin",
+      "destino": "Pacific/Auckland",
+      "fecha": "2026-12-21",
+      "hora": "20:00"
+     },
+     "esperado": 12.0,
+     "esperado_detalle": {
+      "diferencia_min": 720,
+      "desfase_origen_min": 60,
+      "desfase_destino_min": 780,
+      "hora_destino": "08:00",
+      "fecha_destino": "2026-12-22",
+      "dia_relativo": 1,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 20:00 en Berlín (UTC+01:00) son las 08:00 del 2026-12-22 en Auckland (UTC+13:00); diferencia +12 h. Caso límite: cambia el día, Nueva Zelanda +13 en diciembre"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/Berlin",
+      "destino": "Europe/London",
+      "fecha": "2026-03-29",
+      "hora": "01:30"
+     },
+     "esperado": -1.0,
+     "esperado_detalle": {
+      "diferencia_min": -60,
+      "desfase_origen_min": 60,
+      "desfase_destino_min": 0,
+      "hora_destino": "00:30",
+      "fecha_destino": "2026-03-29",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 01:30 en Berlín (UTC+01:00) son las 00:30 del 2026-03-29 en Londres (UTC+00:00); diferencia -1 h. Caso límite: media hora antes del cambio a la hora de verano (ese día dura 23 horas)"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/Berlin",
+      "destino": "Europe/Berlin",
+      "fecha": "2026-07-15",
+      "hora": "12:00"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "diferencia_min": 0,
+      "desfase_origen_min": 120,
+      "desfase_destino_min": 120,
+      "hora_destino": "12:00",
+      "fecha_destino": "2026-07-15",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Berlín (UTC+02:00) son las 12:00 del 2026-07-15 en Berlín (UTC+02:00); diferencia +0 h. Caso límite: mismo lugar, 0 h"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/Berlin",
+      "destino": "America/New_York",
+      "fecha": "2026-10-25",
+      "hora": "02:30"
+     },
+     "esperado": -6.0,
+     "esperado_detalle": {
+      "diferencia_min": -360,
+      "desfase_origen_min": 120,
+      "desfase_destino_min": -240,
+      "hora_destino": "20:30",
+      "fecha_destino": "2026-10-24",
+      "dia_relativo": -1,
+      "ambigua": 1
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 02:30 en Berlín (UTC+02:00) son las 20:30 del 2026-10-24 en Nueva York (UTC-04:00); diferencia -6 h. Caso límite: la hora 02:30 se repite el 25 de octubre; se toma la primera aparición (CEST, UTC+2)"
+    }
+   ],
+   "calculadora": "diferencia_horaria",
+   "idioma": "de",
+   "pais": "DE",
+   "referencias": [
+    "IANA, Time Zone Database («Time Zones»): «contains code and data that represent the history of local time for many representative locations worldwide» and «is updated periodically to reflect changes made by political bodies to time zone boundaries, UTC offsets, and daylight-saving rules» (https://www.iana.org/time-zones; página abierta y comprobada el 21/12/2026, versión 2026f)",
+    "PTB, «Realisation of Legal Time in Germany» (https://www.ptb.de/cms/en/ptb/fachabteilungen/abt4/fb-44/ag-441/realisation-of-legal-time-in-germany.html), página abierta y comprobada el 21/12/2026: MEZ/MESZ como hora legal, UTC+1 y UTC+2, Sommerzeit desde 2002"
+   ]
+  },
+  {
+   "id": "diferencia_horaria__en-gb",
+   "descripcion": "Time in another city and the time difference between two cities, using the IANA time zone database, summer time and date changes.",
+   "fuente": "Summer Time Act 1972, section 1 (legislation.gov.uk): «The time for general purposes in Great Britain shall, during the period of summer time, be one hour in advance of Greenwich mean time», the period being «the period beginning at one o’clock, Greenwich mean time, in the morning of the last Sunday in March and ending at one o’clock, Greenwich mean time, in the morning of the last Sunday in October». Offsets for other zones come from the IANA Time Zone Database.",
+   "url_fuente": "https://www.legislation.gov.uk/ukpga/1972/6/section/1",
+   "tipo_fuente": "oficial",
+   "formula": "destination time = origin time − origin offset + destination offset; time difference = destination offset − origin offset (offsets from UTC on that date and time, from the IANA database)",
+   "verificado_el": "2026-12-21",
+   "modulo": "diferencia_horaria",
+   "avisos_obligatorios": [
+    "Governments can change their clock rules"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "origen": "Europe/London",
+      "destino": "America/New_York",
+      "fecha": "2026-01-15",
+      "hora": "12:00"
+     },
+     "esperado": -5.0,
+     "esperado_detalle": {
+      "diferencia_min": -300,
+      "desfase_origen_min": 0,
+      "desfase_destino_min": -300,
+      "hora_destino": "07:00",
+      "fecha_destino": "2026-01-15",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Londres (UTC+00:00) son las 07:00 del 2026-01-15 en Nueva York (UTC-05:00); diferencia -5 h. Invierno en ambos: 0 y -5"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/London",
+      "destino": "America/New_York",
+      "fecha": "2026-10-28",
+      "hora": "12:00"
+     },
+     "esperado": -4.0,
+     "esperado_detalle": {
+      "diferencia_min": -240,
+      "desfase_origen_min": 0,
+      "desfase_destino_min": -240,
+      "hora_destino": "08:00",
+      "fecha_destino": "2026-10-28",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Londres (UTC+00:00) son las 08:00 del 2026-10-28 en Nueva York (UTC-04:00); diferencia -4 h. Caso límite: el Reino Unido ya volvió a la hora de invierno (25 de octubre) y EE. UU. todavía no (1 de noviembre): 4 h"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/London",
+      "destino": "Europe/Paris",
+      "fecha": "2026-07-15",
+      "hora": "12:00"
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {
+      "diferencia_min": 60,
+      "desfase_origen_min": 60,
+      "desfase_destino_min": 120,
+      "hora_destino": "13:00",
+      "fecha_destino": "2026-07-15",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Londres (UTC+01:00) son las 13:00 del 2026-07-15 en París (UTC+02:00); diferencia +1 h. Verano en ambos: +1 y +2, diferencia 1 h"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/London",
+      "destino": "Australia/Sydney",
+      "fecha": "2026-01-15",
+      "hora": "22:00"
+     },
+     "esperado": 11.0,
+     "esperado_detalle": {
+      "diferencia_min": 660,
+      "desfase_origen_min": 0,
+      "desfase_destino_min": 660,
+      "hora_destino": "09:00",
+      "fecha_destino": "2026-01-16",
+      "dia_relativo": 1,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 22:00 en Londres (UTC+00:00) son las 09:00 del 2026-01-16 en Sídney (UTC+11:00); diferencia +11 h. Cambia el día: Sídney +11 en enero"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/London",
+      "destino": "Asia/Kolkata",
+      "fecha": "2026-01-15",
+      "hora": "12:00"
+     },
+     "esperado": 5.5,
+     "esperado_detalle": {
+      "diferencia_min": 330,
+      "desfase_origen_min": 0,
+      "desfase_destino_min": 330,
+      "hora_destino": "17:30",
+      "fecha_destino": "2026-01-15",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Londres (UTC+00:00) son las 17:30 del 2026-01-15 en Calcuta / Bombay (India) (UTC+05:30); diferencia +5.5 h. Zona con desfase de 30 minutos: +5:30"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/London",
+      "destino": "Europe/Lisbon",
+      "fecha": "2026-07-15",
+      "hora": "12:00"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "diferencia_min": 0,
+      "desfase_origen_min": 60,
+      "desfase_destino_min": 60,
+      "hora_destino": "12:00",
+      "fecha_destino": "2026-07-15",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Londres (UTC+01:00) son las 12:00 del 2026-07-15 en Lisboa (UTC+01:00); diferencia +0 h. Caso límite: Lisboa y Londres comparten hora, 0 h"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/London",
+      "destino": "Europe/Paris",
+      "fecha": "2026-10-25",
+      "hora": "01:30"
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {
+      "diferencia_min": 60,
+      "desfase_origen_min": 60,
+      "desfase_destino_min": 120,
+      "hora_destino": "02:30",
+      "fecha_destino": "2026-10-25",
+      "dia_relativo": 0,
+      "ambigua": 1
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 01:30 en Londres (UTC+01:00) son las 02:30 del 2026-10-25 en París (UTC+02:00); diferencia +1 h. Caso límite: la hora 01:30 se repite el 25 de octubre (Summer Time Act 1972, art. 1(2)); se toma la primera aparición (UTC+1)"
+    }
+   ],
+   "calculadora": "diferencia_horaria",
+   "idioma": "en-gb",
+   "pais": "GB",
+   "referencias": [
+    "IANA, Time Zone Database («Time Zones»): «contains code and data that represent the history of local time for many representative locations worldwide» and «is updated periodically to reflect changes made by political bodies to time zone boundaries, UTC offsets, and daylight-saving rules» (https://www.iana.org/time-zones; página abierta y comprobada el 21/12/2026, versión 2026f)",
+    "Summer Time Act 1972 (c. 6), section 1, legislation.gov.uk (https://www.legislation.gov.uk/ukpga/1972/6/section/1), texto abierto y comprobado el 21/12/2026; apartado 2 sustituido el 11/3/2002 por S.I. 2002/262"
+   ]
+  },
+  {
+   "id": "diferencia_horaria__en-us",
+   "descripcion": "Time in another city and the time difference between two cities, using the IANA time zone database, daylight saving time and date changes.",
+   "fuente": "NIST (National Institute of Standards and Technology), «Daylight Saving Time Rules»: «daylight saving time in the United States begins at 2:00 a.m. on the second Sunday of March» and ends «at 2:00 a.m. on the first Sunday of November»; it is not observed in Hawaii, American Samoa, Guam, Puerto Rico, the Virgin Islands and most of Arizona, and «daylight saving time and time zones are regulated by the U. S. Department of Transportation, not by NIST». Offsets for other zones come from the IANA Time Zone Database.",
+   "url_fuente": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst",
+   "tipo_fuente": "oficial",
+   "formula": "destination time = origin time − origin offset + destination offset; time difference = destination offset − origin offset (offsets from UTC on that date and time, from the IANA database)",
+   "verificado_el": "2026-12-21",
+   "modulo": "diferencia_horaria",
+   "avisos_obligatorios": [
+    "Governments can change their clock rules"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "origen": "America/New_York",
+      "destino": "Europe/London",
+      "fecha": "2026-01-15",
+      "hora": "09:00"
+     },
+     "esperado": 5.0,
+     "esperado_detalle": {
+      "diferencia_min": 300,
+      "desfase_origen_min": -300,
+      "desfase_destino_min": 0,
+      "hora_destino": "14:00",
+      "fecha_destino": "2026-01-15",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 09:00 en Nueva York (UTC-05:00) son las 14:00 del 2026-01-15 en Londres (UTC+00:00); diferencia +5 h. Invierno en ambos lados: -5 y 0 respecto a UTC"
+    },
+    {
+     "entrada": {
+      "origen": "America/New_York",
+      "destino": "Europe/London",
+      "fecha": "2026-03-20",
+      "hora": "09:00"
+     },
+     "esperado": 4.0,
+     "esperado_detalle": {
+      "diferencia_min": 240,
+      "desfase_origen_min": -240,
+      "desfase_destino_min": 0,
+      "hora_destino": "13:00",
+      "fecha_destino": "2026-03-20",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 09:00 en Nueva York (UTC-04:00) son las 13:00 del 2026-03-20 en Londres (UTC+00:00); diferencia +4 h. Caso límite: EE. UU. ya está en horario de verano (8 de marzo, NIST) y el Reino Unido todavía no (29 de marzo): 4 h"
+    },
+    {
+     "entrada": {
+      "origen": "America/New_York",
+      "destino": "Asia/Tokyo",
+      "fecha": "2026-07-15",
+      "hora": "12:00"
+     },
+     "esperado": 13.0,
+     "esperado_detalle": {
+      "diferencia_min": 780,
+      "desfase_origen_min": -240,
+      "desfase_destino_min": 540,
+      "hora_destino": "01:00",
+      "fecha_destino": "2026-07-16",
+      "dia_relativo": 1,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Nueva York (UTC-04:00) son las 01:00 del 2026-07-16 en Tokio (UTC+09:00); diferencia +13 h. Verano en Nueva York (-4) frente a Japón +9"
+    },
+    {
+     "entrada": {
+      "origen": "America/Phoenix",
+      "destino": "America/Denver",
+      "fecha": "2026-07-15",
+      "hora": "12:00"
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {
+      "diferencia_min": 60,
+      "desfase_origen_min": -420,
+      "desfase_destino_min": -360,
+      "hora_destino": "13:00",
+      "fecha_destino": "2026-07-15",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Phoenix (UTC-07:00) son las 13:00 del 2026-07-15 en Denver (UTC-06:00); diferencia +1 h. Arizona no cambia de hora, Denver sí: 1 h en verano"
+    },
+    {
+     "entrada": {
+      "origen": "America/Phoenix",
+      "destino": "America/Denver",
+      "fecha": "2026-01-15",
+      "hora": "12:00"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "diferencia_min": 0,
+      "desfase_origen_min": -420,
+      "desfase_destino_min": -420,
+      "hora_destino": "12:00",
+      "fecha_destino": "2026-01-15",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Phoenix (UTC-07:00) son las 12:00 del 2026-01-15 en Denver (UTC-07:00); diferencia +0 h. Caso límite: en invierno Arizona y Denver coinciden, 0 h"
+    },
+    {
+     "entrada": {
+      "origen": "Pacific/Honolulu",
+      "destino": "America/New_York",
+      "fecha": "2026-07-15",
+      "hora": "06:00"
+     },
+     "esperado": 6.0,
+     "esperado_detalle": {
+      "diferencia_min": 360,
+      "desfase_origen_min": -600,
+      "desfase_destino_min": -240,
+      "hora_destino": "12:00",
+      "fecha_destino": "2026-07-15",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 06:00 en Honolulu (UTC-10:00) son las 12:00 del 2026-07-15 en Nueva York (UTC-04:00); diferencia +6 h. Hawái no cambia de hora: -10 frente a -4"
+    },
+    {
+     "entrada": {
+      "origen": "America/New_York",
+      "destino": "Asia/Kolkata",
+      "fecha": "2026-07-15",
+      "hora": "12:00"
+     },
+     "esperado": 9.5,
+     "esperado_detalle": {
+      "diferencia_min": 570,
+      "desfase_origen_min": -240,
+      "desfase_destino_min": 330,
+      "hora_destino": "21:30",
+      "fecha_destino": "2026-07-15",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en Nueva York (UTC-04:00) son las 21:30 del 2026-07-15 en Calcuta / Bombay (India) (UTC+05:30); diferencia +9.5 h. Zona con desfase de 30 minutos: +5:30"
+    },
+    {
+     "entrada": {
+      "origen": "America/New_York",
+      "destino": "Europe/London",
+      "fecha": "2026-11-01",
+      "hora": "01:30"
+     },
+     "esperado": 4.0,
+     "esperado_detalle": {
+      "diferencia_min": 240,
+      "desfase_origen_min": -240,
+      "desfase_destino_min": 0,
+      "hora_destino": "05:30",
+      "fecha_destino": "2026-11-01",
+      "dia_relativo": 0,
+      "ambigua": 1
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 01:30 en Nueva York (UTC-04:00) son las 05:30 del 2026-11-01 en Londres (UTC+00:00); diferencia +4 h. Caso límite: la hora 01:30 se repite el 1 de noviembre; se toma la primera aparición (UTC-4)"
+    }
+   ],
+   "calculadora": "diferencia_horaria",
+   "idioma": "en-us",
+   "pais": "US",
+   "referencias": [
+    "IANA, Time Zone Database («Time Zones»): «contains code and data that represent the history of local time for many representative locations worldwide» and «is updated periodically to reflect changes made by political bodies to time zone boundaries, UTC offsets, and daylight-saving rules» (https://www.iana.org/time-zones; página abierta y comprobada el 21/12/2026, versión 2026f)",
+    "NIST, «Daylight Saving Time Rules», Time and Frequency Division (https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst), página abierta y comprobada el 21/12/2026: reglas de 2026 (8 de marzo a 1 de noviembre), regulación por el Departamento de Transporte y territorios sin horario de verano"
+   ]
+  },
+  {
+   "id": "diferencia_horaria__fr",
+   "descripcion": "Heure dans une autre ville et décalage horaire entre deux villes, avec la base de données de fuseaux horaires IANA, l’heure d’été et le changement de jour.",
+   "fuente": "Observatoire de Paris, SYRTE (Références Nationales de Temps), «Heure d’été, heure d’hiver, saut de seconde dans UTC(OP)»: «L’heure d’hiver correspond en France à UTC+1 et l’heure d’été à UTC+2», avec le calendrier fixé par la Commission européenne jusqu’à 2031 (2027 : 28 mars et 31 octobre). Les décalages des autres zones viennent de la base de données IANA.",
+   "url_fuente": "https://syrte.obspm.fr/spip/fr/services/ref-temps/article/heure-d-ete-heure-d-hiver-saut-de-seconde-dans-utc-op-differences-tai-utc.html",
+   "tipo_fuente": "oficial",
+   "formula": "heure d’arrivée = heure de départ − décalage de départ + décalage d’arrivée ; décalage horaire = décalage d’arrivée − décalage de départ (décalages par rapport à UTC à cette date et cette heure, selon la base IANA)",
+   "verificado_el": "2026-12-21",
+   "modulo": "diferencia_horaria",
+   "avisos_obligatorios": [
+    "Les États peuvent modifier leurs règles horaires"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "origen": "Europe/Paris",
+      "destino": "America/Toronto",
+      "fecha": "2026-03-25",
+      "hora": "09:00"
+     },
+     "esperado": -5.0,
+     "esperado_detalle": {
+      "diferencia_min": -300,
+      "desfase_origen_min": 60,
+      "desfase_destino_min": -240,
+      "hora_destino": "04:00",
+      "fecha_destino": "2026-03-25",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 09:00 en París (UTC+01:00) son las 04:00 del 2026-03-25 en Toronto (UTC-04:00); diferencia -5 h. Caso límite: Canadá ya está en horario de verano (8 de marzo) y Francia todavía no (29 de marzo): 5 h"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/Paris",
+      "destino": "Asia/Tokyo",
+      "fecha": "2026-01-15",
+      "hora": "12:00"
+     },
+     "esperado": 8.0,
+     "esperado_detalle": {
+      "diferencia_min": 480,
+      "desfase_origen_min": 60,
+      "desfase_destino_min": 540,
+      "hora_destino": "20:00",
+      "fecha_destino": "2026-01-15",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en París (UTC+01:00) son las 20:00 del 2026-01-15 en Tokio (UTC+09:00); diferencia +8 h. Invierno en Francia (+1) frente a Japón +9"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/Paris",
+      "destino": "America/Santiago",
+      "fecha": "2026-01-15",
+      "hora": "12:00"
+     },
+     "esperado": -4.0,
+     "esperado_detalle": {
+      "diferencia_min": -240,
+      "desfase_origen_min": 60,
+      "desfase_destino_min": -180,
+      "hora_destino": "08:00",
+      "fecha_destino": "2026-01-15",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en París (UTC+01:00) son las 08:00 del 2026-01-15 en Santiago de Chile (UTC-03:00); diferencia -4 h. Hemisferio sur en verano: Chile -3"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/Paris",
+      "destino": "America/St_Johns",
+      "fecha": "2026-01-15",
+      "hora": "12:00"
+     },
+     "esperado": -4.5,
+     "esperado_detalle": {
+      "diferencia_min": -270,
+      "desfase_origen_min": 60,
+      "desfase_destino_min": -210,
+      "hora_destino": "07:30",
+      "fecha_destino": "2026-01-15",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en París (UTC+01:00) son las 07:30 del 2026-01-15 en San Juan de Terranova (UTC-03:30); diferencia -4.5 h. Zona con desfase de 30 minutos: -3:30"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/Paris",
+      "destino": "America/Sao_Paulo",
+      "fecha": "2026-07-15",
+      "hora": "12:00"
+     },
+     "esperado": -5.0,
+     "esperado_detalle": {
+      "diferencia_min": -300,
+      "desfase_origen_min": 120,
+      "desfase_destino_min": -180,
+      "hora_destino": "07:00",
+      "fecha_destino": "2026-07-15",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en París (UTC+02:00) son las 07:00 del 2026-07-15 en São Paulo (UTC-03:00); diferencia -5 h. Verano en Francia (+2) frente a Brasil -3"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/Paris",
+      "destino": "Australia/Sydney",
+      "fecha": "2026-07-15",
+      "hora": "22:00"
+     },
+     "esperado": 8.0,
+     "esperado_detalle": {
+      "diferencia_min": 480,
+      "desfase_origen_min": 120,
+      "desfase_destino_min": 600,
+      "hora_destino": "06:00",
+      "fecha_destino": "2026-07-16",
+      "dia_relativo": 1,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 22:00 en París (UTC+02:00) son las 06:00 del 2026-07-16 en Sídney (UTC+10:00); diferencia +8 h. Caso límite: cambia el día, Sídney +10 en invierno austral"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/Paris",
+      "destino": "America/Mexico_City",
+      "fecha": "2026-07-15",
+      "hora": "12:00"
+     },
+     "esperado": -8.0,
+     "esperado_detalle": {
+      "diferencia_min": -480,
+      "desfase_origen_min": 120,
+      "desfase_destino_min": -360,
+      "hora_destino": "04:00",
+      "fecha_destino": "2026-07-15",
+      "dia_relativo": 0,
+      "ambigua": 0
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 12:00 en París (UTC+02:00) son las 04:00 del 2026-07-15 en Ciudad de México (UTC-06:00); diferencia -8 h. México no cambia de hora desde 2022: -6"
+    },
+    {
+     "entrada": {
+      "origen": "Europe/Paris",
+      "destino": "Europe/Paris",
+      "fecha": "2026-10-25",
+      "hora": "02:30"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "diferencia_min": 0,
+      "desfase_origen_min": 120,
+      "desfase_destino_min": 120,
+      "hora_destino": "02:30",
+      "fecha_destino": "2026-10-25",
+      "dia_relativo": 0,
+      "ambigua": 1
+     },
+     "origen": "Cálculo independiente con GNU date y la base tzdata del sistema (no zoneinfo): las 02:30 en París (UTC+02:00) son las 02:30 del 2026-10-25 en París (UTC+02:00); diferencia +0 h. Caso límite: la hora 02:30 se repite el 25 de octubre; se toma la primera aparición (UTC+2)"
+    }
+   ],
+   "calculadora": "diferencia_horaria",
+   "idioma": "fr",
+   "pais": "FR",
+   "referencias": [
+    "IANA, Time Zone Database («Time Zones»): «contains code and data that represent the history of local time for many representative locations worldwide» and «is updated periodically to reflect changes made by political bodies to time zone boundaries, UTC offsets, and daylight-saving rules» (https://www.iana.org/time-zones; página abierta y comprobada el 21/12/2026, versión 2026f)",
+    "Observatoire de Paris, SYRTE, «Heure d’été, heure d’hiver, saut de seconde dans UTC(OP), différences TAI-UTC» (https://syrte.obspm.fr/spip/fr/services/ref-temps/article/heure-d-ete-heure-d-hiver-saut-de-seconde-dans-utc-op-differences-tai-utc.html), página abierta y comprobada el 21/12/2026: UTC+1 en invierno, UTC+2 en verano y calendario 2027-2031"
+   ]
+  },
+  {
+   "id": "ahorro_cambio_tarifa_luz",
+   "descripcion": "Ahorro anual (y mensual, y neto tras una penalización) al pasar de una tarifa de electricidad a otra, a partir de la potencia contratada, el consumo anual y los precios del término de potencia y del de energía que escribe el usuario.",
+   "fuente": "Comisión Nacional de los Mercados y la Competencia (CNMC), Circular 3/2020 (BOE-A-2020-1066), apartado de facturación: potencia contratada por el precio del término de potencia, prorrateada por días, y energía consumida por el precio del término de energía; guía informativa y página de la CNMC sobre comercialización y suministro eléctrico",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1066",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "CNMC, Circular 3/2020, de 15 de enero, texto consolidado en el BOE (PDF https://www.boe.es/buscar/pdf/2020/BOE-A-2020-1066-consolidado.pdf abierto y leído el 21/12/2026): «La facturación por potencia contratada será el sumatorio resultante de multiplicar la potencia contratada en cada período horario por el precio del término de potencia correspondiente», prorrateada por el número de días del periodo de facturación, y «el término de facturación de energía consumida será el sumatorio resultante de multiplicar la energía activa consumida […] por el precio del término de energía correspondiente». Es la metodología de los peajes; aquí se aplica la misma estructura a los precios de cada oferta (término de potencia y de energía), con los precios que escribe el usuario.",
+    "CNMC, «Guía informativa para los consumidores de electricidad» (enero 2022, PDF abierto y leído): el comparador pide código postal, consumo anual en kWh y potencia contratada y ordena por importe anual; recomienda mirar las cláusulas de penalización por terminación anticipada. CNMC, «Comercialización y suministro eléctrico» (página abierta): el término de potencia es fijo y depende de la potencia contratada y el de energía de lo que se consume; el cambio de comercializador es gratuito, pero una cláusula de permanencia puede acarrear penalización. El año de 365 días, la suma de los dos términos y el ahorro como diferencia son aritmética propia, sin impuestos; los esperados se han calculado con fracciones exactas sumando el término de potencia día a día."
+   ],
+   "formula": "Coste anual = P·p_pot·365 + E·p_ene (P kW, p_pot €/kW·día, E kWh/año, p_ene €/kWh); ahorro anual = coste actual − coste nuevo; ahorro neto = ahorro − penalización; meses para recuperar = penalización/(ahorro/12)",
+   "verificado_el": "2026-12-21",
+   "modulo": "ahorro_cambio_tarifa_luz",
+   "avisos_obligatorios": [
+    "Los precios de ejemplo no son ofertas reales"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "potencia": 4.6,
+      "consumo_anual": 3000,
+      "precio_potencia_actual": 0.1,
+      "precio_energia_actual": 0.15,
+      "precio_potencia_nueva": 0.09,
+      "precio_energia_nueva": 0.12,
+      "penalizacion": 0
+     },
+     "esperado": 106.79,
+     "esperado_detalle": {
+      "coste_actual": 617.9,
+      "coste_nuevo": 511.11,
+      "ahorro_mensual": 8.899166666666666,
+      "ahorro_porcentaje": 17.282731833630038,
+      "ahorro_primer_anio_neto": 106.79,
+      "meses_recuperar_penalizacion": 0.0
+     },
+     "origen": "Aritmética a mano: actual 4,6·0,10·365 + 3000·0,15 = 167,90 + 450 = 617,90 €; nueva 4,6·0,09·365 + 3000·0,12 = 151,11 + 360 = 511,11 €; ahorro 106,79 €"
+    },
+    {
+     "entrada": {
+      "potencia": 4.6,
+      "consumo_anual": 3000,
+      "precio_potencia_actual": 0.1,
+      "precio_energia_actual": 0.15,
+      "precio_potencia_nueva": 0.09,
+      "precio_energia_nueva": 0.12,
+      "penalizacion": 60
+     },
+     "esperado": 106.79,
+     "esperado_detalle": {
+      "coste_actual": 617.9,
+      "coste_nuevo": 511.11,
+      "ahorro_mensual": 8.899166666666666,
+      "ahorro_porcentaje": 17.282731833630038,
+      "ahorro_primer_anio_neto": 46.79,
+      "meses_recuperar_penalizacion": 6.742204326247776
+     },
+     "origen": "Mismo caso con 60 € de penalización: ahorro neto 106,79 − 60 = 46,79 € y 60 / (106,79/12) = 6,74 meses"
+    },
+    {
+     "entrada": {
+      "potencia": 3.45,
+      "consumo_anual": 2500,
+      "precio_potencia_actual": 0.08,
+      "precio_energia_actual": 0.18,
+      "precio_potencia_nueva": 0.08,
+      "precio_energia_nueva": 0.14,
+      "penalizacion": 0
+     },
+     "esperado": 100.0,
+     "esperado_detalle": {
+      "coste_actual": 550.74,
+      "coste_nuevo": 450.74,
+      "ahorro_mensual": 8.333333333333334,
+      "ahorro_porcentaje": 18.157388241275374,
+      "ahorro_primer_anio_neto": 100.0,
+      "meses_recuperar_penalizacion": 0.0
+     },
+     "origen": "Solo cambia la energía: 2.500 kWh · (0,18 − 0,14) = 100 € (la potencia cuesta igual en ambas)"
+    },
+    {
+     "entrada": {
+      "potencia": 5.75,
+      "consumo_anual": 4200,
+      "precio_potencia_actual": 0.07,
+      "precio_energia_actual": 0.12,
+      "precio_potencia_nueva": 0.09,
+      "precio_energia_nueva": 0.13,
+      "penalizacion": 0
+     },
+     "esperado": -83.975,
+     "esperado_detalle": {
+      "coste_actual": 650.9125,
+      "coste_nuevo": 734.8875,
+      "ahorro_mensual": -6.997916666666667,
+      "ahorro_porcentaje": -12.901119582125094,
+      "ahorro_primer_anio_neto": -83.975,
+      "meses_recuperar_penalizacion": 0.0
+     },
+     "origen": "Oferta nueva más cara: actual 5,75·0,07·365 + 4.200·0,12 = 650,9125; nueva 5,75·0,09·365 + 4.200·0,13 = 734,8875; ahorro −83,975 €"
+    },
+    {
+     "entrada": {
+      "potencia": 3.3,
+      "consumo_anual": 0,
+      "precio_potencia_actual": 0.12,
+      "precio_energia_actual": 0.1,
+      "precio_potencia_nueva": 0.1,
+      "precio_energia_nueva": 0.2,
+      "penalizacion": 0
+     },
+     "esperado": 24.09,
+     "esperado_detalle": {
+      "coste_actual": 144.54,
+      "coste_nuevo": 120.45,
+      "ahorro_mensual": 2.0075,
+      "ahorro_porcentaje": 16.666666666666668,
+      "ahorro_primer_anio_neto": 24.09,
+      "meses_recuperar_penalizacion": 0.0
+     },
+     "origen": "Límite sin consumo: solo potencia, 3,3·365·(0,12 − 0,10) = 24,09 €"
+    },
+    {
+     "entrada": {
+      "potencia": 3.3,
+      "consumo_anual": 2000,
+      "precio_potencia_actual": 0.1,
+      "precio_energia_actual": 0.1,
+      "precio_potencia_nueva": 0.1,
+      "precio_energia_nueva": 0.1,
+      "penalizacion": 0
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "coste_actual": 320.45,
+      "coste_nuevo": 320.45,
+      "ahorro_mensual": 0.0,
+      "ahorro_porcentaje": 0.0,
+      "ahorro_primer_anio_neto": 0.0,
+      "meses_recuperar_penalizacion": 0.0
+     },
+     "origen": "Límite sin diferencia: precios iguales, ahorro 0 y coste 3,3·0,1·365 + 2.000·0,1 = 320,45 €"
+    },
+    {
+     "entrada": {
+      "potencia": 10,
+      "consumo_anual": 12000,
+      "precio_potencia_actual": 0.0,
+      "precio_energia_actual": 0.2,
+      "precio_potencia_nueva": 0.05,
+      "precio_energia_nueva": 0.18,
+      "penalizacion": 150
+     },
+     "esperado": 57.5,
+     "esperado_detalle": {
+      "coste_actual": 2400.0,
+      "coste_nuevo": 2342.5,
+      "ahorro_mensual": 4.791666666666667,
+      "ahorro_porcentaje": 2.3958333333333335,
+      "ahorro_primer_anio_neto": -92.5,
+      "meses_recuperar_penalizacion": 31.304347826086957
+     },
+     "origen": "Límite potencia gratis y 150 € de penalización: actual 12.000·0,20 = 2.400 €; nueva 10·0,05·365 + 12.000·0,18 = 2.342,50 €; ahorro 57,50; 150/(57,5/12) = 31,30 meses"
+    },
+    {
+     "entrada": {
+      "potencia": 4.6,
+      "consumo_anual": 2000,
+      "precio_potencia_actual": 0.1,
+      "precio_energia_actual": 0.14,
+      "precio_potencia_nueva": 0.11,
+      "precio_energia_nueva": 0.14,
+      "penalizacion": 40
+     },
+     "esperado": -16.79,
+     "esperado_detalle": {
+      "coste_actual": 447.9,
+      "coste_nuevo": 464.69,
+      "ahorro_mensual": -1.3991666666666667,
+      "ahorro_porcentaje": -3.748604599240902,
+      "ahorro_primer_anio_neto": -56.79
+     },
+     "origen": "Oferta más cara con penalización: ahorro −16,79 €, neto −56,79 € (no se recupera)"
+    }
+   ]
+  },
+  {
+   "id": "fondo_indexado_rentabilidad_real",
+   "descripcion": "Valor en euros de hoy (descontada la inflación) del capital que alcanzará un fondo con capital inicial y aportaciones mensuales, con rentabilidad e inflación anuales que escribe el usuario; incluye el tipo real aproximado y el exacto.",
+   "fuente": "Banco de España, preguntas frecuentes de política monetaria: «Tipos de interés nominales y reales» (el tipo de interés real es el nominal menos la inflación; ejemplo del 5 % nominal y 2 % de inflación)",
+   "url_fuente": "https://www.bde.es/wbe/es/areas-actuacion/politica-monetaria/preguntas-frecuentes/papel-tipos-interes/tipos-de-interes-nominales-y-reales.html",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Banco de España, «Tipos de interés nominales y reales» (página abierta y leída el 21/12/2026): «El tipo de interés real se define como el tipo de interés nominal menos la inflación» y ejemplo: 100 € al 5 % nominal dan 105 € al año; con un 2 % de inflación hacen falta 102 € para comprar lo que costaba 100 €, y el tipo real es del 3 %. Ese ejemplo se reproduce como caso de prueba. La deflactación del capital final entre (1+inflación)^años, el interés compuesto mensual y la suma de aportaciones (serie geométrica) son deducción matemática propia, no cifras de la fuente; los esperados salen de una simulación independiente mes a mes con Decimal.",
+    "Buscadas sin éxito: no se halló en CNMV ni finanzasparatodos.es una página abierta que defina la rentabilidad real; por eso solo se cita al Banco de España."
+   ],
+   "formula": "Con i = (1+r)^(1/12) − 1 y N = 12·años: capital final = C0·(1+i)^N + A·((1+i)^N − 1)/i (si i = 0, C0 + A·N); valor en euros de hoy = capital final / (1+inflación)^años; tipo real aproximado = r − inflación; tipo real exacto = (1+r)/(1+inflación) − 1",
+   "verificado_el": "2026-12-21",
+   "modulo": "fondo_indexado_rentabilidad_real",
+   "avisos_obligatorios": [
+    "La rentabilidad no está garantizada"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital_inicial": 1000,
+      "aportacion": 100,
+      "rentabilidad": 0,
+      "inflacion": 0,
+      "anios": 10
+     },
+     "esperado": 13000.0,
+     "esperado_detalle": {
+      "capital_final": 13000.0,
+      "total_aportado": 13000.0,
+      "tipo_real_bde": 0.0,
+      "tipo_real_exacto": 0.0
+     },
+     "origen": "Sin rentabilidad ni inflación: 1.000 + 100·120 meses = 13.000 € (suma simple)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 100,
+      "aportacion": 0,
+      "rentabilidad": 5,
+      "inflacion": 2,
+      "anios": 1
+     },
+     "esperado": 102.9412,
+     "esperado_detalle": {
+      "capital_final": 105.0,
+      "total_aportado": 100.0,
+      "tipo_real_bde": 3.0,
+      "tipo_real_exacto": 2.9412
+     },
+     "origen": "Ejemplo del Banco de España (100 € al 5 % nominal, 2 % de inflación, 1 año): 105 €; 105/1,02 = 102,94 € de hoy; tipo real 5−2 = 3 % (aproximado, BdE) y 2,94 % (exacto)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 10000,
+      "aportacion": 0,
+      "rentabilidad": 7,
+      "inflacion": 2.5,
+      "anios": 20
+     },
+     "esperado": 23615.5599,
+     "esperado_detalle": {
+      "capital_final": 38696.8446,
+      "total_aportado": 10000.0,
+      "tipo_real_bde": 4.5,
+      "tipo_real_exacto": 4.3902
+     },
+     "origen": "Simulación con Decimal: 10.000·1,07^20 = 38.696,84 € y precios ×1,025 cada año durante 20 años"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 200,
+      "rentabilidad": 6,
+      "inflacion": 3,
+      "anios": 30
+     },
+     "esperado": 80297.2884,
+     "esperado_detalle": {
+      "capital_final": 194902.5946,
+      "total_aportado": 72000.0,
+      "tipo_real_bde": 3.0,
+      "tipo_real_exacto": 2.9126
+     },
+     "origen": "Simulación mes a mes con Decimal (i = 1,06^(1/12)−1, 360 meses, aportación al final del mes) y precios ×1,03 cada año durante 30 años"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 5000,
+      "aportacion": 50,
+      "rentabilidad": 2,
+      "inflacion": 4,
+      "anios": 15
+     },
+     "esperado": 9550.6414,
+     "esperado_detalle": {
+      "capital_final": 17200.1656,
+      "total_aportado": 14000.0,
+      "tipo_real_bde": -2.0,
+      "tipo_real_exacto": -1.9231
+     },
+     "origen": "Simulación mes a mes con Decimal, inflación mayor que la rentabilidad (tipo real negativo)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 2000,
+      "aportacion": 150,
+      "rentabilidad": 3,
+      "inflacion": -1,
+      "anios": 5
+     },
+     "esperado": 12624.4144,
+     "esperado_detalle": {
+      "capital_final": 12005.6924,
+      "total_aportado": 11000.0,
+      "tipo_real_bde": 4.0,
+      "tipo_real_exacto": 4.0404
+     },
+     "origen": "Simulación mes a mes con Decimal con inflación negativa (deflación del 1 %)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 3000,
+      "aportacion": 0,
+      "rentabilidad": -5,
+      "inflacion": 2,
+      "anios": 3
+     },
+     "esperado": 2423.7708,
+     "esperado_detalle": {
+      "capital_final": 2572.125,
+      "total_aportado": 3000.0,
+      "tipo_real_bde": -7.0,
+      "tipo_real_exacto": -6.8627
+     },
+     "origen": "Rentabilidad negativa (−5 % anual) sin aportaciones: 3.000·0,95^3 = 2.572,125 € y precios ×1,02 tres años"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 100,
+      "rentabilidad": 100,
+      "inflacion": 50,
+      "anios": 1
+     },
+     "esperado": 1121.1436,
+     "esperado_detalle": {
+      "capital_final": 1681.7154,
+      "total_aportado": 1200.0,
+      "tipo_real_bde": 50.0,
+      "tipo_real_exacto": 33.3333
+     },
+     "origen": "Límite superior: 100 % de rentabilidad y 50 % de inflación en 1 año, simulación mes a mes con Decimal (i = 2^(1/12)−1)"
+    }
+   ]
+  },
+  {
+   "id": "fondo_indexado_rentabilidad_real__de",
+   "descripcion": "Wert in heutigen Euro (nach Abzug der Inflation) des Kapitals, das ein Fonds mit Startkapital und monatlichen Einzahlungen erreicht; jährliche Rendite und Inflation gibt der Nutzer vor; mit näherungsweisem und exaktem Realzins.",
+   "fuente": "Deutsche Bundesbank, Monatsbericht Juli 2017, «Zur Verzinsung privater Finanzanlagen unter Berücksichtigung von Inflation und Steuern», S. 71: «Realzinsen (Nominalzinsen bereinigt um die Geldentwertung)»",
+   "url_fuente": "https://www.bundesbank.de/resource/blob/693428/7556a1e8cac093fb0ebe73f6e0d4f275/mL/2017-07-zinsbesteuerung-data.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Deutsche Bundesbank, Monatsbericht Juli 2017, Aufsatz «Zur Verzinsung privater Finanzanlagen unter Berücksichtigung von Inflation und Steuern» (PDF geöffnet und mit pdftotext gelesen am 21.12.2026): «die kurzfristigen Realzinsen (Nominalzinsen bereinigt um die Geldentwertung)». Die Quelle enthält keine Formel und kein Zahlenbeispiel dieser Rechnung: die Umrechnung des Endkapitals durch (1+Inflation)^Jahre, die monatliche Verzinsung und die Summe der Einzahlungen (geometrische Reihe) sind eigene mathematische Ableitung; die erwarteten Werte stammen aus einer unabhängigen Monatssimulation mit Decimal."
+   ],
+   "formula": "Mit i = (1+r)^(1/12) − 1 und N = 12·Jahre: Endkapital = K0·(1+i)^N + E·((1+i)^N − 1)/i (bei i = 0: K0 + E·N); Wert in heutigen Euro = Endkapital / (1+Inflation)^Jahre; Realzins näherungsweise = r − Inflation; exakter Realzins = (1+r)/(1+Inflation) − 1",
+   "verificado_el": "2026-12-21",
+   "modulo": "fondo_indexado_rentabilidad_real",
+   "avisos_obligatorios": [
+    "Die Rendite ist nicht garantiert"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital_inicial": 1000,
+      "aportacion": 100,
+      "rentabilidad": 0,
+      "inflacion": 0,
+      "anios": 10
+     },
+     "esperado": 13000.0,
+     "esperado_detalle": {
+      "capital_final": 13000.0,
+      "total_aportado": 13000.0,
+      "tipo_real_bde": 0.0,
+      "tipo_real_exacto": 0.0
+     },
+     "origen": "Ohne Rendite und Inflation: 1.000 + 100·120 Monate = 13.000 € (einfache Summe)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 100,
+      "aportacion": 0,
+      "rentabilidad": 5,
+      "inflacion": 2,
+      "anios": 1
+     },
+     "esperado": 102.9412,
+     "esperado_detalle": {
+      "capital_final": 105.0,
+      "total_aportado": 100.0,
+      "tipo_real_bde": 3.0,
+      "tipo_real_exacto": 2.9412
+     },
+     "origen": "Rechnung: 100 € bei 5 % nominal und 2 % Inflation nach 1 Jahr: 105 €; 105/1,02 = 102,94 € in heutigen Euro; Realzins 5−2 = 3 % (Näherung) und 2,94 % (exakt)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 10000,
+      "aportacion": 0,
+      "rentabilidad": 7,
+      "inflacion": 2.5,
+      "anios": 20
+     },
+     "esperado": 23615.5599,
+     "esperado_detalle": {
+      "capital_final": 38696.8446,
+      "total_aportado": 10000.0,
+      "tipo_real_bde": 4.5,
+      "tipo_real_exacto": 4.3902
+     },
+     "origen": "Simulation mit Decimal: 10.000·1,07^20 = 38.696,84 € und Preise ×1,025 pro Jahr über 20 Jahre"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 200,
+      "rentabilidad": 6,
+      "inflacion": 3,
+      "anios": 30
+     },
+     "esperado": 80297.2884,
+     "esperado_detalle": {
+      "capital_final": 194902.5946,
+      "total_aportado": 72000.0,
+      "tipo_real_bde": 3.0,
+      "tipo_real_exacto": 2.9126
+     },
+     "origen": "Monatssimulation mit Decimal (i = 1,06^(1/12)−1, 360 Monate, Einzahlung am Monatsende) und Preise ×1,03 pro Jahr über 30 Jahre"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 5000,
+      "aportacion": 50,
+      "rentabilidad": 2,
+      "inflacion": 4,
+      "anios": 15
+     },
+     "esperado": 9550.6414,
+     "esperado_detalle": {
+      "capital_final": 17200.1656,
+      "total_aportado": 14000.0,
+      "tipo_real_bde": -2.0,
+      "tipo_real_exacto": -1.9231
+     },
+     "origen": "Monatssimulation mit Decimal, Inflation höher als die Rendite (negativer Realzins)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 2000,
+      "aportacion": 150,
+      "rentabilidad": 3,
+      "inflacion": -1,
+      "anios": 5
+     },
+     "esperado": 12624.4144,
+     "esperado_detalle": {
+      "capital_final": 12005.6924,
+      "total_aportado": 11000.0,
+      "tipo_real_bde": 4.0,
+      "tipo_real_exacto": 4.0404
+     },
+     "origen": "Monatssimulation mit Decimal bei negativer Inflation (Deflation von 1 %)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 3000,
+      "aportacion": 0,
+      "rentabilidad": -5,
+      "inflacion": 2,
+      "anios": 3
+     },
+     "esperado": 2423.7708,
+     "esperado_detalle": {
+      "capital_final": 2572.125,
+      "total_aportado": 3000.0,
+      "tipo_real_bde": -7.0,
+      "tipo_real_exacto": -6.8627
+     },
+     "origen": "Negative Rendite (−5 % pro Jahr) ohne Einzahlungen: 3.000·0,95^3 = 2.572,125 € und Preise ×1,02 über drei Jahre"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 100,
+      "rentabilidad": 100,
+      "inflacion": 50,
+      "anios": 1
+     },
+     "esperado": 1121.1436,
+     "esperado_detalle": {
+      "capital_final": 1681.7154,
+      "total_aportado": 1200.0,
+      "tipo_real_bde": 50.0,
+      "tipo_real_exacto": 33.3333
+     },
+     "origen": "Obergrenze: 100 % Rendite und 50 % Inflation in 1 Jahr, Monatssimulation mit Decimal (i = 2^(1/12)−1)"
+    }
+   ],
+   "calculadora": "fondo_indexado_rentabilidad_real",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "fondo_indexado_rentabilidad_real__fr",
+   "descripcion": "Valeur en euros d'aujourd'hui (inflation déduite) du capital atteint par un fonds avec capital de départ et versements mensuels ; rendement annuel et inflation saisis par l'utilisateur ; avec taux réel approché et exact.",
+   "fuente": "Banque de France, ABC de l'économie, «Taux d'intérêt nominal et réel» (février 2023): «Le taux réel, différence entre le taux d'intérêt nominal et le taux d'inflation»; exemple: taux nominal 3 %, taux réel 1 % (3 % − 2 %)",
+   "url_fuente": "https://www.banque-france.fr/system/files/2024-08/eco-bref_taux-interet.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Banque de France, ABC de l'économie, fiche «Taux d'intérêt nominal et réel», février 2023 (PDF ouvert et lu avec pdftotext le 21/12/2026): «Le taux réel, différence entre le taux d'intérêt nominal et le taux d'inflation»; si l'inflation dépasse le taux nominal, le taux réel devient négatif; exemple d'un crédit à 3 % avec 2 % d'inflation: taux réel de 1 % (3 % − 2 %). La conversion du capital final par (1+inflation)^années, les intérêts composés mensuels et la somme des versements (série géométrique) sont une déduction mathématique propre, pas des chiffres de la source; les valeurs attendues viennent d'une simulation mensuelle indépendante avec Decimal."
+   ],
+   "formula": "Avec i = (1+r)^(1/12) − 1 et N = 12·années : capital final = C0·(1+i)^N + V·((1+i)^N − 1)/i (si i = 0 : C0 + V·N) ; valeur en euros d'aujourd'hui = capital final / (1+inflation)^années ; taux réel approché = r − inflation ; taux réel exact = (1+r)/(1+inflation) − 1",
+   "verificado_el": "2026-12-21",
+   "modulo": "fondo_indexado_rentabilidad_real",
+   "avisos_obligatorios": [
+    "Le rendement n'est pas garanti"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital_inicial": 1000,
+      "aportacion": 100,
+      "rentabilidad": 0,
+      "inflacion": 0,
+      "anios": 10
+     },
+     "esperado": 13000.0,
+     "esperado_detalle": {
+      "capital_final": 13000.0,
+      "total_aportado": 13000.0,
+      "tipo_real_bde": 0.0,
+      "tipo_real_exacto": 0.0
+     },
+     "origen": "Sans rendement ni inflation : 1 000 + 100·120 mois = 13 000 € (somme simple)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 100,
+      "aportacion": 0,
+      "rentabilidad": 5,
+      "inflacion": 2,
+      "anios": 1
+     },
+     "esperado": 102.9412,
+     "esperado_detalle": {
+      "capital_final": 105.0,
+      "total_aportado": 100.0,
+      "tipo_real_bde": 3.0,
+      "tipo_real_exacto": 2.9412
+     },
+     "origen": "Calcul : 100 € à 5 % nominal et 2 % d'inflation après 1 an : 105 € ; 105/1,02 = 102,94 € d'aujourd'hui ; taux réel 5−2 = 3 % (approché) et 2,94 % (exact)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 10000,
+      "aportacion": 0,
+      "rentabilidad": 7,
+      "inflacion": 2.5,
+      "anios": 20
+     },
+     "esperado": 23615.5599,
+     "esperado_detalle": {
+      "capital_final": 38696.8446,
+      "total_aportado": 10000.0,
+      "tipo_real_bde": 4.5,
+      "tipo_real_exacto": 4.3902
+     },
+     "origen": "Simulation avec Decimal : 10 000·1,07^20 = 38 696,84 € et prix ×1,025 par an pendant 20 ans"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 200,
+      "rentabilidad": 6,
+      "inflacion": 3,
+      "anios": 30
+     },
+     "esperado": 80297.2884,
+     "esperado_detalle": {
+      "capital_final": 194902.5946,
+      "total_aportado": 72000.0,
+      "tipo_real_bde": 3.0,
+      "tipo_real_exacto": 2.9126
+     },
+     "origen": "Simulation mensuelle avec Decimal (i = 1,06^(1/12)−1, 360 mois, versement en fin de mois) et prix ×1,03 par an pendant 30 ans"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 5000,
+      "aportacion": 50,
+      "rentabilidad": 2,
+      "inflacion": 4,
+      "anios": 15
+     },
+     "esperado": 9550.6414,
+     "esperado_detalle": {
+      "capital_final": 17200.1656,
+      "total_aportado": 14000.0,
+      "tipo_real_bde": -2.0,
+      "tipo_real_exacto": -1.9231
+     },
+     "origen": "Simulation mensuelle avec Decimal, inflation supérieure au rendement (taux réel négatif)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 2000,
+      "aportacion": 150,
+      "rentabilidad": 3,
+      "inflacion": -1,
+      "anios": 5
+     },
+     "esperado": 12624.4144,
+     "esperado_detalle": {
+      "capital_final": 12005.6924,
+      "total_aportado": 11000.0,
+      "tipo_real_bde": 4.0,
+      "tipo_real_exacto": 4.0404
+     },
+     "origen": "Simulation mensuelle avec Decimal avec inflation négative (déflation de 1 %)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 3000,
+      "aportacion": 0,
+      "rentabilidad": -5,
+      "inflacion": 2,
+      "anios": 3
+     },
+     "esperado": 2423.7708,
+     "esperado_detalle": {
+      "capital_final": 2572.125,
+      "total_aportado": 3000.0,
+      "tipo_real_bde": -7.0,
+      "tipo_real_exacto": -6.8627
+     },
+     "origen": "Rendement négatif (−5 % par an) sans versements : 3 000·0,95^3 = 2 572,125 € et prix ×1,02 pendant trois ans"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 100,
+      "rentabilidad": 100,
+      "inflacion": 50,
+      "anios": 1
+     },
+     "esperado": 1121.1436,
+     "esperado_detalle": {
+      "capital_final": 1681.7154,
+      "total_aportado": 1200.0,
+      "tipo_real_bde": 50.0,
+      "tipo_real_exacto": 33.3333
+     },
+     "origen": "Limite haute : 100 % de rendement et 50 % d'inflation sur 1 an, simulation mensuelle avec Decimal (i = 2^(1/12)−1)"
+    }
+   ],
+   "calculadora": "fondo_indexado_rentabilidad_real",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "fondo_indexado_rentabilidad_real__it",
+   "descripcion": "Valore in euro di oggi (al netto dell'inflazione) del capitale raggiunto da un fondo con capitale iniziale e versamenti mensili; rendimento annuo e inflazione inseriti dall'utente; con tasso reale approssimato ed esatto.",
+   "fuente": "Banca d'Italia, quaderno didattico «Tutti x uno», guida per gli insegnanti della scuola secondaria di secondo grado: «TR = (1 + TN)/(1 + I) − 1» e regola empirica «TR = TN − I»; esempio: TN 3 %, I 2 %",
+   "url_fuente": "https://www.bancaditalia.it/pubblicazioni/quaderni-didattici/tuttixuno/72447E_GUIDA_INSEGNANTI_SUPERIORI.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Banca d'Italia, I quaderni didattici, «Tutti x uno», guida per gli insegnanti (scuola secondaria di secondo grado), riquadro «La regola del pollice» (PDF aperto e letto con pdftotext il 21/12/2026): «Il tasso di interesse reale (TR) si calcola tenendo conto del tasso di interesse nominale (TN) e dell'inflazione (I), secondo la formula: TR = (1 + TN)/(1 + I) - 1»; regola empirica TR = TN - I; esempio con TN 3 % e I 2 %: (1+0,03)/(1+0,02) − 1 = 0,0098. La conversione del capitale finale per (1+inflazione)^anni, l'interesse composto mensile e la somma dei versamenti (serie geometrica) sono deduzione matematica propria, non cifre della fonte; i valori attesi vengono da una simulazione mensile indipendente con Decimal."
+   ],
+   "formula": "Con i = (1+r)^(1/12) − 1 e N = 12·anni: capitale finale = C0·(1+i)^N + V·((1+i)^N − 1)/i (se i = 0: C0 + V·N); valore in euro di oggi = capitale finale / (1+inflazione)^anni; tasso reale approssimato = r − inflazione; tasso reale esatto = (1+r)/(1+inflazione) − 1",
+   "verificado_el": "2026-12-21",
+   "modulo": "fondo_indexado_rentabilidad_real",
+   "avisos_obligatorios": [
+    "Il rendimento non è garantito"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital_inicial": 1000,
+      "aportacion": 100,
+      "rentabilidad": 0,
+      "inflacion": 0,
+      "anios": 10
+     },
+     "esperado": 13000.0,
+     "esperado_detalle": {
+      "capital_final": 13000.0,
+      "total_aportado": 13000.0,
+      "tipo_real_bde": 0.0,
+      "tipo_real_exacto": 0.0
+     },
+     "origen": "Senza rendimento né inflazione: 1.000 + 100·120 mesi = 13.000 € (somma semplice)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 100,
+      "aportacion": 0,
+      "rentabilidad": 5,
+      "inflacion": 2,
+      "anios": 1
+     },
+     "esperado": 102.9412,
+     "esperado_detalle": {
+      "capital_final": 105.0,
+      "total_aportado": 100.0,
+      "tipo_real_bde": 3.0,
+      "tipo_real_exacto": 2.9412
+     },
+     "origen": "Calcolo: 100 € al 5 % nominale e 2 % di inflazione dopo 1 anno: 105 €; 105/1,02 = 102,94 € di oggi; tasso reale 5−2 = 3 % (approssimato) e 2,94 % (esatto)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 10000,
+      "aportacion": 0,
+      "rentabilidad": 7,
+      "inflacion": 2.5,
+      "anios": 20
+     },
+     "esperado": 23615.5599,
+     "esperado_detalle": {
+      "capital_final": 38696.8446,
+      "total_aportado": 10000.0,
+      "tipo_real_bde": 4.5,
+      "tipo_real_exacto": 4.3902
+     },
+     "origen": "Simulazione con Decimal: 10.000·1,07^20 = 38.696,84 € e prezzi ×1,025 all'anno per 20 anni"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 200,
+      "rentabilidad": 6,
+      "inflacion": 3,
+      "anios": 30
+     },
+     "esperado": 80297.2884,
+     "esperado_detalle": {
+      "capital_final": 194902.5946,
+      "total_aportado": 72000.0,
+      "tipo_real_bde": 3.0,
+      "tipo_real_exacto": 2.9126
+     },
+     "origen": "Simulazione mensile con Decimal (i = 1,06^(1/12)−1, 360 mesi, versamento a fine mese) e prezzi ×1,03 all'anno per 30 anni"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 5000,
+      "aportacion": 50,
+      "rentabilidad": 2,
+      "inflacion": 4,
+      "anios": 15
+     },
+     "esperado": 9550.6414,
+     "esperado_detalle": {
+      "capital_final": 17200.1656,
+      "total_aportado": 14000.0,
+      "tipo_real_bde": -2.0,
+      "tipo_real_exacto": -1.9231
+     },
+     "origen": "Simulazione mensile con Decimal, inflazione superiore al rendimento (tasso reale negativo)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 2000,
+      "aportacion": 150,
+      "rentabilidad": 3,
+      "inflacion": -1,
+      "anios": 5
+     },
+     "esperado": 12624.4144,
+     "esperado_detalle": {
+      "capital_final": 12005.6924,
+      "total_aportado": 11000.0,
+      "tipo_real_bde": 4.0,
+      "tipo_real_exacto": 4.0404
+     },
+     "origen": "Simulazione mensile con Decimal con inflazione negativa (deflazione dell'1 %)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 3000,
+      "aportacion": 0,
+      "rentabilidad": -5,
+      "inflacion": 2,
+      "anios": 3
+     },
+     "esperado": 2423.7708,
+     "esperado_detalle": {
+      "capital_final": 2572.125,
+      "total_aportado": 3000.0,
+      "tipo_real_bde": -7.0,
+      "tipo_real_exacto": -6.8627
+     },
+     "origen": "Rendimento negativo (−5 % annuo) senza versamenti: 3.000·0,95^3 = 2.572,125 € e prezzi ×1,02 per tre anni"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 100,
+      "rentabilidad": 100,
+      "inflacion": 50,
+      "anios": 1
+     },
+     "esperado": 1121.1436,
+     "esperado_detalle": {
+      "capital_final": 1681.7154,
+      "total_aportado": 1200.0,
+      "tipo_real_bde": 50.0,
+      "tipo_real_exacto": 33.3333
+     },
+     "origen": "Limite superiore: 100 % di rendimento e 50 % di inflazione in 1 anno, simulazione mensile con Decimal (i = 2^(1/12)−1)"
+    }
+   ],
+   "calculadora": "fondo_indexado_rentabilidad_real",
+   "idioma": "it",
+   "pais": "IT"
   }
  ]
 }
