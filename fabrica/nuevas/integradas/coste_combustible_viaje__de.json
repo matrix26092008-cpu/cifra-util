@@ -1,0 +1,142 @@
+{
+ "formula": {
+  "id": "coste_combustible_viaje__de",
+  "descripcion": "Liter und Kosten des Kraftstoffs einer Fahrt aus Strecke, Verbrauch in l/100 km und dem vom Nutzer eingegebenen Preis pro Liter; optional pro Person.",
+  "fuente": "Verordnung über Verbraucherinformationen zu Kraftstoffverbrauch, Stromverbrauch, CO2-Emissionen und Energiekosten neuer Personenkraftwagen (Pkw-EnVKV), § 1 Absatz 2: Einheit für den Kraftstoffverbrauch bei allen flüssigen Kraftstoffen: «Liter je 100 Kilometer»",
+  "url_fuente": "https://www.gesetze-im-internet.de/pkw-envkv/__1.html",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Pkw-EnVKV (gesetze-im-internet.de, Bundesministerium der Justiz; página abierta y leída el 21/12/2026), § 1 Absatz 2: «Bei den Angaben sind als Einheiten zu verwenden 1. für den Kraftstoffverbrauch a) bei allen flüssigen Kraftstoffen: Liter je 100 Kilometer». Con esa definición, litros = km × consumo / 100; el coste y el reparto por persona son productos y divisiones directas. El precio y el consumo los escribe el usuario."
+  ],
+  "formula": "litros = distancia (km) × consumo (l/100 km) / 100; coste = litros × precio por litro; por persona = coste / personas",
+  "verificado_el": "2026-12-21",
+  "modulo": "coste_combustible_viaje",
+  "avisos_obligatorios": [
+   "Orientierungswert",
+   "kein amtlicher Preis"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "distancia_km": 100,
+     "consumo_l100": 6,
+     "precio_litro": 1.5,
+     "personas": 1
+    },
+    "esperado": 9.0,
+    "esperado_detalle": {
+     "litros": 6.0,
+     "coste": 9.0,
+     "coste_persona": 9.0,
+     "coste_km": 0.09
+    },
+    "origen": "Aritmética a mano: 6 l/100 km en 100 km = 6 l; 6 l × 1,50 €/l = 9,00 €; 0,09 €/km"
+   },
+   {
+    "entrada": {
+     "distancia_km": 450,
+     "consumo_l100": 5.5,
+     "precio_litro": 1.6,
+     "personas": 1
+    },
+    "esperado": 39.6,
+    "esperado_detalle": {
+     "litros": 24.75,
+     "coste": 39.6,
+     "coste_persona": 39.6,
+     "coste_km": 0.088
+    },
+    "origen": "Aritmética a mano: 450/100 × 5,5 = 24,75 l; 24,75 × 1,60 = 39,60 €"
+   },
+   {
+    "entrada": {
+     "distancia_km": 600,
+     "consumo_l100": 7.2,
+     "precio_litro": 1.55,
+     "personas": 4
+    },
+    "esperado": 66.96,
+    "esperado_detalle": {
+     "litros": 43.2,
+     "coste": 66.96,
+     "coste_persona": 16.74,
+     "coste_km": 0.1116
+    },
+    "origen": "Aritmética a mano: 6 × 7,2 = 43,2 l; × 1,55 = 66,96 €; entre 4 personas = 16,74 €"
+   },
+   {
+    "entrada": {
+     "distancia_km": 1000,
+     "consumo_l100": 4.5,
+     "precio_litro": 1.4,
+     "personas": 3
+    },
+    "esperado": 63.0,
+    "esperado_detalle": {
+     "litros": 45.0,
+     "coste": 63.0,
+     "coste_persona": 21.0,
+     "coste_km": 0.063
+    },
+    "origen": "Aritmética a mano: 10 × 4,5 = 45 l; × 1,40 = 63,00 €; entre 3 personas = 21,00 €"
+   },
+   {
+    "entrada": {
+     "distancia_km": 0.1,
+     "consumo_l100": 8,
+     "precio_litro": 1.5,
+     "personas": 1
+    },
+    "esperado": 0.012,
+    "esperado_detalle": {
+     "litros": 0.008,
+     "coste": 0.012,
+     "coste_persona": 0.012,
+     "coste_km": 0.12
+    },
+    "origen": "Caso límite, distancia mínima: 0,1 km × 8 l/100 km = 0,008 l; × 1,50 = 0,012 €"
+   },
+   {
+    "entrada": {
+     "distancia_km": 250,
+     "consumo_l100": 6.4,
+     "precio_litro": 0,
+     "personas": 2
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "litros": 16.0,
+     "coste": 0.0,
+     "coste_persona": 0.0,
+     "coste_km": 0.0
+    },
+    "origen": "Caso límite, precio 0: 250/100 × 6,4 = 16 l; coste 0 €"
+   }
+  ],
+  "calculadora": "coste_combustible_viaje",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-coste-combustible-viaje-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "coste_combustible_viaje__de",
+  "slug": "spritkosten-rechner-fahrt",
+  "titulo_provisional": "Spritkostenrechner: Kraftstoffkosten einer Fahrt berechnen",
+  "palabras_clave": [
+   "spritkosten rechner",
+   "spritkosten berechnen",
+   "benzinkosten berechnen",
+   "kraftstoffkosten rechner",
+   "wie viel sprit brauche ich",
+   "spritverbrauch berechnen strecke",
+   "fahrtkosten rechner auto",
+   "spritkosten pro person"
+  ],
+  "idioma": "de",
+  "pais": "DE",
+  "grupo": "coste_combustible_viaje"
+ },
+ "dominios_nuevos": []
+}

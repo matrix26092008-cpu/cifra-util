@@ -1,0 +1,150 @@
+{
+ "formula": {
+  "id": "coste_combustible_viaje_uk__en-gb",
+  "descripcion": "Litres and cost of fuel for a journey from the distance in miles, the fuel economy in miles per imperial gallon and the price per litre that the user enters; optionally per person.",
+  "fuente": "Vehicle Certification Agency (UK Government), «Fuel cost»: cost from the imperial combined fuel consumption figure (MPG), the cost per litre and «4.546 = The figure for conversion of litres to imperial gallons»; the legal imperial gallon is 4.54609 dm³ (Weights and Measures Act 1985, Schedule 1)",
+  "url_fuente": "https://www.vehicle-certification-agency.gov.uk/fuel-consumption-co2/fuel-consumption-guide/fuel-cost/",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Vehicle Certification Agency, «Fuel cost» (página abierta y leída el 21/12/2026): define «A = The current cost per litre of Petrol, Diesel or LPG», «B = The Imperial combined Fuel Consumption figure (MPG)» y «4.546 = The figure for conversion of litres to imperial gallons» (las fórmulas de la página son imágenes). Weights and Measures Act 1985, anexo 1, legislation.gov.uk (abierta el 21/12/2026): «GALLON = 4.54609 cubic decimetres», valor legal que usa el cálculo. Para un viaje: litros = millas / mpg × 4,54609; coste = litros × precio por litro; el reparto por persona es una división directa. El precio y el consumo los escribe el usuario."
+  ],
+  "formula": "litros = distancia (mi) / consumo (mpg) × 4,54609; coste = litros × precio por litro; por persona = coste / personas",
+  "verificado_el": "2026-12-21",
+  "modulo": "coste_combustible_viaje_uk",
+  "avisos_obligatorios": [
+   "imperial gallon",
+   "not an official price"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "distancia_mi": 100,
+     "consumo_mpg": 40,
+     "precio_litro": 1.5,
+     "personas": 1
+    },
+    "esperado": 17.0478375,
+    "esperado_detalle": {
+     "galones": 2.5,
+     "litros": 11.365225,
+     "coste": 17.0478375,
+     "coste_persona": 17.0478375,
+     "coste_milla": 0.170478375
+    },
+    "origen": "Aritmética a mano: 100/40 = 2,5 gal imperiales; × 4,54609 = 11,365225 l; × 1,50 £/l = 17,0478 £"
+   },
+   {
+    "entrada": {
+     "distancia_mi": 200,
+     "consumo_mpg": 50,
+     "precio_litro": 1.4,
+     "personas": 2
+    },
+    "esperado": 25.458104,
+    "esperado_detalle": {
+     "galones": 4.0,
+     "litros": 18.18436,
+     "coste": 25.458104,
+     "coste_persona": 12.729052,
+     "coste_milla": 0.12729052
+    },
+    "origen": "Aritmética a mano: 200/50 = 4 gal; × 4,54609 = 18,18436 l; × 1,40 = 25,4581 £; entre 2 = 12,7291 £"
+   },
+   {
+    "entrada": {
+     "distancia_mi": 450,
+     "consumo_mpg": 36,
+     "precio_litro": 1.6,
+     "personas": 3
+    },
+    "esperado": 90.9218,
+    "esperado_detalle": {
+     "galones": 12.5,
+     "litros": 56.826125,
+     "coste": 90.9218,
+     "coste_persona": 30.307266666666667,
+     "coste_milla": 0.2020484
+    },
+    "origen": "Aritmética a mano: 450/36 = 12,5 gal; × 4,54609 = 56,826125 l; × 1,60 = 90,9218 £; entre 3 = 30,3073 £"
+   },
+   {
+    "entrada": {
+     "distancia_mi": 0.1,
+     "consumo_mpg": 45,
+     "precio_litro": 1.5,
+     "personas": 1
+    },
+    "esperado": 0.0151536333,
+    "esperado_detalle": {
+     "galones": 0.00222222,
+     "litros": 0.0101024222,
+     "coste": 0.0151536333,
+     "coste_persona": 0.0151536333,
+     "coste_milla": 0.151536333
+    },
+    "origen": "Caso límite, distancia mínima: 0,1/45 gal × 4,54609 = 0,010102 l; × 1,50 = 0,015154 £"
+   },
+   {
+    "entrada": {
+     "distancia_mi": 250,
+     "consumo_mpg": 40,
+     "precio_litro": 0,
+     "personas": 2
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "galones": 6.25,
+     "litros": 28.4130625,
+     "coste": 0.0,
+     "coste_persona": 0.0,
+     "coste_milla": 0.0
+    },
+    "origen": "Caso límite, precio 0: 250/40 = 6,25 gal = 28,4130625 l; coste 0 £"
+   },
+   {
+    "entrada": {
+     "distancia_mi": 1000,
+     "consumo_mpg": 25,
+     "precio_litro": 1.45,
+     "personas": 5
+    },
+    "esperado": 263.67322,
+    "esperado_detalle": {
+     "galones": 40.0,
+     "litros": 181.8436,
+     "coste": 263.67322,
+     "coste_persona": 52.734644,
+     "coste_milla": 0.26367322
+    },
+    "origen": "Aritmética a mano: 1.000/25 = 40 gal; × 4,54609 = 181,8436 l; × 1,45 = 263,67322 £; entre 5 = 52,7346 £"
+   }
+  ],
+  "calculadora": "coste_combustible_viaje_uk",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "tema": {
+  "id": "calc-coste-combustible-viaje-gb",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "coste_combustible_viaje_uk__en-gb",
+  "slug": "fuel-cost-calculator-journey-uk",
+  "titulo_provisional": "Journey fuel cost calculator: litres and cost of petrol or diesel",
+  "palabras_clave": [
+   "fuel cost calculator",
+   "petrol cost calculator",
+   "journey cost calculator",
+   "how much will petrol cost for my journey",
+   "mpg fuel cost calculator",
+   "fuel cost per mile calculator",
+   "diesel cost calculator",
+   "fuel cost split between passengers"
+  ],
+  "idioma": "en-gb",
+  "pais": "GB",
+  "grupo": "coste_combustible_viaje"
+ },
+ "dominios_nuevos": [
+  "www.vehicle-certification-agency.gov.uk"
+ ]
+}

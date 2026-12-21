@@ -1,0 +1,175 @@
+{
+ "formula": {
+  "id": "deposito_plazo_fijo__fr",
+  "calculadora": "deposito_plazo_fijo",
+  "idioma": "fr",
+  "pais": "FR",
+  "descripcion": "Intérêts bruts (avant impôts) d'un dépôt à terme à partir du taux annuel et de la durée en mois, avec intérêts composés ou simples, en euros.",
+  "fuente": "Banque de France, Mes questions d'argent, «Intérêts simples vs intérêts composés : quelle différence ?» : les intérêts simples sont calculés uniquement sur la somme de départ; avec les intérêts composés, les intérêts s'ajoutent au capital et rapportent eux-mêmes des intérêts (1 000 € à 5 % : 1 100 € en intérêts simples et 1 102,50 € en intérêts composés au bout de deux ans)",
+  "url_fuente": "https://www.mesquestionsdargent.fr/epargne-et-placements/interets-simples-vs-interets-composes-quelle-difference",
+  "tipo_fuente": "oficial",
+  "formula": "Intérêts composés : intérêts = C·((1 + taux)^(mois/12) − 1). Intérêts simples (versés à l'échéance) : intérêts = C·taux·mois/12. Taux annuel équivalent = (1 + taux·mois/12)^(12/mois) − 1. Brut : sans impôts",
+  "verificado_el": "2026-12-21",
+  "modulo": "deposito_plazo_fijo",
+  "avisos_obligatorios": [
+   "avant impôts"
+  ],
+  "referencias": [
+   "Banque de France, Mes questions d'argent (EDUCFI), «Intérêts simples vs intérêts composés : quelle différence ?», https://www.mesquestionsdargent.fr/epargne-et-placements/interets-simples-vs-interets-composes-quelle-difference (page ouverte et lue le 21/12/2026): intérêts simples, «c'est le montant que vous rapporte chaque année le capital placé», calculés uniquement sur la somme de départ; intérêts composés, «les intérêts s'ajoutent à votre capital initialement placé» et rapportent à leur tour des intérêts; exemple 1 000 € à 5 % : 50 € la première année, 50 € la deuxième, soit 1 100 € en intérêts simples, et 1 102,50 € en intérêts composés (les 5 % s'appliquent la deuxième année sur 1 050 €). Le même site cite les comptes à terme parmi les produits d'épargne des établissements bancaires, sans définir le dépôt à terme ni donner de formule pour une fraction d'année : appliquer le taux sur mois/12 d'une année et verser les intérêts simples à l'échéance sont notre propre arithmétique; les valeurs attendues des cas de test viennent de calculs à la main et d'une simulation en Decimal à 60 chiffres."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "capital": 10000,
+     "tipo": 3,
+     "clase": "tae",
+     "plazo_meses": 12
+    },
+    "esperado": 300.0,
+    "esperado_detalle": {
+     "intereses_brutos": 300.0,
+     "total_bruto": 10300.0,
+     "rentabilidad_total": 3.0,
+     "tae_equivalente": 3.0
+    },
+    "origen": "Une année complète : à 12 mois le facteur de capitalisation vaut 1, donc intérêts = 10 000 € × 3 % = 300 € (calcul direct)"
+   },
+   {
+    "entrada": {
+     "capital": 10000,
+     "tipo": 3,
+     "clase": "tae",
+     "plazo_meses": 24
+    },
+    "esperado": 609.0,
+    "esperado_detalle": {
+     "total_bruto": 10609.0
+    },
+    "origen": "À la main : 10 000 € × (1,03 × 1,03 − 1) = 10 000 € × 0,0609 = 609 € (deux ans à 3 % en intérêts composés)"
+   },
+   {
+    "entrada": {
+     "capital": 1000,
+     "tipo": 10,
+     "clase": "tae",
+     "plazo_meses": 6
+    },
+    "esperado": 48.81,
+    "origen": "À la main : racine carrée de 1,10 = 1,0488088 ; une demi-année à 10 % composés = 1 000 € × 0,0488088 = 48,81 €"
+   },
+   {
+    "entrada": {
+     "capital": 20000,
+     "tipo": 0,
+     "clase": "tae",
+     "plazo_meses": 36
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "total_bruto": 20000.0
+    },
+    "origen": "Cas limite : taux de 0 %, pas d'intérêts"
+   },
+   {
+    "entrada": {
+     "capital": 1000000,
+     "tipo": 4,
+     "clase": "tae",
+     "plazo_meses": 120
+    },
+    "esperado": 480244.28,
+    "origen": "À la main : 1,04^10 = 1,48024428 (multiplication répétée) ; 1 000 000 € × 0,48024428 = 480 244,28 €"
+   },
+   {
+    "entrada": {
+     "capital": 8000,
+     "tipo": 3.5,
+     "clase": "tin",
+     "plazo_meses": 1
+    },
+    "esperado": 23.33,
+    "origen": "À la main : 8 000 € × 0,035 / 12 = 23,33 € (un mois à 3,5 % en intérêts simples)"
+   },
+   {
+    "entrada": {
+     "capital": 5000,
+     "tipo": 2.4,
+     "clase": "tin",
+     "plazo_meses": 18
+    },
+    "esperado": 180.0,
+    "origen": "À la main : 5 000 € × 0,024 × 1,5 an = 180 € (intérêts simples versés à l'échéance)"
+   },
+   {
+    "entrada": {
+     "capital": 10000,
+     "tipo": 4,
+     "clase": "tin",
+     "plazo_meses": 6
+    },
+    "esperado": 200.0,
+    "esperado_detalle": {
+     "total_bruto": 10200.0,
+     "rentabilidad_total": 2.0,
+     "tae_equivalente": 4.04
+    },
+    "origen": "À la main : 10 000 € × 0,04 × 6/12 = 200 € ; taux annuel équivalent = 1,02² − 1 = 4,04 %"
+   },
+   {
+    "entrada": {
+     "capital": 10000,
+     "tipo": 2.4,
+     "clase": "tin",
+     "plazo_meses": 12
+    },
+    "esperado": 240.0,
+    "esperado_detalle": {
+     "tae_equivalente": 2.4
+    },
+    "origen": "À la main : sur un an, 10 000 € × 0,024 = 240 € et le taux équivalent est égal au taux, 2,4 %"
+   },
+   {
+    "entrada": {
+     "capital": 1000,
+     "tipo": 5,
+     "clase": "tae",
+     "plazo_meses": 24
+    },
+    "esperado": 102.5,
+    "origen": "Exemple de la Banque de France (Mes questions d'argent) : 1 000 € à 5 % en intérêts composés donnent 1 102,50 € au bout de deux ans, soit 102,50 € d'intérêts"
+   },
+   {
+    "entrada": {
+     "capital": 1000,
+     "tipo": 5,
+     "clase": "tin",
+     "plazo_meses": 24
+    },
+    "esperado": 100.0,
+    "origen": "Exemple de la Banque de France (Mes questions d'argent) : 1 000 € à 5 % en intérêts simples donnent 50 € par an, soit 100 € et 1 100 € au bout de deux ans"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-deposito-plazo-fijo-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "deposito_plazo_fijo__fr",
+  "slug": "calculateur-depot-a-terme-interets-bruts",
+  "titulo_provisional": "Calculateur de dépôt à terme : intérêts bruts selon le taux et la durée",
+  "palabras_clave": [
+   "calculateur depot a terme",
+   "calcul interets depot a terme",
+   "simulateur compte a terme",
+   "calculer les interets d un compte a terme",
+   "simulation depot a terme",
+   "calcul interets compte a terme",
+   "combien rapporte un depot a terme",
+   "simulateur cat compte a terme"
+  ],
+  "grupo": "deposito_plazo_fijo",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "dominios_nuevos": []
+}

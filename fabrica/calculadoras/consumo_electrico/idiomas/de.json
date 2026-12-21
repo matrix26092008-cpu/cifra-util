@@ -1,0 +1,79 @@
+{
+ "meta": {
+  "nombre_corto": "Stromverbrauchsrechner für Geräte",
+  "app_categoria": "UtilitiesApplication",
+  "aviso_titulo": "Orientierungswert, keine Stromrechnung.",
+  "aviso_texto": "Der tatsächliche Verbrauch eines Geräts hängt von Betriebsart, Programm und Temperatur ab, und die Leistung auf dem Typenschild ist ein Höchst- oder Nennwert. Ihre Rechnung enthält außerdem Grundpreis, Steuern und Abgaben, die dieser Rechner nicht addiert. Den Preis pro kWh geben Sie selbst ein: Er steht auf Ihrer Stromrechnung, und der angezeigte Wert ist nur ein Beispiel, kein amtlicher Preis.",
+  "nota_metodo": "Das Umweltbundesamt erläutert, dass ein Gerät mit 1 kW, das eine Stunde läuft, 1 Kilowattstunde (kWh) bzw. 1.000 Wattstunden verbraucht (1 kW = 1.000 W), und rechnet die Stromkosten als Verbrauch in kWh mal Preis pro kWh. Der Rechner multipliziert die Leistung mit der Betriebszeit, teilt durch 1.000 und multipliziert mit dem von Ihnen eingegebenen Preis. Ihr konkreter Fall kann abweichen.",
+  "formula_html": "kWh = Watt × Betriebsstunden / 1.000. Kosten = kWh × Preis pro kWh. Betriebsstunden = Stunden pro Tag × Tage."
+ },
+ "t": {
+  "titulo": "Berechnen Sie Verbrauch und Kosten eines Geräts",
+  "ejemplo": "Beispielwerte: Ersetzen Sie sie durch Ihre eigenen, vor allem den Preis pro kWh.",
+  "potencia": "Leistung des Geräts",
+  "ayuda_potencia": "Steht auf dem Typenschild, in Watt (bei Angabe in kW mit 1.000 multiplizieren).",
+  "horas": "Betriebsstunden pro Tag",
+  "uni_horas": "h/Tag",
+  "dias": "Betriebstage",
+  "uni_dias": "Tage",
+  "precio": "Preis pro kWh",
+  "ayuda_precio": "Den Arbeitspreis finden Sie auf Ihrer Stromrechnung. Der angezeigte Wert ist nur ein Beispiel, kein amtlicher Preis.",
+  "res_coste": "Stromkosten",
+  "res_kwh": "Verbrauchte Energie",
+  "res_kwh_dia": "Pro Betriebstag",
+  "res_coste_hora": "Pro Betriebsstunde",
+  "nota_cifra": "Bei {d} Betriebstagen, ohne Grundpreis und Steuern",
+  "graf_titulo": "Bei dieser täglichen Nutzung, je Zeitraum",
+  "tabla_resumen": "Tabelle nach Zeiträumen anzeigen",
+  "th_periodo": "Zeitraum",
+  "th_coste": "Kosten",
+  "per_dia": "1 Tag",
+  "per_semana": "7 Tage",
+  "per_mes": "30 Tage",
+  "per_anio": "365 Tage",
+  "aria_graf": "Verbrauch und Kosten in 1, 7, 30 und 365 Tagen bei der angegebenen täglichen Nutzung",
+  "voz": "Verbrauch von {k} kWh, Kosten von {c}."
+ },
+ "err": {
+  "potencia_w": "Die Leistung muss größer als 0 W sein und darf 100.000 W nicht überschreiten.",
+  "horas_dia": "Die Stunden pro Tag müssen zwischen 0 und 24 liegen.",
+  "dias": "Die Tage müssen eine ganze Zahl zwischen 1 und 3.650 sein.",
+  "precio_kwh": "Der Preis pro kWh muss zwischen 0 und 10 liegen."
+ },
+ "cfg": {
+  "campos": {
+   "potencia_w": {
+    "min": 1,
+    "max": 100000,
+    "rmin": 5,
+    "rmax": 3000,
+    "paso_rango": 5,
+    "valor": 100
+   },
+   "horas_dia": {
+    "min": 0,
+    "max": 24,
+    "rmin": 0,
+    "rmax": 24,
+    "paso_rango": 0.5,
+    "valor": 5
+   },
+   "dias": {
+    "min": 1,
+    "max": 3650,
+    "rmin": 1,
+    "rmax": 365,
+    "paso_rango": 1,
+    "valor": 365
+   },
+   "precio_kwh": {
+    "min": 0,
+    "max": 10,
+    "rmin": 0,
+    "rmax": 0.6,
+    "paso_rango": 0.01,
+    "valor": 0.2
+   }
+  }
+ }
+}

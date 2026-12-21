@@ -1,0 +1,75 @@
+{
+ "meta": {
+  "nombre_corto": "Fixed-term savings interest calculator",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Gross interest, before tax.",
+  "aviso_texto": "The result does not deduct tax, and it leaves out any fees or penalties for closing early. It is an indicative estimate based on the rate and term you enter, not an offer from any bank or building society. Check the account summary box your provider gives you.",
+  "nota_metodo": "With the AER, the interest is calculated as the FCA describes this rate: a notional rate that illustrates the gross interest rate as if paid and compounded on an annual basis. We apply it for the term, taken as months/12 of a year: interest = deposit × ((1 + AER)^(months/12) − 1). With a gross rate paid at maturity, the interest is the rate applied to the deposit for the term, with no compounding; the equivalent AER is our own calculation, the rate that, compounded annually, gives the same interest. The result is gross: no tax. Your own circumstances may differ.",
+  "formula_html": "With AER: Interest = P · ((1 + AER)<sup>months/12</sup> − 1). With a gross rate paid at maturity: Interest = P · rate · months/12. Equivalent AER = (1 + rate · months/12)<sup>12/months</sup> − 1. P is the amount saved."
+ },
+ "t": {
+  "titulo": "Calculate the interest on your fixed-term savings",
+  "ejemplo": "Example values: replace them with your own account.",
+  "capital": "Amount saved",
+  "clase": "The rate you know is",
+  "clase_tae": "AER",
+  "clase_tin": "Gross rate",
+  "tipo": "Annual rate",
+  "tipo_tae": "AER (annual equivalent rate)",
+  "tipo_tin": "Gross rate (annual, paid at maturity)",
+  "plazo_meses": "Term",
+  "uni_meses": "months",
+  "ayuda_tae": "The AER illustrates the gross rate as if interest were paid and compounded once a year, as the FCA describes it.",
+  "ayuda_tin": "With the gross rate, interest is calculated on the deposit for the term and paid at maturity, without compounding.",
+  "ayuda_impuestos": "The result is before tax: nothing is deducted.",
+  "res_intereses": "Gross interest (before tax)",
+  "res_total": "Savings plus gross interest",
+  "res_rentab": "Gross return over the term",
+  "res_tae": "AER (the one you entered)",
+  "res_tae_eq": "Equivalent AER (no fees)",
+  "graf_titulo": "Gross interest earned, month by month",
+  "leg_intereses": "Gross interest earned",
+  "tabla_resumen": "See the month-by-month table",
+  "th_mes": "Month",
+  "th_intereses": "Gross interest earned",
+  "th_total": "Savings plus interest",
+  "nota_cifra": "After {m} months, before tax",
+  "aria_graf": "Gross interest earned by month",
+  "leer": "Month {m}: gross interest {i} · total {t}",
+  "voz": "Gross interest of {i}; savings plus gross interest {t}."
+ },
+ "err": {
+  "capital": "The amount must be greater than 0.",
+  "tipo": "The rate must be between 0 % and 100 %.",
+  "clase": "Choose whether the rate you know is the AER or the gross rate.",
+  "plazo_meses": "The term must be a whole number of months between 1 and 120."
+ },
+ "cfg": {
+  "campos": {
+   "capital": {
+    "min": 1,
+    "max": 1000000000,
+    "rmin": 500,
+    "rmax": 200000,
+    "paso_rango": 500,
+    "valor": 10000
+   },
+   "tipo": {
+    "min": 0,
+    "max": 100,
+    "rmin": 0,
+    "rmax": 10,
+    "paso_rango": 0.05,
+    "valor": 3
+   },
+   "plazo_meses": {
+    "min": 1,
+    "max": 120,
+    "rmin": 1,
+    "rmax": 60,
+    "paso_rango": 1,
+    "valor": 12
+   }
+  }
+ }
+}

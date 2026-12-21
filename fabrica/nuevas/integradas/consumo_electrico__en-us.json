@@ -1,0 +1,149 @@
+{
+ "formula": {
+  "id": "consumo_electrico__en-us",
+  "descripcion": "kWh and cost of running an electrical appliance: watts × hours of use, times the price per kWh that the user enters, in U.S. dollars.",
+  "fuente": "U.S. Department of Energy (Office of Energy Efficiency and Renewable Energy), educational material «Watt Does It Cost to Use It?» (Alliance to Save Energy): «Energy = Power x time, which almost always uses these units: kWh = kW x hrs. Note that in this formula, watts must be changed to kW first» and «Cost = rate x energy … $ = $/kWh x kWh»",
+  "url_fuente": "https://www1.eere.energy.gov/education/pdfs/efficiency_wattdoesitcost.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "U.S. Department of Energy, Office of Energy Efficiency and Renewable Energy, «Watt Does It Cost to Use It?» (Mark Ziesmer, Alliance to Save Energy; PDF abierto y leído el 21/12/2026): «1000 w = 1 kW. … To change watts to kilowatts, divide by 1000», «Energy = Power x time, which almost always uses these units: kWh = kW x hrs. Note that in this formula, watts must be changed to kW first», «Cost = rate x energy, which contains these units: $ = $/kWh x kWh», y advierte de que el vataje de la etiqueta es el máximo que consume el aparato, no lo que consume de forma continua. El documento no da un precio por kWh: lo introduce el usuario."
+  ],
+  "formula": "kWh = potencia (W) × horas de uso / 1.000; coste = kWh × precio del kWh",
+  "verificado_el": "2026-12-21",
+  "modulo": "consumo_electrico",
+  "avisos_obligatorios": [
+   "not an official price"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "potencia_w": 100,
+     "horas_dia": 5,
+     "dias": 365,
+     "precio_kwh": 0.2
+    },
+    "esperado": 182.5,
+    "esperado_detalle": {
+     "kwh": 182.5,
+     "coste": 36.5,
+     "kwh_dia": 0.5,
+     "coste_dia": 0.1,
+     "coste_hora": 0.02
+    },
+    "origen": "Aritmética a mano: 100 W = 0,1 kW; 0,1 × 5 h = 0,5 kWh al día; × 365 días = 182,5 kWh; × 0,20 $/kWh = 36,50 $ (0,10 $ al día; 0,02 $ cada hora)"
+   },
+   {
+    "entrada": {
+     "potencia_w": 2000,
+     "horas_dia": 0.5,
+     "dias": 1,
+     "precio_kwh": 0.25
+    },
+    "esperado": 1.0,
+    "esperado_detalle": {
+     "kwh": 1.0,
+     "coste": 0.25,
+     "kwh_dia": 1.0,
+     "coste_dia": 0.25,
+     "coste_hora": 0.5
+    },
+    "origen": "Aritmética a mano: 2.000 W = 2 kW durante media hora = 1 kWh; × 0,25 $/kWh = 0,25 $; cada hora encendido, 0,50 $"
+   },
+   {
+    "entrada": {
+     "potencia_w": 60,
+     "horas_dia": 8,
+     "dias": 30,
+     "precio_kwh": 0.3
+    },
+    "esperado": 14.4,
+    "esperado_detalle": {
+     "kwh": 14.4,
+     "coste": 4.32,
+     "kwh_dia": 0.48,
+     "coste_dia": 0.144,
+     "coste_hora": 0.018
+    },
+    "origen": "Aritmética a mano: 0,06 kW × 8 h = 0,48 kWh al día; × 30 días = 14,4 kWh; × 0,30 $/kWh = 4,32 $"
+   },
+   {
+    "entrada": {
+     "potencia_w": 1500,
+     "horas_dia": 3,
+     "dias": 10,
+     "precio_kwh": 0
+    },
+    "esperado": 45.0,
+    "esperado_detalle": {
+     "kwh": 45.0,
+     "coste": 0.0,
+     "kwh_dia": 4.5,
+     "coste_dia": 0.0,
+     "coste_hora": 0.0
+    },
+    "origen": "Caso límite, precio 0: 1,5 kW × 3 h × 10 días = 45 kWh y coste 0"
+   },
+   {
+    "entrada": {
+     "potencia_w": 750,
+     "horas_dia": 0,
+     "dias": 30,
+     "precio_kwh": 0.2
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "kwh": 0.0,
+     "coste": 0.0,
+     "kwh_dia": 0.0,
+     "coste_dia": 0.0,
+     "coste_hora": 0.15
+    },
+    "origen": "Caso límite, 0 horas de uso: 0 kWh y 0 $; cada hora encendido costaría 0,75 kW × 0,20 = 0,15 $"
+   },
+   {
+    "entrada": {
+     "potencia_w": 15,
+     "horas_dia": 24,
+     "dias": 3650,
+     "precio_kwh": 0.1
+    },
+    "esperado": 1314.0,
+    "esperado_detalle": {
+     "kwh": 1314.0,
+     "coste": 131.4,
+     "kwh_dia": 0.36,
+     "coste_dia": 0.036,
+     "coste_hora": 0.0015
+    },
+    "origen": "Caso límite, máximos de horas y días: 0,015 kW × 24 h = 0,36 kWh al día; × 3.650 días = 1.314 kWh; × 0,10 $/kWh = 131,40 $"
+   }
+  ],
+  "calculadora": "consumo_electrico",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "tema": {
+  "id": "calc-consumo-electrico-us",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "consumo_electrico__en-us",
+  "slug": "appliance-electricity-cost-calculator",
+  "titulo_provisional": "Appliance electricity cost calculator: kWh and cost to run",
+  "palabras_clave": [
+   "appliance electricity cost calculator",
+   "electricity cost calculator",
+   "kwh cost calculator",
+   "how much does it cost to run an appliance",
+   "watts to kwh calculator",
+   "calculate electricity usage of an appliance",
+   "cost to leave a light on",
+   "electricity usage calculator"
+  ],
+  "idioma": "en-us",
+  "pais": "US",
+  "grupo": "consumo_electrico"
+ },
+ "dominios_nuevos": [
+  "www1.eere.energy.gov"
+ ]
+}

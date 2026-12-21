@@ -1,0 +1,75 @@
+{
+ "meta": {
+  "nombre_corto": "Calculateur de dépôt à terme",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Intérêts bruts, avant impôts.",
+  "aviso_texto": "Le résultat ne déduit ni impôts ni prélèvements, ni frais ou pénalités de sortie anticipée. C'est une simulation indicative avec le taux et la durée que vous indiquez, et non une offre d'un établissement. Seules comptent les conditions de votre banque.",
+  "nota_metodo": "La Banque de France (Mes questions d'argent) distingue les intérêts simples, calculés uniquement sur le capital initial, et les intérêts composés, qui s'ajoutent au capital et produisent à leur tour des intérêts. Avec des intérêts composés, nous appliquons un taux annuel sur la durée, prise comme mois/12 d'une année : intérêts = capital × ((1 + taux)^(mois/12) − 1). Avec des intérêts simples, les intérêts sont le taux appliqué au capital sur la durée, versés à l'échéance. Le taux annuel équivalent avec intérêts composés est notre propre conversion. Le résultat est brut : sans impôts. Votre situation personnelle peut différer.",
+  "formula_html": "Intérêts composés : Intérêts = C · ((1 + taux)<sup>mois/12</sup> − 1). Intérêts simples (versés à l'échéance) : Intérêts = C · taux · mois/12. Taux annuel équivalent avec intérêts composés = (1 + taux · mois/12)<sup>12/mois</sup> − 1. C est le capital placé."
+ },
+ "t": {
+  "titulo": "Calculez les intérêts de votre dépôt à terme",
+  "ejemplo": "Valeurs d'exemple : remplacez-les par celles de votre dépôt.",
+  "capital": "Capital placé",
+  "clase": "Les intérêts sont",
+  "clase_tae": "Composés",
+  "clase_tin": "Simples",
+  "tipo": "Taux annuel",
+  "tipo_tae": "Taux annuel (intérêts composés)",
+  "tipo_tin": "Taux annuel (intérêts simples versés à l'échéance)",
+  "plazo_meses": "Durée",
+  "uni_meses": "mois",
+  "ayuda_tae": "Avec des intérêts composés, les intérêts s'ajoutent au capital et rapportent eux-mêmes des intérêts, comme l'explique la Banque de France.",
+  "ayuda_tin": "Avec des intérêts simples, ils sont calculés uniquement sur le capital initial et versés à l'échéance.",
+  "ayuda_impuestos": "Le résultat est avant impôts : rien n'est déduit.",
+  "res_intereses": "Intérêts bruts (avant impôts)",
+  "res_total": "Capital plus intérêts bruts",
+  "res_rentab": "Rendement brut sur la durée",
+  "res_tae": "Taux annuel (celui que vous avez indiqué)",
+  "res_tae_eq": "Taux annuel équivalent avec intérêts composés",
+  "graf_titulo": "Intérêts bruts cumulés, mois par mois",
+  "leg_intereses": "Intérêts bruts cumulés",
+  "tabla_resumen": "Voir le tableau par mois",
+  "th_mes": "Mois",
+  "th_intereses": "Intérêts bruts cumulés",
+  "th_total": "Capital plus intérêts",
+  "nota_cifra": "Au bout de {m} mois, avant impôts",
+  "aria_graf": "Intérêts bruts cumulés par mois",
+  "leer": "Mois {m} : intérêts bruts {i} · total {t}",
+  "voz": "Intérêts bruts de {i} ; capital plus intérêts bruts {t}."
+ },
+ "err": {
+  "capital": "Le capital doit être supérieur à 0.",
+  "tipo": "Le taux doit être compris entre 0 % et 100 %.",
+  "clase": "Choisissez si les intérêts sont composés ou simples.",
+  "plazo_meses": "La durée doit être un nombre entier de mois entre 1 et 120."
+ },
+ "cfg": {
+  "campos": {
+   "capital": {
+    "min": 1,
+    "max": 1000000000,
+    "rmin": 500,
+    "rmax": 200000,
+    "paso_rango": 500,
+    "valor": 10000
+   },
+   "tipo": {
+    "min": 0,
+    "max": 100,
+    "rmin": 0,
+    "rmax": 10,
+    "paso_rango": 0.05,
+    "valor": 3
+   },
+   "plazo_meses": {
+    "min": 1,
+    "max": 120,
+    "rmin": 1,
+    "rmax": 60,
+    "paso_rango": 1,
+    "valor": 12
+   }
+  }
+ }
+}

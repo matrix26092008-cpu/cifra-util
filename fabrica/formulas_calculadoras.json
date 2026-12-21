@@ -1,6 +1,7 @@
 {
  "_descripcion": "Registro de fórmulas de las CALCULADORAS (no confundir con formulas_verificadas.json, que es para pensiones e impuestos y debe seguir vacío). Cada entrada: id, descripcion, fuente, url_fuente, tipo_fuente («oficial» | «publicacion_cientifica»), formula (texto), verificado_el, modulo (fabrica/formulas/<modulo>.py con calcular(**entrada) y detalle(**entrada)), casos_prueba (≥5: entrada, esperado, origen; los esperados salen de un cálculo independiente, nunca del propio módulo). Ver fabrica/CALCULADORAS.md.",
  "dominios_oficiales": [
+  "afdc.energy.gov",
   "catalog.fdic.gov",
   "clientebancario.bde.es",
   "data.ademe.fr",
@@ -24,7 +25,9 @@
   "www.cnmv.es",
   "www.consumerfinance.gov",
   "www.education.gouv.fr",
+  "www.efficienzaenergetica.enea.it",
   "www.efsa.europa.eu",
+  "www.energie-info.fr",
   "www.epicentro.iss.it",
   "www.fca.org.uk",
   "www.finanzasparatodos.es",
@@ -49,12 +52,15 @@
   "www.nice.org.uk",
   "www.nist.gov",
   "www.normattiva.it",
+  "www.ofgem.gov.uk",
   "www.powerlifting.sport",
   "www.sanidad.gob.es",
   "www.seg-social.es",
   "www.umweltbundesamt.de",
   "www.uscourts.gov",
+  "www.vehicle-certification-agency.gov.uk",
   "www.who.int",
+  "www1.eere.energy.gov",
   "www2.census.gov"
  ],
  "dominios_publicacion_cientifica": [
@@ -31274,6 +31280,1761 @@
    "pais": "IT",
    "referencias": [
     "Banca d'Italia, Allegato 5B «TAEG per i contratti di credito ai consumatori» (PDF aperto il 21/12/2026): equazione di base (eguaglianza dei valori attualizzati di prelievi e di rimborsi e pagamenti delle spese), osservazione c) «un anno [è] composto da 365 giorni [...], 52 settimane o 12 mesi di uguale durata, ciascuno dei quali costituito da 30,41666 giorni (vale a dire 365/12)» e ipotesi II g) ii) «una spesa diversa dagli interessi espressa come somma unica è pagata alla data di conclusione dell'accordo di credito». Rate di uguale importo con la prima dopo un periodo dall'erogazione sono un'ipotesi di questo calcolatore (come nel simulatore della Banca di Spagna della versione spagnola). I casi di prova provengono da calcolo a mano o dal metodo di Newton in aritmetica Decimal a 50 cifre, indipendenti dal modulo."
+   ]
+  },
+  {
+   "id": "consumo_electrico__de",
+   "descripcion": "kWh und Stromkosten eines Geräts: Leistung in Watt × Betriebsstunden, mal dem vom Nutzer eingegebenen Preis pro kWh, in Euro.",
+   "fuente": "Umweltbundesamt, «Energiesparen im Haushalt» (Broschüre): «Läuft ein Gerät mit einer Leistung von 1 kW eine Stunde lang, dann führt dies zu einem Energieverbrauch von 1 Kilowattstunde (kWh) bzw. 1.000 Wattstunden (Wh)», «1 Kilowatt (kW) = 1.000 Watt»",
+   "url_fuente": "https://www.umweltbundesamt.de/system/files/medien/381/publikationen/energiesparen-im-haushalt.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Umweltbundesamt, «Energiesparen im Haushalt» (PDF abierto y leído el 21/12/2026), apartado «Energie, Leistung, Watt und Kilowattstunde»: «Läuft ein Gerät mit einer Leistung von 1 kW eine Stunde lang, dann führt dies zu einem Energieverbrauch von 1 Kilowattstunde (kWh) bzw. 1.000 Wattstunden (Wh)» y «1 Kilowatt (kW) = 1.000 Watt». Su tabla comparativa de lámparas (60 W y 15 W durante 8.000 horas, con 29 ct/kWh, precio de enero de 2013) da unos costes de 139 € y 34 €: 60 W × 8.000 h = 480 kWh × 0,29 = 139,20 €; 15 W × 8.000 h = 120 kWh × 0,29 = 34,80 € (el UBA trunca a 34). El precio por kWh lo escribe el usuario."
+   ],
+   "formula": "kWh = potencia (W) × horas de uso / 1.000; coste = kWh × precio del kWh",
+   "verificado_el": "2026-12-21",
+   "modulo": "consumo_electrico",
+   "avisos_obligatorios": [
+    "kein amtlicher Preis"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "potencia_w": 100,
+      "horas_dia": 5,
+      "dias": 365,
+      "precio_kwh": 0.2
+     },
+     "esperado": 182.5,
+     "esperado_detalle": {
+      "kwh": 182.5,
+      "coste": 36.5,
+      "kwh_dia": 0.5,
+      "coste_dia": 0.1,
+      "coste_hora": 0.02
+     },
+     "origen": "Aritmética a mano: 100 W = 0,1 kW; 0,1 × 5 h = 0,5 kWh al día; × 365 días = 182,5 kWh; × 0,20 €/kWh = 36,50 € (0,10 € al día; 0,02 € cada hora)"
+    },
+    {
+     "entrada": {
+      "potencia_w": 2000,
+      "horas_dia": 0.5,
+      "dias": 1,
+      "precio_kwh": 0.25
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {
+      "kwh": 1.0,
+      "coste": 0.25,
+      "kwh_dia": 1.0,
+      "coste_dia": 0.25,
+      "coste_hora": 0.5
+     },
+     "origen": "Aritmética a mano: 2.000 W = 2 kW durante media hora = 1 kWh; × 0,25 €/kWh = 0,25 €; cada hora encendido, 0,50 €"
+    },
+    {
+     "entrada": {
+      "potencia_w": 60,
+      "horas_dia": 8,
+      "dias": 30,
+      "precio_kwh": 0.3
+     },
+     "esperado": 14.4,
+     "esperado_detalle": {
+      "kwh": 14.4,
+      "coste": 4.32,
+      "kwh_dia": 0.48,
+      "coste_dia": 0.144,
+      "coste_hora": 0.018
+     },
+     "origen": "Aritmética a mano: 0,06 kW × 8 h = 0,48 kWh al día; × 30 días = 14,4 kWh; × 0,30 €/kWh = 4,32 €"
+    },
+    {
+     "entrada": {
+      "potencia_w": 1500,
+      "horas_dia": 3,
+      "dias": 10,
+      "precio_kwh": 0
+     },
+     "esperado": 45.0,
+     "esperado_detalle": {
+      "kwh": 45.0,
+      "coste": 0.0,
+      "kwh_dia": 4.5,
+      "coste_dia": 0.0,
+      "coste_hora": 0.0
+     },
+     "origen": "Caso límite, precio 0: 1,5 kW × 3 h × 10 días = 45 kWh y coste 0"
+    },
+    {
+     "entrada": {
+      "potencia_w": 750,
+      "horas_dia": 0,
+      "dias": 30,
+      "precio_kwh": 0.2
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "kwh": 0.0,
+      "coste": 0.0,
+      "kwh_dia": 0.0,
+      "coste_dia": 0.0,
+      "coste_hora": 0.15
+     },
+     "origen": "Caso límite, 0 horas de uso: 0 kWh y 0 €; cada hora encendido costaría 0,75 kW × 0,20 = 0,15 €"
+    },
+    {
+     "entrada": {
+      "potencia_w": 15,
+      "horas_dia": 24,
+      "dias": 3650,
+      "precio_kwh": 0.1
+     },
+     "esperado": 1314.0,
+     "esperado_detalle": {
+      "kwh": 1314.0,
+      "coste": 131.4,
+      "kwh_dia": 0.36,
+      "coste_dia": 0.036,
+      "coste_hora": 0.0015
+     },
+     "origen": "Caso límite, máximos de horas y días: 0,015 kW × 24 h = 0,36 kWh al día; × 3.650 días = 1.314 kWh; × 0,10 €/kWh = 131,40 €"
+    },
+    {
+     "entrada": {
+      "potencia_w": 60,
+      "horas_dia": 8,
+      "dias": 1000,
+      "precio_kwh": 0.29
+     },
+     "esperado": 480.0,
+     "esperado_detalle": {
+      "kwh": 480.0,
+      "coste": 139.2,
+      "kwh_dia": 0.48,
+      "coste_dia": 0.1392,
+      "coste_hora": 0.0174
+     },
+     "origen": "Tabla de lámparas del Umweltbundesamt: 60 W durante 8.000 h (8 h × 1.000 días) = 480 kWh; × 0,29 €/kWh = 139,20 € (el UBA da 139 €)"
+    },
+    {
+     "entrada": {
+      "potencia_w": 15,
+      "horas_dia": 8,
+      "dias": 1000,
+      "precio_kwh": 0.29
+     },
+     "esperado": 120.0,
+     "esperado_detalle": {
+      "kwh": 120.0,
+      "coste": 34.8,
+      "kwh_dia": 0.12,
+      "coste_dia": 0.0348,
+      "coste_hora": 0.00435
+     },
+     "origen": "Tabla de lámparas del Umweltbundesamt: 15 W durante 8.000 h = 120 kWh; × 0,29 €/kWh = 34,80 € (el UBA muestra 34 €, truncado)"
+    }
+   ],
+   "calculadora": "consumo_electrico",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "consumo_electrico__en-gb",
+   "descripcion": "kWh and cost of running an electrical appliance: watts × hours of use, times the unit rate per kWh that the user enters, in pounds sterling.",
+   "fuente": "Ofgem (Office of Gas and Electricity Markets), «Energy terms explained»: «Kilowatt-hour … One kilowatt of power being used for one hour» (a 40-watt bulb left on for 25 hours)",
+   "url_fuente": "https://www.ofgem.gov.uk/energy-terms-explained",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ofgem, «Energy terms explained» (página abierta y leída el 21/12/2026): el kilowatio-hora es «a unit used to measure energy consumption in both electricity and gas», definido como «One kilowatt of power being used for one hour», equivalente a una bombilla de 40 W encendida 25 horas. Ofgem, «Energy price cap and standing charges explained» (abierta el 21/12/2026): el proveedor fija «each unit of electricity and gas, called the unit rate – this is calculated in kilowatt hours (kWh)» y un precio fijo diario («standing charge»). Con esas definiciones kWh = W × h / 1.000 y coste = kWh × precio de la unidad (aritmética directa). El precio lo escribe el usuario."
+   ],
+   "formula": "kWh = potencia (W) × horas de uso / 1.000; coste = kWh × precio del kWh",
+   "verificado_el": "2026-12-21",
+   "modulo": "consumo_electrico",
+   "avisos_obligatorios": [
+    "not an official price"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "potencia_w": 100,
+      "horas_dia": 5,
+      "dias": 365,
+      "precio_kwh": 0.2
+     },
+     "esperado": 182.5,
+     "esperado_detalle": {
+      "kwh": 182.5,
+      "coste": 36.5,
+      "kwh_dia": 0.5,
+      "coste_dia": 0.1,
+      "coste_hora": 0.02
+     },
+     "origen": "Aritmética a mano: 100 W = 0,1 kW; 0,1 × 5 h = 0,5 kWh al día; × 365 días = 182,5 kWh; × 0,20 £/kWh = 36,50 £ (0,10 £ al día; 0,02 £ cada hora)"
+    },
+    {
+     "entrada": {
+      "potencia_w": 2000,
+      "horas_dia": 0.5,
+      "dias": 1,
+      "precio_kwh": 0.25
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {
+      "kwh": 1.0,
+      "coste": 0.25,
+      "kwh_dia": 1.0,
+      "coste_dia": 0.25,
+      "coste_hora": 0.5
+     },
+     "origen": "Aritmética a mano: 2.000 W = 2 kW durante media hora = 1 kWh; × 0,25 £/kWh = 0,25 £; cada hora encendido, 0,50 £"
+    },
+    {
+     "entrada": {
+      "potencia_w": 60,
+      "horas_dia": 8,
+      "dias": 30,
+      "precio_kwh": 0.3
+     },
+     "esperado": 14.4,
+     "esperado_detalle": {
+      "kwh": 14.4,
+      "coste": 4.32,
+      "kwh_dia": 0.48,
+      "coste_dia": 0.144,
+      "coste_hora": 0.018
+     },
+     "origen": "Aritmética a mano: 0,06 kW × 8 h = 0,48 kWh al día; × 30 días = 14,4 kWh; × 0,30 £/kWh = 4,32 £"
+    },
+    {
+     "entrada": {
+      "potencia_w": 1500,
+      "horas_dia": 3,
+      "dias": 10,
+      "precio_kwh": 0
+     },
+     "esperado": 45.0,
+     "esperado_detalle": {
+      "kwh": 45.0,
+      "coste": 0.0,
+      "kwh_dia": 4.5,
+      "coste_dia": 0.0,
+      "coste_hora": 0.0
+     },
+     "origen": "Caso límite, precio 0: 1,5 kW × 3 h × 10 días = 45 kWh y coste 0"
+    },
+    {
+     "entrada": {
+      "potencia_w": 750,
+      "horas_dia": 0,
+      "dias": 30,
+      "precio_kwh": 0.2
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "kwh": 0.0,
+      "coste": 0.0,
+      "kwh_dia": 0.0,
+      "coste_dia": 0.0,
+      "coste_hora": 0.15
+     },
+     "origen": "Caso límite, 0 horas de uso: 0 kWh y 0 £; cada hora encendido costaría 0,75 kW × 0,20 = 0,15 £"
+    },
+    {
+     "entrada": {
+      "potencia_w": 15,
+      "horas_dia": 24,
+      "dias": 3650,
+      "precio_kwh": 0.1
+     },
+     "esperado": 1314.0,
+     "esperado_detalle": {
+      "kwh": 1314.0,
+      "coste": 131.4,
+      "kwh_dia": 0.36,
+      "coste_dia": 0.036,
+      "coste_hora": 0.0015
+     },
+     "origen": "Caso límite, máximos de horas y días: 0,015 kW × 24 h = 0,36 kWh al día; × 3.650 días = 1.314 kWh; × 0,10 £/kWh = 131,40 £"
+    },
+    {
+     "entrada": {
+      "potencia_w": 40,
+      "horas_dia": 5,
+      "dias": 5,
+      "precio_kwh": 0.25
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {
+      "kwh": 1.0,
+      "coste": 0.25,
+      "kwh_dia": 0.2,
+      "coste_dia": 0.05,
+      "coste_hora": 0.01
+     },
+     "origen": "Definición de Ofgem: una bombilla de 40 W encendida 25 horas (5 h × 5 días) = 1 kWh; × 0,25 £/kWh = 0,25 £"
+    }
+   ],
+   "calculadora": "consumo_electrico",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "consumo_electrico__en-us",
+   "descripcion": "kWh and cost of running an electrical appliance: watts × hours of use, times the price per kWh that the user enters, in U.S. dollars.",
+   "fuente": "U.S. Department of Energy (Office of Energy Efficiency and Renewable Energy), educational material «Watt Does It Cost to Use It?» (Alliance to Save Energy): «Energy = Power x time, which almost always uses these units: kWh = kW x hrs. Note that in this formula, watts must be changed to kW first» and «Cost = rate x energy … $ = $/kWh x kWh»",
+   "url_fuente": "https://www1.eere.energy.gov/education/pdfs/efficiency_wattdoesitcost.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "U.S. Department of Energy, Office of Energy Efficiency and Renewable Energy, «Watt Does It Cost to Use It?» (Mark Ziesmer, Alliance to Save Energy; PDF abierto y leído el 21/12/2026): «1000 w = 1 kW. … To change watts to kilowatts, divide by 1000», «Energy = Power x time, which almost always uses these units: kWh = kW x hrs. Note that in this formula, watts must be changed to kW first», «Cost = rate x energy, which contains these units: $ = $/kWh x kWh», y advierte de que el vataje de la etiqueta es el máximo que consume el aparato, no lo que consume de forma continua. El documento no da un precio por kWh: lo introduce el usuario."
+   ],
+   "formula": "kWh = potencia (W) × horas de uso / 1.000; coste = kWh × precio del kWh",
+   "verificado_el": "2026-12-21",
+   "modulo": "consumo_electrico",
+   "avisos_obligatorios": [
+    "not an official price"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "potencia_w": 100,
+      "horas_dia": 5,
+      "dias": 365,
+      "precio_kwh": 0.2
+     },
+     "esperado": 182.5,
+     "esperado_detalle": {
+      "kwh": 182.5,
+      "coste": 36.5,
+      "kwh_dia": 0.5,
+      "coste_dia": 0.1,
+      "coste_hora": 0.02
+     },
+     "origen": "Aritmética a mano: 100 W = 0,1 kW; 0,1 × 5 h = 0,5 kWh al día; × 365 días = 182,5 kWh; × 0,20 $/kWh = 36,50 $ (0,10 $ al día; 0,02 $ cada hora)"
+    },
+    {
+     "entrada": {
+      "potencia_w": 2000,
+      "horas_dia": 0.5,
+      "dias": 1,
+      "precio_kwh": 0.25
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {
+      "kwh": 1.0,
+      "coste": 0.25,
+      "kwh_dia": 1.0,
+      "coste_dia": 0.25,
+      "coste_hora": 0.5
+     },
+     "origen": "Aritmética a mano: 2.000 W = 2 kW durante media hora = 1 kWh; × 0,25 $/kWh = 0,25 $; cada hora encendido, 0,50 $"
+    },
+    {
+     "entrada": {
+      "potencia_w": 60,
+      "horas_dia": 8,
+      "dias": 30,
+      "precio_kwh": 0.3
+     },
+     "esperado": 14.4,
+     "esperado_detalle": {
+      "kwh": 14.4,
+      "coste": 4.32,
+      "kwh_dia": 0.48,
+      "coste_dia": 0.144,
+      "coste_hora": 0.018
+     },
+     "origen": "Aritmética a mano: 0,06 kW × 8 h = 0,48 kWh al día; × 30 días = 14,4 kWh; × 0,30 $/kWh = 4,32 $"
+    },
+    {
+     "entrada": {
+      "potencia_w": 1500,
+      "horas_dia": 3,
+      "dias": 10,
+      "precio_kwh": 0
+     },
+     "esperado": 45.0,
+     "esperado_detalle": {
+      "kwh": 45.0,
+      "coste": 0.0,
+      "kwh_dia": 4.5,
+      "coste_dia": 0.0,
+      "coste_hora": 0.0
+     },
+     "origen": "Caso límite, precio 0: 1,5 kW × 3 h × 10 días = 45 kWh y coste 0"
+    },
+    {
+     "entrada": {
+      "potencia_w": 750,
+      "horas_dia": 0,
+      "dias": 30,
+      "precio_kwh": 0.2
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "kwh": 0.0,
+      "coste": 0.0,
+      "kwh_dia": 0.0,
+      "coste_dia": 0.0,
+      "coste_hora": 0.15
+     },
+     "origen": "Caso límite, 0 horas de uso: 0 kWh y 0 $; cada hora encendido costaría 0,75 kW × 0,20 = 0,15 $"
+    },
+    {
+     "entrada": {
+      "potencia_w": 15,
+      "horas_dia": 24,
+      "dias": 3650,
+      "precio_kwh": 0.1
+     },
+     "esperado": 1314.0,
+     "esperado_detalle": {
+      "kwh": 1314.0,
+      "coste": 131.4,
+      "kwh_dia": 0.36,
+      "coste_dia": 0.036,
+      "coste_hora": 0.0015
+     },
+     "origen": "Caso límite, máximos de horas y días: 0,015 kW × 24 h = 0,36 kWh al día; × 3.650 días = 1.314 kWh; × 0,10 $/kWh = 131,40 $"
+    }
+   ],
+   "calculadora": "consumo_electrico",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "consumo_electrico__fr",
+   "descripcion": "kWh et coût d'un appareil électrique : puissance en watts × heures d'utilisation, multipliée par le prix du kWh saisi par l'utilisateur, en euros.",
+   "fuente": "Médiateur national de l'énergie (énergie-info.fr), glossaire, «kilowattheure»: «Un kilowattheure (kWh) correspond à la consommation d'un appareil électrique de mille Watts pendant une heure»",
+   "url_fuente": "https://www.energie-info.fr/glossary/kilowattheure/",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Énergie-info.fr (Médiateur national de l'énergie), glossaire, entrada «kilowattheure» (página abierta y leída el 21/12/2026): «Unité de mesure de la quantité d'énergie consommée par un appareil en fonction de son temps d'utilisation. Un kilowattheure (kWh) correspond à la consommation d'un appareil électrique de mille Watts pendant une heure.» De esa definición se deduce kWh = W × h / 1 000; el coste = kWh × precio del kWh es aritmética directa (la página no da fórmula ni precio). El precio por kWh lo escribe el usuario."
+   ],
+   "formula": "kWh = potencia (W) × horas de uso / 1.000; coste = kWh × precio del kWh",
+   "verificado_el": "2026-12-21",
+   "modulo": "consumo_electrico",
+   "avisos_obligatorios": [
+    "pas un prix officiel"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "potencia_w": 100,
+      "horas_dia": 5,
+      "dias": 365,
+      "precio_kwh": 0.2
+     },
+     "esperado": 182.5,
+     "esperado_detalle": {
+      "kwh": 182.5,
+      "coste": 36.5,
+      "kwh_dia": 0.5,
+      "coste_dia": 0.1,
+      "coste_hora": 0.02
+     },
+     "origen": "Aritmética a mano: 100 W = 0,1 kW; 0,1 × 5 h = 0,5 kWh al día; × 365 días = 182,5 kWh; × 0,20 €/kWh = 36,50 € (0,10 € al día; 0,02 € cada hora)"
+    },
+    {
+     "entrada": {
+      "potencia_w": 2000,
+      "horas_dia": 0.5,
+      "dias": 1,
+      "precio_kwh": 0.25
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {
+      "kwh": 1.0,
+      "coste": 0.25,
+      "kwh_dia": 1.0,
+      "coste_dia": 0.25,
+      "coste_hora": 0.5
+     },
+     "origen": "Aritmética a mano: 2.000 W = 2 kW durante media hora = 1 kWh; × 0,25 €/kWh = 0,25 €; cada hora encendido, 0,50 €"
+    },
+    {
+     "entrada": {
+      "potencia_w": 60,
+      "horas_dia": 8,
+      "dias": 30,
+      "precio_kwh": 0.3
+     },
+     "esperado": 14.4,
+     "esperado_detalle": {
+      "kwh": 14.4,
+      "coste": 4.32,
+      "kwh_dia": 0.48,
+      "coste_dia": 0.144,
+      "coste_hora": 0.018
+     },
+     "origen": "Aritmética a mano: 0,06 kW × 8 h = 0,48 kWh al día; × 30 días = 14,4 kWh; × 0,30 €/kWh = 4,32 €"
+    },
+    {
+     "entrada": {
+      "potencia_w": 1500,
+      "horas_dia": 3,
+      "dias": 10,
+      "precio_kwh": 0
+     },
+     "esperado": 45.0,
+     "esperado_detalle": {
+      "kwh": 45.0,
+      "coste": 0.0,
+      "kwh_dia": 4.5,
+      "coste_dia": 0.0,
+      "coste_hora": 0.0
+     },
+     "origen": "Caso límite, precio 0: 1,5 kW × 3 h × 10 días = 45 kWh y coste 0"
+    },
+    {
+     "entrada": {
+      "potencia_w": 750,
+      "horas_dia": 0,
+      "dias": 30,
+      "precio_kwh": 0.2
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "kwh": 0.0,
+      "coste": 0.0,
+      "kwh_dia": 0.0,
+      "coste_dia": 0.0,
+      "coste_hora": 0.15
+     },
+     "origen": "Caso límite, 0 horas de uso: 0 kWh y 0 €; cada hora encendido costaría 0,75 kW × 0,20 = 0,15 €"
+    },
+    {
+     "entrada": {
+      "potencia_w": 15,
+      "horas_dia": 24,
+      "dias": 3650,
+      "precio_kwh": 0.1
+     },
+     "esperado": 1314.0,
+     "esperado_detalle": {
+      "kwh": 1314.0,
+      "coste": 131.4,
+      "kwh_dia": 0.36,
+      "coste_dia": 0.036,
+      "coste_hora": 0.0015
+     },
+     "origen": "Caso límite, máximos de horas y días: 0,015 kW × 24 h = 0,36 kWh al día; × 3.650 días = 1.314 kWh; × 0,10 €/kWh = 131,40 €"
+    },
+    {
+     "entrada": {
+      "potencia_w": 1000,
+      "horas_dia": 1,
+      "dias": 1,
+      "precio_kwh": 0.2
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {
+      "kwh": 1.0,
+      "coste": 0.2,
+      "kwh_dia": 1.0,
+      "coste_dia": 0.2,
+      "coste_hora": 0.2
+     },
+     "origen": "Definición del Médiateur national de l'énergie: un aparato de 1.000 W durante una hora = 1 kWh; × 0,20 €/kWh = 0,20 €"
+    }
+   ],
+   "calculadora": "consumo_electrico",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "consumo_electrico__it",
+   "descripcion": "kWh e costo di un apparecchio elettrico: potenza in watt × ore di utilizzo, per il prezzo al kWh inserito dall'utente, in euro.",
+   "fuente": "ENEA (Agenzia nazionale per l'efficienza energetica), glossario, «kWh - chilowattora»: «indica l'energia assorbita in un'ora di tempo da un apparecchio con la potenza di un kilowatt: un kWh corrisponde a mille wattora ovvero 1000 watt per 60 minuti»",
+   "url_fuente": "https://www.efficienzaenergetica.enea.it/glossario-efficienza-energetica/lettera-k/kwh-chilowattora.html",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "ENEA, Dipartimento Unità Efficienza Energetica, glossario, voce «kWh - chilowattora» (pagina aperta e letta il 21/12/2026): «Il kWh … è l'unità di misura dell'energia elettrica e indica l'energia assorbita in un'ora di tempo da un apparecchio con la potenza di un kilowatt: un kWh corrisponde a mille wattora ovvero 1000 watt per 60 minuti». Da lì kWh = W × h / 1.000; costo = kWh × prezzo al kWh è aritmetica diretta (la pagina non dà né formula né prezzo). El precio por kWh lo escribe el usuario."
+   ],
+   "formula": "kWh = potencia (W) × horas de uso / 1.000; coste = kWh × precio del kWh",
+   "verificado_el": "2026-12-21",
+   "modulo": "consumo_electrico",
+   "avisos_obligatorios": [
+    "non un prezzo ufficiale"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "potencia_w": 100,
+      "horas_dia": 5,
+      "dias": 365,
+      "precio_kwh": 0.2
+     },
+     "esperado": 182.5,
+     "esperado_detalle": {
+      "kwh": 182.5,
+      "coste": 36.5,
+      "kwh_dia": 0.5,
+      "coste_dia": 0.1,
+      "coste_hora": 0.02
+     },
+     "origen": "Aritmética a mano: 100 W = 0,1 kW; 0,1 × 5 h = 0,5 kWh al día; × 365 días = 182,5 kWh; × 0,20 €/kWh = 36,50 € (0,10 € al día; 0,02 € cada hora)"
+    },
+    {
+     "entrada": {
+      "potencia_w": 2000,
+      "horas_dia": 0.5,
+      "dias": 1,
+      "precio_kwh": 0.25
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {
+      "kwh": 1.0,
+      "coste": 0.25,
+      "kwh_dia": 1.0,
+      "coste_dia": 0.25,
+      "coste_hora": 0.5
+     },
+     "origen": "Aritmética a mano: 2.000 W = 2 kW durante media hora = 1 kWh; × 0,25 €/kWh = 0,25 €; cada hora encendido, 0,50 €"
+    },
+    {
+     "entrada": {
+      "potencia_w": 60,
+      "horas_dia": 8,
+      "dias": 30,
+      "precio_kwh": 0.3
+     },
+     "esperado": 14.4,
+     "esperado_detalle": {
+      "kwh": 14.4,
+      "coste": 4.32,
+      "kwh_dia": 0.48,
+      "coste_dia": 0.144,
+      "coste_hora": 0.018
+     },
+     "origen": "Aritmética a mano: 0,06 kW × 8 h = 0,48 kWh al día; × 30 días = 14,4 kWh; × 0,30 €/kWh = 4,32 €"
+    },
+    {
+     "entrada": {
+      "potencia_w": 1500,
+      "horas_dia": 3,
+      "dias": 10,
+      "precio_kwh": 0
+     },
+     "esperado": 45.0,
+     "esperado_detalle": {
+      "kwh": 45.0,
+      "coste": 0.0,
+      "kwh_dia": 4.5,
+      "coste_dia": 0.0,
+      "coste_hora": 0.0
+     },
+     "origen": "Caso límite, precio 0: 1,5 kW × 3 h × 10 días = 45 kWh y coste 0"
+    },
+    {
+     "entrada": {
+      "potencia_w": 750,
+      "horas_dia": 0,
+      "dias": 30,
+      "precio_kwh": 0.2
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "kwh": 0.0,
+      "coste": 0.0,
+      "kwh_dia": 0.0,
+      "coste_dia": 0.0,
+      "coste_hora": 0.15
+     },
+     "origen": "Caso límite, 0 horas de uso: 0 kWh y 0 €; cada hora encendido costaría 0,75 kW × 0,20 = 0,15 €"
+    },
+    {
+     "entrada": {
+      "potencia_w": 15,
+      "horas_dia": 24,
+      "dias": 3650,
+      "precio_kwh": 0.1
+     },
+     "esperado": 1314.0,
+     "esperado_detalle": {
+      "kwh": 1314.0,
+      "coste": 131.4,
+      "kwh_dia": 0.36,
+      "coste_dia": 0.036,
+      "coste_hora": 0.0015
+     },
+     "origen": "Caso límite, máximos de horas y días: 0,015 kW × 24 h = 0,36 kWh al día; × 3.650 días = 1.314 kWh; × 0,10 €/kWh = 131,40 €"
+    },
+    {
+     "entrada": {
+      "potencia_w": 1000,
+      "horas_dia": 1,
+      "dias": 1,
+      "precio_kwh": 0.2
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {
+      "kwh": 1.0,
+      "coste": 0.2,
+      "kwh_dia": 1.0,
+      "coste_dia": 0.2,
+      "coste_hora": 0.2
+     },
+     "origen": "Definición de la ENEA: un aparato de 1 kW durante una hora = 1 kWh (mil vatios-hora); × 0,20 €/kWh = 0,20 €"
+    }
+   ],
+   "calculadora": "consumo_electrico",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "coste_combustible_viaje__de",
+   "descripcion": "Liter und Kosten des Kraftstoffs einer Fahrt aus Strecke, Verbrauch in l/100 km und dem vom Nutzer eingegebenen Preis pro Liter; optional pro Person.",
+   "fuente": "Verordnung über Verbraucherinformationen zu Kraftstoffverbrauch, Stromverbrauch, CO2-Emissionen und Energiekosten neuer Personenkraftwagen (Pkw-EnVKV), § 1 Absatz 2: Einheit für den Kraftstoffverbrauch bei allen flüssigen Kraftstoffen: «Liter je 100 Kilometer»",
+   "url_fuente": "https://www.gesetze-im-internet.de/pkw-envkv/__1.html",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Pkw-EnVKV (gesetze-im-internet.de, Bundesministerium der Justiz; página abierta y leída el 21/12/2026), § 1 Absatz 2: «Bei den Angaben sind als Einheiten zu verwenden 1. für den Kraftstoffverbrauch a) bei allen flüssigen Kraftstoffen: Liter je 100 Kilometer». Con esa definición, litros = km × consumo / 100; el coste y el reparto por persona son productos y divisiones directas. El precio y el consumo los escribe el usuario."
+   ],
+   "formula": "litros = distancia (km) × consumo (l/100 km) / 100; coste = litros × precio por litro; por persona = coste / personas",
+   "verificado_el": "2026-12-21",
+   "modulo": "coste_combustible_viaje",
+   "avisos_obligatorios": [
+    "Orientierungswert",
+    "kein amtlicher Preis"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "distancia_km": 100,
+      "consumo_l100": 6,
+      "precio_litro": 1.5,
+      "personas": 1
+     },
+     "esperado": 9.0,
+     "esperado_detalle": {
+      "litros": 6.0,
+      "coste": 9.0,
+      "coste_persona": 9.0,
+      "coste_km": 0.09
+     },
+     "origen": "Aritmética a mano: 6 l/100 km en 100 km = 6 l; 6 l × 1,50 €/l = 9,00 €; 0,09 €/km"
+    },
+    {
+     "entrada": {
+      "distancia_km": 450,
+      "consumo_l100": 5.5,
+      "precio_litro": 1.6,
+      "personas": 1
+     },
+     "esperado": 39.6,
+     "esperado_detalle": {
+      "litros": 24.75,
+      "coste": 39.6,
+      "coste_persona": 39.6,
+      "coste_km": 0.088
+     },
+     "origen": "Aritmética a mano: 450/100 × 5,5 = 24,75 l; 24,75 × 1,60 = 39,60 €"
+    },
+    {
+     "entrada": {
+      "distancia_km": 600,
+      "consumo_l100": 7.2,
+      "precio_litro": 1.55,
+      "personas": 4
+     },
+     "esperado": 66.96,
+     "esperado_detalle": {
+      "litros": 43.2,
+      "coste": 66.96,
+      "coste_persona": 16.74,
+      "coste_km": 0.1116
+     },
+     "origen": "Aritmética a mano: 6 × 7,2 = 43,2 l; × 1,55 = 66,96 €; entre 4 personas = 16,74 €"
+    },
+    {
+     "entrada": {
+      "distancia_km": 1000,
+      "consumo_l100": 4.5,
+      "precio_litro": 1.4,
+      "personas": 3
+     },
+     "esperado": 63.0,
+     "esperado_detalle": {
+      "litros": 45.0,
+      "coste": 63.0,
+      "coste_persona": 21.0,
+      "coste_km": 0.063
+     },
+     "origen": "Aritmética a mano: 10 × 4,5 = 45 l; × 1,40 = 63,00 €; entre 3 personas = 21,00 €"
+    },
+    {
+     "entrada": {
+      "distancia_km": 0.1,
+      "consumo_l100": 8,
+      "precio_litro": 1.5,
+      "personas": 1
+     },
+     "esperado": 0.012,
+     "esperado_detalle": {
+      "litros": 0.008,
+      "coste": 0.012,
+      "coste_persona": 0.012,
+      "coste_km": 0.12
+     },
+     "origen": "Caso límite, distancia mínima: 0,1 km × 8 l/100 km = 0,008 l; × 1,50 = 0,012 €"
+    },
+    {
+     "entrada": {
+      "distancia_km": 250,
+      "consumo_l100": 6.4,
+      "precio_litro": 0,
+      "personas": 2
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "litros": 16.0,
+      "coste": 0.0,
+      "coste_persona": 0.0,
+      "coste_km": 0.0
+     },
+     "origen": "Caso límite, precio 0: 250/100 × 6,4 = 16 l; coste 0 €"
+    }
+   ],
+   "calculadora": "coste_combustible_viaje",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "coste_combustible_viaje_uk__en-gb",
+   "descripcion": "Litres and cost of fuel for a journey from the distance in miles, the fuel economy in miles per imperial gallon and the price per litre that the user enters; optionally per person.",
+   "fuente": "Vehicle Certification Agency (UK Government), «Fuel cost»: cost from the imperial combined fuel consumption figure (MPG), the cost per litre and «4.546 = The figure for conversion of litres to imperial gallons»; the legal imperial gallon is 4.54609 dm³ (Weights and Measures Act 1985, Schedule 1)",
+   "url_fuente": "https://www.vehicle-certification-agency.gov.uk/fuel-consumption-co2/fuel-consumption-guide/fuel-cost/",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Vehicle Certification Agency, «Fuel cost» (página abierta y leída el 21/12/2026): define «A = The current cost per litre of Petrol, Diesel or LPG», «B = The Imperial combined Fuel Consumption figure (MPG)» y «4.546 = The figure for conversion of litres to imperial gallons» (las fórmulas de la página son imágenes). Weights and Measures Act 1985, anexo 1, legislation.gov.uk (abierta el 21/12/2026): «GALLON = 4.54609 cubic decimetres», valor legal que usa el cálculo. Para un viaje: litros = millas / mpg × 4,54609; coste = litros × precio por litro; el reparto por persona es una división directa. El precio y el consumo los escribe el usuario."
+   ],
+   "formula": "litros = distancia (mi) / consumo (mpg) × 4,54609; coste = litros × precio por litro; por persona = coste / personas",
+   "verificado_el": "2026-12-21",
+   "modulo": "coste_combustible_viaje_uk",
+   "avisos_obligatorios": [
+    "imperial gallon",
+    "not an official price"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "distancia_mi": 100,
+      "consumo_mpg": 40,
+      "precio_litro": 1.5,
+      "personas": 1
+     },
+     "esperado": 17.0478375,
+     "esperado_detalle": {
+      "galones": 2.5,
+      "litros": 11.365225,
+      "coste": 17.0478375,
+      "coste_persona": 17.0478375,
+      "coste_milla": 0.170478375
+     },
+     "origen": "Aritmética a mano: 100/40 = 2,5 gal imperiales; × 4,54609 = 11,365225 l; × 1,50 £/l = 17,0478 £"
+    },
+    {
+     "entrada": {
+      "distancia_mi": 200,
+      "consumo_mpg": 50,
+      "precio_litro": 1.4,
+      "personas": 2
+     },
+     "esperado": 25.458104,
+     "esperado_detalle": {
+      "galones": 4.0,
+      "litros": 18.18436,
+      "coste": 25.458104,
+      "coste_persona": 12.729052,
+      "coste_milla": 0.12729052
+     },
+     "origen": "Aritmética a mano: 200/50 = 4 gal; × 4,54609 = 18,18436 l; × 1,40 = 25,4581 £; entre 2 = 12,7291 £"
+    },
+    {
+     "entrada": {
+      "distancia_mi": 450,
+      "consumo_mpg": 36,
+      "precio_litro": 1.6,
+      "personas": 3
+     },
+     "esperado": 90.9218,
+     "esperado_detalle": {
+      "galones": 12.5,
+      "litros": 56.826125,
+      "coste": 90.9218,
+      "coste_persona": 30.307266666666667,
+      "coste_milla": 0.2020484
+     },
+     "origen": "Aritmética a mano: 450/36 = 12,5 gal; × 4,54609 = 56,826125 l; × 1,60 = 90,9218 £; entre 3 = 30,3073 £"
+    },
+    {
+     "entrada": {
+      "distancia_mi": 0.1,
+      "consumo_mpg": 45,
+      "precio_litro": 1.5,
+      "personas": 1
+     },
+     "esperado": 0.0151536333,
+     "esperado_detalle": {
+      "galones": 0.00222222,
+      "litros": 0.0101024222,
+      "coste": 0.0151536333,
+      "coste_persona": 0.0151536333,
+      "coste_milla": 0.151536333
+     },
+     "origen": "Caso límite, distancia mínima: 0,1/45 gal × 4,54609 = 0,010102 l; × 1,50 = 0,015154 £"
+    },
+    {
+     "entrada": {
+      "distancia_mi": 250,
+      "consumo_mpg": 40,
+      "precio_litro": 0,
+      "personas": 2
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "galones": 6.25,
+      "litros": 28.4130625,
+      "coste": 0.0,
+      "coste_persona": 0.0,
+      "coste_milla": 0.0
+     },
+     "origen": "Caso límite, precio 0: 250/40 = 6,25 gal = 28,4130625 l; coste 0 £"
+    },
+    {
+     "entrada": {
+      "distancia_mi": 1000,
+      "consumo_mpg": 25,
+      "precio_litro": 1.45,
+      "personas": 5
+     },
+     "esperado": 263.67322,
+     "esperado_detalle": {
+      "galones": 40.0,
+      "litros": 181.8436,
+      "coste": 263.67322,
+      "coste_persona": 52.734644,
+      "coste_milla": 0.26367322
+     },
+     "origen": "Aritmética a mano: 1.000/25 = 40 gal; × 4,54609 = 181,8436 l; × 1,45 = 263,67322 £; entre 5 = 52,7346 £"
+    }
+   ],
+   "calculadora": "coste_combustible_viaje_uk",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "coste_combustible_viaje_us__en-us",
+   "descripcion": "Gallons and cost of fuel for a trip from the distance in miles, the fuel economy in mpg and the price per U.S. gallon that the user enters; optionally per person.",
+   "fuente": "U.S. Department of Energy, Alternative Fuels Data Center, «Vehicle Cost Calculator Assumptions and Methodology»: gasoline use = miles / miles per gallon («Highway Gasoline = OAHM (miles) / HMPG (mi/gal)») and cost = gallons × price («Annual Gasoline Cost = Total Annual Gallons * cost ($/gal)»)",
+   "url_fuente": "https://afdc.energy.gov/calc/cost_calculator_methodology.html",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "U.S. Department of Energy, Alternative Fuels Data Center, «Vehicle Cost Calculator Assumptions and Methodology» (página abierta y comprobada el 21/12/2026): calcula el combustible como millas / mpg («Other Trips Highway Gasoline = OAHM (miles) / HMPG (mi/gal)») y el coste anual como galones × precio por galón («Annual Gasoline Cost = Total Annual Gallons * cost ($/gal)»). Para un viaje, galones = millas / mpg y coste = galones × precio por galón (la misma aritmética, sin el supuesto de millas anuales); el reparto entre personas es una división directa. El precio y el consumo los escribe el usuario."
+   ],
+   "formula": "galones = distancia (mi) / consumo (mpg); coste = galones × precio por galón; por persona = coste / personas",
+   "verificado_el": "2026-12-21",
+   "modulo": "coste_combustible_viaje_us",
+   "avisos_obligatorios": [
+    "not an official price"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "distancia_mi": 300,
+      "consumo_mpg": 25,
+      "precio_galon": 3.0,
+      "personas": 1
+     },
+     "esperado": 36.0,
+     "esperado_detalle": {
+      "galones": 12.0,
+      "coste": 36.0,
+      "coste_persona": 36.0,
+      "coste_milla": 0.12
+     },
+     "origen": "Aritmética a mano: 300 mi / 25 mpg = 12 gal; 12 × 3,00 $/gal = 36,00 $; 0,12 $/mi"
+    },
+    {
+     "entrada": {
+      "distancia_mi": 450,
+      "consumo_mpg": 30,
+      "precio_galon": 3.5,
+      "personas": 3
+     },
+     "esperado": 52.5,
+     "esperado_detalle": {
+      "galones": 15.0,
+      "coste": 52.5,
+      "coste_persona": 17.5,
+      "coste_milla": 0.11666666666666667
+     },
+     "origen": "Aritmética a mano: 450/30 = 15 gal; 15 × 3,50 = 52,50 $; entre 3 personas = 17,50 $; 52,50/450 = 0,1167 $/mi"
+    },
+    {
+     "entrada": {
+      "distancia_mi": 1000,
+      "consumo_mpg": 20,
+      "precio_galon": 4.0,
+      "personas": 4
+     },
+     "esperado": 200.0,
+     "esperado_detalle": {
+      "galones": 50.0,
+      "coste": 200.0,
+      "coste_persona": 50.0,
+      "coste_milla": 0.2
+     },
+     "origen": "Aritmética a mano: 1.000/20 = 50 gal; × 4,00 = 200,00 $; entre 4 = 50,00 $"
+    },
+    {
+     "entrada": {
+      "distancia_mi": 0.1,
+      "consumo_mpg": 40,
+      "precio_galon": 3.2,
+      "personas": 1
+     },
+     "esperado": 0.008,
+     "esperado_detalle": {
+      "galones": 0.0025,
+      "coste": 0.008,
+      "coste_persona": 0.008,
+      "coste_milla": 0.08
+     },
+     "origen": "Caso límite, distancia mínima: 0,1 mi / 40 mpg = 0,0025 gal; × 3,20 = 0,008 $"
+    },
+    {
+     "entrada": {
+      "distancia_mi": 250,
+      "consumo_mpg": 31.25,
+      "precio_galon": 0,
+      "personas": 2
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "galones": 8.0,
+      "coste": 0.0,
+      "coste_persona": 0.0,
+      "coste_milla": 0.0
+     },
+     "origen": "Caso límite, precio 0: 250/31,25 = 8 gal; coste 0 $"
+    },
+    {
+     "entrada": {
+      "distancia_mi": 60,
+      "consumo_mpg": 24,
+      "precio_galon": 3.75,
+      "personas": 1
+     },
+     "esperado": 9.375,
+     "esperado_detalle": {
+      "galones": 2.5,
+      "coste": 9.375,
+      "coste_persona": 9.375,
+      "coste_milla": 0.15625
+     },
+     "origen": "Aritmética a mano: 60/24 = 2,5 gal; × 3,75 = 9,375 $; 0,15625 $/mi"
+    }
+   ],
+   "calculadora": "coste_combustible_viaje_us",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "deposito_plazo_fijo__de",
+   "calculadora": "deposito_plazo_fijo",
+   "idioma": "de",
+   "pais": "DE",
+   "descripcion": "Bruttozinsen (vor Steuern) eines Festgelds aus Zinssatz und Laufzeit in Monaten, mit oder ohne Zinseszins, in Euro.",
+   "fuente": "Deutsche Bundesbank, «Geld verstehen» (Schülerbuch, Auflage 2023), Abschnitt 4.2 «Zins und Zinseszins», M6: «KV = KA x (1 + p/100)^n»; BaFin, «Festgeld»: «Festgeld ist eine Geldanlage mit fester Laufzeit und garantiertem Zinssatz»",
+   "url_fuente": "https://www.bundesbank.de/resource/blob/614440/e4ae5aed094f60ac21b0bed7efc668d2/mL/geld-verstehen-data.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Mit Zinseszins: Zinsen = K·((1 + p)^(Monate/12) − 1) (Formel der Bundesbank für n = Monate/12). Ohne Zinseszins (Auszahlung am Laufzeitende): Zinsen = K·p·Monate/12. Gleichwertiger Jahreszins = (1 + p·Monate/12)^(12/Monate) − 1. Brutto: ohne Steuern",
+   "verificado_el": "2026-12-21",
+   "modulo": "deposito_plazo_fijo",
+   "avisos_obligatorios": [
+    "vor Steuern"
+   ],
+   "referencias": [
+    "Deutsche Bundesbank, Geld verstehen, Schülerbuch (Auflage 2023), https://www.bundesbank.de/resource/blob/614440/e4ae5aed094f60ac21b0bed7efc668d2/mL/geld-verstehen-data.pdf (abierto el 21/12/2026), 4.2 «Zins und Zinseszins», M5 y M6: «Die Formel, um den Zinseszins zu berechnen, lautet: KV = KA x (1 + p/100)^n» (KV Endkapital, KA Anfangskapital, p Zinssatz, n Anzahl der Jahre); ejemplo: 1.000 € a 3 % durante 5 años = 1.159,27 €; 1.000 € a 3 % durante 2 años = 1.060,90 € («mit Zinseszins» frente a «ohne Zinseszins» en el gráfico M5).",
+    "BaFin, Festgeld, https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/geldanlage/spareinlagen/festgeld/festgeld_node.html (abierta el 21/12/2026): «Festgeld ist eine Geldanlage mit fester Laufzeit und garantiertem Zinssatz, den die Bank mit der Kundin oder dem Kunden vorab vereinbart.»; «Die Laufzeit reicht von einem Monat bis zu mehreren Jahren.»; «Nach Ablauf der Laufzeit überweist die Bank Ihr Geld samt Zinsen auf das vereinbarte Referenzkonto». Ninguna de las dos fuentes escribe la fórmula para fracciones de año: aplicarla con n = Monate/12 y los intereses al vencimiento sin Zinseszins (Zinssatz × Laufzeit) es aritmética propia; los esperados de los casos salen de cálculo a mano y de una simulación en Decimal de 60 cifras."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital": 10000,
+      "tipo": 3,
+      "clase": "tae",
+      "plazo_meses": 12
+     },
+     "esperado": 300.0,
+     "esperado_detalle": {
+      "intereses_brutos": 300.0,
+      "total_bruto": 10300.0,
+      "rentabilidad_total": 3.0,
+      "tae_equivalente": 3.0
+     },
+     "origen": "Ein volles Jahr: bei 12 Monaten ist der Zinseszinsfaktor 1, also Zinsen = 10.000 € × 3 % = 300 € (direkte Rechnung)"
+    },
+    {
+     "entrada": {
+      "capital": 10000,
+      "tipo": 3,
+      "clase": "tae",
+      "plazo_meses": 24
+     },
+     "esperado": 609.0,
+     "esperado_detalle": {
+      "total_bruto": 10609.0
+     },
+     "origen": "Von Hand: 10.000 € × (1,03 × 1,03 − 1) = 10.000 € × 0,0609 = 609 € (zwei Jahre mit Zinseszins bei 3 %)"
+    },
+    {
+     "entrada": {
+      "capital": 1000,
+      "tipo": 10,
+      "clase": "tae",
+      "plazo_meses": 6
+     },
+     "esperado": 48.81,
+     "origen": "Von Hand: Quadratwurzel aus 1,10 = 1,0488088; ein halbes Jahr bei 10 % mit Zinseszins = 1.000 € × 0,0488088 = 48,81 €"
+    },
+    {
+     "entrada": {
+      "capital": 20000,
+      "tipo": 0,
+      "clase": "tae",
+      "plazo_meses": 36
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "total_bruto": 20000.0
+     },
+     "origen": "Grenzfall: Zinssatz 0 %, keine Zinsen"
+    },
+    {
+     "entrada": {
+      "capital": 1000000,
+      "tipo": 4,
+      "clase": "tae",
+      "plazo_meses": 120
+     },
+     "esperado": 480244.28,
+     "origen": "Von Hand: 1,04^10 = 1,48024428 (wiederholte Multiplikation); 1.000.000 € × 0,48024428 = 480.244,28 €"
+    },
+    {
+     "entrada": {
+      "capital": 8000,
+      "tipo": 3.5,
+      "clase": "tin",
+      "plazo_meses": 1
+     },
+     "esperado": 23.33,
+     "origen": "Von Hand: 8.000 € × 0,035 / 12 = 23,33 € (ein Monat bei 3,5 % ohne Zinseszins)"
+    },
+    {
+     "entrada": {
+      "capital": 5000,
+      "tipo": 2.4,
+      "clase": "tin",
+      "plazo_meses": 18
+     },
+     "esperado": 180.0,
+     "origen": "Von Hand: 5.000 € × 0,024 × 1,5 Jahre = 180 € (ohne Zinseszins, Auszahlung am Laufzeitende)"
+    },
+    {
+     "entrada": {
+      "capital": 10000,
+      "tipo": 4,
+      "clase": "tin",
+      "plazo_meses": 6
+     },
+     "esperado": 200.0,
+     "esperado_detalle": {
+      "total_bruto": 10200.0,
+      "rentabilidad_total": 2.0,
+      "tae_equivalente": 4.04
+     },
+     "origen": "Von Hand: 10.000 € × 0,04 × 6/12 = 200 €; gleichwertiger Jahreszins = 1,02² − 1 = 4,04 %"
+    },
+    {
+     "entrada": {
+      "capital": 10000,
+      "tipo": 2.4,
+      "clase": "tin",
+      "plazo_meses": 12
+     },
+     "esperado": 240.0,
+     "esperado_detalle": {
+      "tae_equivalente": 2.4
+     },
+     "origen": "Von Hand: bei einem Jahr 10.000 € × 0,024 = 240 €, und der gleichwertige Jahreszins entspricht dem Zinssatz, 2,4 %"
+    },
+    {
+     "entrada": {
+      "capital": 1000,
+      "tipo": 3,
+      "clase": "tae",
+      "plazo_meses": 60
+     },
+     "esperado": 159.27,
+     "origen": "Beispiel der Deutschen Bundesbank (Geld verstehen, M6): 1.000 € × (1,03)^5 = 1.159,27 € nach 5 Jahren mit Zinseszins, also 159,27 € Zinsen"
+    },
+    {
+     "entrada": {
+      "capital": 1000,
+      "tipo": 3,
+      "clase": "tin",
+      "plazo_meses": 24
+     },
+     "esperado": 60.0,
+     "origen": "Bundesbank (Geld verstehen, M5, «ohne Zinseszins»): 3 % auf 1.000 € bringen 30 € pro Jahr, nach 2 Jahren 60 €"
+    }
+   ]
+  },
+  {
+   "id": "deposito_plazo_fijo__en-gb",
+   "calculadora": "deposito_plazo_fijo",
+   "idioma": "en-gb",
+   "pais": "GB",
+   "descripcion": "Gross interest (before tax) on fixed-term savings from its AER or gross rate and term in months, in pounds sterling.",
+   "fuente": "Financial Conduct Authority (FCA), consultation paper CP15/24 «Cash savings remedies» (July 2015), paragraph 7.17: «AER is a notional rate which illustrates the gross interest rate (excluding any conditional bonus payable) as if paid and compounded on an annual basis»",
+   "url_fuente": "https://www.fca.org.uk/publication/consultation/cp15-24.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "With AER: interest = P·((1 + AER)^(months/12) − 1). With a gross rate paid at maturity: interest = P·rate·months/12. Equivalent AER = (1 + rate·months/12)^(12/months) − 1. Gross result: no tax",
+   "verificado_el": "2026-12-21",
+   "modulo": "deposito_plazo_fijo",
+   "avisos_obligatorios": [
+    "before tax"
+   ],
+   "referencias": [
+    "FCA, Cash savings remedies, Consultation Paper CP15/24, July 2015, https://www.fca.org.uk/publication/consultation/cp15-24.pdf (document opened on 21/12/2026), paragraph 7.17: «AER is a notional rate which illustrates the gross interest rate (excluding any conditional bonus payable) as if paid and compounded on an annual basis. The purpose of the AER is to provide an easy method for customers to compare interest rates on products so that they can shop around for the best deal. AER is the accepted market standard methodology for comparing the expected returns for cash savings products.» The document does not write out a formula for part of a year: applying the AER for months/12 of a year (compound interest at that annual rate) and the interest paid at maturity with a plain gross rate (rate × term, no compounding) are our own arithmetic, not figures from the source; the expected values of the test cases come from hand arithmetic and a calculation in 60-digit Decimal precision."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital": 10000,
+      "tipo": 3,
+      "clase": "tae",
+      "plazo_meses": 12
+     },
+     "esperado": 300.0,
+     "esperado_detalle": {
+      "intereses_brutos": 300.0,
+      "total_bruto": 10300.0,
+      "rentabilidad_total": 3.0,
+      "tae_equivalente": 3.0
+     },
+     "origen": "AER over one full year: with 12 months the compounding factor is 1, so interest = £10,000 × 3 % = £300 (direct arithmetic)"
+    },
+    {
+     "entrada": {
+      "capital": 10000,
+      "tipo": 3,
+      "clase": "tae",
+      "plazo_meses": 24
+     },
+     "esperado": 609.0,
+     "esperado_detalle": {
+      "total_bruto": 10609.0
+     },
+     "origen": "By hand: £10,000 × (1.03 × 1.03 − 1) = £10,000 × 0.0609 = £609 (two years at an AER of 3 %)"
+    },
+    {
+     "entrada": {
+      "capital": 1000,
+      "tipo": 10,
+      "clase": "tae",
+      "plazo_meses": 6
+     },
+     "esperado": 48.81,
+     "origen": "By hand: square root of 1.10 = 1.0488088; half a year at an AER of 10 % = £1,000 × 0.0488088 = £48.81"
+    },
+    {
+     "entrada": {
+      "capital": 20000,
+      "tipo": 0,
+      "clase": "tae",
+      "plazo_meses": 36
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "total_bruto": 20000.0
+     },
+     "origen": "Edge case: 0 % rate, no interest"
+    },
+    {
+     "entrada": {
+      "capital": 1000000,
+      "tipo": 4,
+      "clase": "tae",
+      "plazo_meses": 120
+     },
+     "esperado": 480244.28,
+     "origen": "By hand: 1.04^10 = 1.48024428 (repeated multiplication); £1,000,000 × 0.48024428 = £480,244.28"
+    },
+    {
+     "entrada": {
+      "capital": 8000,
+      "tipo": 3.5,
+      "clase": "tin",
+      "plazo_meses": 1
+     },
+     "esperado": 23.33,
+     "origen": "By hand: £8,000 × 0.035 / 12 = £23.33 (one month at a 3.5 % gross rate paid at maturity)"
+    },
+    {
+     "entrada": {
+      "capital": 5000,
+      "tipo": 2.4,
+      "clase": "tin",
+      "plazo_meses": 18
+     },
+     "esperado": 180.0,
+     "origen": "By hand: £5,000 × 0.024 × 1.5 years = £180 (gross rate paid at maturity)"
+    },
+    {
+     "entrada": {
+      "capital": 10000,
+      "tipo": 4,
+      "clase": "tin",
+      "plazo_meses": 6
+     },
+     "esperado": 200.0,
+     "esperado_detalle": {
+      "total_bruto": 10200.0,
+      "rentabilidad_total": 2.0,
+      "tae_equivalente": 4.04
+     },
+     "origen": "By hand: £10,000 × 0.04 × 6/12 = £200; equivalent AER = 1.02² − 1 = 4.04 %"
+    },
+    {
+     "entrada": {
+      "capital": 10000,
+      "tipo": 2.4,
+      "clase": "tin",
+      "plazo_meses": 12
+     },
+     "esperado": 240.0,
+     "esperado_detalle": {
+      "tae_equivalente": 2.4
+     },
+     "origen": "By hand: over one year, £10,000 × 0.024 = £240 and the equivalent AER equals the rate, 2.4 %"
+    }
+   ]
+  },
+  {
+   "id": "deposito_plazo_fijo__en-us",
+   "calculadora": "deposito_plazo_fijo",
+   "idioma": "en-us",
+   "pais": "US",
+   "descripcion": "Gross interest (before taxes) on a certificate of deposit (CD) from its APY or interest rate and term in months, in dollars.",
+   "fuente": "Consumer Financial Protection Bureau (CFPB), Regulation DD (12 CFR Part 1030), Appendix A «Annual Percentage Yield Calculation», Part I.A: APY = 100 [(1 + Interest/Principal)^(365/Days in term) − 1], assuming all principal and interest remain on deposit for the entire term",
+   "url_fuente": "https://www.consumerfinance.gov/rules-policy/regulations/1030/A/",
+   "tipo_fuente": "oficial",
+   "formula": "With APY: interest = P·((1 + APY)^(months/12) − 1) (the Regulation DD formula solved for the interest). With an interest rate paid at maturity: interest = P·rate·months/12. Equivalent APY = (1 + rate·months/12)^(12/months) − 1. Gross result: no taxes",
+   "verificado_el": "2026-12-21",
+   "modulo": "deposito_plazo_fijo",
+   "avisos_obligatorios": [
+    "before taxes"
+   ],
+   "referencias": [
+    "CFPB, 12 CFR Part 1030 (Regulation DD), Appendix A, «Annual Percentage Yield Calculation», https://www.consumerfinance.gov/rules-policy/regulations/1030/A/ (page opened on 21/12/2026): «The annual percentage yield is calculated by use of the following general formula: APY = 100 [(1 + Interest/Principal)^(365/Days in term) − 1]»; «“Interest” is the total dollar amount of interest earned on the Principal for the term of the account»; «institutions shall assume that all principal and interest remain on deposit for the entire term»; the page includes six-month certificate of deposit examples. The regulation works with the actual number of days; this calculator takes the term as months/12 of a year. Solving the formula for the interest and the interest paid at maturity with a plain rate (rate × term, no compounding) are our own arithmetic, not figures from the source; the expected values of the test cases come from hand arithmetic and a calculation in 60-digit Decimal precision."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital": 10000,
+      "tipo": 3,
+      "clase": "tae",
+      "plazo_meses": 12
+     },
+     "esperado": 300.0,
+     "esperado_detalle": {
+      "intereses_brutos": 300.0,
+      "total_bruto": 10300.0,
+      "rentabilidad_total": 3.0,
+      "tae_equivalente": 3.0
+     },
+     "origen": "APY over one full year: with 12 months the compounding factor is 1, so interest = $10,000 × 3 % = $300 (direct arithmetic; Regulation DD: when the term is 365 days, APY = 100 × Interest/Principal)"
+    },
+    {
+     "entrada": {
+      "capital": 10000,
+      "tipo": 3,
+      "clase": "tae",
+      "plazo_meses": 24
+     },
+     "esperado": 609.0,
+     "esperado_detalle": {
+      "total_bruto": 10609.0
+     },
+     "origen": "By hand: $10,000 × (1.03 × 1.03 − 1) = $10,000 × 0.0609 = $609 (two years at an APY of 3 %)"
+    },
+    {
+     "entrada": {
+      "capital": 1000,
+      "tipo": 10,
+      "clase": "tae",
+      "plazo_meses": 6
+     },
+     "esperado": 48.81,
+     "origen": "By hand: square root of 1.10 = 1.0488088; half a year at an APY of 10 % = $1,000 × 0.0488088 = $48.81"
+    },
+    {
+     "entrada": {
+      "capital": 20000,
+      "tipo": 0,
+      "clase": "tae",
+      "plazo_meses": 36
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "total_bruto": 20000.0
+     },
+     "origen": "Edge case: 0 % rate, no interest"
+    },
+    {
+     "entrada": {
+      "capital": 1000000,
+      "tipo": 4,
+      "clase": "tae",
+      "plazo_meses": 120
+     },
+     "esperado": 480244.28,
+     "origen": "By hand: 1.04^10 = 1.48024428 (repeated multiplication); $1,000,000 × 0.48024428 = $480,244.28"
+    },
+    {
+     "entrada": {
+      "capital": 8000,
+      "tipo": 3.5,
+      "clase": "tin",
+      "plazo_meses": 1
+     },
+     "esperado": 23.33,
+     "origen": "By hand: $8,000 × 0.035 / 12 = $23.33 (one month at a 3.5 % interest rate paid at maturity)"
+    },
+    {
+     "entrada": {
+      "capital": 5000,
+      "tipo": 2.4,
+      "clase": "tin",
+      "plazo_meses": 18
+     },
+     "esperado": 180.0,
+     "origen": "By hand: $5,000 × 0.024 × 1.5 years = $180 (interest rate paid at maturity)"
+    },
+    {
+     "entrada": {
+      "capital": 10000,
+      "tipo": 4,
+      "clase": "tin",
+      "plazo_meses": 6
+     },
+     "esperado": 200.0,
+     "esperado_detalle": {
+      "total_bruto": 10200.0,
+      "rentabilidad_total": 2.0,
+      "tae_equivalente": 4.04
+     },
+     "origen": "By hand: $10,000 × 0.04 × 6/12 = $200; equivalent APY = 1.02² − 1 = 4.04 %"
+    },
+    {
+     "entrada": {
+      "capital": 10000,
+      "tipo": 2.4,
+      "clase": "tin",
+      "plazo_meses": 12
+     },
+     "esperado": 240.0,
+     "esperado_detalle": {
+      "tae_equivalente": 2.4
+     },
+     "origen": "By hand: over one year, $10,000 × 0.024 = $240 and the equivalent APY equals the rate, 2.4 %"
+    }
+   ]
+  },
+  {
+   "id": "deposito_plazo_fijo__fr",
+   "calculadora": "deposito_plazo_fijo",
+   "idioma": "fr",
+   "pais": "FR",
+   "descripcion": "Intérêts bruts (avant impôts) d'un dépôt à terme à partir du taux annuel et de la durée en mois, avec intérêts composés ou simples, en euros.",
+   "fuente": "Banque de France, Mes questions d'argent, «Intérêts simples vs intérêts composés : quelle différence ?» : les intérêts simples sont calculés uniquement sur la somme de départ; avec les intérêts composés, les intérêts s'ajoutent au capital et rapportent eux-mêmes des intérêts (1 000 € à 5 % : 1 100 € en intérêts simples et 1 102,50 € en intérêts composés au bout de deux ans)",
+   "url_fuente": "https://www.mesquestionsdargent.fr/epargne-et-placements/interets-simples-vs-interets-composes-quelle-difference",
+   "tipo_fuente": "oficial",
+   "formula": "Intérêts composés : intérêts = C·((1 + taux)^(mois/12) − 1). Intérêts simples (versés à l'échéance) : intérêts = C·taux·mois/12. Taux annuel équivalent = (1 + taux·mois/12)^(12/mois) − 1. Brut : sans impôts",
+   "verificado_el": "2026-12-21",
+   "modulo": "deposito_plazo_fijo",
+   "avisos_obligatorios": [
+    "avant impôts"
+   ],
+   "referencias": [
+    "Banque de France, Mes questions d'argent (EDUCFI), «Intérêts simples vs intérêts composés : quelle différence ?», https://www.mesquestionsdargent.fr/epargne-et-placements/interets-simples-vs-interets-composes-quelle-difference (page ouverte et lue le 21/12/2026): intérêts simples, «c'est le montant que vous rapporte chaque année le capital placé», calculés uniquement sur la somme de départ; intérêts composés, «les intérêts s'ajoutent à votre capital initialement placé» et rapportent à leur tour des intérêts; exemple 1 000 € à 5 % : 50 € la première année, 50 € la deuxième, soit 1 100 € en intérêts simples, et 1 102,50 € en intérêts composés (les 5 % s'appliquent la deuxième année sur 1 050 €). Le même site cite les comptes à terme parmi les produits d'épargne des établissements bancaires, sans définir le dépôt à terme ni donner de formule pour une fraction d'année : appliquer le taux sur mois/12 d'une année et verser les intérêts simples à l'échéance sont notre propre arithmétique; les valeurs attendues des cas de test viennent de calculs à la main et d'une simulation en Decimal à 60 chiffres."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital": 10000,
+      "tipo": 3,
+      "clase": "tae",
+      "plazo_meses": 12
+     },
+     "esperado": 300.0,
+     "esperado_detalle": {
+      "intereses_brutos": 300.0,
+      "total_bruto": 10300.0,
+      "rentabilidad_total": 3.0,
+      "tae_equivalente": 3.0
+     },
+     "origen": "Une année complète : à 12 mois le facteur de capitalisation vaut 1, donc intérêts = 10 000 € × 3 % = 300 € (calcul direct)"
+    },
+    {
+     "entrada": {
+      "capital": 10000,
+      "tipo": 3,
+      "clase": "tae",
+      "plazo_meses": 24
+     },
+     "esperado": 609.0,
+     "esperado_detalle": {
+      "total_bruto": 10609.0
+     },
+     "origen": "À la main : 10 000 € × (1,03 × 1,03 − 1) = 10 000 € × 0,0609 = 609 € (deux ans à 3 % en intérêts composés)"
+    },
+    {
+     "entrada": {
+      "capital": 1000,
+      "tipo": 10,
+      "clase": "tae",
+      "plazo_meses": 6
+     },
+     "esperado": 48.81,
+     "origen": "À la main : racine carrée de 1,10 = 1,0488088 ; une demi-année à 10 % composés = 1 000 € × 0,0488088 = 48,81 €"
+    },
+    {
+     "entrada": {
+      "capital": 20000,
+      "tipo": 0,
+      "clase": "tae",
+      "plazo_meses": 36
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "total_bruto": 20000.0
+     },
+     "origen": "Cas limite : taux de 0 %, pas d'intérêts"
+    },
+    {
+     "entrada": {
+      "capital": 1000000,
+      "tipo": 4,
+      "clase": "tae",
+      "plazo_meses": 120
+     },
+     "esperado": 480244.28,
+     "origen": "À la main : 1,04^10 = 1,48024428 (multiplication répétée) ; 1 000 000 € × 0,48024428 = 480 244,28 €"
+    },
+    {
+     "entrada": {
+      "capital": 8000,
+      "tipo": 3.5,
+      "clase": "tin",
+      "plazo_meses": 1
+     },
+     "esperado": 23.33,
+     "origen": "À la main : 8 000 € × 0,035 / 12 = 23,33 € (un mois à 3,5 % en intérêts simples)"
+    },
+    {
+     "entrada": {
+      "capital": 5000,
+      "tipo": 2.4,
+      "clase": "tin",
+      "plazo_meses": 18
+     },
+     "esperado": 180.0,
+     "origen": "À la main : 5 000 € × 0,024 × 1,5 an = 180 € (intérêts simples versés à l'échéance)"
+    },
+    {
+     "entrada": {
+      "capital": 10000,
+      "tipo": 4,
+      "clase": "tin",
+      "plazo_meses": 6
+     },
+     "esperado": 200.0,
+     "esperado_detalle": {
+      "total_bruto": 10200.0,
+      "rentabilidad_total": 2.0,
+      "tae_equivalente": 4.04
+     },
+     "origen": "À la main : 10 000 € × 0,04 × 6/12 = 200 € ; taux annuel équivalent = 1,02² − 1 = 4,04 %"
+    },
+    {
+     "entrada": {
+      "capital": 10000,
+      "tipo": 2.4,
+      "clase": "tin",
+      "plazo_meses": 12
+     },
+     "esperado": 240.0,
+     "esperado_detalle": {
+      "tae_equivalente": 2.4
+     },
+     "origen": "À la main : sur un an, 10 000 € × 0,024 = 240 € et le taux équivalent est égal au taux, 2,4 %"
+    },
+    {
+     "entrada": {
+      "capital": 1000,
+      "tipo": 5,
+      "clase": "tae",
+      "plazo_meses": 24
+     },
+     "esperado": 102.5,
+     "origen": "Exemple de la Banque de France (Mes questions d'argent) : 1 000 € à 5 % en intérêts composés donnent 1 102,50 € au bout de deux ans, soit 102,50 € d'intérêts"
+    },
+    {
+     "entrada": {
+      "capital": 1000,
+      "tipo": 5,
+      "clase": "tin",
+      "plazo_meses": 24
+     },
+     "esperado": 100.0,
+     "origen": "Exemple de la Banque de France (Mes questions d'argent) : 1 000 € à 5 % en intérêts simples donnent 50 € par an, soit 100 € et 1 100 € au bout de deux ans"
+    }
+   ]
+  },
+  {
+   "id": "deposito_plazo_fijo__it",
+   "calculadora": "deposito_plazo_fijo",
+   "idioma": "it",
+   "pais": "IT",
+   "descripcion": "Interessi lordi (al lordo delle imposte) di un deposito vincolato a partire dal tasso annuo e dalla durata in mesi, con capitalizzazione composta o semplice, in euro.",
+   "fuente": "Banca d'Italia, L'economia per tutti, «Calcolatore dell'interesse»: stima la crescita di un deposito con due regimi di capitalizzazione, semplice (gli interessi maturati restano infruttiferi) e composta (gli interessi sono reinvestiti allo stesso tasso e producono altri interessi)",
+   "url_fuente": "https://economiapertutti.bancaditalia.it/strumenti/calcolatori/calcolatore-dell-interesse",
+   "tipo_fuente": "oficial",
+   "formula": "Capitalizzazione composta: interessi = C·((1 + tasso)^(mesi/12) − 1). Capitalizzazione semplice (interessi alla scadenza): interessi = C·tasso·mesi/12. Tasso annuo equivalente = (1 + tasso·mesi/12)^(12/mesi) − 1. Lordo: senza imposte",
+   "verificado_el": "2026-12-21",
+   "modulo": "deposito_plazo_fijo",
+   "avisos_obligatorios": [
+    "al lordo delle imposte"
+   ],
+   "referencias": [
+    "Banca d'Italia, L'economia per tutti, Calcolatore dell'interesse, https://economiapertutti.bancaditalia.it/strumenti/calcolatori/calcolatore-dell-interesse (pagina aperta il 21/12/2026): «Questo calcolatore consente di stimare la crescita negli anni di un deposito o di un altro investimento iniziale […] La stima viene prodotta secondo due diversi regimi di capitalizzazione del tasso di interesse: semplice e composta. Nel primo caso gli interessi maturati alla fine di ogni periodo vengono considerati come se fossero spesi o lasciati infruttiferi. Nel secondo caso, invece, gli interessi prodotti periodicamente vengono considerati come se fossero immediatamente reinvestiti allo stesso tasso e quindi producono altri interessi.» La pagina non scrive la formula né parla del «deposito vincolato» in particolare: applicare il tasso su mesi/12 di anno e versare gli interessi semplici alla scadenza è aritmetica nostra; i valori attesi dei casi di prova vengono da calcoli a mano e da una simulazione in Decimal a 60 cifre."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital": 10000,
+      "tipo": 3,
+      "clase": "tae",
+      "plazo_meses": 12
+     },
+     "esperado": 300.0,
+     "esperado_detalle": {
+      "intereses_brutos": 300.0,
+      "total_bruto": 10300.0,
+      "rentabilidad_total": 3.0,
+      "tae_equivalente": 3.0
+     },
+     "origen": "Un anno intero: a 12 mesi il fattore di capitalizzazione è 1, quindi interessi = 10.000 € × 3 % = 300 € (calcolo diretto)"
+    },
+    {
+     "entrada": {
+      "capital": 10000,
+      "tipo": 3,
+      "clase": "tae",
+      "plazo_meses": 24
+     },
+     "esperado": 609.0,
+     "esperado_detalle": {
+      "total_bruto": 10609.0
+     },
+     "origen": "A mano: 10.000 € × (1,03 × 1,03 − 1) = 10.000 € × 0,0609 = 609 € (due anni al 3 % con capitalizzazione composta)"
+    },
+    {
+     "entrada": {
+      "capital": 1000,
+      "tipo": 10,
+      "clase": "tae",
+      "plazo_meses": 6
+     },
+     "esperado": 48.81,
+     "origen": "A mano: radice quadrata di 1,10 = 1,0488088; mezzo anno al 10 % composto = 1.000 € × 0,0488088 = 48,81 €"
+    },
+    {
+     "entrada": {
+      "capital": 20000,
+      "tipo": 0,
+      "clase": "tae",
+      "plazo_meses": 36
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "total_bruto": 20000.0
+     },
+     "origen": "Caso limite: tasso 0 %, nessun interesse"
+    },
+    {
+     "entrada": {
+      "capital": 1000000,
+      "tipo": 4,
+      "clase": "tae",
+      "plazo_meses": 120
+     },
+     "esperado": 480244.28,
+     "origen": "A mano: 1,04^10 = 1,48024428 (moltiplicazione ripetuta); 1.000.000 € × 0,48024428 = 480.244,28 €"
+    },
+    {
+     "entrada": {
+      "capital": 8000,
+      "tipo": 3.5,
+      "clase": "tin",
+      "plazo_meses": 1
+     },
+     "esperado": 23.33,
+     "origen": "A mano: 8.000 € × 0,035 / 12 = 23,33 € (un mese al 3,5 % con capitalizzazione semplice)"
+    },
+    {
+     "entrada": {
+      "capital": 5000,
+      "tipo": 2.4,
+      "clase": "tin",
+      "plazo_meses": 18
+     },
+     "esperado": 180.0,
+     "origen": "A mano: 5.000 € × 0,024 × 1,5 anni = 180 € (capitalizzazione semplice, interessi alla scadenza)"
+    },
+    {
+     "entrada": {
+      "capital": 10000,
+      "tipo": 4,
+      "clase": "tin",
+      "plazo_meses": 6
+     },
+     "esperado": 200.0,
+     "esperado_detalle": {
+      "total_bruto": 10200.0,
+      "rentabilidad_total": 2.0,
+      "tae_equivalente": 4.04
+     },
+     "origen": "A mano: 10.000 € × 0,04 × 6/12 = 200 €; tasso annuo equivalente = 1,02² − 1 = 4,04 %"
+    },
+    {
+     "entrada": {
+      "capital": 10000,
+      "tipo": 2.4,
+      "clase": "tin",
+      "plazo_meses": 12
+     },
+     "esperado": 240.0,
+     "esperado_detalle": {
+      "tae_equivalente": 2.4
+     },
+     "origen": "A mano: in un anno 10.000 € × 0,024 = 240 € e il tasso equivalente coincide con il tasso, 2,4 %"
+    }
    ]
   }
  ]

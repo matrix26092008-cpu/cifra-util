@@ -1,0 +1,166 @@
+{
+ "formula": {
+  "id": "consumo_electrico__it",
+  "descripcion": "kWh e costo di un apparecchio elettrico: potenza in watt × ore di utilizzo, per il prezzo al kWh inserito dall'utente, in euro.",
+  "fuente": "ENEA (Agenzia nazionale per l'efficienza energetica), glossario, «kWh - chilowattora»: «indica l'energia assorbita in un'ora di tempo da un apparecchio con la potenza di un kilowatt: un kWh corrisponde a mille wattora ovvero 1000 watt per 60 minuti»",
+  "url_fuente": "https://www.efficienzaenergetica.enea.it/glossario-efficienza-energetica/lettera-k/kwh-chilowattora.html",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "ENEA, Dipartimento Unità Efficienza Energetica, glossario, voce «kWh - chilowattora» (pagina aperta e letta il 21/12/2026): «Il kWh … è l'unità di misura dell'energia elettrica e indica l'energia assorbita in un'ora di tempo da un apparecchio con la potenza di un kilowatt: un kWh corrisponde a mille wattora ovvero 1000 watt per 60 minuti». Da lì kWh = W × h / 1.000; costo = kWh × prezzo al kWh è aritmetica diretta (la pagina non dà né formula né prezzo). El precio por kWh lo escribe el usuario."
+  ],
+  "formula": "kWh = potencia (W) × horas de uso / 1.000; coste = kWh × precio del kWh",
+  "verificado_el": "2026-12-21",
+  "modulo": "consumo_electrico",
+  "avisos_obligatorios": [
+   "non un prezzo ufficiale"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "potencia_w": 100,
+     "horas_dia": 5,
+     "dias": 365,
+     "precio_kwh": 0.2
+    },
+    "esperado": 182.5,
+    "esperado_detalle": {
+     "kwh": 182.5,
+     "coste": 36.5,
+     "kwh_dia": 0.5,
+     "coste_dia": 0.1,
+     "coste_hora": 0.02
+    },
+    "origen": "Aritmética a mano: 100 W = 0,1 kW; 0,1 × 5 h = 0,5 kWh al día; × 365 días = 182,5 kWh; × 0,20 €/kWh = 36,50 € (0,10 € al día; 0,02 € cada hora)"
+   },
+   {
+    "entrada": {
+     "potencia_w": 2000,
+     "horas_dia": 0.5,
+     "dias": 1,
+     "precio_kwh": 0.25
+    },
+    "esperado": 1.0,
+    "esperado_detalle": {
+     "kwh": 1.0,
+     "coste": 0.25,
+     "kwh_dia": 1.0,
+     "coste_dia": 0.25,
+     "coste_hora": 0.5
+    },
+    "origen": "Aritmética a mano: 2.000 W = 2 kW durante media hora = 1 kWh; × 0,25 €/kWh = 0,25 €; cada hora encendido, 0,50 €"
+   },
+   {
+    "entrada": {
+     "potencia_w": 60,
+     "horas_dia": 8,
+     "dias": 30,
+     "precio_kwh": 0.3
+    },
+    "esperado": 14.4,
+    "esperado_detalle": {
+     "kwh": 14.4,
+     "coste": 4.32,
+     "kwh_dia": 0.48,
+     "coste_dia": 0.144,
+     "coste_hora": 0.018
+    },
+    "origen": "Aritmética a mano: 0,06 kW × 8 h = 0,48 kWh al día; × 30 días = 14,4 kWh; × 0,30 €/kWh = 4,32 €"
+   },
+   {
+    "entrada": {
+     "potencia_w": 1500,
+     "horas_dia": 3,
+     "dias": 10,
+     "precio_kwh": 0
+    },
+    "esperado": 45.0,
+    "esperado_detalle": {
+     "kwh": 45.0,
+     "coste": 0.0,
+     "kwh_dia": 4.5,
+     "coste_dia": 0.0,
+     "coste_hora": 0.0
+    },
+    "origen": "Caso límite, precio 0: 1,5 kW × 3 h × 10 días = 45 kWh y coste 0"
+   },
+   {
+    "entrada": {
+     "potencia_w": 750,
+     "horas_dia": 0,
+     "dias": 30,
+     "precio_kwh": 0.2
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "kwh": 0.0,
+     "coste": 0.0,
+     "kwh_dia": 0.0,
+     "coste_dia": 0.0,
+     "coste_hora": 0.15
+    },
+    "origen": "Caso límite, 0 horas de uso: 0 kWh y 0 €; cada hora encendido costaría 0,75 kW × 0,20 = 0,15 €"
+   },
+   {
+    "entrada": {
+     "potencia_w": 15,
+     "horas_dia": 24,
+     "dias": 3650,
+     "precio_kwh": 0.1
+    },
+    "esperado": 1314.0,
+    "esperado_detalle": {
+     "kwh": 1314.0,
+     "coste": 131.4,
+     "kwh_dia": 0.36,
+     "coste_dia": 0.036,
+     "coste_hora": 0.0015
+    },
+    "origen": "Caso límite, máximos de horas y días: 0,015 kW × 24 h = 0,36 kWh al día; × 3.650 días = 1.314 kWh; × 0,10 €/kWh = 131,40 €"
+   },
+   {
+    "entrada": {
+     "potencia_w": 1000,
+     "horas_dia": 1,
+     "dias": 1,
+     "precio_kwh": 0.2
+    },
+    "esperado": 1.0,
+    "esperado_detalle": {
+     "kwh": 1.0,
+     "coste": 0.2,
+     "kwh_dia": 1.0,
+     "coste_dia": 0.2,
+     "coste_hora": 0.2
+    },
+    "origen": "Definición de la ENEA: un aparato de 1 kW durante una hora = 1 kWh (mil vatios-hora); × 0,20 €/kWh = 0,20 €"
+   }
+  ],
+  "calculadora": "consumo_electrico",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "tema": {
+  "id": "calc-consumo-electrico-it",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "consumo_electrico__it",
+  "slug": "calcolatore-consumo-elettrico-elettrodomestici",
+  "titulo_provisional": "Calcolatore del consumo elettrico: kWh e costo di un apparecchio",
+  "palabras_clave": [
+   "calcolatore consumo elettrico",
+   "calcolare consumo elettrodomestico",
+   "calcolo kwh elettrodomestico",
+   "convertire watt in kwh",
+   "quanto costa tenere acceso",
+   "calcolatore costo energia elettrica",
+   "consumo elettrico apparecchio",
+   "quanto consuma un elettrodomestico"
+  ],
+  "idioma": "it",
+  "pais": "IT",
+  "grupo": "consumo_electrico"
+ },
+ "dominios_nuevos": [
+  "www.efficienzaenergetica.enea.it"
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "formula": {
+  "id": "deposito_plazo_fijo__de",
+  "calculadora": "deposito_plazo_fijo",
+  "idioma": "de",
+  "pais": "DE",
+  "descripcion": "Bruttozinsen (vor Steuern) eines Festgelds aus Zinssatz und Laufzeit in Monaten, mit oder ohne Zinseszins, in Euro.",
+  "fuente": "Deutsche Bundesbank, «Geld verstehen» (Schülerbuch, Auflage 2023), Abschnitt 4.2 «Zins und Zinseszins», M6: «KV = KA x (1 + p/100)^n»; BaFin, «Festgeld»: «Festgeld ist eine Geldanlage mit fester Laufzeit und garantiertem Zinssatz»",
+  "url_fuente": "https://www.bundesbank.de/resource/blob/614440/e4ae5aed094f60ac21b0bed7efc668d2/mL/geld-verstehen-data.pdf",
+  "tipo_fuente": "oficial",
+  "formula": "Mit Zinseszins: Zinsen = K·((1 + p)^(Monate/12) − 1) (Formel der Bundesbank für n = Monate/12). Ohne Zinseszins (Auszahlung am Laufzeitende): Zinsen = K·p·Monate/12. Gleichwertiger Jahreszins = (1 + p·Monate/12)^(12/Monate) − 1. Brutto: ohne Steuern",
+  "verificado_el": "2026-12-21",
+  "modulo": "deposito_plazo_fijo",
+  "avisos_obligatorios": [
+   "vor Steuern"
+  ],
+  "referencias": [
+   "Deutsche Bundesbank, Geld verstehen, Schülerbuch (Auflage 2023), https://www.bundesbank.de/resource/blob/614440/e4ae5aed094f60ac21b0bed7efc668d2/mL/geld-verstehen-data.pdf (abierto el 21/12/2026), 4.2 «Zins und Zinseszins», M5 y M6: «Die Formel, um den Zinseszins zu berechnen, lautet: KV = KA x (1 + p/100)^n» (KV Endkapital, KA Anfangskapital, p Zinssatz, n Anzahl der Jahre); ejemplo: 1.000 € a 3 % durante 5 años = 1.159,27 €; 1.000 € a 3 % durante 2 años = 1.060,90 € («mit Zinseszins» frente a «ohne Zinseszins» en el gráfico M5).",
+   "BaFin, Festgeld, https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/geldanlage/spareinlagen/festgeld/festgeld_node.html (abierta el 21/12/2026): «Festgeld ist eine Geldanlage mit fester Laufzeit und garantiertem Zinssatz, den die Bank mit der Kundin oder dem Kunden vorab vereinbart.»; «Die Laufzeit reicht von einem Monat bis zu mehreren Jahren.»; «Nach Ablauf der Laufzeit überweist die Bank Ihr Geld samt Zinsen auf das vereinbarte Referenzkonto». Ninguna de las dos fuentes escribe la fórmula para fracciones de año: aplicarla con n = Monate/12 y los intereses al vencimiento sin Zinseszins (Zinssatz × Laufzeit) es aritmética propia; los esperados de los casos salen de cálculo a mano y de una simulación en Decimal de 60 cifras."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "capital": 10000,
+     "tipo": 3,
+     "clase": "tae",
+     "plazo_meses": 12
+    },
+    "esperado": 300.0,
+    "esperado_detalle": {
+     "intereses_brutos": 300.0,
+     "total_bruto": 10300.0,
+     "rentabilidad_total": 3.0,
+     "tae_equivalente": 3.0
+    },
+    "origen": "Ein volles Jahr: bei 12 Monaten ist der Zinseszinsfaktor 1, also Zinsen = 10.000 € × 3 % = 300 € (direkte Rechnung)"
+   },
+   {
+    "entrada": {
+     "capital": 10000,
+     "tipo": 3,
+     "clase": "tae",
+     "plazo_meses": 24
+    },
+    "esperado": 609.0,
+    "esperado_detalle": {
+     "total_bruto": 10609.0
+    },
+    "origen": "Von Hand: 10.000 € × (1,03 × 1,03 − 1) = 10.000 € × 0,0609 = 609 € (zwei Jahre mit Zinseszins bei 3 %)"
+   },
+   {
+    "entrada": {
+     "capital": 1000,
+     "tipo": 10,
+     "clase": "tae",
+     "plazo_meses": 6
+    },
+    "esperado": 48.81,
+    "origen": "Von Hand: Quadratwurzel aus 1,10 = 1,0488088; ein halbes Jahr bei 10 % mit Zinseszins = 1.000 € × 0,0488088 = 48,81 €"
+   },
+   {
+    "entrada": {
+     "capital": 20000,
+     "tipo": 0,
+     "clase": "tae",
+     "plazo_meses": 36
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "total_bruto": 20000.0
+    },
+    "origen": "Grenzfall: Zinssatz 0 %, keine Zinsen"
+   },
+   {
+    "entrada": {
+     "capital": 1000000,
+     "tipo": 4,
+     "clase": "tae",
+     "plazo_meses": 120
+    },
+    "esperado": 480244.28,
+    "origen": "Von Hand: 1,04^10 = 1,48024428 (wiederholte Multiplikation); 1.000.000 € × 0,48024428 = 480.244,28 €"
+   },
+   {
+    "entrada": {
+     "capital": 8000,
+     "tipo": 3.5,
+     "clase": "tin",
+     "plazo_meses": 1
+    },
+    "esperado": 23.33,
+    "origen": "Von Hand: 8.000 € × 0,035 / 12 = 23,33 € (ein Monat bei 3,5 % ohne Zinseszins)"
+   },
+   {
+    "entrada": {
+     "capital": 5000,
+     "tipo": 2.4,
+     "clase": "tin",
+     "plazo_meses": 18
+    },
+    "esperado": 180.0,
+    "origen": "Von Hand: 5.000 € × 0,024 × 1,5 Jahre = 180 € (ohne Zinseszins, Auszahlung am Laufzeitende)"
+   },
+   {
+    "entrada": {
+     "capital": 10000,
+     "tipo": 4,
+     "clase": "tin",
+     "plazo_meses": 6
+    },
+    "esperado": 200.0,
+    "esperado_detalle": {
+     "total_bruto": 10200.0,
+     "rentabilidad_total": 2.0,
+     "tae_equivalente": 4.04
+    },
+    "origen": "Von Hand: 10.000 € × 0,04 × 6/12 = 200 €; gleichwertiger Jahreszins = 1,02² − 1 = 4,04 %"
+   },
+   {
+    "entrada": {
+     "capital": 10000,
+     "tipo": 2.4,
+     "clase": "tin",
+     "plazo_meses": 12
+    },
+    "esperado": 240.0,
+    "esperado_detalle": {
+     "tae_equivalente": 2.4
+    },
+    "origen": "Von Hand: bei einem Jahr 10.000 € × 0,024 = 240 €, und der gleichwertige Jahreszins entspricht dem Zinssatz, 2,4 %"
+   },
+   {
+    "entrada": {
+     "capital": 1000,
+     "tipo": 3,
+     "clase": "tae",
+     "plazo_meses": 60
+    },
+    "esperado": 159.27,
+    "origen": "Beispiel der Deutschen Bundesbank (Geld verstehen, M6): 1.000 € × (1,03)^5 = 1.159,27 € nach 5 Jahren mit Zinseszins, also 159,27 € Zinsen"
+   },
+   {
+    "entrada": {
+     "capital": 1000,
+     "tipo": 3,
+     "clase": "tin",
+     "plazo_meses": 24
+    },
+    "esperado": 60.0,
+    "origen": "Bundesbank (Geld verstehen, M5, «ohne Zinseszins»): 3 % auf 1.000 € bringen 30 € pro Jahr, nach 2 Jahren 60 €"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-deposito-plazo-fijo-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "deposito_plazo_fijo__de",
+  "slug": "festgeld-rechner-zinsen-laufzeit",
+  "titulo_provisional": "Festgeld-Rechner: Bruttozinsen nach Zinssatz und Laufzeit",
+  "palabras_clave": [
+   "festgeld rechner",
+   "festgeld zinsen berechnen",
+   "festgeldrechner",
+   "festgeld zinsrechner",
+   "zinsen festgeld berechnen",
+   "festgeld 10000 euro zinsen",
+   "festgeld laufzeit rechner",
+   "festgeld zinseszins rechner"
+  ],
+  "grupo": "deposito_plazo_fijo",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": []
+}

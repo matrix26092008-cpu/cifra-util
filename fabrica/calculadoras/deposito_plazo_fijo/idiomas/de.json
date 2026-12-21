@@ -1,0 +1,75 @@
+{
+ "meta": {
+  "nombre_corto": "Festgeld-Rechner",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Bruttozinsen, vor Steuern.",
+  "aviso_texto": "Das Ergebnis berücksichtigt keine Steuern, Gebühren oder Vorfälligkeitsentschädigungen. Es ist eine unverbindliche Beispielrechnung mit dem Zinssatz und der Laufzeit, die Sie eingeben, und kein Angebot einer Bank. Maßgeblich sind die Bedingungen Ihrer Bank.",
+  "nota_metodo": "Festgeld ist laut BaFin eine Geldanlage mit fester Laufzeit und garantiertem Zinssatz. Mit Zinseszins gilt die Formel der Deutschen Bundesbank für das Endkapital: KV = KA × (1 + p/100)^n; wir wenden sie auf die Laufzeit als Monate/12 eines Jahres an (n = Monate/12). Ohne Zinseszins werden die Zinsen mit dem Zinssatz auf das Anfangskapital für die Laufzeit berechnet und am Laufzeitende ausgezahlt. Der gleichwertige Jahreszins mit Zinseszins ist unsere eigene Umrechnung. Das Ergebnis ist brutto: ohne Steuern. Ihr konkreter Fall kann abweichen.",
+  "formula_html": "Mit Zinseszins: Zinsen = K · ((1 + p)<sup>Monate/12</sup> − 1). Ohne Zinseszins (Auszahlung am Laufzeitende): Zinsen = K · p · Monate/12. Gleichwertiger Jahreszins mit Zinseszins = (1 + p · Monate/12)<sup>12/Monate</sup> − 1. K ist der angelegte Betrag, p der Zinssatz als Dezimalzahl."
+ },
+ "t": {
+  "titulo": "Berechnen Sie die Zinsen Ihres Festgelds",
+  "ejemplo": "Beispielwerte: ersetzen Sie sie durch die Werte Ihres Festgelds.",
+  "capital": "Angelegter Betrag",
+  "clase": "Die Verzinsung erfolgt",
+  "clase_tae": "Mit Zinseszins",
+  "clase_tin": "Ohne Zinseszins",
+  "tipo": "Zinssatz pro Jahr",
+  "tipo_tae": "Zinssatz p. a. (mit Zinseszins)",
+  "tipo_tin": "Zinssatz p. a. (Auszahlung am Laufzeitende)",
+  "plazo_meses": "Laufzeit",
+  "uni_meses": "Monate",
+  "ayuda_tae": "Mit Zinseszins werden die Zinsen dem Kapital hinzugefügt und tragen selbst Zinsen, wie es die Bundesbank erklärt.",
+  "ayuda_tin": "Ohne Zinseszins werden die Zinsen auf das Anfangskapital berechnet und am Laufzeitende ausgezahlt.",
+  "ayuda_impuestos": "Das Ergebnis ist vor Steuern: es wird nichts abgezogen.",
+  "res_intereses": "Bruttozinsen (vor Steuern)",
+  "res_total": "Kapital plus Bruttozinsen",
+  "res_rentab": "Bruttorendite über die Laufzeit",
+  "res_tae": "Zinssatz p. a. (den Sie angegeben haben)",
+  "res_tae_eq": "Gleichwertiger Jahreszins mit Zinseszins",
+  "graf_titulo": "Aufgelaufene Bruttozinsen, Monat für Monat",
+  "leg_intereses": "Aufgelaufene Bruttozinsen",
+  "tabla_resumen": "Tabelle nach Monaten anzeigen",
+  "th_mes": "Monat",
+  "th_intereses": "Aufgelaufene Bruttozinsen",
+  "th_total": "Kapital plus Zinsen",
+  "nota_cifra": "Nach {m} Monaten, vor Steuern",
+  "aria_graf": "Aufgelaufene Bruttozinsen pro Monat",
+  "leer": "Monat {m}: Bruttozinsen {i} · gesamt {t}",
+  "voz": "Bruttozinsen von {i}; Kapital plus Bruttozinsen {t}."
+ },
+ "err": {
+  "capital": "Der Betrag muss größer als 0 sein.",
+  "tipo": "Der Zinssatz muss zwischen 0 % und 100 % liegen.",
+  "clase": "Wählen Sie, ob die Verzinsung mit oder ohne Zinseszins erfolgt.",
+  "plazo_meses": "Die Laufzeit muss eine ganze Zahl von Monaten zwischen 1 und 120 sein."
+ },
+ "cfg": {
+  "campos": {
+   "capital": {
+    "min": 1,
+    "max": 1000000000,
+    "rmin": 500,
+    "rmax": 200000,
+    "paso_rango": 500,
+    "valor": 10000
+   },
+   "tipo": {
+    "min": 0,
+    "max": 100,
+    "rmin": 0,
+    "rmax": 10,
+    "paso_rango": 0.05,
+    "valor": 3
+   },
+   "plazo_meses": {
+    "min": 1,
+    "max": 120,
+    "rmin": 1,
+    "rmax": 60,
+    "paso_rango": 1,
+    "valor": 12
+   }
+  }
+ }
+}

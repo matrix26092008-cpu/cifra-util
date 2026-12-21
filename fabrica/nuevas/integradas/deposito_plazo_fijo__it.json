@@ -1,0 +1,155 @@
+{
+ "formula": {
+  "id": "deposito_plazo_fijo__it",
+  "calculadora": "deposito_plazo_fijo",
+  "idioma": "it",
+  "pais": "IT",
+  "descripcion": "Interessi lordi (al lordo delle imposte) di un deposito vincolato a partire dal tasso annuo e dalla durata in mesi, con capitalizzazione composta o semplice, in euro.",
+  "fuente": "Banca d'Italia, L'economia per tutti, «Calcolatore dell'interesse»: stima la crescita di un deposito con due regimi di capitalizzazione, semplice (gli interessi maturati restano infruttiferi) e composta (gli interessi sono reinvestiti allo stesso tasso e producono altri interessi)",
+  "url_fuente": "https://economiapertutti.bancaditalia.it/strumenti/calcolatori/calcolatore-dell-interesse",
+  "tipo_fuente": "oficial",
+  "formula": "Capitalizzazione composta: interessi = C·((1 + tasso)^(mesi/12) − 1). Capitalizzazione semplice (interessi alla scadenza): interessi = C·tasso·mesi/12. Tasso annuo equivalente = (1 + tasso·mesi/12)^(12/mesi) − 1. Lordo: senza imposte",
+  "verificado_el": "2026-12-21",
+  "modulo": "deposito_plazo_fijo",
+  "avisos_obligatorios": [
+   "al lordo delle imposte"
+  ],
+  "referencias": [
+   "Banca d'Italia, L'economia per tutti, Calcolatore dell'interesse, https://economiapertutti.bancaditalia.it/strumenti/calcolatori/calcolatore-dell-interesse (pagina aperta il 21/12/2026): «Questo calcolatore consente di stimare la crescita negli anni di un deposito o di un altro investimento iniziale […] La stima viene prodotta secondo due diversi regimi di capitalizzazione del tasso di interesse: semplice e composta. Nel primo caso gli interessi maturati alla fine di ogni periodo vengono considerati come se fossero spesi o lasciati infruttiferi. Nel secondo caso, invece, gli interessi prodotti periodicamente vengono considerati come se fossero immediatamente reinvestiti allo stesso tasso e quindi producono altri interessi.» La pagina non scrive la formula né parla del «deposito vincolato» in particolare: applicare il tasso su mesi/12 di anno e versare gli interessi semplici alla scadenza è aritmetica nostra; i valori attesi dei casi di prova vengono da calcoli a mano e da una simulazione in Decimal a 60 cifre."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "capital": 10000,
+     "tipo": 3,
+     "clase": "tae",
+     "plazo_meses": 12
+    },
+    "esperado": 300.0,
+    "esperado_detalle": {
+     "intereses_brutos": 300.0,
+     "total_bruto": 10300.0,
+     "rentabilidad_total": 3.0,
+     "tae_equivalente": 3.0
+    },
+    "origen": "Un anno intero: a 12 mesi il fattore di capitalizzazione è 1, quindi interessi = 10.000 € × 3 % = 300 € (calcolo diretto)"
+   },
+   {
+    "entrada": {
+     "capital": 10000,
+     "tipo": 3,
+     "clase": "tae",
+     "plazo_meses": 24
+    },
+    "esperado": 609.0,
+    "esperado_detalle": {
+     "total_bruto": 10609.0
+    },
+    "origen": "A mano: 10.000 € × (1,03 × 1,03 − 1) = 10.000 € × 0,0609 = 609 € (due anni al 3 % con capitalizzazione composta)"
+   },
+   {
+    "entrada": {
+     "capital": 1000,
+     "tipo": 10,
+     "clase": "tae",
+     "plazo_meses": 6
+    },
+    "esperado": 48.81,
+    "origen": "A mano: radice quadrata di 1,10 = 1,0488088; mezzo anno al 10 % composto = 1.000 € × 0,0488088 = 48,81 €"
+   },
+   {
+    "entrada": {
+     "capital": 20000,
+     "tipo": 0,
+     "clase": "tae",
+     "plazo_meses": 36
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "total_bruto": 20000.0
+    },
+    "origen": "Caso limite: tasso 0 %, nessun interesse"
+   },
+   {
+    "entrada": {
+     "capital": 1000000,
+     "tipo": 4,
+     "clase": "tae",
+     "plazo_meses": 120
+    },
+    "esperado": 480244.28,
+    "origen": "A mano: 1,04^10 = 1,48024428 (moltiplicazione ripetuta); 1.000.000 € × 0,48024428 = 480.244,28 €"
+   },
+   {
+    "entrada": {
+     "capital": 8000,
+     "tipo": 3.5,
+     "clase": "tin",
+     "plazo_meses": 1
+    },
+    "esperado": 23.33,
+    "origen": "A mano: 8.000 € × 0,035 / 12 = 23,33 € (un mese al 3,5 % con capitalizzazione semplice)"
+   },
+   {
+    "entrada": {
+     "capital": 5000,
+     "tipo": 2.4,
+     "clase": "tin",
+     "plazo_meses": 18
+    },
+    "esperado": 180.0,
+    "origen": "A mano: 5.000 € × 0,024 × 1,5 anni = 180 € (capitalizzazione semplice, interessi alla scadenza)"
+   },
+   {
+    "entrada": {
+     "capital": 10000,
+     "tipo": 4,
+     "clase": "tin",
+     "plazo_meses": 6
+    },
+    "esperado": 200.0,
+    "esperado_detalle": {
+     "total_bruto": 10200.0,
+     "rentabilidad_total": 2.0,
+     "tae_equivalente": 4.04
+    },
+    "origen": "A mano: 10.000 € × 0,04 × 6/12 = 200 €; tasso annuo equivalente = 1,02² − 1 = 4,04 %"
+   },
+   {
+    "entrada": {
+     "capital": 10000,
+     "tipo": 2.4,
+     "clase": "tin",
+     "plazo_meses": 12
+    },
+    "esperado": 240.0,
+    "esperado_detalle": {
+     "tae_equivalente": 2.4
+    },
+    "origen": "A mano: in un anno 10.000 € × 0,024 = 240 € e il tasso equivalente coincide con il tasso, 2,4 %"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-deposito-plazo-fijo-it",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "deposito_plazo_fijo__it",
+  "slug": "calcolatore-deposito-vincolato-interessi-lordi",
+  "titulo_provisional": "Calcolatore deposito vincolato: interessi lordi in base a tasso e durata",
+  "palabras_clave": [
+   "calcolatore deposito vincolato",
+   "calcolo interessi deposito vincolato",
+   "simulatore deposito vincolato",
+   "calcolo interessi conto deposito",
+   "quanto rende un deposito vincolato",
+   "calcolatore interessi conto deposito",
+   "simulatore conto deposito vincolato",
+   "interessi deposito vincolato 10000 euro"
+  ],
+  "grupo": "deposito_plazo_fijo",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "dominios_nuevos": []
+}

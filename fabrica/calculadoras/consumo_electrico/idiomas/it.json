@@ -1,0 +1,79 @@
+{
+ "meta": {
+  "nombre_corto": "Calcolatore del consumo elettrico di un apparecchio",
+  "app_categoria": "UtilitiesApplication",
+  "aviso_titulo": "Stima indicativa, non la tua bolletta.",
+  "aviso_texto": "Il consumo reale di un apparecchio varia in base a come lo usi, al programma o alla temperatura, e la potenza riportata sulla targhetta è un valore massimo o nominale. La bolletta comprende anche quote fisse, imposte e altre voci che questo calcolatore non somma. Il prezzo al kWh lo inserisci tu: lo trovi in bolletta, e il valore mostrato è solo un esempio, non un prezzo ufficiale.",
+  "nota_metodo": "L'ENEA, l'Agenzia nazionale per l'efficienza energetica, spiega che il kWh è l'energia assorbita in un'ora da un apparecchio con la potenza di un kilowatt, cioè mille wattora. Il calcolatore moltiplica la potenza per le ore di utilizzo, divide per 1.000 per ottenere i kWh e moltiplica per il prezzo al kWh che inserisci. Il tuo caso concreto può essere diverso.",
+  "formula_html": "kWh = watt × ore di utilizzo / 1.000. Costo = kWh × prezzo al kWh. Ore di utilizzo = ore al giorno × giorni."
+ },
+ "t": {
+  "titulo": "Calcola quanto consuma e costa un apparecchio",
+  "ejemplo": "Valori di esempio: sostituiscili con i tuoi, soprattutto il prezzo al kWh.",
+  "potencia": "Potenza dell'apparecchio",
+  "ayuda_potencia": "È sull'etichetta o sulla targhetta dell'apparecchio, in W (se è in kW, moltiplica per 1.000).",
+  "horas": "Ore di utilizzo al giorno",
+  "uni_horas": "h/giorno",
+  "dias": "Giorni di utilizzo",
+  "uni_dias": "giorni",
+  "precio": "Prezzo al kWh",
+  "ayuda_precio": "Controlla il prezzo dell'energia in bolletta. Il valore mostrato è solo un esempio, non un prezzo ufficiale.",
+  "res_coste": "Costo dell'elettricità",
+  "res_kwh": "Energia consumata",
+  "res_kwh_dia": "Ogni giorno di utilizzo",
+  "res_coste_hora": "Ogni ora di accensione",
+  "nota_cifra": "In {d} giorni di utilizzo, senza imposte né quota fissa",
+  "graf_titulo": "Con questo uso giornaliero, in ogni periodo",
+  "tabla_resumen": "Vedi la tabella per periodo",
+  "th_periodo": "Periodo",
+  "th_coste": "Costo",
+  "per_dia": "1 giorno",
+  "per_semana": "7 giorni",
+  "per_mes": "30 giorni",
+  "per_anio": "365 giorni",
+  "aria_graf": "Consumo e costo in 1, 7, 30 e 365 giorni con l'uso giornaliero indicato",
+  "voz": "Consumo di {k} kWh, con un costo di {c}."
+ },
+ "err": {
+  "potencia_w": "La potenza deve essere maggiore di 0 W e non superare 100.000 W.",
+  "horas_dia": "Le ore al giorno devono essere comprese tra 0 e 24.",
+  "dias": "I giorni devono essere un numero intero compreso tra 1 e 3.650.",
+  "precio_kwh": "Il prezzo al kWh deve essere compreso tra 0 e 10."
+ },
+ "cfg": {
+  "campos": {
+   "potencia_w": {
+    "min": 1,
+    "max": 100000,
+    "rmin": 5,
+    "rmax": 3000,
+    "paso_rango": 5,
+    "valor": 100
+   },
+   "horas_dia": {
+    "min": 0,
+    "max": 24,
+    "rmin": 0,
+    "rmax": 24,
+    "paso_rango": 0.5,
+    "valor": 5
+   },
+   "dias": {
+    "min": 1,
+    "max": 3650,
+    "rmin": 1,
+    "rmax": 365,
+    "paso_rango": 1,
+    "valor": 365
+   },
+   "precio_kwh": {
+    "min": 0,
+    "max": 10,
+    "rmin": 0,
+    "rmax": 0.6,
+    "paso_rango": 0.01,
+    "valor": 0.2
+   }
+  }
+ }
+}

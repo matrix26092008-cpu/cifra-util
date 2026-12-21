@@ -1,0 +1,181 @@
+{
+ "formula": {
+  "id": "consumo_electrico__de",
+  "descripcion": "kWh und Stromkosten eines Geräts: Leistung in Watt × Betriebsstunden, mal dem vom Nutzer eingegebenen Preis pro kWh, in Euro.",
+  "fuente": "Umweltbundesamt, «Energiesparen im Haushalt» (Broschüre): «Läuft ein Gerät mit einer Leistung von 1 kW eine Stunde lang, dann führt dies zu einem Energieverbrauch von 1 Kilowattstunde (kWh) bzw. 1.000 Wattstunden (Wh)», «1 Kilowatt (kW) = 1.000 Watt»",
+  "url_fuente": "https://www.umweltbundesamt.de/system/files/medien/381/publikationen/energiesparen-im-haushalt.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Umweltbundesamt, «Energiesparen im Haushalt» (PDF abierto y leído el 21/12/2026), apartado «Energie, Leistung, Watt und Kilowattstunde»: «Läuft ein Gerät mit einer Leistung von 1 kW eine Stunde lang, dann führt dies zu einem Energieverbrauch von 1 Kilowattstunde (kWh) bzw. 1.000 Wattstunden (Wh)» y «1 Kilowatt (kW) = 1.000 Watt». Su tabla comparativa de lámparas (60 W y 15 W durante 8.000 horas, con 29 ct/kWh, precio de enero de 2013) da unos costes de 139 € y 34 €: 60 W × 8.000 h = 480 kWh × 0,29 = 139,20 €; 15 W × 8.000 h = 120 kWh × 0,29 = 34,80 € (el UBA trunca a 34). El precio por kWh lo escribe el usuario."
+  ],
+  "formula": "kWh = potencia (W) × horas de uso / 1.000; coste = kWh × precio del kWh",
+  "verificado_el": "2026-12-21",
+  "modulo": "consumo_electrico",
+  "avisos_obligatorios": [
+   "kein amtlicher Preis"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "potencia_w": 100,
+     "horas_dia": 5,
+     "dias": 365,
+     "precio_kwh": 0.2
+    },
+    "esperado": 182.5,
+    "esperado_detalle": {
+     "kwh": 182.5,
+     "coste": 36.5,
+     "kwh_dia": 0.5,
+     "coste_dia": 0.1,
+     "coste_hora": 0.02
+    },
+    "origen": "Aritmética a mano: 100 W = 0,1 kW; 0,1 × 5 h = 0,5 kWh al día; × 365 días = 182,5 kWh; × 0,20 €/kWh = 36,50 € (0,10 € al día; 0,02 € cada hora)"
+   },
+   {
+    "entrada": {
+     "potencia_w": 2000,
+     "horas_dia": 0.5,
+     "dias": 1,
+     "precio_kwh": 0.25
+    },
+    "esperado": 1.0,
+    "esperado_detalle": {
+     "kwh": 1.0,
+     "coste": 0.25,
+     "kwh_dia": 1.0,
+     "coste_dia": 0.25,
+     "coste_hora": 0.5
+    },
+    "origen": "Aritmética a mano: 2.000 W = 2 kW durante media hora = 1 kWh; × 0,25 €/kWh = 0,25 €; cada hora encendido, 0,50 €"
+   },
+   {
+    "entrada": {
+     "potencia_w": 60,
+     "horas_dia": 8,
+     "dias": 30,
+     "precio_kwh": 0.3
+    },
+    "esperado": 14.4,
+    "esperado_detalle": {
+     "kwh": 14.4,
+     "coste": 4.32,
+     "kwh_dia": 0.48,
+     "coste_dia": 0.144,
+     "coste_hora": 0.018
+    },
+    "origen": "Aritmética a mano: 0,06 kW × 8 h = 0,48 kWh al día; × 30 días = 14,4 kWh; × 0,30 €/kWh = 4,32 €"
+   },
+   {
+    "entrada": {
+     "potencia_w": 1500,
+     "horas_dia": 3,
+     "dias": 10,
+     "precio_kwh": 0
+    },
+    "esperado": 45.0,
+    "esperado_detalle": {
+     "kwh": 45.0,
+     "coste": 0.0,
+     "kwh_dia": 4.5,
+     "coste_dia": 0.0,
+     "coste_hora": 0.0
+    },
+    "origen": "Caso límite, precio 0: 1,5 kW × 3 h × 10 días = 45 kWh y coste 0"
+   },
+   {
+    "entrada": {
+     "potencia_w": 750,
+     "horas_dia": 0,
+     "dias": 30,
+     "precio_kwh": 0.2
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "kwh": 0.0,
+     "coste": 0.0,
+     "kwh_dia": 0.0,
+     "coste_dia": 0.0,
+     "coste_hora": 0.15
+    },
+    "origen": "Caso límite, 0 horas de uso: 0 kWh y 0 €; cada hora encendido costaría 0,75 kW × 0,20 = 0,15 €"
+   },
+   {
+    "entrada": {
+     "potencia_w": 15,
+     "horas_dia": 24,
+     "dias": 3650,
+     "precio_kwh": 0.1
+    },
+    "esperado": 1314.0,
+    "esperado_detalle": {
+     "kwh": 1314.0,
+     "coste": 131.4,
+     "kwh_dia": 0.36,
+     "coste_dia": 0.036,
+     "coste_hora": 0.0015
+    },
+    "origen": "Caso límite, máximos de horas y días: 0,015 kW × 24 h = 0,36 kWh al día; × 3.650 días = 1.314 kWh; × 0,10 €/kWh = 131,40 €"
+   },
+   {
+    "entrada": {
+     "potencia_w": 60,
+     "horas_dia": 8,
+     "dias": 1000,
+     "precio_kwh": 0.29
+    },
+    "esperado": 480.0,
+    "esperado_detalle": {
+     "kwh": 480.0,
+     "coste": 139.2,
+     "kwh_dia": 0.48,
+     "coste_dia": 0.1392,
+     "coste_hora": 0.0174
+    },
+    "origen": "Tabla de lámparas del Umweltbundesamt: 60 W durante 8.000 h (8 h × 1.000 días) = 480 kWh; × 0,29 €/kWh = 139,20 € (el UBA da 139 €)"
+   },
+   {
+    "entrada": {
+     "potencia_w": 15,
+     "horas_dia": 8,
+     "dias": 1000,
+     "precio_kwh": 0.29
+    },
+    "esperado": 120.0,
+    "esperado_detalle": {
+     "kwh": 120.0,
+     "coste": 34.8,
+     "kwh_dia": 0.12,
+     "coste_dia": 0.0348,
+     "coste_hora": 0.00435
+    },
+    "origen": "Tabla de lámparas del Umweltbundesamt: 15 W durante 8.000 h = 120 kWh; × 0,29 €/kWh = 34,80 € (el UBA muestra 34 €, truncado)"
+   }
+  ],
+  "calculadora": "consumo_electrico",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-consumo-electrico-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "consumo_electrico__de",
+  "slug": "stromverbrauch-rechner-geraete-kosten",
+  "titulo_provisional": "Stromverbrauch berechnen: kWh und Kosten eines Geräts",
+  "palabras_clave": [
+   "stromverbrauch berechnen",
+   "stromkosten rechner geräte",
+   "kwh rechner",
+   "stromverbrauch gerät berechnen",
+   "watt in kwh umrechnen",
+   "stromkosten berechnen",
+   "was kostet eine kwh",
+   "stromverbrauch rechner"
+  ],
+  "idioma": "de",
+  "pais": "DE",
+  "grupo": "consumo_electrico"
+ },
+ "dominios_nuevos": []
+}

@@ -1,0 +1,155 @@
+{
+ "formula": {
+  "id": "deposito_plazo_fijo__en-us",
+  "calculadora": "deposito_plazo_fijo",
+  "idioma": "en-us",
+  "pais": "US",
+  "descripcion": "Gross interest (before taxes) on a certificate of deposit (CD) from its APY or interest rate and term in months, in dollars.",
+  "fuente": "Consumer Financial Protection Bureau (CFPB), Regulation DD (12 CFR Part 1030), Appendix A «Annual Percentage Yield Calculation», Part I.A: APY = 100 [(1 + Interest/Principal)^(365/Days in term) − 1], assuming all principal and interest remain on deposit for the entire term",
+  "url_fuente": "https://www.consumerfinance.gov/rules-policy/regulations/1030/A/",
+  "tipo_fuente": "oficial",
+  "formula": "With APY: interest = P·((1 + APY)^(months/12) − 1) (the Regulation DD formula solved for the interest). With an interest rate paid at maturity: interest = P·rate·months/12. Equivalent APY = (1 + rate·months/12)^(12/months) − 1. Gross result: no taxes",
+  "verificado_el": "2026-12-21",
+  "modulo": "deposito_plazo_fijo",
+  "avisos_obligatorios": [
+   "before taxes"
+  ],
+  "referencias": [
+   "CFPB, 12 CFR Part 1030 (Regulation DD), Appendix A, «Annual Percentage Yield Calculation», https://www.consumerfinance.gov/rules-policy/regulations/1030/A/ (page opened on 21/12/2026): «The annual percentage yield is calculated by use of the following general formula: APY = 100 [(1 + Interest/Principal)^(365/Days in term) − 1]»; «“Interest” is the total dollar amount of interest earned on the Principal for the term of the account»; «institutions shall assume that all principal and interest remain on deposit for the entire term»; the page includes six-month certificate of deposit examples. The regulation works with the actual number of days; this calculator takes the term as months/12 of a year. Solving the formula for the interest and the interest paid at maturity with a plain rate (rate × term, no compounding) are our own arithmetic, not figures from the source; the expected values of the test cases come from hand arithmetic and a calculation in 60-digit Decimal precision."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "capital": 10000,
+     "tipo": 3,
+     "clase": "tae",
+     "plazo_meses": 12
+    },
+    "esperado": 300.0,
+    "esperado_detalle": {
+     "intereses_brutos": 300.0,
+     "total_bruto": 10300.0,
+     "rentabilidad_total": 3.0,
+     "tae_equivalente": 3.0
+    },
+    "origen": "APY over one full year: with 12 months the compounding factor is 1, so interest = $10,000 × 3 % = $300 (direct arithmetic; Regulation DD: when the term is 365 days, APY = 100 × Interest/Principal)"
+   },
+   {
+    "entrada": {
+     "capital": 10000,
+     "tipo": 3,
+     "clase": "tae",
+     "plazo_meses": 24
+    },
+    "esperado": 609.0,
+    "esperado_detalle": {
+     "total_bruto": 10609.0
+    },
+    "origen": "By hand: $10,000 × (1.03 × 1.03 − 1) = $10,000 × 0.0609 = $609 (two years at an APY of 3 %)"
+   },
+   {
+    "entrada": {
+     "capital": 1000,
+     "tipo": 10,
+     "clase": "tae",
+     "plazo_meses": 6
+    },
+    "esperado": 48.81,
+    "origen": "By hand: square root of 1.10 = 1.0488088; half a year at an APY of 10 % = $1,000 × 0.0488088 = $48.81"
+   },
+   {
+    "entrada": {
+     "capital": 20000,
+     "tipo": 0,
+     "clase": "tae",
+     "plazo_meses": 36
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "total_bruto": 20000.0
+    },
+    "origen": "Edge case: 0 % rate, no interest"
+   },
+   {
+    "entrada": {
+     "capital": 1000000,
+     "tipo": 4,
+     "clase": "tae",
+     "plazo_meses": 120
+    },
+    "esperado": 480244.28,
+    "origen": "By hand: 1.04^10 = 1.48024428 (repeated multiplication); $1,000,000 × 0.48024428 = $480,244.28"
+   },
+   {
+    "entrada": {
+     "capital": 8000,
+     "tipo": 3.5,
+     "clase": "tin",
+     "plazo_meses": 1
+    },
+    "esperado": 23.33,
+    "origen": "By hand: $8,000 × 0.035 / 12 = $23.33 (one month at a 3.5 % interest rate paid at maturity)"
+   },
+   {
+    "entrada": {
+     "capital": 5000,
+     "tipo": 2.4,
+     "clase": "tin",
+     "plazo_meses": 18
+    },
+    "esperado": 180.0,
+    "origen": "By hand: $5,000 × 0.024 × 1.5 years = $180 (interest rate paid at maturity)"
+   },
+   {
+    "entrada": {
+     "capital": 10000,
+     "tipo": 4,
+     "clase": "tin",
+     "plazo_meses": 6
+    },
+    "esperado": 200.0,
+    "esperado_detalle": {
+     "total_bruto": 10200.0,
+     "rentabilidad_total": 2.0,
+     "tae_equivalente": 4.04
+    },
+    "origen": "By hand: $10,000 × 0.04 × 6/12 = $200; equivalent APY = 1.02² − 1 = 4.04 %"
+   },
+   {
+    "entrada": {
+     "capital": 10000,
+     "tipo": 2.4,
+     "clase": "tin",
+     "plazo_meses": 12
+    },
+    "esperado": 240.0,
+    "esperado_detalle": {
+     "tae_equivalente": 2.4
+    },
+    "origen": "By hand: over one year, $10,000 × 0.024 = $240 and the equivalent APY equals the rate, 2.4 %"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-deposito-plazo-fijo-us",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "deposito_plazo_fijo__en-us",
+  "slug": "cd-interest-calculator-apy-term",
+  "titulo_provisional": "CD interest calculator: gross interest from APY or interest rate",
+  "palabras_clave": [
+   "cd calculator",
+   "cd interest calculator",
+   "certificate of deposit calculator",
+   "how much will my cd earn",
+   "cd earnings calculator",
+   "apy calculator cd",
+   "cd interest rate calculator",
+   "12 month cd calculator"
+  ],
+  "grupo": "deposito_plazo_fijo",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "dominios_nuevos": []
+}

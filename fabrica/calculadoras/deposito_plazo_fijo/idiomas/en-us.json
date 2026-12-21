@@ -1,0 +1,75 @@
+{
+ "meta": {
+  "nombre_corto": "CD interest calculator",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Gross interest, before taxes.",
+  "aviso_texto": "The result does not deduct taxes, and it leaves out any fees or early-withdrawal penalties. It is an indicative estimate based on the rate and term you enter, not an offer from any bank. Check the account disclosures your bank gives you.",
+  "nota_metodo": "With the APY, the interest is calculated as the CFPB's Regulation DD defines it: APY = 100 [(1 + Interest/Principal)^(365/Days in term) − 1], assuming that all principal and interest stay on deposit for the whole term. We solve that formula for the interest, taking the term as months/12 of a year (the regulation uses the actual number of days, so a bank's figure can differ by a few cents). With a plain interest rate, the interest is the rate applied to the deposit for the term and paid at maturity, with no compounding; the equivalent APY then comes from the same formula. The result is gross: no taxes. Your own situation may differ.",
+  "formula_html": "With APY: Interest = P · ((1 + APY)<sup>months/12</sup> − 1). With an interest rate paid at maturity: Interest = P · rate · months/12. Equivalent APY = (1 + rate · months/12)<sup>12/months</sup> − 1. P is the amount deposited."
+ },
+ "t": {
+  "titulo": "Calculate the interest on your CD",
+  "ejemplo": "Example values: replace them with your own CD.",
+  "capital": "Amount deposited",
+  "clase": "The rate you know is",
+  "clase_tae": "APY",
+  "clase_tin": "Interest rate",
+  "tipo": "Annual rate",
+  "tipo_tae": "APY (annual percentage yield)",
+  "tipo_tin": "Interest rate (annual, paid at maturity)",
+  "plazo_meses": "Term",
+  "uni_meses": "months",
+  "ayuda_tae": "With the APY, interest is assumed to stay in the account and earn interest, as in the CFPB's Regulation DD formula.",
+  "ayuda_tin": "With the interest rate, interest is calculated on the deposit for the term and paid at maturity, without compounding.",
+  "ayuda_impuestos": "The result is before taxes: nothing is deducted.",
+  "res_intereses": "Gross interest (before taxes)",
+  "res_total": "Deposit plus gross interest",
+  "res_rentab": "Gross return over the term",
+  "res_tae": "APY (the one you entered)",
+  "res_tae_eq": "Equivalent APY (no fees)",
+  "graf_titulo": "Gross interest earned, month by month",
+  "leg_intereses": "Gross interest earned",
+  "tabla_resumen": "See the month-by-month table",
+  "th_mes": "Month",
+  "th_intereses": "Gross interest earned",
+  "th_total": "Deposit plus interest",
+  "nota_cifra": "After {m} months, before taxes",
+  "aria_graf": "Gross interest earned by month",
+  "leer": "Month {m}: gross interest {i} · total {t}",
+  "voz": "Gross interest of {i}; deposit plus gross interest {t}."
+ },
+ "err": {
+  "capital": "The amount must be greater than 0.",
+  "tipo": "The rate must be between 0 % and 100 %.",
+  "clase": "Choose whether the rate you know is the APY or the interest rate.",
+  "plazo_meses": "The term must be a whole number of months between 1 and 120."
+ },
+ "cfg": {
+  "campos": {
+   "capital": {
+    "min": 1,
+    "max": 1000000000,
+    "rmin": 500,
+    "rmax": 200000,
+    "paso_rango": 500,
+    "valor": 10000
+   },
+   "tipo": {
+    "min": 0,
+    "max": 100,
+    "rmin": 0,
+    "rmax": 10,
+    "paso_rango": 0.05,
+    "valor": 3
+   },
+   "plazo_meses": {
+    "min": 1,
+    "max": 120,
+    "rmin": 1,
+    "rmax": 60,
+    "paso_rango": 1,
+    "valor": 12
+   }
+  }
+ }
+}
