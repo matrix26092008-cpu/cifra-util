@@ -1,0 +1,58 @@
+{
+ "meta": {
+  "nombre_corto": "Conversor de presión de neumáticos: bar, psi y kPa",
+  "app_categoria": "UtilitiesApplication",
+  "aviso_titulo": "Conversión de unidades, no una recomendación de presión.",
+  "aviso_texto": "Solo cambia la unidad de la cifra que ya tienes (bar, kPa o psi) con factores exactos; no dice cuánto aire debe llevar tu neumático. Esa presión es la que indica el fabricante de tu vehículo (manual o etiqueta). La conversión es la misma para la presión que marca un manómetro que para la absoluta, porque solo se cambia de unidad.",
+  "nota_metodo": "Todas las presiones se pasan por el pascal con factores exactos: 1 bar = 100 000 Pa (Real Decreto 2032/2009, tabla 8, y SI del BIPM) y 1 kPa = 1000 Pa. La libra-fuerza por pulgada cuadrada (psi) sale de la libra (0,45359237 kg), la gravedad normal (9,80665 m/s²) y la pulgada (0,0254 m): 1 psi = 6894,757293… Pa, que el NIST redondea a 6,894757 kPa (SP 811, apéndice B.8). Se redondea solo al mostrar. Tu caso concreto puede variar.",
+  "formula_html": "kPa = bar · 100 = psi · 6,894757. bar = kPa / 100 = psi · 0,06894757. psi = bar · 14,503774 = kPa · 0,145037738."
+ },
+ "t": {
+  "titulo": "Pasa la presión de tus neumáticos de bar a psi o kPa",
+  "ejemplo": "Valor de ejemplo: cámbialo por el tuyo.",
+  "valor": "Presión",
+  "de": "De",
+  "a": "A",
+  "invertir": "Intercambiar unidades",
+  "res": "Resultado",
+  "graf_titulo": "La misma presión en las dos escalas",
+  "aria_graf": "Dos reglas paralelas con la misma presión en la unidad de origen y en la de destino, con una marca en el valor",
+  "exactas": "Factores: bar y kPa del BOE (Real Decreto 2032/2009) y del BIPM; psi del NIST (SP 811). 1 psi = 6,894757 kPa.",
+  "voz": "{v} equivalen a {r}.",
+  "u_bar": "bar (bar)",
+  "s_bar": "bar",
+  "u_kpa": "kilopascales (kPa)",
+  "s_kpa": "kPa",
+  "u_psi": "libras por pulgada cuadrada (psi)",
+  "s_psi": "psi"
+ },
+ "err": {
+  "de": "Elige la unidad de origen.",
+  "a": "Elige la unidad de destino.",
+  "valor": "Escribe un número igual o mayor que 0 y no superior a 1 000 000."
+ },
+ "cfg": {
+  "campos": {
+   "valor_bar": {
+    "rmin": 0,
+    "rmax": 10,
+    "paso_rango": 0.1
+   },
+   "valor_kpa": {
+    "rmin": 0,
+    "rmax": 1000,
+    "paso_rango": 5
+   },
+   "valor_psi": {
+    "rmin": 0,
+    "rmax": 150,
+    "paso_rango": 1
+   }
+  },
+  "ejemplo": {
+   "valor": 2.2,
+   "de": "bar",
+   "a": "psi"
+  }
+ }
+}

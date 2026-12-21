@@ -1,0 +1,145 @@
+{
+ "formula": {
+  "id": "presion_neumaticos_conversion__it",
+  "descripcion": "Converte una pressione, come quella dei pneumatici, tra bar, kilopascal (kPa) e libbre per pollice quadrato (psi) con le definizioni esatte del bar e della libbra-forza.",
+  "fuente": "BIPM (Bureau international des poids et mesures): The International System of Units (SI), opuscolo, 9a edizione, tabella 8 (1 bar = 0,1 MPa = 10^5 Pa), e NIST SP 811, appendice B.8 per il psi e la libbra-forza",
+  "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "BIPM, The International System of Units (SI), 9a edizione, tabella 8 (PDF aperto e letto il 21/12/2026; in inglese): «bar: 1 bar = 0.1 MPa = 10^5 Pa». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+   "NIST SP 811, appendice B.8 (pagina aperta e letta il 21/12/2026; in inglese): «psi → kilopascal (kPa): 6.894 757 E+00», «pound-force (lbf) → newton (N): 4.448 222 E+00» e «kilogram-force (kgf) → newton (N): 9.806 65 E+00» (il chilogrammo-forza vale esattamente la gravità normale 9,80665 m/s²; la libbra vale 0,45359237 kg). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+  ],
+  "formula": "Tutto passa per Pa: 1 bar = 100000 Pa; 1 kPa = 1000 Pa; 1 psi = 0,45359237 · 9,80665 / 0,0254² Pa = 6894,757293 Pa. Risultato = valore · (Pa dell'unità di partenza) / (Pa dell'unità di arrivo)",
+  "verificado_el": "2026-12-21",
+  "modulo": "presion_neumaticos_conversion",
+  "avisos_obligatorios": [
+   "Il tuo caso concreto può essere diverso"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "bar",
+     "a": "psi"
+    },
+    "esperado": 14.503774,
+    "esperado_detalle": {
+     "bar": 1.0,
+     "kpa": 100.0,
+     "psi": 14.503774
+    },
+    "origen": "1 bar = 100 000 Pa (BOE, BIPM, NIST); 1 psi = 0,45359237 · 9,80665 / 0,0254² Pa = 6894,757293 Pa; 100 000 / 6894,757293 = 14,503774 psi; 1 bar = 100 kPa"
+   },
+   {
+    "entrada": {
+     "valor": 32,
+     "de": "psi",
+     "a": "bar"
+    },
+    "esperado": 2.206322,
+    "esperado_detalle": {
+     "bar": 2.206322,
+     "kpa": 220.632233,
+     "psi": 32.0
+    },
+    "origen": "32 · 6894,757293 Pa = 220 632,233 Pa = 2,206322 bar = 220,632233 kPa (NIST SP 811 B.8: 1 psi = 6,894 757 kPa)"
+   },
+   {
+    "entrada": {
+     "valor": 250,
+     "de": "kpa",
+     "a": "bar"
+    },
+    "esperado": 2.5,
+    "esperado_detalle": {
+     "bar": 2.5,
+     "kpa": 250.0,
+     "psi": 36.259434
+    },
+    "origen": "250 kPa = 250 000 Pa = 2,5 bar exactos; 250 000 / 6894,757293 = 36,259434 psi"
+   },
+   {
+    "entrada": {
+     "valor": 0,
+     "de": "bar",
+     "a": "psi"
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "bar": 0.0,
+     "kpa": 0.0,
+     "psi": 0.0
+    },
+    "origen": "Límite: presión 0; cualquier factor por 0 da 0 en todas las unidades"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "psi",
+     "a": "kpa"
+    },
+    "esperado": 6.894757,
+    "esperado_detalle": {
+     "bar": 0.068948,
+     "kpa": 6.894757,
+     "psi": 1.0
+    },
+    "origen": "NIST SP 811 B.8: «pound-force per square inch (psi) → kilopascal (kPa): 6.894 757 E+00»; en bar, 6,894757 / 100 = 0,06894757"
+   },
+   {
+    "entrada": {
+     "valor": 2.2,
+     "de": "bar",
+     "a": "psi"
+    },
+    "esperado": 31.908302,
+    "esperado_detalle": {
+     "bar": 2.2,
+     "kpa": 220.0,
+     "psi": 31.908302
+    },
+    "origen": "2,2 bar = 220 kPa = 220 000 Pa; 220 000 / 6894,757293 = 31,908302 psi"
+   },
+   {
+    "entrada": {
+     "valor": 100,
+     "de": "psi",
+     "a": "bar"
+    },
+    "esperado": 6.894757,
+    "esperado_detalle": {
+     "bar": 6.894757,
+     "kpa": 689.475729,
+     "psi": 100.0
+    },
+    "origen": "100 · 6894,757293 Pa = 689 475,7293 Pa = 6,894757 bar = 689,475729 kPa"
+   }
+  ],
+  "calculadora": "presion_neumaticos_conversion",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "tema": {
+  "id": "calc-presion-neumaticos-it",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "presion_neumaticos_conversion__it",
+  "slug": "convertitore-pressione-pneumatici-bar-psi",
+  "titulo_provisional": "Convertitore pressione pneumatici: bar, psi e kPa",
+  "palabras_clave": [
+   "convertire bar in psi",
+   "psi in bar",
+   "pressione pneumatici bar psi",
+   "convertire psi in kpa",
+   "kpa in bar",
+   "convertitore di pressione",
+   "pressione gomme psi",
+   "calcolo bar psi",
+   "2,2 bar in psi"
+  ],
+  "grupo": "presion_neumaticos_conversion",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "dominios_nuevos": []
+}

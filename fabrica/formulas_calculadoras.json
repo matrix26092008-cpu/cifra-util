@@ -42791,6 +42791,3164 @@
    "calculadora": "regla_de_tres",
    "idioma": "it",
    "pais": "IT"
+  },
+  {
+   "id": "mcd_mcm",
+   "descripcion": "Calcula el máximo común divisor (MCD) y el mínimo común múltiplo (mcm) de dos números, con su descomposición en factores primos.",
+   "fuente": "Real Decreto 217/2022 (ESO, BOE-A-2022-4975), Matemáticas, sentido numérico, relaciones: «Factores, múltiplos y divisores. Factorización en números primos para resolver problemas: estrategias y herramientas»",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 217/2022, de 29 de marzo (BOE-A-2022-4975), anexo II, Matemáticas, saber «Sentido numérico», bloque Relaciones: «Factores, múltiplos y divisores. Factorización en números primos para resolver problemas: estrategias y herramientas». https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975 (página abierta y leída el 21/12/2026). El BOE nombra múltiplos, divisores y factorización en primos, pero no define por su nombre el máximo común divisor ni el mínimo común múltiplo; los métodos (factorización y algoritmo de Euclides, mcm = a·b/MCD) son aritmética estándar."
+   ],
+   "formula": "MCD(a, b) por el algoritmo de Euclides (MCD(a, b) = MCD(b, a mod b)); mcm(a, b) = a·b / MCD(a, b); a y b enteros entre 1 y 1 000 000",
+   "verificado_el": "2026-12-21",
+   "modulo": "mcd_mcm",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a": 12,
+      "b": 18
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "mcm": 36
+     },
+     "origen": "A mano por factorización: 12 = 2²·3 y 18 = 2·3²; MCD = 2·3 = 6; mcm = 2²·3² = 36 (6·36 = 12·18 = 216)"
+    },
+    {
+     "entrada": {
+      "a": 8,
+      "b": 12
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "mcm": 24
+     },
+     "origen": "A mano: 8 = 2³ y 12 = 2²·3; MCD = 2² = 4; mcm = 2³·3 = 24"
+    },
+    {
+     "entrada": {
+      "a": 7,
+      "b": 13
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "mcm": 91
+     },
+     "origen": "Caso límite, primos entre sí: MCD = 1 y mcm = 7·13 = 91"
+    },
+    {
+     "entrada": {
+      "a": 15,
+      "b": 15
+     },
+     "esperado": 15,
+     "esperado_detalle": {
+      "mcm": 15
+     },
+     "origen": "Caso límite, números iguales: MCD = mcm = 15"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 9
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "mcm": 9
+     },
+     "origen": "Caso límite, uno de los números es 1: MCD = 1 y mcm = 9"
+    },
+    {
+     "entrada": {
+      "a": 100,
+      "b": 75
+     },
+     "esperado": 25,
+     "esperado_detalle": {
+      "mcm": 300
+     },
+     "origen": "A mano: 100 = 2²·5² y 75 = 3·5²; MCD = 5² = 25; mcm = 2²·3·5² = 300"
+    },
+    {
+     "entrada": {
+      "a": 48,
+      "b": 180
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "mcm": 720
+     },
+     "origen": "A mano: 48 = 2⁴·3 y 180 = 2²·3²·5; MCD = 2²·3 = 12; mcm = 2⁴·3²·5 = 720"
+    },
+    {
+     "entrada": {
+      "a": 1000000,
+      "b": 999999
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "mcm": 999999000000
+     },
+     "origen": "Caso límite, consecutivos (siempre primos entre sí): MCD = 1; mcm = 10⁶·999999 = 999 999 000 000"
+    }
+   ]
+  },
+  {
+   "id": "mcd_mcm__en-gb",
+   "descripcion": "Finds the highest common factor (HCF) and the lowest common multiple (LCM) of two whole numbers, with their prime factorisations.",
+   "fuente": "Department for Education (UK Government), «National curriculum in England: mathematics programmes of study», key stage 3, number: «use the concepts and vocabulary of prime numbers, factors (or divisors), multiples, common factors, common multiples, highest common factor, lowest common multiple, prime factorisation»",
+   "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, National curriculum in England: mathematics programmes of study (page opened on 21/12/2026), key stage 3, number: «use the concepts and vocabulary of prime numbers, factors (or divisors), multiples, common factors, common multiples, highest common factor, lowest common multiple, prime factorisation, including using product notation and the unique factorisation property». https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study"
+   ],
+   "formula": "HCF(a, b) by Euclid's algorithm (HCF(a, b) = HCF(b, a mod b)); LCM(a, b) = a·b / HCF(a, b); a and b whole numbers from 1 to 1,000,000",
+   "verificado_el": "2026-12-21",
+   "modulo": "mcd_mcm",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a": 12,
+      "b": 18
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "mcm": 36
+     },
+     "origen": "A mano por factorización: 12 = 2²·3 y 18 = 2·3²; MCD = 2·3 = 6; mcm = 2²·3² = 36 (6·36 = 12·18 = 216)"
+    },
+    {
+     "entrada": {
+      "a": 8,
+      "b": 12
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "mcm": 24
+     },
+     "origen": "A mano: 8 = 2³ y 12 = 2²·3; MCD = 2² = 4; mcm = 2³·3 = 24"
+    },
+    {
+     "entrada": {
+      "a": 7,
+      "b": 13
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "mcm": 91
+     },
+     "origen": "Caso límite, primos entre sí: MCD = 1 y mcm = 7·13 = 91"
+    },
+    {
+     "entrada": {
+      "a": 15,
+      "b": 15
+     },
+     "esperado": 15,
+     "esperado_detalle": {
+      "mcm": 15
+     },
+     "origen": "Caso límite, números iguales: MCD = mcm = 15"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 9
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "mcm": 9
+     },
+     "origen": "Caso límite, uno de los números es 1: MCD = 1 y mcm = 9"
+    },
+    {
+     "entrada": {
+      "a": 100,
+      "b": 75
+     },
+     "esperado": 25,
+     "esperado_detalle": {
+      "mcm": 300
+     },
+     "origen": "A mano: 100 = 2²·5² y 75 = 3·5²; MCD = 5² = 25; mcm = 2²·3·5² = 300"
+    },
+    {
+     "entrada": {
+      "a": 48,
+      "b": 180
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "mcm": 720
+     },
+     "origen": "A mano: 48 = 2⁴·3 y 180 = 2²·3²·5; MCD = 2²·3 = 12; mcm = 2⁴·3²·5 = 720"
+    },
+    {
+     "entrada": {
+      "a": 1000000,
+      "b": 999999
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "mcm": 999999000000
+     },
+     "origen": "Caso límite, consecutivos (siempre primos entre sí): MCD = 1; mcm = 10⁶·999999 = 999 999 000 000"
+    }
+   ],
+   "calculadora": "mcd_mcm",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "mcd_mcm__en-us",
+   "descripcion": "Finds the greatest common factor (GCF) and the least common multiple (LCM) of two whole numbers, with their prime factorizations.",
+   "fuente": "California Department of Education, «California Common Core State Standards: Mathematics», grade 6, The Number System (6.NS.B.4): «Find the greatest common factor of two whole numbers less than or equal to 100 and the least common multiple of two whole numbers less than or equal to 12»",
+   "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "California Department of Education, California Common Core State Standards: Mathematics (August 2013, PDF opened on 21/12/2026), grade 6, The Number System, 6.NS.B.4: «Find the greatest common factor of two whole numbers less than or equal to 100 and the least common multiple of two whole numbers less than or equal to 12. Use the distributive property to express a sum of two whole numbers 1–100 with a common factor as a multiple of a sum of two whole numbers with no common factor. For example, express 36 + 8 as 4 (9 + 2).» https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf"
+   ],
+   "formula": "GCF(a, b) by Euclid's algorithm (GCF(a, b) = GCF(b, a mod b)); LCM(a, b) = a·b / GCF(a, b); a and b whole numbers from 1 to 1,000,000",
+   "verificado_el": "2026-12-21",
+   "modulo": "mcd_mcm",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a": 12,
+      "b": 18
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "mcm": 36
+     },
+     "origen": "A mano por factorización: 12 = 2²·3 y 18 = 2·3²; MCD = 2·3 = 6; mcm = 2²·3² = 36 (6·36 = 12·18 = 216)"
+    },
+    {
+     "entrada": {
+      "a": 8,
+      "b": 12
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "mcm": 24
+     },
+     "origen": "A mano: 8 = 2³ y 12 = 2²·3; MCD = 2² = 4; mcm = 2³·3 = 24"
+    },
+    {
+     "entrada": {
+      "a": 7,
+      "b": 13
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "mcm": 91
+     },
+     "origen": "Caso límite, primos entre sí: MCD = 1 y mcm = 7·13 = 91"
+    },
+    {
+     "entrada": {
+      "a": 15,
+      "b": 15
+     },
+     "esperado": 15,
+     "esperado_detalle": {
+      "mcm": 15
+     },
+     "origen": "Caso límite, números iguales: MCD = mcm = 15"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 9
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "mcm": 9
+     },
+     "origen": "Caso límite, uno de los números es 1: MCD = 1 y mcm = 9"
+    },
+    {
+     "entrada": {
+      "a": 100,
+      "b": 75
+     },
+     "esperado": 25,
+     "esperado_detalle": {
+      "mcm": 300
+     },
+     "origen": "A mano: 100 = 2²·5² y 75 = 3·5²; MCD = 5² = 25; mcm = 2²·3·5² = 300"
+    },
+    {
+     "entrada": {
+      "a": 48,
+      "b": 180
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "mcm": 720
+     },
+     "origen": "A mano: 48 = 2⁴·3 y 180 = 2²·3²·5; MCD = 2²·3 = 12; mcm = 2⁴·3²·5 = 720"
+    },
+    {
+     "entrada": {
+      "a": 1000000,
+      "b": 999999
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "mcm": 999999000000
+     },
+     "origen": "Caso límite, consecutivos (siempre primos entre sí): MCD = 1; mcm = 10⁶·999999 = 999 999 000 000"
+    }
+   ],
+   "calculadora": "mcd_mcm",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "mcd_mcm__it",
+   "descripcion": "Calcola il massimo comun divisore (MCD) e il minimo comune multiplo (mcm) di due numeri, con la loro scomposizione in fattori primi.",
+   "fuente": "Ministero dell'istruzione, Indicazioni nazionali per il curricolo della scuola dell'infanzia e del primo ciclo d'istruzione (DM 254/2012), Matematica, Numeri: «Individuare multipli e divisori di un numero naturale e multipli e divisori comuni a più numeri» e «Comprendere il significato e l'utilità del multiplo comune più piccolo e del divisore comune più grande»",
+   "url_fuente": "https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministero dell'istruzione, Indicazioni nazionali per il curricolo della scuola dell'infanzia e del primo ciclo d'istruzione (DM 254/2012, PDF aperto e letto il 21/12/2026), Matematica, obiettivi di apprendimento al termine della classe terza della scuola secondaria di primo grado, Numeri: «Individuare multipli e divisori di un numero naturale e multipli e divisori comuni a più numeri»; «Comprendere il significato e l'utilità del multiplo comune più piccolo e del divisore comune più grande, in matematica e in situazioni concrete». https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf"
+   ],
+   "formula": "MCD(a, b) con l'algoritmo di Euclide (MCD(a, b) = MCD(b, a mod b)); mcm(a, b) = a·b / MCD(a, b); a e b interi da 1 a 1.000.000",
+   "verificado_el": "2026-12-21",
+   "modulo": "mcd_mcm",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a": 12,
+      "b": 18
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "mcm": 36
+     },
+     "origen": "A mano por factorización: 12 = 2²·3 y 18 = 2·3²; MCD = 2·3 = 6; mcm = 2²·3² = 36 (6·36 = 12·18 = 216)"
+    },
+    {
+     "entrada": {
+      "a": 8,
+      "b": 12
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "mcm": 24
+     },
+     "origen": "A mano: 8 = 2³ y 12 = 2²·3; MCD = 2² = 4; mcm = 2³·3 = 24"
+    },
+    {
+     "entrada": {
+      "a": 7,
+      "b": 13
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "mcm": 91
+     },
+     "origen": "Caso límite, primos entre sí: MCD = 1 y mcm = 7·13 = 91"
+    },
+    {
+     "entrada": {
+      "a": 15,
+      "b": 15
+     },
+     "esperado": 15,
+     "esperado_detalle": {
+      "mcm": 15
+     },
+     "origen": "Caso límite, números iguales: MCD = mcm = 15"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 9
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "mcm": 9
+     },
+     "origen": "Caso límite, uno de los números es 1: MCD = 1 y mcm = 9"
+    },
+    {
+     "entrada": {
+      "a": 100,
+      "b": 75
+     },
+     "esperado": 25,
+     "esperado_detalle": {
+      "mcm": 300
+     },
+     "origen": "A mano: 100 = 2²·5² y 75 = 3·5²; MCD = 5² = 25; mcm = 2²·3·5² = 300"
+    },
+    {
+     "entrada": {
+      "a": 48,
+      "b": 180
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "mcm": 720
+     },
+     "origen": "A mano: 48 = 2⁴·3 y 180 = 2²·3²·5; MCD = 2²·3 = 12; mcm = 2⁴·3²·5 = 720"
+    },
+    {
+     "entrada": {
+      "a": 1000000,
+      "b": 999999
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "mcm": 999999000000
+     },
+     "origen": "Caso límite, consecutivos (siempre primos entre sí): MCD = 1; mcm = 10⁶·999999 = 999 999 000 000"
+    }
+   ],
+   "calculadora": "mcd_mcm",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "medidas_cocina_conversion",
+   "descripcion": "Convierte medidas de cocina (taza, cucharada, cucharadita, onza líquida y pinta, de EE. UU. y del Reino Unido) a mililitros y entre sí con sus definiciones exactas.",
+   "fuente": "NIST Handbook 44 (2023), apéndice C «General Tables of Units of Measurement»: 1 cup = 8 fl oz, 1 tablespoon = 1/2 fl oz, 1 teaspoon = 1/3 tablespoon (exactos), galón de EE. UU. = 231 in³; FDA, 21 CFR 101.9(b)(5)(viii): 1 cucharadita = 5 mL, 1 cucharada = 15 mL, 1 taza = 240 mL",
+   "url_fuente": "https://nvlpubs.nist.gov/nistpubs/hb/2023/NIST.HB.44-2023.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST Handbook 44 (2023), apéndice C (PDF abierto y leído el 21/12/2026; en inglés): «1 cup, measuring = 8 fluid ounces (exactly)», «1 tablespoon, measuring = ½ fluid ounce (exactly)», «1 teaspoon, measuring = ⅓ tablespoon (exactly)»; «1 gallon = 231 cubic inches = 128 fluid ounces». https://nvlpubs.nist.gov/nistpubs/hb/2023/NIST.HB.44-2023.pdf",
+    "FDA, 21 CFR 101.9(b)(5)(viii) (texto abierto y leído el 21/12/2026; en inglés): «a teaspoon means 5 milliliters (mL), a tablespoon means 15 mL, a cup means 240 mL, 1 fl oz means 30 mL». https://www.govinfo.gov/content/pkg/CFR-2023-title21-vol2/xml/CFR-2023-title21-vol2-sec101-9.xml",
+    "legislation.gov.uk, Weights and Measures Act 1985, anexo 1 (página abierta y leída el 21/12/2026; en inglés): parte IV «Pint = 0.568 261 25 cubic decimetre»; parte VI «Fluid ounce = 1/20 pint». https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+    "BOE-A-2010-927, Real Decreto 2032/2009 (página abierta y leída el 21/12/2026): tabla 6, «Volumen. Litro. L, l. 1 L = 1 l = 1 dm³ = 10³ cm³ = 10⁻³ m³». https://www.boe.es/buscar/act.php?id=BOE-A-2010-927"
+   ],
+   "formula": "Todo pasa por mL: 1 taza = 3785,411784/16 mL = 236,5882365; 1 cucharada = taza/16 = 14,78676478; 1 cucharadita = cucharada/3 = 4,928921594; 1 onza líquida = 3785,411784/128 = 29,57352956; 1 pinta = 473,176473; etiquetado FDA: 240, 15 y 5 mL; pinta imperial = 568,26125; onza líquida imperial = pinta imperial/20. Valor en destino = valor · (mL de la unidad de origen) / (mL de la unidad de destino)",
+   "verificado_el": "2026-12-21",
+   "modulo": "medidas_cocina_conversion",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "cup",
+      "a": "ml"
+     },
+     "esperado": 236.588236,
+     "esperado_detalle": {
+      "ml": 236.588236,
+      "l": 0.236588,
+      "cup": 1.0,
+      "cup_fda": 0.985784,
+      "tbsp": 16.0,
+      "tbsp_fda": 15.772549,
+      "tsp": 48.0,
+      "tsp_fda": 47.317647,
+      "floz": 8.0,
+      "floz_uk": 8.326742,
+      "pt": 0.5,
+      "pt_uk": 0.416337
+     },
+     "origen": "NIST HB 44 apéndice C: 1 cup = 8 fl oz; 1 fl oz = 231 in³ / 128 = 3785,411784 mL / 128 = 29,5735295625 mL; 8 · 29,5735295625 = 236,5882365 mL; 1 cup = 16 tbsp = 48 tsp"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "tbsp",
+      "a": "tsp"
+     },
+     "esperado": 3.0,
+     "esperado_detalle": {
+      "ml": 14.786765,
+      "l": 0.014787,
+      "cup": 0.0625,
+      "cup_fda": 0.061612,
+      "tbsp": 1.0,
+      "tbsp_fda": 0.985784,
+      "tsp": 3.0,
+      "tsp_fda": 2.957353,
+      "floz": 0.5,
+      "floz_uk": 0.520421,
+      "pt": 0.03125,
+      "pt_uk": 0.026021
+     },
+     "origen": "NIST HB 44 apéndice C: «1 teaspoon = 1/3 tablespoon (exactly)», luego 1 cucharada = 3 cucharaditas; 1 tbsp = 1/2 fl oz = 14,78676478 mL"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "pt_uk",
+      "a": "ml"
+     },
+     "esperado": 568.26125,
+     "esperado_detalle": {
+      "ml": 568.26125,
+      "l": 0.568261,
+      "cup": 2.4019,
+      "cup_fda": 2.367755,
+      "tbsp": 38.430398,
+      "tbsp_fda": 37.884083,
+      "tsp": 115.291193,
+      "tsp_fda": 113.65225,
+      "floz": 19.215199,
+      "floz_uk": 20.0,
+      "pt": 1.20095,
+      "pt_uk": 1.0
+     },
+     "origen": "Weights and Measures Act 1985: 1 pinta = 0,56826125 dm³ = 568,26125 mL; 1 fl oz imperial = 1/20 pinta, luego 20 fl oz; 568,26125 / 29,5735295625 = 19,2152 fl oz de EE. UU."
+    },
+    {
+     "entrada": {
+      "valor": 2,
+      "de": "cup_fda",
+      "a": "ml"
+     },
+     "esperado": 480.0,
+     "esperado_detalle": {
+      "ml": 480.0,
+      "l": 0.48,
+      "cup": 2.028841,
+      "cup_fda": 2.0,
+      "tbsp": 32.461462,
+      "tbsp_fda": 32.0,
+      "tsp": 97.384385,
+      "tsp_fda": 96.0,
+      "floz": 16.230731,
+      "floz_uk": 16.893638,
+      "pt": 1.014421,
+      "pt_uk": 0.844682
+     },
+     "origen": "FDA 21 CFR 101.9(b)(5)(viii): 1 taza = 240 mL, 1 cucharada = 15 mL, 1 cucharadita = 5 mL; 2 · 240 = 480 mL = 32 cucharadas = 96 cucharaditas"
+    },
+    {
+     "entrada": {
+      "valor": 250,
+      "de": "ml",
+      "a": "cup"
+     },
+     "esperado": 1.056688,
+     "esperado_detalle": {
+      "ml": 250.0,
+      "l": 0.25,
+      "cup": 1.056688,
+      "cup_fda": 1.041667,
+      "tbsp": 16.907011,
+      "tbsp_fda": 16.666667,
+      "tsp": 50.721034,
+      "tsp_fda": 50.0,
+      "floz": 8.453506,
+      "floz_uk": 8.79877,
+      "pt": 0.528344,
+      "pt_uk": 0.439938
+     },
+     "origen": "250 / 236,5882365 = 1,056688 tazas de EE. UU.; 250 / 240 = 1,041667 tazas de etiquetado; 250 / 14,78676478 = 16,908 cucharadas"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "l",
+      "a": "floz_uk"
+     },
+     "esperado": 35.19508,
+     "esperado_detalle": {
+      "ml": 1000.0,
+      "l": 1.0,
+      "cup": 4.226753,
+      "cup_fda": 4.166667,
+      "tbsp": 67.628045,
+      "tbsp_fda": 66.666667,
+      "tsp": 202.884136,
+      "tsp_fda": 200.0,
+      "floz": 33.814023,
+      "floz_uk": 35.19508,
+      "pt": 2.113376,
+      "pt_uk": 1.759754
+     },
+     "origen": "1000 mL / 28,4130625 mL (= 568,26125 / 20) = 35,195080 fl oz imperiales; 1000 / 29,5735295625 = 33,814023 fl oz de EE. UU."
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "cup",
+      "a": "ml"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "ml": 0.0,
+      "l": 0.0,
+      "cup": 0.0,
+      "cup_fda": 0.0,
+      "tbsp": 0.0,
+      "tbsp_fda": 0.0,
+      "tsp": 0.0,
+      "tsp_fda": 0.0,
+      "floz": 0.0,
+      "floz_uk": 0.0,
+      "pt": 0.0,
+      "pt_uk": 0.0
+     },
+     "origen": "Límite: cantidad 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "floz_uk",
+      "a": "floz"
+     },
+     "esperado": 0.96076,
+     "esperado_detalle": {
+      "ml": 28.413062,
+      "l": 0.028413,
+      "cup": 0.120095,
+      "cup_fda": 0.118388,
+      "tbsp": 1.92152,
+      "tbsp_fda": 1.894204,
+      "tsp": 5.76456,
+      "tsp_fda": 5.682612,
+      "floz": 0.96076,
+      "floz_uk": 1.0,
+      "pt": 0.060047,
+      "pt_uk": 0.05
+     },
+     "origen": "28,4130625 / 29,5735295625 = 0,960760: la onza líquida imperial es algo menor que la de EE. UU."
+    }
+   ]
+  },
+  {
+   "id": "medidas_cocina_conversion__de",
+   "descripcion": "Rechnet Küchenmaße (Tasse, Esslöffel, Teelöffel, Flüssigunze und Pint, US-amerikanisch und imperial) in Milliliter und untereinander mit ihren exakten Definitionen um.",
+   "fuente": "NIST Handbook 44 (2023), Anhang C «General Tables of Units of Measurement»: 1 cup = 8 fl oz, 1 tablespoon = 1/2 fl oz, 1 teaspoon = 1/3 tablespoon (exakt), US-Gallone = 231 in³; FDA, 21 CFR 101.9(b)(5)(viii): 1 Teelöffel = 5 mL, 1 Esslöffel = 15 mL, 1 Tasse = 240 mL",
+   "url_fuente": "https://nvlpubs.nist.gov/nistpubs/hb/2023/NIST.HB.44-2023.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST Handbook 44 (2023), Anhang C (PDF geöffnet und gelesen am 21/12/2026; englisch): «1 cup, measuring = 8 fluid ounces (exactly)», «1 tablespoon, measuring = ½ fluid ounce (exactly)», «1 teaspoon, measuring = ⅓ tablespoon (exactly)»; «1 gallon = 231 cubic inches = 128 fluid ounces». https://nvlpubs.nist.gov/nistpubs/hb/2023/NIST.HB.44-2023.pdf",
+    "FDA, 21 CFR 101.9(b)(5)(viii) (Text geöffnet und gelesen am 21/12/2026; englisch): «a teaspoon means 5 milliliters (mL), a tablespoon means 15 mL, a cup means 240 mL, 1 fl oz means 30 mL». https://www.govinfo.gov/content/pkg/CFR-2023-title21-vol2/xml/CFR-2023-title21-vol2-sec101-9.xml",
+    "legislation.gov.uk, Weights and Measures Act 1985, Schedule 1 (Seite geöffnet und gelesen am 21/12/2026; englisch): Teil IV «Pint = 0.568 261 25 cubic decimetre»; Teil VI «Fluid ounce = 1/20 pint». https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+    "Einheitenverordnung (EinhV), Anlage 1 (Seite geöffnet und gelesen am 21/12/2026): gesetzliche Einheit «Liter (l, L), Volumen» sowie «Milli» als Vorsatz (Anlage 2). https://www.gesetze-im-internet.de/einhv/BJNR022720985.html"
+   ],
+   "formula": "Alles läuft über mL: 1 Tasse = 3785,411784/16 mL = 236,5882365; 1 Esslöffel = Tasse/16 = 14,78676478; 1 Teelöffel = Esslöffel/3 = 4,928921594; 1 Flüssigunze = 3785,411784/128 = 29,57352956; 1 Pint = 473,176473; FDA-Kennzeichnung: 240, 15 und 5 mL; imperiales Pint = 568,26125; imperiale Flüssigunze = Pint/20. Ergebnis = Wert · (mL der Ausgangseinheit) / (mL der Zieleinheit)",
+   "verificado_el": "2026-12-21",
+   "modulo": "medidas_cocina_conversion",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "cup",
+      "a": "ml"
+     },
+     "esperado": 236.588236,
+     "esperado_detalle": {
+      "ml": 236.588236,
+      "l": 0.236588,
+      "cup": 1.0,
+      "cup_fda": 0.985784,
+      "tbsp": 16.0,
+      "tbsp_fda": 15.772549,
+      "tsp": 48.0,
+      "tsp_fda": 47.317647,
+      "floz": 8.0,
+      "floz_uk": 8.326742,
+      "pt": 0.5,
+      "pt_uk": 0.416337
+     },
+     "origen": "NIST HB 44 apéndice C: 1 cup = 8 fl oz; 1 fl oz = 231 in³ / 128 = 3785,411784 mL / 128 = 29,5735295625 mL; 8 · 29,5735295625 = 236,5882365 mL; 1 cup = 16 tbsp = 48 tsp"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "tbsp",
+      "a": "tsp"
+     },
+     "esperado": 3.0,
+     "esperado_detalle": {
+      "ml": 14.786765,
+      "l": 0.014787,
+      "cup": 0.0625,
+      "cup_fda": 0.061612,
+      "tbsp": 1.0,
+      "tbsp_fda": 0.985784,
+      "tsp": 3.0,
+      "tsp_fda": 2.957353,
+      "floz": 0.5,
+      "floz_uk": 0.520421,
+      "pt": 0.03125,
+      "pt_uk": 0.026021
+     },
+     "origen": "NIST HB 44 apéndice C: «1 teaspoon = 1/3 tablespoon (exactly)», luego 1 cucharada = 3 cucharaditas; 1 tbsp = 1/2 fl oz = 14,78676478 mL"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "pt_uk",
+      "a": "ml"
+     },
+     "esperado": 568.26125,
+     "esperado_detalle": {
+      "ml": 568.26125,
+      "l": 0.568261,
+      "cup": 2.4019,
+      "cup_fda": 2.367755,
+      "tbsp": 38.430398,
+      "tbsp_fda": 37.884083,
+      "tsp": 115.291193,
+      "tsp_fda": 113.65225,
+      "floz": 19.215199,
+      "floz_uk": 20.0,
+      "pt": 1.20095,
+      "pt_uk": 1.0
+     },
+     "origen": "Weights and Measures Act 1985: 1 pinta = 0,56826125 dm³ = 568,26125 mL; 1 fl oz imperial = 1/20 pinta, luego 20 fl oz; 568,26125 / 29,5735295625 = 19,2152 fl oz de EE. UU."
+    },
+    {
+     "entrada": {
+      "valor": 2,
+      "de": "cup_fda",
+      "a": "ml"
+     },
+     "esperado": 480.0,
+     "esperado_detalle": {
+      "ml": 480.0,
+      "l": 0.48,
+      "cup": 2.028841,
+      "cup_fda": 2.0,
+      "tbsp": 32.461462,
+      "tbsp_fda": 32.0,
+      "tsp": 97.384385,
+      "tsp_fda": 96.0,
+      "floz": 16.230731,
+      "floz_uk": 16.893638,
+      "pt": 1.014421,
+      "pt_uk": 0.844682
+     },
+     "origen": "FDA 21 CFR 101.9(b)(5)(viii): 1 taza = 240 mL, 1 cucharada = 15 mL, 1 cucharadita = 5 mL; 2 · 240 = 480 mL = 32 cucharadas = 96 cucharaditas"
+    },
+    {
+     "entrada": {
+      "valor": 250,
+      "de": "ml",
+      "a": "cup"
+     },
+     "esperado": 1.056688,
+     "esperado_detalle": {
+      "ml": 250.0,
+      "l": 0.25,
+      "cup": 1.056688,
+      "cup_fda": 1.041667,
+      "tbsp": 16.907011,
+      "tbsp_fda": 16.666667,
+      "tsp": 50.721034,
+      "tsp_fda": 50.0,
+      "floz": 8.453506,
+      "floz_uk": 8.79877,
+      "pt": 0.528344,
+      "pt_uk": 0.439938
+     },
+     "origen": "250 / 236,5882365 = 1,056688 tazas de EE. UU.; 250 / 240 = 1,041667 tazas de etiquetado; 250 / 14,78676478 = 16,908 cucharadas"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "l",
+      "a": "floz_uk"
+     },
+     "esperado": 35.19508,
+     "esperado_detalle": {
+      "ml": 1000.0,
+      "l": 1.0,
+      "cup": 4.226753,
+      "cup_fda": 4.166667,
+      "tbsp": 67.628045,
+      "tbsp_fda": 66.666667,
+      "tsp": 202.884136,
+      "tsp_fda": 200.0,
+      "floz": 33.814023,
+      "floz_uk": 35.19508,
+      "pt": 2.113376,
+      "pt_uk": 1.759754
+     },
+     "origen": "1000 mL / 28,4130625 mL (= 568,26125 / 20) = 35,195080 fl oz imperiales; 1000 / 29,5735295625 = 33,814023 fl oz de EE. UU."
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "cup",
+      "a": "ml"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "ml": 0.0,
+      "l": 0.0,
+      "cup": 0.0,
+      "cup_fda": 0.0,
+      "tbsp": 0.0,
+      "tbsp_fda": 0.0,
+      "tsp": 0.0,
+      "tsp_fda": 0.0,
+      "floz": 0.0,
+      "floz_uk": 0.0,
+      "pt": 0.0,
+      "pt_uk": 0.0
+     },
+     "origen": "Límite: cantidad 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "floz_uk",
+      "a": "floz"
+     },
+     "esperado": 0.96076,
+     "esperado_detalle": {
+      "ml": 28.413062,
+      "l": 0.028413,
+      "cup": 0.120095,
+      "cup_fda": 0.118388,
+      "tbsp": 1.92152,
+      "tbsp_fda": 1.894204,
+      "tsp": 5.76456,
+      "tsp_fda": 5.682612,
+      "floz": 0.96076,
+      "floz_uk": 1.0,
+      "pt": 0.060047,
+      "pt_uk": 0.05
+     },
+     "origen": "28,4130625 / 29,5735295625 = 0,960760: la onza líquida imperial es algo menor que la de EE. UU."
+    }
+   ],
+   "calculadora": "medidas_cocina_conversion",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "medidas_cocina_conversion__en-gb",
+   "descripcion": "Converts kitchen measures (imperial pint and fluid ounce, U.S. cup, tablespoon, teaspoon, fluid ounce and pint) to millilitres and between each other with their exact definitions.",
+   "fuente": "UK legislation: Weights and Measures Act 1985, Schedule 1 (Pint = 0.568 261 25 cubic decimetre; fluid ounce = 1/20 pint); U.S. cup, tablespoon and teaspoon from NIST Handbook 44 (2023), Appendix C, and the nutrition-label values from FDA 21 CFR 101.9(b)(5)(viii)",
+   "url_fuente": "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "legislation.gov.uk, Weights and Measures Act 1985, Schedule 1 (page opened and read on 21/12/2026): Part IV «Pint = 0.568 261 25 cubic decimetre»; Part VI «Fluid ounce = 1/20 pint». https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+    "NIST Handbook 44 (2023), Appendix C (PDF opened and read on 21/12/2026): «1 cup, measuring = 8 fluid ounces (exactly)», «1 tablespoon, measuring = ½ fluid ounce (exactly)», «1 teaspoon, measuring = ⅓ tablespoon (exactly)»; «1 gallon = 231 cubic inches = 128 fluid ounces». https://nvlpubs.nist.gov/nistpubs/hb/2023/NIST.HB.44-2023.pdf",
+    "FDA, 21 CFR 101.9(b)(5)(viii) (text opened and read on 21/12/2026): «a teaspoon means 5 milliliters (mL), a tablespoon means 15 mL, a cup means 240 mL, 1 fl oz means 30 mL». https://www.govinfo.gov/content/pkg/CFR-2023-title21-vol2/xml/CFR-2023-title21-vol2-sec101-9.xml"
+   ],
+   "formula": "Everything goes through mL: imperial pint = 568.26125; imperial fluid ounce = pint/20 = 28.4130625; 1 cup = 3785.411784/16 = 236.5882365; 1 tablespoon = cup/16 = 14.78676478; 1 teaspoon = tablespoon/3 = 4.928921594; 1 US fluid ounce = 29.57352956; 1 US pint = 473.176473; FDA labeling: 240, 15 and 5 mL. Result = value · (mL of the source unit) / (mL of the target unit)",
+   "verificado_el": "2026-12-21",
+   "modulo": "medidas_cocina_conversion",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "cup",
+      "a": "ml"
+     },
+     "esperado": 236.588236,
+     "esperado_detalle": {
+      "ml": 236.588236,
+      "l": 0.236588,
+      "cup": 1.0,
+      "cup_fda": 0.985784,
+      "tbsp": 16.0,
+      "tbsp_fda": 15.772549,
+      "tsp": 48.0,
+      "tsp_fda": 47.317647,
+      "floz": 8.0,
+      "floz_uk": 8.326742,
+      "pt": 0.5,
+      "pt_uk": 0.416337
+     },
+     "origen": "NIST HB 44 apéndice C: 1 cup = 8 fl oz; 1 fl oz = 231 in³ / 128 = 3785,411784 mL / 128 = 29,5735295625 mL; 8 · 29,5735295625 = 236,5882365 mL; 1 cup = 16 tbsp = 48 tsp"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "tbsp",
+      "a": "tsp"
+     },
+     "esperado": 3.0,
+     "esperado_detalle": {
+      "ml": 14.786765,
+      "l": 0.014787,
+      "cup": 0.0625,
+      "cup_fda": 0.061612,
+      "tbsp": 1.0,
+      "tbsp_fda": 0.985784,
+      "tsp": 3.0,
+      "tsp_fda": 2.957353,
+      "floz": 0.5,
+      "floz_uk": 0.520421,
+      "pt": 0.03125,
+      "pt_uk": 0.026021
+     },
+     "origen": "NIST HB 44 apéndice C: «1 teaspoon = 1/3 tablespoon (exactly)», luego 1 cucharada = 3 cucharaditas; 1 tbsp = 1/2 fl oz = 14,78676478 mL"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "pt_uk",
+      "a": "ml"
+     },
+     "esperado": 568.26125,
+     "esperado_detalle": {
+      "ml": 568.26125,
+      "l": 0.568261,
+      "cup": 2.4019,
+      "cup_fda": 2.367755,
+      "tbsp": 38.430398,
+      "tbsp_fda": 37.884083,
+      "tsp": 115.291193,
+      "tsp_fda": 113.65225,
+      "floz": 19.215199,
+      "floz_uk": 20.0,
+      "pt": 1.20095,
+      "pt_uk": 1.0
+     },
+     "origen": "Weights and Measures Act 1985: 1 pinta = 0,56826125 dm³ = 568,26125 mL; 1 fl oz imperial = 1/20 pinta, luego 20 fl oz; 568,26125 / 29,5735295625 = 19,2152 fl oz de EE. UU."
+    },
+    {
+     "entrada": {
+      "valor": 2,
+      "de": "cup_fda",
+      "a": "ml"
+     },
+     "esperado": 480.0,
+     "esperado_detalle": {
+      "ml": 480.0,
+      "l": 0.48,
+      "cup": 2.028841,
+      "cup_fda": 2.0,
+      "tbsp": 32.461462,
+      "tbsp_fda": 32.0,
+      "tsp": 97.384385,
+      "tsp_fda": 96.0,
+      "floz": 16.230731,
+      "floz_uk": 16.893638,
+      "pt": 1.014421,
+      "pt_uk": 0.844682
+     },
+     "origen": "FDA 21 CFR 101.9(b)(5)(viii): 1 taza = 240 mL, 1 cucharada = 15 mL, 1 cucharadita = 5 mL; 2 · 240 = 480 mL = 32 cucharadas = 96 cucharaditas"
+    },
+    {
+     "entrada": {
+      "valor": 250,
+      "de": "ml",
+      "a": "cup"
+     },
+     "esperado": 1.056688,
+     "esperado_detalle": {
+      "ml": 250.0,
+      "l": 0.25,
+      "cup": 1.056688,
+      "cup_fda": 1.041667,
+      "tbsp": 16.907011,
+      "tbsp_fda": 16.666667,
+      "tsp": 50.721034,
+      "tsp_fda": 50.0,
+      "floz": 8.453506,
+      "floz_uk": 8.79877,
+      "pt": 0.528344,
+      "pt_uk": 0.439938
+     },
+     "origen": "250 / 236,5882365 = 1,056688 tazas de EE. UU.; 250 / 240 = 1,041667 tazas de etiquetado; 250 / 14,78676478 = 16,908 cucharadas"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "l",
+      "a": "floz_uk"
+     },
+     "esperado": 35.19508,
+     "esperado_detalle": {
+      "ml": 1000.0,
+      "l": 1.0,
+      "cup": 4.226753,
+      "cup_fda": 4.166667,
+      "tbsp": 67.628045,
+      "tbsp_fda": 66.666667,
+      "tsp": 202.884136,
+      "tsp_fda": 200.0,
+      "floz": 33.814023,
+      "floz_uk": 35.19508,
+      "pt": 2.113376,
+      "pt_uk": 1.759754
+     },
+     "origen": "1000 mL / 28,4130625 mL (= 568,26125 / 20) = 35,195080 fl oz imperiales; 1000 / 29,5735295625 = 33,814023 fl oz de EE. UU."
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "cup",
+      "a": "ml"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "ml": 0.0,
+      "l": 0.0,
+      "cup": 0.0,
+      "cup_fda": 0.0,
+      "tbsp": 0.0,
+      "tbsp_fda": 0.0,
+      "tsp": 0.0,
+      "tsp_fda": 0.0,
+      "floz": 0.0,
+      "floz_uk": 0.0,
+      "pt": 0.0,
+      "pt_uk": 0.0
+     },
+     "origen": "Límite: cantidad 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "floz_uk",
+      "a": "floz"
+     },
+     "esperado": 0.96076,
+     "esperado_detalle": {
+      "ml": 28.413062,
+      "l": 0.028413,
+      "cup": 0.120095,
+      "cup_fda": 0.118388,
+      "tbsp": 1.92152,
+      "tbsp_fda": 1.894204,
+      "tsp": 5.76456,
+      "tsp_fda": 5.682612,
+      "floz": 0.96076,
+      "floz_uk": 1.0,
+      "pt": 0.060047,
+      "pt_uk": 0.05
+     },
+     "origen": "28,4130625 / 29,5735295625 = 0,960760: la onza líquida imperial es algo menor que la de EE. UU."
+    }
+   ],
+   "calculadora": "medidas_cocina_conversion",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "medidas_cocina_conversion__en-us",
+   "descripcion": "Converts kitchen measures (cup, tablespoon, teaspoon, fluid ounce and pint, U.S. and imperial) to milliliters and between each other with their exact definitions.",
+   "fuente": "NIST Handbook 44 (2023), Appendix C, General Tables of Units of Measurement: 1 cup = 8 fl oz, 1 tablespoon = 1/2 fl oz, 1 teaspoon = 1/3 tablespoon (exact), U.S. gallon = 231 in³; FDA, 21 CFR 101.9(b)(5)(viii): 1 teaspoon = 5 mL, 1 tablespoon = 15 mL, 1 cup = 240 mL",
+   "url_fuente": "https://nvlpubs.nist.gov/nistpubs/hb/2023/NIST.HB.44-2023.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST Handbook 44 (2023), Appendix C (PDF opened and read on 21/12/2026): «1 cup, measuring = 8 fluid ounces (exactly)», «1 tablespoon, measuring = ½ fluid ounce (exactly)», «1 teaspoon, measuring = ⅓ tablespoon (exactly)»; «1 gallon = 231 cubic inches = 128 fluid ounces». https://nvlpubs.nist.gov/nistpubs/hb/2023/NIST.HB.44-2023.pdf",
+    "FDA, 21 CFR 101.9(b)(5)(viii) (text opened and read on 21/12/2026): «a teaspoon means 5 milliliters (mL), a tablespoon means 15 mL, a cup means 240 mL, 1 fl oz means 30 mL». https://www.govinfo.gov/content/pkg/CFR-2023-title21-vol2/xml/CFR-2023-title21-vol2-sec101-9.xml",
+    "legislation.gov.uk, Weights and Measures Act 1985, Schedule 1 (page opened and read on 21/12/2026): Part IV «Pint = 0.568 261 25 cubic decimetre»; Part VI «Fluid ounce = 1/20 pint». https://www.legislation.gov.uk/ukpga/1985/72/schedule/1"
+   ],
+   "formula": "Everything goes through mL: 1 cup = 3785.411784/16 mL = 236.5882365; 1 tablespoon = cup/16 = 14.78676478; 1 teaspoon = tablespoon/3 = 4.928921594; 1 fluid ounce = 3785.411784/128 = 29.57352956; 1 pint = 473.176473; FDA labeling: 240, 15 and 5 mL; imperial pint = 568.26125; imperial fluid ounce = imperial pint/20. Result = value · (mL of the source unit) / (mL of the target unit)",
+   "verificado_el": "2026-12-21",
+   "modulo": "medidas_cocina_conversion",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "cup",
+      "a": "ml"
+     },
+     "esperado": 236.588236,
+     "esperado_detalle": {
+      "ml": 236.588236,
+      "l": 0.236588,
+      "cup": 1.0,
+      "cup_fda": 0.985784,
+      "tbsp": 16.0,
+      "tbsp_fda": 15.772549,
+      "tsp": 48.0,
+      "tsp_fda": 47.317647,
+      "floz": 8.0,
+      "floz_uk": 8.326742,
+      "pt": 0.5,
+      "pt_uk": 0.416337
+     },
+     "origen": "NIST HB 44 apéndice C: 1 cup = 8 fl oz; 1 fl oz = 231 in³ / 128 = 3785,411784 mL / 128 = 29,5735295625 mL; 8 · 29,5735295625 = 236,5882365 mL; 1 cup = 16 tbsp = 48 tsp"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "tbsp",
+      "a": "tsp"
+     },
+     "esperado": 3.0,
+     "esperado_detalle": {
+      "ml": 14.786765,
+      "l": 0.014787,
+      "cup": 0.0625,
+      "cup_fda": 0.061612,
+      "tbsp": 1.0,
+      "tbsp_fda": 0.985784,
+      "tsp": 3.0,
+      "tsp_fda": 2.957353,
+      "floz": 0.5,
+      "floz_uk": 0.520421,
+      "pt": 0.03125,
+      "pt_uk": 0.026021
+     },
+     "origen": "NIST HB 44 apéndice C: «1 teaspoon = 1/3 tablespoon (exactly)», luego 1 cucharada = 3 cucharaditas; 1 tbsp = 1/2 fl oz = 14,78676478 mL"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "pt_uk",
+      "a": "ml"
+     },
+     "esperado": 568.26125,
+     "esperado_detalle": {
+      "ml": 568.26125,
+      "l": 0.568261,
+      "cup": 2.4019,
+      "cup_fda": 2.367755,
+      "tbsp": 38.430398,
+      "tbsp_fda": 37.884083,
+      "tsp": 115.291193,
+      "tsp_fda": 113.65225,
+      "floz": 19.215199,
+      "floz_uk": 20.0,
+      "pt": 1.20095,
+      "pt_uk": 1.0
+     },
+     "origen": "Weights and Measures Act 1985: 1 pinta = 0,56826125 dm³ = 568,26125 mL; 1 fl oz imperial = 1/20 pinta, luego 20 fl oz; 568,26125 / 29,5735295625 = 19,2152 fl oz de EE. UU."
+    },
+    {
+     "entrada": {
+      "valor": 2,
+      "de": "cup_fda",
+      "a": "ml"
+     },
+     "esperado": 480.0,
+     "esperado_detalle": {
+      "ml": 480.0,
+      "l": 0.48,
+      "cup": 2.028841,
+      "cup_fda": 2.0,
+      "tbsp": 32.461462,
+      "tbsp_fda": 32.0,
+      "tsp": 97.384385,
+      "tsp_fda": 96.0,
+      "floz": 16.230731,
+      "floz_uk": 16.893638,
+      "pt": 1.014421,
+      "pt_uk": 0.844682
+     },
+     "origen": "FDA 21 CFR 101.9(b)(5)(viii): 1 taza = 240 mL, 1 cucharada = 15 mL, 1 cucharadita = 5 mL; 2 · 240 = 480 mL = 32 cucharadas = 96 cucharaditas"
+    },
+    {
+     "entrada": {
+      "valor": 250,
+      "de": "ml",
+      "a": "cup"
+     },
+     "esperado": 1.056688,
+     "esperado_detalle": {
+      "ml": 250.0,
+      "l": 0.25,
+      "cup": 1.056688,
+      "cup_fda": 1.041667,
+      "tbsp": 16.907011,
+      "tbsp_fda": 16.666667,
+      "tsp": 50.721034,
+      "tsp_fda": 50.0,
+      "floz": 8.453506,
+      "floz_uk": 8.79877,
+      "pt": 0.528344,
+      "pt_uk": 0.439938
+     },
+     "origen": "250 / 236,5882365 = 1,056688 tazas de EE. UU.; 250 / 240 = 1,041667 tazas de etiquetado; 250 / 14,78676478 = 16,908 cucharadas"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "l",
+      "a": "floz_uk"
+     },
+     "esperado": 35.19508,
+     "esperado_detalle": {
+      "ml": 1000.0,
+      "l": 1.0,
+      "cup": 4.226753,
+      "cup_fda": 4.166667,
+      "tbsp": 67.628045,
+      "tbsp_fda": 66.666667,
+      "tsp": 202.884136,
+      "tsp_fda": 200.0,
+      "floz": 33.814023,
+      "floz_uk": 35.19508,
+      "pt": 2.113376,
+      "pt_uk": 1.759754
+     },
+     "origen": "1000 mL / 28,4130625 mL (= 568,26125 / 20) = 35,195080 fl oz imperiales; 1000 / 29,5735295625 = 33,814023 fl oz de EE. UU."
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "cup",
+      "a": "ml"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "ml": 0.0,
+      "l": 0.0,
+      "cup": 0.0,
+      "cup_fda": 0.0,
+      "tbsp": 0.0,
+      "tbsp_fda": 0.0,
+      "tsp": 0.0,
+      "tsp_fda": 0.0,
+      "floz": 0.0,
+      "floz_uk": 0.0,
+      "pt": 0.0,
+      "pt_uk": 0.0
+     },
+     "origen": "Límite: cantidad 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "floz_uk",
+      "a": "floz"
+     },
+     "esperado": 0.96076,
+     "esperado_detalle": {
+      "ml": 28.413062,
+      "l": 0.028413,
+      "cup": 0.120095,
+      "cup_fda": 0.118388,
+      "tbsp": 1.92152,
+      "tbsp_fda": 1.894204,
+      "tsp": 5.76456,
+      "tsp_fda": 5.682612,
+      "floz": 0.96076,
+      "floz_uk": 1.0,
+      "pt": 0.060047,
+      "pt_uk": 0.05
+     },
+     "origen": "28,4130625 / 29,5735295625 = 0,960760: la onza líquida imperial es algo menor que la de EE. UU."
+    }
+   ],
+   "calculadora": "medidas_cocina_conversion",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "medidas_cocina_conversion__fr",
+   "descripcion": "Convertit des mesures de cuisine (tasse, cuillère à soupe, cuillère à café, once liquide et pinte, américaines et impériales) en millilitres et entre elles avec leurs définitions exactes.",
+   "fuente": "NIST Handbook 44 (2023), annexe C « General Tables of Units of Measurement » : 1 cup = 8 fl oz, 1 tablespoon = 1/2 fl oz, 1 teaspoon = 1/3 tablespoon (exacts), gallon américain = 231 in³ ; FDA, 21 CFR 101.9(b)(5)(viii) : 1 cuillère à café = 5 mL, 1 cuillère à soupe = 15 mL, 1 tasse = 240 mL",
+   "url_fuente": "https://nvlpubs.nist.gov/nistpubs/hb/2023/NIST.HB.44-2023.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST Handbook 44 (2023), annexe C (PDF ouvert et lu le 21/12/2026 ; en anglais) : «1 cup, measuring = 8 fluid ounces (exactly)», «1 tablespoon, measuring = ½ fluid ounce (exactly)», «1 teaspoon, measuring = ⅓ tablespoon (exactly)» ; «1 gallon = 231 cubic inches = 128 fluid ounces». https://nvlpubs.nist.gov/nistpubs/hb/2023/NIST.HB.44-2023.pdf",
+    "FDA, 21 CFR 101.9(b)(5)(viii) (texte ouvert et lu le 21/12/2026 ; en anglais) : «a teaspoon means 5 milliliters (mL), a tablespoon means 15 mL, a cup means 240 mL, 1 fl oz means 30 mL». https://www.govinfo.gov/content/pkg/CFR-2023-title21-vol2/xml/CFR-2023-title21-vol2-sec101-9.xml",
+    "legislation.gov.uk, Weights and Measures Act 1985, Schedule 1 (page ouverte et lue le 21/12/2026 ; en anglais) : partie IV «Pint = 0.568 261 25 cubic decimetre» ; partie VI «Fluid ounce = 1/20 pint». https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+    "BIPM, The International System of Units (SI), 9e édition, tableau 6 (PDF ouvert et lu le 21/12/2026 ; en anglais) : «litre: 1 l = 1 L = 1 dm³ = 10⁻³ m³». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+   ],
+   "formula": "Tout passe par mL : 1 tasse = 3785,411784/16 mL = 236,5882365 ; 1 cuillère à soupe = tasse/16 = 14,78676478 ; 1 cuillère à café = cuillère à soupe/3 = 4,928921594 ; 1 once liquide = 3785,411784/128 = 29,57352956 ; 1 pinte = 473,176473 ; étiquetage FDA : 240, 15 et 5 mL ; pinte impériale = 568,26125 ; once liquide impériale = pinte impériale/20. Résultat = valeur · (mL de l'unité de départ) / (mL de l'unité d'arrivée)",
+   "verificado_el": "2026-12-21",
+   "modulo": "medidas_cocina_conversion",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "cup",
+      "a": "ml"
+     },
+     "esperado": 236.588236,
+     "esperado_detalle": {
+      "ml": 236.588236,
+      "l": 0.236588,
+      "cup": 1.0,
+      "cup_fda": 0.985784,
+      "tbsp": 16.0,
+      "tbsp_fda": 15.772549,
+      "tsp": 48.0,
+      "tsp_fda": 47.317647,
+      "floz": 8.0,
+      "floz_uk": 8.326742,
+      "pt": 0.5,
+      "pt_uk": 0.416337
+     },
+     "origen": "NIST HB 44 apéndice C: 1 cup = 8 fl oz; 1 fl oz = 231 in³ / 128 = 3785,411784 mL / 128 = 29,5735295625 mL; 8 · 29,5735295625 = 236,5882365 mL; 1 cup = 16 tbsp = 48 tsp"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "tbsp",
+      "a": "tsp"
+     },
+     "esperado": 3.0,
+     "esperado_detalle": {
+      "ml": 14.786765,
+      "l": 0.014787,
+      "cup": 0.0625,
+      "cup_fda": 0.061612,
+      "tbsp": 1.0,
+      "tbsp_fda": 0.985784,
+      "tsp": 3.0,
+      "tsp_fda": 2.957353,
+      "floz": 0.5,
+      "floz_uk": 0.520421,
+      "pt": 0.03125,
+      "pt_uk": 0.026021
+     },
+     "origen": "NIST HB 44 apéndice C: «1 teaspoon = 1/3 tablespoon (exactly)», luego 1 cucharada = 3 cucharaditas; 1 tbsp = 1/2 fl oz = 14,78676478 mL"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "pt_uk",
+      "a": "ml"
+     },
+     "esperado": 568.26125,
+     "esperado_detalle": {
+      "ml": 568.26125,
+      "l": 0.568261,
+      "cup": 2.4019,
+      "cup_fda": 2.367755,
+      "tbsp": 38.430398,
+      "tbsp_fda": 37.884083,
+      "tsp": 115.291193,
+      "tsp_fda": 113.65225,
+      "floz": 19.215199,
+      "floz_uk": 20.0,
+      "pt": 1.20095,
+      "pt_uk": 1.0
+     },
+     "origen": "Weights and Measures Act 1985: 1 pinta = 0,56826125 dm³ = 568,26125 mL; 1 fl oz imperial = 1/20 pinta, luego 20 fl oz; 568,26125 / 29,5735295625 = 19,2152 fl oz de EE. UU."
+    },
+    {
+     "entrada": {
+      "valor": 2,
+      "de": "cup_fda",
+      "a": "ml"
+     },
+     "esperado": 480.0,
+     "esperado_detalle": {
+      "ml": 480.0,
+      "l": 0.48,
+      "cup": 2.028841,
+      "cup_fda": 2.0,
+      "tbsp": 32.461462,
+      "tbsp_fda": 32.0,
+      "tsp": 97.384385,
+      "tsp_fda": 96.0,
+      "floz": 16.230731,
+      "floz_uk": 16.893638,
+      "pt": 1.014421,
+      "pt_uk": 0.844682
+     },
+     "origen": "FDA 21 CFR 101.9(b)(5)(viii): 1 taza = 240 mL, 1 cucharada = 15 mL, 1 cucharadita = 5 mL; 2 · 240 = 480 mL = 32 cucharadas = 96 cucharaditas"
+    },
+    {
+     "entrada": {
+      "valor": 250,
+      "de": "ml",
+      "a": "cup"
+     },
+     "esperado": 1.056688,
+     "esperado_detalle": {
+      "ml": 250.0,
+      "l": 0.25,
+      "cup": 1.056688,
+      "cup_fda": 1.041667,
+      "tbsp": 16.907011,
+      "tbsp_fda": 16.666667,
+      "tsp": 50.721034,
+      "tsp_fda": 50.0,
+      "floz": 8.453506,
+      "floz_uk": 8.79877,
+      "pt": 0.528344,
+      "pt_uk": 0.439938
+     },
+     "origen": "250 / 236,5882365 = 1,056688 tazas de EE. UU.; 250 / 240 = 1,041667 tazas de etiquetado; 250 / 14,78676478 = 16,908 cucharadas"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "l",
+      "a": "floz_uk"
+     },
+     "esperado": 35.19508,
+     "esperado_detalle": {
+      "ml": 1000.0,
+      "l": 1.0,
+      "cup": 4.226753,
+      "cup_fda": 4.166667,
+      "tbsp": 67.628045,
+      "tbsp_fda": 66.666667,
+      "tsp": 202.884136,
+      "tsp_fda": 200.0,
+      "floz": 33.814023,
+      "floz_uk": 35.19508,
+      "pt": 2.113376,
+      "pt_uk": 1.759754
+     },
+     "origen": "1000 mL / 28,4130625 mL (= 568,26125 / 20) = 35,195080 fl oz imperiales; 1000 / 29,5735295625 = 33,814023 fl oz de EE. UU."
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "cup",
+      "a": "ml"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "ml": 0.0,
+      "l": 0.0,
+      "cup": 0.0,
+      "cup_fda": 0.0,
+      "tbsp": 0.0,
+      "tbsp_fda": 0.0,
+      "tsp": 0.0,
+      "tsp_fda": 0.0,
+      "floz": 0.0,
+      "floz_uk": 0.0,
+      "pt": 0.0,
+      "pt_uk": 0.0
+     },
+     "origen": "Límite: cantidad 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "floz_uk",
+      "a": "floz"
+     },
+     "esperado": 0.96076,
+     "esperado_detalle": {
+      "ml": 28.413062,
+      "l": 0.028413,
+      "cup": 0.120095,
+      "cup_fda": 0.118388,
+      "tbsp": 1.92152,
+      "tbsp_fda": 1.894204,
+      "tsp": 5.76456,
+      "tsp_fda": 5.682612,
+      "floz": 0.96076,
+      "floz_uk": 1.0,
+      "pt": 0.060047,
+      "pt_uk": 0.05
+     },
+     "origen": "28,4130625 / 29,5735295625 = 0,960760: la onza líquida imperial es algo menor que la de EE. UU."
+    }
+   ],
+   "calculadora": "medidas_cocina_conversion",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "medidas_cocina_conversion__it",
+   "descripcion": "Converte misure da cucina (tazza, cucchiaio, cucchiaino, oncia fluida e pinta, USA e imperiali) in millilitri e tra loro con le definizioni esatte.",
+   "fuente": "NIST Handbook 44 (2023), appendice C «General Tables of Units of Measurement»: 1 cup = 8 fl oz, 1 tablespoon = 1/2 fl oz, 1 teaspoon = 1/3 tablespoon (esatti), gallone USA = 231 in³; FDA, 21 CFR 101.9(b)(5)(viii): 1 cucchiaino = 5 mL, 1 cucchiaio = 15 mL, 1 tazza = 240 mL",
+   "url_fuente": "https://nvlpubs.nist.gov/nistpubs/hb/2023/NIST.HB.44-2023.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST Handbook 44 (2023), appendice C (PDF aperto e letto il 21/12/2026; in inglese): «1 cup, measuring = 8 fluid ounces (exactly)», «1 tablespoon, measuring = ½ fluid ounce (exactly)», «1 teaspoon, measuring = ⅓ tablespoon (exactly)»; «1 gallon = 231 cubic inches = 128 fluid ounces». https://nvlpubs.nist.gov/nistpubs/hb/2023/NIST.HB.44-2023.pdf",
+    "FDA, 21 CFR 101.9(b)(5)(viii) (testo aperto e letto il 21/12/2026; in inglese): «a teaspoon means 5 milliliters (mL), a tablespoon means 15 mL, a cup means 240 mL, 1 fl oz means 30 mL». https://www.govinfo.gov/content/pkg/CFR-2023-title21-vol2/xml/CFR-2023-title21-vol2-sec101-9.xml",
+    "legislation.gov.uk, Weights and Measures Act 1985, Schedule 1 (pagina aperta e letta il 21/12/2026; in inglese): parte IV «Pint = 0.568 261 25 cubic decimetre»; parte VI «Fluid ounce = 1/20 pint». https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+    "BIPM, The International System of Units (SI), 9a edizione, tabella 6 (PDF aperto e letto il 21/12/2026; in inglese): «litre: 1 l = 1 L = 1 dm³ = 10⁻³ m³». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+   ],
+   "formula": "Tutto passa per mL: 1 tazza = 3785,411784/16 mL = 236,5882365; 1 cucchiaio = tazza/16 = 14,78676478; 1 cucchiaino = cucchiaio/3 = 4,928921594; 1 oncia fluida = 3785,411784/128 = 29,57352956; 1 pinta = 473,176473; etichettatura FDA: 240, 15 e 5 mL; pinta imperiale = 568,26125; oncia fluida imperiale = pinta imperiale/20. Risultato = valore · (mL dell'unità di partenza) / (mL dell'unità di arrivo)",
+   "verificado_el": "2026-12-21",
+   "modulo": "medidas_cocina_conversion",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "cup",
+      "a": "ml"
+     },
+     "esperado": 236.588236,
+     "esperado_detalle": {
+      "ml": 236.588236,
+      "l": 0.236588,
+      "cup": 1.0,
+      "cup_fda": 0.985784,
+      "tbsp": 16.0,
+      "tbsp_fda": 15.772549,
+      "tsp": 48.0,
+      "tsp_fda": 47.317647,
+      "floz": 8.0,
+      "floz_uk": 8.326742,
+      "pt": 0.5,
+      "pt_uk": 0.416337
+     },
+     "origen": "NIST HB 44 apéndice C: 1 cup = 8 fl oz; 1 fl oz = 231 in³ / 128 = 3785,411784 mL / 128 = 29,5735295625 mL; 8 · 29,5735295625 = 236,5882365 mL; 1 cup = 16 tbsp = 48 tsp"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "tbsp",
+      "a": "tsp"
+     },
+     "esperado": 3.0,
+     "esperado_detalle": {
+      "ml": 14.786765,
+      "l": 0.014787,
+      "cup": 0.0625,
+      "cup_fda": 0.061612,
+      "tbsp": 1.0,
+      "tbsp_fda": 0.985784,
+      "tsp": 3.0,
+      "tsp_fda": 2.957353,
+      "floz": 0.5,
+      "floz_uk": 0.520421,
+      "pt": 0.03125,
+      "pt_uk": 0.026021
+     },
+     "origen": "NIST HB 44 apéndice C: «1 teaspoon = 1/3 tablespoon (exactly)», luego 1 cucharada = 3 cucharaditas; 1 tbsp = 1/2 fl oz = 14,78676478 mL"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "pt_uk",
+      "a": "ml"
+     },
+     "esperado": 568.26125,
+     "esperado_detalle": {
+      "ml": 568.26125,
+      "l": 0.568261,
+      "cup": 2.4019,
+      "cup_fda": 2.367755,
+      "tbsp": 38.430398,
+      "tbsp_fda": 37.884083,
+      "tsp": 115.291193,
+      "tsp_fda": 113.65225,
+      "floz": 19.215199,
+      "floz_uk": 20.0,
+      "pt": 1.20095,
+      "pt_uk": 1.0
+     },
+     "origen": "Weights and Measures Act 1985: 1 pinta = 0,56826125 dm³ = 568,26125 mL; 1 fl oz imperial = 1/20 pinta, luego 20 fl oz; 568,26125 / 29,5735295625 = 19,2152 fl oz de EE. UU."
+    },
+    {
+     "entrada": {
+      "valor": 2,
+      "de": "cup_fda",
+      "a": "ml"
+     },
+     "esperado": 480.0,
+     "esperado_detalle": {
+      "ml": 480.0,
+      "l": 0.48,
+      "cup": 2.028841,
+      "cup_fda": 2.0,
+      "tbsp": 32.461462,
+      "tbsp_fda": 32.0,
+      "tsp": 97.384385,
+      "tsp_fda": 96.0,
+      "floz": 16.230731,
+      "floz_uk": 16.893638,
+      "pt": 1.014421,
+      "pt_uk": 0.844682
+     },
+     "origen": "FDA 21 CFR 101.9(b)(5)(viii): 1 taza = 240 mL, 1 cucharada = 15 mL, 1 cucharadita = 5 mL; 2 · 240 = 480 mL = 32 cucharadas = 96 cucharaditas"
+    },
+    {
+     "entrada": {
+      "valor": 250,
+      "de": "ml",
+      "a": "cup"
+     },
+     "esperado": 1.056688,
+     "esperado_detalle": {
+      "ml": 250.0,
+      "l": 0.25,
+      "cup": 1.056688,
+      "cup_fda": 1.041667,
+      "tbsp": 16.907011,
+      "tbsp_fda": 16.666667,
+      "tsp": 50.721034,
+      "tsp_fda": 50.0,
+      "floz": 8.453506,
+      "floz_uk": 8.79877,
+      "pt": 0.528344,
+      "pt_uk": 0.439938
+     },
+     "origen": "250 / 236,5882365 = 1,056688 tazas de EE. UU.; 250 / 240 = 1,041667 tazas de etiquetado; 250 / 14,78676478 = 16,908 cucharadas"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "l",
+      "a": "floz_uk"
+     },
+     "esperado": 35.19508,
+     "esperado_detalle": {
+      "ml": 1000.0,
+      "l": 1.0,
+      "cup": 4.226753,
+      "cup_fda": 4.166667,
+      "tbsp": 67.628045,
+      "tbsp_fda": 66.666667,
+      "tsp": 202.884136,
+      "tsp_fda": 200.0,
+      "floz": 33.814023,
+      "floz_uk": 35.19508,
+      "pt": 2.113376,
+      "pt_uk": 1.759754
+     },
+     "origen": "1000 mL / 28,4130625 mL (= 568,26125 / 20) = 35,195080 fl oz imperiales; 1000 / 29,5735295625 = 33,814023 fl oz de EE. UU."
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "cup",
+      "a": "ml"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "ml": 0.0,
+      "l": 0.0,
+      "cup": 0.0,
+      "cup_fda": 0.0,
+      "tbsp": 0.0,
+      "tbsp_fda": 0.0,
+      "tsp": 0.0,
+      "tsp_fda": 0.0,
+      "floz": 0.0,
+      "floz_uk": 0.0,
+      "pt": 0.0,
+      "pt_uk": 0.0
+     },
+     "origen": "Límite: cantidad 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "floz_uk",
+      "a": "floz"
+     },
+     "esperado": 0.96076,
+     "esperado_detalle": {
+      "ml": 28.413062,
+      "l": 0.028413,
+      "cup": 0.120095,
+      "cup_fda": 0.118388,
+      "tbsp": 1.92152,
+      "tbsp_fda": 1.894204,
+      "tsp": 5.76456,
+      "tsp_fda": 5.682612,
+      "floz": 0.96076,
+      "floz_uk": 1.0,
+      "pt": 0.060047,
+      "pt_uk": 0.05
+     },
+     "origen": "28,4130625 / 29,5735295625 = 0,960760: la onza líquida imperial es algo menor que la de EE. UU."
+    }
+   ],
+   "calculadora": "medidas_cocina_conversion",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "presion_neumaticos_conversion",
+   "descripcion": "Convierte una presión entre bar, kilopascales (kPa) y libras por pulgada cuadrada (psi), como la de los neumáticos, con las definiciones exactas del bar y de la libra-fuerza.",
+   "fuente": "BOE: Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida (tabla 8: «Bar. 1 bar = 0,1 MPa = 100 kPa = 10^5 Pa»); el psi, del NIST SP 811, apéndice B.8",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BOE-A-2010-927, Real Decreto 2032/2009 (página abierta y leída el 21/12/2026): tabla 8, «Presión. Bar. bar. 1 bar = 0,1 MPa = 100 kPa = 10^5 Pa». https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+    "NIST SP 811, apéndice B.8 (página abierta y leída el 21/12/2026; la fuente es en inglés): «bar (bar) → pascal (Pa): 1.0 E+05», «psi → kilopascal (kPa): 6.894 757 E+00», «pound-force (lbf) → newton (N): 4.448 222 E+00» y «kilogram-force (kgf) → newton (N): 9.806 65 E+00» (el kilogramo-fuerza vale exactamente la gravedad normal 9,80665 m/s²; la libra, 0,45359237 kg). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "BIPM, The International System of Units (SI), 9.ª edición, tabla 8 (PDF abierto y leído el 21/12/2026; en inglés): «bar: 1 bar = 0.1 MPa = 10^5 Pa». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+   ],
+   "formula": "Todo pasa por Pa: 1 bar = 100000 Pa; 1 kPa = 1000 Pa; 1 psi = 0,45359237 · 9,80665 / 0,0254² Pa = 6894,757293 Pa. Valor en destino = valor · (Pa de la unidad de origen) / (Pa de la unidad de destino)",
+   "verificado_el": "2026-12-21",
+   "modulo": "presion_neumaticos_conversion",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "bar",
+      "a": "psi"
+     },
+     "esperado": 14.503774,
+     "esperado_detalle": {
+      "bar": 1.0,
+      "kpa": 100.0,
+      "psi": 14.503774
+     },
+     "origen": "1 bar = 100 000 Pa (BOE, BIPM, NIST); 1 psi = 0,45359237 · 9,80665 / 0,0254² Pa = 6894,757293 Pa; 100 000 / 6894,757293 = 14,503774 psi; 1 bar = 100 kPa"
+    },
+    {
+     "entrada": {
+      "valor": 32,
+      "de": "psi",
+      "a": "bar"
+     },
+     "esperado": 2.206322,
+     "esperado_detalle": {
+      "bar": 2.206322,
+      "kpa": 220.632233,
+      "psi": 32.0
+     },
+     "origen": "32 · 6894,757293 Pa = 220 632,233 Pa = 2,206322 bar = 220,632233 kPa (NIST SP 811 B.8: 1 psi = 6,894 757 kPa)"
+    },
+    {
+     "entrada": {
+      "valor": 250,
+      "de": "kpa",
+      "a": "bar"
+     },
+     "esperado": 2.5,
+     "esperado_detalle": {
+      "bar": 2.5,
+      "kpa": 250.0,
+      "psi": 36.259434
+     },
+     "origen": "250 kPa = 250 000 Pa = 2,5 bar exactos; 250 000 / 6894,757293 = 36,259434 psi"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "bar",
+      "a": "psi"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "bar": 0.0,
+      "kpa": 0.0,
+      "psi": 0.0
+     },
+     "origen": "Límite: presión 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "psi",
+      "a": "kpa"
+     },
+     "esperado": 6.894757,
+     "esperado_detalle": {
+      "bar": 0.068948,
+      "kpa": 6.894757,
+      "psi": 1.0
+     },
+     "origen": "NIST SP 811 B.8: «pound-force per square inch (psi) → kilopascal (kPa): 6.894 757 E+00»; en bar, 6,894757 / 100 = 0,06894757"
+    },
+    {
+     "entrada": {
+      "valor": 2.2,
+      "de": "bar",
+      "a": "psi"
+     },
+     "esperado": 31.908302,
+     "esperado_detalle": {
+      "bar": 2.2,
+      "kpa": 220.0,
+      "psi": 31.908302
+     },
+     "origen": "2,2 bar = 220 kPa = 220 000 Pa; 220 000 / 6894,757293 = 31,908302 psi"
+    },
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "psi",
+      "a": "bar"
+     },
+     "esperado": 6.894757,
+     "esperado_detalle": {
+      "bar": 6.894757,
+      "kpa": 689.475729,
+      "psi": 100.0
+     },
+     "origen": "100 · 6894,757293 Pa = 689 475,7293 Pa = 6,894757 bar = 689,475729 kPa"
+    }
+   ]
+  },
+  {
+   "id": "presion_neumaticos_conversion__de",
+   "descripcion": "Rechnet einen Druck, etwa den Reifendruck, zwischen bar, Kilopascal (kPa) und Pfund pro Quadratzoll (psi) mit den exakten Definitionen von Bar und Pfundkraft um.",
+   "fuente": "Einheitenverordnung (EinhV), § 1 und Anlage 1: Bar (bar) und Pascal (Pa) sind gesetzliche Einheiten des Drucks, ihre Definitionen richten sich nach der Richtlinie 80/181/EG (1 bar = 10^5 Pa nach der SI-Broschüre des BIPM, Tabelle 8); psi nach NIST SP 811, Anhang B.8",
+   "url_fuente": "https://www.gesetze-im-internet.de/einhv/BJNR022720985.html",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Einheitenverordnung (EinhV), Anlage 1 (Seite geöffnet und gelesen am 21/12/2026): gesetzliche Einheiten «Bar (bar), Druck» und «Pascal (Pa), Druck»; § 1 Abs. 2: Es gelten die Definitionen des Kapitels I des Anhangs der Richtlinie 80/181/EG. https://www.gesetze-im-internet.de/einhv/BJNR022720985.html",
+    "BIPM, The International System of Units (SI), 9. Ausgabe, Tabelle 8 (PDF geöffnet und gelesen am 21/12/2026; englisch): «bar: 1 bar = 0.1 MPa = 10^5 Pa». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+    "NIST SP 811, Anhang B.8 (Seite geöffnet und gelesen am 21/12/2026; englisch): «psi → kilopascal (kPa): 6.894 757 E+00», «pound-force (lbf) → newton (N): 4.448 222 E+00» und «kilogram-force (kgf) → newton (N): 9.806 65 E+00» (das Kilopond entspricht genau der Normfallbeschleunigung 9,80665 m/s²; das Pfund beträgt 0,45359237 kg). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+   ],
+   "formula": "Alles läuft über Pa: 1 bar = 100000 Pa; 1 kPa = 1000 Pa; 1 psi = 0,45359237 · 9,80665 / 0,0254² Pa = 6894,757293 Pa. Ergebnis = Wert · (Pa der Ausgangseinheit) / (Pa der Zieleinheit)",
+   "verificado_el": "2026-12-21",
+   "modulo": "presion_neumaticos_conversion",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "bar",
+      "a": "psi"
+     },
+     "esperado": 14.503774,
+     "esperado_detalle": {
+      "bar": 1.0,
+      "kpa": 100.0,
+      "psi": 14.503774
+     },
+     "origen": "1 bar = 100 000 Pa (BOE, BIPM, NIST); 1 psi = 0,45359237 · 9,80665 / 0,0254² Pa = 6894,757293 Pa; 100 000 / 6894,757293 = 14,503774 psi; 1 bar = 100 kPa"
+    },
+    {
+     "entrada": {
+      "valor": 32,
+      "de": "psi",
+      "a": "bar"
+     },
+     "esperado": 2.206322,
+     "esperado_detalle": {
+      "bar": 2.206322,
+      "kpa": 220.632233,
+      "psi": 32.0
+     },
+     "origen": "32 · 6894,757293 Pa = 220 632,233 Pa = 2,206322 bar = 220,632233 kPa (NIST SP 811 B.8: 1 psi = 6,894 757 kPa)"
+    },
+    {
+     "entrada": {
+      "valor": 250,
+      "de": "kpa",
+      "a": "bar"
+     },
+     "esperado": 2.5,
+     "esperado_detalle": {
+      "bar": 2.5,
+      "kpa": 250.0,
+      "psi": 36.259434
+     },
+     "origen": "250 kPa = 250 000 Pa = 2,5 bar exactos; 250 000 / 6894,757293 = 36,259434 psi"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "bar",
+      "a": "psi"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "bar": 0.0,
+      "kpa": 0.0,
+      "psi": 0.0
+     },
+     "origen": "Límite: presión 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "psi",
+      "a": "kpa"
+     },
+     "esperado": 6.894757,
+     "esperado_detalle": {
+      "bar": 0.068948,
+      "kpa": 6.894757,
+      "psi": 1.0
+     },
+     "origen": "NIST SP 811 B.8: «pound-force per square inch (psi) → kilopascal (kPa): 6.894 757 E+00»; en bar, 6,894757 / 100 = 0,06894757"
+    },
+    {
+     "entrada": {
+      "valor": 2.2,
+      "de": "bar",
+      "a": "psi"
+     },
+     "esperado": 31.908302,
+     "esperado_detalle": {
+      "bar": 2.2,
+      "kpa": 220.0,
+      "psi": 31.908302
+     },
+     "origen": "2,2 bar = 220 kPa = 220 000 Pa; 220 000 / 6894,757293 = 31,908302 psi"
+    },
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "psi",
+      "a": "bar"
+     },
+     "esperado": 6.894757,
+     "esperado_detalle": {
+      "bar": 6.894757,
+      "kpa": 689.475729,
+      "psi": 100.0
+     },
+     "origen": "100 · 6894,757293 Pa = 689 475,7293 Pa = 6,894757 bar = 689,475729 kPa"
+    }
+   ],
+   "calculadora": "presion_neumaticos_conversion",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "presion_neumaticos_conversion__en-gb",
+   "descripcion": "Converts a pressure between psi (pounds per square inch), bar and kilopascals (kPa), such as tyre pressure, with the exact definitions of the bar and the pound-force.",
+   "fuente": "NIST (National Institute of Standards and Technology): Guide for the Use of the International System of Units, SP 811, appendix B.8, conversion factors (bar = 1.0 E+05 Pa; psi = 6.894 757 kPa; pound-force = 4.448 222 N); the pound and the inch as in the Weights and Measures Act 1985, Schedule 1",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, appendix B.8 (page opened and read on 21/12/2026): «bar (bar) → pascal (Pa): 1.0 E+05», «pound-force per square inch (psi) → kilopascal (kPa): 6.894 757 E+00», «pound-force (lbf) → newton (N): 4.448 222 E+00» and «kilogram-force (kgf) → newton (N): 9.806 65 E+00» (the kilogram-force equals standard gravity, 9.80665 m/s², exactly). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "legislation.gov.uk, Weights and Measures Act 1985, Schedule 1 (page opened and read on 21/12/2026): «POUND = 0.453 592 37 kilogram», «YARD = 0.9144 metre», «Inch = 1/36 yard». https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+    "BIPM, The International System of Units (SI), 9th edition, table 8 (PDF opened and read on 21/12/2026): «bar: 1 bar = 0.1 MPa = 10^5 Pa». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+   ],
+   "formula": "Everything goes through Pa: 1 bar = 100000 Pa; 1 kPa = 1000 Pa; 1 psi = 0.45359237 · 9.80665 / 0.0254² Pa = 6894.757293 Pa. Result = value · (Pa of the source unit) / (Pa of the target unit)",
+   "verificado_el": "2026-12-21",
+   "modulo": "presion_neumaticos_conversion",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "bar",
+      "a": "psi"
+     },
+     "esperado": 14.503774,
+     "esperado_detalle": {
+      "bar": 1.0,
+      "kpa": 100.0,
+      "psi": 14.503774
+     },
+     "origen": "1 bar = 100 000 Pa (BOE, BIPM, NIST); 1 psi = 0,45359237 · 9,80665 / 0,0254² Pa = 6894,757293 Pa; 100 000 / 6894,757293 = 14,503774 psi; 1 bar = 100 kPa"
+    },
+    {
+     "entrada": {
+      "valor": 32,
+      "de": "psi",
+      "a": "bar"
+     },
+     "esperado": 2.206322,
+     "esperado_detalle": {
+      "bar": 2.206322,
+      "kpa": 220.632233,
+      "psi": 32.0
+     },
+     "origen": "32 · 6894,757293 Pa = 220 632,233 Pa = 2,206322 bar = 220,632233 kPa (NIST SP 811 B.8: 1 psi = 6,894 757 kPa)"
+    },
+    {
+     "entrada": {
+      "valor": 250,
+      "de": "kpa",
+      "a": "bar"
+     },
+     "esperado": 2.5,
+     "esperado_detalle": {
+      "bar": 2.5,
+      "kpa": 250.0,
+      "psi": 36.259434
+     },
+     "origen": "250 kPa = 250 000 Pa = 2,5 bar exactos; 250 000 / 6894,757293 = 36,259434 psi"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "bar",
+      "a": "psi"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "bar": 0.0,
+      "kpa": 0.0,
+      "psi": 0.0
+     },
+     "origen": "Límite: presión 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "psi",
+      "a": "kpa"
+     },
+     "esperado": 6.894757,
+     "esperado_detalle": {
+      "bar": 0.068948,
+      "kpa": 6.894757,
+      "psi": 1.0
+     },
+     "origen": "NIST SP 811 B.8: «pound-force per square inch (psi) → kilopascal (kPa): 6.894 757 E+00»; en bar, 6,894757 / 100 = 0,06894757"
+    },
+    {
+     "entrada": {
+      "valor": 2.2,
+      "de": "bar",
+      "a": "psi"
+     },
+     "esperado": 31.908302,
+     "esperado_detalle": {
+      "bar": 2.2,
+      "kpa": 220.0,
+      "psi": 31.908302
+     },
+     "origen": "2,2 bar = 220 kPa = 220 000 Pa; 220 000 / 6894,757293 = 31,908302 psi"
+    },
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "psi",
+      "a": "bar"
+     },
+     "esperado": 6.894757,
+     "esperado_detalle": {
+      "bar": 6.894757,
+      "kpa": 689.475729,
+      "psi": 100.0
+     },
+     "origen": "100 · 6894,757293 Pa = 689 475,7293 Pa = 6,894757 bar = 689,475729 kPa"
+    }
+   ],
+   "calculadora": "presion_neumaticos_conversion",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "presion_neumaticos_conversion__en-us",
+   "descripcion": "Converts a pressure between psi (pounds per square inch), bar and kilopascals (kPa), such as tire pressure, with the exact definitions of the bar and the pound-force.",
+   "fuente": "NIST (National Institute of Standards and Technology): Guide for the Use of the International System of Units, SP 811, appendix B.8, conversion factors (bar = 1.0 E+05 Pa; psi = 6.894 757 kPa; pound-force = 4.448 222 N)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, appendix B.8 (page opened and read on 21/12/2026): «bar (bar) → pascal (Pa): 1.0 E+05», «pound-force per square inch (psi) → kilopascal (kPa): 6.894 757 E+00», «pound-force (lbf) → newton (N): 4.448 222 E+00» and «kilogram-force (kgf) → newton (N): 9.806 65 E+00» (the kilogram-force equals standard gravity, 9.80665 m/s², exactly; the pound is 0.45359237 kg). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "BIPM, The International System of Units (SI), 9th edition, table 8 (PDF opened and read on 21/12/2026): «bar: 1 bar = 0.1 MPa = 10^5 Pa». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+   ],
+   "formula": "Everything goes through Pa: 1 bar = 100000 Pa; 1 kPa = 1000 Pa; 1 psi = 0.45359237 · 9.80665 / 0.0254² Pa = 6894.757293 Pa. Result = value · (Pa of the source unit) / (Pa of the target unit)",
+   "verificado_el": "2026-12-21",
+   "modulo": "presion_neumaticos_conversion",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "bar",
+      "a": "psi"
+     },
+     "esperado": 14.503774,
+     "esperado_detalle": {
+      "bar": 1.0,
+      "kpa": 100.0,
+      "psi": 14.503774
+     },
+     "origen": "1 bar = 100 000 Pa (BOE, BIPM, NIST); 1 psi = 0,45359237 · 9,80665 / 0,0254² Pa = 6894,757293 Pa; 100 000 / 6894,757293 = 14,503774 psi; 1 bar = 100 kPa"
+    },
+    {
+     "entrada": {
+      "valor": 32,
+      "de": "psi",
+      "a": "bar"
+     },
+     "esperado": 2.206322,
+     "esperado_detalle": {
+      "bar": 2.206322,
+      "kpa": 220.632233,
+      "psi": 32.0
+     },
+     "origen": "32 · 6894,757293 Pa = 220 632,233 Pa = 2,206322 bar = 220,632233 kPa (NIST SP 811 B.8: 1 psi = 6,894 757 kPa)"
+    },
+    {
+     "entrada": {
+      "valor": 250,
+      "de": "kpa",
+      "a": "bar"
+     },
+     "esperado": 2.5,
+     "esperado_detalle": {
+      "bar": 2.5,
+      "kpa": 250.0,
+      "psi": 36.259434
+     },
+     "origen": "250 kPa = 250 000 Pa = 2,5 bar exactos; 250 000 / 6894,757293 = 36,259434 psi"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "bar",
+      "a": "psi"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "bar": 0.0,
+      "kpa": 0.0,
+      "psi": 0.0
+     },
+     "origen": "Límite: presión 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "psi",
+      "a": "kpa"
+     },
+     "esperado": 6.894757,
+     "esperado_detalle": {
+      "bar": 0.068948,
+      "kpa": 6.894757,
+      "psi": 1.0
+     },
+     "origen": "NIST SP 811 B.8: «pound-force per square inch (psi) → kilopascal (kPa): 6.894 757 E+00»; en bar, 6,894757 / 100 = 0,06894757"
+    },
+    {
+     "entrada": {
+      "valor": 2.2,
+      "de": "bar",
+      "a": "psi"
+     },
+     "esperado": 31.908302,
+     "esperado_detalle": {
+      "bar": 2.2,
+      "kpa": 220.0,
+      "psi": 31.908302
+     },
+     "origen": "2,2 bar = 220 kPa = 220 000 Pa; 220 000 / 6894,757293 = 31,908302 psi"
+    },
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "psi",
+      "a": "bar"
+     },
+     "esperado": 6.894757,
+     "esperado_detalle": {
+      "bar": 6.894757,
+      "kpa": 689.475729,
+      "psi": 100.0
+     },
+     "origen": "100 · 6894,757293 Pa = 689 475,7293 Pa = 6,894757 bar = 689,475729 kPa"
+    }
+   ],
+   "calculadora": "presion_neumaticos_conversion",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "presion_neumaticos_conversion__fr",
+   "descripcion": "Convertit une pression, comme celle des pneus, entre bar, kilopascals (kPa) et livres par pouce carré (psi) avec les définitions exactes du bar et de la livre-force.",
+   "fuente": "BIPM (Bureau international des poids et mesures) : Le Système international d'unités (SI), brochure, 9e édition, tableau 8 (1 bar = 0,1 MPa = 10^5 Pa), et NIST SP 811, annexe B.8 pour le psi et la livre-force",
+   "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BIPM, The International System of Units (SI), 9e édition, tableau 8 (PDF ouvert et lu le 21/12/2026 ; en anglais) : «bar: 1 bar = 0.1 MPa = 10^5 Pa». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+    "NIST SP 811, annexe B.8 (page ouverte et lue le 21/12/2026 ; en anglais) : «psi → kilopascal (kPa): 6.894 757 E+00», «pound-force (lbf) → newton (N): 4.448 222 E+00» et «kilogram-force (kgf) → newton (N): 9.806 65 E+00» (le kilogramme-force vaut exactement la pesanteur normale 9,80665 m/s² ; la livre vaut 0,45359237 kg). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+   ],
+   "formula": "Tout passe par Pa : 1 bar = 100000 Pa ; 1 kPa = 1000 Pa ; 1 psi = 0,45359237 · 9,80665 / 0,0254² Pa = 6894,757293 Pa. Résultat = valeur · (Pa de l'unité de départ) / (Pa de l'unité d'arrivée)",
+   "verificado_el": "2026-12-21",
+   "modulo": "presion_neumaticos_conversion",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "bar",
+      "a": "psi"
+     },
+     "esperado": 14.503774,
+     "esperado_detalle": {
+      "bar": 1.0,
+      "kpa": 100.0,
+      "psi": 14.503774
+     },
+     "origen": "1 bar = 100 000 Pa (BOE, BIPM, NIST); 1 psi = 0,45359237 · 9,80665 / 0,0254² Pa = 6894,757293 Pa; 100 000 / 6894,757293 = 14,503774 psi; 1 bar = 100 kPa"
+    },
+    {
+     "entrada": {
+      "valor": 32,
+      "de": "psi",
+      "a": "bar"
+     },
+     "esperado": 2.206322,
+     "esperado_detalle": {
+      "bar": 2.206322,
+      "kpa": 220.632233,
+      "psi": 32.0
+     },
+     "origen": "32 · 6894,757293 Pa = 220 632,233 Pa = 2,206322 bar = 220,632233 kPa (NIST SP 811 B.8: 1 psi = 6,894 757 kPa)"
+    },
+    {
+     "entrada": {
+      "valor": 250,
+      "de": "kpa",
+      "a": "bar"
+     },
+     "esperado": 2.5,
+     "esperado_detalle": {
+      "bar": 2.5,
+      "kpa": 250.0,
+      "psi": 36.259434
+     },
+     "origen": "250 kPa = 250 000 Pa = 2,5 bar exactos; 250 000 / 6894,757293 = 36,259434 psi"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "bar",
+      "a": "psi"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "bar": 0.0,
+      "kpa": 0.0,
+      "psi": 0.0
+     },
+     "origen": "Límite: presión 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "psi",
+      "a": "kpa"
+     },
+     "esperado": 6.894757,
+     "esperado_detalle": {
+      "bar": 0.068948,
+      "kpa": 6.894757,
+      "psi": 1.0
+     },
+     "origen": "NIST SP 811 B.8: «pound-force per square inch (psi) → kilopascal (kPa): 6.894 757 E+00»; en bar, 6,894757 / 100 = 0,06894757"
+    },
+    {
+     "entrada": {
+      "valor": 2.2,
+      "de": "bar",
+      "a": "psi"
+     },
+     "esperado": 31.908302,
+     "esperado_detalle": {
+      "bar": 2.2,
+      "kpa": 220.0,
+      "psi": 31.908302
+     },
+     "origen": "2,2 bar = 220 kPa = 220 000 Pa; 220 000 / 6894,757293 = 31,908302 psi"
+    },
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "psi",
+      "a": "bar"
+     },
+     "esperado": 6.894757,
+     "esperado_detalle": {
+      "bar": 6.894757,
+      "kpa": 689.475729,
+      "psi": 100.0
+     },
+     "origen": "100 · 6894,757293 Pa = 689 475,7293 Pa = 6,894757 bar = 689,475729 kPa"
+    }
+   ],
+   "calculadora": "presion_neumaticos_conversion",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "presion_neumaticos_conversion__it",
+   "descripcion": "Converte una pressione, come quella dei pneumatici, tra bar, kilopascal (kPa) e libbre per pollice quadrato (psi) con le definizioni esatte del bar e della libbra-forza.",
+   "fuente": "BIPM (Bureau international des poids et mesures): The International System of Units (SI), opuscolo, 9a edizione, tabella 8 (1 bar = 0,1 MPa = 10^5 Pa), e NIST SP 811, appendice B.8 per il psi e la libbra-forza",
+   "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BIPM, The International System of Units (SI), 9a edizione, tabella 8 (PDF aperto e letto il 21/12/2026; in inglese): «bar: 1 bar = 0.1 MPa = 10^5 Pa». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+    "NIST SP 811, appendice B.8 (pagina aperta e letta il 21/12/2026; in inglese): «psi → kilopascal (kPa): 6.894 757 E+00», «pound-force (lbf) → newton (N): 4.448 222 E+00» e «kilogram-force (kgf) → newton (N): 9.806 65 E+00» (il chilogrammo-forza vale esattamente la gravità normale 9,80665 m/s²; la libbra vale 0,45359237 kg). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+   ],
+   "formula": "Tutto passa per Pa: 1 bar = 100000 Pa; 1 kPa = 1000 Pa; 1 psi = 0,45359237 · 9,80665 / 0,0254² Pa = 6894,757293 Pa. Risultato = valore · (Pa dell'unità di partenza) / (Pa dell'unità di arrivo)",
+   "verificado_el": "2026-12-21",
+   "modulo": "presion_neumaticos_conversion",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "bar",
+      "a": "psi"
+     },
+     "esperado": 14.503774,
+     "esperado_detalle": {
+      "bar": 1.0,
+      "kpa": 100.0,
+      "psi": 14.503774
+     },
+     "origen": "1 bar = 100 000 Pa (BOE, BIPM, NIST); 1 psi = 0,45359237 · 9,80665 / 0,0254² Pa = 6894,757293 Pa; 100 000 / 6894,757293 = 14,503774 psi; 1 bar = 100 kPa"
+    },
+    {
+     "entrada": {
+      "valor": 32,
+      "de": "psi",
+      "a": "bar"
+     },
+     "esperado": 2.206322,
+     "esperado_detalle": {
+      "bar": 2.206322,
+      "kpa": 220.632233,
+      "psi": 32.0
+     },
+     "origen": "32 · 6894,757293 Pa = 220 632,233 Pa = 2,206322 bar = 220,632233 kPa (NIST SP 811 B.8: 1 psi = 6,894 757 kPa)"
+    },
+    {
+     "entrada": {
+      "valor": 250,
+      "de": "kpa",
+      "a": "bar"
+     },
+     "esperado": 2.5,
+     "esperado_detalle": {
+      "bar": 2.5,
+      "kpa": 250.0,
+      "psi": 36.259434
+     },
+     "origen": "250 kPa = 250 000 Pa = 2,5 bar exactos; 250 000 / 6894,757293 = 36,259434 psi"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "bar",
+      "a": "psi"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "bar": 0.0,
+      "kpa": 0.0,
+      "psi": 0.0
+     },
+     "origen": "Límite: presión 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "psi",
+      "a": "kpa"
+     },
+     "esperado": 6.894757,
+     "esperado_detalle": {
+      "bar": 0.068948,
+      "kpa": 6.894757,
+      "psi": 1.0
+     },
+     "origen": "NIST SP 811 B.8: «pound-force per square inch (psi) → kilopascal (kPa): 6.894 757 E+00»; en bar, 6,894757 / 100 = 0,06894757"
+    },
+    {
+     "entrada": {
+      "valor": 2.2,
+      "de": "bar",
+      "a": "psi"
+     },
+     "esperado": 31.908302,
+     "esperado_detalle": {
+      "bar": 2.2,
+      "kpa": 220.0,
+      "psi": 31.908302
+     },
+     "origen": "2,2 bar = 220 kPa = 220 000 Pa; 220 000 / 6894,757293 = 31,908302 psi"
+    },
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "psi",
+      "a": "bar"
+     },
+     "esperado": 6.894757,
+     "esperado_detalle": {
+      "bar": 6.894757,
+      "kpa": 689.475729,
+      "psi": 100.0
+     },
+     "origen": "100 · 6894,757293 Pa = 689 475,7293 Pa = 6,894757 bar = 689,475729 kPa"
+    }
+   ],
+   "calculadora": "presion_neumaticos_conversion",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "velocidad_conversion",
+   "descripcion": "Convierte una velocidad entre km/h, millas por hora (mph), metros por segundo y nudos con las definiciones exactas de la hora, la milla internacional y la milla náutica.",
+   "fuente": "BOE: Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida (tablas 6 y 8: hora = 3600 s; milla náutica = 1852 m; nudo = 1852/3600 m/s)",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BOE-A-2010-927, Real Decreto 2032/2009 (página abierta y leída el 21/12/2026): tabla 6, «Hora. h. 1 h = 60 min = 3600 s»; tabla 8, «Distancia. Milla náutica. M. 1 M = 1852 m» y «Velocidad. Nudo. kn. 1 kn = (1852/3600) m/s». https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+    "NIST SP 811, apéndice B.8 (página abierta y leída el 21/12/2026; la fuente es en inglés): «mile per hour (mi/h) → meter per second (m/s): 4.4704 E-01» y «→ kilometer per hour (km/h): 1.609 344 E+00»; «knot (nautical mile per hour) → m/s: 5.144 444 E-01». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "BIPM, The International System of Units (SI), 9.ª edición, tabla 8 (PDF abierto y leído el 21/12/2026; en inglés): «nautical mile: 1 nautical mile = 1852 m», «knot: 1 nautical mile per hour = (1852/3600) m/s». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+   ],
+   "formula": "Todo pasa por m/s: 1 km/h = 1000/3600 m/s; 1 mph = 1609,344/3600 m/s = 0,44704 m/s; 1 kn = 1852/3600 m/s. Valor en destino = valor · (m/s de la unidad de origen) / (m/s de la unidad de destino)",
+   "verificado_el": "2026-12-21",
+   "modulo": "velocidad_conversion",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "kmh",
+      "a": "mph"
+     },
+     "esperado": 62.137119,
+     "esperado_detalle": {
+      "kmh": 100.0,
+      "mph": 62.137119,
+      "ms": 27.777778,
+      "kn": 53.99568
+     },
+     "origen": "NIST SP 811 B.8: 1 mi/h = 1,609 344 km/h exacto; 100 / 1,609344 = 62,137119 mph; 100 / 3,6 = 27,777778 m/s; 100 / 1,852 = 53,995680 kn (1 kn = 1,852 km/h)"
+    },
+    {
+     "entrada": {
+      "valor": 60,
+      "de": "mph",
+      "a": "kmh"
+     },
+     "esperado": 96.56064,
+     "esperado_detalle": {
+      "kmh": 96.56064,
+      "mph": 60.0,
+      "ms": 26.8224,
+      "kn": 52.138575
+     },
+     "origen": "NIST SP 811 B.8: 60 · 1,609344 = 96,56064 km/h; 60 · 0,44704 = 26,8224 m/s; 96,56064 / 1,852 = 52,138… kn"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "kn",
+      "a": "kmh"
+     },
+     "esperado": 1.852,
+     "esperado_detalle": {
+      "kmh": 1.852,
+      "mph": 1.150779,
+      "ms": 0.514444,
+      "kn": 1.0
+     },
+     "origen": "BIPM/BOE: 1 milla náutica = 1852 m recorrida en 1 h = 1,852 km/h; 1852/3600 = 0,514444 m/s; 1,852 / 1,609344 = 1,150779 mph"
+    },
+    {
+     "entrada": {
+      "valor": 10,
+      "de": "ms",
+      "a": "kmh"
+     },
+     "esperado": 36.0,
+     "esperado_detalle": {
+      "kmh": 36.0,
+      "mph": 22.369363,
+      "ms": 10.0,
+      "kn": 19.438445
+     },
+     "origen": "1 m/s = 3600 m/h = 3,6 km/h, luego 10 m/s = 36 km/h; 10 / 0,44704 = 22,369363 mph; 10 / 0,514444 = 19,438445 kn"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "kmh",
+      "a": "mph"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "kmh": 0.0,
+      "mph": 0.0,
+      "ms": 0.0,
+      "kn": 0.0
+     },
+     "origen": "Límite: velocidad 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "mph",
+      "a": "ms"
+     },
+     "esperado": 0.44704,
+     "esperado_detalle": {
+      "kmh": 1.609344,
+      "mph": 1.0,
+      "ms": 0.44704,
+      "kn": 0.868976
+     },
+     "origen": "NIST SP 811 B.8: «mile per hour → meter per second: 4.4704 E-01» exacto; 0,44704 · 3,6 = 1,609344 km/h"
+    },
+    {
+     "entrada": {
+      "valor": 130,
+      "de": "kmh",
+      "a": "mph"
+     },
+     "esperado": 80.778255,
+     "esperado_detalle": {
+      "kmh": 130.0,
+      "mph": 80.778255,
+      "ms": 36.111111,
+      "kn": 70.194384
+     },
+     "origen": "130 / 1,609344 = 80,778… mph; 130 / 3,6 = 36,111111 m/s; 130 / 1,852 = 70,194… kn"
+    }
+   ]
+  },
+  {
+   "id": "velocidad_conversion__de",
+   "descripcion": "Rechnet eine Geschwindigkeit zwischen km/h, Meilen pro Stunde (mph), Meter pro Sekunde und Knoten mit den exakten Definitionen von Stunde, internationaler Meile und Seemeile um.",
+   "fuente": "Einheitenverordnung (EinhV), § 1 und Anlage 1: Meter, Sekunde und Stunde (mit dem Vorsatz Kilo nach Anlage 2) sind gesetzliche Einheiten, ihre Definitionen richten sich nach der Richtlinie 80/181/EG; Seemeile und Knoten nach der SI-Broschüre des BIPM (Tabelle 8), die Meile nach NIST SP 811, Anhang B.8",
+   "url_fuente": "https://www.gesetze-im-internet.de/einhv/BJNR022720985.html",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Einheitenverordnung (EinhV), Anlage 1 (Seite geöffnet und gelesen am 21/12/2026): gesetzliche Einheiten «Meter», «Sekunde», «Stunde (h)»; § 1 Abs. 2: Es gelten die Definitionen des Kapitels I des Anhangs der Richtlinie 80/181/EG; die Seemeile und der Knoten stehen nicht in Anlage 1. https://www.gesetze-im-internet.de/einhv/BJNR022720985.html",
+    "BIPM, The International System of Units (SI), 9. Ausgabe, Tabelle 8 (PDF geöffnet und gelesen am 21/12/2026; englisch): «1 nautical mile = 1852 m» und «knot: 1 nautical mile per hour = (1852/3600) m/s». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+    "NIST SP 811, Anhang B.8 (Seite geöffnet und gelesen am 21/12/2026; englisch): «mile per hour (mi/h) → meter per second (m/s): 4.4704 E-01» und «→ kilometer per hour (km/h): 1.609 344 E+00». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+   ],
+   "formula": "Alles läuft über m/s: 1 km/h = 1000/3600 m/s; 1 mph = 1609,344/3600 m/s = 0,44704 m/s; 1 kn = 1852/3600 m/s. Ergebnis = Wert · (m/s der Ausgangseinheit) / (m/s der Zieleinheit)",
+   "verificado_el": "2026-12-21",
+   "modulo": "velocidad_conversion",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "kmh",
+      "a": "mph"
+     },
+     "esperado": 62.137119,
+     "esperado_detalle": {
+      "kmh": 100.0,
+      "mph": 62.137119,
+      "ms": 27.777778,
+      "kn": 53.99568
+     },
+     "origen": "NIST SP 811 B.8: 1 mi/h = 1,609 344 km/h exacto; 100 / 1,609344 = 62,137119 mph; 100 / 3,6 = 27,777778 m/s; 100 / 1,852 = 53,995680 kn (1 kn = 1,852 km/h)"
+    },
+    {
+     "entrada": {
+      "valor": 60,
+      "de": "mph",
+      "a": "kmh"
+     },
+     "esperado": 96.56064,
+     "esperado_detalle": {
+      "kmh": 96.56064,
+      "mph": 60.0,
+      "ms": 26.8224,
+      "kn": 52.138575
+     },
+     "origen": "NIST SP 811 B.8: 60 · 1,609344 = 96,56064 km/h; 60 · 0,44704 = 26,8224 m/s; 96,56064 / 1,852 = 52,138… kn"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "kn",
+      "a": "kmh"
+     },
+     "esperado": 1.852,
+     "esperado_detalle": {
+      "kmh": 1.852,
+      "mph": 1.150779,
+      "ms": 0.514444,
+      "kn": 1.0
+     },
+     "origen": "BIPM/BOE: 1 milla náutica = 1852 m recorrida en 1 h = 1,852 km/h; 1852/3600 = 0,514444 m/s; 1,852 / 1,609344 = 1,150779 mph"
+    },
+    {
+     "entrada": {
+      "valor": 10,
+      "de": "ms",
+      "a": "kmh"
+     },
+     "esperado": 36.0,
+     "esperado_detalle": {
+      "kmh": 36.0,
+      "mph": 22.369363,
+      "ms": 10.0,
+      "kn": 19.438445
+     },
+     "origen": "1 m/s = 3600 m/h = 3,6 km/h, luego 10 m/s = 36 km/h; 10 / 0,44704 = 22,369363 mph; 10 / 0,514444 = 19,438445 kn"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "kmh",
+      "a": "mph"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "kmh": 0.0,
+      "mph": 0.0,
+      "ms": 0.0,
+      "kn": 0.0
+     },
+     "origen": "Límite: velocidad 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "mph",
+      "a": "ms"
+     },
+     "esperado": 0.44704,
+     "esperado_detalle": {
+      "kmh": 1.609344,
+      "mph": 1.0,
+      "ms": 0.44704,
+      "kn": 0.868976
+     },
+     "origen": "NIST SP 811 B.8: «mile per hour → meter per second: 4.4704 E-01» exacto; 0,44704 · 3,6 = 1,609344 km/h"
+    },
+    {
+     "entrada": {
+      "valor": 130,
+      "de": "kmh",
+      "a": "mph"
+     },
+     "esperado": 80.778255,
+     "esperado_detalle": {
+      "kmh": 130.0,
+      "mph": 80.778255,
+      "ms": 36.111111,
+      "kn": 70.194384
+     },
+     "origen": "130 / 1,609344 = 80,778… mph; 130 / 3,6 = 36,111111 m/s; 130 / 1,852 = 70,194… kn"
+    }
+   ],
+   "calculadora": "velocidad_conversion",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "velocidad_conversion__en-gb",
+   "descripcion": "Converts a speed between miles per hour (mph), kilometres per hour (km/h), metres per second and knots using the exact definitions of the hour, the statutory mile and the nautical mile.",
+   "fuente": "UK legislation: Weights and Measures Act 1985, Schedule 1, Part VI («Mile = 1760 yards», «YARD = 0.9144 metre»); the knot and the nautical mile as defined in the BIPM SI Brochure, table 8",
+   "url_fuente": "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "legislation.gov.uk, Weights and Measures Act 1985, Schedule 1, Part VI, «Measurement of length: Mile = 1760 yards … YARD = 0.9144 metre» (page opened and read on 21/12/2026). https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+    "BIPM, The International System of Units (SI), 9th edition, table 8 (PDF opened and read on 21/12/2026): «1 nautical mile = 1852 m» and «knot: 1 nautical mile per hour = (1852/3600) m/s». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+    "NIST SP 811, appendix B.8 (page opened and read on 21/12/2026): «mile per hour (mi/h) → meter per second (m/s): 4.4704 E-01» (same value as 1760 · 0.9144 / 3600). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+   ],
+   "formula": "Everything goes through m/s: 1 km/h = 1000/3600 m/s; 1 mph = 1760 · 0.9144 / 3600 m/s = 0.44704 m/s; 1 kn = 1852/3600 m/s. Result = value · (m/s of the source unit) / (m/s of the target unit)",
+   "verificado_el": "2026-12-21",
+   "modulo": "velocidad_conversion",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "kmh",
+      "a": "mph"
+     },
+     "esperado": 62.137119,
+     "esperado_detalle": {
+      "kmh": 100.0,
+      "mph": 62.137119,
+      "ms": 27.777778,
+      "kn": 53.99568
+     },
+     "origen": "NIST SP 811 B.8: 1 mi/h = 1,609 344 km/h exacto; 100 / 1,609344 = 62,137119 mph; 100 / 3,6 = 27,777778 m/s; 100 / 1,852 = 53,995680 kn (1 kn = 1,852 km/h)"
+    },
+    {
+     "entrada": {
+      "valor": 60,
+      "de": "mph",
+      "a": "kmh"
+     },
+     "esperado": 96.56064,
+     "esperado_detalle": {
+      "kmh": 96.56064,
+      "mph": 60.0,
+      "ms": 26.8224,
+      "kn": 52.138575
+     },
+     "origen": "NIST SP 811 B.8: 60 · 1,609344 = 96,56064 km/h; 60 · 0,44704 = 26,8224 m/s; 96,56064 / 1,852 = 52,138… kn"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "kn",
+      "a": "kmh"
+     },
+     "esperado": 1.852,
+     "esperado_detalle": {
+      "kmh": 1.852,
+      "mph": 1.150779,
+      "ms": 0.514444,
+      "kn": 1.0
+     },
+     "origen": "BIPM/BOE: 1 milla náutica = 1852 m recorrida en 1 h = 1,852 km/h; 1852/3600 = 0,514444 m/s; 1,852 / 1,609344 = 1,150779 mph"
+    },
+    {
+     "entrada": {
+      "valor": 10,
+      "de": "ms",
+      "a": "kmh"
+     },
+     "esperado": 36.0,
+     "esperado_detalle": {
+      "kmh": 36.0,
+      "mph": 22.369363,
+      "ms": 10.0,
+      "kn": 19.438445
+     },
+     "origen": "1 m/s = 3600 m/h = 3,6 km/h, luego 10 m/s = 36 km/h; 10 / 0,44704 = 22,369363 mph; 10 / 0,514444 = 19,438445 kn"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "kmh",
+      "a": "mph"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "kmh": 0.0,
+      "mph": 0.0,
+      "ms": 0.0,
+      "kn": 0.0
+     },
+     "origen": "Límite: velocidad 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "mph",
+      "a": "ms"
+     },
+     "esperado": 0.44704,
+     "esperado_detalle": {
+      "kmh": 1.609344,
+      "mph": 1.0,
+      "ms": 0.44704,
+      "kn": 0.868976
+     },
+     "origen": "NIST SP 811 B.8: «mile per hour → meter per second: 4.4704 E-01» exacto; 0,44704 · 3,6 = 1,609344 km/h"
+    },
+    {
+     "entrada": {
+      "valor": 130,
+      "de": "kmh",
+      "a": "mph"
+     },
+     "esperado": 80.778255,
+     "esperado_detalle": {
+      "kmh": 130.0,
+      "mph": 80.778255,
+      "ms": 36.111111,
+      "kn": 70.194384
+     },
+     "origen": "130 / 1,609344 = 80,778… mph; 130 / 3,6 = 36,111111 m/s; 130 / 1,852 = 70,194… kn"
+    }
+   ],
+   "calculadora": "velocidad_conversion",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "velocidad_conversion__en-us",
+   "descripcion": "Converts a speed between miles per hour (mph), kilometers per hour (km/h), meters per second and knots using the exact definitions of the hour, the international mile and the nautical mile.",
+   "fuente": "NIST (National Institute of Standards and Technology): Guide for the Use of the International System of Units, SP 811, appendix B.8, conversion factors (mile per hour = 0.44704 m/s exactly; knot = nautical mile per hour = 0.514 444 m/s)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, appendix B.8 (page opened and read on 21/12/2026): «mile per hour (mi/h) → meter per second (m/s): 4.4704 E-01», «→ kilometer per hour (km/h): 1.609 344 E+00», «knot (nautical mile per hour) → meter per second: 5.144 444 E-01» and «mile (mi) → meter: 1.609 344 E+03». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "BIPM, The International System of Units (SI), 9th edition, table 8 (PDF opened and read on 21/12/2026): «1 nautical mile = 1852 m» and «knot: 1 nautical mile per hour = (1852/3600) m/s». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+   ],
+   "formula": "Everything goes through m/s: 1 km/h = 1000/3600 m/s; 1 mph = 1609.344/3600 m/s = 0.44704 m/s; 1 kn = 1852/3600 m/s. Result = value · (m/s of the source unit) / (m/s of the target unit)",
+   "verificado_el": "2026-12-21",
+   "modulo": "velocidad_conversion",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "kmh",
+      "a": "mph"
+     },
+     "esperado": 62.137119,
+     "esperado_detalle": {
+      "kmh": 100.0,
+      "mph": 62.137119,
+      "ms": 27.777778,
+      "kn": 53.99568
+     },
+     "origen": "NIST SP 811 B.8: 1 mi/h = 1,609 344 km/h exacto; 100 / 1,609344 = 62,137119 mph; 100 / 3,6 = 27,777778 m/s; 100 / 1,852 = 53,995680 kn (1 kn = 1,852 km/h)"
+    },
+    {
+     "entrada": {
+      "valor": 60,
+      "de": "mph",
+      "a": "kmh"
+     },
+     "esperado": 96.56064,
+     "esperado_detalle": {
+      "kmh": 96.56064,
+      "mph": 60.0,
+      "ms": 26.8224,
+      "kn": 52.138575
+     },
+     "origen": "NIST SP 811 B.8: 60 · 1,609344 = 96,56064 km/h; 60 · 0,44704 = 26,8224 m/s; 96,56064 / 1,852 = 52,138… kn"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "kn",
+      "a": "kmh"
+     },
+     "esperado": 1.852,
+     "esperado_detalle": {
+      "kmh": 1.852,
+      "mph": 1.150779,
+      "ms": 0.514444,
+      "kn": 1.0
+     },
+     "origen": "BIPM/BOE: 1 milla náutica = 1852 m recorrida en 1 h = 1,852 km/h; 1852/3600 = 0,514444 m/s; 1,852 / 1,609344 = 1,150779 mph"
+    },
+    {
+     "entrada": {
+      "valor": 10,
+      "de": "ms",
+      "a": "kmh"
+     },
+     "esperado": 36.0,
+     "esperado_detalle": {
+      "kmh": 36.0,
+      "mph": 22.369363,
+      "ms": 10.0,
+      "kn": 19.438445
+     },
+     "origen": "1 m/s = 3600 m/h = 3,6 km/h, luego 10 m/s = 36 km/h; 10 / 0,44704 = 22,369363 mph; 10 / 0,514444 = 19,438445 kn"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "kmh",
+      "a": "mph"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "kmh": 0.0,
+      "mph": 0.0,
+      "ms": 0.0,
+      "kn": 0.0
+     },
+     "origen": "Límite: velocidad 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "mph",
+      "a": "ms"
+     },
+     "esperado": 0.44704,
+     "esperado_detalle": {
+      "kmh": 1.609344,
+      "mph": 1.0,
+      "ms": 0.44704,
+      "kn": 0.868976
+     },
+     "origen": "NIST SP 811 B.8: «mile per hour → meter per second: 4.4704 E-01» exacto; 0,44704 · 3,6 = 1,609344 km/h"
+    },
+    {
+     "entrada": {
+      "valor": 130,
+      "de": "kmh",
+      "a": "mph"
+     },
+     "esperado": 80.778255,
+     "esperado_detalle": {
+      "kmh": 130.0,
+      "mph": 80.778255,
+      "ms": 36.111111,
+      "kn": 70.194384
+     },
+     "origen": "130 / 1,609344 = 80,778… mph; 130 / 3,6 = 36,111111 m/s; 130 / 1,852 = 70,194… kn"
+    }
+   ],
+   "calculadora": "velocidad_conversion",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "velocidad_conversion__fr",
+   "descripcion": "Convertit une vitesse entre km/h, miles par heure (mph), mètres par seconde et nœuds avec les définitions exactes de l'heure, du mile international et du mille marin.",
+   "fuente": "BIPM (Bureau international des poids et mesures) : Le Système international d'unités (SI), brochure, 9e édition, tableau 8 (mille marin = 1852 m ; nœud = 1852/3600 m/s ; heure = 3600 s), et NIST SP 811, annexe B.8 pour le mile international",
+   "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BIPM, The International System of Units (SI), 9e édition, tableaux 6 et 8 (PDF ouvert et lu le 21/12/2026 ; en anglais) : «1 h = 60 min = 3600 s», «1 nautical mile = 1852 m» et «knot: 1 nautical mile per hour = (1852/3600) m/s». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+    "NIST SP 811, annexe B.8 (page ouverte et lue le 21/12/2026 ; en anglais) : «mile per hour (mi/h) → meter per second (m/s): 4.4704 E-01» et «→ kilometer per hour (km/h): 1.609 344 E+00». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+   ],
+   "formula": "Tout passe par m/s : 1 km/h = 1000/3600 m/s ; 1 mph = 1609,344/3600 m/s = 0,44704 m/s ; 1 kn = 1852/3600 m/s. Résultat = valeur · (m/s de l'unité de départ) / (m/s de l'unité d'arrivée)",
+   "verificado_el": "2026-12-21",
+   "modulo": "velocidad_conversion",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "kmh",
+      "a": "mph"
+     },
+     "esperado": 62.137119,
+     "esperado_detalle": {
+      "kmh": 100.0,
+      "mph": 62.137119,
+      "ms": 27.777778,
+      "kn": 53.99568
+     },
+     "origen": "NIST SP 811 B.8: 1 mi/h = 1,609 344 km/h exacto; 100 / 1,609344 = 62,137119 mph; 100 / 3,6 = 27,777778 m/s; 100 / 1,852 = 53,995680 kn (1 kn = 1,852 km/h)"
+    },
+    {
+     "entrada": {
+      "valor": 60,
+      "de": "mph",
+      "a": "kmh"
+     },
+     "esperado": 96.56064,
+     "esperado_detalle": {
+      "kmh": 96.56064,
+      "mph": 60.0,
+      "ms": 26.8224,
+      "kn": 52.138575
+     },
+     "origen": "NIST SP 811 B.8: 60 · 1,609344 = 96,56064 km/h; 60 · 0,44704 = 26,8224 m/s; 96,56064 / 1,852 = 52,138… kn"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "kn",
+      "a": "kmh"
+     },
+     "esperado": 1.852,
+     "esperado_detalle": {
+      "kmh": 1.852,
+      "mph": 1.150779,
+      "ms": 0.514444,
+      "kn": 1.0
+     },
+     "origen": "BIPM/BOE: 1 milla náutica = 1852 m recorrida en 1 h = 1,852 km/h; 1852/3600 = 0,514444 m/s; 1,852 / 1,609344 = 1,150779 mph"
+    },
+    {
+     "entrada": {
+      "valor": 10,
+      "de": "ms",
+      "a": "kmh"
+     },
+     "esperado": 36.0,
+     "esperado_detalle": {
+      "kmh": 36.0,
+      "mph": 22.369363,
+      "ms": 10.0,
+      "kn": 19.438445
+     },
+     "origen": "1 m/s = 3600 m/h = 3,6 km/h, luego 10 m/s = 36 km/h; 10 / 0,44704 = 22,369363 mph; 10 / 0,514444 = 19,438445 kn"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "kmh",
+      "a": "mph"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "kmh": 0.0,
+      "mph": 0.0,
+      "ms": 0.0,
+      "kn": 0.0
+     },
+     "origen": "Límite: velocidad 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "mph",
+      "a": "ms"
+     },
+     "esperado": 0.44704,
+     "esperado_detalle": {
+      "kmh": 1.609344,
+      "mph": 1.0,
+      "ms": 0.44704,
+      "kn": 0.868976
+     },
+     "origen": "NIST SP 811 B.8: «mile per hour → meter per second: 4.4704 E-01» exacto; 0,44704 · 3,6 = 1,609344 km/h"
+    },
+    {
+     "entrada": {
+      "valor": 130,
+      "de": "kmh",
+      "a": "mph"
+     },
+     "esperado": 80.778255,
+     "esperado_detalle": {
+      "kmh": 130.0,
+      "mph": 80.778255,
+      "ms": 36.111111,
+      "kn": 70.194384
+     },
+     "origen": "130 / 1,609344 = 80,778… mph; 130 / 3,6 = 36,111111 m/s; 130 / 1,852 = 70,194… kn"
+    }
+   ],
+   "calculadora": "velocidad_conversion",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "velocidad_conversion__it",
+   "descripcion": "Converte una velocità tra km/h, miglia orarie (mph), metri al secondo e nodi con le definizioni esatte di ora, miglio internazionale e miglio marino.",
+   "fuente": "BIPM (Bureau international des poids et mesures): The International System of Units (SI), opuscolo, 9a edizione, tabella 8 (miglio marino = 1852 m; nodo = 1852/3600 m/s; ora = 3600 s), e NIST SP 811, appendice B.8 per il miglio internazionale",
+   "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BIPM, The International System of Units (SI), 9a edizione, tabelle 6 e 8 (PDF aperto e letto il 21/12/2026; in inglese): «1 h = 60 min = 3600 s», «1 nautical mile = 1852 m» e «knot: 1 nautical mile per hour = (1852/3600) m/s». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+    "NIST SP 811, appendice B.8 (pagina aperta e letta il 21/12/2026; in inglese): «mile per hour (mi/h) → meter per second (m/s): 4.4704 E-01» e «→ kilometer per hour (km/h): 1.609 344 E+00». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+   ],
+   "formula": "Tutto passa per m/s: 1 km/h = 1000/3600 m/s; 1 mph = 1609,344/3600 m/s = 0,44704 m/s; 1 kn = 1852/3600 m/s. Risultato = valore · (m/s dell'unità di partenza) / (m/s dell'unità di arrivo)",
+   "verificado_el": "2026-12-21",
+   "modulo": "velocidad_conversion",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "kmh",
+      "a": "mph"
+     },
+     "esperado": 62.137119,
+     "esperado_detalle": {
+      "kmh": 100.0,
+      "mph": 62.137119,
+      "ms": 27.777778,
+      "kn": 53.99568
+     },
+     "origen": "NIST SP 811 B.8: 1 mi/h = 1,609 344 km/h exacto; 100 / 1,609344 = 62,137119 mph; 100 / 3,6 = 27,777778 m/s; 100 / 1,852 = 53,995680 kn (1 kn = 1,852 km/h)"
+    },
+    {
+     "entrada": {
+      "valor": 60,
+      "de": "mph",
+      "a": "kmh"
+     },
+     "esperado": 96.56064,
+     "esperado_detalle": {
+      "kmh": 96.56064,
+      "mph": 60.0,
+      "ms": 26.8224,
+      "kn": 52.138575
+     },
+     "origen": "NIST SP 811 B.8: 60 · 1,609344 = 96,56064 km/h; 60 · 0,44704 = 26,8224 m/s; 96,56064 / 1,852 = 52,138… kn"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "kn",
+      "a": "kmh"
+     },
+     "esperado": 1.852,
+     "esperado_detalle": {
+      "kmh": 1.852,
+      "mph": 1.150779,
+      "ms": 0.514444,
+      "kn": 1.0
+     },
+     "origen": "BIPM/BOE: 1 milla náutica = 1852 m recorrida en 1 h = 1,852 km/h; 1852/3600 = 0,514444 m/s; 1,852 / 1,609344 = 1,150779 mph"
+    },
+    {
+     "entrada": {
+      "valor": 10,
+      "de": "ms",
+      "a": "kmh"
+     },
+     "esperado": 36.0,
+     "esperado_detalle": {
+      "kmh": 36.0,
+      "mph": 22.369363,
+      "ms": 10.0,
+      "kn": 19.438445
+     },
+     "origen": "1 m/s = 3600 m/h = 3,6 km/h, luego 10 m/s = 36 km/h; 10 / 0,44704 = 22,369363 mph; 10 / 0,514444 = 19,438445 kn"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "kmh",
+      "a": "mph"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "kmh": 0.0,
+      "mph": 0.0,
+      "ms": 0.0,
+      "kn": 0.0
+     },
+     "origen": "Límite: velocidad 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "mph",
+      "a": "ms"
+     },
+     "esperado": 0.44704,
+     "esperado_detalle": {
+      "kmh": 1.609344,
+      "mph": 1.0,
+      "ms": 0.44704,
+      "kn": 0.868976
+     },
+     "origen": "NIST SP 811 B.8: «mile per hour → meter per second: 4.4704 E-01» exacto; 0,44704 · 3,6 = 1,609344 km/h"
+    },
+    {
+     "entrada": {
+      "valor": 130,
+      "de": "kmh",
+      "a": "mph"
+     },
+     "esperado": 80.778255,
+     "esperado_detalle": {
+      "kmh": 130.0,
+      "mph": 80.778255,
+      "ms": 36.111111,
+      "kn": 70.194384
+     },
+     "origen": "130 / 1,609344 = 80,778… mph; 130 / 3,6 = 36,111111 m/s; 130 / 1,852 = 70,194… kn"
+    }
+   ],
+   "calculadora": "velocidad_conversion",
+   "idioma": "it",
+   "pais": "IT"
   }
  ]
 }

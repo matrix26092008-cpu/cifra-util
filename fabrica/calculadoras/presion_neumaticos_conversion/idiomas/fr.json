@@ -1,0 +1,58 @@
+{
+ "meta": {
+  "nombre_corto": "Convertisseur de pression des pneus : bar, psi et kPa",
+  "app_categoria": "UtilitiesApplication",
+  "aviso_titulo": "Une conversion d'unités, pas une recommandation de pression.",
+  "aviso_texto": "L'outil ne fait que changer l'unité du nombre dont vous disposez (bar, kPa ou psi) avec des facteurs exacts ; il ne dit pas quelle pression il faut dans votre pneu. Cette pression est celle que donne le constructeur de votre véhicule (notice ou étiquette). La conversion est la même pour la pression relevée au manomètre et pour la pression absolue, puisque seule l'unité change.",
+  "nota_metodo": "Toutes les pressions passent par le pascal avec des facteurs exacts : 1 bar = 100 000 Pa et 1 kPa = 1000 Pa (brochure sur le SI du BIPM, tableau 8). La livre-force par pouce carré (psi) découle de la livre (0,45359237 kg), de la pesanteur normale (9,80665 m/s²) et du pouce (0,0254 m) : 1 psi = 6894,757293… Pa, que le NIST arrondit à 6,894757 kPa (SP 811, annexe B.8). L'arrondi n'intervient qu'à l'affichage. Votre situation personnelle peut différer.",
+  "formula_html": "kPa = bar · 100 = psi · 6,894757. bar = kPa / 100 = psi · 0,06894757. psi = bar · 14,503774 = kPa · 0,145037738."
+ },
+ "t": {
+  "titulo": "Convertissez la pression de vos pneus entre bar, psi et kPa",
+  "ejemplo": "Valeur d'exemple : remplacez-la par la vôtre.",
+  "valor": "Pression",
+  "de": "De",
+  "a": "Vers",
+  "invertir": "Inverser les unités",
+  "res": "Résultat",
+  "graf_titulo": "La même pression sur les deux échelles",
+  "aria_graf": "Deux règles parallèles montrant la même pression dans l'unité de départ et dans l'unité d'arrivée, avec un repère sur la valeur",
+  "exactas": "Facteurs : bar et kPa du BIPM (brochure sur le SI) ; psi du NIST (SP 811). 1 psi = 6,894757 kPa.",
+  "voz": "{v} équivalent à {r}.",
+  "u_bar": "bar (bar)",
+  "s_bar": "bar",
+  "u_kpa": "kilopascals (kPa)",
+  "s_kpa": "kPa",
+  "u_psi": "livres par pouce carré (psi)",
+  "s_psi": "psi"
+ },
+ "err": {
+  "de": "Choisissez l'unité de départ.",
+  "a": "Choisissez l'unité d'arrivée.",
+  "valor": "Saisissez un nombre supérieur ou égal à 0 et ne dépassant pas 1 000 000."
+ },
+ "cfg": {
+  "campos": {
+   "valor_bar": {
+    "rmin": 0,
+    "rmax": 10,
+    "paso_rango": 0.1
+   },
+   "valor_kpa": {
+    "rmin": 0,
+    "rmax": 1000,
+    "paso_rango": 5
+   },
+   "valor_psi": {
+    "rmin": 0,
+    "rmax": 150,
+    "paso_rango": 1
+   }
+  },
+  "ejemplo": {
+   "valor": 2.2,
+   "de": "bar",
+   "a": "psi"
+  }
+ }
+}
