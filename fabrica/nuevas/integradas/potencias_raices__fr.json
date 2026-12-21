@@ -1,0 +1,261 @@
+{
+ "formula": {
+  "id": "potencias_raices__fr",
+  "descripcion": "Calcule une puissance d’exposant entier (positif, nul ou négatif) ou une racine d’indice quelconque (carrée, cubique, n-ième), indique si la racine est exacte et entre quels entiers elle se trouve.",
+  "fuente": "Ministère de l’Éducation nationale, « Programme de mathématiques pour le cycle 4 » (annexe 2), puissances et racine carrée : « Définir les puissances d’exposant positif d’un nombre a », « Définir les puissances d’exposant négatif d’un nombre », « Comprendre et connaitre la définition de la racine carrée d’un nombre positif », « Encadrer la racine carrée d’un entier par deux nombres entiers consécutifs »",
+  "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Ministère de l’Éducation nationale, Programme de mathématiques pour le cycle 4, annexe 2 (PDF ouvert et lu le 21/12/2026) : quatrième, « Puissances » : « Définir les puissances d’exposant positif d’un nombre a » ; quatrième, « Racine carrée » : « Comprendre et connaitre la définition de la racine carrée d’un nombre positif », « Encadrer la racine carrée d’un entier par deux nombres entiers consécutifs » ; troisième, « Puissances » : « Définir les puissances d’exposant négatif d’un nombre ». https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf. Le programme nomme les puissances d’exposant entier et la racine carrée ; la racine cubique et la racine n-ième sont la même définition avec un autre indice (la racine n-ième de x est le nombre y tel que yⁿ = x)."
+  ],
+  "formula": "aⁿ = a × a × … × a (n facteurs) pour n > 0 ; a⁰ = 1 (a ≠ 0) ; a⁻ⁿ = 1/aⁿ (a ≠ 0) ; la racine n-ième de x est y si yⁿ = x (n ≥ 2 ; si n est pair, x ≥ 0)",
+  "verificado_el": "2026-12-21",
+  "modulo": "potencias_raices",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "potencia",
+     "a": 2,
+     "n": 10
+    },
+    "esperado": 1024,
+    "origen": "A mano: 2⁵ = 32 y 32 · 32 = 1024, luego 2¹⁰ = 1024"
+   },
+   {
+    "entrada": {
+     "modo": "potencia",
+     "a": 3,
+     "n": -3
+    },
+    "esperado": 0.037037,
+    "esperado_detalle": {
+     "exponente_negativo": true
+    },
+    "origen": "Ejemplo del currículo de California (8.EE.A.1): 3² × 3⁻⁵ = 3⁻³ = 1/3³ = 1/27; 1 ÷ 27 = 0,037037 (27 · 0,037037 = 0,999999)"
+   },
+   {
+    "entrada": {
+     "modo": "potencia",
+     "a": -2,
+     "n": 3
+    },
+    "esperado": -8,
+    "esperado_detalle": {
+     "exponente_negativo": false
+    },
+    "origen": "A mano: (−2) · (−2) = 4 y 4 · (−2) = −8 (base negativa, exponente impar: resultado negativo)"
+   },
+   {
+    "entrada": {
+     "modo": "potencia",
+     "a": 10,
+     "n": -3
+    },
+    "esperado": 0.001,
+    "origen": "A mano: 10⁻³ = 1/10³ = 1/1000 = 0,001"
+   },
+   {
+    "entrada": {
+     "modo": "potencia",
+     "a": 7,
+     "n": 0
+    },
+    "esperado": 1,
+    "origen": "Caso límite, exponente 0: 7⁰ = 1 (7³ ÷ 7³ = 343 ÷ 343 = 1)"
+   },
+   {
+    "entrada": {
+     "modo": "potencia",
+     "a": 0,
+     "n": 5
+    },
+    "esperado": 0,
+    "origen": "Caso límite, base 0: 0 · 0 · 0 · 0 · 0 = 0"
+   },
+   {
+    "entrada": {
+     "modo": "potencia",
+     "a": 1.5,
+     "n": 2
+    },
+    "esperado": 2.25,
+    "origen": "A mano: 1,5 · 1,5 = 15 · 15 / 100 = 225 / 100 = 2,25"
+   },
+   {
+    "entrada": {
+     "modo": "potencia",
+     "a": 12,
+     "n": 2
+    },
+    "esperado": 144,
+    "origen": "Automatismo del programa francés (carrés des entiers de 0 à 12): 12 × 12 = 144"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 144,
+     "n": 2
+    },
+    "esperado": 12,
+    "esperado_detalle": {
+     "raiz_entera": true,
+     "inferior": 12,
+     "superior": 12,
+     "comprobacion": 144
+    },
+    "origen": "A mano: 12 · 12 = 144, luego la raíz cuadrada de 144 es 12 (cuadrado perfecto)"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 27,
+     "n": 3
+    },
+    "esperado": 3,
+    "esperado_detalle": {
+     "raiz_entera": true,
+     "inferior": 3,
+     "superior": 3,
+     "comprobacion": 27
+    },
+    "origen": "Ejemplo del currículo de California (8.EE.A.2, cubos perfectos pequeños): 3 · 3 · 3 = 27, luego la raíz cúbica de 27 es 3"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": -8,
+     "n": 3
+    },
+    "esperado": -2,
+    "esperado_detalle": {
+     "raiz_entera": true,
+     "inferior": -2,
+     "superior": -2
+    },
+    "origen": "A mano: (−2) · (−2) · (−2) = −8, luego la raíz cúbica de −8 es −2 (índice impar: radicando negativo permitido)"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 2,
+     "n": 2
+    },
+    "esperado": 1.414214,
+    "esperado_detalle": {
+     "raiz_entera": false,
+     "inferior": 1,
+     "superior": 2
+    },
+    "origen": "A mano: 1,4142² = 1,99996 y 1,4143² = 2,00024, así que √2 está entre ellos (valor conocido 1,41421356…); 1 < √2 < 2 porque 1² = 1 y 2² = 4"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 50,
+     "n": 2
+    },
+    "esperado": 7.071068,
+    "esperado_detalle": {
+     "raiz_entera": false,
+     "inferior": 7,
+     "superior": 8
+    },
+    "origen": "A mano: 7² = 49 < 50 < 64 = 8²; √50 = √(25 · 2) = 5 · √2 = 5 · 1,41421356 = 7,0710678"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 2.25,
+     "n": 2
+    },
+    "esperado": 1.5,
+    "esperado_detalle": {
+     "raiz_entera": false,
+     "inferior": 1,
+     "superior": 2
+    },
+    "origen": "A mano: 1,5 · 1,5 = 2,25; la raíz es 1,5, que no es entera (está entre 1 y 2)"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 32,
+     "n": 5
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "raiz_entera": true,
+     "inferior": 2,
+     "superior": 2
+    },
+    "origen": "A mano: 2 · 2 · 2 · 2 · 2 = 32, luego la raíz quinta de 32 es 2"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 1024,
+     "n": 10
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "raiz_entera": true
+    },
+    "origen": "A mano: 2¹⁰ = 1024 (2⁵ = 32 y 32² = 1024), luego la raíz décima de 1024 es 2"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 0,
+     "n": 2
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "raiz_entera": true,
+     "inferior": 0,
+     "superior": 0
+    },
+    "origen": "Caso límite: 0 · 0 = 0, luego la raíz cuadrada de 0 es 0"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 1,
+     "n": 7
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "raiz_entera": true
+    },
+    "origen": "Caso límite: 1 elevado a cualquier exponente es 1, luego cualquier raíz de 1 es 1"
+   }
+  ],
+  "calculadora": "potencias_raices",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "tema": {
+  "id": "calc-potencias-raices-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "potencias_raices__fr",
+  "slug": "calculatrice-puissances-et-racines",
+  "titulo_provisional": "Calculatrice de puissances et de racines : racine carrée, cubique et n-ième",
+  "palabras_clave": [
+   "calculatrice puissance",
+   "calculatrice racine carrée",
+   "racine cubique calculatrice",
+   "racine n-ième calculatrice",
+   "puissance négative calculatrice",
+   "calcul de puissances en ligne",
+   "calculer une racine carrée",
+   "exposant négatif"
+  ],
+  "grupo": "potencias_raices",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "dominios_nuevos": []
+}

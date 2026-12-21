@@ -53739,6 +53739,3454 @@
    "calculadora": "horas_minutos_decimal",
    "idioma": "it",
    "pais": "IT"
+  },
+  {
+   "id": "factores_primos",
+   "descripcion": "Descompone un número entero en factores primos, dice si es primo y da la cantidad y la suma de sus divisores, la lista de divisores y los primos anterior y siguiente.",
+   "fuente": "Real Decreto 217/2022 (ESO, BOE-A-2022-4975), Matemáticas, sentido numérico: «Factores, múltiplos y divisores. Factorización en números primos para resolver problemas: estrategias y herramientas»",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 217/2022, de 29 de marzo (BOE-A-2022-4975), anexo II, Matemáticas, saber «Sentido numérico», bloque Relaciones: «Factores, múltiplos y divisores. Factorización en números primos para resolver problemas: estrategias y herramientas». https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975 (página abierta y leída el 21/12/2026). El BOE nombra los divisores y la factorización en números primos; el método (división de prueba entre primos hasta la raíz cuadrada) y las fórmulas de la cantidad y la suma de divisores son aritmética elemental."
+   ],
+   "formula": "n = p1^e1 · p2^e2 · … · pk^ek (factores primos); cantidad de divisores = (e1+1)(e2+1)…(ek+1); suma de divisores = Π (1 + p + p² + … + p^e); n es primo si n ≥ 2 y sus únicos divisores son 1 y n",
+   "verificado_el": "2026-12-21",
+   "modulo": "factores_primos",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "numero": 360
+     },
+     "esperado": 24,
+     "esperado_detalle": {
+      "total_factores": 6,
+      "distintos": 3,
+      "suma_divisores": 1170,
+      "primo_anterior": 359,
+      "primo_siguiente": 367
+     },
+     "origen": "A mano: 360 = 8 · 45 = 2³ · 3² · 5; divisores = (3+1)(2+1)(1+1) = 24; suma = (1+2+4+8)(1+3+9)(1+5) = 15 · 13 · 6 = 1170; 359 y 367 son primos y entre ellos todos son compuestos (361 = 19², 363 = 3 · 11², 365 = 5 · 73, el resto son pares)"
+    },
+    {
+     "entrada": {
+      "numero": 24
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "total_factores": 4,
+      "distintos": 2,
+      "suma_divisores": 60,
+      "primo_anterior": 23,
+      "primo_siguiente": 29
+     },
+     "origen": "Ejemplo del currículo de California (CCSS, grado 5, 2.1): los factores primos de 24 son 2 × 2 × 2 × 3; divisores 1, 2, 3, 4, 6, 8, 12, 24 (8 en total, suma 60); 23 y 29 son primos y 24–28 no"
+    },
+    {
+     "entrada": {
+      "numero": 60
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "total_factores": 4,
+      "distintos": 3,
+      "suma_divisores": 168,
+      "primo_anterior": 59,
+      "primo_siguiente": 61
+     },
+     "origen": "Ejemplo del programa francés de 3.º (60 = 2² × 3 × 5): divisores = (2+1)(1+1)(1+1) = 12; suma = (1+2+4)(1+3)(1+5) = 7 · 4 · 6 = 168; 59 y 61 son primos"
+    },
+    {
+     "entrada": {
+      "numero": 97
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "es_primo": true,
+      "total_factores": 1,
+      "distintos": 1,
+      "suma_divisores": 98,
+      "primo_anterior": 89,
+      "primo_siguiente": 101
+     },
+     "origen": "A mano: 97 no es divisible entre 2, 3, 5 ni 7 (97 = 7 · 13 + 6) y 11² = 121 > 97, así que es primo; divisores 1 y 97 (suma 98); 89 y 101 son los primos vecinos"
+    },
+    {
+     "entrada": {
+      "numero": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "es_primo": false,
+      "total_factores": 0,
+      "distintos": 0,
+      "suma_divisores": 1,
+      "primo_anterior": 0,
+      "primo_siguiente": 2
+     },
+     "origen": "Caso límite: 1 no es primo (solo tiene un divisor) ni tiene factores primos; su único divisor es 1; no hay primo anterior y el siguiente es 2"
+    },
+    {
+     "entrada": {
+      "numero": 2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "es_primo": true,
+      "total_factores": 1,
+      "distintos": 1,
+      "suma_divisores": 3,
+      "primo_anterior": 0,
+      "primo_siguiente": 3
+     },
+     "origen": "Caso límite: 2 es el menor primo (divisores 1 y 2, suma 3); no hay primo anterior y el siguiente es 3"
+    },
+    {
+     "entrada": {
+      "numero": 1001
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "es_primo": false,
+      "total_factores": 3,
+      "distintos": 3,
+      "suma_divisores": 1344,
+      "primo_anterior": 997,
+      "primo_siguiente": 1009
+     },
+     "origen": "A mano: 1001 = 7 · 143 = 7 · 11 · 13; divisores = 2 · 2 · 2 = 8; suma = 8 · 12 · 14 = 1344; 997 y 1009 son primos (entre 997 y 1009 no hay más primos)"
+    },
+    {
+     "entrada": {
+      "numero": 549755813888
+     },
+     "esperado": 40,
+     "esperado_detalle": {
+      "es_primo": false,
+      "total_factores": 39,
+      "distintos": 1,
+      "suma_divisores": 1099511627775
+     },
+     "origen": "Caso límite, potencia de un primo: 549 755 813 888 = 2³⁹ (2¹⁰ = 1024, 2²⁰ = 1 048 576, 2³⁰ = 1 073 741 824, 2³⁹ = 2³⁰ · 512); divisores 2⁰…2³⁹ (40) y suma 2⁴⁰ − 1 = 1 099 511 627 775"
+    },
+    {
+     "entrada": {
+      "numero": 999999999989
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "es_primo": true,
+      "primo_anterior": 999999999961,
+      "primo_siguiente": 1000000000039
+     },
+     "origen": "Caso límite, mayor primo por debajo de 10¹² (10¹² − 11); comprobado con un método distinto de la división de prueba (test de Miller–Rabin determinista con las 12 primeras bases primas): 999 999 999 989, 999 999 999 961 y 1 000 000 000 039 son primos y ningún número entre ellos lo es"
+    },
+    {
+     "entrada": {
+      "numero": 1000000000000
+     },
+     "esperado": 169,
+     "esperado_detalle": {
+      "es_primo": false,
+      "total_factores": 24,
+      "distintos": 2,
+      "suma_divisores": 2499694822171
+     },
+     "origen": "Caso límite, máximo admitido: 10¹² = 2¹² · 5¹²; divisores = 13 · 13 = 169; suma = (2¹³ − 1)(5¹³ − 1)/4 = 8191 · 305 175 781 = 2 499 694 822 171"
+    }
+   ]
+  },
+  {
+   "id": "factores_primos__en-gb",
+   "descripcion": "Breaks a whole number into its prime factors, tells you whether it is prime, and gives the number and sum of its divisors, the list of divisors and the previous and next prime.",
+   "fuente": "Department for Education (UK Government), «National curriculum in England: mathematics programmes of study», year 5 («know and use the vocabulary of prime numbers, prime factors and composite (non-prime) numbers») and key stage 3 («use the concepts and vocabulary of prime numbers, factors (or divisors), multiples, … prime factorisation, including using product notation and the unique factorisation property»)",
+   "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, National curriculum in England: mathematics programmes of study (page opened and read on 21/12/2026): year 5, Number - multiplication and division: «know and use the vocabulary of prime numbers, prime factors and composite (non-prime) numbers»; «establish whether a number up to 100 is prime and recall prime numbers up to 19»; key stage 3, Number: «use the concepts and vocabulary of prime numbers, factors (or divisors), multiples, common factors, common multiples, highest common factor, lowest common multiple, prime factorisation, including using product notation and the unique factorisation property». https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study. The curriculum names primes, prime factors and prime factorisation; the method (trial division by primes up to the square root) and the formulas for the number and sum of divisors are elementary arithmetic."
+   ],
+   "formula": "n = p1^e1 · p2^e2 · … · pk^ek (prime factors); number of divisors = (e1+1)(e2+1)…(ek+1); sum of divisors = Π (1 + p + p² + … + p^e); n is prime if n ≥ 2 and its only factors are 1 and n",
+   "verificado_el": "2026-12-21",
+   "modulo": "factores_primos",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "numero": 360
+     },
+     "esperado": 24,
+     "esperado_detalle": {
+      "total_factores": 6,
+      "distintos": 3,
+      "suma_divisores": 1170,
+      "primo_anterior": 359,
+      "primo_siguiente": 367
+     },
+     "origen": "A mano: 360 = 8 · 45 = 2³ · 3² · 5; divisores = (3+1)(2+1)(1+1) = 24; suma = (1+2+4+8)(1+3+9)(1+5) = 15 · 13 · 6 = 1170; 359 y 367 son primos y entre ellos todos son compuestos (361 = 19², 363 = 3 · 11², 365 = 5 · 73, el resto son pares)"
+    },
+    {
+     "entrada": {
+      "numero": 24
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "total_factores": 4,
+      "distintos": 2,
+      "suma_divisores": 60,
+      "primo_anterior": 23,
+      "primo_siguiente": 29
+     },
+     "origen": "Ejemplo del currículo de California (CCSS, grado 5, 2.1): los factores primos de 24 son 2 × 2 × 2 × 3; divisores 1, 2, 3, 4, 6, 8, 12, 24 (8 en total, suma 60); 23 y 29 son primos y 24–28 no"
+    },
+    {
+     "entrada": {
+      "numero": 60
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "total_factores": 4,
+      "distintos": 3,
+      "suma_divisores": 168,
+      "primo_anterior": 59,
+      "primo_siguiente": 61
+     },
+     "origen": "Ejemplo del programa francés de 3.º (60 = 2² × 3 × 5): divisores = (2+1)(1+1)(1+1) = 12; suma = (1+2+4)(1+3)(1+5) = 7 · 4 · 6 = 168; 59 y 61 son primos"
+    },
+    {
+     "entrada": {
+      "numero": 97
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "es_primo": true,
+      "total_factores": 1,
+      "distintos": 1,
+      "suma_divisores": 98,
+      "primo_anterior": 89,
+      "primo_siguiente": 101
+     },
+     "origen": "A mano: 97 no es divisible entre 2, 3, 5 ni 7 (97 = 7 · 13 + 6) y 11² = 121 > 97, así que es primo; divisores 1 y 97 (suma 98); 89 y 101 son los primos vecinos"
+    },
+    {
+     "entrada": {
+      "numero": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "es_primo": false,
+      "total_factores": 0,
+      "distintos": 0,
+      "suma_divisores": 1,
+      "primo_anterior": 0,
+      "primo_siguiente": 2
+     },
+     "origen": "Caso límite: 1 no es primo (solo tiene un divisor) ni tiene factores primos; su único divisor es 1; no hay primo anterior y el siguiente es 2"
+    },
+    {
+     "entrada": {
+      "numero": 2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "es_primo": true,
+      "total_factores": 1,
+      "distintos": 1,
+      "suma_divisores": 3,
+      "primo_anterior": 0,
+      "primo_siguiente": 3
+     },
+     "origen": "Caso límite: 2 es el menor primo (divisores 1 y 2, suma 3); no hay primo anterior y el siguiente es 3"
+    },
+    {
+     "entrada": {
+      "numero": 1001
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "es_primo": false,
+      "total_factores": 3,
+      "distintos": 3,
+      "suma_divisores": 1344,
+      "primo_anterior": 997,
+      "primo_siguiente": 1009
+     },
+     "origen": "A mano: 1001 = 7 · 143 = 7 · 11 · 13; divisores = 2 · 2 · 2 = 8; suma = 8 · 12 · 14 = 1344; 997 y 1009 son primos (entre 997 y 1009 no hay más primos)"
+    },
+    {
+     "entrada": {
+      "numero": 549755813888
+     },
+     "esperado": 40,
+     "esperado_detalle": {
+      "es_primo": false,
+      "total_factores": 39,
+      "distintos": 1,
+      "suma_divisores": 1099511627775
+     },
+     "origen": "Caso límite, potencia de un primo: 549 755 813 888 = 2³⁹ (2¹⁰ = 1024, 2²⁰ = 1 048 576, 2³⁰ = 1 073 741 824, 2³⁹ = 2³⁰ · 512); divisores 2⁰…2³⁹ (40) y suma 2⁴⁰ − 1 = 1 099 511 627 775"
+    },
+    {
+     "entrada": {
+      "numero": 999999999989
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "es_primo": true,
+      "primo_anterior": 999999999961,
+      "primo_siguiente": 1000000000039
+     },
+     "origen": "Caso límite, mayor primo por debajo de 10¹² (10¹² − 11); comprobado con un método distinto de la división de prueba (test de Miller–Rabin determinista con las 12 primeras bases primas): 999 999 999 989, 999 999 999 961 y 1 000 000 000 039 son primos y ningún número entre ellos lo es"
+    },
+    {
+     "entrada": {
+      "numero": 1000000000000
+     },
+     "esperado": 169,
+     "esperado_detalle": {
+      "es_primo": false,
+      "total_factores": 24,
+      "distintos": 2,
+      "suma_divisores": 2499694822171
+     },
+     "origen": "Caso límite, máximo admitido: 10¹² = 2¹² · 5¹²; divisores = 13 · 13 = 169; suma = (2¹³ − 1)(5¹³ − 1)/4 = 8191 · 305 175 781 = 2 499 694 822 171"
+    }
+   ],
+   "calculadora": "factores_primos",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "factores_primos__en-us",
+   "descripcion": "Breaks a whole number into its prime factors, tells you whether it is prime, and gives the number and sum of its divisors, the list of divisors and the previous and next prime.",
+   "fuente": "California Department of Education, «California Common Core State Standards: Mathematics», grade 4 (4.OA.B.4: «Determine whether a given whole number in the range 1–100 is prime or composite») and grade 5 (California standard 5.OA 2.1: «Express a whole number in the range 2–50 as a product of its prime factors»)",
+   "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "California Department of Education, California Common Core State Standards: Mathematics (August 2013, PDF opened and read on 12/21/2026): grade 4, Operations and Algebraic Thinking, 4.OA.B.4: «Determine whether a given whole number in the range 1–100 is prime or composite»; grade 5, Operations and Algebraic Thinking, California addition 5.OA 2.1: «Express a whole number in the range 2–50 as a product of its prime factors. For example, find the prime factors of 24 and express 24 as 2 × 2 × 2 × 3.» https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf. The standards name prime and composite numbers and prime factorization for small numbers; the method (trial division by primes up to the square root) and the formulas for the number and sum of divisors are elementary arithmetic."
+   ],
+   "formula": "n = p1^e1 · p2^e2 · … · pk^ek (prime factors); number of divisors = (e1+1)(e2+1)…(ek+1); sum of divisors = Π (1 + p + p² + … + p^e); n is prime if n ≥ 2 and its only divisors are 1 and n",
+   "verificado_el": "2026-12-21",
+   "modulo": "factores_primos",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "numero": 360
+     },
+     "esperado": 24,
+     "esperado_detalle": {
+      "total_factores": 6,
+      "distintos": 3,
+      "suma_divisores": 1170,
+      "primo_anterior": 359,
+      "primo_siguiente": 367
+     },
+     "origen": "A mano: 360 = 8 · 45 = 2³ · 3² · 5; divisores = (3+1)(2+1)(1+1) = 24; suma = (1+2+4+8)(1+3+9)(1+5) = 15 · 13 · 6 = 1170; 359 y 367 son primos y entre ellos todos son compuestos (361 = 19², 363 = 3 · 11², 365 = 5 · 73, el resto son pares)"
+    },
+    {
+     "entrada": {
+      "numero": 24
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "total_factores": 4,
+      "distintos": 2,
+      "suma_divisores": 60,
+      "primo_anterior": 23,
+      "primo_siguiente": 29
+     },
+     "origen": "Ejemplo del currículo de California (CCSS, grado 5, 2.1): los factores primos de 24 son 2 × 2 × 2 × 3; divisores 1, 2, 3, 4, 6, 8, 12, 24 (8 en total, suma 60); 23 y 29 son primos y 24–28 no"
+    },
+    {
+     "entrada": {
+      "numero": 60
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "total_factores": 4,
+      "distintos": 3,
+      "suma_divisores": 168,
+      "primo_anterior": 59,
+      "primo_siguiente": 61
+     },
+     "origen": "Ejemplo del programa francés de 3.º (60 = 2² × 3 × 5): divisores = (2+1)(1+1)(1+1) = 12; suma = (1+2+4)(1+3)(1+5) = 7 · 4 · 6 = 168; 59 y 61 son primos"
+    },
+    {
+     "entrada": {
+      "numero": 97
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "es_primo": true,
+      "total_factores": 1,
+      "distintos": 1,
+      "suma_divisores": 98,
+      "primo_anterior": 89,
+      "primo_siguiente": 101
+     },
+     "origen": "A mano: 97 no es divisible entre 2, 3, 5 ni 7 (97 = 7 · 13 + 6) y 11² = 121 > 97, así que es primo; divisores 1 y 97 (suma 98); 89 y 101 son los primos vecinos"
+    },
+    {
+     "entrada": {
+      "numero": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "es_primo": false,
+      "total_factores": 0,
+      "distintos": 0,
+      "suma_divisores": 1,
+      "primo_anterior": 0,
+      "primo_siguiente": 2
+     },
+     "origen": "Caso límite: 1 no es primo (solo tiene un divisor) ni tiene factores primos; su único divisor es 1; no hay primo anterior y el siguiente es 2"
+    },
+    {
+     "entrada": {
+      "numero": 2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "es_primo": true,
+      "total_factores": 1,
+      "distintos": 1,
+      "suma_divisores": 3,
+      "primo_anterior": 0,
+      "primo_siguiente": 3
+     },
+     "origen": "Caso límite: 2 es el menor primo (divisores 1 y 2, suma 3); no hay primo anterior y el siguiente es 3"
+    },
+    {
+     "entrada": {
+      "numero": 1001
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "es_primo": false,
+      "total_factores": 3,
+      "distintos": 3,
+      "suma_divisores": 1344,
+      "primo_anterior": 997,
+      "primo_siguiente": 1009
+     },
+     "origen": "A mano: 1001 = 7 · 143 = 7 · 11 · 13; divisores = 2 · 2 · 2 = 8; suma = 8 · 12 · 14 = 1344; 997 y 1009 son primos (entre 997 y 1009 no hay más primos)"
+    },
+    {
+     "entrada": {
+      "numero": 549755813888
+     },
+     "esperado": 40,
+     "esperado_detalle": {
+      "es_primo": false,
+      "total_factores": 39,
+      "distintos": 1,
+      "suma_divisores": 1099511627775
+     },
+     "origen": "Caso límite, potencia de un primo: 549 755 813 888 = 2³⁹ (2¹⁰ = 1024, 2²⁰ = 1 048 576, 2³⁰ = 1 073 741 824, 2³⁹ = 2³⁰ · 512); divisores 2⁰…2³⁹ (40) y suma 2⁴⁰ − 1 = 1 099 511 627 775"
+    },
+    {
+     "entrada": {
+      "numero": 999999999989
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "es_primo": true,
+      "primo_anterior": 999999999961,
+      "primo_siguiente": 1000000000039
+     },
+     "origen": "Caso límite, mayor primo por debajo de 10¹² (10¹² − 11); comprobado con un método distinto de la división de prueba (test de Miller–Rabin determinista con las 12 primeras bases primas): 999 999 999 989, 999 999 999 961 y 1 000 000 000 039 son primos y ningún número entre ellos lo es"
+    },
+    {
+     "entrada": {
+      "numero": 1000000000000
+     },
+     "esperado": 169,
+     "esperado_detalle": {
+      "es_primo": false,
+      "total_factores": 24,
+      "distintos": 2,
+      "suma_divisores": 2499694822171
+     },
+     "origen": "Caso límite, máximo admitido: 10¹² = 2¹² · 5¹²; divisores = 13 · 13 = 169; suma = (2¹³ − 1)(5¹³ − 1)/4 = 8191 · 305 175 781 = 2 499 694 822 171"
+    }
+   ],
+   "calculadora": "factores_primos",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "factores_primos__fr",
+   "descripcion": "Décompose un nombre entier en facteurs premiers, indique s’il est premier et donne le nombre et la somme de ses diviseurs, la liste des diviseurs et les nombres premiers précédent et suivant.",
+   "fuente": "Ministère de l’Éducation nationale, « Programme de mathématiques pour le cycle 4 » (annexe 2), troisième, multiples et diviseurs : « Factoriser un nombre entier positif : 60 = 2² × 3 × 5 »",
+   "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministère de l’Éducation nationale, Programme de mathématiques pour le cycle 4, annexe 2 (PDF ouvert et lu le 21/12/2026), classe de troisième, « Multiples et diviseurs », automatismes : « Factoriser un nombre entier positif : 60 = 2² × 3 × 5 » ; classe de cinquième, « Opérations », prolongements possibles : « Notion de nombre premier et développements sur ce thème (existence d’un nombre infini de nombres premiers, crible d’Ératosthène, etc.) ». https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf. Le programme nomme la factorisation d’un entier en produit de facteurs premiers (par un exemple) et la notion de nombre premier ; la méthode (divisions successives par les nombres premiers jusqu’à la racine carrée) et les formules du nombre et de la somme des diviseurs relèvent de l’arithmétique élémentaire."
+   ],
+   "formula": "n = p1^e1 · p2^e2 · … · pk^ek (facteurs premiers) ; nombre de diviseurs = (e1+1)(e2+1)…(ek+1) ; somme des diviseurs = Π (1 + p + p² + … + p^e) ; n est premier si n ≥ 2 et si ses seuls diviseurs sont 1 et n",
+   "verificado_el": "2026-12-21",
+   "modulo": "factores_primos",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "numero": 360
+     },
+     "esperado": 24,
+     "esperado_detalle": {
+      "total_factores": 6,
+      "distintos": 3,
+      "suma_divisores": 1170,
+      "primo_anterior": 359,
+      "primo_siguiente": 367
+     },
+     "origen": "A mano: 360 = 8 · 45 = 2³ · 3² · 5; divisores = (3+1)(2+1)(1+1) = 24; suma = (1+2+4+8)(1+3+9)(1+5) = 15 · 13 · 6 = 1170; 359 y 367 son primos y entre ellos todos son compuestos (361 = 19², 363 = 3 · 11², 365 = 5 · 73, el resto son pares)"
+    },
+    {
+     "entrada": {
+      "numero": 24
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "total_factores": 4,
+      "distintos": 2,
+      "suma_divisores": 60,
+      "primo_anterior": 23,
+      "primo_siguiente": 29
+     },
+     "origen": "Ejemplo del currículo de California (CCSS, grado 5, 2.1): los factores primos de 24 son 2 × 2 × 2 × 3; divisores 1, 2, 3, 4, 6, 8, 12, 24 (8 en total, suma 60); 23 y 29 son primos y 24–28 no"
+    },
+    {
+     "entrada": {
+      "numero": 60
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "total_factores": 4,
+      "distintos": 3,
+      "suma_divisores": 168,
+      "primo_anterior": 59,
+      "primo_siguiente": 61
+     },
+     "origen": "Ejemplo del programa francés de 3.º (60 = 2² × 3 × 5): divisores = (2+1)(1+1)(1+1) = 12; suma = (1+2+4)(1+3)(1+5) = 7 · 4 · 6 = 168; 59 y 61 son primos"
+    },
+    {
+     "entrada": {
+      "numero": 97
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "es_primo": true,
+      "total_factores": 1,
+      "distintos": 1,
+      "suma_divisores": 98,
+      "primo_anterior": 89,
+      "primo_siguiente": 101
+     },
+     "origen": "A mano: 97 no es divisible entre 2, 3, 5 ni 7 (97 = 7 · 13 + 6) y 11² = 121 > 97, así que es primo; divisores 1 y 97 (suma 98); 89 y 101 son los primos vecinos"
+    },
+    {
+     "entrada": {
+      "numero": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "es_primo": false,
+      "total_factores": 0,
+      "distintos": 0,
+      "suma_divisores": 1,
+      "primo_anterior": 0,
+      "primo_siguiente": 2
+     },
+     "origen": "Caso límite: 1 no es primo (solo tiene un divisor) ni tiene factores primos; su único divisor es 1; no hay primo anterior y el siguiente es 2"
+    },
+    {
+     "entrada": {
+      "numero": 2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "es_primo": true,
+      "total_factores": 1,
+      "distintos": 1,
+      "suma_divisores": 3,
+      "primo_anterior": 0,
+      "primo_siguiente": 3
+     },
+     "origen": "Caso límite: 2 es el menor primo (divisores 1 y 2, suma 3); no hay primo anterior y el siguiente es 3"
+    },
+    {
+     "entrada": {
+      "numero": 1001
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "es_primo": false,
+      "total_factores": 3,
+      "distintos": 3,
+      "suma_divisores": 1344,
+      "primo_anterior": 997,
+      "primo_siguiente": 1009
+     },
+     "origen": "A mano: 1001 = 7 · 143 = 7 · 11 · 13; divisores = 2 · 2 · 2 = 8; suma = 8 · 12 · 14 = 1344; 997 y 1009 son primos (entre 997 y 1009 no hay más primos)"
+    },
+    {
+     "entrada": {
+      "numero": 549755813888
+     },
+     "esperado": 40,
+     "esperado_detalle": {
+      "es_primo": false,
+      "total_factores": 39,
+      "distintos": 1,
+      "suma_divisores": 1099511627775
+     },
+     "origen": "Caso límite, potencia de un primo: 549 755 813 888 = 2³⁹ (2¹⁰ = 1024, 2²⁰ = 1 048 576, 2³⁰ = 1 073 741 824, 2³⁹ = 2³⁰ · 512); divisores 2⁰…2³⁹ (40) y suma 2⁴⁰ − 1 = 1 099 511 627 775"
+    },
+    {
+     "entrada": {
+      "numero": 999999999989
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "es_primo": true,
+      "primo_anterior": 999999999961,
+      "primo_siguiente": 1000000000039
+     },
+     "origen": "Caso límite, mayor primo por debajo de 10¹² (10¹² − 11); comprobado con un método distinto de la división de prueba (test de Miller–Rabin determinista con las 12 primeras bases primas): 999 999 999 989, 999 999 999 961 y 1 000 000 000 039 son primos y ningún número entre ellos lo es"
+    },
+    {
+     "entrada": {
+      "numero": 1000000000000
+     },
+     "esperado": 169,
+     "esperado_detalle": {
+      "es_primo": false,
+      "total_factores": 24,
+      "distintos": 2,
+      "suma_divisores": 2499694822171
+     },
+     "origen": "Caso límite, máximo admitido: 10¹² = 2¹² · 5¹²; divisores = 13 · 13 = 169; suma = (2¹³ − 1)(5¹³ − 1)/4 = 8191 · 305 175 781 = 2 499 694 822 171"
+    }
+   ],
+   "calculadora": "factores_primos",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "factores_primos__it",
+   "descripcion": "Scompone un numero intero in fattori primi, dice se è primo e fornisce quanti sono i suoi divisori e la loro somma, l’elenco dei divisori e i numeri primi precedente e successivo.",
+   "fuente": "Ministero dell’istruzione, Indicazioni nazionali per il curricolo della scuola dell’infanzia e del primo ciclo d’istruzione (DM 254/2012), Matematica, Numeri: «In casi semplici scomporre numeri naturali in fattori primi e conoscere l’utilità di tale scomposizione per diversi fini»",
+   "url_fuente": "https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministero dell’istruzione, Indicazioni nazionali per il curricolo della scuola dell’infanzia e del primo ciclo d’istruzione (DM 254/2012, PDF aperto e letto il 21/12/2026), Matematica, obiettivi di apprendimento al termine della classe terza della scuola secondaria di primo grado, Numeri: «Individuare multipli e divisori di un numero naturale e multipli e divisori comuni a più numeri»; «In casi semplici scomporre numeri naturali in fattori primi e conoscere l’utilità di tale scomposizione per diversi fini». https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf. Le Indicazioni nominano la scomposizione in fattori primi; il metodo (divisioni successive per i numeri primi fino alla radice quadrata) e le formule del numero e della somma dei divisori sono aritmetica elementare."
+   ],
+   "formula": "n = p1^e1 · p2^e2 · … · pk^ek (fattori primi); numero dei divisori = (e1+1)(e2+1)…(ek+1); somma dei divisori = Π (1 + p + p² + … + p^e); n è primo se n ≥ 2 e i suoi unici divisori sono 1 e n",
+   "verificado_el": "2026-12-21",
+   "modulo": "factores_primos",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "numero": 360
+     },
+     "esperado": 24,
+     "esperado_detalle": {
+      "total_factores": 6,
+      "distintos": 3,
+      "suma_divisores": 1170,
+      "primo_anterior": 359,
+      "primo_siguiente": 367
+     },
+     "origen": "A mano: 360 = 8 · 45 = 2³ · 3² · 5; divisores = (3+1)(2+1)(1+1) = 24; suma = (1+2+4+8)(1+3+9)(1+5) = 15 · 13 · 6 = 1170; 359 y 367 son primos y entre ellos todos son compuestos (361 = 19², 363 = 3 · 11², 365 = 5 · 73, el resto son pares)"
+    },
+    {
+     "entrada": {
+      "numero": 24
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "total_factores": 4,
+      "distintos": 2,
+      "suma_divisores": 60,
+      "primo_anterior": 23,
+      "primo_siguiente": 29
+     },
+     "origen": "Ejemplo del currículo de California (CCSS, grado 5, 2.1): los factores primos de 24 son 2 × 2 × 2 × 3; divisores 1, 2, 3, 4, 6, 8, 12, 24 (8 en total, suma 60); 23 y 29 son primos y 24–28 no"
+    },
+    {
+     "entrada": {
+      "numero": 60
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "total_factores": 4,
+      "distintos": 3,
+      "suma_divisores": 168,
+      "primo_anterior": 59,
+      "primo_siguiente": 61
+     },
+     "origen": "Ejemplo del programa francés de 3.º (60 = 2² × 3 × 5): divisores = (2+1)(1+1)(1+1) = 12; suma = (1+2+4)(1+3)(1+5) = 7 · 4 · 6 = 168; 59 y 61 son primos"
+    },
+    {
+     "entrada": {
+      "numero": 97
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "es_primo": true,
+      "total_factores": 1,
+      "distintos": 1,
+      "suma_divisores": 98,
+      "primo_anterior": 89,
+      "primo_siguiente": 101
+     },
+     "origen": "A mano: 97 no es divisible entre 2, 3, 5 ni 7 (97 = 7 · 13 + 6) y 11² = 121 > 97, así que es primo; divisores 1 y 97 (suma 98); 89 y 101 son los primos vecinos"
+    },
+    {
+     "entrada": {
+      "numero": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "es_primo": false,
+      "total_factores": 0,
+      "distintos": 0,
+      "suma_divisores": 1,
+      "primo_anterior": 0,
+      "primo_siguiente": 2
+     },
+     "origen": "Caso límite: 1 no es primo (solo tiene un divisor) ni tiene factores primos; su único divisor es 1; no hay primo anterior y el siguiente es 2"
+    },
+    {
+     "entrada": {
+      "numero": 2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "es_primo": true,
+      "total_factores": 1,
+      "distintos": 1,
+      "suma_divisores": 3,
+      "primo_anterior": 0,
+      "primo_siguiente": 3
+     },
+     "origen": "Caso límite: 2 es el menor primo (divisores 1 y 2, suma 3); no hay primo anterior y el siguiente es 3"
+    },
+    {
+     "entrada": {
+      "numero": 1001
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "es_primo": false,
+      "total_factores": 3,
+      "distintos": 3,
+      "suma_divisores": 1344,
+      "primo_anterior": 997,
+      "primo_siguiente": 1009
+     },
+     "origen": "A mano: 1001 = 7 · 143 = 7 · 11 · 13; divisores = 2 · 2 · 2 = 8; suma = 8 · 12 · 14 = 1344; 997 y 1009 son primos (entre 997 y 1009 no hay más primos)"
+    },
+    {
+     "entrada": {
+      "numero": 549755813888
+     },
+     "esperado": 40,
+     "esperado_detalle": {
+      "es_primo": false,
+      "total_factores": 39,
+      "distintos": 1,
+      "suma_divisores": 1099511627775
+     },
+     "origen": "Caso límite, potencia de un primo: 549 755 813 888 = 2³⁹ (2¹⁰ = 1024, 2²⁰ = 1 048 576, 2³⁰ = 1 073 741 824, 2³⁹ = 2³⁰ · 512); divisores 2⁰…2³⁹ (40) y suma 2⁴⁰ − 1 = 1 099 511 627 775"
+    },
+    {
+     "entrada": {
+      "numero": 999999999989
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "es_primo": true,
+      "primo_anterior": 999999999961,
+      "primo_siguiente": 1000000000039
+     },
+     "origen": "Caso límite, mayor primo por debajo de 10¹² (10¹² − 11); comprobado con un método distinto de la división de prueba (test de Miller–Rabin determinista con las 12 primeras bases primas): 999 999 999 989, 999 999 999 961 y 1 000 000 000 039 son primos y ningún número entre ellos lo es"
+    },
+    {
+     "entrada": {
+      "numero": 1000000000000
+     },
+     "esperado": 169,
+     "esperado_detalle": {
+      "es_primo": false,
+      "total_factores": 24,
+      "distintos": 2,
+      "suma_divisores": 2499694822171
+     },
+     "origen": "Caso límite, máximo admitido: 10¹² = 2¹² · 5¹²; divisores = 13 · 13 = 169; suma = (2¹³ − 1)(5¹³ − 1)/4 = 8191 · 305 175 781 = 2 499 694 822 171"
+    }
+   ],
+   "calculadora": "factores_primos",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "notacion_cientifica",
+   "descripcion": "Pasa un número decimal a notación científica (mantisa × 10 elevado a un exponente entero) y, al revés, convierte una mantisa por una potencia de 10 en el número decimal; indica las cifras significativas.",
+   "fuente": "Real Decreto 217/2022 (ESO, BOE-A-2022-4975), Matemáticas, sentido numérico, cantidad: «Números grandes y pequeños: notación exponencial y científica y uso de la calculadora»",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 217/2022, de 29 de marzo (BOE-A-2022-4975), anexo II, Matemáticas, saber «Sentido numérico», bloque Cantidad: «Números grandes y pequeños: notación exponencial y científica y uso de la calculadora». https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975 (página abierta y leída el 21/12/2026). El BOE nombra la notación científica; la definición (m × 10ᵏ con 1 ≤ |m| < 10 y k entero) es la habitual en matemáticas."
+   ],
+   "formula": "x = m × 10ᵏ con 1 ≤ |m| < 10 y k entero; k = ⌊log₁₀|x|⌋ y m = x / 10ᵏ; las cifras de m son las cifras significativas",
+   "verificado_el": "2026-12-21",
+   "modulo": "notacion_cientifica",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 45000
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "mantisa": 4.5,
+      "cifras": 2,
+      "valor": 45000,
+      "digitos": "45"
+     },
+     "origen": "A mano: 45 000 = 4,5 × 10 000 = 4,5 × 10⁴ (la coma se corre 4 lugares a la izquierda)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 0.00045
+     },
+     "esperado": -4,
+     "esperado_detalle": {
+      "mantisa": 4.5,
+      "cifras": 2,
+      "digitos": "45"
+     },
+     "origen": "A mano: 0,00045 = 4,5 / 10 000 = 4,5 × 10⁻⁴ (la coma se corre 4 lugares a la derecha)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 300000000
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "mantisa": 3,
+      "cifras": 1,
+      "digitos": "3"
+     },
+     "origen": "Ejemplo del currículo de California (8.EE.A.3): la población de EE. UU. como 3 × 10⁸; 3 seguido de 8 ceros es 300 000 000"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 7000000000
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "mantisa": 7,
+      "cifras": 1
+     },
+     "origen": "Ejemplo del currículo de California (8.EE.A.3): la población mundial como 7 × 10⁹; 7 seguido de 9 ceros es 7 000 000 000"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": -602200000000000000000000
+     },
+     "esperado": 23,
+     "esperado_detalle": {
+      "mantisa": -6.022,
+      "cifras": 4,
+      "digitos": "6022"
+     },
+     "origen": "A mano: 602 200 000 000 000 000 000 000 tiene 24 cifras (6022 seguido de 20 ceros), así que 6,022 × 10²³; el signo negativo pasa a la mantisa"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 1
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "mantisa": 1,
+      "cifras": 1
+     },
+     "origen": "Caso límite: 1 = 1 × 10⁰ (10⁰ = 1)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 10
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "mantisa": 1,
+      "cifras": 1
+     },
+     "origen": "Caso límite entre dos órdenes de magnitud: 10 = 1 × 10¹ y no 10 × 10⁰ (la mantisa debe ser menor que 10)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 9.99
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "mantisa": 9.99,
+      "cifras": 3,
+      "digitos": "999"
+     },
+     "origen": "Caso límite justo por debajo de 10: 9,99 = 9,99 × 10⁰ (1 ≤ 9,99 < 10)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 1e-06
+     },
+     "esperado": -6,
+     "esperado_detalle": {
+      "mantisa": 1,
+      "cifras": 1
+     },
+     "origen": "A mano: una millonésima = 1/1 000 000 = 1 × 10⁻⁶"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": 4.5,
+      "exponente": -4
+     },
+     "esperado": -4,
+     "esperado_detalle": {
+      "valor": 0.00045,
+      "mantisa": 4.5,
+      "cifras": 2
+     },
+     "origen": "A mano: 4,5 × 10⁻⁴ = 4,5 / 10 000 = 0,00045"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": 45,
+      "exponente": 3
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "valor": 45000,
+      "mantisa": 4.5,
+      "digitos": "45"
+     },
+     "origen": "A mano: 45 × 10³ = 45 000 = 4,5 × 10⁴ (se normaliza para que la mantisa esté entre 1 y 10)"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": 0.5,
+      "exponente": 2
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "valor": 50,
+      "mantisa": 5,
+      "cifras": 1
+     },
+     "origen": "A mano: 0,5 × 10² = 50 = 5 × 10¹ (normalizado)"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": 2.5,
+      "exponente": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "valor": 2.5,
+      "mantisa": 2.5,
+      "cifras": 2
+     },
+     "origen": "Caso límite, exponente 0: 2,5 × 10⁰ = 2,5"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": -3.2,
+      "exponente": 5
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "valor": -320000,
+      "mantisa": -3.2,
+      "cifras": 2
+     },
+     "origen": "A mano: −3,2 × 10⁵ = −3,2 × 100 000 = −320 000"
+    }
+   ]
+  },
+  {
+   "id": "notacion_cientifica__de",
+   "descripcion": "Wandelt eine Dezimalzahl in Zehnerpotenzschreibweise um (Mantisse mal 10 hoch einer ganzen Zahl) und zurück und gibt die Anzahl der gültigen Ziffern an.",
+   "fuente": "Kultusministerkonferenz (KMK), «Bildungsstandards für das Fach Mathematik: Erster Schulabschluss (ESA) und Mittlerer Schulabschluss (MSA)» (i.d.F. vom 23.06.2022), Leitidee Zahl: «stellen Zahlen der Situation angemessen dar, z. B. unter anderem in Zehnerpotenzschreibweise»",
+   "url_fuente": "https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bista-ESA-MSA-Mathe.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Kultusministerkonferenz, Bildungsstandards für das Fach Mathematik, Erster Schulabschluss (ESA) und Mittlerer Schulabschluss (MSA), i.d.F. vom 23.06.2022 (PDF geöffnet und gelesen am 21.12.2026), Leitidee «Zahl», Kompetenz Rechnen: «stellen Zahlen der Situation angemessen dar, z.B. unter anderem in Zehnerpotenzschreibweise». https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bista-ESA-MSA-Mathe.pdf. Die Standards nennen die Zehnerpotenzschreibweise; die Definition (m · 10ᵏ mit 1 ≤ |m| < 10 und k ganzzahlig, auch wissenschaftliche Schreibweise genannt) ist die übliche."
+   ],
+   "formula": "x = m · 10ᵏ mit 1 ≤ |m| < 10 und k ganzzahlig; k = ⌊log₁₀|x|⌋ und m = x / 10ᵏ; die Ziffern von m sind die gültigen Ziffern",
+   "verificado_el": "2026-12-21",
+   "modulo": "notacion_cientifica",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 45000
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "mantisa": 4.5,
+      "cifras": 2,
+      "valor": 45000,
+      "digitos": "45"
+     },
+     "origen": "A mano: 45 000 = 4,5 × 10 000 = 4,5 × 10⁴ (la coma se corre 4 lugares a la izquierda)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 0.00045
+     },
+     "esperado": -4,
+     "esperado_detalle": {
+      "mantisa": 4.5,
+      "cifras": 2,
+      "digitos": "45"
+     },
+     "origen": "A mano: 0,00045 = 4,5 / 10 000 = 4,5 × 10⁻⁴ (la coma se corre 4 lugares a la derecha)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 300000000
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "mantisa": 3,
+      "cifras": 1,
+      "digitos": "3"
+     },
+     "origen": "Ejemplo del currículo de California (8.EE.A.3): la población de EE. UU. como 3 × 10⁸; 3 seguido de 8 ceros es 300 000 000"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 7000000000
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "mantisa": 7,
+      "cifras": 1
+     },
+     "origen": "Ejemplo del currículo de California (8.EE.A.3): la población mundial como 7 × 10⁹; 7 seguido de 9 ceros es 7 000 000 000"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": -602200000000000000000000
+     },
+     "esperado": 23,
+     "esperado_detalle": {
+      "mantisa": -6.022,
+      "cifras": 4,
+      "digitos": "6022"
+     },
+     "origen": "A mano: 602 200 000 000 000 000 000 000 tiene 24 cifras (6022 seguido de 20 ceros), así que 6,022 × 10²³; el signo negativo pasa a la mantisa"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 1
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "mantisa": 1,
+      "cifras": 1
+     },
+     "origen": "Caso límite: 1 = 1 × 10⁰ (10⁰ = 1)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 10
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "mantisa": 1,
+      "cifras": 1
+     },
+     "origen": "Caso límite entre dos órdenes de magnitud: 10 = 1 × 10¹ y no 10 × 10⁰ (la mantisa debe ser menor que 10)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 9.99
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "mantisa": 9.99,
+      "cifras": 3,
+      "digitos": "999"
+     },
+     "origen": "Caso límite justo por debajo de 10: 9,99 = 9,99 × 10⁰ (1 ≤ 9,99 < 10)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 1e-06
+     },
+     "esperado": -6,
+     "esperado_detalle": {
+      "mantisa": 1,
+      "cifras": 1
+     },
+     "origen": "A mano: una millonésima = 1/1 000 000 = 1 × 10⁻⁶"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": 4.5,
+      "exponente": -4
+     },
+     "esperado": -4,
+     "esperado_detalle": {
+      "valor": 0.00045,
+      "mantisa": 4.5,
+      "cifras": 2
+     },
+     "origen": "A mano: 4,5 × 10⁻⁴ = 4,5 / 10 000 = 0,00045"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": 45,
+      "exponente": 3
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "valor": 45000,
+      "mantisa": 4.5,
+      "digitos": "45"
+     },
+     "origen": "A mano: 45 × 10³ = 45 000 = 4,5 × 10⁴ (se normaliza para que la mantisa esté entre 1 y 10)"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": 0.5,
+      "exponente": 2
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "valor": 50,
+      "mantisa": 5,
+      "cifras": 1
+     },
+     "origen": "A mano: 0,5 × 10² = 50 = 5 × 10¹ (normalizado)"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": 2.5,
+      "exponente": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "valor": 2.5,
+      "mantisa": 2.5,
+      "cifras": 2
+     },
+     "origen": "Caso límite, exponente 0: 2,5 × 10⁰ = 2,5"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": -3.2,
+      "exponente": 5
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "valor": -320000,
+      "mantisa": -3.2,
+      "cifras": 2
+     },
+     "origen": "A mano: −3,2 × 10⁵ = −3,2 × 100 000 = −320 000"
+    }
+   ],
+   "calculadora": "notacion_cientifica",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "notacion_cientifica__en-gb",
+   "descripcion": "Converts a number to standard form (A × 10 to a whole-number power, with 1 ≤ A < 10) and back to an ordinary number, and tells you how many significant figures it has.",
+   "fuente": "Department for Education (UK Government), «National curriculum in England: mathematics programmes of study», key stage 3, number: «interpret and compare numbers in standard form A × 10ⁿ, 1 ≤ A < 10, where n is a positive or negative integer or 0»; key stage 4: «calculate with numbers in standard form A × 10ⁿ, where 1 ≤ A < 10 and n is an integer»",
+   "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, National curriculum in England: mathematics programmes of study (page opened and read on 21/12/2026): key stage 3, Number: «interpret and compare numbers in standard form A x 10ⁿ 1≤A<10, where n is a positive or negative integer or 0»; key stage 4, Number: «calculate with numbers in standard form A × 10ⁿ, where 1 ≤ A < 10 and n is an integer». https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study. The curriculum names standard form with exactly the definition used here."
+   ],
+   "formula": "x = A × 10ⁿ with 1 ≤ |A| < 10 and n an integer; n = ⌊log₁₀|x|⌋ and A = x / 10ⁿ; the digits of A are the significant figures",
+   "verificado_el": "2026-12-21",
+   "modulo": "notacion_cientifica",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 45000
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "mantisa": 4.5,
+      "cifras": 2,
+      "valor": 45000,
+      "digitos": "45"
+     },
+     "origen": "A mano: 45 000 = 4,5 × 10 000 = 4,5 × 10⁴ (la coma se corre 4 lugares a la izquierda)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 0.00045
+     },
+     "esperado": -4,
+     "esperado_detalle": {
+      "mantisa": 4.5,
+      "cifras": 2,
+      "digitos": "45"
+     },
+     "origen": "A mano: 0,00045 = 4,5 / 10 000 = 4,5 × 10⁻⁴ (la coma se corre 4 lugares a la derecha)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 300000000
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "mantisa": 3,
+      "cifras": 1,
+      "digitos": "3"
+     },
+     "origen": "Ejemplo del currículo de California (8.EE.A.3): la población de EE. UU. como 3 × 10⁸; 3 seguido de 8 ceros es 300 000 000"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 7000000000
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "mantisa": 7,
+      "cifras": 1
+     },
+     "origen": "Ejemplo del currículo de California (8.EE.A.3): la población mundial como 7 × 10⁹; 7 seguido de 9 ceros es 7 000 000 000"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": -602200000000000000000000
+     },
+     "esperado": 23,
+     "esperado_detalle": {
+      "mantisa": -6.022,
+      "cifras": 4,
+      "digitos": "6022"
+     },
+     "origen": "A mano: 602 200 000 000 000 000 000 000 tiene 24 cifras (6022 seguido de 20 ceros), así que 6,022 × 10²³; el signo negativo pasa a la mantisa"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 1
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "mantisa": 1,
+      "cifras": 1
+     },
+     "origen": "Caso límite: 1 = 1 × 10⁰ (10⁰ = 1)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 10
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "mantisa": 1,
+      "cifras": 1
+     },
+     "origen": "Caso límite entre dos órdenes de magnitud: 10 = 1 × 10¹ y no 10 × 10⁰ (la mantisa debe ser menor que 10)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 9.99
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "mantisa": 9.99,
+      "cifras": 3,
+      "digitos": "999"
+     },
+     "origen": "Caso límite justo por debajo de 10: 9,99 = 9,99 × 10⁰ (1 ≤ 9,99 < 10)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 1e-06
+     },
+     "esperado": -6,
+     "esperado_detalle": {
+      "mantisa": 1,
+      "cifras": 1
+     },
+     "origen": "A mano: una millonésima = 1/1 000 000 = 1 × 10⁻⁶"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": 4.5,
+      "exponente": -4
+     },
+     "esperado": -4,
+     "esperado_detalle": {
+      "valor": 0.00045,
+      "mantisa": 4.5,
+      "cifras": 2
+     },
+     "origen": "A mano: 4,5 × 10⁻⁴ = 4,5 / 10 000 = 0,00045"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": 45,
+      "exponente": 3
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "valor": 45000,
+      "mantisa": 4.5,
+      "digitos": "45"
+     },
+     "origen": "A mano: 45 × 10³ = 45 000 = 4,5 × 10⁴ (se normaliza para que la mantisa esté entre 1 y 10)"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": 0.5,
+      "exponente": 2
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "valor": 50,
+      "mantisa": 5,
+      "cifras": 1
+     },
+     "origen": "A mano: 0,5 × 10² = 50 = 5 × 10¹ (normalizado)"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": 2.5,
+      "exponente": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "valor": 2.5,
+      "mantisa": 2.5,
+      "cifras": 2
+     },
+     "origen": "Caso límite, exponente 0: 2,5 × 10⁰ = 2,5"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": -3.2,
+      "exponente": 5
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "valor": -320000,
+      "mantisa": -3.2,
+      "cifras": 2
+     },
+     "origen": "A mano: −3,2 × 10⁵ = −3,2 × 100 000 = −320 000"
+    }
+   ],
+   "calculadora": "notacion_cientifica",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "notacion_cientifica__en-us",
+   "descripcion": "Converts a decimal number to scientific notation (a coefficient times 10 to a whole-number power) and back, and tells you how many significant digits it has.",
+   "fuente": "California Department of Education, «California Common Core State Standards: Mathematics», 8.EE.A.3 («Use numbers expressed in the form of a single digit times an integer power of 10 to estimate very large or very small quantities») and 8.EE.A.4 («Perform operations with numbers expressed in scientific notation… Use scientific notation and choose units of appropriate size for measurements of very large or very small quantities»)",
+   "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "California Department of Education, California Common Core State Standards: Mathematics (August 2013, PDF opened and read on 12/21/2026), grade 8, Expressions and Equations: 8.EE.A.3: «Use numbers expressed in the form of a single digit times an integer power of 10 to estimate very large or very small quantities, and to express how many times as much one is than the other. For example, estimate the population of the United States as 3 × 10⁸ and the population of the world as 7 × 10⁹…»; 8.EE.A.4: «Perform operations with numbers expressed in scientific notation, including problems where both decimal and scientific notation are used. Use scientific notation and choose units of appropriate size for measurements of very large or very small quantities…». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf. The standards name scientific notation as a single digit times an integer power of 10, which is the definition used here (1 ≤ |m| < 10)."
+   ],
+   "formula": "x = m × 10ᵏ with 1 ≤ |m| < 10 and k a whole number; k = ⌊log₁₀|x|⌋ and m = x / 10ᵏ; the digits of m are the significant digits",
+   "verificado_el": "2026-12-21",
+   "modulo": "notacion_cientifica",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 45000
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "mantisa": 4.5,
+      "cifras": 2,
+      "valor": 45000,
+      "digitos": "45"
+     },
+     "origen": "A mano: 45 000 = 4,5 × 10 000 = 4,5 × 10⁴ (la coma se corre 4 lugares a la izquierda)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 0.00045
+     },
+     "esperado": -4,
+     "esperado_detalle": {
+      "mantisa": 4.5,
+      "cifras": 2,
+      "digitos": "45"
+     },
+     "origen": "A mano: 0,00045 = 4,5 / 10 000 = 4,5 × 10⁻⁴ (la coma se corre 4 lugares a la derecha)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 300000000
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "mantisa": 3,
+      "cifras": 1,
+      "digitos": "3"
+     },
+     "origen": "Ejemplo del currículo de California (8.EE.A.3): la población de EE. UU. como 3 × 10⁸; 3 seguido de 8 ceros es 300 000 000"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 7000000000
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "mantisa": 7,
+      "cifras": 1
+     },
+     "origen": "Ejemplo del currículo de California (8.EE.A.3): la población mundial como 7 × 10⁹; 7 seguido de 9 ceros es 7 000 000 000"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": -602200000000000000000000
+     },
+     "esperado": 23,
+     "esperado_detalle": {
+      "mantisa": -6.022,
+      "cifras": 4,
+      "digitos": "6022"
+     },
+     "origen": "A mano: 602 200 000 000 000 000 000 000 tiene 24 cifras (6022 seguido de 20 ceros), así que 6,022 × 10²³; el signo negativo pasa a la mantisa"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 1
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "mantisa": 1,
+      "cifras": 1
+     },
+     "origen": "Caso límite: 1 = 1 × 10⁰ (10⁰ = 1)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 10
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "mantisa": 1,
+      "cifras": 1
+     },
+     "origen": "Caso límite entre dos órdenes de magnitud: 10 = 1 × 10¹ y no 10 × 10⁰ (la mantisa debe ser menor que 10)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 9.99
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "mantisa": 9.99,
+      "cifras": 3,
+      "digitos": "999"
+     },
+     "origen": "Caso límite justo por debajo de 10: 9,99 = 9,99 × 10⁰ (1 ≤ 9,99 < 10)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 1e-06
+     },
+     "esperado": -6,
+     "esperado_detalle": {
+      "mantisa": 1,
+      "cifras": 1
+     },
+     "origen": "A mano: una millonésima = 1/1 000 000 = 1 × 10⁻⁶"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": 4.5,
+      "exponente": -4
+     },
+     "esperado": -4,
+     "esperado_detalle": {
+      "valor": 0.00045,
+      "mantisa": 4.5,
+      "cifras": 2
+     },
+     "origen": "A mano: 4,5 × 10⁻⁴ = 4,5 / 10 000 = 0,00045"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": 45,
+      "exponente": 3
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "valor": 45000,
+      "mantisa": 4.5,
+      "digitos": "45"
+     },
+     "origen": "A mano: 45 × 10³ = 45 000 = 4,5 × 10⁴ (se normaliza para que la mantisa esté entre 1 y 10)"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": 0.5,
+      "exponente": 2
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "valor": 50,
+      "mantisa": 5,
+      "cifras": 1
+     },
+     "origen": "A mano: 0,5 × 10² = 50 = 5 × 10¹ (normalizado)"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": 2.5,
+      "exponente": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "valor": 2.5,
+      "mantisa": 2.5,
+      "cifras": 2
+     },
+     "origen": "Caso límite, exponente 0: 2,5 × 10⁰ = 2,5"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": -3.2,
+      "exponente": 5
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "valor": -320000,
+      "mantisa": -3.2,
+      "cifras": 2
+     },
+     "origen": "A mano: −3,2 × 10⁵ = −3,2 × 100 000 = −320 000"
+    }
+   ],
+   "calculadora": "notacion_cientifica",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "notacion_cientifica__fr",
+   "descripcion": "Écrit un nombre décimal en notation scientifique (mantisse × 10 puissance un entier) et fait l’opération inverse, et indique le nombre de chiffres significatifs.",
+   "fuente": "Ministère de l’Éducation nationale, « Programme de mathématiques pour le cycle 4 » (annexe 2), troisième, puissances : « Déterminer la notation scientifique d’un nombre » et « Résoudre des problèmes notamment en utilisant la notation scientifique »",
+   "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministère de l’Éducation nationale, Programme de mathématiques pour le cycle 4, annexe 2 (PDF ouvert et lu le 21/12/2026), classe de troisième, « Puissances », objectifs d’apprentissage : « Déterminer la notation scientifique d’un nombre » ; « Résoudre des problèmes notamment en utilisant la notation scientifique ». https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf. Le programme nomme la notation scientifique ; la définition (m × 10ᵏ avec 1 ≤ |m| < 10 et k entier relatif) est la définition usuelle."
+   ],
+   "formula": "x = m × 10ᵏ avec 1 ≤ |m| < 10 et k entier relatif ; k = ⌊log₁₀|x|⌋ et m = x / 10ᵏ ; les chiffres de m sont les chiffres significatifs",
+   "verificado_el": "2026-12-21",
+   "modulo": "notacion_cientifica",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 45000
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "mantisa": 4.5,
+      "cifras": 2,
+      "valor": 45000,
+      "digitos": "45"
+     },
+     "origen": "A mano: 45 000 = 4,5 × 10 000 = 4,5 × 10⁴ (la coma se corre 4 lugares a la izquierda)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 0.00045
+     },
+     "esperado": -4,
+     "esperado_detalle": {
+      "mantisa": 4.5,
+      "cifras": 2,
+      "digitos": "45"
+     },
+     "origen": "A mano: 0,00045 = 4,5 / 10 000 = 4,5 × 10⁻⁴ (la coma se corre 4 lugares a la derecha)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 300000000
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "mantisa": 3,
+      "cifras": 1,
+      "digitos": "3"
+     },
+     "origen": "Ejemplo del currículo de California (8.EE.A.3): la población de EE. UU. como 3 × 10⁸; 3 seguido de 8 ceros es 300 000 000"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 7000000000
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "mantisa": 7,
+      "cifras": 1
+     },
+     "origen": "Ejemplo del currículo de California (8.EE.A.3): la población mundial como 7 × 10⁹; 7 seguido de 9 ceros es 7 000 000 000"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": -602200000000000000000000
+     },
+     "esperado": 23,
+     "esperado_detalle": {
+      "mantisa": -6.022,
+      "cifras": 4,
+      "digitos": "6022"
+     },
+     "origen": "A mano: 602 200 000 000 000 000 000 000 tiene 24 cifras (6022 seguido de 20 ceros), así que 6,022 × 10²³; el signo negativo pasa a la mantisa"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 1
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "mantisa": 1,
+      "cifras": 1
+     },
+     "origen": "Caso límite: 1 = 1 × 10⁰ (10⁰ = 1)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 10
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "mantisa": 1,
+      "cifras": 1
+     },
+     "origen": "Caso límite entre dos órdenes de magnitud: 10 = 1 × 10¹ y no 10 × 10⁰ (la mantisa debe ser menor que 10)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 9.99
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "mantisa": 9.99,
+      "cifras": 3,
+      "digitos": "999"
+     },
+     "origen": "Caso límite justo por debajo de 10: 9,99 = 9,99 × 10⁰ (1 ≤ 9,99 < 10)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 1e-06
+     },
+     "esperado": -6,
+     "esperado_detalle": {
+      "mantisa": 1,
+      "cifras": 1
+     },
+     "origen": "A mano: una millonésima = 1/1 000 000 = 1 × 10⁻⁶"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": 4.5,
+      "exponente": -4
+     },
+     "esperado": -4,
+     "esperado_detalle": {
+      "valor": 0.00045,
+      "mantisa": 4.5,
+      "cifras": 2
+     },
+     "origen": "A mano: 4,5 × 10⁻⁴ = 4,5 / 10 000 = 0,00045"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": 45,
+      "exponente": 3
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "valor": 45000,
+      "mantisa": 4.5,
+      "digitos": "45"
+     },
+     "origen": "A mano: 45 × 10³ = 45 000 = 4,5 × 10⁴ (se normaliza para que la mantisa esté entre 1 y 10)"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": 0.5,
+      "exponente": 2
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "valor": 50,
+      "mantisa": 5,
+      "cifras": 1
+     },
+     "origen": "A mano: 0,5 × 10² = 50 = 5 × 10¹ (normalizado)"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": 2.5,
+      "exponente": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "valor": 2.5,
+      "mantisa": 2.5,
+      "cifras": 2
+     },
+     "origen": "Caso límite, exponente 0: 2,5 × 10⁰ = 2,5"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": -3.2,
+      "exponente": 5
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "valor": -320000,
+      "mantisa": -3.2,
+      "cifras": 2
+     },
+     "origen": "A mano: −3,2 × 10⁵ = −3,2 × 100 000 = −320 000"
+    }
+   ],
+   "calculadora": "notacion_cientifica",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "notacion_cientifica__it",
+   "descripcion": "Scrive un numero decimale in notazione scientifica (mantissa per 10 elevato a un intero) e fa il percorso inverso, e indica quante cifre significative ha.",
+   "fuente": "Ministero dell’istruzione, Indicazioni nazionali per il curricolo della scuola dell’infanzia e del primo ciclo d’istruzione (DM 254/2012), Matematica, Numeri: «Esprimere misure utilizzando anche le potenze del 10 e le cifre significative»",
+   "url_fuente": "https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministero dell’istruzione, Indicazioni nazionali per il curricolo della scuola dell’infanzia e del primo ciclo d’istruzione (DM 254/2012, PDF aperto e letto il 21/12/2026), Matematica, obiettivi di apprendimento al termine della classe terza della scuola secondaria di primo grado, Numeri: «Esprimere misure utilizzando anche le potenze del 10 e le cifre significative». https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf. Il testo non usa l’espressione «notazione scientifica», ma nomina il suo contenuto: esprimere misure con le potenze del 10 e le cifre significative; la definizione (m · 10ᵏ con 1 ≤ |m| < 10 e k intero) è quella usuale."
+   ],
+   "formula": "x = m · 10ᵏ con 1 ≤ |m| < 10 e k intero; k = ⌊log₁₀|x|⌋ e m = x / 10ᵏ; le cifre di m sono le cifre significative",
+   "verificado_el": "2026-12-21",
+   "modulo": "notacion_cientifica",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 45000
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "mantisa": 4.5,
+      "cifras": 2,
+      "valor": 45000,
+      "digitos": "45"
+     },
+     "origen": "A mano: 45 000 = 4,5 × 10 000 = 4,5 × 10⁴ (la coma se corre 4 lugares a la izquierda)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 0.00045
+     },
+     "esperado": -4,
+     "esperado_detalle": {
+      "mantisa": 4.5,
+      "cifras": 2,
+      "digitos": "45"
+     },
+     "origen": "A mano: 0,00045 = 4,5 / 10 000 = 4,5 × 10⁻⁴ (la coma se corre 4 lugares a la derecha)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 300000000
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "mantisa": 3,
+      "cifras": 1,
+      "digitos": "3"
+     },
+     "origen": "Ejemplo del currículo de California (8.EE.A.3): la población de EE. UU. como 3 × 10⁸; 3 seguido de 8 ceros es 300 000 000"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 7000000000
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "mantisa": 7,
+      "cifras": 1
+     },
+     "origen": "Ejemplo del currículo de California (8.EE.A.3): la población mundial como 7 × 10⁹; 7 seguido de 9 ceros es 7 000 000 000"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": -602200000000000000000000
+     },
+     "esperado": 23,
+     "esperado_detalle": {
+      "mantisa": -6.022,
+      "cifras": 4,
+      "digitos": "6022"
+     },
+     "origen": "A mano: 602 200 000 000 000 000 000 000 tiene 24 cifras (6022 seguido de 20 ceros), así que 6,022 × 10²³; el signo negativo pasa a la mantisa"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 1
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "mantisa": 1,
+      "cifras": 1
+     },
+     "origen": "Caso límite: 1 = 1 × 10⁰ (10⁰ = 1)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 10
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "mantisa": 1,
+      "cifras": 1
+     },
+     "origen": "Caso límite entre dos órdenes de magnitud: 10 = 1 × 10¹ y no 10 × 10⁰ (la mantisa debe ser menor que 10)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 9.99
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "mantisa": 9.99,
+      "cifras": 3,
+      "digitos": "999"
+     },
+     "origen": "Caso límite justo por debajo de 10: 9,99 = 9,99 × 10⁰ (1 ≤ 9,99 < 10)"
+    },
+    {
+     "entrada": {
+      "modo": "a_cientifica",
+      "valor": 1e-06
+     },
+     "esperado": -6,
+     "esperado_detalle": {
+      "mantisa": 1,
+      "cifras": 1
+     },
+     "origen": "A mano: una millonésima = 1/1 000 000 = 1 × 10⁻⁶"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": 4.5,
+      "exponente": -4
+     },
+     "esperado": -4,
+     "esperado_detalle": {
+      "valor": 0.00045,
+      "mantisa": 4.5,
+      "cifras": 2
+     },
+     "origen": "A mano: 4,5 × 10⁻⁴ = 4,5 / 10 000 = 0,00045"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": 45,
+      "exponente": 3
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "valor": 45000,
+      "mantisa": 4.5,
+      "digitos": "45"
+     },
+     "origen": "A mano: 45 × 10³ = 45 000 = 4,5 × 10⁴ (se normaliza para que la mantisa esté entre 1 y 10)"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": 0.5,
+      "exponente": 2
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "valor": 50,
+      "mantisa": 5,
+      "cifras": 1
+     },
+     "origen": "A mano: 0,5 × 10² = 50 = 5 × 10¹ (normalizado)"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": 2.5,
+      "exponente": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "valor": 2.5,
+      "mantisa": 2.5,
+      "cifras": 2
+     },
+     "origen": "Caso límite, exponente 0: 2,5 × 10⁰ = 2,5"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "mantisa": -3.2,
+      "exponente": 5
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "valor": -320000,
+      "mantisa": -3.2,
+      "cifras": 2
+     },
+     "origen": "A mano: −3,2 × 10⁵ = −3,2 × 100 000 = −320 000"
+    }
+   ],
+   "calculadora": "notacion_cientifica",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "potencias_raices",
+   "descripcion": "Calcula una potencia con exponente entero (positivo, cero o negativo) o una raíz de cualquier índice (cuadrada, cúbica, n-ésima), indica si la raíz es exacta y entre qué enteros está.",
+   "fuente": "Real Decreto 217/2022 (ESO, BOE-A-2022-4975), Matemáticas, sentido numérico: «Relaciones inversas entre las operaciones (…; elevar al cuadrado y extraer la raíz cuadrada)» y «Propiedades de las operaciones (suma, resta, multiplicación, división y potenciación)»",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 217/2022, de 29 de marzo (BOE-A-2022-4975), anexo II, Matemáticas, saber «Sentido numérico», bloque Sentido de las operaciones: «Relaciones inversas entre las operaciones (adición y sustracción; multiplicación y división; elevar al cuadrado y extraer la raíz cuadrada): comprensión y utilización en la simplificación y resolución de problemas» y «Propiedades de las operaciones (suma, resta, multiplicación, división y potenciación): cálculos de manera eficiente con números naturales, enteros, fraccionarios y decimales»; bloque Cantidad: «Números enteros, fraccionarios, decimales y raíces en la expresión de cantidades en contextos de la vida cotidiana». https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975 (página abierta y leída el 21/12/2026). El BOE nombra la potenciación y la raíz cuadrada; la raíz cúbica y la de índice n son la misma definición con otro índice (la raíz n-ésima de x es el número y tal que yⁿ = x) y el exponente negativo se define como a⁻ⁿ = 1/aⁿ."
+   ],
+   "formula": "aⁿ = a · a · … · a (n factores) para n > 0; a⁰ = 1 (a ≠ 0); a⁻ⁿ = 1/aⁿ (a ≠ 0); la raíz de índice n de x es y si yⁿ = x (n ≥ 2; si n es par, x ≥ 0)",
+   "verificado_el": "2026-12-21",
+   "modulo": "potencias_raices",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 2,
+      "n": 10
+     },
+     "esperado": 1024,
+     "origen": "A mano: 2⁵ = 32 y 32 · 32 = 1024, luego 2¹⁰ = 1024"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 3,
+      "n": -3
+     },
+     "esperado": 0.037037,
+     "esperado_detalle": {
+      "exponente_negativo": true
+     },
+     "origen": "Ejemplo del currículo de California (8.EE.A.1): 3² × 3⁻⁵ = 3⁻³ = 1/3³ = 1/27; 1 ÷ 27 = 0,037037 (27 · 0,037037 = 0,999999)"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": -2,
+      "n": 3
+     },
+     "esperado": -8,
+     "esperado_detalle": {
+      "exponente_negativo": false
+     },
+     "origen": "A mano: (−2) · (−2) = 4 y 4 · (−2) = −8 (base negativa, exponente impar: resultado negativo)"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 10,
+      "n": -3
+     },
+     "esperado": 0.001,
+     "origen": "A mano: 10⁻³ = 1/10³ = 1/1000 = 0,001"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 7,
+      "n": 0
+     },
+     "esperado": 1,
+     "origen": "Caso límite, exponente 0: 7⁰ = 1 (7³ ÷ 7³ = 343 ÷ 343 = 1)"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 0,
+      "n": 5
+     },
+     "esperado": 0,
+     "origen": "Caso límite, base 0: 0 · 0 · 0 · 0 · 0 = 0"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 1.5,
+      "n": 2
+     },
+     "esperado": 2.25,
+     "origen": "A mano: 1,5 · 1,5 = 15 · 15 / 100 = 225 / 100 = 2,25"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 12,
+      "n": 2
+     },
+     "esperado": 144,
+     "origen": "Automatismo del programa francés (carrés des entiers de 0 à 12): 12 × 12 = 144"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 144,
+      "n": 2
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": 12,
+      "superior": 12,
+      "comprobacion": 144
+     },
+     "origen": "A mano: 12 · 12 = 144, luego la raíz cuadrada de 144 es 12 (cuadrado perfecto)"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 27,
+      "n": 3
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": 3,
+      "superior": 3,
+      "comprobacion": 27
+     },
+     "origen": "Ejemplo del currículo de California (8.EE.A.2, cubos perfectos pequeños): 3 · 3 · 3 = 27, luego la raíz cúbica de 27 es 3"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": -8,
+      "n": 3
+     },
+     "esperado": -2,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": -2,
+      "superior": -2
+     },
+     "origen": "A mano: (−2) · (−2) · (−2) = −8, luego la raíz cúbica de −8 es −2 (índice impar: radicando negativo permitido)"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 2,
+      "n": 2
+     },
+     "esperado": 1.414214,
+     "esperado_detalle": {
+      "raiz_entera": false,
+      "inferior": 1,
+      "superior": 2
+     },
+     "origen": "A mano: 1,4142² = 1,99996 y 1,4143² = 2,00024, así que √2 está entre ellos (valor conocido 1,41421356…); 1 < √2 < 2 porque 1² = 1 y 2² = 4"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 50,
+      "n": 2
+     },
+     "esperado": 7.071068,
+     "esperado_detalle": {
+      "raiz_entera": false,
+      "inferior": 7,
+      "superior": 8
+     },
+     "origen": "A mano: 7² = 49 < 50 < 64 = 8²; √50 = √(25 · 2) = 5 · √2 = 5 · 1,41421356 = 7,0710678"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 2.25,
+      "n": 2
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "raiz_entera": false,
+      "inferior": 1,
+      "superior": 2
+     },
+     "origen": "A mano: 1,5 · 1,5 = 2,25; la raíz es 1,5, que no es entera (está entre 1 y 2)"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 32,
+      "n": 5
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": 2,
+      "superior": 2
+     },
+     "origen": "A mano: 2 · 2 · 2 · 2 · 2 = 32, luego la raíz quinta de 32 es 2"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 1024,
+      "n": 10
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "raiz_entera": true
+     },
+     "origen": "A mano: 2¹⁰ = 1024 (2⁵ = 32 y 32² = 1024), luego la raíz décima de 1024 es 2"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 0,
+      "n": 2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": 0,
+      "superior": 0
+     },
+     "origen": "Caso límite: 0 · 0 = 0, luego la raíz cuadrada de 0 es 0"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 1,
+      "n": 7
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "raiz_entera": true
+     },
+     "origen": "Caso límite: 1 elevado a cualquier exponente es 1, luego cualquier raíz de 1 es 1"
+    }
+   ]
+  },
+  {
+   "id": "potencias_raices__de",
+   "descripcion": "Berechnet eine Potenz mit ganzzahligem Exponenten (positiv, null oder negativ) oder eine Wurzel beliebigen Grades (Quadrat-, Kubik-, n-te Wurzel), zeigt, ob die Wurzel exakt ist und zwischen welchen ganzen Zahlen sie liegt.",
+   "fuente": "Kultusministerkonferenz (KMK), «Bildungsstandards für das Fach Mathematik: Erster Schulabschluss (ESA) und Mittlerer Schulabschluss (MSA)» (i.d.F. vom 23.06.2022), Leitidee Zahl: «erläutern Potenzen und Wurzeln und berechnen einfache Potenzen und Wurzeln (Quadrat- und Kubikwurzeln)»",
+   "url_fuente": "https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bista-ESA-MSA-Mathe.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Kultusministerkonferenz, Bildungsstandards für das Fach Mathematik, Erster Schulabschluss (ESA) und Mittlerer Schulabschluss (MSA), i.d.F. vom 23.06.2022 (PDF geöffnet und gelesen am 21.12.2026), Leitidee «Zahl», Kompetenz Rechnen: «erläutern Potenzen und Wurzeln und berechnen einfache Potenzen und Wurzeln (Quadrat- und Kubikwurzeln)». https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bista-ESA-MSA-Mathe.pdf. Die Standards nennen Potenzen sowie Quadrat- und Kubikwurzeln; die n-te Wurzel ist dieselbe Definition mit anderem Wurzelexponenten (die n-te Wurzel aus x ist die Zahl y mit yⁿ = x), und der negative Exponent ist durch a⁻ⁿ = 1/aⁿ definiert."
+   ],
+   "formula": "aⁿ = a · a · … · a (n Faktoren) für n > 0; a⁰ = 1 (a ≠ 0); a⁻ⁿ = 1/aⁿ (a ≠ 0); die n-te Wurzel aus x ist y, wenn yⁿ = x (n ≥ 2; bei geradem n muss x ≥ 0 sein)",
+   "verificado_el": "2026-12-21",
+   "modulo": "potencias_raices",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 2,
+      "n": 10
+     },
+     "esperado": 1024,
+     "origen": "A mano: 2⁵ = 32 y 32 · 32 = 1024, luego 2¹⁰ = 1024"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 3,
+      "n": -3
+     },
+     "esperado": 0.037037,
+     "esperado_detalle": {
+      "exponente_negativo": true
+     },
+     "origen": "Ejemplo del currículo de California (8.EE.A.1): 3² × 3⁻⁵ = 3⁻³ = 1/3³ = 1/27; 1 ÷ 27 = 0,037037 (27 · 0,037037 = 0,999999)"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": -2,
+      "n": 3
+     },
+     "esperado": -8,
+     "esperado_detalle": {
+      "exponente_negativo": false
+     },
+     "origen": "A mano: (−2) · (−2) = 4 y 4 · (−2) = −8 (base negativa, exponente impar: resultado negativo)"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 10,
+      "n": -3
+     },
+     "esperado": 0.001,
+     "origen": "A mano: 10⁻³ = 1/10³ = 1/1000 = 0,001"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 7,
+      "n": 0
+     },
+     "esperado": 1,
+     "origen": "Caso límite, exponente 0: 7⁰ = 1 (7³ ÷ 7³ = 343 ÷ 343 = 1)"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 0,
+      "n": 5
+     },
+     "esperado": 0,
+     "origen": "Caso límite, base 0: 0 · 0 · 0 · 0 · 0 = 0"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 1.5,
+      "n": 2
+     },
+     "esperado": 2.25,
+     "origen": "A mano: 1,5 · 1,5 = 15 · 15 / 100 = 225 / 100 = 2,25"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 12,
+      "n": 2
+     },
+     "esperado": 144,
+     "origen": "Automatismo del programa francés (carrés des entiers de 0 à 12): 12 × 12 = 144"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 144,
+      "n": 2
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": 12,
+      "superior": 12,
+      "comprobacion": 144
+     },
+     "origen": "A mano: 12 · 12 = 144, luego la raíz cuadrada de 144 es 12 (cuadrado perfecto)"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 27,
+      "n": 3
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": 3,
+      "superior": 3,
+      "comprobacion": 27
+     },
+     "origen": "Ejemplo del currículo de California (8.EE.A.2, cubos perfectos pequeños): 3 · 3 · 3 = 27, luego la raíz cúbica de 27 es 3"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": -8,
+      "n": 3
+     },
+     "esperado": -2,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": -2,
+      "superior": -2
+     },
+     "origen": "A mano: (−2) · (−2) · (−2) = −8, luego la raíz cúbica de −8 es −2 (índice impar: radicando negativo permitido)"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 2,
+      "n": 2
+     },
+     "esperado": 1.414214,
+     "esperado_detalle": {
+      "raiz_entera": false,
+      "inferior": 1,
+      "superior": 2
+     },
+     "origen": "A mano: 1,4142² = 1,99996 y 1,4143² = 2,00024, así que √2 está entre ellos (valor conocido 1,41421356…); 1 < √2 < 2 porque 1² = 1 y 2² = 4"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 50,
+      "n": 2
+     },
+     "esperado": 7.071068,
+     "esperado_detalle": {
+      "raiz_entera": false,
+      "inferior": 7,
+      "superior": 8
+     },
+     "origen": "A mano: 7² = 49 < 50 < 64 = 8²; √50 = √(25 · 2) = 5 · √2 = 5 · 1,41421356 = 7,0710678"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 2.25,
+      "n": 2
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "raiz_entera": false,
+      "inferior": 1,
+      "superior": 2
+     },
+     "origen": "A mano: 1,5 · 1,5 = 2,25; la raíz es 1,5, que no es entera (está entre 1 y 2)"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 32,
+      "n": 5
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": 2,
+      "superior": 2
+     },
+     "origen": "A mano: 2 · 2 · 2 · 2 · 2 = 32, luego la raíz quinta de 32 es 2"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 1024,
+      "n": 10
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "raiz_entera": true
+     },
+     "origen": "A mano: 2¹⁰ = 1024 (2⁵ = 32 y 32² = 1024), luego la raíz décima de 1024 es 2"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 0,
+      "n": 2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": 0,
+      "superior": 0
+     },
+     "origen": "Caso límite: 0 · 0 = 0, luego la raíz cuadrada de 0 es 0"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 1,
+      "n": 7
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "raiz_entera": true
+     },
+     "origen": "Caso límite: 1 elevado a cualquier exponente es 1, luego cualquier raíz de 1 es 1"
+    }
+   ],
+   "calculadora": "potencias_raices",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "potencias_raices__en-gb",
+   "descripcion": "Computes a power (index) with a whole-number exponent (positive, zero or negative) or a root of any index (square, cube, nth), tells you whether the root is exact and which whole numbers it lies between.",
+   "fuente": "Department for Education (UK Government), «National curriculum in England: mathematics programmes of study», key stage 3, number: «use integer powers and associated real roots (square, cube and higher), recognise powers of 2, 3, 4, 5 and distinguish between exact representations of roots and their decimal approximations»; year 5: «recognise and use square numbers and cube numbers, and the notation for squared (²) and cubed (³)»",
+   "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, National curriculum in England: mathematics programmes of study (page opened and read on 21/12/2026): year 5, Number - multiplication and division: «recognise and use square numbers and cube numbers, and the notation for squared (²) and cubed (³)»; key stage 3, Number: «use integer powers and associated real roots (square, cube and higher), recognise powers of 2, 3, 4, 5 and distinguish between exact representations of roots and their decimal approximations»; key stage 4, Number: «calculate with roots, and with integer {and fractional} indices». https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study. The curriculum names integer powers and roots (square, cube and higher); a negative index is defined by a⁻ⁿ = 1/aⁿ."
+   ],
+   "formula": "aⁿ = a · a · … · a (n factors) for n > 0; a⁰ = 1 (a ≠ 0); a⁻ⁿ = 1/aⁿ (a ≠ 0); the nth root of x is y if yⁿ = x (n ≥ 2; if n is even, x ≥ 0)",
+   "verificado_el": "2026-12-21",
+   "modulo": "potencias_raices",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 2,
+      "n": 10
+     },
+     "esperado": 1024,
+     "origen": "A mano: 2⁵ = 32 y 32 · 32 = 1024, luego 2¹⁰ = 1024"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 3,
+      "n": -3
+     },
+     "esperado": 0.037037,
+     "esperado_detalle": {
+      "exponente_negativo": true
+     },
+     "origen": "Ejemplo del currículo de California (8.EE.A.1): 3² × 3⁻⁵ = 3⁻³ = 1/3³ = 1/27; 1 ÷ 27 = 0,037037 (27 · 0,037037 = 0,999999)"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": -2,
+      "n": 3
+     },
+     "esperado": -8,
+     "esperado_detalle": {
+      "exponente_negativo": false
+     },
+     "origen": "A mano: (−2) · (−2) = 4 y 4 · (−2) = −8 (base negativa, exponente impar: resultado negativo)"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 10,
+      "n": -3
+     },
+     "esperado": 0.001,
+     "origen": "A mano: 10⁻³ = 1/10³ = 1/1000 = 0,001"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 7,
+      "n": 0
+     },
+     "esperado": 1,
+     "origen": "Caso límite, exponente 0: 7⁰ = 1 (7³ ÷ 7³ = 343 ÷ 343 = 1)"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 0,
+      "n": 5
+     },
+     "esperado": 0,
+     "origen": "Caso límite, base 0: 0 · 0 · 0 · 0 · 0 = 0"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 1.5,
+      "n": 2
+     },
+     "esperado": 2.25,
+     "origen": "A mano: 1,5 · 1,5 = 15 · 15 / 100 = 225 / 100 = 2,25"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 12,
+      "n": 2
+     },
+     "esperado": 144,
+     "origen": "Automatismo del programa francés (carrés des entiers de 0 à 12): 12 × 12 = 144"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 144,
+      "n": 2
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": 12,
+      "superior": 12,
+      "comprobacion": 144
+     },
+     "origen": "A mano: 12 · 12 = 144, luego la raíz cuadrada de 144 es 12 (cuadrado perfecto)"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 27,
+      "n": 3
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": 3,
+      "superior": 3,
+      "comprobacion": 27
+     },
+     "origen": "Ejemplo del currículo de California (8.EE.A.2, cubos perfectos pequeños): 3 · 3 · 3 = 27, luego la raíz cúbica de 27 es 3"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": -8,
+      "n": 3
+     },
+     "esperado": -2,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": -2,
+      "superior": -2
+     },
+     "origen": "A mano: (−2) · (−2) · (−2) = −8, luego la raíz cúbica de −8 es −2 (índice impar: radicando negativo permitido)"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 2,
+      "n": 2
+     },
+     "esperado": 1.414214,
+     "esperado_detalle": {
+      "raiz_entera": false,
+      "inferior": 1,
+      "superior": 2
+     },
+     "origen": "A mano: 1,4142² = 1,99996 y 1,4143² = 2,00024, así que √2 está entre ellos (valor conocido 1,41421356…); 1 < √2 < 2 porque 1² = 1 y 2² = 4"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 50,
+      "n": 2
+     },
+     "esperado": 7.071068,
+     "esperado_detalle": {
+      "raiz_entera": false,
+      "inferior": 7,
+      "superior": 8
+     },
+     "origen": "A mano: 7² = 49 < 50 < 64 = 8²; √50 = √(25 · 2) = 5 · √2 = 5 · 1,41421356 = 7,0710678"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 2.25,
+      "n": 2
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "raiz_entera": false,
+      "inferior": 1,
+      "superior": 2
+     },
+     "origen": "A mano: 1,5 · 1,5 = 2,25; la raíz es 1,5, que no es entera (está entre 1 y 2)"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 32,
+      "n": 5
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": 2,
+      "superior": 2
+     },
+     "origen": "A mano: 2 · 2 · 2 · 2 · 2 = 32, luego la raíz quinta de 32 es 2"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 1024,
+      "n": 10
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "raiz_entera": true
+     },
+     "origen": "A mano: 2¹⁰ = 1024 (2⁵ = 32 y 32² = 1024), luego la raíz décima de 1024 es 2"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 0,
+      "n": 2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": 0,
+      "superior": 0
+     },
+     "origen": "Caso límite: 0 · 0 = 0, luego la raíz cuadrada de 0 es 0"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 1,
+      "n": 7
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "raiz_entera": true
+     },
+     "origen": "Caso límite: 1 elevado a cualquier exponente es 1, luego cualquier raíz de 1 es 1"
+    }
+   ],
+   "calculadora": "potencias_raices",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "potencias_raices__en-us",
+   "descripcion": "Computes a power with a whole-number exponent (positive, zero or negative) or a root of any index (square, cube, nth), tells you whether the root is exact and which whole numbers it lies between.",
+   "fuente": "California Department of Education, «California Common Core State Standards: Mathematics», 8.EE.A.1 («Know and apply the properties of integer exponents to generate equivalent numerical expressions»), 8.EE.A.2 («Use square root and cube root symbols to represent solutions to equations of the form x² = p and x³ = p… Evaluate square roots of small perfect squares and cube roots of small perfect cubes») and 6.EE.A.1 («Write and evaluate numerical expressions involving whole-number exponents»)",
+   "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "California Department of Education, California Common Core State Standards: Mathematics (August 2013, PDF opened and read on 12/21/2026): grade 6, Expressions and Equations, 6.EE.A.1: «Write and evaluate numerical expressions involving whole-number exponents»; grade 8, Expressions and Equations, 8.EE.A.1: «Know and apply the properties of integer exponents to generate equivalent numerical expressions. For example, 3² × 3⁻⁵ = 3⁻³ = 1/3³ = 1/27»; 8.EE.A.2: «Use square root and cube root symbols to represent solutions to equations of the form x² = p and x³ = p, where p is a positive rational number. Evaluate square roots of small perfect squares and cube roots of small perfect cubes. Know that √2 is irrational.» https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf. The standards name integer exponents and square and cube roots; roots of other indices are the same definition with another index (the nth root of x is the number y with yⁿ = x)."
+   ],
+   "formula": "aⁿ = a · a · … · a (n factors) for n > 0; a⁰ = 1 (a ≠ 0); a⁻ⁿ = 1/aⁿ (a ≠ 0); the nth root of x is y if yⁿ = x (n ≥ 2; if n is even, x ≥ 0)",
+   "verificado_el": "2026-12-21",
+   "modulo": "potencias_raices",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 2,
+      "n": 10
+     },
+     "esperado": 1024,
+     "origen": "A mano: 2⁵ = 32 y 32 · 32 = 1024, luego 2¹⁰ = 1024"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 3,
+      "n": -3
+     },
+     "esperado": 0.037037,
+     "esperado_detalle": {
+      "exponente_negativo": true
+     },
+     "origen": "Ejemplo del currículo de California (8.EE.A.1): 3² × 3⁻⁵ = 3⁻³ = 1/3³ = 1/27; 1 ÷ 27 = 0,037037 (27 · 0,037037 = 0,999999)"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": -2,
+      "n": 3
+     },
+     "esperado": -8,
+     "esperado_detalle": {
+      "exponente_negativo": false
+     },
+     "origen": "A mano: (−2) · (−2) = 4 y 4 · (−2) = −8 (base negativa, exponente impar: resultado negativo)"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 10,
+      "n": -3
+     },
+     "esperado": 0.001,
+     "origen": "A mano: 10⁻³ = 1/10³ = 1/1000 = 0,001"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 7,
+      "n": 0
+     },
+     "esperado": 1,
+     "origen": "Caso límite, exponente 0: 7⁰ = 1 (7³ ÷ 7³ = 343 ÷ 343 = 1)"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 0,
+      "n": 5
+     },
+     "esperado": 0,
+     "origen": "Caso límite, base 0: 0 · 0 · 0 · 0 · 0 = 0"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 1.5,
+      "n": 2
+     },
+     "esperado": 2.25,
+     "origen": "A mano: 1,5 · 1,5 = 15 · 15 / 100 = 225 / 100 = 2,25"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 12,
+      "n": 2
+     },
+     "esperado": 144,
+     "origen": "Automatismo del programa francés (carrés des entiers de 0 à 12): 12 × 12 = 144"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 144,
+      "n": 2
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": 12,
+      "superior": 12,
+      "comprobacion": 144
+     },
+     "origen": "A mano: 12 · 12 = 144, luego la raíz cuadrada de 144 es 12 (cuadrado perfecto)"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 27,
+      "n": 3
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": 3,
+      "superior": 3,
+      "comprobacion": 27
+     },
+     "origen": "Ejemplo del currículo de California (8.EE.A.2, cubos perfectos pequeños): 3 · 3 · 3 = 27, luego la raíz cúbica de 27 es 3"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": -8,
+      "n": 3
+     },
+     "esperado": -2,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": -2,
+      "superior": -2
+     },
+     "origen": "A mano: (−2) · (−2) · (−2) = −8, luego la raíz cúbica de −8 es −2 (índice impar: radicando negativo permitido)"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 2,
+      "n": 2
+     },
+     "esperado": 1.414214,
+     "esperado_detalle": {
+      "raiz_entera": false,
+      "inferior": 1,
+      "superior": 2
+     },
+     "origen": "A mano: 1,4142² = 1,99996 y 1,4143² = 2,00024, así que √2 está entre ellos (valor conocido 1,41421356…); 1 < √2 < 2 porque 1² = 1 y 2² = 4"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 50,
+      "n": 2
+     },
+     "esperado": 7.071068,
+     "esperado_detalle": {
+      "raiz_entera": false,
+      "inferior": 7,
+      "superior": 8
+     },
+     "origen": "A mano: 7² = 49 < 50 < 64 = 8²; √50 = √(25 · 2) = 5 · √2 = 5 · 1,41421356 = 7,0710678"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 2.25,
+      "n": 2
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "raiz_entera": false,
+      "inferior": 1,
+      "superior": 2
+     },
+     "origen": "A mano: 1,5 · 1,5 = 2,25; la raíz es 1,5, que no es entera (está entre 1 y 2)"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 32,
+      "n": 5
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": 2,
+      "superior": 2
+     },
+     "origen": "A mano: 2 · 2 · 2 · 2 · 2 = 32, luego la raíz quinta de 32 es 2"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 1024,
+      "n": 10
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "raiz_entera": true
+     },
+     "origen": "A mano: 2¹⁰ = 1024 (2⁵ = 32 y 32² = 1024), luego la raíz décima de 1024 es 2"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 0,
+      "n": 2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": 0,
+      "superior": 0
+     },
+     "origen": "Caso límite: 0 · 0 = 0, luego la raíz cuadrada de 0 es 0"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 1,
+      "n": 7
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "raiz_entera": true
+     },
+     "origen": "Caso límite: 1 elevado a cualquier exponente es 1, luego cualquier raíz de 1 es 1"
+    }
+   ],
+   "calculadora": "potencias_raices",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "potencias_raices__fr",
+   "descripcion": "Calcule une puissance d’exposant entier (positif, nul ou négatif) ou une racine d’indice quelconque (carrée, cubique, n-ième), indique si la racine est exacte et entre quels entiers elle se trouve.",
+   "fuente": "Ministère de l’Éducation nationale, « Programme de mathématiques pour le cycle 4 » (annexe 2), puissances et racine carrée : « Définir les puissances d’exposant positif d’un nombre a », « Définir les puissances d’exposant négatif d’un nombre », « Comprendre et connaitre la définition de la racine carrée d’un nombre positif », « Encadrer la racine carrée d’un entier par deux nombres entiers consécutifs »",
+   "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministère de l’Éducation nationale, Programme de mathématiques pour le cycle 4, annexe 2 (PDF ouvert et lu le 21/12/2026) : quatrième, « Puissances » : « Définir les puissances d’exposant positif d’un nombre a » ; quatrième, « Racine carrée » : « Comprendre et connaitre la définition de la racine carrée d’un nombre positif », « Encadrer la racine carrée d’un entier par deux nombres entiers consécutifs » ; troisième, « Puissances » : « Définir les puissances d’exposant négatif d’un nombre ». https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf. Le programme nomme les puissances d’exposant entier et la racine carrée ; la racine cubique et la racine n-ième sont la même définition avec un autre indice (la racine n-ième de x est le nombre y tel que yⁿ = x)."
+   ],
+   "formula": "aⁿ = a × a × … × a (n facteurs) pour n > 0 ; a⁰ = 1 (a ≠ 0) ; a⁻ⁿ = 1/aⁿ (a ≠ 0) ; la racine n-ième de x est y si yⁿ = x (n ≥ 2 ; si n est pair, x ≥ 0)",
+   "verificado_el": "2026-12-21",
+   "modulo": "potencias_raices",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 2,
+      "n": 10
+     },
+     "esperado": 1024,
+     "origen": "A mano: 2⁵ = 32 y 32 · 32 = 1024, luego 2¹⁰ = 1024"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 3,
+      "n": -3
+     },
+     "esperado": 0.037037,
+     "esperado_detalle": {
+      "exponente_negativo": true
+     },
+     "origen": "Ejemplo del currículo de California (8.EE.A.1): 3² × 3⁻⁵ = 3⁻³ = 1/3³ = 1/27; 1 ÷ 27 = 0,037037 (27 · 0,037037 = 0,999999)"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": -2,
+      "n": 3
+     },
+     "esperado": -8,
+     "esperado_detalle": {
+      "exponente_negativo": false
+     },
+     "origen": "A mano: (−2) · (−2) = 4 y 4 · (−2) = −8 (base negativa, exponente impar: resultado negativo)"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 10,
+      "n": -3
+     },
+     "esperado": 0.001,
+     "origen": "A mano: 10⁻³ = 1/10³ = 1/1000 = 0,001"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 7,
+      "n": 0
+     },
+     "esperado": 1,
+     "origen": "Caso límite, exponente 0: 7⁰ = 1 (7³ ÷ 7³ = 343 ÷ 343 = 1)"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 0,
+      "n": 5
+     },
+     "esperado": 0,
+     "origen": "Caso límite, base 0: 0 · 0 · 0 · 0 · 0 = 0"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 1.5,
+      "n": 2
+     },
+     "esperado": 2.25,
+     "origen": "A mano: 1,5 · 1,5 = 15 · 15 / 100 = 225 / 100 = 2,25"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 12,
+      "n": 2
+     },
+     "esperado": 144,
+     "origen": "Automatismo del programa francés (carrés des entiers de 0 à 12): 12 × 12 = 144"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 144,
+      "n": 2
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": 12,
+      "superior": 12,
+      "comprobacion": 144
+     },
+     "origen": "A mano: 12 · 12 = 144, luego la raíz cuadrada de 144 es 12 (cuadrado perfecto)"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 27,
+      "n": 3
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": 3,
+      "superior": 3,
+      "comprobacion": 27
+     },
+     "origen": "Ejemplo del currículo de California (8.EE.A.2, cubos perfectos pequeños): 3 · 3 · 3 = 27, luego la raíz cúbica de 27 es 3"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": -8,
+      "n": 3
+     },
+     "esperado": -2,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": -2,
+      "superior": -2
+     },
+     "origen": "A mano: (−2) · (−2) · (−2) = −8, luego la raíz cúbica de −8 es −2 (índice impar: radicando negativo permitido)"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 2,
+      "n": 2
+     },
+     "esperado": 1.414214,
+     "esperado_detalle": {
+      "raiz_entera": false,
+      "inferior": 1,
+      "superior": 2
+     },
+     "origen": "A mano: 1,4142² = 1,99996 y 1,4143² = 2,00024, así que √2 está entre ellos (valor conocido 1,41421356…); 1 < √2 < 2 porque 1² = 1 y 2² = 4"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 50,
+      "n": 2
+     },
+     "esperado": 7.071068,
+     "esperado_detalle": {
+      "raiz_entera": false,
+      "inferior": 7,
+      "superior": 8
+     },
+     "origen": "A mano: 7² = 49 < 50 < 64 = 8²; √50 = √(25 · 2) = 5 · √2 = 5 · 1,41421356 = 7,0710678"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 2.25,
+      "n": 2
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "raiz_entera": false,
+      "inferior": 1,
+      "superior": 2
+     },
+     "origen": "A mano: 1,5 · 1,5 = 2,25; la raíz es 1,5, que no es entera (está entre 1 y 2)"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 32,
+      "n": 5
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": 2,
+      "superior": 2
+     },
+     "origen": "A mano: 2 · 2 · 2 · 2 · 2 = 32, luego la raíz quinta de 32 es 2"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 1024,
+      "n": 10
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "raiz_entera": true
+     },
+     "origen": "A mano: 2¹⁰ = 1024 (2⁵ = 32 y 32² = 1024), luego la raíz décima de 1024 es 2"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 0,
+      "n": 2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": 0,
+      "superior": 0
+     },
+     "origen": "Caso límite: 0 · 0 = 0, luego la raíz cuadrada de 0 es 0"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 1,
+      "n": 7
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "raiz_entera": true
+     },
+     "origen": "Caso límite: 1 elevado a cualquier exponente es 1, luego cualquier raíz de 1 es 1"
+    }
+   ],
+   "calculadora": "potencias_raices",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "potencias_raices__it",
+   "descripcion": "Calcola una potenza con esponente intero (positivo, zero o negativo) o una radice di indice qualsiasi (quadrata, cubica, ennesima), indica se la radice è esatta e tra quali interi si trova.",
+   "fuente": "Ministero dell’istruzione, Indicazioni nazionali per il curricolo della scuola dell’infanzia e del primo ciclo d’istruzione (DM 254/2012), Matematica, Numeri: «Utilizzare la notazione usuale per le potenze con esponente intero positivo, consapevoli del significato, e le proprietà delle potenze per semplificare calcoli e notazioni», «Conoscere la radice quadrata come operatore inverso dell’elevamento al quadrato», «Dare stime della radice quadrata utilizzando solo la moltiplicazione»",
+   "url_fuente": "https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministero dell’istruzione, Indicazioni nazionali per il curricolo della scuola dell’infanzia e del primo ciclo d’istruzione (DM 254/2012, PDF aperto e letto il 21/12/2026), Matematica, obiettivi di apprendimento al termine della classe terza della scuola secondaria di primo grado, Numeri: «Utilizzare la notazione usuale per le potenze con esponente intero positivo, consapevoli del significato, e le proprietà delle potenze per semplificare calcoli e notazioni»; «Conoscere la radice quadrata come operatore inverso dell’elevamento al quadrato»; «Dare stime della radice quadrata utilizzando solo la moltiplicazione». https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf. Le Indicazioni nominano le potenze con esponente intero positivo e la radice quadrata; l’esponente negativo (a⁻ⁿ = 1/aⁿ), la radice cubica e la radice ennesima sono la stessa definizione estesa (la radice ennesima di x è il numero y tale che yⁿ = x)."
+   ],
+   "formula": "aⁿ = a · a · … · a (n fattori) per n > 0; a⁰ = 1 (a ≠ 0); a⁻ⁿ = 1/aⁿ (a ≠ 0); la radice ennesima di x è y se yⁿ = x (n ≥ 2; se n è pari, x ≥ 0)",
+   "verificado_el": "2026-12-21",
+   "modulo": "potencias_raices",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 2,
+      "n": 10
+     },
+     "esperado": 1024,
+     "origen": "A mano: 2⁵ = 32 y 32 · 32 = 1024, luego 2¹⁰ = 1024"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 3,
+      "n": -3
+     },
+     "esperado": 0.037037,
+     "esperado_detalle": {
+      "exponente_negativo": true
+     },
+     "origen": "Ejemplo del currículo de California (8.EE.A.1): 3² × 3⁻⁵ = 3⁻³ = 1/3³ = 1/27; 1 ÷ 27 = 0,037037 (27 · 0,037037 = 0,999999)"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": -2,
+      "n": 3
+     },
+     "esperado": -8,
+     "esperado_detalle": {
+      "exponente_negativo": false
+     },
+     "origen": "A mano: (−2) · (−2) = 4 y 4 · (−2) = −8 (base negativa, exponente impar: resultado negativo)"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 10,
+      "n": -3
+     },
+     "esperado": 0.001,
+     "origen": "A mano: 10⁻³ = 1/10³ = 1/1000 = 0,001"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 7,
+      "n": 0
+     },
+     "esperado": 1,
+     "origen": "Caso límite, exponente 0: 7⁰ = 1 (7³ ÷ 7³ = 343 ÷ 343 = 1)"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 0,
+      "n": 5
+     },
+     "esperado": 0,
+     "origen": "Caso límite, base 0: 0 · 0 · 0 · 0 · 0 = 0"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 1.5,
+      "n": 2
+     },
+     "esperado": 2.25,
+     "origen": "A mano: 1,5 · 1,5 = 15 · 15 / 100 = 225 / 100 = 2,25"
+    },
+    {
+     "entrada": {
+      "modo": "potencia",
+      "a": 12,
+      "n": 2
+     },
+     "esperado": 144,
+     "origen": "Automatismo del programa francés (carrés des entiers de 0 à 12): 12 × 12 = 144"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 144,
+      "n": 2
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": 12,
+      "superior": 12,
+      "comprobacion": 144
+     },
+     "origen": "A mano: 12 · 12 = 144, luego la raíz cuadrada de 144 es 12 (cuadrado perfecto)"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 27,
+      "n": 3
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": 3,
+      "superior": 3,
+      "comprobacion": 27
+     },
+     "origen": "Ejemplo del currículo de California (8.EE.A.2, cubos perfectos pequeños): 3 · 3 · 3 = 27, luego la raíz cúbica de 27 es 3"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": -8,
+      "n": 3
+     },
+     "esperado": -2,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": -2,
+      "superior": -2
+     },
+     "origen": "A mano: (−2) · (−2) · (−2) = −8, luego la raíz cúbica de −8 es −2 (índice impar: radicando negativo permitido)"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 2,
+      "n": 2
+     },
+     "esperado": 1.414214,
+     "esperado_detalle": {
+      "raiz_entera": false,
+      "inferior": 1,
+      "superior": 2
+     },
+     "origen": "A mano: 1,4142² = 1,99996 y 1,4143² = 2,00024, así que √2 está entre ellos (valor conocido 1,41421356…); 1 < √2 < 2 porque 1² = 1 y 2² = 4"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 50,
+      "n": 2
+     },
+     "esperado": 7.071068,
+     "esperado_detalle": {
+      "raiz_entera": false,
+      "inferior": 7,
+      "superior": 8
+     },
+     "origen": "A mano: 7² = 49 < 50 < 64 = 8²; √50 = √(25 · 2) = 5 · √2 = 5 · 1,41421356 = 7,0710678"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 2.25,
+      "n": 2
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "raiz_entera": false,
+      "inferior": 1,
+      "superior": 2
+     },
+     "origen": "A mano: 1,5 · 1,5 = 2,25; la raíz es 1,5, que no es entera (está entre 1 y 2)"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 32,
+      "n": 5
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": 2,
+      "superior": 2
+     },
+     "origen": "A mano: 2 · 2 · 2 · 2 · 2 = 32, luego la raíz quinta de 32 es 2"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 1024,
+      "n": 10
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "raiz_entera": true
+     },
+     "origen": "A mano: 2¹⁰ = 1024 (2⁵ = 32 y 32² = 1024), luego la raíz décima de 1024 es 2"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 0,
+      "n": 2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "raiz_entera": true,
+      "inferior": 0,
+      "superior": 0
+     },
+     "origen": "Caso límite: 0 · 0 = 0, luego la raíz cuadrada de 0 es 0"
+    },
+    {
+     "entrada": {
+      "modo": "raiz",
+      "a": 1,
+      "n": 7
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "raiz_entera": true
+     },
+     "origen": "Caso límite: 1 elevado a cualquier exponente es 1, luego cualquier raíz de 1 es 1"
+    }
+   ],
+   "calculadora": "potencias_raices",
+   "idioma": "it",
+   "pais": "IT"
   }
  ]
 }

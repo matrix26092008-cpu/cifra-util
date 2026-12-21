@@ -1,0 +1,258 @@
+{
+ "formula": {
+  "id": "potencias_raices",
+  "descripcion": "Calcula una potencia con exponente entero (positivo, cero o negativo) o una raíz de cualquier índice (cuadrada, cúbica, n-ésima), indica si la raíz es exacta y entre qué enteros está.",
+  "fuente": "Real Decreto 217/2022 (ESO, BOE-A-2022-4975), Matemáticas, sentido numérico: «Relaciones inversas entre las operaciones (…; elevar al cuadrado y extraer la raíz cuadrada)» y «Propiedades de las operaciones (suma, resta, multiplicación, división y potenciación)»",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Real Decreto 217/2022, de 29 de marzo (BOE-A-2022-4975), anexo II, Matemáticas, saber «Sentido numérico», bloque Sentido de las operaciones: «Relaciones inversas entre las operaciones (adición y sustracción; multiplicación y división; elevar al cuadrado y extraer la raíz cuadrada): comprensión y utilización en la simplificación y resolución de problemas» y «Propiedades de las operaciones (suma, resta, multiplicación, división y potenciación): cálculos de manera eficiente con números naturales, enteros, fraccionarios y decimales»; bloque Cantidad: «Números enteros, fraccionarios, decimales y raíces en la expresión de cantidades en contextos de la vida cotidiana». https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975 (página abierta y leída el 21/12/2026). El BOE nombra la potenciación y la raíz cuadrada; la raíz cúbica y la de índice n son la misma definición con otro índice (la raíz n-ésima de x es el número y tal que yⁿ = x) y el exponente negativo se define como a⁻ⁿ = 1/aⁿ."
+  ],
+  "formula": "aⁿ = a · a · … · a (n factores) para n > 0; a⁰ = 1 (a ≠ 0); a⁻ⁿ = 1/aⁿ (a ≠ 0); la raíz de índice n de x es y si yⁿ = x (n ≥ 2; si n es par, x ≥ 0)",
+  "verificado_el": "2026-12-21",
+  "modulo": "potencias_raices",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "potencia",
+     "a": 2,
+     "n": 10
+    },
+    "esperado": 1024,
+    "origen": "A mano: 2⁵ = 32 y 32 · 32 = 1024, luego 2¹⁰ = 1024"
+   },
+   {
+    "entrada": {
+     "modo": "potencia",
+     "a": 3,
+     "n": -3
+    },
+    "esperado": 0.037037,
+    "esperado_detalle": {
+     "exponente_negativo": true
+    },
+    "origen": "Ejemplo del currículo de California (8.EE.A.1): 3² × 3⁻⁵ = 3⁻³ = 1/3³ = 1/27; 1 ÷ 27 = 0,037037 (27 · 0,037037 = 0,999999)"
+   },
+   {
+    "entrada": {
+     "modo": "potencia",
+     "a": -2,
+     "n": 3
+    },
+    "esperado": -8,
+    "esperado_detalle": {
+     "exponente_negativo": false
+    },
+    "origen": "A mano: (−2) · (−2) = 4 y 4 · (−2) = −8 (base negativa, exponente impar: resultado negativo)"
+   },
+   {
+    "entrada": {
+     "modo": "potencia",
+     "a": 10,
+     "n": -3
+    },
+    "esperado": 0.001,
+    "origen": "A mano: 10⁻³ = 1/10³ = 1/1000 = 0,001"
+   },
+   {
+    "entrada": {
+     "modo": "potencia",
+     "a": 7,
+     "n": 0
+    },
+    "esperado": 1,
+    "origen": "Caso límite, exponente 0: 7⁰ = 1 (7³ ÷ 7³ = 343 ÷ 343 = 1)"
+   },
+   {
+    "entrada": {
+     "modo": "potencia",
+     "a": 0,
+     "n": 5
+    },
+    "esperado": 0,
+    "origen": "Caso límite, base 0: 0 · 0 · 0 · 0 · 0 = 0"
+   },
+   {
+    "entrada": {
+     "modo": "potencia",
+     "a": 1.5,
+     "n": 2
+    },
+    "esperado": 2.25,
+    "origen": "A mano: 1,5 · 1,5 = 15 · 15 / 100 = 225 / 100 = 2,25"
+   },
+   {
+    "entrada": {
+     "modo": "potencia",
+     "a": 12,
+     "n": 2
+    },
+    "esperado": 144,
+    "origen": "Automatismo del programa francés (carrés des entiers de 0 à 12): 12 × 12 = 144"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 144,
+     "n": 2
+    },
+    "esperado": 12,
+    "esperado_detalle": {
+     "raiz_entera": true,
+     "inferior": 12,
+     "superior": 12,
+     "comprobacion": 144
+    },
+    "origen": "A mano: 12 · 12 = 144, luego la raíz cuadrada de 144 es 12 (cuadrado perfecto)"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 27,
+     "n": 3
+    },
+    "esperado": 3,
+    "esperado_detalle": {
+     "raiz_entera": true,
+     "inferior": 3,
+     "superior": 3,
+     "comprobacion": 27
+    },
+    "origen": "Ejemplo del currículo de California (8.EE.A.2, cubos perfectos pequeños): 3 · 3 · 3 = 27, luego la raíz cúbica de 27 es 3"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": -8,
+     "n": 3
+    },
+    "esperado": -2,
+    "esperado_detalle": {
+     "raiz_entera": true,
+     "inferior": -2,
+     "superior": -2
+    },
+    "origen": "A mano: (−2) · (−2) · (−2) = −8, luego la raíz cúbica de −8 es −2 (índice impar: radicando negativo permitido)"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 2,
+     "n": 2
+    },
+    "esperado": 1.414214,
+    "esperado_detalle": {
+     "raiz_entera": false,
+     "inferior": 1,
+     "superior": 2
+    },
+    "origen": "A mano: 1,4142² = 1,99996 y 1,4143² = 2,00024, así que √2 está entre ellos (valor conocido 1,41421356…); 1 < √2 < 2 porque 1² = 1 y 2² = 4"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 50,
+     "n": 2
+    },
+    "esperado": 7.071068,
+    "esperado_detalle": {
+     "raiz_entera": false,
+     "inferior": 7,
+     "superior": 8
+    },
+    "origen": "A mano: 7² = 49 < 50 < 64 = 8²; √50 = √(25 · 2) = 5 · √2 = 5 · 1,41421356 = 7,0710678"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 2.25,
+     "n": 2
+    },
+    "esperado": 1.5,
+    "esperado_detalle": {
+     "raiz_entera": false,
+     "inferior": 1,
+     "superior": 2
+    },
+    "origen": "A mano: 1,5 · 1,5 = 2,25; la raíz es 1,5, que no es entera (está entre 1 y 2)"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 32,
+     "n": 5
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "raiz_entera": true,
+     "inferior": 2,
+     "superior": 2
+    },
+    "origen": "A mano: 2 · 2 · 2 · 2 · 2 = 32, luego la raíz quinta de 32 es 2"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 1024,
+     "n": 10
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "raiz_entera": true
+    },
+    "origen": "A mano: 2¹⁰ = 1024 (2⁵ = 32 y 32² = 1024), luego la raíz décima de 1024 es 2"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 0,
+     "n": 2
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "raiz_entera": true,
+     "inferior": 0,
+     "superior": 0
+    },
+    "origen": "Caso límite: 0 · 0 = 0, luego la raíz cuadrada de 0 es 0"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 1,
+     "n": 7
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "raiz_entera": true
+    },
+    "origen": "Caso límite: 1 elevado a cualquier exponente es 1, luego cualquier raíz de 1 es 1"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-potencias-raices",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "potencias_raices",
+  "slug": "calculadora-potencias-y-raices",
+  "titulo_provisional": "Calculadora de potencias y raíces: cuadrada, cúbica y n-ésima",
+  "palabras_clave": [
+   "calculadora de potencias",
+   "calculadora de raíces",
+   "raíz cuadrada calculadora",
+   "raíz cúbica calculadora",
+   "raíz n-ésima calculadora",
+   "calcular potencias online",
+   "potencias con exponente negativo",
+   "calcular raíz cuadrada"
+  ],
+  "grupo": "potencias_raices",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

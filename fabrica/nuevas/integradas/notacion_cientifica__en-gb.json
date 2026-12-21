@@ -1,0 +1,229 @@
+{
+ "formula": {
+  "id": "notacion_cientifica__en-gb",
+  "descripcion": "Converts a number to standard form (A × 10 to a whole-number power, with 1 ≤ A < 10) and back to an ordinary number, and tells you how many significant figures it has.",
+  "fuente": "Department for Education (UK Government), «National curriculum in England: mathematics programmes of study», key stage 3, number: «interpret and compare numbers in standard form A × 10ⁿ, 1 ≤ A < 10, where n is a positive or negative integer or 0»; key stage 4: «calculate with numbers in standard form A × 10ⁿ, where 1 ≤ A < 10 and n is an integer»",
+  "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Department for Education, National curriculum in England: mathematics programmes of study (page opened and read on 21/12/2026): key stage 3, Number: «interpret and compare numbers in standard form A x 10ⁿ 1≤A<10, where n is a positive or negative integer or 0»; key stage 4, Number: «calculate with numbers in standard form A × 10ⁿ, where 1 ≤ A < 10 and n is an integer». https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study. The curriculum names standard form with exactly the definition used here."
+  ],
+  "formula": "x = A × 10ⁿ with 1 ≤ |A| < 10 and n an integer; n = ⌊log₁₀|x|⌋ and A = x / 10ⁿ; the digits of A are the significant figures",
+  "verificado_el": "2026-12-21",
+  "modulo": "notacion_cientifica",
+  "avisos_obligatorios": [
+   "Your own circumstances may differ"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "a_cientifica",
+     "valor": 45000
+    },
+    "esperado": 4,
+    "esperado_detalle": {
+     "mantisa": 4.5,
+     "cifras": 2,
+     "valor": 45000,
+     "digitos": "45"
+    },
+    "origen": "A mano: 45 000 = 4,5 × 10 000 = 4,5 × 10⁴ (la coma se corre 4 lugares a la izquierda)"
+   },
+   {
+    "entrada": {
+     "modo": "a_cientifica",
+     "valor": 0.00045
+    },
+    "esperado": -4,
+    "esperado_detalle": {
+     "mantisa": 4.5,
+     "cifras": 2,
+     "digitos": "45"
+    },
+    "origen": "A mano: 0,00045 = 4,5 / 10 000 = 4,5 × 10⁻⁴ (la coma se corre 4 lugares a la derecha)"
+   },
+   {
+    "entrada": {
+     "modo": "a_cientifica",
+     "valor": 300000000
+    },
+    "esperado": 8,
+    "esperado_detalle": {
+     "mantisa": 3,
+     "cifras": 1,
+     "digitos": "3"
+    },
+    "origen": "Ejemplo del currículo de California (8.EE.A.3): la población de EE. UU. como 3 × 10⁸; 3 seguido de 8 ceros es 300 000 000"
+   },
+   {
+    "entrada": {
+     "modo": "a_cientifica",
+     "valor": 7000000000
+    },
+    "esperado": 9,
+    "esperado_detalle": {
+     "mantisa": 7,
+     "cifras": 1
+    },
+    "origen": "Ejemplo del currículo de California (8.EE.A.3): la población mundial como 7 × 10⁹; 7 seguido de 9 ceros es 7 000 000 000"
+   },
+   {
+    "entrada": {
+     "modo": "a_cientifica",
+     "valor": -602200000000000000000000
+    },
+    "esperado": 23,
+    "esperado_detalle": {
+     "mantisa": -6.022,
+     "cifras": 4,
+     "digitos": "6022"
+    },
+    "origen": "A mano: 602 200 000 000 000 000 000 000 tiene 24 cifras (6022 seguido de 20 ceros), así que 6,022 × 10²³; el signo negativo pasa a la mantisa"
+   },
+   {
+    "entrada": {
+     "modo": "a_cientifica",
+     "valor": 1
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "mantisa": 1,
+     "cifras": 1
+    },
+    "origen": "Caso límite: 1 = 1 × 10⁰ (10⁰ = 1)"
+   },
+   {
+    "entrada": {
+     "modo": "a_cientifica",
+     "valor": 10
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "mantisa": 1,
+     "cifras": 1
+    },
+    "origen": "Caso límite entre dos órdenes de magnitud: 10 = 1 × 10¹ y no 10 × 10⁰ (la mantisa debe ser menor que 10)"
+   },
+   {
+    "entrada": {
+     "modo": "a_cientifica",
+     "valor": 9.99
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "mantisa": 9.99,
+     "cifras": 3,
+     "digitos": "999"
+    },
+    "origen": "Caso límite justo por debajo de 10: 9,99 = 9,99 × 10⁰ (1 ≤ 9,99 < 10)"
+   },
+   {
+    "entrada": {
+     "modo": "a_cientifica",
+     "valor": 1e-06
+    },
+    "esperado": -6,
+    "esperado_detalle": {
+     "mantisa": 1,
+     "cifras": 1
+    },
+    "origen": "A mano: una millonésima = 1/1 000 000 = 1 × 10⁻⁶"
+   },
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "mantisa": 4.5,
+     "exponente": -4
+    },
+    "esperado": -4,
+    "esperado_detalle": {
+     "valor": 0.00045,
+     "mantisa": 4.5,
+     "cifras": 2
+    },
+    "origen": "A mano: 4,5 × 10⁻⁴ = 4,5 / 10 000 = 0,00045"
+   },
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "mantisa": 45,
+     "exponente": 3
+    },
+    "esperado": 4,
+    "esperado_detalle": {
+     "valor": 45000,
+     "mantisa": 4.5,
+     "digitos": "45"
+    },
+    "origen": "A mano: 45 × 10³ = 45 000 = 4,5 × 10⁴ (se normaliza para que la mantisa esté entre 1 y 10)"
+   },
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "mantisa": 0.5,
+     "exponente": 2
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "valor": 50,
+     "mantisa": 5,
+     "cifras": 1
+    },
+    "origen": "A mano: 0,5 × 10² = 50 = 5 × 10¹ (normalizado)"
+   },
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "mantisa": 2.5,
+     "exponente": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "valor": 2.5,
+     "mantisa": 2.5,
+     "cifras": 2
+    },
+    "origen": "Caso límite, exponente 0: 2,5 × 10⁰ = 2,5"
+   },
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "mantisa": -3.2,
+     "exponente": 5
+    },
+    "esperado": 5,
+    "esperado_detalle": {
+     "valor": -320000,
+     "mantisa": -3.2,
+     "cifras": 2
+    },
+    "origen": "A mano: −3,2 × 10⁵ = −3,2 × 100 000 = −320 000"
+   }
+  ],
+  "calculadora": "notacion_cientifica",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "tema": {
+  "id": "calc-notacion-cientifica-gb",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "notacion_cientifica__en-gb",
+  "slug": "standard-form-calculator-uk",
+  "titulo_provisional": "Standard form calculator: convert numbers to standard form and back",
+  "palabras_clave": [
+   "standard form calculator",
+   "convert to standard form",
+   "standard form to ordinary number",
+   "how to write a number in standard form",
+   "scientific notation calculator",
+   "standard form converter",
+   "standard form small numbers",
+   "ordinary number to standard form"
+  ],
+  "grupo": "notacion_cientifica",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "dominios_nuevos": []
+}

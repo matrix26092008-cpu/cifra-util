@@ -1,0 +1,229 @@
+{
+ "formula": {
+  "id": "notacion_cientifica__it",
+  "descripcion": "Scrive un numero decimale in notazione scientifica (mantissa per 10 elevato a un intero) e fa il percorso inverso, e indica quante cifre significative ha.",
+  "fuente": "Ministero dell’istruzione, Indicazioni nazionali per il curricolo della scuola dell’infanzia e del primo ciclo d’istruzione (DM 254/2012), Matematica, Numeri: «Esprimere misure utilizzando anche le potenze del 10 e le cifre significative»",
+  "url_fuente": "https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Ministero dell’istruzione, Indicazioni nazionali per il curricolo della scuola dell’infanzia e del primo ciclo d’istruzione (DM 254/2012, PDF aperto e letto il 21/12/2026), Matematica, obiettivi di apprendimento al termine della classe terza della scuola secondaria di primo grado, Numeri: «Esprimere misure utilizzando anche le potenze del 10 e le cifre significative». https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf. Il testo non usa l’espressione «notazione scientifica», ma nomina il suo contenuto: esprimere misure con le potenze del 10 e le cifre significative; la definizione (m · 10ᵏ con 1 ≤ |m| < 10 e k intero) è quella usuale."
+  ],
+  "formula": "x = m · 10ᵏ con 1 ≤ |m| < 10 e k intero; k = ⌊log₁₀|x|⌋ e m = x / 10ᵏ; le cifre di m sono le cifre significative",
+  "verificado_el": "2026-12-21",
+  "modulo": "notacion_cientifica",
+  "avisos_obligatorios": [
+   "Il tuo caso concreto può essere diverso"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "a_cientifica",
+     "valor": 45000
+    },
+    "esperado": 4,
+    "esperado_detalle": {
+     "mantisa": 4.5,
+     "cifras": 2,
+     "valor": 45000,
+     "digitos": "45"
+    },
+    "origen": "A mano: 45 000 = 4,5 × 10 000 = 4,5 × 10⁴ (la coma se corre 4 lugares a la izquierda)"
+   },
+   {
+    "entrada": {
+     "modo": "a_cientifica",
+     "valor": 0.00045
+    },
+    "esperado": -4,
+    "esperado_detalle": {
+     "mantisa": 4.5,
+     "cifras": 2,
+     "digitos": "45"
+    },
+    "origen": "A mano: 0,00045 = 4,5 / 10 000 = 4,5 × 10⁻⁴ (la coma se corre 4 lugares a la derecha)"
+   },
+   {
+    "entrada": {
+     "modo": "a_cientifica",
+     "valor": 300000000
+    },
+    "esperado": 8,
+    "esperado_detalle": {
+     "mantisa": 3,
+     "cifras": 1,
+     "digitos": "3"
+    },
+    "origen": "Ejemplo del currículo de California (8.EE.A.3): la población de EE. UU. como 3 × 10⁸; 3 seguido de 8 ceros es 300 000 000"
+   },
+   {
+    "entrada": {
+     "modo": "a_cientifica",
+     "valor": 7000000000
+    },
+    "esperado": 9,
+    "esperado_detalle": {
+     "mantisa": 7,
+     "cifras": 1
+    },
+    "origen": "Ejemplo del currículo de California (8.EE.A.3): la población mundial como 7 × 10⁹; 7 seguido de 9 ceros es 7 000 000 000"
+   },
+   {
+    "entrada": {
+     "modo": "a_cientifica",
+     "valor": -602200000000000000000000
+    },
+    "esperado": 23,
+    "esperado_detalle": {
+     "mantisa": -6.022,
+     "cifras": 4,
+     "digitos": "6022"
+    },
+    "origen": "A mano: 602 200 000 000 000 000 000 000 tiene 24 cifras (6022 seguido de 20 ceros), así que 6,022 × 10²³; el signo negativo pasa a la mantisa"
+   },
+   {
+    "entrada": {
+     "modo": "a_cientifica",
+     "valor": 1
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "mantisa": 1,
+     "cifras": 1
+    },
+    "origen": "Caso límite: 1 = 1 × 10⁰ (10⁰ = 1)"
+   },
+   {
+    "entrada": {
+     "modo": "a_cientifica",
+     "valor": 10
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "mantisa": 1,
+     "cifras": 1
+    },
+    "origen": "Caso límite entre dos órdenes de magnitud: 10 = 1 × 10¹ y no 10 × 10⁰ (la mantisa debe ser menor que 10)"
+   },
+   {
+    "entrada": {
+     "modo": "a_cientifica",
+     "valor": 9.99
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "mantisa": 9.99,
+     "cifras": 3,
+     "digitos": "999"
+    },
+    "origen": "Caso límite justo por debajo de 10: 9,99 = 9,99 × 10⁰ (1 ≤ 9,99 < 10)"
+   },
+   {
+    "entrada": {
+     "modo": "a_cientifica",
+     "valor": 1e-06
+    },
+    "esperado": -6,
+    "esperado_detalle": {
+     "mantisa": 1,
+     "cifras": 1
+    },
+    "origen": "A mano: una millonésima = 1/1 000 000 = 1 × 10⁻⁶"
+   },
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "mantisa": 4.5,
+     "exponente": -4
+    },
+    "esperado": -4,
+    "esperado_detalle": {
+     "valor": 0.00045,
+     "mantisa": 4.5,
+     "cifras": 2
+    },
+    "origen": "A mano: 4,5 × 10⁻⁴ = 4,5 / 10 000 = 0,00045"
+   },
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "mantisa": 45,
+     "exponente": 3
+    },
+    "esperado": 4,
+    "esperado_detalle": {
+     "valor": 45000,
+     "mantisa": 4.5,
+     "digitos": "45"
+    },
+    "origen": "A mano: 45 × 10³ = 45 000 = 4,5 × 10⁴ (se normaliza para que la mantisa esté entre 1 y 10)"
+   },
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "mantisa": 0.5,
+     "exponente": 2
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "valor": 50,
+     "mantisa": 5,
+     "cifras": 1
+    },
+    "origen": "A mano: 0,5 × 10² = 50 = 5 × 10¹ (normalizado)"
+   },
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "mantisa": 2.5,
+     "exponente": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "valor": 2.5,
+     "mantisa": 2.5,
+     "cifras": 2
+    },
+    "origen": "Caso límite, exponente 0: 2,5 × 10⁰ = 2,5"
+   },
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "mantisa": -3.2,
+     "exponente": 5
+    },
+    "esperado": 5,
+    "esperado_detalle": {
+     "valor": -320000,
+     "mantisa": -3.2,
+     "cifras": 2
+    },
+    "origen": "A mano: −3,2 × 10⁵ = −3,2 × 100 000 = −320 000"
+   }
+  ],
+  "calculadora": "notacion_cientifica",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "tema": {
+  "id": "calc-notacion-cientifica-it",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "notacion_cientifica__it",
+  "slug": "calcolatore-notazione-scientifica",
+  "titulo_provisional": "Calcolatore di notazione scientifica: scrivere un numero con le potenze del 10",
+  "palabras_clave": [
+   "calcolatore notazione scientifica",
+   "scrivere in notazione scientifica",
+   "convertire in notazione scientifica",
+   "notazione scientifica a decimale",
+   "potenze del 10",
+   "numeri molto grandi e molto piccoli",
+   "notazione esponenziale",
+   "cifre significative"
+  ],
+  "grupo": "notacion_cientifica",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "dominios_nuevos": []
+}

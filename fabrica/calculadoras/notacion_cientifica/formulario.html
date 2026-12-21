@@ -1,0 +1,43 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <fieldset class="cx-modo"><legend>{{T_modo}}</legend>
+          <div class="cx-seg"><label><input type="radio" name="modo" value="a_cientifica" checked><span>{{T_m_a_cientifica}}</span></label><label><input type="radio" name="modo" value="a_decimal"><span>{{T_m_a_decimal}}</span></label></div>
+        </fieldset>
+        <div class="cx-campo" data-modos="a_cientifica"><label for="c-valor">{{T_valor}}</label>
+          <div class="cx-entrada"><input id="c-valor" type="number" inputmode="decimal" step="any"></div>
+          <p class="cx-ayuda">{{T_ayuda_valor}}</p></div>
+        <div class="cx-campo cx-oculto" data-modos="a_decimal"><label for="c-mantisa">{{T_mantisa}}</label>
+          <div class="cx-entrada"><input id="c-mantisa" type="number" inputmode="decimal" step="any"></div>
+          <input class="cx-rango" id="s-mantisa" type="range" aria-label="{{T_mantisa}}">
+          <p class="cx-ayuda">{{T_ayuda_mantisa}}</p></div>
+        <div class="cx-campo cx-oculto" data-modos="a_decimal"><label for="c-exponente">{{T_exponente}}</label>
+          <div class="cx-entrada"><input id="c-exponente" type="number" inputmode="numeric" step="1"></div>
+          <input class="cx-rango" id="s-exponente" type="range" aria-label="{{T_exponente}}"></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res" id="r-etq">—</p>
+        <div class="cx-cifra num" id="r-principal" style="overflow-wrap:anywhere">—</div>
+        <p class="cx-nota-cifra" id="r-nota" style="overflow-wrap:anywhere"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_decimal}}</span><b id="r-decimal">—</b></li>
+          <li><span>{{T_res_mantisa}}</span><b id="r-mantisa">—</b></li>
+          <li><span>{{T_res_exponente}}</span><b id="r-exponente">—</b></li>
+          <li><span>{{T_res_cifras}}</span><b id="r-cifras">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-barras"></div>
+        </div>
+        <p class="cx-ayuda">{{T_formula}}</p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

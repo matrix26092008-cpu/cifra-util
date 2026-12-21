@@ -1,0 +1,185 @@
+{
+ "formula": {
+  "id": "factores_primos__it",
+  "descripcion": "Scompone un numero intero in fattori primi, dice se è primo e fornisce quanti sono i suoi divisori e la loro somma, l’elenco dei divisori e i numeri primi precedente e successivo.",
+  "fuente": "Ministero dell’istruzione, Indicazioni nazionali per il curricolo della scuola dell’infanzia e del primo ciclo d’istruzione (DM 254/2012), Matematica, Numeri: «In casi semplici scomporre numeri naturali in fattori primi e conoscere l’utilità di tale scomposizione per diversi fini»",
+  "url_fuente": "https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Ministero dell’istruzione, Indicazioni nazionali per il curricolo della scuola dell’infanzia e del primo ciclo d’istruzione (DM 254/2012, PDF aperto e letto il 21/12/2026), Matematica, obiettivi di apprendimento al termine della classe terza della scuola secondaria di primo grado, Numeri: «Individuare multipli e divisori di un numero naturale e multipli e divisori comuni a più numeri»; «In casi semplici scomporre numeri naturali in fattori primi e conoscere l’utilità di tale scomposizione per diversi fini». https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf. Le Indicazioni nominano la scomposizione in fattori primi; il metodo (divisioni successive per i numeri primi fino alla radice quadrata) e le formule del numero e della somma dei divisori sono aritmetica elementare."
+  ],
+  "formula": "n = p1^e1 · p2^e2 · … · pk^ek (fattori primi); numero dei divisori = (e1+1)(e2+1)…(ek+1); somma dei divisori = Π (1 + p + p² + … + p^e); n è primo se n ≥ 2 e i suoi unici divisori sono 1 e n",
+  "verificado_el": "2026-12-21",
+  "modulo": "factores_primos",
+  "avisos_obligatorios": [
+   "Il tuo caso concreto può essere diverso"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "numero": 360
+    },
+    "esperado": 24,
+    "esperado_detalle": {
+     "total_factores": 6,
+     "distintos": 3,
+     "suma_divisores": 1170,
+     "primo_anterior": 359,
+     "primo_siguiente": 367
+    },
+    "origen": "A mano: 360 = 8 · 45 = 2³ · 3² · 5; divisores = (3+1)(2+1)(1+1) = 24; suma = (1+2+4+8)(1+3+9)(1+5) = 15 · 13 · 6 = 1170; 359 y 367 son primos y entre ellos todos son compuestos (361 = 19², 363 = 3 · 11², 365 = 5 · 73, el resto son pares)"
+   },
+   {
+    "entrada": {
+     "numero": 24
+    },
+    "esperado": 8,
+    "esperado_detalle": {
+     "total_factores": 4,
+     "distintos": 2,
+     "suma_divisores": 60,
+     "primo_anterior": 23,
+     "primo_siguiente": 29
+    },
+    "origen": "Ejemplo del currículo de California (CCSS, grado 5, 2.1): los factores primos de 24 son 2 × 2 × 2 × 3; divisores 1, 2, 3, 4, 6, 8, 12, 24 (8 en total, suma 60); 23 y 29 son primos y 24–28 no"
+   },
+   {
+    "entrada": {
+     "numero": 60
+    },
+    "esperado": 12,
+    "esperado_detalle": {
+     "total_factores": 4,
+     "distintos": 3,
+     "suma_divisores": 168,
+     "primo_anterior": 59,
+     "primo_siguiente": 61
+    },
+    "origen": "Ejemplo del programa francés de 3.º (60 = 2² × 3 × 5): divisores = (2+1)(1+1)(1+1) = 12; suma = (1+2+4)(1+3)(1+5) = 7 · 4 · 6 = 168; 59 y 61 son primos"
+   },
+   {
+    "entrada": {
+     "numero": 97
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "es_primo": true,
+     "total_factores": 1,
+     "distintos": 1,
+     "suma_divisores": 98,
+     "primo_anterior": 89,
+     "primo_siguiente": 101
+    },
+    "origen": "A mano: 97 no es divisible entre 2, 3, 5 ni 7 (97 = 7 · 13 + 6) y 11² = 121 > 97, así que es primo; divisores 1 y 97 (suma 98); 89 y 101 son los primos vecinos"
+   },
+   {
+    "entrada": {
+     "numero": 1
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "es_primo": false,
+     "total_factores": 0,
+     "distintos": 0,
+     "suma_divisores": 1,
+     "primo_anterior": 0,
+     "primo_siguiente": 2
+    },
+    "origen": "Caso límite: 1 no es primo (solo tiene un divisor) ni tiene factores primos; su único divisor es 1; no hay primo anterior y el siguiente es 2"
+   },
+   {
+    "entrada": {
+     "numero": 2
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "es_primo": true,
+     "total_factores": 1,
+     "distintos": 1,
+     "suma_divisores": 3,
+     "primo_anterior": 0,
+     "primo_siguiente": 3
+    },
+    "origen": "Caso límite: 2 es el menor primo (divisores 1 y 2, suma 3); no hay primo anterior y el siguiente es 3"
+   },
+   {
+    "entrada": {
+     "numero": 1001
+    },
+    "esperado": 8,
+    "esperado_detalle": {
+     "es_primo": false,
+     "total_factores": 3,
+     "distintos": 3,
+     "suma_divisores": 1344,
+     "primo_anterior": 997,
+     "primo_siguiente": 1009
+    },
+    "origen": "A mano: 1001 = 7 · 143 = 7 · 11 · 13; divisores = 2 · 2 · 2 = 8; suma = 8 · 12 · 14 = 1344; 997 y 1009 son primos (entre 997 y 1009 no hay más primos)"
+   },
+   {
+    "entrada": {
+     "numero": 549755813888
+    },
+    "esperado": 40,
+    "esperado_detalle": {
+     "es_primo": false,
+     "total_factores": 39,
+     "distintos": 1,
+     "suma_divisores": 1099511627775
+    },
+    "origen": "Caso límite, potencia de un primo: 549 755 813 888 = 2³⁹ (2¹⁰ = 1024, 2²⁰ = 1 048 576, 2³⁰ = 1 073 741 824, 2³⁹ = 2³⁰ · 512); divisores 2⁰…2³⁹ (40) y suma 2⁴⁰ − 1 = 1 099 511 627 775"
+   },
+   {
+    "entrada": {
+     "numero": 999999999989
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "es_primo": true,
+     "primo_anterior": 999999999961,
+     "primo_siguiente": 1000000000039
+    },
+    "origen": "Caso límite, mayor primo por debajo de 10¹² (10¹² − 11); comprobado con un método distinto de la división de prueba (test de Miller–Rabin determinista con las 12 primeras bases primas): 999 999 999 989, 999 999 999 961 y 1 000 000 000 039 son primos y ningún número entre ellos lo es"
+   },
+   {
+    "entrada": {
+     "numero": 1000000000000
+    },
+    "esperado": 169,
+    "esperado_detalle": {
+     "es_primo": false,
+     "total_factores": 24,
+     "distintos": 2,
+     "suma_divisores": 2499694822171
+    },
+    "origen": "Caso límite, máximo admitido: 10¹² = 2¹² · 5¹²; divisores = 13 · 13 = 169; suma = (2¹³ − 1)(5¹³ − 1)/4 = 8191 · 305 175 781 = 2 499 694 822 171"
+   }
+  ],
+  "calculadora": "factores_primos",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "tema": {
+  "id": "calc-factores-primos-it",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "factores_primos__it",
+  "slug": "calcolatore-scomposizione-fattori-primi",
+  "titulo_provisional": "Calcolatore di scomposizione in fattori primi: scomponi un numero e scopri se è primo",
+  "palabras_clave": [
+   "scomposizione in fattori primi",
+   "calcolatore fattori primi",
+   "scomporre un numero in fattori primi",
+   "calcolatore numeri primi",
+   "come capire se un numero è primo",
+   "divisori di un numero",
+   "scomposizione in fattori primi online",
+   "numeri primi"
+  ],
+  "grupo": "factores_primos",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "dominios_nuevos": []
+}
