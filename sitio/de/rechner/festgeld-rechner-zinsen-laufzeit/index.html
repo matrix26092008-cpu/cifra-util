@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="de-DE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Festgeld Rechner: Bruttozinsen bei Laufzeit in Monaten</title>
+<meta name="description" content="Geben Sie Betrag, Zinssatz und Laufzeit in Monaten ein, mit oder ohne Zinseszins. Sie erhalten Bruttozinsen, Endkapital und den gleichwertigen Jahreszins.">
+<link rel="canonical" href="https://cifra-util.matrix26092008.workers.dev/de/rechner/festgeld-rechner-zinsen-laufzeit/">
+<link rel="alternate" hreflang="es-ES" href="https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-deposito-plazo-fijo-intereses/">
+<link rel="alternate" hreflang="en-US" href="https://cifra-util.matrix26092008.workers.dev/en-us/calculators/cd-interest-calculator-apy-term/">
+<link rel="alternate" hreflang="de-DE" href="https://cifra-util.matrix26092008.workers.dev/de/rechner/festgeld-rechner-zinsen-laufzeit/">
+<link rel="alternate" hreflang="fr-FR" href="https://cifra-util.matrix26092008.workers.dev/fr/calculateurs/calculateur-depot-a-terme-interets-bruts/">
+<link rel="alternate" hreflang="it-IT" href="https://cifra-util.matrix26092008.workers.dev/it/calcolatori/calcolatore-deposito-vincolato-interessi-lordi/">
+<link rel="alternate" hreflang="en-GB" href="https://cifra-util.matrix26092008.workers.dev/en-gb/calculators/fixed-term-savings-interest-calculator-aer/">
+<link rel="alternate" hreflang="x-default" href="https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-deposito-plazo-fijo-intereses/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Cifra Útil">
+<meta property="og:title" content="Festgeld Rechner: Bruttozinsen bei Laufzeit in Monaten">
+<meta property="og:description" content="Geben Sie Betrag, Zinssatz und Laufzeit in Monaten ein, mit oder ohne Zinseszins. Sie erhalten Bruttozinsen, Endkapital und den gleichwertigen Jahreszins.">
+<meta property="og:url" content="https://cifra-util.matrix26092008.workers.dev/de/rechner/festgeld-rechner-zinsen-laufzeit/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Rechner", "item": "https://cifra-util.matrix26092008.workers.dev/de/rechner/"}, {"@type": "ListItem", "position": 2, "name": "Festgeld Rechner: Bruttozinsen nach Zinssatz und Laufzeit", "item": "https://cifra-util.matrix26092008.workers.dev/de/rechner/festgeld-rechner-zinsen-laufzeit/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Festgeld Rechner: Bruttozinsen bei Laufzeit in Monaten", "url": "https://cifra-util.matrix26092008.workers.dev/de/rechner/festgeld-rechner-zinsen-laufzeit/", "description": "Geben Sie Betrag, Zinssatz und Laufzeit in Monaten ein, mit oder ohne Zinseszins. Sie erhalten Bruttozinsen, Endkapital und den gleichwertigen Jahreszins.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "de-DE", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<script>/* tema antes de pintar: evita el parpadeo. Se guarda en localStorage (no es una cookie). */
+(function(){try{var t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<style>
+/* ===== Tokens ===== */
+:root{
+  color-scheme: light;
+  --fondo:#f6f7f9; --superficie:#ffffff; --superficie-2:#f0f2f5; --borde:#dfe3e8; --borde-fuerte:#c5ccd5;
+  --texto:#191919; --texto-2:#555b63; --texto-3:#737a83;
+  --acento:#1b64be; --acento-suave:#e6f0fc; --acento-texto:#ffffff;
+  --aviso-fondo:#fff6db; --aviso-borde:#e0a800; --aviso-texto:#4d3800;
+  --ok:#0a7a28; --mal:#b42318;
+  --serie-1:#257de0; --serie-2:#f47230; --serie-3:#00b894; --serie-4:#f2a600;
+  --barra:#c9d1db; --rejilla:#e9ecf0;
+  --radio:12px; --radio-s:8px; --sombra:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+  --fuente: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --fondo:#121416; --superficie:#191b1e; --superficie-2:#22252a; --borde:#2f343a; --borde-fuerte:#444b53;
+    --texto:#efefef; --texto-2:#b4bac2; --texto-3:#9c9c9c;
+    --acento:#5aa2f2; --acento-suave:#17304f; --acento-texto:#0b1420;
+    --aviso-fondo:#2e2507; --aviso-borde:#d29b00; --aviso-texto:#ffe39a;
+    --ok:#4cc26a; --mal:#ff8a80;
+    --serie-1:#338ced; --serie-2:#e76624; --serie-3:#00a888; --serie-4:#d28e05;
+    --barra:#3a4048; --rejilla:#262a2f;
+    --sombra:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --fondo:#121416; --superficie:#191b1e; --superficie-2:#22252a; --borde:#2f343a; --borde-fuerte:#444b53;
+  --texto:#efefef; --texto-2:#b4bac2; --texto-3:#9c9c9c;
+  --acento:#5aa2f2; --acento-suave:#17304f; --acento-texto:#0b1420;
+  --aviso-fondo:#2e2507; --aviso-borde:#d29b00; --aviso-texto:#ffe39a;
+  --ok:#4cc26a; --mal:#ff8a80;
+  --serie-1:#338ced; --serie-2:#e76624; --serie-3:#00a888; --serie-4:#d28e05;
+  --barra:#3a4048; --rejilla:#262a2f;
+  --sombra:0 1px 2px rgba(0,0,0,.4);
+}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.55 var(--fuente)}
+a{color:var(--acento)}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(1.6rem,1.1rem + 2vw,2.3rem);letter-spacing:-.01em}
+h2{font-size:1.3rem}
+h3{font-size:1.05rem}
+p{margin:0 0 .8em}
+small,.peq{font-size:.85rem}
+.contenedor{width:min(1120px,100% - 2rem);margin-inline:auto}
+.saltar{position:absolute;left:-999px;top:0;background:var(--acento);color:var(--acento-texto);padding:.5rem 1rem;z-index:10}
+.saltar:focus{left:1rem}
+:focus-visible{outline:3px solid var(--acento);outline-offset:2px;border-radius:4px}
+.oculto-visual{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+
+/* ===== Cabecera / pie ===== */
+.cabecera{background:var(--superficie);border-bottom:1px solid var(--borde);position:sticky;top:0;z-index:5}
+.cabecera__fila{display:flex;align-items:center;gap:1rem;min-height:56px}
+.marca{display:flex;align-items:center;gap:.5rem;font-weight:700;color:var(--texto);text-decoration:none;font-size:1.05rem}
+.marca svg{fill:var(--acento)}
+.nav{display:flex;gap:1rem;margin-left:auto;flex-wrap:wrap}
+.nav a{color:var(--texto-2);text-decoration:none;font-size:.95rem}
+.nav a:hover{color:var(--texto)}
+.boton-tema{border:1px solid var(--borde);background:var(--superficie-2);color:var(--texto);border-radius:999px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer}
+.boton-tema svg{fill:currentColor;stroke:currentColor}
+.ico-luna{display:none}
+:root[data-theme="dark"] .ico-sol{display:none} :root[data-theme="dark"] .ico-luna{display:block}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ico-sol{display:none}:root:not([data-theme="light"]) .ico-luna{display:block}}
+@media (max-width:640px){.nav{display:none}.boton-tema{margin-left:auto}}
+.pie{margin-top:3rem;border-top:1px solid var(--borde);background:var(--superficie);color:var(--texto-2);font-size:.9rem;padding:1.5rem 0}
+.pie__meta{color:var(--texto-3)}
+.hueco-anuncio[hidden],.banner-cookies[hidden]{display:none!important}
+.hueco-anuncio{min-height:90px;margin:1rem auto;width:min(1120px,100% - 2rem);border:1px dashed var(--borde-fuerte);border-radius:var(--radio-s)}
+.banner-cookies{position:fixed;inset:auto 1rem 1rem 1rem;background:var(--superficie);border:1px solid var(--borde);padding:1rem;border-radius:var(--radio);box-shadow:var(--sombra);display:flex;gap:1rem;align-items:center}
+
+/* ===== Componentes ===== */
+.cabeza-pagina{padding:2rem 0 1rem}
+.cabeza-pagina .entradilla{color:var(--texto-2);font-size:1.08rem;max-width:62ch}
+.migas{font-size:.85rem;color:var(--texto-3);margin-bottom:.6rem}
+.migas a{color:var(--texto-3)}
+.aviso{display:flex;gap:.8rem;align-items:flex-start;background:var(--aviso-fondo);border:1px solid var(--aviso-borde);border-left-width:6px;color:var(--aviso-texto);border-radius:var(--radio-s);padding:.9rem 1rem;margin:1rem 0}
+.aviso svg{flex:none;fill:currentColor;margin-top:2px}
+.aviso strong{font-size:1.05rem}
+.aviso p{margin:.2rem 0 0}
+.tarjeta{background:var(--superficie);border:1px solid var(--borde);border-radius:var(--radio);padding:1.25rem;box-shadow:var(--sombra)}
+.seccion{margin-top:1.5rem}
+.seccion > h2{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.seccion > h2 .sub{font-size:.9rem;font-weight:400;color:var(--texto-3)}
+.rejilla{display:grid;gap:1rem}
+.rejilla-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.rejilla-4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+label,.etiqueta{display:block;font-size:.85rem;font-weight:600;color:var(--texto-2);margin-bottom:.3rem}
+select,input[type="number"]{width:100%;font:inherit;color:var(--texto);background:var(--superficie);border:1px solid var(--borde-fuerte);border-radius:var(--radio-s);padding:.55rem .7rem;min-height:44px}
+select:disabled{opacity:.6}
+.ayuda{font-size:.8rem;color:var(--texto-3);margin-top:.3rem}
+.segmentado{display:inline-flex;border:1px solid var(--borde-fuerte);border-radius:var(--radio-s);overflow:hidden;flex-wrap:wrap}
+.segmentado button{font:inherit;font-size:.9rem;border:0;background:var(--superficie);color:var(--texto-2);padding:.45rem .8rem;cursor:pointer;min-height:38px}
+.segmentado button+button{border-left:1px solid var(--borde-fuerte)}
+.segmentado button[aria-pressed="true"]{background:var(--acento);color:var(--acento-texto)}
+.boton{font:inherit;border:1px solid var(--borde-fuerte);background:var(--superficie-2);color:var(--texto);border-radius:var(--radio-s);padding:.5rem .9rem;cursor:pointer;min-height:40px}
+.boton:hover{border-color:var(--acento)}
+.cifra{font-size:clamp(1.8rem,1.3rem + 1.6vw,2.4rem);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.cifra .ud{font-size:.5em;font-weight:600;color:var(--texto-2);margin-left:.2rem}
+.dato-meta{font-size:.82rem;color:var(--texto-3);margin-top:.5rem}
+.dato-meta a{color:var(--texto-3)}
+.cambio{display:inline-block;font-weight:600;font-size:.9rem;margin-top:.4rem}
+.cambio.sube{color:var(--ok)} .cambio.baja{color:var(--mal)}
+.chip{display:inline-block;font-size:.75rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;background:var(--superficie-2);color:var(--texto-2);border:1px solid var(--borde)}
+.chip.alerta{background:var(--aviso-fondo);color:var(--aviso-texto);border-color:var(--aviso-borde)}
+.estimacion{border:2px solid var(--aviso-borde)}
+.estimacion .resultado{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.1rem);font-weight:700}
+.formula{font-family:var(--mono);font-size:.85rem;background:var(--superficie-2);border-radius:6px;padding:.4rem .6rem;display:inline-block;margin-top:.4rem;color:var(--texto-2)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--borde);vertical-align:top}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:var(--texto-3);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.mia td{background:var(--acento-suave);font-weight:600}
+.tabla-scroll{overflow-x:auto}
+details{margin-top:.8rem}
+summary{cursor:pointer;color:var(--acento);font-weight:600}
+.leyenda{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.88rem;color:var(--texto-2);margin:.2rem 0 .6rem}
+.leyenda span{display:inline-flex;align-items:center;gap:.4rem}
+.leyenda i{display:inline-block;width:14px;height:3px;border-radius:2px}
+.grafico{position:relative}
+.grafico svg{display:block;width:100%;height:auto;overflow:visible}
+.grafico .eje text{fill:var(--texto-3);font-size:11px}
+.grafico .rejilla-l{stroke:var(--rejilla);stroke-width:1}
+.grafico .linea{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.grafico .etq-fin{font-size:11px;font-weight:600;fill:var(--texto-2)}
+.grafico .cruz{stroke:var(--texto-3);stroke-width:1;stroke-dasharray:3 3}
+.tooltip{position:absolute;pointer-events:none;background:var(--superficie);border:1px solid var(--borde-fuerte);border-radius:var(--radio-s);box-shadow:var(--sombra);padding:.5rem .65rem;font-size:.82rem;min-width:160px;z-index:3}
+.tooltip[hidden]{display:none}
+.tooltip b{display:block;margin-bottom:.2rem}
+.tooltip .fila{display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.tooltip .fila i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:.35rem;vertical-align:middle}
+.ranking{list-style:none;margin:0;padding:0;columns:2 320px;column-gap:2rem}
+.ranking li{display:grid;grid-template-columns:1.6rem minmax(7rem,9.5rem) 1fr auto;align-items:center;gap:.5rem;padding:.18rem 0;font-size:.86rem;break-inside:avoid}
+.ranking .pos{color:var(--texto-3);text-align:right;font-variant-numeric:tabular-nums}
+.ranking .nom{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ranking .barra{height:10px;border-radius:0 4px 4px 0;background:var(--barra);min-width:2px}
+.ranking li.mia .barra{background:var(--serie-1)}
+.ranking li.mia{font-weight:700}
+.ranking .val{font-variant-numeric:tabular-nums;color:var(--texto-2)}
+.lista-fuentes li{margin-bottom:.6rem}
+.tarjetas-herr{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.tarjeta-herr{display:block;text-decoration:none;color:inherit}
+.tarjeta-herr:hover{border-color:var(--acento)}
+.pronto{opacity:.65}
+@media print{.cabecera,.boton-tema,.pie,.hueco-anuncio{display:none}.tarjeta{box-shadow:none}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.lista-analisis{columns:2 260px;column-gap:2rem;padding-left:1.1rem;margin:.4rem 0 0}
+.lista-analisis li{break-inside:avoid;margin:.2rem 0}
+
+/* Nota de método: discreta, pequeña y en color neutro (sin iconos ni alarmas) */
+.nota-metodo{font-size:.82rem;color:var(--texto-suave,#667);margin:.7rem 0 0;line-height:1.45}
+.nota-metodo a{color:inherit}
+.relacionadas ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))}
+
+/* Calculadora de las páginas de zona */
+.calc-fila{display:flex;flex-wrap:wrap;gap:1rem}
+.calc-campo{display:flex;flex-direction:column;gap:.35rem;flex:1 1 14rem;font-size:.9rem;color:var(--texto-2)}
+.calc-campo input,.calc-campo select{font:inherit;font-size:1rem;padding:.6rem .7rem;border:1px solid var(--borde);border-radius:.5rem;background:var(--superficie);color:var(--texto)}
+.calc-res{margin:1rem 0 .2rem;font-size:1rem}
+.calc-res strong{display:block;font-size:2rem;line-height:1.15;color:var(--texto)}
+
+/* Calculadoras de la fábrica (fabrica/calculadoras/) */
+.calc-error{margin:1rem 0 0;padding:.7rem .9rem;border-radius:var(--radio-s);background:var(--aviso-fondo);border:1px solid var(--aviso-borde);color:var(--aviso-texto);font-size:.95rem}
+.calc-res-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-top:1.2rem}
+.calc-res-grid .cifra{font-size:1.45rem;overflow-wrap:anywhere}
+.calc-res-grid .principal{grid-column:1/-1}
+.calc-res-grid .principal .cifra{font-size:clamp(1.9rem,1.4rem + 2vw,2.6rem)}
+.calc-res-grid>div{padding:.2rem 0}
+.calc-modo{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin:0 0 1rem;padding:0;border:0}
+.calc-modo legend{font-size:.85rem;font-weight:600;color:var(--texto-2);margin-bottom:.4rem;padding:0}
+.calc-modo label{display:inline-flex;align-items:center;gap:.5rem;font-weight:500;color:var(--texto);margin:0;min-height:44px}
+.calc-modo input{width:auto;min-height:0;margin:0}
+.calc-campo.oculto{display:none}
+.grafico text{font-family:inherit}
+.tabla-calc{margin-top:1rem}
+.formula-calc{font-size:1.05rem;line-height:1.7;margin:.2rem 0 .4rem}
+.lista-fuentes li{overflow-wrap:anywhere}
+
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Zum Inhalt springen</a>
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a class="marca" href="../../../de/rechner/index.html" aria-label="Cifra Útil, Start">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="11" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg>
+      <span>Cifra Útil</span>
+    </a>
+    <nav class="nav" aria-label="Bereiche">
+      <a href="../../../de/rechner/index.html">Rechner</a>
+    </nav>
+    <button class="boton-tema" type="button" id="boton-tema" aria-label="Helles oder dunkles Design wählen" title="Helles / dunkles Design">
+      <svg class="ico-sol" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+      <svg class="ico-luna" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- HUECO DE ANUNCIO (cabecera). Desactivado: se activa en web/plantilla/config.json -->
+<aside class="hueco-anuncio" data-hueco="cabecera" data-activo="false" hidden aria-hidden="true"></aside>
+
+<main id="contenido" class="contenedor">
+<div class="cabeza-pagina">
+  <div class="migas"><a href="../../../de/rechner/index.html">Rechner</a> › Festgeld-Rechner</div>
+  <h1>Festgeld Rechner: Bruttozinsen nach Zinssatz und Laufzeit</h1>
+  <p class="entradilla">Tragen Sie ein, wie viel Sie anlegen, zu welchem Zinssatz und für wie viele Monate. Der Rechner zeigt die Zinsen vor Steuern und das Kapital am Ende.</p>
+  <div class="aviso aviso-sobrio" role="note">
+    <div><strong>Bruttozinsen, vor Steuern.</strong>
+      <p>Das Ergebnis berücksichtigt keine Steuern, Gebühren oder Vorfälligkeitsentschädigungen. Es ist eine unverbindliche Beispielrechnung mit dem Zinssatz und der Laufzeit, die Sie eingeben, und kein Angebot einer Bank. Maßgeblich sind die Bedingungen Ihrer Bank.</p></div>
+  </div>
+</div>
+
+<style>
+/* Calculadoras de la fábrica · diseño minimalista de tres colores: tinta/gris (neutro), un acento y un color de alerta.
+   Usa las variables del sitio (claro y oscuro). Sin fuentes web ni recursos externos. */
+.cx{--cx-tinta:var(--texto);--cx-gris:var(--texto-2);--cx-suave:var(--texto-3);--cx-linea:var(--borde);--cx-acento:var(--acento);--cx-alerta:var(--mal);
+  --cx-fondo:var(--superficie);--cx-sub:var(--superficie-2);margin-top:1.5rem}
+.cx *{box-sizing:border-box}
+.cx-cab{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.cx-cab h2{margin:0;font-size:1.25rem;font-weight:650;letter-spacing:-.01em}
+.cx-ejemplo{margin:0;font-size:.82rem;color:var(--cx-suave)}
+.cx-grid{display:grid;gap:1.25rem;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}
+@media (max-width:820px){.cx-grid{grid-template-columns:minmax(0,1fr)}}
+.cx-panel,.cx-resultado{background:var(--cx-fondo);border:1px solid var(--cx-linea);border-radius:16px;padding:1.5rem}
+@media (max-width:520px){.cx-panel,.cx-resultado{padding:1.1rem;border-radius:14px}}
+.cx-resultado{position:sticky;top:72px}
+@media (max-width:820px){.cx-resultado{position:static}}
+.cx-campos{display:grid;gap:1.35rem}
+.cx-fila2{display:grid;gap:1.35rem;grid-template-columns:1fr 1fr}
+@media (max-width:520px){.cx-fila2{grid-template-columns:1fr}}
+.cx-campo label,.cx-campo .cx-etq{display:block;font-size:.86rem;font-weight:600;color:var(--cx-gris);margin:0 0 .4rem}
+.cx-entrada{display:flex;align-items:center;border:1px solid var(--borde-fuerte);border-radius:10px;background:var(--cx-fondo);padding:0 .8rem;transition:border-color .15s,box-shadow .15s}
+.cx-entrada:focus-within{border-color:var(--cx-acento);box-shadow:0 0 0 3px var(--acento-suave)}
+.cx-entrada input{flex:1;min-width:0;border:0;background:transparent;color:var(--cx-tinta);font:inherit;font-size:1.15rem;font-weight:600;padding:.6rem 0;min-height:46px;outline:0;font-variant-numeric:tabular-nums;width:100%}
+.cx-entrada input::-webkit-inner-spin-button{opacity:.4}
+.cx-uni{color:var(--cx-suave);font-weight:600;margin-left:.5rem;white-space:nowrap}
+.cx-campo select{width:100%;font:inherit;font-size:1rem;color:var(--cx-tinta);background:var(--cx-fondo);border:1px solid var(--borde-fuerte);border-radius:10px;padding:.6rem .8rem;min-height:46px}
+.cx-campo select:focus-visible,.cx-campo select:focus{border-color:var(--cx-acento);outline:3px solid var(--acento-suave)}
+.cx-rango{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:.35rem 0 0;cursor:pointer;display:block}
+.cx-rango::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--cx-acento) var(--cx-p,0%),var(--cx-linea) var(--cx-p,0%))}
+.cx-rango::-moz-range-track{height:4px;border-radius:2px;background:var(--cx-linea)}
+.cx-rango::-moz-range-progress{height:4px;border-radius:2px;background:var(--cx-acento)}
+.cx-rango::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--cx-fondo);border:2px solid var(--cx-acento);margin-top:-9px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.cx-rango::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--cx-fondo);border:2px solid var(--cx-acento)}
+.cx-rango:focus-visible{outline:3px solid var(--acento-suave);outline-offset:2px;border-radius:6px}
+.cx-rango:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--acento-suave)}
+.cx-ayuda{font-size:.8rem;color:var(--cx-suave);margin:.35rem 0 0}
+.cx-sub{margin:1.6rem 0 .9rem;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cx-suave);font-weight:700}
+.cx-seg{display:inline-flex;border:1px solid var(--borde-fuerte);border-radius:10px;padding:3px;gap:2px;background:var(--cx-sub);flex-wrap:wrap}
+.cx-seg label{margin:0;cursor:pointer}
+.cx-seg input{position:absolute;opacity:0;pointer-events:none}
+.cx-seg span{display:block;padding:.45rem .9rem;border-radius:7px;font-size:.9rem;font-weight:600;color:var(--cx-gris);min-height:36px;display:flex;align-items:center}
+.cx-seg input:checked+span{background:var(--cx-fondo);color:var(--cx-acento);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.cx-seg input:focus-visible+span{outline:3px solid var(--cx-acento);outline-offset:1px}
+.cx-modo{margin:0 0 1.35rem;padding:0;border:0}
+.cx-modo legend{font-size:.86rem;font-weight:600;color:var(--cx-gris);padding:0;margin-bottom:.45rem}
+/* resultado */
+.cx-etq-res{font-size:.86rem;font-weight:600;color:var(--cx-gris);margin:0}
+.cx-cifra{font-size:clamp(2.5rem,1.6rem + 4vw,3.6rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:.25rem 0 .2rem;color:var(--cx-acento);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cx-cifra small{font-size:.38em;font-weight:600;color:var(--cx-gris);letter-spacing:0;margin-left:.3rem}
+.cx-nota-cifra{margin:0;font-size:.86rem;color:var(--cx-suave)}
+.cx-desglose{margin:1.3rem 0 0;padding:0;list-style:none;border-top:1px solid var(--cx-linea)}
+.cx-desglose li{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--cx-linea);font-size:.95rem}
+.cx-desglose span{color:var(--cx-gris)}
+.cx-desglose b{font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
+.cx-error{margin:0;padding:.8rem 1rem;border-radius:10px;border:1px solid var(--cx-alerta);color:var(--cx-alerta);font-size:.95rem;background:transparent}
+.cx-indicador{margin:1.2rem 0 0;padding:.85rem 1rem;border-radius:12px;background:var(--cx-sub);border-left:4px solid var(--cx-acento);font-size:.92rem}
+.cx-indicador.fuera{border-left-color:var(--cx-alerta)}
+.cx-indicador b{font-variant-numeric:tabular-nums}
+.cx-indicador p{margin:0}
+.cx-indicador p+p{margin-top:.4rem}
+.cx-indicador small{display:block;margin-top:.45rem;color:var(--cx-suave);font-size:.78rem;line-height:1.4}
+/* gráficos */
+.cx-graf{margin-top:1.5rem}
+.cx-graf h3{margin:0 0 .6rem;font-size:.95rem;font-weight:650}
+.cx-graf svg{display:block;width:100%;height:auto;overflow:visible}
+.cx-leyenda{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin:0 0 .6rem;font-size:.84rem;color:var(--cx-gris)}
+.cx-leyenda span{display:inline-flex;align-items:center;gap:.4rem}
+.cx-leyenda i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.cx-a{fill:var(--cx-acento)}.cx-b{fill:var(--cx-suave);opacity:.55}.cx-c{fill:var(--cx-tinta);opacity:.8}
+.cx-la{stroke:var(--cx-acento);fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.cx-lb{stroke:var(--cx-suave);fill:none;stroke-width:2;stroke-dasharray:5 4}
+.cx-eje{stroke:var(--cx-linea);stroke-width:1}
+.cx-txt{fill:var(--cx-suave);font-size:11px;font-family:inherit}
+.cx-txt-f{fill:var(--cx-tinta);font-size:12px;font-weight:600;font-family:inherit}
+.cx-barra{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--cx-linea)}
+.cx-barra i{display:block;height:100%}
+.cx-tabla{margin-top:1.2rem}
+.cx-tabla summary{cursor:pointer;color:var(--cx-acento);font-weight:600;font-size:.92rem}
+.cx-tabla table{margin-top:.6rem;font-size:.88rem}
+.cx-acciones{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.cx-boton{font:inherit;font-size:.9rem;font-weight:600;color:var(--cx-acento);background:transparent;border:1px solid var(--cx-acento);border-radius:10px;padding:.5rem 1rem;min-height:42px;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem}
+.cx-boton:hover{background:var(--acento-suave)}
+.cx-boton:focus-visible{outline:3px solid var(--acento-suave);outline-offset:2px}
+.cx-estado{font-size:.86rem;color:var(--cx-gris)}
+.cx-oculto{display:none!important}
+/* aviso sobrio (sustituye al recuadro amarillo) */
+.aviso.aviso-sobrio{background:transparent;border:0;border-left:3px solid var(--acento);border-radius:0;color:var(--texto-2);padding:.2rem 0 .2rem 1rem;margin:1.2rem 0}
+.aviso.aviso-sobrio svg{display:none}
+.aviso.aviso-sobrio strong{display:block;color:var(--texto);font-size:1rem;font-weight:650}
+.aviso.aviso-sobrio p{font-size:.92rem;margin:.25rem 0 0;max-width:70ch}
+.cx-seccion{margin-top:2.2rem}
+.cx-seccion .tarjeta{border-radius:16px;box-shadow:none}
+.cx .num{font-variant-numeric:tabular-nums}
+.cx-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
+.cx-chip{font-size:.78rem;font-weight:600;padding:.2rem .6rem;border-radius:999px;background:var(--acento-suave);color:var(--cx-acento)}
+@media print{.cx-boton,.cx-rango{display:none}}
+
+</style>
+
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">Berechnen Sie die Zinsen Ihres Festgelds</h2><p class="cx-ejemplo">Beispielwerte: ersetzen Sie sie durch die Werte Ihres Festgelds.</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <div class="cx-campo"><label for="c-capital">Angelegter Betrag</label>
+          <div class="cx-entrada"><input id="c-capital" type="number" inputmode="decimal"><span class="cx-uni">€</span></div>
+          <input class="cx-rango" id="s-capital" type="range" aria-label="Angelegter Betrag"></div>
+        <div class="cx-campo"><span class="cx-etq">Die Verzinsung erfolgt</span>
+          <div class="cx-seg"><label for="c-clase-tae"><input type="radio" name="clase" id="c-clase-tae" value="tae" checked><span>Mit Zinseszins</span></label><label for="c-clase-tin"><input type="radio" name="clase" id="c-clase-tin" value="tin"><span>Ohne Zinseszins</span></label></div>
+          <p class="cx-ayuda" id="r-ayuda-clase"></p></div>
+        <div class="cx-fila2">
+          <div class="cx-campo"><label for="c-tipo" id="e-tipo">Zinssatz pro Jahr</label>
+            <div class="cx-entrada"><input id="c-tipo" type="number" inputmode="decimal"><span class="cx-uni">%</span></div>
+            <input class="cx-rango" id="s-tipo" type="range" aria-label="Zinssatz pro Jahr"></div>
+          <div class="cx-campo"><label for="c-plazo_meses">Laufzeit</label>
+            <div class="cx-entrada"><input id="c-plazo_meses" type="number" inputmode="numeric"><span class="cx-uni">Monate</span></div>
+            <input class="cx-rango" id="s-plazo_meses" type="range" aria-label="Laufzeit"></div>
+        </div>
+        <p class="cx-ayuda">Das Ergebnis ist vor Steuern: es wird nichts abgezogen.</p>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">Bruttozinsen (vor Steuern)</p>
+        <div class="cx-cifra num" id="r-intereses">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>Kapital plus Bruttozinsen</span><b id="r-total">—</b></li>
+          <li><span>Bruttorendite über die Laufzeit</span><b id="r-rentab">—</b></li>
+          <li><span id="r-etq-tae">Zinssatz p. a. (den Sie angegeben haben)</span><b id="r-tae">—</b></li>
+        </ul>
+        <div class="cx-graf" id="g-cont">
+          <h3>Aufgelaufene Bruttozinsen, Monat für Monat</h3>
+          <div class="cx-leyenda"><span><i style="background:var(--cx-acento)"></i>Aufgelaufene Bruttozinsen</span></div>
+          <div id="g-barras"></div>
+          <p class="cx-ayuda cx-leer" id="r-leer" aria-hidden="true"></p>
+        </div>
+        <details class="cx-tabla"><summary>Tabelle nach Monaten anzeigen</summary><div class="tabla-scroll"><table><thead><tr><th>Monat</th><th class="n">Aufgelaufene Bruttozinsen</th><th class="n">Kapital plus Zinsen</th></tr></thead><tbody id="r-tabla"></tbody></table></div></details>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">Link mit meinen Werten kopieren</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="seccion" aria-labelledby="t-metodo">
+  <h2 id="t-metodo">So wird gerechnet</h2>
+  <div class="tarjeta">
+    <p class="formula-calc">Mit Zinseszins: Zinsen = K · ((1 + p)<sup>Monate/12</sup> − 1). Ohne Zinseszins (Auszahlung am Laufzeitende): Zinsen = K · p · Monate/12. Gleichwertiger Jahreszins mit Zinseszins = (1 + p · Monate/12)<sup>12/Monate</sup> − 1. K ist der angelegte Betrag, p der Zinssatz als Dezimalzahl.</p>
+    <p class="nota-metodo">Festgeld ist laut BaFin eine Geldanlage mit fester Laufzeit und garantiertem Zinssatz. Mit Zinseszins gilt die Formel der Deutschen Bundesbank für das Endkapital: KV = KA × (1 + p/100)^n; wir wenden sie auf die Laufzeit als Monate/12 eines Jahres an (n = Monate/12). Ohne Zinseszins werden die Zinsen mit dem Zinssatz auf das Anfangskapital für die Laufzeit berechnet und am Laufzeitende ausgezahlt. Der gleichwertige Jahreszins mit Zinseszins ist unsere eigene Umrechnung. Das Ergebnis ist brutto: ohne Steuern. Ihr konkreter Fall kann abweichen.</p>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="t-texto">
+  <h2 id="t-texto">Festgeld: Bruttozinsen für jede Laufzeit in Monaten</h2>
+  <div class="tarjeta texto-redactado">
+<p>Festgeld ist laut BaFin eine Geldanlage mit fester Laufzeit und garantiertem Zinssatz. Weil Laufzeiten selten genau ein Jahr betragen, rechnet dieser Rechner Zinssatz und Monate in Euro Bruttozinsen um, also vor Steuern, und nennt Ihnen das Kapital am Laufzeitende.</p>
+<h3>Mit und ohne Zinseszins</h3>
+<p>Die Bundesbank erklärt in ihrem Schülerbuch »Geld verstehen« das Endkapital mit der Formel KV = KA × (1 + p/100) hoch n. Der Rechner nutzt diese Idee mit n = Monate geteilt durch 12:</p>
+<ul><li>mit Zinseszins: Zinsen = Kapital × ((1 + p) hoch Monate/12 − 1)</li><li>ohne Zinseszins, Auszahlung am Ende: Zinsen = Kapital × p × Monate/12</li></ul>
+<p>Im zweiten Fall wird zusätzlich der gleichwertige Jahreszins angezeigt, damit Sie das Angebot mit Zinseszins-Angeboten vergleichen können.</p>
+<h3>Beispiel: 10.000 € bei 3 %</h3>
+<ul><li>12 Monate mit Zinseszins: 300,00 € Zinsen, Endkapital 10.300,00 €, Gesamtrendite 3,00 %.</li><li>24 Monate: 609,00 € Zinsen und 10.609,00 € am Ende. Das zweite Jahr bringt mehr, weil es auf einem höheren Betrag aufbaut.</li></ul>
+<h3>Beispiel: lange Laufzeit</h3>
+<p>Bei 1.000 € und 3 % ergeben 60 Monate mit Zinseszins 159,27 €. Ohne Zinseszins sind es bei 24 Monaten genau 60,00 €. So sehen Sie, wie stark Laufzeit und Verzinsungsart das Ergebnis verändern.</p>
+<h3>Beispiel: Zinsen am Laufzeitende</h3>
+<p>10.000 € zu 4 % für 6 Monate ohne Zinseszins bringen 200,00 €, das Endkapital liegt bei 10.200,00 € und die Gesamtrendite bei 2,00 %. Der gleichwertige Jahreszins beträgt 4,04 %. Aus 5.000 € zu 2,4 % werden in 18 Monaten 180,00 € Zinsen, aus 8.000 € zu 3,5 % in einem Monat 23,33 €. Bei 1.000 € und 10 % mit Zinseszins über 6 Monate sind es 48,81 €.</p>
+<h3>Was nicht berücksichtigt wird</h3>
+<ul><li>Steuern: Das Ergebnis ist brutto.</li><li>Vorzeitige Kündigung, Sonderkonditionen oder zeitlich begrenzte Lockzinsen.</li><li>Zinsänderungen: Der eingegebene Satz gilt für die gesamte Laufzeit.</li><li>Bei einem Zinssatz von null betragen die Zinsen 0,00 €, etwa bei 20.000 €.</li></ul>
+<p>Nutzen Sie den Rechner, um Angebote auf gleicher Basis zu vergleichen, und prüfen Sie die Bedingungen bei Ihrer Bank.</p>
+  </div>
+</section>
+
+<section class="seccion relacionadas" aria-labelledby="t-rel"><h2 id="t-rel">Weitere Rechner</h2><div class="tarjeta"><ul><li><a href="../1rm-rechner-maximalkraft/index.html">1RM-Rechner: Maximalkraft fürs Krafttraining schätzen</a></li><li><a href="../autokauf-welches-einkommen-brauche-ich/index.html">Autokauf: welches Einkommen brauchen Sie für diesen Wagen?</a></li><li><a href="../bmi-rechner-body-mass-index/index.html">BMI-Rechner: Body-Mass-Index für Erwachsene berechnen</a></li><li><a href="../index.html">Alle Rechner (Deutschland)</a></li><li><a href="../../../calculadoras/calculadora-deposito-plazo-fijo-intereses/index.html" hreflang="es" lang="es">Español (España)</a></li><li><a href="../../../en-us/calculators/cd-interest-calculator-apy-term/index.html" hreflang="en-US" lang="en-US">English (United States)</a></li><li><a href="../../../fr/calculateurs/calculateur-depot-a-terme-interets-bruts/index.html" hreflang="fr-FR" lang="fr-FR">Français (France)</a></li><li><a href="../../../it/calcolatori/calcolatore-deposito-vincolato-interessi-lordi/index.html" hreflang="it-IT" lang="it-IT">Italiano (Italia)</a></li><li><a href="../../../en-gb/calculators/fixed-term-savings-interest-calculator-aer/index.html" hreflang="en-GB" lang="en-GB">English (United Kingdom)</a></li></ul></div></section>
+<section class="seccion" aria-labelledby="t-fuentes">
+  <h2 id="t-fuentes">Quellen</h2>
+  <div class="tarjeta"><ul class="lista-fuentes">
+<li><strong>Deutsche Bundesbank, «Geld verstehen» (Schülerbuch, Auflage 2023), Abschnitt 4.2 «Zins und Zinseszins», M6: «KV = KA x (1 + p/100)^n»; BaFin, «Festgeld»: «Festgeld ist eine Geldanlage mit fester Laufzeit und garantiertem Zinssatz»</strong>. <a href="https://www.bundesbank.de/resource/blob/614440/e4ae5aed094f60ac21b0bed7efc668d2/mL/geld-verstehen-data.pdf" rel="noopener noreferrer">Link zur Quelle</a> (amtliche Quelle). Formel am 21.12.2026 mit 11 Testfällen geprüft.</li>
+<li>Deutsche Bundesbank, Geld verstehen, Schülerbuch (Auflage 2023), <a href="https://www.bundesbank.de/resource/blob/614440/e4ae5aed094f60ac21b0bed7efc668d2/mL/geld-verstehen-data.pdf" rel="noopener noreferrer">https://www.bundesbank.de/resource/blob/614440/e4ae5aed094f60ac21b0bed7efc668d2/mL/geld-verstehen-data.pdf</a> (abierto el 21/12/2026), 4.2 «Zins und Zinseszins», M5 y M6: «Die Formel, um den Zinseszins zu berechnen, lautet: KV = KA x (1 + p/100)^n» (KV Endkapital, KA Anfangskapital, p Zinssatz, n Anzahl der Jahre); ejemplo: 1.000 € a 3 % durante 5 años = 1.159,27 €; 1.000 € a 3 % durante 2 años = 1.060,90 € («mit Zinseszins» frente a «ohne Zinseszins» en el gráfico M5).</li>
+<li>BaFin, Festgeld, <a href="https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/geldanlage/spareinlagen/festgeld/festgeld_node.html" rel="noopener noreferrer">https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/geldanlage/spareinlagen/festgeld/festgeld_node.html</a> (abierta el 21/12/2026): «Festgeld ist eine Geldanlage mit fester Laufzeit und garantiertem Zinssatz, den die Bank mit der Kundin oder dem Kunden vorab vereinbart.»; «Die Laufzeit reicht von einem Monat bis zu mehreren Jahren.»; «Nach Ablauf der Laufzeit überweist die Bank Ihr Geld samt Zinsen auf das vereinbarte Referenzkonto». Ninguna de las dos fuentes escribe la fórmula para fracciones de año: aplicarla con n = Monate/12 y los intereses al vencimiento sin Zinseszins (Zinssatz × Laufzeit) es aritmética propia; los esperados de los casos salen de cálculo a mano y de una simulación en Decimal de 60 cifras.</li>
+  </ul>
+  <p class="ayuda">Die Berechnung wird automatisch mit unabhängig gelösten Testfällen geprüft. Der Text wurde mit KI-Unterstützung verfasst und von der automatischen Qualitätskontrolle geprüft (Quelle, Formel, Zahlen und Originalität).</p></div>
+</section>
+
+</main>
+
+<!-- HUECO DE ANUNCIO (pie). Desactivado. -->
+<aside class="hueco-anuncio" data-hueco="pie" data-activo="false" hidden aria-hidden="true"></aside>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p><strong>Cifra Útil</strong> · Rechner mit amtlichen Quellen für Deutschland.</p>
+    <p>Jede Seite nennt ihre Quelle und die verwendete Formel.</p>
+    <p>Diese Website ist mit keiner öffentlichen Stelle verbunden und wird von keiner gefördert oder gebilligt. Keine Cookies und keine Anfragen an andere Server: Alle Berechnungen laufen in Ihrem Browser.</p>
+    <p class="pie__meta">Quellen geprüft am: 21.12.2026 · Seite erstellt: 21.12.2026 · <a href="../../../aviso-legal.html" hreflang="es" lang="es">Impressum und Rechtliches (spanisch)</a> · <a href="../../../privacidad.html" hreflang="es" lang="es">Datenschutz (spanisch)</a></p>
+  </div>
+</footer>
+
+<!-- BANNER DE COOKIES. Desactivado: el sitio no usa cookies. Solo se mostraría si se activa en config.json. -->
+<div class="banner-cookies" id="banner-cookies" data-activo="false" role="dialog" aria-label="Diese Website verwendet keine eigenen Cookies und keine Cookies Dritter." hidden>
+  <p>Diese Website verwendet keine eigenen Cookies und keine Cookies Dritter.</p>
+  <button type="button" data-cerrar-banner>Verstanden</button>
+</div>
+
+<script>
+/* JS común a todas las páginas. Sin red, sin cookies. */
+(function () {
+  var raiz = document.documentElement;
+  var boton = document.getElementById('boton-tema');
+  function temaEfectivo() {
+    if (raiz.dataset.theme) return raiz.dataset.theme;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  if (boton) {
+    boton.addEventListener('click', function () {
+      var nuevo = temaEfectivo() === 'dark' ? 'light' : 'dark';
+      raiz.dataset.theme = nuevo;
+      try { localStorage.setItem('tema', nuevo); } catch (e) { /* modo privado: sin persistencia */ }
+      document.dispatchEvent(new CustomEvent('tema-cambiado'));
+    });
+  }
+  // Huecos de anuncio y banner de cookies: solo se muestran si la plantilla los activa.
+  document.querySelectorAll('.hueco-anuncio').forEach(function (h) {
+    if (h.dataset.activo === 'true') { h.hidden = false; h.removeAttribute('aria-hidden'); }
+  });
+  var banner = document.getElementById('banner-cookies');
+  if (banner && banner.dataset.activo === 'true') {
+    banner.hidden = false;
+    banner.querySelector('[data-cerrar-banner]').addEventListener('click', function () { banner.hidden = true; });
+  }
+})();
+
+</script>
+<script id="calc-puro">
+/* Cálculo puro (sin DOM). Misma lógica que fabrica/formulas/deposito_plazo_fijo.py */
+function num(x){return (x===''||x===null||x===undefined)?NaN:Number(x);}
+function intereses(c,t,clase,m){
+  if(clase==='tae')return c*(Math.pow(1+t/100,m/12)-1);
+  return c*t/100*m/12;
+}
+function detalle(e){
+  var c=num(e.capital),t=num(e.tipo),clase=e.clase,m=num(e.plazo_meses);
+  if(!(c>0&&c<=1e9))return {error:'capital'};
+  if(!(t>=0&&t<=100))return {error:'tipo'};
+  if(clase!=='tae'&&clase!=='tin')return {error:'clase'};
+  if(!(m>=1&&m<=120&&m===Math.floor(m)))return {error:'plazo_meses'};
+  var i=intereses(c,t,clase,m),tae=(clase==='tae')?t:(Math.pow(1+t/100*m/12,12/m)-1)*100,tabla=[];
+  for(var k=1;k<=m;k++)tabla.push({mes:k,intereses:intereses(c,t,clase,k)});
+  return {intereses_brutos:i,total_bruto:c+i,rentabilidad_total:i/c*100,tae_equivalente:tae,tabla:tabla};
+}
+function calcular(e){var d=detalle(e);return d.error?null:d.intereses_brutos;}
+
+</script>
+<script id="calc-i18n">var I18N={"t":{"titulo":"Berechnen Sie die Zinsen Ihres Festgelds","ejemplo":"Beispielwerte: ersetzen Sie sie durch die Werte Ihres Festgelds.","capital":"Angelegter Betrag","clase":"Die Verzinsung erfolgt","clase_tae":"Mit Zinseszins","clase_tin":"Ohne Zinseszins","tipo":"Zinssatz pro Jahr","tipo_tae":"Zinssatz p. a. (mit Zinseszins)","tipo_tin":"Zinssatz p. a. (Auszahlung am Laufzeitende)","plazo_meses":"Laufzeit","uni_meses":"Monate","ayuda_tae":"Mit Zinseszins werden die Zinsen dem Kapital hinzugefügt und tragen selbst Zinsen, wie es die Bundesbank erklärt.","ayuda_tin":"Ohne Zinseszins werden die Zinsen auf das Anfangskapital berechnet und am Laufzeitende ausgezahlt.","ayuda_impuestos":"Das Ergebnis ist vor Steuern: es wird nichts abgezogen.","res_intereses":"Bruttozinsen (vor Steuern)","res_total":"Kapital plus Bruttozinsen","res_rentab":"Bruttorendite über die Laufzeit","res_tae":"Zinssatz p. a. (den Sie angegeben haben)","res_tae_eq":"Gleichwertiger Jahreszins mit Zinseszins","graf_titulo":"Aufgelaufene Bruttozinsen, Monat für Monat","leg_intereses":"Aufgelaufene Bruttozinsen","tabla_resumen":"Tabelle nach Monaten anzeigen","th_mes":"Monat","th_intereses":"Aufgelaufene Bruttozinsen","th_total":"Kapital plus Zinsen","nota_cifra":"Nach {m} Monaten, vor Steuern","aria_graf":"Aufgelaufene Bruttozinsen pro Monat","leer":"Monat {m}: Bruttozinsen {i} · gesamt {t}","voz":"Bruttozinsen von {i}; Kapital plus Bruttozinsen {t}.","copiar":"Link mit meinen Werten kopieren","enlace_copiado":"Link kopiert. Ihre Werte stehen nur in der Adresse und werden nirgendwohin gesendet.","uni_anios":"Jahre","por_mes":"/Monat"},"err":{"capital":"Der Betrag muss größer als 0 sein.","tipo":"Der Zinssatz muss zwischen 0 % und 100 % liegen.","clase":"Wählen Sie, ob die Verzinsung mit oder ohne Zinseszins erfolgt.","plazo_meses":"Die Laufzeit muss eine ganze Zahl von Monaten zwischen 1 und 120 sein."},"c":{"copiar":"Link mit meinen Werten kopieren","enlace_copiado":"Link kopiert. Ihre Werte stehen nur in der Adresse und werden nirgendwohin gesendet.","ejemplo":"Beispielwerte: ersetzen Sie sie durch Ihre eigenen.","uni_anios":"Jahre","por_mes":"/Monat"}};var CFG={"campos":{"capital":{"min":1,"max":1000000000,"rmin":500,"rmax":200000,"paso_rango":500,"valor":10000},"tipo":{"min":0,"max":100,"rmin":0,"rmax":10,"paso_rango":0.05,"valor":3},"plazo_meses":{"min":1,"max":120,"rmin":1,"rmax":60,"paso_rango":1,"valor":12}},"locale":"de-DE","moneda":"EUR"};</script>
+<script id="calc-ui">
+/* Ayudas de interfaz comunes a las calculadoras (sin red, sin cookies, sin fetch).
+   Necesita las variables I18N (textos del idioma) y CFG (locale, moneda, campos, norma) que incrusta la página. */
+function $(id){return document.getElementById(id);}
+var _nf={};
+function _formato(o){var k=JSON.stringify(o);return _nf[k]||(_nf[k]=new Intl.NumberFormat(CFG.locale,o));}
+function fmt(x,d){d=d===undefined?0:d;return _formato({minimumFractionDigits:d,maximumFractionDigits:d}).format(x);}
+function dinero(x,d){d=d===undefined?2:d;return _formato({style:'currency',currency:CFG.moneda,minimumFractionDigits:d,maximumFractionDigits:d}).format(x);}
+function corto(x){return _formato({notation:'compact',maximumFractionDigits:1}).format(x);}
+function pct(x,d){return fmt(x,d===undefined?1:d)+' %';}
+function escapar(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function T(k,v){var s=(I18N.t&&I18N.t[k]!==undefined)?I18N.t[k]:(I18N.c&&I18N.c[k]!==undefined?I18N.c[k]:k);if(v)for(var n in v)s=s.split('{'+n+'}').join(v[n]);return s;}
+function nodo(id){return $(id);}
+
+/* Campos numéricos con deslizador sincronizado: #c-<id> (número) y #s-<id> (deslizador, opcional). Los rangos salen de CFG.campos. */
+function conf(id){return (CFG.campos&&CFG.campos[id])||{};}
+function pintarRango(s){var mn=+s.min,mx=+s.max,v=+s.value;s.style.setProperty('--cx-p',(mx>mn?Math.max(0,Math.min(100,(v-mn)/(mx-mn)*100)):0)+'%');}
+function iniciarCampo(id){
+  var n=$('c-'+id),s=$('s-'+id),c=conf(id);if(!n)return;
+  if(c.min!==undefined)n.min=c.min;if(c.max!==undefined)n.max=c.max;n.step=c.step||'any';
+  if(c.valor!==undefined&&n.value==='')n.value=c.valor;
+  if(s){s.min=c.rmin!==undefined?c.rmin:c.min;s.max=c.rmax!==undefined?c.rmax:c.max;s.step=c.paso_rango||1;s.value=n.value;pintarRango(s);}
+}
+function ligarCampo(id,alCambiar){
+  var n=$('c-'+id),s=$('s-'+id);if(!n)return;
+  n.addEventListener('input',function(){if(s){s.value=n.value;pintarRango(s);}alCambiar();});
+  n.addEventListener('change',alCambiar);
+  if(s)s.addEventListener('input',function(){n.value=s.value;pintarRango(s);alCambiar();});
+}
+function sincronizar(id){var n=$('c-'+id),s=$('s-'+id);if(n&&s){s.value=n.value;pintarRango(s);}}
+function leerCampos(prefijo,ids){var e={};ids.forEach(function(k){var el=$(prefijo+k);if(el)e[k]=el.value;});return e;}
+function escuchar(prefijo,ids,fn){ids.forEach(function(k){var el=$(prefijo+k);if(el){el.addEventListener('input',fn);el.addEventListener('change',fn);}});}
+
+/* Errores: puro.js devuelve un código (el nombre del campo); el texto sale de I18N.err */
+function mostrarError(cod){
+  var er=$('c-error'),rs=$('c-res');
+  if(cod){er.textContent=(I18N.err&&I18N.err[cod])||cod;er.classList.remove('cx-oculto');rs.classList.add('cx-oculto');}
+  else{er.classList.add('cx-oculto');rs.classList.remove('cx-oculto');}
+}
+
+/* Enlace con tus datos: los parámetros van en la URL (?precio=...), se leen y se escriben solo en el navegador. */
+function parametrosUrl(ids,radios){
+  var p;try{p=new URLSearchParams(location.search);}catch(e){return;}
+  ids.forEach(function(k){if(p.has(k)){var el=$('c-'+k);if(el){el.value=p.get(k);}}});
+  (radios||[]).forEach(function(r){if(p.has(r)){var el=document.querySelector('input[name="'+r+'"][value="'+p.get(r)+'"]');if(el)el.checked=true;}});
+}
+function enlaceActual(ids,radios){
+  var q=[];ids.forEach(function(k){var el=$('c-'+k);if(el&&el.value!=='')q.push(k+'='+encodeURIComponent(el.value));});
+  (radios||[]).forEach(function(r){var el=document.querySelector('input[name="'+r+'"]:checked');if(el)q.push(r+'='+encodeURIComponent(el.value));});
+  return location.origin+location.pathname+(q.length?'?'+q.join('&'):'');
+}
+function iniciarCopiar(ids,radios){
+  var b=$('c-copiar'),est=$('c-copiado');if(!b)return;
+  b.addEventListener('click',function(){
+    var u=enlaceActual(ids,radios),ok=function(){est.textContent=T('enlace_copiado');setTimeout(function(){est.textContent='';},3500);};
+    function respaldo(){var t=document.createElement('textarea');t.value=u;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var r=false;try{r=document.execCommand('copy');}catch(e){}document.body.removeChild(t);if(r)ok();else est.textContent=u;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,respaldo);}else respaldo();
+  });
+}
+
+/* Gráficos SVG propios */
+function escala(max){if(!(max>0))return {paso:1,tope:1};var paso=Math.pow(10,Math.floor(Math.log(max/4)/Math.LN10)),m=[1,2,2.5,5,10];for(var i=0;i<m.length;i++){if(max/(paso*m[i])<=5){paso*=m[i];break;}}return {paso:paso,tope:Math.ceil(max/paso-1e-9)*paso};}
+function ejeY(W,H,ml,mr,mt,mb,tope,paso,Y){var h='';for(var v=0;v<=tope+1e-9;v+=paso){h+='<line class="cx-eje" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'"/><text class="cx-txt" x="'+(ml-8)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end">'+corto(v)+'</text>';}return h;}
+/* Lectura al pasar el ratón o al tocar: llama a cb(indice) que devuelve {x, texto}; mueve la guía vertical y escribe la lectura */
+function interactivo(cont,svgW,n,xDe,cb){
+  var svg=cont.querySelector('svg'),guia=cont.querySelector('.cx-guia'),leer=cont.querySelector('.cx-leer');if(!svg||!guia||!leer)return;
+  function ir(ev){var r=svg.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*svgW,best=0,bd=1e9;for(var i=0;i<n;i++){var d=Math.abs(xDe(i)-x);if(d<bd){bd=d;best=i;}}
+    var o=cb(best);guia.setAttribute('x1',o.x);guia.setAttribute('x2',o.x);guia.style.display='';leer.textContent=o.texto;}
+  svg.addEventListener('pointermove',ir);svg.addEventListener('pointerdown',ir);
+  svg.addEventListener('pointerleave',function(){guia.style.display='none';leer.textContent=leer.getAttribute('data-defecto')||'';});
+}
+
+(function(){
+  var ids=['capital','tipo','plazo_meses'];
+  ids.forEach(iniciarCampo);parametrosUrl(ids,['clase']);ids.forEach(sincronizar);
+  var voz=null;
+  function clase(){var r=document.querySelector('input[name="clase"]:checked');return r?r.value:'tae';}
+  function barras(d,cap){
+    var tabla=d.tabla,t=tabla.length,W=640,H=250,ml=52,mr=8,mt=10,mb=28,max=d.intereses_brutos;
+    var top=escala(max||1),paso=(W-ml-mr)/t,bw=Math.max(2,Math.min(34,paso*0.68)),Y=function(v){return mt+(1-v/top.tope)*(H-mt-mb);},X=function(k){return ml+paso*k+paso/2;};
+    var h='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+escapar(T('aria_graf'))+'">'+ejeY(W,H,ml,mr,mt,mb,top.tope,top.paso,Y);
+    var cada=Math.max(1,Math.ceil(t/8));
+    tabla.forEach(function(r,k){
+      var yt=Y(r.intereses),x=(X(k)-bw/2).toFixed(1);
+      h+='<rect class="cx-a" x="'+x+'" y="'+yt.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(0,Y(0)-yt).toFixed(1)+'" rx="1.5"/>';
+      if((k+1)%cada===0||k===t-1)h+='<text class="cx-txt" x="'+X(k).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle">'+r.mes+'</text>';
+    });
+    h+='<line class="cx-guia cx-eje" y1="'+mt+'" y2="'+(H-mb)+'" style="display:none;stroke:var(--cx-gris)"/></svg>';
+    $('g-barras').innerHTML=h;
+    var leer=$('r-leer');leer.textContent='';
+    interactivo($('g-cont'),W,t,X,function(i){var r=tabla[i];return {x:X(i),texto:T('leer',{m:r.mes,i:dinero(r.intereses,2),t:dinero(cap+r.intereses,2)})};});
+  }
+  function pintar(){
+    var e=leerCampos('c-',ids);e.clase=clase();
+    var tae=e.clase==='tae';
+    $('e-tipo').textContent=T(tae?'tipo_tae':'tipo_tin');
+    $('r-ayuda-clase').textContent=T(tae?'ayuda_tae':'ayuda_tin');
+    $('r-etq-tae').textContent=T(tae?'res_tae':'res_tae_eq');
+    var d=detalle(e);
+    if(d.error){mostrarError(d.error);return;}
+    mostrarError('');
+    var cap=+e.capital;
+    $('r-intereses').textContent=dinero(d.intereses_brutos,2);
+    $('r-nota').textContent=T('nota_cifra',{m:fmt(+e.plazo_meses,0)});
+    $('r-total').textContent=dinero(d.total_bruto,2);
+    $('r-rentab').textContent=pct(d.rentabilidad_total,2);
+    $('r-tae').textContent=pct(d.tae_equivalente,2);
+    barras(d,cap);
+    var paso=Math.max(1,Math.ceil(d.tabla.length/24));
+    $('r-tabla').innerHTML=d.tabla.filter(function(r,k){return (k+1)%paso===0||k===d.tabla.length-1;}).map(function(r){return '<tr><td>'+r.mes+'</td><td class="n">'+dinero(r.intereses,2)+'</td><td class="n">'+dinero(cap+r.intereses,2)+'</td></tr>';}).join('');
+    clearTimeout(voz);voz=setTimeout(function(){$('r-voz').textContent=T('voz',{i:dinero(d.intereses_brutos,2),t:dinero(d.total_bruto,2)});},700);
+  }
+  ids.forEach(function(k){ligarCampo(k,pintar);});
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="clase"]'),function(r){r.addEventListener('change',pintar);});
+  iniciarCopiar(ids,['clase']);pintar();
+})();
+
+</script>
+<script>/* contador anónimo de páginas vistas: solo la ruta, al mismo servidor, sin cookies ni identificadores */
+if(!navigator.webdriver&&/^https?:$/.test(location.protocol)&&navigator.sendBeacon){try{navigator.sendBeacon('/_c',location.pathname)}catch(e){}}</script>
+</body>
+</html>
