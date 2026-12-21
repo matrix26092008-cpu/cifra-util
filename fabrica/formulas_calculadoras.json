@@ -61307,6 +61307,1952 @@
    "calculadora": "desviacion_tipica",
    "idioma": "it",
    "pais": "IT"
+  },
+  {
+   "id": "resolver_triangulo",
+   "descripcion": "Resuelve triángulos rectángulos (seno, coseno, tangente) y cualesquiera (teoremas del seno y del coseno): lados, ángulos, perímetro y área.",
+   "fuente": "Real Decreto 243/2022 (Bachillerato): «uso de la trigonometría»; Real Decreto 217/2022 (ESO): razones trigonométricas",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 243/2022 (BOE-A-2022-5521), Matemáticas, sentido de la medida: «Cálculo de longitudes y medidas angulares: uso de la trigonometría». https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521 (leído el 21/12/2026).",
+    "Real Decreto 217/2022 (BOE-A-2022-4975), Matemáticas: «Razones trigonométricas de un ángulo agudo y sus relaciones: aplicación a la resolución de problemas». https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975 (leído el 21/12/2026). Los teoremas del seno y del coseno son el método trigonométrico estándar para triángulos no rectángulos; el BOE los engloba en «uso de la trigonometría» sin nombrarlos."
+   ],
+   "formula": "a/sin A = b/sin B = c/sin C ; c² = a² + b² − 2ab·cos C ; área = ½·a·b·sin C.",
+   "verificado_el": "2026-12-21",
+   "modulo": "resolver_triangulo",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "lados",
+      "a": 3,
+      "b": 4,
+      "c": 5
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "A": 36.8699,
+      "B": 53.1301,
+      "C": 90,
+      "perimetro": 12,
+      "n_soluciones": 1
+     },
+     "origen": "Terna 3-4-5: rectángulo, área 3·4/2 = 6; A = arctan(3/4) = 36,8699°"
+    },
+    {
+     "entrada": {
+      "modo": "lados",
+      "a": 2,
+      "b": 3,
+      "c": 4
+     },
+     "esperado": 2.9047375,
+     "esperado_detalle": {
+      "C": 104.4775,
+      "perimetro": 9
+     },
+     "origen": "A mano: cos C = (4+9−16)/12 = −1/4; Herón: √(4,5·2,5·1,5·0,5) = 2,9047375"
+    },
+    {
+     "entrada": {
+      "modo": "lal",
+      "a": 5,
+      "b": 8,
+      "C": 60
+     },
+     "esperado": 17.3205081,
+     "esperado_detalle": {
+      "c": 7,
+      "perimetro": 20
+     },
+     "origen": "A mano: c² = 25+64−40 = 49; área = ½·5·8·√3/2 = 10√3"
+    },
+    {
+     "entrada": {
+      "modo": "ala",
+      "a": 1,
+      "A": 30,
+      "B": 90
+     },
+     "esperado": 0.8660254,
+     "esperado_detalle": {
+      "b": 2,
+      "c": 1.7320508,
+      "C": 60
+     },
+     "origen": "Triángulo 30-60-90 de lados 1, √3, 2; área √3/2"
+    },
+    {
+     "entrada": {
+      "modo": "lla",
+      "a": 6,
+      "b": 8,
+      "A": 30
+     },
+     "esperado": 22.800678,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "c": 11.400339,
+      "c2": 2.456067,
+      "area2": 4.912134,
+      "B2": 138.189685
+     },
+     "origen": "Ecuación c² − 2·8·cos30°·c + 28 = 0: c = 4√3 ± 2√5; área = ½·8·c·sin30° = 2c"
+    },
+    {
+     "entrada": {
+      "modo": "lla",
+      "a": 10,
+      "b": 5,
+      "A": 30
+     },
+     "esperado": 17.515731,
+     "esperado_detalle": {
+      "n_soluciones": 1,
+      "B": 14.477512,
+      "c": 14.012585
+     },
+     "origen": "sin B = 0,25; c = 5cos30° + √(100 − 6,25) = 14,012585; área = 1,25·c"
+    },
+    {
+     "entrada": {
+      "modo": "rect_hip",
+      "c": 10,
+      "A": 30
+     },
+     "esperado": 21.6506351,
+     "esperado_detalle": {
+      "a": 5,
+      "b": 8.660254,
+      "B": 60,
+      "C": 90
+     },
+     "origen": "30-60-90: a = c/2 = 5, b = 5√3; área 25√3/2"
+    },
+    {
+     "entrada": {
+      "modo": "rect_cat",
+      "a": 5,
+      "A": 45
+     },
+     "esperado": 12.5,
+     "esperado_detalle": {
+      "b": 5,
+      "c": 7.0710678,
+      "B": 45
+     },
+     "origen": "Triángulo rectángulo isósceles: b = a, c = 5√2"
+    },
+    {
+     "entrada": {
+      "modo": "rect_catetos",
+      "a": 1,
+      "b": 1
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "c": 1.4142136,
+      "A": 45,
+      "B": 45
+     },
+     "origen": "Caso límite isósceles: c = √2, ángulos de 45°"
+    }
+   ]
+  },
+  {
+   "id": "resolver_triangulo__de",
+   "descripcion": "Berechnet rechtwinklige und beliebige Dreiecke mit Sinus, Kosinus, Tangens, Sinussatz und Kosinussatz: Seiten, Winkel, Umfang und Fläche.",
+   "fuente": "KMK, Bildungsstandards für das Fach Mathematik ESA/MSA (2022): Berechnungen mit trigonometrischen Beziehungen",
+   "url_fuente": "https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bista-ESA-MSA-Mathe.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "KMK Bildungsstandards ESA/MSA i.d.F. vom 23.06.2022 (PDF gelesen am 21.12.2026), Leitidee Raum und Form, MSA: «berechnen Streckenlängen und Winkelgrößen, auch unter Nutzung des Satzes von Pythagoras, von trigonometrischen Beziehungen und Ähnlichkeitsbeziehungen». https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bista-ESA-MSA-Mathe.pdf. Sinus- und Kosinussatz werden dort nicht namentlich genannt."
+   ],
+   "formula": "a/sin α = b/sin β = c/sin γ; c² = a² + b² − 2ab·cos γ; A = ½·a·b·sin γ.",
+   "verificado_el": "2026-12-21",
+   "modulo": "resolver_triangulo",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "lados",
+      "a": 3,
+      "b": 4,
+      "c": 5
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "A": 36.8699,
+      "B": 53.1301,
+      "C": 90,
+      "perimetro": 12,
+      "n_soluciones": 1
+     },
+     "origen": "Terna 3-4-5: rectángulo, área 3·4/2 = 6; A = arctan(3/4) = 36,8699°"
+    },
+    {
+     "entrada": {
+      "modo": "lados",
+      "a": 2,
+      "b": 3,
+      "c": 4
+     },
+     "esperado": 2.9047375,
+     "esperado_detalle": {
+      "C": 104.4775,
+      "perimetro": 9
+     },
+     "origen": "A mano: cos C = (4+9−16)/12 = −1/4; Herón: √(4,5·2,5·1,5·0,5) = 2,9047375"
+    },
+    {
+     "entrada": {
+      "modo": "lal",
+      "a": 5,
+      "b": 8,
+      "C": 60
+     },
+     "esperado": 17.3205081,
+     "esperado_detalle": {
+      "c": 7,
+      "perimetro": 20
+     },
+     "origen": "A mano: c² = 25+64−40 = 49; área = ½·5·8·√3/2 = 10√3"
+    },
+    {
+     "entrada": {
+      "modo": "ala",
+      "a": 1,
+      "A": 30,
+      "B": 90
+     },
+     "esperado": 0.8660254,
+     "esperado_detalle": {
+      "b": 2,
+      "c": 1.7320508,
+      "C": 60
+     },
+     "origen": "Triángulo 30-60-90 de lados 1, √3, 2; área √3/2"
+    },
+    {
+     "entrada": {
+      "modo": "lla",
+      "a": 6,
+      "b": 8,
+      "A": 30
+     },
+     "esperado": 22.800678,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "c": 11.400339,
+      "c2": 2.456067,
+      "area2": 4.912134,
+      "B2": 138.189685
+     },
+     "origen": "Ecuación c² − 2·8·cos30°·c + 28 = 0: c = 4√3 ± 2√5; área = ½·8·c·sin30° = 2c"
+    },
+    {
+     "entrada": {
+      "modo": "lla",
+      "a": 10,
+      "b": 5,
+      "A": 30
+     },
+     "esperado": 17.515731,
+     "esperado_detalle": {
+      "n_soluciones": 1,
+      "B": 14.477512,
+      "c": 14.012585
+     },
+     "origen": "sin B = 0,25; c = 5cos30° + √(100 − 6,25) = 14,012585; área = 1,25·c"
+    },
+    {
+     "entrada": {
+      "modo": "rect_hip",
+      "c": 10,
+      "A": 30
+     },
+     "esperado": 21.6506351,
+     "esperado_detalle": {
+      "a": 5,
+      "b": 8.660254,
+      "B": 60,
+      "C": 90
+     },
+     "origen": "30-60-90: a = c/2 = 5, b = 5√3; área 25√3/2"
+    },
+    {
+     "entrada": {
+      "modo": "rect_cat",
+      "a": 5,
+      "A": 45
+     },
+     "esperado": 12.5,
+     "esperado_detalle": {
+      "b": 5,
+      "c": 7.0710678,
+      "B": 45
+     },
+     "origen": "Triángulo rectángulo isósceles: b = a, c = 5√2"
+    },
+    {
+     "entrada": {
+      "modo": "rect_catetos",
+      "a": 1,
+      "b": 1
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "c": 1.4142136,
+      "A": 45,
+      "B": 45
+     },
+     "origen": "Caso límite isósceles: c = √2, ángulos de 45°"
+    }
+   ],
+   "calculadora": "resolver_triangulo",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "resolver_triangulo__en-gb",
+   "descripcion": "Solves right-angled and general triangles with trigonometric ratios, the sine rule and the cosine rule: sides, angles, perimeter and area.",
+   "fuente": "Department for Education, National curriculum in England: mathematics programmes of study, key stage 4 (trigonometric ratios, sine rule and cosine rule)",
+   "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "DfE, mathematics programmes of study (page read on 12/21/2026), key stage 4: «apply Pythagoras’ Theorem and trigonometric ratios to find angles and lengths in right-angled triangles {and, where possible, general triangles}»; «{know and apply the sine rule … and cosine rule … to find unknown lengths and angles}». https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study"
+   ],
+   "formula": "a/sin A = b/sin B = c/sin C; c² = a² + b² − 2ab·cos C; area = ½·a·b·sin C.",
+   "verificado_el": "2026-12-21",
+   "modulo": "resolver_triangulo",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "lados",
+      "a": 3,
+      "b": 4,
+      "c": 5
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "A": 36.8699,
+      "B": 53.1301,
+      "C": 90,
+      "perimetro": 12,
+      "n_soluciones": 1
+     },
+     "origen": "Terna 3-4-5: rectángulo, área 3·4/2 = 6; A = arctan(3/4) = 36,8699°"
+    },
+    {
+     "entrada": {
+      "modo": "lados",
+      "a": 2,
+      "b": 3,
+      "c": 4
+     },
+     "esperado": 2.9047375,
+     "esperado_detalle": {
+      "C": 104.4775,
+      "perimetro": 9
+     },
+     "origen": "A mano: cos C = (4+9−16)/12 = −1/4; Herón: √(4,5·2,5·1,5·0,5) = 2,9047375"
+    },
+    {
+     "entrada": {
+      "modo": "lal",
+      "a": 5,
+      "b": 8,
+      "C": 60
+     },
+     "esperado": 17.3205081,
+     "esperado_detalle": {
+      "c": 7,
+      "perimetro": 20
+     },
+     "origen": "A mano: c² = 25+64−40 = 49; área = ½·5·8·√3/2 = 10√3"
+    },
+    {
+     "entrada": {
+      "modo": "ala",
+      "a": 1,
+      "A": 30,
+      "B": 90
+     },
+     "esperado": 0.8660254,
+     "esperado_detalle": {
+      "b": 2,
+      "c": 1.7320508,
+      "C": 60
+     },
+     "origen": "Triángulo 30-60-90 de lados 1, √3, 2; área √3/2"
+    },
+    {
+     "entrada": {
+      "modo": "lla",
+      "a": 6,
+      "b": 8,
+      "A": 30
+     },
+     "esperado": 22.800678,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "c": 11.400339,
+      "c2": 2.456067,
+      "area2": 4.912134,
+      "B2": 138.189685
+     },
+     "origen": "Ecuación c² − 2·8·cos30°·c + 28 = 0: c = 4√3 ± 2√5; área = ½·8·c·sin30° = 2c"
+    },
+    {
+     "entrada": {
+      "modo": "lla",
+      "a": 10,
+      "b": 5,
+      "A": 30
+     },
+     "esperado": 17.515731,
+     "esperado_detalle": {
+      "n_soluciones": 1,
+      "B": 14.477512,
+      "c": 14.012585
+     },
+     "origen": "sin B = 0,25; c = 5cos30° + √(100 − 6,25) = 14,012585; área = 1,25·c"
+    },
+    {
+     "entrada": {
+      "modo": "rect_hip",
+      "c": 10,
+      "A": 30
+     },
+     "esperado": 21.6506351,
+     "esperado_detalle": {
+      "a": 5,
+      "b": 8.660254,
+      "B": 60,
+      "C": 90
+     },
+     "origen": "30-60-90: a = c/2 = 5, b = 5√3; área 25√3/2"
+    },
+    {
+     "entrada": {
+      "modo": "rect_cat",
+      "a": 5,
+      "A": 45
+     },
+     "esperado": 12.5,
+     "esperado_detalle": {
+      "b": 5,
+      "c": 7.0710678,
+      "B": 45
+     },
+     "origen": "Triángulo rectángulo isósceles: b = a, c = 5√2"
+    },
+    {
+     "entrada": {
+      "modo": "rect_catetos",
+      "a": 1,
+      "b": 1
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "c": 1.4142136,
+      "A": 45,
+      "B": 45
+     },
+     "origen": "Caso límite isósceles: c = √2, ángulos de 45°"
+    }
+   ],
+   "calculadora": "resolver_triangulo",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "resolver_triangulo__en-us",
+   "descripcion": "Solves right and non-right triangles with trigonometric ratios, the Law of Sines and the Law of Cosines: sides, angles, perimeter and area.",
+   "fuente": "California Common Core State Standards: Mathematics, HSG-SRT.C.8 and HSG-SRT.D.11",
+   "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "California CCSS Mathematics (PDF read on 12/21/2026), Geometry, G-SRT 8: «Use trigonometric ratios and the Pythagorean Theorem to solve right triangles in applied problems»; G-SRT 11: «(+) Understand and apply the Law of Sines and the Law of Cosines to find unknown measurements in right and non-right triangles». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf"
+   ],
+   "formula": "a/sin A = b/sin B = c/sin C; c² = a² + b² − 2ab·cos C; area = ½·a·b·sin C.",
+   "verificado_el": "2026-12-21",
+   "modulo": "resolver_triangulo",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "lados",
+      "a": 3,
+      "b": 4,
+      "c": 5
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "A": 36.8699,
+      "B": 53.1301,
+      "C": 90,
+      "perimetro": 12,
+      "n_soluciones": 1
+     },
+     "origen": "Terna 3-4-5: rectángulo, área 3·4/2 = 6; A = arctan(3/4) = 36,8699°"
+    },
+    {
+     "entrada": {
+      "modo": "lados",
+      "a": 2,
+      "b": 3,
+      "c": 4
+     },
+     "esperado": 2.9047375,
+     "esperado_detalle": {
+      "C": 104.4775,
+      "perimetro": 9
+     },
+     "origen": "A mano: cos C = (4+9−16)/12 = −1/4; Herón: √(4,5·2,5·1,5·0,5) = 2,9047375"
+    },
+    {
+     "entrada": {
+      "modo": "lal",
+      "a": 5,
+      "b": 8,
+      "C": 60
+     },
+     "esperado": 17.3205081,
+     "esperado_detalle": {
+      "c": 7,
+      "perimetro": 20
+     },
+     "origen": "A mano: c² = 25+64−40 = 49; área = ½·5·8·√3/2 = 10√3"
+    },
+    {
+     "entrada": {
+      "modo": "ala",
+      "a": 1,
+      "A": 30,
+      "B": 90
+     },
+     "esperado": 0.8660254,
+     "esperado_detalle": {
+      "b": 2,
+      "c": 1.7320508,
+      "C": 60
+     },
+     "origen": "Triángulo 30-60-90 de lados 1, √3, 2; área √3/2"
+    },
+    {
+     "entrada": {
+      "modo": "lla",
+      "a": 6,
+      "b": 8,
+      "A": 30
+     },
+     "esperado": 22.800678,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "c": 11.400339,
+      "c2": 2.456067,
+      "area2": 4.912134,
+      "B2": 138.189685
+     },
+     "origen": "Ecuación c² − 2·8·cos30°·c + 28 = 0: c = 4√3 ± 2√5; área = ½·8·c·sin30° = 2c"
+    },
+    {
+     "entrada": {
+      "modo": "lla",
+      "a": 10,
+      "b": 5,
+      "A": 30
+     },
+     "esperado": 17.515731,
+     "esperado_detalle": {
+      "n_soluciones": 1,
+      "B": 14.477512,
+      "c": 14.012585
+     },
+     "origen": "sin B = 0,25; c = 5cos30° + √(100 − 6,25) = 14,012585; área = 1,25·c"
+    },
+    {
+     "entrada": {
+      "modo": "rect_hip",
+      "c": 10,
+      "A": 30
+     },
+     "esperado": 21.6506351,
+     "esperado_detalle": {
+      "a": 5,
+      "b": 8.660254,
+      "B": 60,
+      "C": 90
+     },
+     "origen": "30-60-90: a = c/2 = 5, b = 5√3; área 25√3/2"
+    },
+    {
+     "entrada": {
+      "modo": "rect_cat",
+      "a": 5,
+      "A": 45
+     },
+     "esperado": 12.5,
+     "esperado_detalle": {
+      "b": 5,
+      "c": 7.0710678,
+      "B": 45
+     },
+     "origen": "Triángulo rectángulo isósceles: b = a, c = 5√2"
+    },
+    {
+     "entrada": {
+      "modo": "rect_catetos",
+      "a": 1,
+      "b": 1
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "c": 1.4142136,
+      "A": 45,
+      "B": 45
+     },
+     "origen": "Caso límite isósceles: c = √2, ángulos de 45°"
+    }
+   ],
+   "calculadora": "resolver_triangulo",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "resolver_triangulo__fr",
+   "descripcion": "Résout un triangle rectangle ou quelconque (cosinus, sinus, tangente, loi des sinus, Al-Kashi) : côtés, angles, périmètre et aire.",
+   "fuente": "Programmes de mathématiques du cycle 4 et de seconde générale et technologique (2026) : cosinus, sinus, tangente ; formule d’Al-Kashi",
+   "url_fuente": "https://www.education.gouv.fr/bo/2026/Hebdo14/MENE2602914A",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Programme de seconde : « Connaitre et utiliser les lignes trigonométriques dans le triangle rectangle : cosinus, sinus, tangente » ; approfondissements possibles : « Expression de l’aire d’un triangle : ½ab sin C », « Formule d’Al-Kashi ». Arrêté du 26 février 2026, BOEN n° 14 du 2 avril 2026, applicable à la rentrée 2026 (annexe lue le 21/12/2026 dans la copie PDF de l’académie de Bordeaux : https://ent2d.ac-bordeaux.fr/disciplines/mathematiques/wp-content/uploads/sites/3/2026/06/1-Programme-denseignement-de-mathematiques-de-la-classe-de-seconde-generale-et-technologique.pdf). https://www.education.gouv.fr/bo/2026/Hebdo14/MENE2602914A",
+    "Programme du cycle 4, annexe 2 : « Connaitre et utiliser les lignes trigonométriques dans le triangle rectangle : cosinus, sinus, tangente » (lu le 21/12/2026). https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf"
+   ],
+   "formula": "a/sin A = b/sin B = c/sin C ; c² = a² + b² − 2ab·cos C ; aire = ½·a·b·sin C.",
+   "verificado_el": "2026-12-21",
+   "modulo": "resolver_triangulo",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "lados",
+      "a": 3,
+      "b": 4,
+      "c": 5
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "A": 36.8699,
+      "B": 53.1301,
+      "C": 90,
+      "perimetro": 12,
+      "n_soluciones": 1
+     },
+     "origen": "Terna 3-4-5: rectángulo, área 3·4/2 = 6; A = arctan(3/4) = 36,8699°"
+    },
+    {
+     "entrada": {
+      "modo": "lados",
+      "a": 2,
+      "b": 3,
+      "c": 4
+     },
+     "esperado": 2.9047375,
+     "esperado_detalle": {
+      "C": 104.4775,
+      "perimetro": 9
+     },
+     "origen": "A mano: cos C = (4+9−16)/12 = −1/4; Herón: √(4,5·2,5·1,5·0,5) = 2,9047375"
+    },
+    {
+     "entrada": {
+      "modo": "lal",
+      "a": 5,
+      "b": 8,
+      "C": 60
+     },
+     "esperado": 17.3205081,
+     "esperado_detalle": {
+      "c": 7,
+      "perimetro": 20
+     },
+     "origen": "A mano: c² = 25+64−40 = 49; área = ½·5·8·√3/2 = 10√3"
+    },
+    {
+     "entrada": {
+      "modo": "ala",
+      "a": 1,
+      "A": 30,
+      "B": 90
+     },
+     "esperado": 0.8660254,
+     "esperado_detalle": {
+      "b": 2,
+      "c": 1.7320508,
+      "C": 60
+     },
+     "origen": "Triángulo 30-60-90 de lados 1, √3, 2; área √3/2"
+    },
+    {
+     "entrada": {
+      "modo": "lla",
+      "a": 6,
+      "b": 8,
+      "A": 30
+     },
+     "esperado": 22.800678,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "c": 11.400339,
+      "c2": 2.456067,
+      "area2": 4.912134,
+      "B2": 138.189685
+     },
+     "origen": "Ecuación c² − 2·8·cos30°·c + 28 = 0: c = 4√3 ± 2√5; área = ½·8·c·sin30° = 2c"
+    },
+    {
+     "entrada": {
+      "modo": "lla",
+      "a": 10,
+      "b": 5,
+      "A": 30
+     },
+     "esperado": 17.515731,
+     "esperado_detalle": {
+      "n_soluciones": 1,
+      "B": 14.477512,
+      "c": 14.012585
+     },
+     "origen": "sin B = 0,25; c = 5cos30° + √(100 − 6,25) = 14,012585; área = 1,25·c"
+    },
+    {
+     "entrada": {
+      "modo": "rect_hip",
+      "c": 10,
+      "A": 30
+     },
+     "esperado": 21.6506351,
+     "esperado_detalle": {
+      "a": 5,
+      "b": 8.660254,
+      "B": 60,
+      "C": 90
+     },
+     "origen": "30-60-90: a = c/2 = 5, b = 5√3; área 25√3/2"
+    },
+    {
+     "entrada": {
+      "modo": "rect_cat",
+      "a": 5,
+      "A": 45
+     },
+     "esperado": 12.5,
+     "esperado_detalle": {
+      "b": 5,
+      "c": 7.0710678,
+      "B": 45
+     },
+     "origen": "Triángulo rectángulo isósceles: b = a, c = 5√2"
+    },
+    {
+     "entrada": {
+      "modo": "rect_catetos",
+      "a": 1,
+      "b": 1
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "c": 1.4142136,
+      "A": 45,
+      "B": 45
+     },
+     "origen": "Caso límite isósceles: c = √2, ángulos de 45°"
+    }
+   ],
+   "calculadora": "resolver_triangulo",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "resolver_triangulo__it",
+   "descripcion": "Risolve triangoli rettangoli e qualsiasi (seno, coseno, tangente, teorema dei seni e del coseno): lati, angoli, perimetro e area.",
+   "fuente": "Indicazioni nazionali per i licei (DM 211/2010), Matematica: «i teoremi che permettono la risoluzione dei triangoli»",
+   "url_fuente": "https://www.indire.it/lucabas/lkmw_file/licei2010/indicazioni_nuovo_impaginato/_decreto_indicazioni_nazionali.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Indicazioni nazionali per i licei, Matematica (PDF Indire, letto il 21/12/2026): «i teoremi che permettono la risoluzione dei triangoli e il loro uso nell’ambito di altre discipline»; «Studierà e saprà applicare i teoremi che permettono la risoluzione dei triangoli». https://www.indire.it/lucabas/lkmw_file/licei2010/indicazioni_nuovo_impaginato/_decreto_indicazioni_nazionali.pdf"
+   ],
+   "formula": "a/sin A = b/sin B = c/sin C; c² = a² + b² − 2ab·cos C; area = ½·a·b·sin C.",
+   "verificado_el": "2026-12-21",
+   "modulo": "resolver_triangulo",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "lados",
+      "a": 3,
+      "b": 4,
+      "c": 5
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "A": 36.8699,
+      "B": 53.1301,
+      "C": 90,
+      "perimetro": 12,
+      "n_soluciones": 1
+     },
+     "origen": "Terna 3-4-5: rectángulo, área 3·4/2 = 6; A = arctan(3/4) = 36,8699°"
+    },
+    {
+     "entrada": {
+      "modo": "lados",
+      "a": 2,
+      "b": 3,
+      "c": 4
+     },
+     "esperado": 2.9047375,
+     "esperado_detalle": {
+      "C": 104.4775,
+      "perimetro": 9
+     },
+     "origen": "A mano: cos C = (4+9−16)/12 = −1/4; Herón: √(4,5·2,5·1,5·0,5) = 2,9047375"
+    },
+    {
+     "entrada": {
+      "modo": "lal",
+      "a": 5,
+      "b": 8,
+      "C": 60
+     },
+     "esperado": 17.3205081,
+     "esperado_detalle": {
+      "c": 7,
+      "perimetro": 20
+     },
+     "origen": "A mano: c² = 25+64−40 = 49; área = ½·5·8·√3/2 = 10√3"
+    },
+    {
+     "entrada": {
+      "modo": "ala",
+      "a": 1,
+      "A": 30,
+      "B": 90
+     },
+     "esperado": 0.8660254,
+     "esperado_detalle": {
+      "b": 2,
+      "c": 1.7320508,
+      "C": 60
+     },
+     "origen": "Triángulo 30-60-90 de lados 1, √3, 2; área √3/2"
+    },
+    {
+     "entrada": {
+      "modo": "lla",
+      "a": 6,
+      "b": 8,
+      "A": 30
+     },
+     "esperado": 22.800678,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "c": 11.400339,
+      "c2": 2.456067,
+      "area2": 4.912134,
+      "B2": 138.189685
+     },
+     "origen": "Ecuación c² − 2·8·cos30°·c + 28 = 0: c = 4√3 ± 2√5; área = ½·8·c·sin30° = 2c"
+    },
+    {
+     "entrada": {
+      "modo": "lla",
+      "a": 10,
+      "b": 5,
+      "A": 30
+     },
+     "esperado": 17.515731,
+     "esperado_detalle": {
+      "n_soluciones": 1,
+      "B": 14.477512,
+      "c": 14.012585
+     },
+     "origen": "sin B = 0,25; c = 5cos30° + √(100 − 6,25) = 14,012585; área = 1,25·c"
+    },
+    {
+     "entrada": {
+      "modo": "rect_hip",
+      "c": 10,
+      "A": 30
+     },
+     "esperado": 21.6506351,
+     "esperado_detalle": {
+      "a": 5,
+      "b": 8.660254,
+      "B": 60,
+      "C": 90
+     },
+     "origen": "30-60-90: a = c/2 = 5, b = 5√3; área 25√3/2"
+    },
+    {
+     "entrada": {
+      "modo": "rect_cat",
+      "a": 5,
+      "A": 45
+     },
+     "esperado": 12.5,
+     "esperado_detalle": {
+      "b": 5,
+      "c": 7.0710678,
+      "B": 45
+     },
+     "origen": "Triángulo rectángulo isósceles: b = a, c = 5√2"
+    },
+    {
+     "entrada": {
+      "modo": "rect_catetos",
+      "a": 1,
+      "b": 1
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "c": 1.4142136,
+      "A": 45,
+      "B": 45
+     },
+     "origen": "Caso límite isósceles: c = √2, ángulos de 45°"
+    }
+   ],
+   "calculadora": "resolver_triangulo",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "sistema_ecuaciones_2x2",
+   "descripcion": "Resuelve un sistema de dos ecuaciones lineales con dos incógnitas o una ecuación de primer grado, e indica si no hay solución o hay infinitas.",
+   "fuente": "Real Decreto 217/2022 (ESO), Matemáticas, sentido algebraico: ecuaciones y sistemas lineales",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 217/2022 (BOE-A-2022-4975), Matemáticas: «Estrategias de búsqueda de soluciones en ecuaciones y sistemas lineales y ecuaciones cuadráticas en situaciones de la vida cotidiana». https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975 (leído el 21/12/2026)."
+   ],
+   "formula": "D = a1·b2 − a2·b1; si D ≠ 0, x = Dx/D e y = Dy/D.",
+   "verificado_el": "2026-12-21",
+   "modulo": "sistema_ecuaciones_2x2",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 1,
+      "b1": 1,
+      "c1": 10,
+      "a2": 1,
+      "b2": -1,
+      "c2": 2
+     },
+     "esperado": -2,
+     "esperado_detalle": {
+      "tipo": "unica",
+      "x": 6,
+      "y": 4
+     },
+     "origen": "Sumando: 2x = 12, x = 6, y = 4"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 3,
+      "b1": 4,
+      "c1": 2,
+      "a2": 5,
+      "b2": -2,
+      "c2": 12
+     },
+     "esperado": -26,
+     "esperado_detalle": {
+      "tipo": "unica",
+      "x": 2,
+      "y": -1
+     },
+     "origen": "Comprobado al revés: 6−4 = 2 y 10+2 = 12; D = −6−20 = −26"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 1,
+      "b1": 1,
+      "c1": 1,
+      "a2": 2,
+      "b2": 2,
+      "c2": 5
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "sin_solucion",
+      "x": null,
+      "y": null
+     },
+     "origen": "2x+2y = 5 contradice 2x+2y = 2: rectas paralelas"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 1,
+      "b1": 1,
+      "c1": 1,
+      "a2": 2,
+      "b2": 2,
+      "c2": 2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "infinitas",
+      "x": null,
+      "y": null
+     },
+     "origen": "La segunda es el doble de la primera"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 0,
+      "b1": 0,
+      "c1": 3,
+      "a2": 1,
+      "b2": 1,
+      "c2": 1
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "sin_solucion"
+     },
+     "origen": "Caso límite: 0 = 3 es imposible"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 0.5,
+      "b1": 0,
+      "c1": 1,
+      "a2": 0,
+      "b2": 4,
+      "c2": 2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "tipo": "unica",
+      "x": 2,
+      "y": 0.5
+     },
+     "origen": "Despeje directo: x = 1/0,5, y = 2/4"
+    },
+    {
+     "entrada": {
+      "modo": "ecuacion",
+      "a": 2,
+      "b": 3,
+      "c": 11
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "tipo": "unica",
+      "x": 4
+     },
+     "origen": "2x = 8, x = 4"
+    },
+    {
+     "entrada": {
+      "modo": "ecuacion",
+      "a": 0,
+      "b": 5,
+      "c": 5
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "infinitas",
+      "x": null
+     },
+     "origen": "Caso límite: 5 = 5 siempre"
+    },
+    {
+     "entrada": {
+      "modo": "ecuacion",
+      "a": 0,
+      "b": 5,
+      "c": 7
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "sin_solucion",
+      "x": null
+     },
+     "origen": "Caso límite: 5 = 7 nunca"
+    }
+   ]
+  },
+  {
+   "id": "sistema_ecuaciones_2x2__de",
+   "descripcion": "Löst ein lineares Gleichungssystem mit zwei Unbekannten oder eine lineare Gleichung und erkennt keine oder unendlich viele Lösungen.",
+   "fuente": "KMK, Bildungsstandards für das Fach Mathematik ESA/MSA (2022): Gleichungen und lineare Gleichungssysteme",
+   "url_fuente": "https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bista-ESA-MSA-Mathe.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "KMK Bildungsstandards ESA/MSA i.d.F. vom 23.06.2022 (PDF gelesen am 21.12.2026), Leitidee Strukturen und funktionaler Zusammenhang: «Das umfasst auch das Lösen von Gleichungen und linearen Gleichungssystemen». https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bista-ESA-MSA-Mathe.pdf"
+   ],
+   "formula": "D = a1·b2 − a2·b1; falls D ≠ 0, x = Dx/D und y = Dy/D.",
+   "verificado_el": "2026-12-21",
+   "modulo": "sistema_ecuaciones_2x2",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 1,
+      "b1": 1,
+      "c1": 10,
+      "a2": 1,
+      "b2": -1,
+      "c2": 2
+     },
+     "esperado": -2,
+     "esperado_detalle": {
+      "tipo": "unica",
+      "x": 6,
+      "y": 4
+     },
+     "origen": "Sumando: 2x = 12, x = 6, y = 4"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 3,
+      "b1": 4,
+      "c1": 2,
+      "a2": 5,
+      "b2": -2,
+      "c2": 12
+     },
+     "esperado": -26,
+     "esperado_detalle": {
+      "tipo": "unica",
+      "x": 2,
+      "y": -1
+     },
+     "origen": "Comprobado al revés: 6−4 = 2 y 10+2 = 12; D = −6−20 = −26"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 1,
+      "b1": 1,
+      "c1": 1,
+      "a2": 2,
+      "b2": 2,
+      "c2": 5
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "sin_solucion",
+      "x": null,
+      "y": null
+     },
+     "origen": "2x+2y = 5 contradice 2x+2y = 2: rectas paralelas"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 1,
+      "b1": 1,
+      "c1": 1,
+      "a2": 2,
+      "b2": 2,
+      "c2": 2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "infinitas",
+      "x": null,
+      "y": null
+     },
+     "origen": "La segunda es el doble de la primera"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 0,
+      "b1": 0,
+      "c1": 3,
+      "a2": 1,
+      "b2": 1,
+      "c2": 1
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "sin_solucion"
+     },
+     "origen": "Caso límite: 0 = 3 es imposible"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 0.5,
+      "b1": 0,
+      "c1": 1,
+      "a2": 0,
+      "b2": 4,
+      "c2": 2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "tipo": "unica",
+      "x": 2,
+      "y": 0.5
+     },
+     "origen": "Despeje directo: x = 1/0,5, y = 2/4"
+    },
+    {
+     "entrada": {
+      "modo": "ecuacion",
+      "a": 2,
+      "b": 3,
+      "c": 11
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "tipo": "unica",
+      "x": 4
+     },
+     "origen": "2x = 8, x = 4"
+    },
+    {
+     "entrada": {
+      "modo": "ecuacion",
+      "a": 0,
+      "b": 5,
+      "c": 5
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "infinitas",
+      "x": null
+     },
+     "origen": "Caso límite: 5 = 5 siempre"
+    },
+    {
+     "entrada": {
+      "modo": "ecuacion",
+      "a": 0,
+      "b": 5,
+      "c": 7
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "sin_solucion",
+      "x": null
+     },
+     "origen": "Caso límite: 5 = 7 nunca"
+    }
+   ],
+   "calculadora": "sistema_ecuaciones_2x2",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "sistema_ecuaciones_2x2__en-gb",
+   "descripcion": "Solves two simultaneous linear equations, or one linear equation, and tells when there is no solution or infinitely many.",
+   "fuente": "Department for Education, National curriculum in England: mathematics programmes of study, key stage 4 (simultaneous equations)",
+   "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "DfE, mathematics programmes of study (page read on 12/21/2026), key stage 4: «solve 2 simultaneous equations in 2 variables (linear/linear {or linear/quadratic}) algebraically; find approximate solutions using a graph»; key stage 3: «use algebraic methods to solve linear equations in 1 variable». https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study"
+   ],
+   "formula": "D = a1·b2 − a2·b1; if D ≠ 0, x = Dx/D and y = Dy/D.",
+   "verificado_el": "2026-12-21",
+   "modulo": "sistema_ecuaciones_2x2",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 1,
+      "b1": 1,
+      "c1": 10,
+      "a2": 1,
+      "b2": -1,
+      "c2": 2
+     },
+     "esperado": -2,
+     "esperado_detalle": {
+      "tipo": "unica",
+      "x": 6,
+      "y": 4
+     },
+     "origen": "Sumando: 2x = 12, x = 6, y = 4"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 3,
+      "b1": 4,
+      "c1": 2,
+      "a2": 5,
+      "b2": -2,
+      "c2": 12
+     },
+     "esperado": -26,
+     "esperado_detalle": {
+      "tipo": "unica",
+      "x": 2,
+      "y": -1
+     },
+     "origen": "Comprobado al revés: 6−4 = 2 y 10+2 = 12; D = −6−20 = −26"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 1,
+      "b1": 1,
+      "c1": 1,
+      "a2": 2,
+      "b2": 2,
+      "c2": 5
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "sin_solucion",
+      "x": null,
+      "y": null
+     },
+     "origen": "2x+2y = 5 contradice 2x+2y = 2: rectas paralelas"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 1,
+      "b1": 1,
+      "c1": 1,
+      "a2": 2,
+      "b2": 2,
+      "c2": 2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "infinitas",
+      "x": null,
+      "y": null
+     },
+     "origen": "La segunda es el doble de la primera"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 0,
+      "b1": 0,
+      "c1": 3,
+      "a2": 1,
+      "b2": 1,
+      "c2": 1
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "sin_solucion"
+     },
+     "origen": "Caso límite: 0 = 3 es imposible"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 0.5,
+      "b1": 0,
+      "c1": 1,
+      "a2": 0,
+      "b2": 4,
+      "c2": 2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "tipo": "unica",
+      "x": 2,
+      "y": 0.5
+     },
+     "origen": "Despeje directo: x = 1/0,5, y = 2/4"
+    },
+    {
+     "entrada": {
+      "modo": "ecuacion",
+      "a": 2,
+      "b": 3,
+      "c": 11
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "tipo": "unica",
+      "x": 4
+     },
+     "origen": "2x = 8, x = 4"
+    },
+    {
+     "entrada": {
+      "modo": "ecuacion",
+      "a": 0,
+      "b": 5,
+      "c": 5
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "infinitas",
+      "x": null
+     },
+     "origen": "Caso límite: 5 = 5 siempre"
+    },
+    {
+     "entrada": {
+      "modo": "ecuacion",
+      "a": 0,
+      "b": 5,
+      "c": 7
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "sin_solucion",
+      "x": null
+     },
+     "origen": "Caso límite: 5 = 7 nunca"
+    }
+   ],
+   "calculadora": "sistema_ecuaciones_2x2",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "sistema_ecuaciones_2x2__en-us",
+   "descripcion": "Solves a system of two linear equations in two variables, or one linear equation, and tells when there is no solution or infinitely many.",
+   "fuente": "California Common Core State Standards: Mathematics, 8.EE.C.8 and HSA-REI.C.6",
+   "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "California CCSS Mathematics (PDF read on 12/21/2026), 8.EE.C.8: «Analyze and solve pairs of simultaneous linear equations»; 8.EE.C.7 (linear equations in one variable with one solution, infinitely many solutions, or no solutions); A-REI 6: «Solve systems of linear equations exactly and approximately». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf"
+   ],
+   "formula": "D = a1·b2 − a2·b1; if D ≠ 0, x = Dx/D and y = Dy/D.",
+   "verificado_el": "2026-12-21",
+   "modulo": "sistema_ecuaciones_2x2",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 1,
+      "b1": 1,
+      "c1": 10,
+      "a2": 1,
+      "b2": -1,
+      "c2": 2
+     },
+     "esperado": -2,
+     "esperado_detalle": {
+      "tipo": "unica",
+      "x": 6,
+      "y": 4
+     },
+     "origen": "Sumando: 2x = 12, x = 6, y = 4"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 3,
+      "b1": 4,
+      "c1": 2,
+      "a2": 5,
+      "b2": -2,
+      "c2": 12
+     },
+     "esperado": -26,
+     "esperado_detalle": {
+      "tipo": "unica",
+      "x": 2,
+      "y": -1
+     },
+     "origen": "Comprobado al revés: 6−4 = 2 y 10+2 = 12; D = −6−20 = −26"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 1,
+      "b1": 1,
+      "c1": 1,
+      "a2": 2,
+      "b2": 2,
+      "c2": 5
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "sin_solucion",
+      "x": null,
+      "y": null
+     },
+     "origen": "2x+2y = 5 contradice 2x+2y = 2: rectas paralelas"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 1,
+      "b1": 1,
+      "c1": 1,
+      "a2": 2,
+      "b2": 2,
+      "c2": 2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "infinitas",
+      "x": null,
+      "y": null
+     },
+     "origen": "La segunda es el doble de la primera"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 0,
+      "b1": 0,
+      "c1": 3,
+      "a2": 1,
+      "b2": 1,
+      "c2": 1
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "sin_solucion"
+     },
+     "origen": "Caso límite: 0 = 3 es imposible"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 0.5,
+      "b1": 0,
+      "c1": 1,
+      "a2": 0,
+      "b2": 4,
+      "c2": 2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "tipo": "unica",
+      "x": 2,
+      "y": 0.5
+     },
+     "origen": "Despeje directo: x = 1/0,5, y = 2/4"
+    },
+    {
+     "entrada": {
+      "modo": "ecuacion",
+      "a": 2,
+      "b": 3,
+      "c": 11
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "tipo": "unica",
+      "x": 4
+     },
+     "origen": "2x = 8, x = 4"
+    },
+    {
+     "entrada": {
+      "modo": "ecuacion",
+      "a": 0,
+      "b": 5,
+      "c": 5
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "infinitas",
+      "x": null
+     },
+     "origen": "Caso límite: 5 = 5 siempre"
+    },
+    {
+     "entrada": {
+      "modo": "ecuacion",
+      "a": 0,
+      "b": 5,
+      "c": 7
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "sin_solucion",
+      "x": null
+     },
+     "origen": "Caso límite: 5 = 7 nunca"
+    }
+   ],
+   "calculadora": "sistema_ecuaciones_2x2",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "sistema_ecuaciones_2x2__fr",
+   "descripcion": "Résout un système de deux équations linéaires à deux inconnues ou une équation du premier degré, avec les cas sans solution ou à une infinité de solutions.",
+   "fuente": "Programme de mathématiques de seconde générale et technologique (2026) : système de deux équations linéaires à deux inconnues",
+   "url_fuente": "https://www.education.gouv.fr/bo/2026/Hebdo14/MENE2602914A",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Programme de seconde, Droites du plan, capacités attendues : « Résoudre un système de deux équations linéaires à deux inconnues » ; « Déterminer le point d’intersection de deux droites sécantes ». Arrêté du 26 février 2026, BOEN n° 14 du 2 avril 2026, applicable à la rentrée 2026 (annexe lue le 21/12/2026 dans la copie PDF de l’académie de Bordeaux : https://ent2d.ac-bordeaux.fr/disciplines/mathematiques/wp-content/uploads/sites/3/2026/06/1-Programme-denseignement-de-mathematiques-de-la-classe-de-seconde-generale-et-technologique.pdf). https://www.education.gouv.fr/bo/2026/Hebdo14/MENE2602914A"
+   ],
+   "formula": "D = a1·b2 − a2·b1 ; si D ≠ 0, x = Dx/D et y = Dy/D.",
+   "verificado_el": "2026-12-21",
+   "modulo": "sistema_ecuaciones_2x2",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 1,
+      "b1": 1,
+      "c1": 10,
+      "a2": 1,
+      "b2": -1,
+      "c2": 2
+     },
+     "esperado": -2,
+     "esperado_detalle": {
+      "tipo": "unica",
+      "x": 6,
+      "y": 4
+     },
+     "origen": "Sumando: 2x = 12, x = 6, y = 4"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 3,
+      "b1": 4,
+      "c1": 2,
+      "a2": 5,
+      "b2": -2,
+      "c2": 12
+     },
+     "esperado": -26,
+     "esperado_detalle": {
+      "tipo": "unica",
+      "x": 2,
+      "y": -1
+     },
+     "origen": "Comprobado al revés: 6−4 = 2 y 10+2 = 12; D = −6−20 = −26"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 1,
+      "b1": 1,
+      "c1": 1,
+      "a2": 2,
+      "b2": 2,
+      "c2": 5
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "sin_solucion",
+      "x": null,
+      "y": null
+     },
+     "origen": "2x+2y = 5 contradice 2x+2y = 2: rectas paralelas"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 1,
+      "b1": 1,
+      "c1": 1,
+      "a2": 2,
+      "b2": 2,
+      "c2": 2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "infinitas",
+      "x": null,
+      "y": null
+     },
+     "origen": "La segunda es el doble de la primera"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 0,
+      "b1": 0,
+      "c1": 3,
+      "a2": 1,
+      "b2": 1,
+      "c2": 1
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "sin_solucion"
+     },
+     "origen": "Caso límite: 0 = 3 es imposible"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 0.5,
+      "b1": 0,
+      "c1": 1,
+      "a2": 0,
+      "b2": 4,
+      "c2": 2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "tipo": "unica",
+      "x": 2,
+      "y": 0.5
+     },
+     "origen": "Despeje directo: x = 1/0,5, y = 2/4"
+    },
+    {
+     "entrada": {
+      "modo": "ecuacion",
+      "a": 2,
+      "b": 3,
+      "c": 11
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "tipo": "unica",
+      "x": 4
+     },
+     "origen": "2x = 8, x = 4"
+    },
+    {
+     "entrada": {
+      "modo": "ecuacion",
+      "a": 0,
+      "b": 5,
+      "c": 5
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "infinitas",
+      "x": null
+     },
+     "origen": "Caso límite: 5 = 5 siempre"
+    },
+    {
+     "entrada": {
+      "modo": "ecuacion",
+      "a": 0,
+      "b": 5,
+      "c": 7
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "sin_solucion",
+      "x": null
+     },
+     "origen": "Caso límite: 5 = 7 nunca"
+    }
+   ],
+   "calculadora": "sistema_ecuaciones_2x2",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "sistema_ecuaciones_2x2__it",
+   "descripcion": "Risolve un sistema di due equazioni lineari in due incognite o un’equazione di primo grado, anche quando non ci sono soluzioni o sono infinite.",
+   "fuente": "Indicazioni nazionali per i licei (DM 211/2010), Matematica: equazioni di primo grado e sistemi di equazioni lineari in due incognite",
+   "url_fuente": "https://www.indire.it/lucabas/lkmw_file/licei2010/indicazioni_nuovo_impaginato/_decreto_indicazioni_nazionali.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Indicazioni nazionali per i licei, Matematica (PDF Indire, letto il 21/12/2026): «Saprà studiare le soluzioni delle equazioni di primo grado in una incognita, delle disequazioni associate e dei sistemi di equazioni lineari in due incognite». https://www.indire.it/lucabas/lkmw_file/licei2010/indicazioni_nuovo_impaginato/_decreto_indicazioni_nazionali.pdf"
+   ],
+   "formula": "D = a1·b2 − a2·b1; se D ≠ 0, x = Dx/D e y = Dy/D.",
+   "verificado_el": "2026-12-21",
+   "modulo": "sistema_ecuaciones_2x2",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 1,
+      "b1": 1,
+      "c1": 10,
+      "a2": 1,
+      "b2": -1,
+      "c2": 2
+     },
+     "esperado": -2,
+     "esperado_detalle": {
+      "tipo": "unica",
+      "x": 6,
+      "y": 4
+     },
+     "origen": "Sumando: 2x = 12, x = 6, y = 4"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 3,
+      "b1": 4,
+      "c1": 2,
+      "a2": 5,
+      "b2": -2,
+      "c2": 12
+     },
+     "esperado": -26,
+     "esperado_detalle": {
+      "tipo": "unica",
+      "x": 2,
+      "y": -1
+     },
+     "origen": "Comprobado al revés: 6−4 = 2 y 10+2 = 12; D = −6−20 = −26"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 1,
+      "b1": 1,
+      "c1": 1,
+      "a2": 2,
+      "b2": 2,
+      "c2": 5
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "sin_solucion",
+      "x": null,
+      "y": null
+     },
+     "origen": "2x+2y = 5 contradice 2x+2y = 2: rectas paralelas"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 1,
+      "b1": 1,
+      "c1": 1,
+      "a2": 2,
+      "b2": 2,
+      "c2": 2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "infinitas",
+      "x": null,
+      "y": null
+     },
+     "origen": "La segunda es el doble de la primera"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 0,
+      "b1": 0,
+      "c1": 3,
+      "a2": 1,
+      "b2": 1,
+      "c2": 1
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "sin_solucion"
+     },
+     "origen": "Caso límite: 0 = 3 es imposible"
+    },
+    {
+     "entrada": {
+      "modo": "sistema",
+      "a1": 0.5,
+      "b1": 0,
+      "c1": 1,
+      "a2": 0,
+      "b2": 4,
+      "c2": 2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "tipo": "unica",
+      "x": 2,
+      "y": 0.5
+     },
+     "origen": "Despeje directo: x = 1/0,5, y = 2/4"
+    },
+    {
+     "entrada": {
+      "modo": "ecuacion",
+      "a": 2,
+      "b": 3,
+      "c": 11
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "tipo": "unica",
+      "x": 4
+     },
+     "origen": "2x = 8, x = 4"
+    },
+    {
+     "entrada": {
+      "modo": "ecuacion",
+      "a": 0,
+      "b": 5,
+      "c": 5
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "infinitas",
+      "x": null
+     },
+     "origen": "Caso límite: 5 = 5 siempre"
+    },
+    {
+     "entrada": {
+      "modo": "ecuacion",
+      "a": 0,
+      "b": 5,
+      "c": 7
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "tipo": "sin_solucion",
+      "x": null
+     },
+     "origen": "Caso límite: 5 = 7 nunca"
+    }
+   ],
+   "calculadora": "sistema_ecuaciones_2x2",
+   "idioma": "it",
+   "pais": "IT"
   }
  ]
 }

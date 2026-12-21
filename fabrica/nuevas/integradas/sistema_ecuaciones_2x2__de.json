@@ -1,0 +1,191 @@
+{
+ "formula": {
+  "id": "sistema_ecuaciones_2x2__de",
+  "descripcion": "Löst ein lineares Gleichungssystem mit zwei Unbekannten oder eine lineare Gleichung und erkennt keine oder unendlich viele Lösungen.",
+  "fuente": "KMK, Bildungsstandards für das Fach Mathematik ESA/MSA (2022): Gleichungen und lineare Gleichungssysteme",
+  "url_fuente": "https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bista-ESA-MSA-Mathe.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "KMK Bildungsstandards ESA/MSA i.d.F. vom 23.06.2022 (PDF gelesen am 21.12.2026), Leitidee Strukturen und funktionaler Zusammenhang: «Das umfasst auch das Lösen von Gleichungen und linearen Gleichungssystemen». https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bista-ESA-MSA-Mathe.pdf"
+  ],
+  "formula": "D = a1·b2 − a2·b1; falls D ≠ 0, x = Dx/D und y = Dy/D.",
+  "verificado_el": "2026-12-21",
+  "modulo": "sistema_ecuaciones_2x2",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "sistema",
+     "a1": 1,
+     "b1": 1,
+     "c1": 10,
+     "a2": 1,
+     "b2": -1,
+     "c2": 2
+    },
+    "esperado": -2,
+    "esperado_detalle": {
+     "tipo": "unica",
+     "x": 6,
+     "y": 4
+    },
+    "origen": "Sumando: 2x = 12, x = 6, y = 4"
+   },
+   {
+    "entrada": {
+     "modo": "sistema",
+     "a1": 3,
+     "b1": 4,
+     "c1": 2,
+     "a2": 5,
+     "b2": -2,
+     "c2": 12
+    },
+    "esperado": -26,
+    "esperado_detalle": {
+     "tipo": "unica",
+     "x": 2,
+     "y": -1
+    },
+    "origen": "Comprobado al revés: 6−4 = 2 y 10+2 = 12; D = −6−20 = −26"
+   },
+   {
+    "entrada": {
+     "modo": "sistema",
+     "a1": 1,
+     "b1": 1,
+     "c1": 1,
+     "a2": 2,
+     "b2": 2,
+     "c2": 5
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "tipo": "sin_solucion",
+     "x": null,
+     "y": null
+    },
+    "origen": "2x+2y = 5 contradice 2x+2y = 2: rectas paralelas"
+   },
+   {
+    "entrada": {
+     "modo": "sistema",
+     "a1": 1,
+     "b1": 1,
+     "c1": 1,
+     "a2": 2,
+     "b2": 2,
+     "c2": 2
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "tipo": "infinitas",
+     "x": null,
+     "y": null
+    },
+    "origen": "La segunda es el doble de la primera"
+   },
+   {
+    "entrada": {
+     "modo": "sistema",
+     "a1": 0,
+     "b1": 0,
+     "c1": 3,
+     "a2": 1,
+     "b2": 1,
+     "c2": 1
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "tipo": "sin_solucion"
+    },
+    "origen": "Caso límite: 0 = 3 es imposible"
+   },
+   {
+    "entrada": {
+     "modo": "sistema",
+     "a1": 0.5,
+     "b1": 0,
+     "c1": 1,
+     "a2": 0,
+     "b2": 4,
+     "c2": 2
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "tipo": "unica",
+     "x": 2,
+     "y": 0.5
+    },
+    "origen": "Despeje directo: x = 1/0,5, y = 2/4"
+   },
+   {
+    "entrada": {
+     "modo": "ecuacion",
+     "a": 2,
+     "b": 3,
+     "c": 11
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "tipo": "unica",
+     "x": 4
+    },
+    "origen": "2x = 8, x = 4"
+   },
+   {
+    "entrada": {
+     "modo": "ecuacion",
+     "a": 0,
+     "b": 5,
+     "c": 5
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "tipo": "infinitas",
+     "x": null
+    },
+    "origen": "Caso límite: 5 = 5 siempre"
+   },
+   {
+    "entrada": {
+     "modo": "ecuacion",
+     "a": 0,
+     "b": 5,
+     "c": 7
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "tipo": "sin_solucion",
+     "x": null
+    },
+    "origen": "Caso límite: 5 = 7 nunca"
+   }
+  ],
+  "calculadora": "sistema_ecuaciones_2x2",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-sistema-ecuaciones-2x2-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "sistema_ecuaciones_2x2__de",
+  "slug": "lineare-gleichungssysteme-rechner",
+  "titulo_provisional": "Rechner für lineare Gleichungssysteme (2x2)",
+  "palabras_clave": [
+   "lineare gleichungssysteme rechner",
+   "gleichungssystem lösen",
+   "2x2 gleichungssystem",
+   "zwei gleichungen zwei unbekannte",
+   "lineare gleichung lösen",
+   "cramersche regel rechner"
+  ],
+  "grupo": "sistema_ecuaciones_2x2",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": []
+}

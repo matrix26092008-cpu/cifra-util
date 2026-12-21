@@ -1,0 +1,178 @@
+{
+ "formula": {
+  "id": "resolver_triangulo__en-gb",
+  "descripcion": "Solves right-angled and general triangles with trigonometric ratios, the sine rule and the cosine rule: sides, angles, perimeter and area.",
+  "fuente": "Department for Education, National curriculum in England: mathematics programmes of study, key stage 4 (trigonometric ratios, sine rule and cosine rule)",
+  "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "DfE, mathematics programmes of study (page read on 12/21/2026), key stage 4: «apply Pythagoras’ Theorem and trigonometric ratios to find angles and lengths in right-angled triangles {and, where possible, general triangles}»; «{know and apply the sine rule … and cosine rule … to find unknown lengths and angles}». https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study"
+  ],
+  "formula": "a/sin A = b/sin B = c/sin C; c² = a² + b² − 2ab·cos C; area = ½·a·b·sin C.",
+  "verificado_el": "2026-12-21",
+  "modulo": "resolver_triangulo",
+  "avisos_obligatorios": [
+   "Your own circumstances may differ"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "lados",
+     "a": 3,
+     "b": 4,
+     "c": 5
+    },
+    "esperado": 6,
+    "esperado_detalle": {
+     "A": 36.8699,
+     "B": 53.1301,
+     "C": 90,
+     "perimetro": 12,
+     "n_soluciones": 1
+    },
+    "origen": "Terna 3-4-5: rectángulo, área 3·4/2 = 6; A = arctan(3/4) = 36,8699°"
+   },
+   {
+    "entrada": {
+     "modo": "lados",
+     "a": 2,
+     "b": 3,
+     "c": 4
+    },
+    "esperado": 2.9047375,
+    "esperado_detalle": {
+     "C": 104.4775,
+     "perimetro": 9
+    },
+    "origen": "A mano: cos C = (4+9−16)/12 = −1/4; Herón: √(4,5·2,5·1,5·0,5) = 2,9047375"
+   },
+   {
+    "entrada": {
+     "modo": "lal",
+     "a": 5,
+     "b": 8,
+     "C": 60
+    },
+    "esperado": 17.3205081,
+    "esperado_detalle": {
+     "c": 7,
+     "perimetro": 20
+    },
+    "origen": "A mano: c² = 25+64−40 = 49; área = ½·5·8·√3/2 = 10√3"
+   },
+   {
+    "entrada": {
+     "modo": "ala",
+     "a": 1,
+     "A": 30,
+     "B": 90
+    },
+    "esperado": 0.8660254,
+    "esperado_detalle": {
+     "b": 2,
+     "c": 1.7320508,
+     "C": 60
+    },
+    "origen": "Triángulo 30-60-90 de lados 1, √3, 2; área √3/2"
+   },
+   {
+    "entrada": {
+     "modo": "lla",
+     "a": 6,
+     "b": 8,
+     "A": 30
+    },
+    "esperado": 22.800678,
+    "esperado_detalle": {
+     "n_soluciones": 2,
+     "c": 11.400339,
+     "c2": 2.456067,
+     "area2": 4.912134,
+     "B2": 138.189685
+    },
+    "origen": "Ecuación c² − 2·8·cos30°·c + 28 = 0: c = 4√3 ± 2√5; área = ½·8·c·sin30° = 2c"
+   },
+   {
+    "entrada": {
+     "modo": "lla",
+     "a": 10,
+     "b": 5,
+     "A": 30
+    },
+    "esperado": 17.515731,
+    "esperado_detalle": {
+     "n_soluciones": 1,
+     "B": 14.477512,
+     "c": 14.012585
+    },
+    "origen": "sin B = 0,25; c = 5cos30° + √(100 − 6,25) = 14,012585; área = 1,25·c"
+   },
+   {
+    "entrada": {
+     "modo": "rect_hip",
+     "c": 10,
+     "A": 30
+    },
+    "esperado": 21.6506351,
+    "esperado_detalle": {
+     "a": 5,
+     "b": 8.660254,
+     "B": 60,
+     "C": 90
+    },
+    "origen": "30-60-90: a = c/2 = 5, b = 5√3; área 25√3/2"
+   },
+   {
+    "entrada": {
+     "modo": "rect_cat",
+     "a": 5,
+     "A": 45
+    },
+    "esperado": 12.5,
+    "esperado_detalle": {
+     "b": 5,
+     "c": 7.0710678,
+     "B": 45
+    },
+    "origen": "Triángulo rectángulo isósceles: b = a, c = 5√2"
+   },
+   {
+    "entrada": {
+     "modo": "rect_catetos",
+     "a": 1,
+     "b": 1
+    },
+    "esperado": 0.5,
+    "esperado_detalle": {
+     "c": 1.4142136,
+     "A": 45,
+     "B": 45
+    },
+    "origen": "Caso límite isósceles: c = √2, ángulos de 45°"
+   }
+  ],
+  "calculadora": "resolver_triangulo",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "tema": {
+  "id": "calc-resolver-triangulo-uk",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "resolver_triangulo__en-gb",
+  "slug": "triangle-solver-calculator-uk",
+  "titulo_provisional": "Triangle calculator: sine rule and cosine rule",
+  "palabras_clave": [
+   "sine rule calculator",
+   "cosine rule calculator",
+   "triangle calculator uk",
+   "right angled triangle calculator",
+   "gcse trigonometry calculator",
+   "find a missing side of a triangle"
+  ],
+  "grupo": "resolver_triangulo",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "dominios_nuevos": []
+}
