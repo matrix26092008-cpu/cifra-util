@@ -1,0 +1,216 @@
+{
+ "calculadora": {
+  "id": "coste_combustible_viaje__de",
+  "descripcion": "Liter und Kosten des Kraftstoffs einer Fahrt aus Strecke, Verbrauch in l/100 km und dem vom Nutzer eingegebenen Preis pro Liter; optional pro Person.",
+  "fuente": "Verordnung über Verbraucherinformationen zu Kraftstoffverbrauch, Stromverbrauch, CO2-Emissionen und Energiekosten neuer Personenkraftwagen (Pkw-EnVKV), § 1 Absatz 2: Einheit für den Kraftstoffverbrauch bei allen flüssigen Kraftstoffen: «Liter je 100 Kilometer»",
+  "url_fuente": "https://www.gesetze-im-internet.de/pkw-envkv/__1.html",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Pkw-EnVKV (gesetze-im-internet.de, Bundesministerium der Justiz; página abierta y leída el 21/12/2026), § 1 Absatz 2: «Bei den Angaben sind als Einheiten zu verwenden 1. für den Kraftstoffverbrauch a) bei allen flüssigen Kraftstoffen: Liter je 100 Kilometer». Con esa definición, litros = km × consumo / 100; el coste y el reparto por persona son productos y divisiones directas. El precio y el consumo los escribe el usuario."
+  ],
+  "formula": "litros = distancia (km) × consumo (l/100 km) / 100; coste = litros × precio por litro; por persona = coste / personas",
+  "verificado_el": "2026-12-21",
+  "modulo": "coste_combustible_viaje",
+  "avisos_obligatorios": [
+   "Orientierungswert",
+   "kein amtlicher Preis"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "distancia_km": 100,
+     "consumo_l100": 6,
+     "precio_litro": 1.5,
+     "personas": 1
+    },
+    "esperado": 9.0,
+    "esperado_detalle": {
+     "litros": 6.0,
+     "coste": 9.0,
+     "coste_persona": 9.0,
+     "coste_km": 0.09
+    },
+    "origen": "Aritmética a mano: 6 l/100 km en 100 km = 6 l; 6 l × 1,50 €/l = 9,00 €; 0,09 €/km"
+   },
+   {
+    "entrada": {
+     "distancia_km": 450,
+     "consumo_l100": 5.5,
+     "precio_litro": 1.6,
+     "personas": 1
+    },
+    "esperado": 39.6,
+    "esperado_detalle": {
+     "litros": 24.75,
+     "coste": 39.6,
+     "coste_persona": 39.6,
+     "coste_km": 0.088
+    },
+    "origen": "Aritmética a mano: 450/100 × 5,5 = 24,75 l; 24,75 × 1,60 = 39,60 €"
+   },
+   {
+    "entrada": {
+     "distancia_km": 600,
+     "consumo_l100": 7.2,
+     "precio_litro": 1.55,
+     "personas": 4
+    },
+    "esperado": 66.96,
+    "esperado_detalle": {
+     "litros": 43.2,
+     "coste": 66.96,
+     "coste_persona": 16.74,
+     "coste_km": 0.1116
+    },
+    "origen": "Aritmética a mano: 6 × 7,2 = 43,2 l; × 1,55 = 66,96 €; entre 4 personas = 16,74 €"
+   },
+   {
+    "entrada": {
+     "distancia_km": 1000,
+     "consumo_l100": 4.5,
+     "precio_litro": 1.4,
+     "personas": 3
+    },
+    "esperado": 63.0,
+    "esperado_detalle": {
+     "litros": 45.0,
+     "coste": 63.0,
+     "coste_persona": 21.0,
+     "coste_km": 0.063
+    },
+    "origen": "Aritmética a mano: 10 × 4,5 = 45 l; × 1,40 = 63,00 €; entre 3 personas = 21,00 €"
+   },
+   {
+    "entrada": {
+     "distancia_km": 0.1,
+     "consumo_l100": 8,
+     "precio_litro": 1.5,
+     "personas": 1
+    },
+    "esperado": 0.012,
+    "esperado_detalle": {
+     "litros": 0.008,
+     "coste": 0.012,
+     "coste_persona": 0.012,
+     "coste_km": 0.12
+    },
+    "origen": "Caso límite, distancia mínima: 0,1 km × 8 l/100 km = 0,008 l; × 1,50 = 0,012 €"
+   },
+   {
+    "entrada": {
+     "distancia_km": 250,
+     "consumo_l100": 6.4,
+     "precio_litro": 0,
+     "personas": 2
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "litros": 16.0,
+     "coste": 0.0,
+     "coste_persona": 0.0,
+     "coste_km": 0.0
+    },
+    "origen": "Caso límite, precio 0: 250/100 × 6,4 = 16 l; coste 0 €"
+   }
+  ],
+  "calculadora": "coste_combustible_viaje",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "cifras_citables": [
+  0.0,
+  0.008,
+  0.009600000000000001,
+  0.0108,
+  0.012,
+  0.0132,
+  0.0144,
+  0.06299999999999999,
+  0.063,
+  0.088,
+  0.08800000000000001,
+  0.09,
+  0.1,
+  0.1116,
+  0.11160000000000002,
+  0.12,
+  0.8,
+  0.9,
+  1.0,
+  1.1,
+  1.2,
+  1.4,
+  1.5,
+  1.55,
+  1.6,
+  2.0,
+  3.0,
+  3.6,
+  4.0,
+  4.05,
+  4.4,
+  4.5,
+  4.800000000000001,
+  4.95,
+  5.120000000000001,
+  5.3999999999999995,
+  5.4,
+  5.5,
+  5.760000000000001,
+  6.0,
+  6.050000000000001,
+  6.4,
+  6.48,
+  6.6,
+  6.6000000000000005,
+  7.040000000000001,
+  7.199999999999999,
+  7.2,
+  7.200000000000001,
+  7.68,
+  7.920000000000001,
+  8.0,
+  8.100000000000001,
+  8.64,
+  8.8,
+  9.0,
+  9.6,
+  9.9,
+  10.799999999999999,
+  12.0,
+  16.0,
+  16.74,
+  16.740000000000002,
+  20.999999999999996,
+  21.0,
+  24.75,
+  31.680000000000003,
+  35.64000000000001,
+  39.6,
+  43.2,
+  43.56,
+  45.0,
+  47.52,
+  50.4,
+  53.568000000000005,
+  56.699999999999996,
+  60.264,
+  62.99999999999999,
+  63.0,
+  66.96,
+  66.96000000000001,
+  69.30000000000001,
+  73.65600000000002,
+  75.6,
+  80.352,
+  100.0,
+  250.0,
+  450.0,
+  600.0,
+  1000.0,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}
