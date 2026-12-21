@@ -1,0 +1,159 @@
+{
+ "formula": {
+  "id": "cargas_porcentaje_1rm__de",
+  "descripcion": "Gewicht nach Prozent des Wiederholungsmaximums und geschätzte Wiederholungen mit den nach Wiederholungen aufgelösten Formeln von Epley und Brzycki (bis 10 Wiederholungen, ab 75 % des 1RM), in Kilogramm.",
+  "fuente": "Publicación científica (no organismo oficial): Brzycki M. (1993), J Phys Educ Rec Dance 64(1):88-90; Epley B. (1985), Poundage Chart, Boyd Epley Workout. Fórmulas despejadas para las repeticiones",
+  "url_fuente": "https://doi.org/10.1080/07303084.1993.10606684",
+  "tipo_fuente": "publicacion_cientifica",
+  "formula": "Gewicht = 1RM · p/100; Epley: r = 30 · (100/p − 1); Brzycki: r = 37 − 36 · p/100; Wiederholungen = Mittelwert beider (75 ≤ p ≤ 100; bei 100 % per Definition 1)",
+  "verificado_el": "2026-12-21",
+  "modulo": "cargas_porcentaje_1rm",
+  "avisos_obligatorios": [
+   "Das sind Schätzungen, keine Trainingsvorgabe."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "rm": 100.0,
+     "porcentaje": 80
+    },
+    "esperado": 80.0,
+    "esperado_detalle": {
+     "peso": 80.0,
+     "reps_epley": 7.5,
+     "reps_brzycki": 8.2,
+     "reps": 7.85
+    },
+    "origen": "Cálculo a mano con las fórmulas publicadas despejadas (aritmética exacta con fracciones): Epley 30·(100/80−1)=7,5; Brzycki 37−36·0,8=8,2; media 7,85; carga 100·0,8=80"
+   },
+   {
+    "entrada": {
+     "rm": 100.0,
+     "porcentaje": 95
+    },
+    "esperado": 95.0,
+    "esperado_detalle": {
+     "peso": 95.0,
+     "reps_epley": 1.5789,
+     "reps_brzycki": 2.8,
+     "reps": 2.1895
+    },
+    "origen": "Cálculo a mano con las fórmulas publicadas despejadas (aritmética exacta con fracciones): Epley 30·5/95=1,5789; Brzycki 37−34,2=2,8; media 2,1895; carga 95"
+   },
+   {
+    "entrada": {
+     "rm": 120.0,
+     "porcentaje": 85,
+     "redondeo": 2.5
+    },
+    "esperado": 102.5,
+    "esperado_detalle": {
+     "peso": 102.5,
+     "reps_epley": 5.2941,
+     "reps_brzycki": 6.4,
+     "reps": 5.8471
+    },
+    "origen": "Cálculo a mano con las fórmulas publicadas despejadas (aritmética exacta con fracciones): carga 120·0,85=102 que se redondea al múltiplo de 2,5 más cercano: 102/2,5=40,8→41→102,5; Epley 30·15/85=5,2941; Brzycki 37−30,6=6,4"
+   },
+   {
+    "entrada": {
+     "rm": 140.0,
+     "porcentaje": 75
+    },
+    "esperado": 105.0,
+    "esperado_detalle": {
+     "peso": 105.0,
+     "reps_epley": 10.0,
+     "reps_brzycki": 10.0,
+     "reps": 10.0
+    },
+    "origen": "Caso límite a mano: al 75 % ambas fórmulas dan exactamente 10 repeticiones (Epley 30·(4/3−1)=10; Brzycki 37−27=10); carga 140·0,75=105"
+   },
+   {
+    "entrada": {
+     "rm": 100.0,
+     "porcentaje": 100
+    },
+    "esperado": 100.0,
+    "esperado_detalle": {
+     "peso": 100.0,
+     "reps_epley": 1.0,
+     "reps_brzycki": 1.0,
+     "reps": 1.0
+    },
+    "origen": "Caso límite a mano: al 100 % la carga es el propio 1RM y son 1 repetición por definición de 1RM"
+   },
+   {
+    "entrada": {
+     "rm": 100.0,
+     "porcentaje": 60
+    },
+    "esperado": 60.0,
+    "esperado_detalle": {
+     "peso": 60.0,
+     "reps_epley": null,
+     "reps_brzycki": null,
+     "reps": null
+    },
+    "origen": "Caso límite a mano: por debajo del 75 % (más de 10 repeticiones) las fórmulas no valen y no se estiman repeticiones; carga 100·0,6=60"
+   },
+   {
+    "entrada": {
+     "rm": 60.0,
+     "porcentaje": 40
+    },
+    "esperado": 24.0,
+    "esperado_detalle": {
+     "peso": 24.0,
+     "reps_epley": null,
+     "reps_brzycki": null,
+     "reps": null
+    },
+    "origen": "Caso límite a mano: porcentaje mínimo admitido; carga 60·0,4=24, sin estimación de repeticiones"
+   },
+   {
+    "entrada": {
+     "rm": 225.0,
+     "porcentaje": 90,
+     "redondeo": 5.0
+    },
+    "esperado": 205.0,
+    "esperado_detalle": {
+     "peso": 205.0,
+     "reps_epley": 3.3333,
+     "reps_brzycki": 4.6,
+     "reps": 3.9667
+    },
+    "origen": "Cálculo a mano con las fórmulas publicadas despejadas (aritmética exacta con fracciones): carga 225·0,9=202,5; 202,5/5=40,5 se redondea hacia arriba (mitad hacia arriba)=41 → 205; Epley 30/9=3,3333; Brzycki 37−32,4=4,6"
+   }
+  ],
+  "referencias": [
+   "Brzycki M. (1993). Strength testing: predicting a one-rep max from reps-to-fatigue. Journal of Physical Education, Recreation & Dance 64(1):88-90. https://doi.org/10.1080/07303084.1993.10606684 (DOI comprobado en Crossref el 21/12/2026)",
+   "Epley B. (1985). Poundage Chart. Boyd Epley Workout. Lincoln, Nebraska. (Sin enlace en línea: cita bibliográfica; no se ha podido comprobar en una fuente digital)"
+  ],
+  "calculadora": "cargas_porcentaje_1rm",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-cargas-1rm-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "cargas_porcentaje_1rm__de",
+  "slug": "1rm-prozent-rechner-gewichtstabelle",
+  "titulo_provisional": "1RM-Prozent-Rechner: Gewichtstabelle und Wiederholungen",
+  "palabras_clave": [
+   "1rm prozent rechner",
+   "1rm prozenttabelle",
+   "trainingsgewicht prozent 1rm",
+   "prozent von 1rm berechnen",
+   "1rm tabelle kraftraining",
+   "wie viele wiederholungen bei 80 prozent 1rm",
+   "krafttraining prozent rechner"
+  ],
+  "grupo": "cargas_porcentaje_1rm",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": []
+}

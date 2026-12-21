@@ -1,0 +1,40 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <fieldset class="cx-modo cx-oculto" id="b-unidad"><legend>{{T_unidad}}</legend>
+          <div class="cx-seg"><label><input type="radio" name="unidad" value="kg" checked><span>kg</span></label><label><input type="radio" name="unidad" value="lb"><span>lb</span></label></div>
+        </fieldset>
+        <div class="cx-campo"><label for="c-rm">{{T_rm}}</label>
+          <div class="cx-entrada"><input id="c-rm" type="number" inputmode="decimal"><span class="cx-uni" id="u-rm">kg</span></div>
+          <input class="cx-rango" id="s-rm" type="range" aria-label="{{T_rm}}"></div>
+        <div class="cx-campo"><label for="c-porcentaje">{{T_porcentaje}}</label>
+          <div class="cx-entrada"><input id="c-porcentaje" type="number" inputmode="numeric"><span class="cx-uni">%</span></div>
+          <input class="cx-rango" id="s-porcentaje" type="range" aria-label="{{T_porcentaje}}"></div>
+        <div class="cx-campo"><label for="c-redondeo">{{T_redondeo}}</label>
+          <div class="cx-entrada"><input id="c-redondeo" type="number" inputmode="decimal"><span class="cx-uni" id="u-redondeo">kg</span></div>
+          <p class="cx-ayuda">{{T_ayuda_redondeo}}</p></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res" id="r-etq"></p>
+        <div class="cx-cifra num" id="r-peso">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_reps}}</span><b id="r-reps">—</b></li>
+          <li><span>{{T_res_rango}}</span><b id="r-rango">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-pct"></div>
+        </div>
+        <details class="cx-tabla"><summary>{{T_tabla_resumen}}</summary><div class="tabla-scroll"><table><thead><tr><th>{{T_th_pct}}</th><th class="n" id="th-peso">{{T_th_peso}}</th><th class="n">{{T_th_reps}}</th></tr></thead><tbody id="r-tabla"></tbody></table></div></details>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>
