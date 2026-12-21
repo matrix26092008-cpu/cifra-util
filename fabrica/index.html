@@ -3935,7 +3935,7 @@ function actPlacas(gen,a){
       if(j<hasta)actTm(function(){mueve(j+1)},1700/vel,gen);
       else if(x.estado==='en_cinta')fin(g,id,1500);
       else actTm(llegaQC,1700/vel,gen)})(1)}
-  (function emite(){una(q[i%n]);i++;actTm(emite,(i%n===0?9000:4800)/vel,gen)})()}
+  (function emite(){if(i>=n)return;una(q[i]);i++;actTm(emite,4800/vel,gen)})()}
 /* reduce-motion: sin movimiento, las placas se quedan quietas en la cinta (con su tooltip) y el robot muestra su marcador */
 function placasEstatico(a){
   var q=placasOrden(a.placas).slice(0,12),ruta=[P(TV.u1+8,0,ZC)].concat(U.map(function(u){return P(u+28,0,ZC)}),[P(1066,0,ZC)]),cuenta={},ne=0;
@@ -4008,8 +4008,9 @@ function actPintar(E){
       ec=a.en_curso||{},idN=aN(ec.calculadoras_nuevas)+aN(ec.encargos_sin_texto),SIN='sin actividad en 24 h';
   leyDestino(a);actBarra();if(!actTic)actTic=setInterval(actBarra,30000);
   /* máquinas en marcha si se produjo algo en las últimas 24 h */
-  if(prod>0){for(var i=1;i<=7;i++)$('#E'+i).classList.add('activa');['E6','E6m','E6f'].forEach(function(id){$('#'+id).classList.add('activa')})}
-  actRotulo('plCinta',prod?'CINTA · '+f0(nBelt)+(nBelt===1?' pieza':' piezas')+(prodHoy?' hoy':' en 24 h')+(nBelt>12?' (se ven 12)':''):'CINTA · '+SIN,prod>0);
+  var vivas=Array.isArray(a.placas)?a.placas.filter(function(x){return x&&(x.estado==='en_cinta'||x.estado==='inspeccion')}).length:0,trabaja=vivas>0||idN>0;
+  for(var i=1;i<=7;i++)$('#E'+i).classList.toggle('activa',trabaja);['E6','E6m','E6f'].forEach(function(id){$('#'+id).classList.toggle('activa',trabaja)});
+  actRotulo('plCinta',vivas?'CINTA · '+f0(vivas)+(vivas===1?' calculadora en producción ahora':' calculadoras en producción ahora'):'FÁBRICA EN ESPERA · nada en producción ahora mismo',vivas>0);
   actRotulo('plCam',desc?'CAMIÓN · '+f0(desc)+(desc===1?' descarga':' descargas')+' de datos (24 h)':prod?'CAMIÓN · '+f0(prod)+' temas nuevos (24 h)':'CAMIÓN · '+SIN,desc>0||prod>0);
   actRotulo('plMotos',pubN?'MOTOS · '+f0(pubN)+(aN(a.publicadas_hoy)?' publicadas hoy':' publicadas (24 h)')+(pubN>6?' (se ven 6)':''):'MOTOS · '+SIN,pubN>0);
   actRotulo('plID',idN?'I+D · '+f0(idN)+(idN===1?' calculadora':' calculadoras')+' en curso':'I+D · '+SIN,idN>0);
@@ -4024,7 +4025,7 @@ function actPintar(E){
     if(isFinite(tU)&&Date.now()-tU<REP_VIVO_MIN*6e4){repartoLanza(up.n,up.por_idioma,up.paginas);if(rep){rep.hora=up.hora;repEtiqueta()}}
     else{if(window.__repTimer){clearInterval(window.__repTimer);window.__repTimer=null}rep={n:aN(up.n),hora:up.hora,parado:true,cont:aN(up.n)};repEtiqueta()}}
   else if(up&&up.n>0)repEtiqueta();
-  var pls=Array.isArray(a.placas)?a.placas.filter(function(x){return x&&typeof x==='object'&&PEST[x.estado]}):[],plKey=pls.map(function(x){return (x.slug||'')+x.estado}).join('|'),ao=a;a={placas:pls,robot:ao.robot,grande:!!(up&&aN(up.n)>0)};
+  var pls=Array.isArray(a.placas)?a.placas.filter(function(x){return x&&typeof x==='object'&&(x.estado==='en_cinta'||x.estado==='inspeccion')}):[],plKey=pls.map(function(x){return (x.slug||'')+x.estado}).join('|'),ao=a;a={placas:pls,robot:ao.robot,grande:!!(up&&aN(up.n)>0)};
   var key=JSON.stringify([nBelt,pubN,desc>0||prod>0,cats[0],reduce,plKey,incN,a.robot]);
   if(key===actKey)return;
   actParar();actKey=key;actTic=setInterval(actBarra,30000);var gen=actGen;
@@ -4032,13 +4033,9 @@ function actPintar(E){
   var hayInc=pls.some(function(x){return x.estado==='incinerada'});
   if(pls.length){if(reduce){placasEstatico(a);return}actTm(function(){actPlacas(gen,a)},900,gen)}
   if(reduce)return;
-  if(incN>0&&!hayInc)actTm(function(){actInc(gen,incN,cats[0])},2500,gen);
-  if(prod>0&&!pls.length)actTm(function(){actCinta(gen,nBelt,cats,idisDe(ao.producidas_24h_por_idioma))},900,gen);
   var tits=((E.publicacion&&E.publicacion.recientes)||[]).slice(-6).map(function(r){return r.titulo||r.slug}),esp=aN(a.esperan_ok),
       tw=(E.piezas||[]).filter(function(q){return esperaIds[q.id]}).slice(0,6).map(function(q){return q.slug||q.titulo});
-  if(pubN>0&&!(up&&aN(up.n)>0))actTm(function(){actPale(gen,pubN,cats[0],tits,((E.publicacion&&E.publicacion.recientes)||[]).slice(-6).map(function(r){return r.idioma}))},1500,gen);
-  if(esp>0&&!pls.length)actTm(function(){actEmpaca(gen,esp,cats[0],tw,(E.piezas||[]).filter(function(q){return esperaIds[q.id]}).slice(0,6).map(function(q){return q.idioma}))},500,gen);
-  if(desc>0||prod>0)actTm(function(){actCamion(gen,items)},1200,gen)}
+  if(trabaja&&(desc>0||prod>0))actTm(function(){actCamion(gen,items)},1200,gen)}
 
 /* ---------------- Controles ---------------- */
 function ponPausa(v){pausado=v;root.classList.toggle('pausa',v);var b=$('#btnPausa');b.setAttribute('aria-pressed',v);b.querySelector('.t').textContent=v?'Reanudar':'Pausar';if(v){parar()}else{arrancar()}}

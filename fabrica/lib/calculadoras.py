@@ -309,8 +309,32 @@ def datos_euribor_bde() -> dict:
     return {"datos": {"primero": primero, "ultimo": ultimo, "v": [o["valor"] for o in obs]}, "fuentes": [fuente], "periodo": ultimo}
 
 
+def datos_who_crecimiento() -> dict:
+    """Parámetros L, M, S de los Patrones de Crecimiento Infantil de la OMS (data/who_crecimiento_lms.json) que incrusta la calculadora
+    de percentil de peso y talla como DATOS = {peso:{nino:[[L,M,S] por mes 0..60], nina:[...]}, talla:{nino:[...], nina:[...]}}.
+    La talla une la longitud (meses 0 a 23) y la estatura de pie (meses 24 a 60). Devuelve {datos, fuentes, periodo}."""
+    d = leer_json(RAIZ / "data" / "who_crecimiento_lms.json")
+    datos = {"peso": {}, "talla": {}}
+    fuentes = []
+    for s in d["series"]:
+        fu = s["fuente"]
+        tabla = datos[s["indicador"]].setdefault(s["sexo"], [])
+        assert len(tabla) == s["filas"][0]["mes"], "tablas de la OMS no consecutivas"
+        for o in s["filas"]:
+            assert o["mes"] == len(tabla), "mes salteado en la tabla de la OMS"
+            tabla.append([o["L"], o["M"], o["S"]])
+        fuentes.append({"id": "oms_" + s["id"], "organismo": fu["organismo"], "operacion": fu["estadistica"],
+                        "tabla": f"{s['nombre']}", "unidad": d["unidad"], "url": fu["url"], "url_pagina": fu["url_pagina"],
+                        "licencia": fu["licencia"], "cita": fu["cita"], "fecha_descarga": fu["fecha_descarga"],
+                        "ultima_actualizacion_fuente": fu["ultima_actualizacion_fuente"], "sha256": fu["sha256"]})
+    for ind in datos.values():
+        for t in ind.values():
+            assert len(t) == 61, "faltan meses en las tablas de la OMS"
+    return {"datos": datos, "fuentes": fuentes, "periodo": "2006"}
+
+
 def conjunto_datos(f: dict) -> str | None:
-    """Qué conjunto de datos incrusta la calculadora: None (ninguno), «vivienda», «ipc_espana» o «euribor_bde».
+    """Qué conjunto de datos incrusta la calculadora: None (ninguno), «vivienda», «ipc_espana», «euribor_bde» o «who_crecimiento».
     `usa_datos` puede ser true (= vivienda, compatibilidad), un nombre («ipc_espana») o la lista de ficheros de data/."""
     u = f.get("usa_datos")
     if not u:
@@ -326,13 +350,16 @@ def conjunto_datos(f: dict) -> str | None:
             return "ipc_espana"
         if n in ("euribor_bde", "euribor_12m_bde"):
             return "euribor_bde"
+        if n in ("who_crecimiento", "who_crecimiento_lms"):
+            return "who_crecimiento"
     raise ValueError(f"{f.get('id')}: conjunto de datos desconocido en usa_datos: {u!r}")
 
 
 def datos_calculadora(f: dict) -> dict | None:
     """Despacha al cargador de datos que pide la fórmula (None si no usa datos): {datos, fuentes, periodo}."""
     c = conjunto_datos(f)
-    return None if c is None else {"vivienda": datos_vivienda, "ipc_espana": datos_ipc_espana, "euribor_bde": datos_euribor_bde}[c]()
+    return None if c is None else {"vivienda": datos_vivienda, "ipc_espana": datos_ipc_espana, "euribor_bde": datos_euribor_bde,
+                                          "who_crecimiento": datos_who_crecimiento}[c]()
 
 
 def periodo_brief(f: dict) -> str:
