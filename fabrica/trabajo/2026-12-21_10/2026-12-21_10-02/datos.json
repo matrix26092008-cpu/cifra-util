@@ -1,0 +1,167 @@
+{
+ "calculadora": {
+  "id": "coste_carga_coche_electrico__de",
+  "descripcion": "Kosten für das Laden eines Elektroautos für eine Strecke: Netzstrom in kWh (km/100 × kWh pro 100 km, mit optionalen Ladeverlusten) mal dem vom Nutzer eingegebenen Preis pro kWh.",
+  "fuente": "Bundesministerium für Verkehr (BMVI), «kompakt: Elektromobilität»: «5,60 € bezahlt man durchschnittlich für 100 Kilometer mit einem Elektroauto (bei einem Verbrauch von 20 Kilowattstunden und einem Strompreis von 28 Cent die Kilowattstunde)»",
+  "url_fuente": "https://www.bmv.de/SharedDocs/DE/Publikationen/G/kompakt-elektro-mobilitaet.pdf?__blob=publicationFile",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Bundesministerium für Verkehr (BMVI), «kompakt: Elektromobilität»: «5,60 € bezahlt man durchschnittlich für 100 Kilometer mit einem Elektroauto (bei einem Verbrauch von 20 Kilowattstunden und einem Strompreis von 28 Cent die Kilowattstunde)» (documento abierto y comprobado el 21/12/2026)."
+  ],
+  "formula": "kWh de la red = km / 100 × consumo (kWh/100 km) × (1 + pérdidas / 100); coste = kWh de la red × precio del kWh",
+  "verificado_el": "2026-12-21",
+  "modulo": "coste_carga_coche_electrico",
+  "avisos_obligatorios": [
+   "Orientierungswert"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "km": 100,
+     "consumo_kwh_100km": 20,
+     "precio_kwh": 0.28,
+     "perdidas_pct": 0
+    },
+    "esperado": 5.6,
+    "esperado_detalle": {
+     "kwh": 20.0,
+     "coste_100km": 5.6,
+     "coste_km": 0.056,
+     "kwh_bateria": 20.0
+    },
+    "origen": "Beispiel des BMVI: 20 kWh auf 100 km bei 28 Cent/kWh: 20 × 0,28 = 5,60 € je 100 km (0,056 € je km); von Hand"
+   },
+   {
+    "entrada": {
+     "km": 0,
+     "consumo_kwh_100km": 20,
+     "precio_kwh": 0.28,
+     "perdidas_pct": 0
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "kwh": 0.0,
+     "coste_100km": 5.6,
+     "coste_km": 0.056,
+     "kwh_bateria": 0.0
+    },
+    "origen": "Grenzfall: 0 km brauchen 0 kWh und kosten 0 €; von Hand"
+   },
+   {
+    "entrada": {
+     "km": 250,
+     "consumo_kwh_100km": 18,
+     "precio_kwh": 0,
+     "perdidas_pct": 0
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "kwh": 45.0,
+     "coste_100km": 0.0,
+     "coste_km": 0.0,
+     "kwh_bateria": 45.0
+    },
+    "origen": "Grenzfall: kostenlose Ladesäule (Preis 0 €): 250/100 × 18 = 45 kWh, Kosten 0 €; von Hand"
+   },
+   {
+    "entrada": {
+     "km": 15000,
+     "consumo_kwh_100km": 17,
+     "precio_kwh": 0.32,
+     "perdidas_pct": 10
+    },
+    "esperado": 897.6,
+    "esperado_detalle": {
+     "kwh": 2805.0,
+     "coste_100km": 5.984,
+     "coste_km": 0.05984,
+     "kwh_bateria": 2550.0
+    },
+    "origen": "Von Hand: 15.000 km = 150 × 17 = 2.550 kWh in der Batterie; mit 10 % Verlusten 2.550 × 1,10 = 2.805 kWh aus dem Netz; × 0,32 € = 897,60 €"
+   },
+   {
+    "entrada": {
+     "km": 500,
+     "consumo_kwh_100km": 25,
+     "precio_kwh": 0.2,
+     "perdidas_pct": 100
+    },
+    "esperado": 50.0,
+    "esperado_detalle": {
+     "kwh": 250.0,
+     "coste_100km": 10.0,
+     "coste_km": 0.1,
+     "kwh_bateria": 125.0
+    },
+    "origen": "Grenzfall: 100 % Verluste verdoppeln die Energie: 500/100 × 25 = 125 kWh in der Batterie, 250 kWh aus dem Netz; × 0,20 € = 50,00 €; von Hand"
+   },
+   {
+    "entrada": {
+     "km": 1000,
+     "consumo_kwh_100km": 18,
+     "precio_kwh": 0.36,
+     "perdidas_pct": 0
+    },
+    "esperado": 64.8,
+    "esperado_detalle": {
+     "kwh": 180.0,
+     "coste_100km": 6.48,
+     "coste_km": 0.0648,
+     "kwh_bateria": 180.0
+    },
+    "origen": "Von Hand: 1.000 km = 10 × 18 = 180 kWh; × 0,36 € = 64,80 €"
+   }
+  ],
+  "calculadora": "coste_carga_coche_electrico",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "cifras_citables": [
+  0.0,
+  0.056,
+  0.05600000000000001,
+  0.05984,
+  0.05984000000000001,
+  0.0648,
+  0.1,
+  0.2,
+  0.28,
+  0.32,
+  0.36,
+  1.0,
+  5.6,
+  5.6000000000000005,
+  5.984,
+  5.984000000000001,
+  6.4799999999999995,
+  6.48,
+  10.0,
+  12.0,
+  17.0,
+  18.0,
+  18.700000000000003,
+  20.0,
+  21.0,
+  25.0,
+  28.0,
+  45.0,
+  50.0,
+  64.8,
+  100.0,
+  125.0,
+  180.0,
+  250.0,
+  500.0,
+  897.6,
+  897.6000000000001,
+  1000.0,
+  2026.0,
+  2550.0,
+  2805.0,
+  2805.0000000000005,
+  15000.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}

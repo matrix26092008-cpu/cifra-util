@@ -1,0 +1,169 @@
+{
+ "formula": {
+  "id": "ecuacion_segundo_grado__en-gb",
+  "descripcion": "Solves ax² + bx + c = 0 with the quadratic formula: discriminant, real (or complex) solutions, turning point of the parabola and its graph.",
+  "fuente": "Department for Education (UK Government), «National curriculum in England: mathematics programmes of study», key stage 4, algebra: «solve quadratic equations {including those that require rearrangement} algebraically by factorising, {by completing the square and by using the quadratic formula}; find approximate solutions using a graph»",
+  "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Department for Education, National curriculum in England: mathematics programmes of study (page opened on 21/12/2026), key stage 4, algebra: «solve quadratic equations {including those that require rearrangement} algebraically by factorising, {by completing the square and by using the quadratic formula}; find approximate solutions using a graph». https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study"
+  ],
+  "formula": "ax² + bx + c = 0 (a ≠ 0); D = b² − 4ac; x = (−b ± √D)/(2a) if D ≥ 0; no real solutions if D < 0 (complex −b/(2a) ± i·√(−D)/(2|a|)); turning point x = −b/(2a), y = c − b²/(4a)",
+  "verificado_el": "2026-12-21",
+  "modulo": "ecuacion_segundo_grado",
+  "avisos_obligatorios": [
+   "Your own circumstances may differ"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "a": 1,
+     "b": -5,
+     "c": 6
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "n_soluciones": 2,
+     "x1": 2,
+     "x2": 3,
+     "vertice_x": 2.5,
+     "vertice_y": -0.25
+    },
+    "origen": "A mano: x² − 5x + 6 = (x − 2)(x − 3), raíces 2 y 3; D = 25 − 24 = 1; vértice x = 5/2, y = 6 − 25/4 = −0,25"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": 2,
+     "c": 1
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "n_soluciones": 1,
+     "x1": -1,
+     "x2": -1,
+     "vertice_x": -1,
+     "vertice_y": 0
+    },
+    "origen": "A mano: x² + 2x + 1 = (x + 1)², raíz doble −1; D = 4 − 4 = 0; vértice (−1, 0)"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": 0,
+     "c": 1
+    },
+    "esperado": -4,
+    "esperado_detalle": {
+     "n_soluciones": 0,
+     "parte_real": 0,
+     "parte_imaginaria": 1
+    },
+    "origen": "A mano: x² = −1 no tiene solución real; D = 0 − 4 = −4; soluciones complejas ±i (parte real 0, parte imaginaria √4/2 = 1)"
+   },
+   {
+    "entrada": {
+     "a": 2,
+     "b": -4,
+     "c": -6
+    },
+    "esperado": 64,
+    "esperado_detalle": {
+     "n_soluciones": 2,
+     "x1": -1,
+     "x2": 3,
+     "vertice_x": 1,
+     "vertice_y": -8
+    },
+    "origen": "A mano: 2x² − 4x − 6 = 2(x + 1)(x − 3), raíces −1 y 3; D = 16 + 48 = 64; vértice x = 1, y = −6 − 16/8 = −8"
+   },
+   {
+    "entrada": {
+     "a": -1,
+     "b": 0,
+     "c": 4
+    },
+    "esperado": 16,
+    "esperado_detalle": {
+     "n_soluciones": 2,
+     "x1": -2,
+     "x2": 2,
+     "vertice_x": 0,
+     "vertice_y": 4
+    },
+    "origen": "A mano: −x² + 4 = 0 ⇒ x² = 4 ⇒ x = ±2; D = 0 + 16 = 16; vértice (0, 4) (a negativa: parábola hacia abajo)"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": -2,
+     "c": -1
+    },
+    "esperado": 8,
+    "esperado_detalle": {
+     "n_soluciones": 2,
+     "x1": -0.414214,
+     "x2": 2.414214,
+     "vertice_x": 1,
+     "vertice_y": -2
+    },
+    "origen": "A mano: completando el cuadrado, (x − 1)² = 2, x = 1 ± √2 = 1 ± 1,414214; D = 4 + 4 = 8; vértice (1, −2)"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": 1,
+     "c": 1
+    },
+    "esperado": -3,
+    "esperado_detalle": {
+     "n_soluciones": 0,
+     "parte_real": -0.5,
+     "parte_imaginaria": 0.866025
+    },
+    "origen": "A mano: D = 1 − 4 = −3 < 0; complejas −1/2 ± i·√3/2, con √3/2 = 0,866025"
+   },
+   {
+    "entrada": {
+     "a": 0.5,
+     "b": 1,
+     "c": -4
+    },
+    "esperado": 9,
+    "esperado_detalle": {
+     "n_soluciones": 2,
+     "x1": -4,
+     "x2": 2,
+     "vertice_x": -1,
+     "vertice_y": -4.5
+    },
+    "origen": "A mano: 0,5x² + x − 4 = 0 ⇒ ×2: x² + 2x − 8 = (x + 4)(x − 2), raíces −4 y 2; D = 1 + 8 = 9; vértice x = −1, y = −4 − 1/2 = −4,5"
+   }
+  ],
+  "calculadora": "ecuacion_segundo_grado",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "tema": {
+  "id": "calc-ecuacion-segundo-grado-gb",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "ecuacion_segundo_grado__en-gb",
+  "slug": "quadratic-equation-calculator-uk",
+  "titulo_provisional": "Quadratic equation calculator: solutions, discriminant and turning point",
+  "palabras_clave": [
+   "quadratic equation calculator",
+   "quadratic formula calculator",
+   "solve quadratic equations calculator",
+   "discriminant calculator",
+   "quadratic formula",
+   "turning point of a parabola calculator",
+   "ax2+bx+c=0 calculator",
+   "quadratic equation solver"
+  ],
+  "grupo": "ecuacion_segundo_grado",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "dominios_nuevos": []
+}

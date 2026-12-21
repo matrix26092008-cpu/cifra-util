@@ -1,0 +1,197 @@
+{
+ "formula": {
+  "id": "operaciones_fracciones__en-gb",
+  "descripcion": "Simplifies a fraction and adds, subtracts, multiplies or divides fractions: gives the result in its simplest form, as a decimal and as a mixed number, with the HCF used.",
+  "fuente": "Department for Education (UK Government), «National curriculum in England: mathematics programmes of study», year 6 and key stage 3: «use common factors to simplify fractions», «add and subtract fractions with different denominators and mixed numbers, using the concept of equivalent fractions», «multiply simple pairs of proper fractions, writing the answer in its simplest form», «use the 4 operations … applied to integers, decimals, proper and improper fractions, and mixed numbers»",
+  "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Department for Education, National curriculum in England: mathematics programmes of study (page opened on 21/12/2026): year 6, fractions: «use common factors to simplify fractions; use common multiples to express fractions in the same denomination»; «add and subtract fractions with different denominators and mixed numbers, using the concept of equivalent fractions»; «multiply simple pairs of proper fractions, writing the answer in its simplest form [for example, 1/4 × 1/2 = 1/8]»; key stage 3: «use the 4 operations, including formal written methods, applied to integers, decimals, proper and improper fractions, and mixed numbers». https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study"
+  ],
+  "formula": "a/b + c/d = (a·d + c·b)/(b·d); a/b × c/d = (a·c)/(b·d); a/b ÷ c/d = (a·d)/(b·c) with c ≠ 0; simplest form: divide numerator and denominator by HCF(numerator, denominator); the sign stays on the numerator",
+  "verificado_el": "2026-12-21",
+  "modulo": "operaciones_fracciones",
+  "avisos_obligatorios": [
+   "Your own circumstances may differ"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "n1": 2,
+     "d1": 3,
+     "n2": 5,
+     "d2": 4
+    },
+    "esperado": 1.916667,
+    "esperado_detalle": {
+     "numerador": 23,
+     "denominador": 12,
+     "mcd": 1
+    },
+    "origen": "Ejemplo del currículo de California (5.NF.A.1): 2/3 + 5/4 = 8/12 + 15/12 = 23/12; 23/12 = 1,916667 (23 ÷ 12 a mano); 23 es primo, MCD 1"
+   },
+   {
+    "entrada": {
+     "operacion": "simplificar",
+     "n1": 6,
+     "d1": 9
+    },
+    "esperado": 0.666667,
+    "esperado_detalle": {
+     "numerador": 2,
+     "denominador": 3,
+     "mcd": 3
+    },
+    "origen": "Ejemplo del currículo inglés (6/9 = 2/3): MCD(6, 9) = 3, 6÷3 = 2 y 9÷3 = 3; 2/3 = 0,666667"
+   },
+   {
+    "entrada": {
+     "operacion": "multiplicar",
+     "n1": 1,
+     "d1": 4,
+     "n2": 1,
+     "d2": 2
+    },
+    "esperado": 0.125,
+    "esperado_detalle": {
+     "numerador": 1,
+     "denominador": 8,
+     "mcd": 1
+    },
+    "origen": "Ejemplo del currículo inglés (1/4 × 1/2 = 1/8): (1·1)/(4·2) = 1/8 = 0,125"
+   },
+   {
+    "entrada": {
+     "operacion": "dividir",
+     "n1": 2,
+     "d1": 3,
+     "n2": 3,
+     "d2": 4
+    },
+    "esperado": 0.888889,
+    "esperado_detalle": {
+     "numerador": 8,
+     "denominador": 9,
+     "mcd": 1
+    },
+    "origen": "Ejemplo del currículo de California (6.NS.A.1): (2/3) ÷ (3/4) = 8/9, porque 3/4 de 8/9 es 2/3; 8/9 = 0,888889"
+   },
+   {
+    "entrada": {
+     "operacion": "restar",
+     "n1": 1,
+     "d1": 2,
+     "n2": 3,
+     "d2": 4
+    },
+    "esperado": -0.25,
+    "esperado_detalle": {
+     "numerador": -1,
+     "denominador": 4,
+     "mcd": 2
+    },
+    "origen": "A mano: 1/2 − 3/4 = (1·4 − 3·2)/(2·4) = −2/8; MCD(2, 8) = 2, resultado −1/4 = −0,25 (el signo queda en el numerador)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "n1": 1,
+     "d1": 2,
+     "n2": 1,
+     "d2": 2
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "numerador": 1,
+     "denominador": 1,
+     "mcd": 4
+    },
+    "origen": "A mano: 1/2 + 1/2 = (1·2 + 1·2)/(2·2) = 4/4; MCD(4, 4) = 4, resultado entero 1/1 = 1"
+   },
+   {
+    "entrada": {
+     "operacion": "simplificar",
+     "n1": 63,
+     "d1": 14
+    },
+    "esperado": 4.5,
+    "esperado_detalle": {
+     "numerador": 9,
+     "denominador": 2,
+     "mcd": 7
+    },
+    "origen": "Automatismo del programa francés (63/14): 63 = 7·9 y 14 = 7·2, MCD 7, 63/14 = 9/2 = 4,5"
+   },
+   {
+    "entrada": {
+     "operacion": "simplificar",
+     "n1": -4,
+     "d1": -8
+    },
+    "esperado": 0.5,
+    "esperado_detalle": {
+     "numerador": 1,
+     "denominador": 2,
+     "mcd": 4
+    },
+    "origen": "Caso límite, dos signos negativos: −4/−8 = 4/8 = 1/2, MCD(4, 8) = 4; 1/2 = 0,5"
+   },
+   {
+    "entrada": {
+     "operacion": "simplificar",
+     "n1": 0,
+     "d1": 5
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "numerador": 0,
+     "denominador": 1,
+     "mcd": 5
+    },
+    "origen": "Caso límite, numerador 0: 0/5 = 0 = 0/1 (MCD(0, 5) = 5)"
+   },
+   {
+    "entrada": {
+     "operacion": "dividir",
+     "n1": 1,
+     "d1": 2,
+     "n2": -3,
+     "d2": 4
+    },
+    "esperado": -0.666667,
+    "esperado_detalle": {
+     "numerador": -2,
+     "denominador": 3,
+     "mcd": 2
+    },
+    "origen": "A mano: (1/2) ÷ (−3/4) = (1·4)/(2·(−3)) = 4/−6 = −4/6 = −2/3 = −0,666667; MCD(4, 6) = 2"
+   }
+  ],
+  "calculadora": "operaciones_fracciones",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "tema": {
+  "id": "calc-fracciones-gb",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "operaciones_fracciones__en-gb",
+  "slug": "fraction-calculator-uk",
+  "titulo_provisional": "Fraction calculator: simplify, add, subtract, multiply and divide fractions",
+  "palabras_clave": [
+   "fraction calculator",
+   "simplify fractions calculator",
+   "add fractions calculator",
+   "subtract fractions calculator",
+   "multiply fractions calculator",
+   "divide fractions calculator",
+   "simplest form fraction calculator",
+   "improper fraction to mixed number calculator"
+  ],
+  "grupo": "operaciones_fracciones",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "dominios_nuevos": []
+}

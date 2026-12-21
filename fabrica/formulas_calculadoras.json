@@ -40722,6 +40722,2075 @@
    "calculadora": "inflacion_ipc",
    "idioma": "it",
    "pais": "IT"
+  },
+  {
+   "id": "ecuacion_segundo_grado",
+   "descripcion": "Resuelve ax² + bx + c = 0: discriminante, soluciones reales (o complejas), vértice de la parábola y su gráfico.",
+   "fuente": "Real Decreto 217/2022 (ESO, BOE-A-2022-4975), Matemáticas, sentido algebraico: «Estrategias de búsqueda de soluciones en ecuaciones y sistemas lineales y ecuaciones cuadráticas en situaciones de la vida cotidiana»",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 217/2022, de 29 de marzo (BOE-A-2022-4975), anexo II, Matemáticas, saber «Sentido algebraico», bloque Igualdad y desigualdad: «Relaciones lineales y cuadráticas en situaciones de la vida cotidiana o matemáticamente relevantes: expresión mediante álgebra simbólica»; «Estrategias de búsqueda de soluciones en ecuaciones y sistemas lineales y ecuaciones cuadráticas en situaciones de la vida cotidiana». https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975 (página abierta y leída el 21/12/2026). El BOE nombra las ecuaciones cuadráticas; la fórmula general es el método estándar (se obtiene completando el cuadrado)."
+   ],
+   "formula": "ax² + bx + c = 0 (a ≠ 0); D = b² − 4ac; x = (−b ± √D)/(2a) si D ≥ 0; sin soluciones reales si D < 0 (complejas −b/(2a) ± i·√(−D)/(2|a|)); vértice x = −b/(2a), y = c − b²/(4a)",
+   "verificado_el": "2026-12-21",
+   "modulo": "ecuacion_segundo_grado",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a": 1,
+      "b": -5,
+      "c": 6
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "x1": 2,
+      "x2": 3,
+      "vertice_x": 2.5,
+      "vertice_y": -0.25
+     },
+     "origen": "A mano: x² − 5x + 6 = (x − 2)(x − 3), raíces 2 y 3; D = 25 − 24 = 1; vértice x = 5/2, y = 6 − 25/4 = −0,25"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 2,
+      "c": 1
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "n_soluciones": 1,
+      "x1": -1,
+      "x2": -1,
+      "vertice_x": -1,
+      "vertice_y": 0
+     },
+     "origen": "A mano: x² + 2x + 1 = (x + 1)², raíz doble −1; D = 4 − 4 = 0; vértice (−1, 0)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 0,
+      "c": 1
+     },
+     "esperado": -4,
+     "esperado_detalle": {
+      "n_soluciones": 0,
+      "parte_real": 0,
+      "parte_imaginaria": 1
+     },
+     "origen": "A mano: x² = −1 no tiene solución real; D = 0 − 4 = −4; soluciones complejas ±i (parte real 0, parte imaginaria √4/2 = 1)"
+    },
+    {
+     "entrada": {
+      "a": 2,
+      "b": -4,
+      "c": -6
+     },
+     "esperado": 64,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "x1": -1,
+      "x2": 3,
+      "vertice_x": 1,
+      "vertice_y": -8
+     },
+     "origen": "A mano: 2x² − 4x − 6 = 2(x + 1)(x − 3), raíces −1 y 3; D = 16 + 48 = 64; vértice x = 1, y = −6 − 16/8 = −8"
+    },
+    {
+     "entrada": {
+      "a": -1,
+      "b": 0,
+      "c": 4
+     },
+     "esperado": 16,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "x1": -2,
+      "x2": 2,
+      "vertice_x": 0,
+      "vertice_y": 4
+     },
+     "origen": "A mano: −x² + 4 = 0 ⇒ x² = 4 ⇒ x = ±2; D = 0 + 16 = 16; vértice (0, 4) (a negativa: parábola hacia abajo)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": -2,
+      "c": -1
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "x1": -0.414214,
+      "x2": 2.414214,
+      "vertice_x": 1,
+      "vertice_y": -2
+     },
+     "origen": "A mano: completando el cuadrado, (x − 1)² = 2, x = 1 ± √2 = 1 ± 1,414214; D = 4 + 4 = 8; vértice (1, −2)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 1,
+      "c": 1
+     },
+     "esperado": -3,
+     "esperado_detalle": {
+      "n_soluciones": 0,
+      "parte_real": -0.5,
+      "parte_imaginaria": 0.866025
+     },
+     "origen": "A mano: D = 1 − 4 = −3 < 0; complejas −1/2 ± i·√3/2, con √3/2 = 0,866025"
+    },
+    {
+     "entrada": {
+      "a": 0.5,
+      "b": 1,
+      "c": -4
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "x1": -4,
+      "x2": 2,
+      "vertice_x": -1,
+      "vertice_y": -4.5
+     },
+     "origen": "A mano: 0,5x² + x − 4 = 0 ⇒ ×2: x² + 2x − 8 = (x + 4)(x − 2), raíces −4 y 2; D = 1 + 8 = 9; vértice x = −1, y = −4 − 1/2 = −4,5"
+    }
+   ]
+  },
+  {
+   "id": "ecuacion_segundo_grado__de",
+   "descripcion": "Löst ax² + bx + c = 0: Diskriminante, reelle (oder komplexe) Lösungen, Scheitelpunkt der Parabel und ihr Graph.",
+   "fuente": "Kultusministerkonferenz (KMK), «Bildungsstandards für das Fach Mathematik: Erster Schulabschluss (ESA) und Mittlerer Schulabschluss (MSA)» (Beschluss vom 15.10.2004 und vom 04.12.2003, i.d.F. vom 23.06.2022), Leitidee Funktionaler Zusammenhang (MSA): «lösen lineare und quadratische Gleichungen sowie lineare Gleichungssysteme numerisch, algebraisch und grafisch» und «untersuchen Fragen der Lösbarkeit und der Lösungsvielfalt von linearen und quadratischen Gleichungen»",
+   "url_fuente": "https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bista-ESA-MSA-Mathe.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Kultusministerkonferenz, Bildungsstandards für das Fach Mathematik, Erster Schulabschluss (ESA) und Mittlerer Schulabschluss (MSA), i.d.F. vom 23.06.2022 (PDF geöffnet und gelesen am 21.12.2026), Leitidee «Funktionaler Zusammenhang», Standards für den MSA: «lösen lineare und quadratische Gleichungen sowie lineare Gleichungssysteme numerisch (systematisches Probieren), algebraisch (Umformen) und grafisch»; «untersuchen Fragen der Lösbarkeit und der Lösungsvielfalt von linearen und quadratischen Gleichungen sowie linearen Gleichungssystemen». https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bista-ESA-MSA-Mathe.pdf. Die Lösungsformel ist das Standardverfahren (quadratische Ergänzung)."
+   ],
+   "formula": "ax² + bx + c = 0 (a ≠ 0); D = b² − 4ac; x = (−b ± √D)/(2a) für D ≥ 0; keine reellen Lösungen für D < 0 (komplex −b/(2a) ± i·√(−D)/(2|a|)); Scheitelpunkt x = −b/(2a), y = c − b²/(4a)",
+   "verificado_el": "2026-12-21",
+   "modulo": "ecuacion_segundo_grado",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a": 1,
+      "b": -5,
+      "c": 6
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "x1": 2,
+      "x2": 3,
+      "vertice_x": 2.5,
+      "vertice_y": -0.25
+     },
+     "origen": "A mano: x² − 5x + 6 = (x − 2)(x − 3), raíces 2 y 3; D = 25 − 24 = 1; vértice x = 5/2, y = 6 − 25/4 = −0,25"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 2,
+      "c": 1
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "n_soluciones": 1,
+      "x1": -1,
+      "x2": -1,
+      "vertice_x": -1,
+      "vertice_y": 0
+     },
+     "origen": "A mano: x² + 2x + 1 = (x + 1)², raíz doble −1; D = 4 − 4 = 0; vértice (−1, 0)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 0,
+      "c": 1
+     },
+     "esperado": -4,
+     "esperado_detalle": {
+      "n_soluciones": 0,
+      "parte_real": 0,
+      "parte_imaginaria": 1
+     },
+     "origen": "A mano: x² = −1 no tiene solución real; D = 0 − 4 = −4; soluciones complejas ±i (parte real 0, parte imaginaria √4/2 = 1)"
+    },
+    {
+     "entrada": {
+      "a": 2,
+      "b": -4,
+      "c": -6
+     },
+     "esperado": 64,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "x1": -1,
+      "x2": 3,
+      "vertice_x": 1,
+      "vertice_y": -8
+     },
+     "origen": "A mano: 2x² − 4x − 6 = 2(x + 1)(x − 3), raíces −1 y 3; D = 16 + 48 = 64; vértice x = 1, y = −6 − 16/8 = −8"
+    },
+    {
+     "entrada": {
+      "a": -1,
+      "b": 0,
+      "c": 4
+     },
+     "esperado": 16,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "x1": -2,
+      "x2": 2,
+      "vertice_x": 0,
+      "vertice_y": 4
+     },
+     "origen": "A mano: −x² + 4 = 0 ⇒ x² = 4 ⇒ x = ±2; D = 0 + 16 = 16; vértice (0, 4) (a negativa: parábola hacia abajo)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": -2,
+      "c": -1
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "x1": -0.414214,
+      "x2": 2.414214,
+      "vertice_x": 1,
+      "vertice_y": -2
+     },
+     "origen": "A mano: completando el cuadrado, (x − 1)² = 2, x = 1 ± √2 = 1 ± 1,414214; D = 4 + 4 = 8; vértice (1, −2)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 1,
+      "c": 1
+     },
+     "esperado": -3,
+     "esperado_detalle": {
+      "n_soluciones": 0,
+      "parte_real": -0.5,
+      "parte_imaginaria": 0.866025
+     },
+     "origen": "A mano: D = 1 − 4 = −3 < 0; complejas −1/2 ± i·√3/2, con √3/2 = 0,866025"
+    },
+    {
+     "entrada": {
+      "a": 0.5,
+      "b": 1,
+      "c": -4
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "x1": -4,
+      "x2": 2,
+      "vertice_x": -1,
+      "vertice_y": -4.5
+     },
+     "origen": "A mano: 0,5x² + x − 4 = 0 ⇒ ×2: x² + 2x − 8 = (x + 4)(x − 2), raíces −4 y 2; D = 1 + 8 = 9; vértice x = −1, y = −4 − 1/2 = −4,5"
+    }
+   ],
+   "calculadora": "ecuacion_segundo_grado",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "ecuacion_segundo_grado__en-gb",
+   "descripcion": "Solves ax² + bx + c = 0 with the quadratic formula: discriminant, real (or complex) solutions, turning point of the parabola and its graph.",
+   "fuente": "Department for Education (UK Government), «National curriculum in England: mathematics programmes of study», key stage 4, algebra: «solve quadratic equations {including those that require rearrangement} algebraically by factorising, {by completing the square and by using the quadratic formula}; find approximate solutions using a graph»",
+   "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, National curriculum in England: mathematics programmes of study (page opened on 21/12/2026), key stage 4, algebra: «solve quadratic equations {including those that require rearrangement} algebraically by factorising, {by completing the square and by using the quadratic formula}; find approximate solutions using a graph». https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study"
+   ],
+   "formula": "ax² + bx + c = 0 (a ≠ 0); D = b² − 4ac; x = (−b ± √D)/(2a) if D ≥ 0; no real solutions if D < 0 (complex −b/(2a) ± i·√(−D)/(2|a|)); turning point x = −b/(2a), y = c − b²/(4a)",
+   "verificado_el": "2026-12-21",
+   "modulo": "ecuacion_segundo_grado",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a": 1,
+      "b": -5,
+      "c": 6
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "x1": 2,
+      "x2": 3,
+      "vertice_x": 2.5,
+      "vertice_y": -0.25
+     },
+     "origen": "A mano: x² − 5x + 6 = (x − 2)(x − 3), raíces 2 y 3; D = 25 − 24 = 1; vértice x = 5/2, y = 6 − 25/4 = −0,25"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 2,
+      "c": 1
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "n_soluciones": 1,
+      "x1": -1,
+      "x2": -1,
+      "vertice_x": -1,
+      "vertice_y": 0
+     },
+     "origen": "A mano: x² + 2x + 1 = (x + 1)², raíz doble −1; D = 4 − 4 = 0; vértice (−1, 0)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 0,
+      "c": 1
+     },
+     "esperado": -4,
+     "esperado_detalle": {
+      "n_soluciones": 0,
+      "parte_real": 0,
+      "parte_imaginaria": 1
+     },
+     "origen": "A mano: x² = −1 no tiene solución real; D = 0 − 4 = −4; soluciones complejas ±i (parte real 0, parte imaginaria √4/2 = 1)"
+    },
+    {
+     "entrada": {
+      "a": 2,
+      "b": -4,
+      "c": -6
+     },
+     "esperado": 64,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "x1": -1,
+      "x2": 3,
+      "vertice_x": 1,
+      "vertice_y": -8
+     },
+     "origen": "A mano: 2x² − 4x − 6 = 2(x + 1)(x − 3), raíces −1 y 3; D = 16 + 48 = 64; vértice x = 1, y = −6 − 16/8 = −8"
+    },
+    {
+     "entrada": {
+      "a": -1,
+      "b": 0,
+      "c": 4
+     },
+     "esperado": 16,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "x1": -2,
+      "x2": 2,
+      "vertice_x": 0,
+      "vertice_y": 4
+     },
+     "origen": "A mano: −x² + 4 = 0 ⇒ x² = 4 ⇒ x = ±2; D = 0 + 16 = 16; vértice (0, 4) (a negativa: parábola hacia abajo)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": -2,
+      "c": -1
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "x1": -0.414214,
+      "x2": 2.414214,
+      "vertice_x": 1,
+      "vertice_y": -2
+     },
+     "origen": "A mano: completando el cuadrado, (x − 1)² = 2, x = 1 ± √2 = 1 ± 1,414214; D = 4 + 4 = 8; vértice (1, −2)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 1,
+      "c": 1
+     },
+     "esperado": -3,
+     "esperado_detalle": {
+      "n_soluciones": 0,
+      "parte_real": -0.5,
+      "parte_imaginaria": 0.866025
+     },
+     "origen": "A mano: D = 1 − 4 = −3 < 0; complejas −1/2 ± i·√3/2, con √3/2 = 0,866025"
+    },
+    {
+     "entrada": {
+      "a": 0.5,
+      "b": 1,
+      "c": -4
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "x1": -4,
+      "x2": 2,
+      "vertice_x": -1,
+      "vertice_y": -4.5
+     },
+     "origen": "A mano: 0,5x² + x − 4 = 0 ⇒ ×2: x² + 2x − 8 = (x + 4)(x − 2), raíces −4 y 2; D = 1 + 8 = 9; vértice x = −1, y = −4 − 1/2 = −4,5"
+    }
+   ],
+   "calculadora": "ecuacion_segundo_grado",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "ecuacion_segundo_grado__en-us",
+   "descripcion": "Solves ax² + bx + c = 0 with the quadratic formula: discriminant, real (or complex) solutions, vertex of the parabola and its graph.",
+   "fuente": "California Department of Education, «California Common Core State Standards: Mathematics», Algebra, Reasoning with Equations and Inequalities (A-REI.B.4): «Solve quadratic equations in one variable … by inspection, taking square roots, completing the square, the quadratic formula, and factoring … Recognize when the quadratic formula gives complex solutions and write them as a ± bi»",
+   "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "California Department of Education, California Common Core State Standards: Mathematics (August 2013, PDF opened on 21/12/2026), Higher Mathematics Courses, Algebra, A-REI.4: «Solve quadratic equations in one variable. a. Use the method of completing the square to transform any quadratic equation in x into an equation of the form (x – p)² = q that has the same solutions. Derive the quadratic formula from this form. b. Solve quadratic equations by inspection (e.g., for x² = 49), taking square roots, completing the square, the quadratic formula, and factoring, as appropriate to the initial form of the equation. Recognize when the quadratic formula gives complex solutions and write them as a ± bi for real numbers a and b.» https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf"
+   ],
+   "formula": "ax² + bx + c = 0 (a ≠ 0); D = b² − 4ac; x = (−b ± √D)/(2a) if D ≥ 0; no real solutions if D < 0 (complex −b/(2a) ± i·√(−D)/(2|a|)); vertex x = −b/(2a), y = c − b²/(4a)",
+   "verificado_el": "2026-12-21",
+   "modulo": "ecuacion_segundo_grado",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a": 1,
+      "b": -5,
+      "c": 6
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "x1": 2,
+      "x2": 3,
+      "vertice_x": 2.5,
+      "vertice_y": -0.25
+     },
+     "origen": "A mano: x² − 5x + 6 = (x − 2)(x − 3), raíces 2 y 3; D = 25 − 24 = 1; vértice x = 5/2, y = 6 − 25/4 = −0,25"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 2,
+      "c": 1
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "n_soluciones": 1,
+      "x1": -1,
+      "x2": -1,
+      "vertice_x": -1,
+      "vertice_y": 0
+     },
+     "origen": "A mano: x² + 2x + 1 = (x + 1)², raíz doble −1; D = 4 − 4 = 0; vértice (−1, 0)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 0,
+      "c": 1
+     },
+     "esperado": -4,
+     "esperado_detalle": {
+      "n_soluciones": 0,
+      "parte_real": 0,
+      "parte_imaginaria": 1
+     },
+     "origen": "A mano: x² = −1 no tiene solución real; D = 0 − 4 = −4; soluciones complejas ±i (parte real 0, parte imaginaria √4/2 = 1)"
+    },
+    {
+     "entrada": {
+      "a": 2,
+      "b": -4,
+      "c": -6
+     },
+     "esperado": 64,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "x1": -1,
+      "x2": 3,
+      "vertice_x": 1,
+      "vertice_y": -8
+     },
+     "origen": "A mano: 2x² − 4x − 6 = 2(x + 1)(x − 3), raíces −1 y 3; D = 16 + 48 = 64; vértice x = 1, y = −6 − 16/8 = −8"
+    },
+    {
+     "entrada": {
+      "a": -1,
+      "b": 0,
+      "c": 4
+     },
+     "esperado": 16,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "x1": -2,
+      "x2": 2,
+      "vertice_x": 0,
+      "vertice_y": 4
+     },
+     "origen": "A mano: −x² + 4 = 0 ⇒ x² = 4 ⇒ x = ±2; D = 0 + 16 = 16; vértice (0, 4) (a negativa: parábola hacia abajo)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": -2,
+      "c": -1
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "x1": -0.414214,
+      "x2": 2.414214,
+      "vertice_x": 1,
+      "vertice_y": -2
+     },
+     "origen": "A mano: completando el cuadrado, (x − 1)² = 2, x = 1 ± √2 = 1 ± 1,414214; D = 4 + 4 = 8; vértice (1, −2)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 1,
+      "c": 1
+     },
+     "esperado": -3,
+     "esperado_detalle": {
+      "n_soluciones": 0,
+      "parte_real": -0.5,
+      "parte_imaginaria": 0.866025
+     },
+     "origen": "A mano: D = 1 − 4 = −3 < 0; complejas −1/2 ± i·√3/2, con √3/2 = 0,866025"
+    },
+    {
+     "entrada": {
+      "a": 0.5,
+      "b": 1,
+      "c": -4
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "n_soluciones": 2,
+      "x1": -4,
+      "x2": 2,
+      "vertice_x": -1,
+      "vertice_y": -4.5
+     },
+     "origen": "A mano: 0,5x² + x − 4 = 0 ⇒ ×2: x² + 2x − 8 = (x + 4)(x − 2), raíces −4 y 2; D = 1 + 8 = 9; vértice x = −1, y = −4 − 1/2 = −4,5"
+    }
+   ],
+   "calculadora": "ecuacion_segundo_grado",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "operaciones_fracciones",
+   "descripcion": "Simplifica una fracción y suma, resta, multiplica o divide fracciones: da el resultado simplificado, en decimal y como número mixto, con el MCD usado.",
+   "fuente": "Real Decreto 217/2022 (ESO, BOE-A-2022-4975), Matemáticas, sentido numérico: «Operaciones con números enteros, fraccionarios o decimales en situaciones contextualizadas» y «Factores, múltiplos y divisores. Factorización en números primos para resolver problemas»",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 217/2022, de 29 de marzo (BOE-A-2022-4975), anexo II, Matemáticas, saber «Sentido numérico», bloque de Sentido de las operaciones: «Operaciones con números enteros, fraccionarios o decimales en situaciones contextualizadas»; bloque de Relaciones: «Factores, múltiplos y divisores. Factorización en números primos para resolver problemas: estrategias y herramientas». https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975 (página abierta y leída el 21/12/2026). El BOE nombra las operaciones con fracciones; las fórmulas son aritmética elemental con enteros."
+   ],
+   "formula": "a/b + c/d = (a·d + c·b)/(b·d); a/b × c/d = (a·c)/(b·d); a/b ÷ c/d = (a·d)/(b·c) con c ≠ 0; simplificar: dividir numerador y denominador entre MCD(numerador, denominador); el signo queda en el numerador",
+   "verificado_el": "2026-12-21",
+   "modulo": "operaciones_fracciones",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "n1": 2,
+      "d1": 3,
+      "n2": 5,
+      "d2": 4
+     },
+     "esperado": 1.916667,
+     "esperado_detalle": {
+      "numerador": 23,
+      "denominador": 12,
+      "mcd": 1
+     },
+     "origen": "Ejemplo del currículo de California (5.NF.A.1): 2/3 + 5/4 = 8/12 + 15/12 = 23/12; 23/12 = 1,916667 (23 ÷ 12 a mano); 23 es primo, MCD 1"
+    },
+    {
+     "entrada": {
+      "operacion": "simplificar",
+      "n1": 6,
+      "d1": 9
+     },
+     "esperado": 0.666667,
+     "esperado_detalle": {
+      "numerador": 2,
+      "denominador": 3,
+      "mcd": 3
+     },
+     "origen": "Ejemplo del currículo inglés (6/9 = 2/3): MCD(6, 9) = 3, 6÷3 = 2 y 9÷3 = 3; 2/3 = 0,666667"
+    },
+    {
+     "entrada": {
+      "operacion": "multiplicar",
+      "n1": 1,
+      "d1": 4,
+      "n2": 1,
+      "d2": 2
+     },
+     "esperado": 0.125,
+     "esperado_detalle": {
+      "numerador": 1,
+      "denominador": 8,
+      "mcd": 1
+     },
+     "origen": "Ejemplo del currículo inglés (1/4 × 1/2 = 1/8): (1·1)/(4·2) = 1/8 = 0,125"
+    },
+    {
+     "entrada": {
+      "operacion": "dividir",
+      "n1": 2,
+      "d1": 3,
+      "n2": 3,
+      "d2": 4
+     },
+     "esperado": 0.888889,
+     "esperado_detalle": {
+      "numerador": 8,
+      "denominador": 9,
+      "mcd": 1
+     },
+     "origen": "Ejemplo del currículo de California (6.NS.A.1): (2/3) ÷ (3/4) = 8/9, porque 3/4 de 8/9 es 2/3; 8/9 = 0,888889"
+    },
+    {
+     "entrada": {
+      "operacion": "restar",
+      "n1": 1,
+      "d1": 2,
+      "n2": 3,
+      "d2": 4
+     },
+     "esperado": -0.25,
+     "esperado_detalle": {
+      "numerador": -1,
+      "denominador": 4,
+      "mcd": 2
+     },
+     "origen": "A mano: 1/2 − 3/4 = (1·4 − 3·2)/(2·4) = −2/8; MCD(2, 8) = 2, resultado −1/4 = −0,25 (el signo queda en el numerador)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "n1": 1,
+      "d1": 2,
+      "n2": 1,
+      "d2": 2
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "numerador": 1,
+      "denominador": 1,
+      "mcd": 4
+     },
+     "origen": "A mano: 1/2 + 1/2 = (1·2 + 1·2)/(2·2) = 4/4; MCD(4, 4) = 4, resultado entero 1/1 = 1"
+    },
+    {
+     "entrada": {
+      "operacion": "simplificar",
+      "n1": 63,
+      "d1": 14
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "numerador": 9,
+      "denominador": 2,
+      "mcd": 7
+     },
+     "origen": "Automatismo del programa francés (63/14): 63 = 7·9 y 14 = 7·2, MCD 7, 63/14 = 9/2 = 4,5"
+    },
+    {
+     "entrada": {
+      "operacion": "simplificar",
+      "n1": -4,
+      "d1": -8
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "numerador": 1,
+      "denominador": 2,
+      "mcd": 4
+     },
+     "origen": "Caso límite, dos signos negativos: −4/−8 = 4/8 = 1/2, MCD(4, 8) = 4; 1/2 = 0,5"
+    },
+    {
+     "entrada": {
+      "operacion": "simplificar",
+      "n1": 0,
+      "d1": 5
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "numerador": 0,
+      "denominador": 1,
+      "mcd": 5
+     },
+     "origen": "Caso límite, numerador 0: 0/5 = 0 = 0/1 (MCD(0, 5) = 5)"
+    },
+    {
+     "entrada": {
+      "operacion": "dividir",
+      "n1": 1,
+      "d1": 2,
+      "n2": -3,
+      "d2": 4
+     },
+     "esperado": -0.666667,
+     "esperado_detalle": {
+      "numerador": -2,
+      "denominador": 3,
+      "mcd": 2
+     },
+     "origen": "A mano: (1/2) ÷ (−3/4) = (1·4)/(2·(−3)) = 4/−6 = −4/6 = −2/3 = −0,666667; MCD(4, 6) = 2"
+    }
+   ]
+  },
+  {
+   "id": "operaciones_fracciones__de",
+   "descripcion": "Kürzt einen Bruch und addiert, subtrahiert, multipliziert oder dividiert Brüche: liefert das gekürzte Ergebnis, als Dezimalzahl und als gemischte Zahl, mit dem verwendeten ggT.",
+   "fuente": "Kultusministerkonferenz (KMK), «Bildungsstandards für das Fach Mathematik: Erster Schulabschluss (ESA) und Mittlerer Schulabschluss (MSA)» (Beschluss vom 15.10.2004 und vom 04.12.2003, i.d.F. vom 23.06.2022), Leitidee Zahl: «nutzen sinntragende Vorstellungen von rationalen Zahlen, insbesondere von natürlichen, ganzen und gebrochenen Zahlen», «rechnen mit natürlichen, ganzen und rationalen Zahlen, die im täglichen Leben vorkommen» und «erläutern an Beispielen die verschiedenen Vorstellungen zum Bruchbegriff»",
+   "url_fuente": "https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bista-ESA-MSA-Mathe.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Kultusministerkonferenz, Bildungsstandards für das Fach Mathematik, Erster Schulabschluss (ESA) und Mittlerer Schulabschluss (MSA), i.d.F. vom 23.06.2022 (PDF geöffnet und gelesen am 21.12.2026), Leitidee «Zahl», Kompetenz Rechnen: «rechnen mit natürlichen, ganzen und rationalen Zahlen, die im täglichen Leben vorkommen, sowohl zur Kontrolle als auch im Kopf und erklären die Bedeutung der Rechenoperationen»; «erläutern an Beispielen die verschiedenen Vorstellungen zum Bruchbegriff (insbesondere Teile eines oder mehrerer Ganzer, relative Anteile)». https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bista-ESA-MSA-Mathe.pdf. Die Standards nennen das Rechnen mit Brüchen; die Formeln sind elementare Arithmetik mit ganzen Zahlen."
+   ],
+   "formula": "a/b + c/d = (a·d + c·b)/(b·d); a/b · c/d = (a·c)/(b·d); a/b : c/d = (a·d)/(b·c) mit c ≠ 0; Kürzen: Zähler und Nenner durch ggT(Zähler, Nenner) teilen; das Vorzeichen steht im Zähler",
+   "verificado_el": "2026-12-21",
+   "modulo": "operaciones_fracciones",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "n1": 2,
+      "d1": 3,
+      "n2": 5,
+      "d2": 4
+     },
+     "esperado": 1.916667,
+     "esperado_detalle": {
+      "numerador": 23,
+      "denominador": 12,
+      "mcd": 1
+     },
+     "origen": "Ejemplo del currículo de California (5.NF.A.1): 2/3 + 5/4 = 8/12 + 15/12 = 23/12; 23/12 = 1,916667 (23 ÷ 12 a mano); 23 es primo, MCD 1"
+    },
+    {
+     "entrada": {
+      "operacion": "simplificar",
+      "n1": 6,
+      "d1": 9
+     },
+     "esperado": 0.666667,
+     "esperado_detalle": {
+      "numerador": 2,
+      "denominador": 3,
+      "mcd": 3
+     },
+     "origen": "Ejemplo del currículo inglés (6/9 = 2/3): MCD(6, 9) = 3, 6÷3 = 2 y 9÷3 = 3; 2/3 = 0,666667"
+    },
+    {
+     "entrada": {
+      "operacion": "multiplicar",
+      "n1": 1,
+      "d1": 4,
+      "n2": 1,
+      "d2": 2
+     },
+     "esperado": 0.125,
+     "esperado_detalle": {
+      "numerador": 1,
+      "denominador": 8,
+      "mcd": 1
+     },
+     "origen": "Ejemplo del currículo inglés (1/4 × 1/2 = 1/8): (1·1)/(4·2) = 1/8 = 0,125"
+    },
+    {
+     "entrada": {
+      "operacion": "dividir",
+      "n1": 2,
+      "d1": 3,
+      "n2": 3,
+      "d2": 4
+     },
+     "esperado": 0.888889,
+     "esperado_detalle": {
+      "numerador": 8,
+      "denominador": 9,
+      "mcd": 1
+     },
+     "origen": "Ejemplo del currículo de California (6.NS.A.1): (2/3) ÷ (3/4) = 8/9, porque 3/4 de 8/9 es 2/3; 8/9 = 0,888889"
+    },
+    {
+     "entrada": {
+      "operacion": "restar",
+      "n1": 1,
+      "d1": 2,
+      "n2": 3,
+      "d2": 4
+     },
+     "esperado": -0.25,
+     "esperado_detalle": {
+      "numerador": -1,
+      "denominador": 4,
+      "mcd": 2
+     },
+     "origen": "A mano: 1/2 − 3/4 = (1·4 − 3·2)/(2·4) = −2/8; MCD(2, 8) = 2, resultado −1/4 = −0,25 (el signo queda en el numerador)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "n1": 1,
+      "d1": 2,
+      "n2": 1,
+      "d2": 2
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "numerador": 1,
+      "denominador": 1,
+      "mcd": 4
+     },
+     "origen": "A mano: 1/2 + 1/2 = (1·2 + 1·2)/(2·2) = 4/4; MCD(4, 4) = 4, resultado entero 1/1 = 1"
+    },
+    {
+     "entrada": {
+      "operacion": "simplificar",
+      "n1": 63,
+      "d1": 14
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "numerador": 9,
+      "denominador": 2,
+      "mcd": 7
+     },
+     "origen": "Automatismo del programa francés (63/14): 63 = 7·9 y 14 = 7·2, MCD 7, 63/14 = 9/2 = 4,5"
+    },
+    {
+     "entrada": {
+      "operacion": "simplificar",
+      "n1": -4,
+      "d1": -8
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "numerador": 1,
+      "denominador": 2,
+      "mcd": 4
+     },
+     "origen": "Caso límite, dos signos negativos: −4/−8 = 4/8 = 1/2, MCD(4, 8) = 4; 1/2 = 0,5"
+    },
+    {
+     "entrada": {
+      "operacion": "simplificar",
+      "n1": 0,
+      "d1": 5
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "numerador": 0,
+      "denominador": 1,
+      "mcd": 5
+     },
+     "origen": "Caso límite, numerador 0: 0/5 = 0 = 0/1 (MCD(0, 5) = 5)"
+    },
+    {
+     "entrada": {
+      "operacion": "dividir",
+      "n1": 1,
+      "d1": 2,
+      "n2": -3,
+      "d2": 4
+     },
+     "esperado": -0.666667,
+     "esperado_detalle": {
+      "numerador": -2,
+      "denominador": 3,
+      "mcd": 2
+     },
+     "origen": "A mano: (1/2) ÷ (−3/4) = (1·4)/(2·(−3)) = 4/−6 = −4/6 = −2/3 = −0,666667; MCD(4, 6) = 2"
+    }
+   ],
+   "calculadora": "operaciones_fracciones",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "operaciones_fracciones__en-gb",
+   "descripcion": "Simplifies a fraction and adds, subtracts, multiplies or divides fractions: gives the result in its simplest form, as a decimal and as a mixed number, with the HCF used.",
+   "fuente": "Department for Education (UK Government), «National curriculum in England: mathematics programmes of study», year 6 and key stage 3: «use common factors to simplify fractions», «add and subtract fractions with different denominators and mixed numbers, using the concept of equivalent fractions», «multiply simple pairs of proper fractions, writing the answer in its simplest form», «use the 4 operations … applied to integers, decimals, proper and improper fractions, and mixed numbers»",
+   "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, National curriculum in England: mathematics programmes of study (page opened on 21/12/2026): year 6, fractions: «use common factors to simplify fractions; use common multiples to express fractions in the same denomination»; «add and subtract fractions with different denominators and mixed numbers, using the concept of equivalent fractions»; «multiply simple pairs of proper fractions, writing the answer in its simplest form [for example, 1/4 × 1/2 = 1/8]»; key stage 3: «use the 4 operations, including formal written methods, applied to integers, decimals, proper and improper fractions, and mixed numbers». https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study"
+   ],
+   "formula": "a/b + c/d = (a·d + c·b)/(b·d); a/b × c/d = (a·c)/(b·d); a/b ÷ c/d = (a·d)/(b·c) with c ≠ 0; simplest form: divide numerator and denominator by HCF(numerator, denominator); the sign stays on the numerator",
+   "verificado_el": "2026-12-21",
+   "modulo": "operaciones_fracciones",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "n1": 2,
+      "d1": 3,
+      "n2": 5,
+      "d2": 4
+     },
+     "esperado": 1.916667,
+     "esperado_detalle": {
+      "numerador": 23,
+      "denominador": 12,
+      "mcd": 1
+     },
+     "origen": "Ejemplo del currículo de California (5.NF.A.1): 2/3 + 5/4 = 8/12 + 15/12 = 23/12; 23/12 = 1,916667 (23 ÷ 12 a mano); 23 es primo, MCD 1"
+    },
+    {
+     "entrada": {
+      "operacion": "simplificar",
+      "n1": 6,
+      "d1": 9
+     },
+     "esperado": 0.666667,
+     "esperado_detalle": {
+      "numerador": 2,
+      "denominador": 3,
+      "mcd": 3
+     },
+     "origen": "Ejemplo del currículo inglés (6/9 = 2/3): MCD(6, 9) = 3, 6÷3 = 2 y 9÷3 = 3; 2/3 = 0,666667"
+    },
+    {
+     "entrada": {
+      "operacion": "multiplicar",
+      "n1": 1,
+      "d1": 4,
+      "n2": 1,
+      "d2": 2
+     },
+     "esperado": 0.125,
+     "esperado_detalle": {
+      "numerador": 1,
+      "denominador": 8,
+      "mcd": 1
+     },
+     "origen": "Ejemplo del currículo inglés (1/4 × 1/2 = 1/8): (1·1)/(4·2) = 1/8 = 0,125"
+    },
+    {
+     "entrada": {
+      "operacion": "dividir",
+      "n1": 2,
+      "d1": 3,
+      "n2": 3,
+      "d2": 4
+     },
+     "esperado": 0.888889,
+     "esperado_detalle": {
+      "numerador": 8,
+      "denominador": 9,
+      "mcd": 1
+     },
+     "origen": "Ejemplo del currículo de California (6.NS.A.1): (2/3) ÷ (3/4) = 8/9, porque 3/4 de 8/9 es 2/3; 8/9 = 0,888889"
+    },
+    {
+     "entrada": {
+      "operacion": "restar",
+      "n1": 1,
+      "d1": 2,
+      "n2": 3,
+      "d2": 4
+     },
+     "esperado": -0.25,
+     "esperado_detalle": {
+      "numerador": -1,
+      "denominador": 4,
+      "mcd": 2
+     },
+     "origen": "A mano: 1/2 − 3/4 = (1·4 − 3·2)/(2·4) = −2/8; MCD(2, 8) = 2, resultado −1/4 = −0,25 (el signo queda en el numerador)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "n1": 1,
+      "d1": 2,
+      "n2": 1,
+      "d2": 2
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "numerador": 1,
+      "denominador": 1,
+      "mcd": 4
+     },
+     "origen": "A mano: 1/2 + 1/2 = (1·2 + 1·2)/(2·2) = 4/4; MCD(4, 4) = 4, resultado entero 1/1 = 1"
+    },
+    {
+     "entrada": {
+      "operacion": "simplificar",
+      "n1": 63,
+      "d1": 14
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "numerador": 9,
+      "denominador": 2,
+      "mcd": 7
+     },
+     "origen": "Automatismo del programa francés (63/14): 63 = 7·9 y 14 = 7·2, MCD 7, 63/14 = 9/2 = 4,5"
+    },
+    {
+     "entrada": {
+      "operacion": "simplificar",
+      "n1": -4,
+      "d1": -8
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "numerador": 1,
+      "denominador": 2,
+      "mcd": 4
+     },
+     "origen": "Caso límite, dos signos negativos: −4/−8 = 4/8 = 1/2, MCD(4, 8) = 4; 1/2 = 0,5"
+    },
+    {
+     "entrada": {
+      "operacion": "simplificar",
+      "n1": 0,
+      "d1": 5
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "numerador": 0,
+      "denominador": 1,
+      "mcd": 5
+     },
+     "origen": "Caso límite, numerador 0: 0/5 = 0 = 0/1 (MCD(0, 5) = 5)"
+    },
+    {
+     "entrada": {
+      "operacion": "dividir",
+      "n1": 1,
+      "d1": 2,
+      "n2": -3,
+      "d2": 4
+     },
+     "esperado": -0.666667,
+     "esperado_detalle": {
+      "numerador": -2,
+      "denominador": 3,
+      "mcd": 2
+     },
+     "origen": "A mano: (1/2) ÷ (−3/4) = (1·4)/(2·(−3)) = 4/−6 = −4/6 = −2/3 = −0,666667; MCD(4, 6) = 2"
+    }
+   ],
+   "calculadora": "operaciones_fracciones",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "operaciones_fracciones__en-us",
+   "descripcion": "Simplifies a fraction and adds, subtracts, multiplies or divides fractions: gives the result in lowest terms, as a decimal and as a mixed number, with the GCF used.",
+   "fuente": "California Department of Education, «California Common Core State Standards: Mathematics», grades 4 to 6: 4.NF.A.1 («Explain why a fraction a/b is equivalent to a fraction (n × a)/(n × b)»), 5.NF.A.1 («Add and subtract fractions with unlike denominators … In general, a/b + c/d = (ad + bc)/bd»), 5.NF.B.4 («In general, (a/b) × (c/d) = ac/bd») and 6.NS.A.1 («In general, (a/b) ÷ (c/d) = ad/bc»)",
+   "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "California Department of Education, California Common Core State Standards: Mathematics (August 2013, PDF opened on 21/12/2026): grade 4 Number and Operations—Fractions 4.NF.A.1, equivalent fractions; grade 5 5.NF.A.1: «Add and subtract fractions with unlike denominators (including mixed numbers) … For example, 2/3 + 5/4 = 8/12 + 15/12 = 23/12. (In general, a/b + c/d = (ad + bc)/bd.)»; 5.NF.B.4: «(In general, (a/b) × (c/d) = ac/bd.)»; grade 6 6.NS.A.1: «(In general, (a/b) ÷ (c/d) = ad/bc.)». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf"
+   ],
+   "formula": "a/b + c/d = (a·d + c·b)/(b·d); a/b × c/d = (a·c)/(b·d); a/b ÷ c/d = (a·d)/(b·c) with c ≠ 0; lowest terms: divide numerator and denominator by GCF(numerator, denominator); the sign stays on the numerator",
+   "verificado_el": "2026-12-21",
+   "modulo": "operaciones_fracciones",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "n1": 2,
+      "d1": 3,
+      "n2": 5,
+      "d2": 4
+     },
+     "esperado": 1.916667,
+     "esperado_detalle": {
+      "numerador": 23,
+      "denominador": 12,
+      "mcd": 1
+     },
+     "origen": "Ejemplo del currículo de California (5.NF.A.1): 2/3 + 5/4 = 8/12 + 15/12 = 23/12; 23/12 = 1,916667 (23 ÷ 12 a mano); 23 es primo, MCD 1"
+    },
+    {
+     "entrada": {
+      "operacion": "simplificar",
+      "n1": 6,
+      "d1": 9
+     },
+     "esperado": 0.666667,
+     "esperado_detalle": {
+      "numerador": 2,
+      "denominador": 3,
+      "mcd": 3
+     },
+     "origen": "Ejemplo del currículo inglés (6/9 = 2/3): MCD(6, 9) = 3, 6÷3 = 2 y 9÷3 = 3; 2/3 = 0,666667"
+    },
+    {
+     "entrada": {
+      "operacion": "multiplicar",
+      "n1": 1,
+      "d1": 4,
+      "n2": 1,
+      "d2": 2
+     },
+     "esperado": 0.125,
+     "esperado_detalle": {
+      "numerador": 1,
+      "denominador": 8,
+      "mcd": 1
+     },
+     "origen": "Ejemplo del currículo inglés (1/4 × 1/2 = 1/8): (1·1)/(4·2) = 1/8 = 0,125"
+    },
+    {
+     "entrada": {
+      "operacion": "dividir",
+      "n1": 2,
+      "d1": 3,
+      "n2": 3,
+      "d2": 4
+     },
+     "esperado": 0.888889,
+     "esperado_detalle": {
+      "numerador": 8,
+      "denominador": 9,
+      "mcd": 1
+     },
+     "origen": "Ejemplo del currículo de California (6.NS.A.1): (2/3) ÷ (3/4) = 8/9, porque 3/4 de 8/9 es 2/3; 8/9 = 0,888889"
+    },
+    {
+     "entrada": {
+      "operacion": "restar",
+      "n1": 1,
+      "d1": 2,
+      "n2": 3,
+      "d2": 4
+     },
+     "esperado": -0.25,
+     "esperado_detalle": {
+      "numerador": -1,
+      "denominador": 4,
+      "mcd": 2
+     },
+     "origen": "A mano: 1/2 − 3/4 = (1·4 − 3·2)/(2·4) = −2/8; MCD(2, 8) = 2, resultado −1/4 = −0,25 (el signo queda en el numerador)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "n1": 1,
+      "d1": 2,
+      "n2": 1,
+      "d2": 2
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "numerador": 1,
+      "denominador": 1,
+      "mcd": 4
+     },
+     "origen": "A mano: 1/2 + 1/2 = (1·2 + 1·2)/(2·2) = 4/4; MCD(4, 4) = 4, resultado entero 1/1 = 1"
+    },
+    {
+     "entrada": {
+      "operacion": "simplificar",
+      "n1": 63,
+      "d1": 14
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "numerador": 9,
+      "denominador": 2,
+      "mcd": 7
+     },
+     "origen": "Automatismo del programa francés (63/14): 63 = 7·9 y 14 = 7·2, MCD 7, 63/14 = 9/2 = 4,5"
+    },
+    {
+     "entrada": {
+      "operacion": "simplificar",
+      "n1": -4,
+      "d1": -8
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "numerador": 1,
+      "denominador": 2,
+      "mcd": 4
+     },
+     "origen": "Caso límite, dos signos negativos: −4/−8 = 4/8 = 1/2, MCD(4, 8) = 4; 1/2 = 0,5"
+    },
+    {
+     "entrada": {
+      "operacion": "simplificar",
+      "n1": 0,
+      "d1": 5
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "numerador": 0,
+      "denominador": 1,
+      "mcd": 5
+     },
+     "origen": "Caso límite, numerador 0: 0/5 = 0 = 0/1 (MCD(0, 5) = 5)"
+    },
+    {
+     "entrada": {
+      "operacion": "dividir",
+      "n1": 1,
+      "d1": 2,
+      "n2": -3,
+      "d2": 4
+     },
+     "esperado": -0.666667,
+     "esperado_detalle": {
+      "numerador": -2,
+      "denominador": 3,
+      "mcd": 2
+     },
+     "origen": "A mano: (1/2) ÷ (−3/4) = (1·4)/(2·(−3)) = 4/−6 = −4/6 = −2/3 = −0,666667; MCD(4, 6) = 2"
+    }
+   ],
+   "calculadora": "operaciones_fracciones",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "operaciones_fracciones__fr",
+   "descripcion": "Simplifie une fraction et additionne, soustrait, multiplie ou divise des fractions : donne le résultat simplifié, en écriture décimale et en nombre mixte, avec le PGCD utilisé.",
+   "fuente": "Ministère de l'Éducation nationale, « Programme de mathématiques pour le cycle 4 » (annexe 2), quatrième, nombres rationnels : « Simplifier une fraction », « Additionner et soustraire des fractions de dénominateurs quelconques », « Calculer le produit de nombres rationnels », « Déterminer l'inverse d'une fraction »",
+   "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministère de l'Éducation nationale, Programme de mathématiques pour le cycle 4, annexe 2 (PDF ouvert et lu le 21/12/2026), « Nombres rationnels » : objectifs d'apprentissage « Simplifier une fraction », « Additionner et soustraire des fractions de dénominateurs quelconques », « Calculer le produit de nombres rationnels », « Définir l'inverse d'un nombre et connaitre sa notation », « Déterminer l'inverse d'une fraction », « Résoudre des problèmes mobilisant les opérations sur les fractions : addition, soustraction, multiplication, division, inverse ». https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf"
+   ],
+   "formula": "a/b + c/d = (a·d + c·b)/(b·d) ; a/b × c/d = (a·c)/(b·d) ; a/b ÷ c/d = (a·d)/(b·c) avec c ≠ 0 ; simplifier : diviser numérateur et dénominateur par PGCD(numérateur, dénominateur) ; le signe reste au numérateur",
+   "verificado_el": "2026-12-21",
+   "modulo": "operaciones_fracciones",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "n1": 2,
+      "d1": 3,
+      "n2": 5,
+      "d2": 4
+     },
+     "esperado": 1.916667,
+     "esperado_detalle": {
+      "numerador": 23,
+      "denominador": 12,
+      "mcd": 1
+     },
+     "origen": "Ejemplo del currículo de California (5.NF.A.1): 2/3 + 5/4 = 8/12 + 15/12 = 23/12; 23/12 = 1,916667 (23 ÷ 12 a mano); 23 es primo, MCD 1"
+    },
+    {
+     "entrada": {
+      "operacion": "simplificar",
+      "n1": 6,
+      "d1": 9
+     },
+     "esperado": 0.666667,
+     "esperado_detalle": {
+      "numerador": 2,
+      "denominador": 3,
+      "mcd": 3
+     },
+     "origen": "Ejemplo del currículo inglés (6/9 = 2/3): MCD(6, 9) = 3, 6÷3 = 2 y 9÷3 = 3; 2/3 = 0,666667"
+    },
+    {
+     "entrada": {
+      "operacion": "multiplicar",
+      "n1": 1,
+      "d1": 4,
+      "n2": 1,
+      "d2": 2
+     },
+     "esperado": 0.125,
+     "esperado_detalle": {
+      "numerador": 1,
+      "denominador": 8,
+      "mcd": 1
+     },
+     "origen": "Ejemplo del currículo inglés (1/4 × 1/2 = 1/8): (1·1)/(4·2) = 1/8 = 0,125"
+    },
+    {
+     "entrada": {
+      "operacion": "dividir",
+      "n1": 2,
+      "d1": 3,
+      "n2": 3,
+      "d2": 4
+     },
+     "esperado": 0.888889,
+     "esperado_detalle": {
+      "numerador": 8,
+      "denominador": 9,
+      "mcd": 1
+     },
+     "origen": "Ejemplo del currículo de California (6.NS.A.1): (2/3) ÷ (3/4) = 8/9, porque 3/4 de 8/9 es 2/3; 8/9 = 0,888889"
+    },
+    {
+     "entrada": {
+      "operacion": "restar",
+      "n1": 1,
+      "d1": 2,
+      "n2": 3,
+      "d2": 4
+     },
+     "esperado": -0.25,
+     "esperado_detalle": {
+      "numerador": -1,
+      "denominador": 4,
+      "mcd": 2
+     },
+     "origen": "A mano: 1/2 − 3/4 = (1·4 − 3·2)/(2·4) = −2/8; MCD(2, 8) = 2, resultado −1/4 = −0,25 (el signo queda en el numerador)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "n1": 1,
+      "d1": 2,
+      "n2": 1,
+      "d2": 2
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "numerador": 1,
+      "denominador": 1,
+      "mcd": 4
+     },
+     "origen": "A mano: 1/2 + 1/2 = (1·2 + 1·2)/(2·2) = 4/4; MCD(4, 4) = 4, resultado entero 1/1 = 1"
+    },
+    {
+     "entrada": {
+      "operacion": "simplificar",
+      "n1": 63,
+      "d1": 14
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "numerador": 9,
+      "denominador": 2,
+      "mcd": 7
+     },
+     "origen": "Automatismo del programa francés (63/14): 63 = 7·9 y 14 = 7·2, MCD 7, 63/14 = 9/2 = 4,5"
+    },
+    {
+     "entrada": {
+      "operacion": "simplificar",
+      "n1": -4,
+      "d1": -8
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "numerador": 1,
+      "denominador": 2,
+      "mcd": 4
+     },
+     "origen": "Caso límite, dos signos negativos: −4/−8 = 4/8 = 1/2, MCD(4, 8) = 4; 1/2 = 0,5"
+    },
+    {
+     "entrada": {
+      "operacion": "simplificar",
+      "n1": 0,
+      "d1": 5
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "numerador": 0,
+      "denominador": 1,
+      "mcd": 5
+     },
+     "origen": "Caso límite, numerador 0: 0/5 = 0 = 0/1 (MCD(0, 5) = 5)"
+    },
+    {
+     "entrada": {
+      "operacion": "dividir",
+      "n1": 1,
+      "d1": 2,
+      "n2": -3,
+      "d2": 4
+     },
+     "esperado": -0.666667,
+     "esperado_detalle": {
+      "numerador": -2,
+      "denominador": 3,
+      "mcd": 2
+     },
+     "origen": "A mano: (1/2) ÷ (−3/4) = (1·4)/(2·(−3)) = 4/−6 = −4/6 = −2/3 = −0,666667; MCD(4, 6) = 2"
+    }
+   ],
+   "calculadora": "operaciones_fracciones",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "operaciones_fracciones__it",
+   "descripcion": "Semplifica una frazione e somma, sottrae, moltiplica o divide frazioni: dà il risultato ridotto ai minimi termini, in forma decimale e come numero misto, con il MCD usato.",
+   "fuente": "Ministero dell'istruzione, Indicazioni nazionali per il curricolo della scuola dell'infanzia e del primo ciclo d'istruzione (DM 254/2012), Matematica, obiettivi al termine della scuola secondaria di primo grado: «Eseguire addizioni, sottrazioni, moltiplicazioni, divisioni, ordinamenti e confronti tra i numeri conosciuti (numeri naturali, numeri interi, frazioni e numeri decimali)» e «Utilizzare frazioni equivalenti e numeri decimali per denotare uno stesso numero razionale in diversi modi»",
+   "url_fuente": "https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministero dell'istruzione, Indicazioni nazionali per il curricolo della scuola dell'infanzia e del primo ciclo d'istruzione (DM 254/2012, PDF aperto e letto il 21/12/2026), Matematica, obiettivi di apprendimento al termine della classe terza della scuola secondaria di primo grado, Numeri: «Eseguire addizioni, sottrazioni, moltiplicazioni, divisioni, ordinamenti e confronti tra i numeri conosciuti (numeri naturali, numeri interi, frazioni e numeri decimali)»; «Utilizzare frazioni equivalenti e numeri decimali per denotare uno stesso numero razionale in diversi modi»; «Individuare multipli e divisori di un numero naturale e multipli e divisori comuni a più numeri». https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf"
+   ],
+   "formula": "a/b + c/d = (a·d + c·b)/(b·d); a/b × c/d = (a·c)/(b·d); a/b ÷ c/d = (a·d)/(b·c) con c ≠ 0; ridurre: dividere numeratore e denominatore per MCD(numeratore, denominatore); il segno resta al numeratore",
+   "verificado_el": "2026-12-21",
+   "modulo": "operaciones_fracciones",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "n1": 2,
+      "d1": 3,
+      "n2": 5,
+      "d2": 4
+     },
+     "esperado": 1.916667,
+     "esperado_detalle": {
+      "numerador": 23,
+      "denominador": 12,
+      "mcd": 1
+     },
+     "origen": "Ejemplo del currículo de California (5.NF.A.1): 2/3 + 5/4 = 8/12 + 15/12 = 23/12; 23/12 = 1,916667 (23 ÷ 12 a mano); 23 es primo, MCD 1"
+    },
+    {
+     "entrada": {
+      "operacion": "simplificar",
+      "n1": 6,
+      "d1": 9
+     },
+     "esperado": 0.666667,
+     "esperado_detalle": {
+      "numerador": 2,
+      "denominador": 3,
+      "mcd": 3
+     },
+     "origen": "Ejemplo del currículo inglés (6/9 = 2/3): MCD(6, 9) = 3, 6÷3 = 2 y 9÷3 = 3; 2/3 = 0,666667"
+    },
+    {
+     "entrada": {
+      "operacion": "multiplicar",
+      "n1": 1,
+      "d1": 4,
+      "n2": 1,
+      "d2": 2
+     },
+     "esperado": 0.125,
+     "esperado_detalle": {
+      "numerador": 1,
+      "denominador": 8,
+      "mcd": 1
+     },
+     "origen": "Ejemplo del currículo inglés (1/4 × 1/2 = 1/8): (1·1)/(4·2) = 1/8 = 0,125"
+    },
+    {
+     "entrada": {
+      "operacion": "dividir",
+      "n1": 2,
+      "d1": 3,
+      "n2": 3,
+      "d2": 4
+     },
+     "esperado": 0.888889,
+     "esperado_detalle": {
+      "numerador": 8,
+      "denominador": 9,
+      "mcd": 1
+     },
+     "origen": "Ejemplo del currículo de California (6.NS.A.1): (2/3) ÷ (3/4) = 8/9, porque 3/4 de 8/9 es 2/3; 8/9 = 0,888889"
+    },
+    {
+     "entrada": {
+      "operacion": "restar",
+      "n1": 1,
+      "d1": 2,
+      "n2": 3,
+      "d2": 4
+     },
+     "esperado": -0.25,
+     "esperado_detalle": {
+      "numerador": -1,
+      "denominador": 4,
+      "mcd": 2
+     },
+     "origen": "A mano: 1/2 − 3/4 = (1·4 − 3·2)/(2·4) = −2/8; MCD(2, 8) = 2, resultado −1/4 = −0,25 (el signo queda en el numerador)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "n1": 1,
+      "d1": 2,
+      "n2": 1,
+      "d2": 2
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "numerador": 1,
+      "denominador": 1,
+      "mcd": 4
+     },
+     "origen": "A mano: 1/2 + 1/2 = (1·2 + 1·2)/(2·2) = 4/4; MCD(4, 4) = 4, resultado entero 1/1 = 1"
+    },
+    {
+     "entrada": {
+      "operacion": "simplificar",
+      "n1": 63,
+      "d1": 14
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "numerador": 9,
+      "denominador": 2,
+      "mcd": 7
+     },
+     "origen": "Automatismo del programa francés (63/14): 63 = 7·9 y 14 = 7·2, MCD 7, 63/14 = 9/2 = 4,5"
+    },
+    {
+     "entrada": {
+      "operacion": "simplificar",
+      "n1": -4,
+      "d1": -8
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "numerador": 1,
+      "denominador": 2,
+      "mcd": 4
+     },
+     "origen": "Caso límite, dos signos negativos: −4/−8 = 4/8 = 1/2, MCD(4, 8) = 4; 1/2 = 0,5"
+    },
+    {
+     "entrada": {
+      "operacion": "simplificar",
+      "n1": 0,
+      "d1": 5
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "numerador": 0,
+      "denominador": 1,
+      "mcd": 5
+     },
+     "origen": "Caso límite, numerador 0: 0/5 = 0 = 0/1 (MCD(0, 5) = 5)"
+    },
+    {
+     "entrada": {
+      "operacion": "dividir",
+      "n1": 1,
+      "d1": 2,
+      "n2": -3,
+      "d2": 4
+     },
+     "esperado": -0.666667,
+     "esperado_detalle": {
+      "numerador": -2,
+      "denominador": 3,
+      "mcd": 2
+     },
+     "origen": "A mano: (1/2) ÷ (−3/4) = (1·4)/(2·(−3)) = 4/−6 = −4/6 = −2/3 = −0,666667; MCD(4, 6) = 2"
+    }
+   ],
+   "calculadora": "operaciones_fracciones",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "regla_de_tres",
+   "descripcion": "Regla de tres simple directa e inversa: calcula el valor X que corresponde a una nueva cantidad, con la constante de proporcionalidad y un gráfico.",
+   "fuente": "Real Decreto 217/2022 (ESO, BOE-A-2022-4975), Matemáticas, sentido numérico, razonamiento proporcional: «Situaciones de proporcionalidad directa e inversa en diferentes contextos: desarrollo y análisis de métodos para la resolución de problemas»",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 217/2022, de 29 de marzo (BOE-A-2022-4975), anexo II, Matemáticas, saber «Sentido numérico», bloque Razonamiento proporcional: «Situaciones de proporcionalidad directa e inversa en diferentes contextos: desarrollo y análisis de métodos para la resolución de problemas». https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975 (página abierta y leída el 21/12/2026). La regla de tres es el método habitual para esas situaciones: en la directa B/A = X/C; en la inversa A·B = C·X."
+   ],
+   "formula": "Directa: B/A = X/C, X = B·C/A. Inversa: A·B = C·X, X = A·B/C. Todas las cantidades > 0",
+   "verificado_el": "2026-12-21",
+   "modulo": "regla_de_tres",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "tipo": "directa",
+      "a": 3,
+      "b": 12,
+      "c": 5
+     },
+     "esperado": 20,
+     "esperado_detalle": {
+      "constante": 4,
+      "razon": 1.666667
+     },
+     "origen": "A mano: 3 kg cuestan 12 €, 5 kg cuestan 12·5/3 = 20 €; constante 12/3 = 4 €/kg; 5/3 = 1,666667"
+    },
+    {
+     "entrada": {
+      "tipo": "directa",
+      "a": 2,
+      "b": 7.5,
+      "c": 3
+     },
+     "esperado": 11.25,
+     "esperado_detalle": {
+      "constante": 3.75
+     },
+     "origen": "A mano: 7,5·3/2 = 22,5/2 = 11,25; constante 7,5/2 = 3,75"
+    },
+    {
+     "entrada": {
+      "tipo": "inversa",
+      "a": 4,
+      "b": 6,
+      "c": 8
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "constante": 24,
+      "razon": 2
+     },
+     "origen": "A mano: 4 obreros tardan 6 días (24 jornadas); 8 obreros tardan 24/8 = 3 días; razón 8/4 = 2"
+    },
+    {
+     "entrada": {
+      "tipo": "inversa",
+      "a": 60,
+      "b": 2,
+      "c": 90
+     },
+     "esperado": 1.333333,
+     "esperado_detalle": {
+      "constante": 120
+     },
+     "origen": "A mano: a 60 km/h se tardan 2 h (120 km); a 90 km/h, 120/90 = 4/3 h = 1,333333 h"
+    },
+    {
+     "entrada": {
+      "tipo": "directa",
+      "a": 1,
+      "b": 0.5,
+      "c": 0.001
+     },
+     "esperado": 0.0005,
+     "esperado_detalle": {
+      "constante": 0.5
+     },
+     "origen": "Caso límite, cantidades pequeñas: 0,5·0,001/1 = 0,0005; constante 0,5"
+    },
+    {
+     "entrada": {
+      "tipo": "inversa",
+      "a": 5,
+      "b": 10,
+      "c": 5
+     },
+     "esperado": 10,
+     "esperado_detalle": {
+      "constante": 50,
+      "razon": 1
+     },
+     "origen": "Caso límite, C = A: la inversa devuelve B (5·10/5 = 10); razón 1; producto 50"
+    },
+    {
+     "entrada": {
+      "tipo": "directa",
+      "a": 250,
+      "b": 3.2,
+      "c": 1000
+     },
+     "esperado": 12.8,
+     "esperado_detalle": {
+      "constante": 0.0128
+     },
+     "origen": "A mano: 250 g aportan 3,2 g; 1000 g aportan 3,2·1000/250 = 12,8 g; constante 3,2/250 = 0,0128"
+    }
+   ]
+  },
+  {
+   "id": "regla_de_tres__de",
+   "descripcion": "Dreisatz proportional und antiproportional: berechnet den Wert X, der zu einer neuen Größe gehört, mit Proportionalitätsfaktor und Graph.",
+   "fuente": "Kultusministerkonferenz (KMK), «Bildungsstandards für das Fach Mathematik: Erster Schulabschluss (ESA) und Mittlerer Schulabschluss (MSA)» (Beschluss vom 15.10.2004 und vom 04.12.2003, i.d.F. vom 23.06.2022), Leitidee Funktionaler Zusammenhang: «lösen realitätsnahe Probleme im Zusammenhang mit linearen, proportionalen und antiproportionalen Zuordnungen, ggf. auch mit Hilfe des Dreisatzes»",
+   "url_fuente": "https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bista-ESA-MSA-Mathe.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Kultusministerkonferenz, Bildungsstandards für das Fach Mathematik, Erster Schulabschluss (ESA) und Mittlerer Schulabschluss (MSA), i.d.F. vom 23.06.2022 (PDF geöffnet und gelesen am 21.12.2026), Leitidee «Funktionaler Zusammenhang»: «unterscheiden proportionale und antiproportionale Zusammenhänge in Sachsituationen und stellen damit Berechnungen an»; «lösen realitätsnahe Probleme im Zusammenhang mit linearen, proportionalen und antiproportionalen Zuordnungen, ggf. auch mit Hilfe des Dreisatzes». https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bista-ESA-MSA-Mathe.pdf"
+   ],
+   "formula": "Proportional: B/A = X/C, X = B·C/A. Antiproportional: A·B = C·X, X = A·B/C. Alle Größen > 0",
+   "verificado_el": "2026-12-21",
+   "modulo": "regla_de_tres",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "tipo": "directa",
+      "a": 3,
+      "b": 12,
+      "c": 5
+     },
+     "esperado": 20,
+     "esperado_detalle": {
+      "constante": 4,
+      "razon": 1.666667
+     },
+     "origen": "A mano: 3 kg cuestan 12 €, 5 kg cuestan 12·5/3 = 20 €; constante 12/3 = 4 €/kg; 5/3 = 1,666667"
+    },
+    {
+     "entrada": {
+      "tipo": "directa",
+      "a": 2,
+      "b": 7.5,
+      "c": 3
+     },
+     "esperado": 11.25,
+     "esperado_detalle": {
+      "constante": 3.75
+     },
+     "origen": "A mano: 7,5·3/2 = 22,5/2 = 11,25; constante 7,5/2 = 3,75"
+    },
+    {
+     "entrada": {
+      "tipo": "inversa",
+      "a": 4,
+      "b": 6,
+      "c": 8
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "constante": 24,
+      "razon": 2
+     },
+     "origen": "A mano: 4 obreros tardan 6 días (24 jornadas); 8 obreros tardan 24/8 = 3 días; razón 8/4 = 2"
+    },
+    {
+     "entrada": {
+      "tipo": "inversa",
+      "a": 60,
+      "b": 2,
+      "c": 90
+     },
+     "esperado": 1.333333,
+     "esperado_detalle": {
+      "constante": 120
+     },
+     "origen": "A mano: a 60 km/h se tardan 2 h (120 km); a 90 km/h, 120/90 = 4/3 h = 1,333333 h"
+    },
+    {
+     "entrada": {
+      "tipo": "directa",
+      "a": 1,
+      "b": 0.5,
+      "c": 0.001
+     },
+     "esperado": 0.0005,
+     "esperado_detalle": {
+      "constante": 0.5
+     },
+     "origen": "Caso límite, cantidades pequeñas: 0,5·0,001/1 = 0,0005; constante 0,5"
+    },
+    {
+     "entrada": {
+      "tipo": "inversa",
+      "a": 5,
+      "b": 10,
+      "c": 5
+     },
+     "esperado": 10,
+     "esperado_detalle": {
+      "constante": 50,
+      "razon": 1
+     },
+     "origen": "Caso límite, C = A: la inversa devuelve B (5·10/5 = 10); razón 1; producto 50"
+    },
+    {
+     "entrada": {
+      "tipo": "directa",
+      "a": 250,
+      "b": 3.2,
+      "c": 1000
+     },
+     "esperado": 12.8,
+     "esperado_detalle": {
+      "constante": 0.0128
+     },
+     "origen": "A mano: 250 g aportan 3,2 g; 1000 g aportan 3,2·1000/250 = 12,8 g; constante 3,2/250 = 0,0128"
+    }
+   ],
+   "calculadora": "regla_de_tres",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "regla_de_tres__en-gb",
+   "descripcion": "Direct and inverse proportion: finds the value X that goes with a new amount, with the constant of proportionality and a graph.",
+   "fuente": "Department for Education (UK Government), «National curriculum in England: mathematics programmes of study», key stage 3, ratio, proportion and rates of change: «solve problems involving direct and inverse proportion, including graphical and algebraic representations»",
+   "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, National curriculum in England: mathematics programmes of study (page opened on 21/12/2026), key stage 3, ratio, proportion and rates of change: «solve problems involving direct and inverse proportion, including graphical and algebraic representations»; key stage 4, same section: «understand that X is inversely proportional to Y is equivalent to X is proportional to 1/Y; {construct and} interpret equations that describe direct and inverse proportion». https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study"
+   ],
+   "formula": "Direct: B/A = X/C, X = B·C/A. Inverse: A·B = C·X, X = A·B/C. All amounts > 0",
+   "verificado_el": "2026-12-21",
+   "modulo": "regla_de_tres",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "tipo": "directa",
+      "a": 3,
+      "b": 12,
+      "c": 5
+     },
+     "esperado": 20,
+     "esperado_detalle": {
+      "constante": 4,
+      "razon": 1.666667
+     },
+     "origen": "A mano: 3 kg cuestan 12 €, 5 kg cuestan 12·5/3 = 20 €; constante 12/3 = 4 €/kg; 5/3 = 1,666667"
+    },
+    {
+     "entrada": {
+      "tipo": "directa",
+      "a": 2,
+      "b": 7.5,
+      "c": 3
+     },
+     "esperado": 11.25,
+     "esperado_detalle": {
+      "constante": 3.75
+     },
+     "origen": "A mano: 7,5·3/2 = 22,5/2 = 11,25; constante 7,5/2 = 3,75"
+    },
+    {
+     "entrada": {
+      "tipo": "inversa",
+      "a": 4,
+      "b": 6,
+      "c": 8
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "constante": 24,
+      "razon": 2
+     },
+     "origen": "A mano: 4 obreros tardan 6 días (24 jornadas); 8 obreros tardan 24/8 = 3 días; razón 8/4 = 2"
+    },
+    {
+     "entrada": {
+      "tipo": "inversa",
+      "a": 60,
+      "b": 2,
+      "c": 90
+     },
+     "esperado": 1.333333,
+     "esperado_detalle": {
+      "constante": 120
+     },
+     "origen": "A mano: a 60 km/h se tardan 2 h (120 km); a 90 km/h, 120/90 = 4/3 h = 1,333333 h"
+    },
+    {
+     "entrada": {
+      "tipo": "directa",
+      "a": 1,
+      "b": 0.5,
+      "c": 0.001
+     },
+     "esperado": 0.0005,
+     "esperado_detalle": {
+      "constante": 0.5
+     },
+     "origen": "Caso límite, cantidades pequeñas: 0,5·0,001/1 = 0,0005; constante 0,5"
+    },
+    {
+     "entrada": {
+      "tipo": "inversa",
+      "a": 5,
+      "b": 10,
+      "c": 5
+     },
+     "esperado": 10,
+     "esperado_detalle": {
+      "constante": 50,
+      "razon": 1
+     },
+     "origen": "Caso límite, C = A: la inversa devuelve B (5·10/5 = 10); razón 1; producto 50"
+    },
+    {
+     "entrada": {
+      "tipo": "directa",
+      "a": 250,
+      "b": 3.2,
+      "c": 1000
+     },
+     "esperado": 12.8,
+     "esperado_detalle": {
+      "constante": 0.0128
+     },
+     "origen": "A mano: 250 g aportan 3,2 g; 1000 g aportan 3,2·1000/250 = 12,8 g; constante 3,2/250 = 0,0128"
+    }
+   ],
+   "calculadora": "regla_de_tres",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "regla_de_tres__it",
+   "descripcion": "Regola del tre semplice diretta e inversa: calcola il valore X che corrisponde a una nuova quantità, con la costante di proporzionalità e un grafico.",
+   "fuente": "Ministero dell'istruzione, Indicazioni nazionali per il curricolo della scuola dell'infanzia e del primo ciclo d'istruzione (DM 254/2012), Matematica, Relazioni e funzioni: «Esprimere la relazione di proporzionalità con un'uguaglianza di frazioni e viceversa» e «conoscere in particolare le funzioni del tipo y=ax, y=a/x … e collegare le prime due al concetto di proporzionalità»",
+   "url_fuente": "https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministero dell'istruzione, Indicazioni nazionali per il curricolo della scuola dell'infanzia e del primo ciclo d'istruzione (DM 254/2012, PDF aperto e letto il 21/12/2026), Matematica, obiettivi di apprendimento al termine della classe terza della scuola secondaria di primo grado, Relazioni e funzioni: «Esprimere la relazione di proporzionalità con un'uguaglianza di frazioni e viceversa»; «Usare il piano cartesiano per rappresentare relazioni e funzioni empiriche o ricavate da tabelle, e per conoscere in particolare le funzioni del tipo y=ax, y=a/x, y=ax2, y=2n e i loro grafici e collegare le prime due al concetto di proporzionalità». https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf"
+   ],
+   "formula": "Diretta: B/A = X/C, X = B·C/A. Inversa: A·B = C·X, X = A·B/C. Tutte le quantità > 0",
+   "verificado_el": "2026-12-21",
+   "modulo": "regla_de_tres",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "tipo": "directa",
+      "a": 3,
+      "b": 12,
+      "c": 5
+     },
+     "esperado": 20,
+     "esperado_detalle": {
+      "constante": 4,
+      "razon": 1.666667
+     },
+     "origen": "A mano: 3 kg cuestan 12 €, 5 kg cuestan 12·5/3 = 20 €; constante 12/3 = 4 €/kg; 5/3 = 1,666667"
+    },
+    {
+     "entrada": {
+      "tipo": "directa",
+      "a": 2,
+      "b": 7.5,
+      "c": 3
+     },
+     "esperado": 11.25,
+     "esperado_detalle": {
+      "constante": 3.75
+     },
+     "origen": "A mano: 7,5·3/2 = 22,5/2 = 11,25; constante 7,5/2 = 3,75"
+    },
+    {
+     "entrada": {
+      "tipo": "inversa",
+      "a": 4,
+      "b": 6,
+      "c": 8
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "constante": 24,
+      "razon": 2
+     },
+     "origen": "A mano: 4 obreros tardan 6 días (24 jornadas); 8 obreros tardan 24/8 = 3 días; razón 8/4 = 2"
+    },
+    {
+     "entrada": {
+      "tipo": "inversa",
+      "a": 60,
+      "b": 2,
+      "c": 90
+     },
+     "esperado": 1.333333,
+     "esperado_detalle": {
+      "constante": 120
+     },
+     "origen": "A mano: a 60 km/h se tardan 2 h (120 km); a 90 km/h, 120/90 = 4/3 h = 1,333333 h"
+    },
+    {
+     "entrada": {
+      "tipo": "directa",
+      "a": 1,
+      "b": 0.5,
+      "c": 0.001
+     },
+     "esperado": 0.0005,
+     "esperado_detalle": {
+      "constante": 0.5
+     },
+     "origen": "Caso límite, cantidades pequeñas: 0,5·0,001/1 = 0,0005; constante 0,5"
+    },
+    {
+     "entrada": {
+      "tipo": "inversa",
+      "a": 5,
+      "b": 10,
+      "c": 5
+     },
+     "esperado": 10,
+     "esperado_detalle": {
+      "constante": 50,
+      "razon": 1
+     },
+     "origen": "Caso límite, C = A: la inversa devuelve B (5·10/5 = 10); razón 1; producto 50"
+    },
+    {
+     "entrada": {
+      "tipo": "directa",
+      "a": 250,
+      "b": 3.2,
+      "c": 1000
+     },
+     "esperado": 12.8,
+     "esperado_detalle": {
+      "constante": 0.0128
+     },
+     "origen": "A mano: 250 g aportan 3,2 g; 1000 g aportan 3,2·1000/250 = 12,8 g; constante 3,2/250 = 0,0128"
+    }
+   ],
+   "calculadora": "regla_de_tres",
+   "idioma": "it",
+   "pais": "IT"
   }
  ]
 }

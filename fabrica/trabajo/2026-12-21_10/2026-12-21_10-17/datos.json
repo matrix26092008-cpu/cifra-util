@@ -1,0 +1,190 @@
+{
+ "calculadora": {
+  "id": "ecuacion_segundo_grado__de",
+  "descripcion": "Löst ax² + bx + c = 0: Diskriminante, reelle (oder komplexe) Lösungen, Scheitelpunkt der Parabel und ihr Graph.",
+  "fuente": "Kultusministerkonferenz (KMK), «Bildungsstandards für das Fach Mathematik: Erster Schulabschluss (ESA) und Mittlerer Schulabschluss (MSA)» (Beschluss vom 15.10.2004 und vom 04.12.2003, i.d.F. vom 23.06.2022), Leitidee Funktionaler Zusammenhang (MSA): «lösen lineare und quadratische Gleichungen sowie lineare Gleichungssysteme numerisch, algebraisch und grafisch» und «untersuchen Fragen der Lösbarkeit und der Lösungsvielfalt von linearen und quadratischen Gleichungen»",
+  "url_fuente": "https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bista-ESA-MSA-Mathe.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Kultusministerkonferenz, Bildungsstandards für das Fach Mathematik, Erster Schulabschluss (ESA) und Mittlerer Schulabschluss (MSA), i.d.F. vom 23.06.2022 (PDF geöffnet und gelesen am 21.12.2026), Leitidee «Funktionaler Zusammenhang», Standards für den MSA: «lösen lineare und quadratische Gleichungen sowie lineare Gleichungssysteme numerisch (systematisches Probieren), algebraisch (Umformen) und grafisch»; «untersuchen Fragen der Lösbarkeit und der Lösungsvielfalt von linearen und quadratischen Gleichungen sowie linearen Gleichungssystemen». https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bista-ESA-MSA-Mathe.pdf. Die Lösungsformel ist das Standardverfahren (quadratische Ergänzung)."
+  ],
+  "formula": "ax² + bx + c = 0 (a ≠ 0); D = b² − 4ac; x = (−b ± √D)/(2a) für D ≥ 0; keine reellen Lösungen für D < 0 (komplex −b/(2a) ± i·√(−D)/(2|a|)); Scheitelpunkt x = −b/(2a), y = c − b²/(4a)",
+  "verificado_el": "2026-12-21",
+  "modulo": "ecuacion_segundo_grado",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "a": 1,
+     "b": -5,
+     "c": 6
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "n_soluciones": 2,
+     "x1": 2,
+     "x2": 3,
+     "vertice_x": 2.5,
+     "vertice_y": -0.25
+    },
+    "origen": "A mano: x² − 5x + 6 = (x − 2)(x − 3), raíces 2 y 3; D = 25 − 24 = 1; vértice x = 5/2, y = 6 − 25/4 = −0,25"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": 2,
+     "c": 1
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "n_soluciones": 1,
+     "x1": -1,
+     "x2": -1,
+     "vertice_x": -1,
+     "vertice_y": 0
+    },
+    "origen": "A mano: x² + 2x + 1 = (x + 1)², raíz doble −1; D = 4 − 4 = 0; vértice (−1, 0)"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": 0,
+     "c": 1
+    },
+    "esperado": -4,
+    "esperado_detalle": {
+     "n_soluciones": 0,
+     "parte_real": 0,
+     "parte_imaginaria": 1
+    },
+    "origen": "A mano: x² = −1 no tiene solución real; D = 0 − 4 = −4; soluciones complejas ±i (parte real 0, parte imaginaria √4/2 = 1)"
+   },
+   {
+    "entrada": {
+     "a": 2,
+     "b": -4,
+     "c": -6
+    },
+    "esperado": 64,
+    "esperado_detalle": {
+     "n_soluciones": 2,
+     "x1": -1,
+     "x2": 3,
+     "vertice_x": 1,
+     "vertice_y": -8
+    },
+    "origen": "A mano: 2x² − 4x − 6 = 2(x + 1)(x − 3), raíces −1 y 3; D = 16 + 48 = 64; vértice x = 1, y = −6 − 16/8 = −8"
+   },
+   {
+    "entrada": {
+     "a": -1,
+     "b": 0,
+     "c": 4
+    },
+    "esperado": 16,
+    "esperado_detalle": {
+     "n_soluciones": 2,
+     "x1": -2,
+     "x2": 2,
+     "vertice_x": 0,
+     "vertice_y": 4
+    },
+    "origen": "A mano: −x² + 4 = 0 ⇒ x² = 4 ⇒ x = ±2; D = 0 + 16 = 16; vértice (0, 4) (a negativa: parábola hacia abajo)"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": -2,
+     "c": -1
+    },
+    "esperado": 8,
+    "esperado_detalle": {
+     "n_soluciones": 2,
+     "x1": -0.414214,
+     "x2": 2.414214,
+     "vertice_x": 1,
+     "vertice_y": -2
+    },
+    "origen": "A mano: completando el cuadrado, (x − 1)² = 2, x = 1 ± √2 = 1 ± 1,414214; D = 4 + 4 = 8; vértice (1, −2)"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": 1,
+     "c": 1
+    },
+    "esperado": -3,
+    "esperado_detalle": {
+     "n_soluciones": 0,
+     "parte_real": -0.5,
+     "parte_imaginaria": 0.866025
+    },
+    "origen": "A mano: D = 1 − 4 = −3 < 0; complejas −1/2 ± i·√3/2, con √3/2 = 0,866025"
+   },
+   {
+    "entrada": {
+     "a": 0.5,
+     "b": 1,
+     "c": -4
+    },
+    "esperado": 9,
+    "esperado_detalle": {
+     "n_soluciones": 2,
+     "x1": -4,
+     "x2": 2,
+     "vertice_x": -1,
+     "vertice_y": -4.5
+    },
+    "origen": "A mano: 0,5x² + x − 4 = 0 ⇒ ×2: x² + 2x − 8 = (x + 4)(x − 2), raíces −4 y 2; D = 1 + 8 = 9; vértice x = −1, y = −4 − 1/2 = −4,5"
+   }
+  ],
+  "calculadora": "ecuacion_segundo_grado",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "cifras_citables": [
+  -8.0,
+  -6.0,
+  -5.0,
+  -4.5,
+  -4.0,
+  -3.0,
+  -2.0,
+  -1.0,
+  -0.5,
+  -0.414214,
+  -0.41421356237309515,
+  -0.25,
+  0.0,
+  0.25,
+  0.41421356237309515,
+  0.414214,
+  0.5,
+  0.75,
+  0.866025,
+  0.8660254037844386,
+  1.0,
+  2.0,
+  2.414213562373095,
+  2.414214,
+  2.5,
+  3.0,
+  4.0,
+  4.5,
+  5.0,
+  6.0,
+  8.0,
+  9.0,
+  15.0,
+  16.0,
+  21.0,
+  23.0,
+  64.0,
+  2022.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}
