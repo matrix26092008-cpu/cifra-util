@@ -1,0 +1,253 @@
+{
+ "calculadora": {
+  "id": "emisiones_co2_trayecto_de__de",
+  "descripcion": "Kilogramm CO₂-Äquivalente pro Person für eine Strecke mit Pkw, Bahn, Bus, Flugzeug oder Pedelec, mit den durchschnittlichen Emissionsfaktoren je Personenkilometer des Umweltbundesamtes.",
+  "fuente": "Umweltbundesamt (UBA), «Vergleich der durchschnittlichen Emissionen einzelner Verkehrsmittel im Personenverkehr in Deutschland 2024: Linien- und Individualverkehr» (TREMOD 6.71B, 10/2025), Treibhausgase in g CO2-Äquivalenten je Personenkilometer: Pkw 164 (Elektro 70, Hybrid 111, Diesel 175, Benzin 165; Auslastung 1,4 Pers./Pkw), Eisenbahn Fernverkehr 26, Eisenbahn Nahverkehr 44, Linienbus Fernverkehr 30, Linienbus Nahverkehr 90, Straßen-, Stadt- und U-Bahn 42, Flugzeug Inland 290, Pedelec 3",
+  "url_fuente": "https://www.umweltbundesamt.de/themen/verkehr/emissionsdaten",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Umweltbundesamt, página «Emissionsdaten» (Verkehr), sección «Verkehrsmittelvergleich im Personenverkehr und im Güterverkehr», y su tabla en PDF «vtv_2024_pv_tab_pdf.pdf» (Bezugsjahr 2024, Quelle: Umweltbundesamt, TREMOD 6.71B (10/2025); página actualizada el 5/5/2026; abiertos y leídos con pdftotext el 21/12/2026). Los valores están en g/Pkm, «inkl. der Emissionen aus der Bereitstellung und Umwandlung der Energieträger», CO2, CH4 y N2O en CO2-equivalentes (AR5); el vuelo incluye efectos distintos del CO2. La tabla es por persona y con la ocupación media que indica (p. ej. 1,4 personas por Pkw), no por vehículo: por eso esta variante no divide por ocupantes. No se usan los datos de transporte de mercancías."
+  ],
+  "formula": "kg CO2e por persona = factor (g CO2e/Pkm) × km del trayecto (× 2 si es ida y vuelta) / 1000",
+  "verificado_el": "2026-12-21",
+  "modulo": "emisiones_co2_trayecto_de",
+  "avisos_obligatorios": [
+   "Richtwert"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "pkw",
+     "distancia_km": 100,
+     "trayecto": "ida"
+    },
+    "esperado": 16.4,
+    "esperado_detalle": {
+     "factor": 164,
+     "km_totales": 100,
+     "kg_persona": 16.4
+    },
+    "origen": "Umweltbundesamt, «Vergleich der durchschnittlichen Emissionen einzelner Verkehrsmittel im Personenverkehr in Deutschland 2024» (TREMOD 6.71B, 10/2025), Treibhausgase, Pkw: 164 g/Pkm. 100 km × 164 g = 16400 g = 16.4 kg por persona, a mano"
+   },
+   {
+    "entrada": {
+     "modo": "bahn_fern",
+     "distancia_km": 500,
+     "trayecto": "ida_vuelta"
+    },
+    "esperado": 26.0,
+    "esperado_detalle": {
+     "factor": 26,
+     "km_totales": 1000,
+     "kg_persona": 26.0
+    },
+    "origen": "Umweltbundesamt, «Vergleich der durchschnittlichen Emissionen einzelner Verkehrsmittel im Personenverkehr in Deutschland 2024» (TREMOD 6.71B, 10/2025), Treibhausgase, Eisenbahn, Fernverkehr: 26 g/Pkm. Ida y vuelta: 500 × 2 = 1000 km; 1000 km × 26 g = 26000 g = 26 kg por persona, a mano"
+   },
+   {
+    "entrada": {
+     "modo": "flug_inland",
+     "distancia_km": 600,
+     "trayecto": "ida"
+    },
+    "esperado": 174.0,
+    "esperado_detalle": {
+     "factor": 290,
+     "km_totales": 600,
+     "kg_persona": 174.0
+    },
+    "origen": "Umweltbundesamt, «Vergleich der durchschnittlichen Emissionen einzelner Verkehrsmittel im Personenverkehr in Deutschland 2024» (TREMOD 6.71B, 10/2025), Treibhausgase, Flugzeug, Inland: 290 g/Pkm. 600 km × 290 g = 174000 g = 174 kg por persona, a mano"
+   },
+   {
+    "entrada": {
+     "modo": "bus_nah",
+     "distancia_km": 12.5,
+     "trayecto": "ida_vuelta"
+    },
+    "esperado": 2.25,
+    "esperado_detalle": {
+     "factor": 90,
+     "km_totales": 25.0,
+     "kg_persona": 2.25
+    },
+    "origen": "Umweltbundesamt, «Vergleich der durchschnittlichen Emissionen einzelner Verkehrsmittel im Personenverkehr in Deutschland 2024» (TREMOD 6.71B, 10/2025), Treibhausgase, Linienbus, Nahverkehr: 90 g/Pkm. Ida y vuelta: 12.5 × 2 = 25 km; 25 km × 90 g = 2250 g = 2.25 kg por persona, a mano"
+   },
+   {
+    "entrada": {
+     "modo": "pkw_elektro",
+     "distancia_km": 0.5,
+     "trayecto": "ida"
+    },
+    "esperado": 0.035,
+    "esperado_detalle": {
+     "factor": 70,
+     "km_totales": 0.5,
+     "kg_persona": 0.035
+    },
+    "origen": "Caso límite de distancia mínima. Umweltbundesamt, «Vergleich der durchschnittlichen Emissionen einzelner Verkehrsmittel im Personenverkehr in Deutschland 2024» (TREMOD 6.71B, 10/2025), Treibhausgase, davon Elektro-Pkw: 70 g/Pkm. 0.5 km × 70 g = 35 g = 0.035 kg por persona, a mano"
+   },
+   {
+    "entrada": {
+     "modo": "pedelec",
+     "distancia_km": 20,
+     "trayecto": "ida_vuelta"
+    },
+    "esperado": 0.12,
+    "esperado_detalle": {
+     "factor": 3,
+     "km_totales": 40,
+     "kg_persona": 0.12
+    },
+    "origen": "Umweltbundesamt, «Vergleich der durchschnittlichen Emissionen einzelner Verkehrsmittel im Personenverkehr in Deutschland 2024» (TREMOD 6.71B, 10/2025), Treibhausgase, Pedelec: 3 g/Pkm. Ida y vuelta: 20 × 2 = 40 km; 40 km × 3 g = 120 g = 0.12 kg por persona, a mano"
+   },
+   {
+    "entrada": {
+     "modo": "pkw_diesel",
+     "distancia_km": 10000,
+     "trayecto": "ida_vuelta"
+    },
+    "esperado": 3500.0,
+    "esperado_detalle": {
+     "factor": 175,
+     "km_totales": 20000,
+     "kg_persona": 3500.0
+    },
+    "origen": "Caso límite de distancia máxima. Umweltbundesamt, «Vergleich der durchschnittlichen Emissionen einzelner Verkehrsmittel im Personenverkehr in Deutschland 2024» (TREMOD 6.71B, 10/2025), Treibhausgase, davon Diesel-Pkw: 175 g/Pkm. Ida y vuelta: 10000 × 2 = 20000 km; 20000 km × 175 g = 3500000 g = 3500 kg por persona, a mano"
+   },
+   {
+    "entrada": {
+     "modo": "strassenbahn",
+     "distancia_km": 8,
+     "trayecto": "ida"
+    },
+    "esperado": 0.336,
+    "esperado_detalle": {
+     "factor": 42,
+     "km_totales": 8,
+     "kg_persona": 0.336
+    },
+    "origen": "Umweltbundesamt, «Vergleich der durchschnittlichen Emissionen einzelner Verkehrsmittel im Personenverkehr in Deutschland 2024» (TREMOD 6.71B, 10/2025), Treibhausgase, Straßen-, Stadt- und U-Bahn: 42 g/Pkm. 8 km × 42 g = 336 g = 0.336 kg por persona, a mano"
+   }
+  ],
+  "calculadora": "emisiones_co2_trayecto_de",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "cifras_citables": [
+  0.0015,
+  0.013,
+  0.015,
+  0.021,
+  0.022,
+  0.024,
+  0.035,
+  0.045,
+  0.0555,
+  0.075,
+  0.082,
+  0.0825,
+  0.0875,
+  0.12,
+  0.145,
+  0.208,
+  0.24,
+  0.3,
+  0.336,
+  0.352,
+  0.5,
+  0.56,
+  0.65,
+  0.72,
+  0.75,
+  0.888,
+  1.04,
+  1.05,
+  1.1,
+  1.2,
+  1.312,
+  1.32,
+  1.4,
+  1.68,
+  1.75,
+  1.76,
+  1.8,
+  2.0,
+  2.25,
+  2.32,
+  2.6,
+  2.775,
+  2.8,
+  3.0,
+  3.6,
+  4.1,
+  4.125,
+  4.2,
+  4.375,
+  4.4,
+  4.44,
+  5.0,
+  6.0,
+  6.56,
+  6.6,
+  7.0,
+  7.25,
+  8.0,
+  9.0,
+  10.0,
+  11.1,
+  11.6,
+  12.0,
+  12.5,
+  15.6,
+  16.4,
+  16.5,
+  17.5,
+  18.0,
+  20.0,
+  21.0,
+  25.0,
+  25.2,
+  26.0,
+  26.4,
+  29.0,
+  30.0,
+  40.0,
+  42.0,
+  44.0,
+  54.0,
+  60.0,
+  66.6,
+  70.0,
+  90.0,
+  98.4,
+  99.0,
+  100.0,
+  105.0,
+  111.0,
+  164.0,
+  165.0,
+  174.0,
+  175.0,
+  290.0,
+  500.0,
+  520.0,
+  600.0,
+  840.0,
+  880.0,
+  1000.0,
+  1400.0,
+  1800.0,
+  2024.0,
+  2025.0,
+  2026.0,
+  2220.0,
+  3280.0,
+  3300.0,
+  3500.0,
+  5800.0,
+  10000.0,
+  20000.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}

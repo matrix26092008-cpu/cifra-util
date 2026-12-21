@@ -1,0 +1,192 @@
+{
+ "calculadora": {
+  "id": "emisiones_co2_trayecto_fr__fr",
+  "descripcion": "Kilogrammes de CO₂ équivalent d'un trajet en voiture ou à moto avec les facteurs 2026 par kilomètre de la Base Carbone® de l'ADEME, répartis entre les personnes qui voyagent.",
+  "fuente": "Agence de la transition écologique (ADEME), Base Carbone® V23.6 (Base Empreinte®), données ouvertes sur data.ademe.fr, jeu «base-carboner», facteurs d'émission en kgCO2e/km, valeur 2026 (frontière 2023), total des postes Amont + Combustion + Fabrication: Voiture, Moyenne parc - toutes motorisations, Motorisation moyenne 0,256 (élément 43791); Moto =< 250 cm3, Mixte 0,087 (43779); Moto > 250 cm3, Mixte 0,217 (43782)",
+  "url_fuente": "https://data.ademe.fr/datasets/base-carboner",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "ADEME, Base Carbone® V23.6, jeu de données «base-carboner» de data.ademe.fr (API de lignes consultée le 21/12/2026; licence ouverte): éléments 43791 (Voiture, motorisation moyenne: total 0,256 = Amont 0,0532 + Combustion 0,161 + Fabrication 0,041), 43779 (Moto =< 250 cm3, Mixte: total 0,087 = 0,0166 + 0,0529 + 0,0175) et 43782 (Moto > 250 cm3, Mixte: total 0,217 = 0,0455 + 0,142 + 0,0292), unité kgCO2e/km, statut «Valide générique». Los factores por motorización de la voiture (essence, gazole, GPL, GNV, E85) del mismo jeu no se usan: sus postes de combustión (p. ej. gazole 0,112 frente a essence 0,24 kgCO2e/km) no se han podido contrastar con la documentación de la Base Empreinte. Autobuses y utilitarios no se incluyen (factores por pasajero-km o por carga)."
+  ],
+  "formula": "kg CO2e = facteur (kg CO2e/km) × km du trajet (× 2 si aller-retour); par personne = kg CO2e / personnes dans le véhicule",
+  "verificado_el": "2026-12-21",
+  "modulo": "emisiones_co2_trayecto_fr",
+  "avisos_obligatorios": [
+   "Valeur indicative"
+  ],
+  "calculadora": "emisiones_co2_trayecto_fr",
+  "idioma": "fr",
+  "pais": "FR",
+  "casos_prueba": [
+   {
+    "entrada": {
+     "vehiculo": "voiture_moyenne",
+     "distancia_km": 100,
+     "trayecto": "ida",
+     "ocupantes": 1
+    },
+    "esperado": 25.6,
+    "esperado_detalle": {
+     "factor": 0.256,
+     "km_totales": 100,
+     "kg_persona": 25.6
+    },
+    "origen": "ADEME, Base carbone® V23.6 (data.ademe.fr, jeu «base-carboner», consulté le 21/12/2026), élément 43791 «Voiture, Moyenne parc - toutes motorisations, Motorisation moyenne», valeur 2026 (frontière 2023): 0.256 kgCO2e/km. 100 × 0.256 = 25.6 kg, a mano"
+   },
+   {
+    "entrada": {
+     "vehiculo": "voiture_moyenne",
+     "distancia_km": 450,
+     "trayecto": "ida_vuelta",
+     "ocupantes": 2
+    },
+    "esperado": 230.4,
+    "esperado_detalle": {
+     "factor": 0.256,
+     "km_totales": 900,
+     "kg_persona": 115.2
+    },
+    "origen": "ADEME, Base carbone® V23.6 (data.ademe.fr, jeu «base-carboner», consulté le 21/12/2026), élément 43791 «Voiture, Moyenne parc - toutes motorisations, Motorisation moyenne», valeur 2026 (frontière 2023): 0.256 kgCO2e/km. Aller-retour: 450 × 2 = 900 km; 900 × 0.256 = 230.4 kg; / 2 personas = 115.2 kg, a mano"
+   },
+   {
+    "entrada": {
+     "vehiculo": "moto_250",
+     "distancia_km": 35.5,
+     "trayecto": "ida",
+     "ocupantes": 1
+    },
+    "esperado": 3.0885,
+    "esperado_detalle": {
+     "factor": 0.087,
+     "km_totales": 35.5,
+     "kg_persona": 3.0885
+    },
+    "origen": "ADEME, Base carbone® V23.6 (data.ademe.fr, jeu «base-carboner», consulté le 21/12/2026), élément 43779 «Deux roues, Moto =< 250 cm3, Mixte», valeur 2026 (frontière 2023): 0.087 kgCO2e/km. 35.5 × 0.087 = 3.0885 kg, a mano"
+   },
+   {
+    "entrada": {
+     "vehiculo": "moto_plus_250",
+     "distancia_km": 200,
+     "trayecto": "ida",
+     "ocupantes": 2
+    },
+    "esperado": 43.4,
+    "esperado_detalle": {
+     "factor": 0.217,
+     "km_totales": 200,
+     "kg_persona": 21.7
+    },
+    "origen": "ADEME, Base carbone® V23.6 (data.ademe.fr, jeu «base-carboner», consulté le 21/12/2026), élément 43782 «Deux roues, Moto > 250 cm3, Mixte», valeur 2026 (frontière 2023): 0.217 kgCO2e/km. 200 × 0.217 = 43.4 kg; / 2 personas = 21.7 kg, a mano"
+   },
+   {
+    "entrada": {
+     "vehiculo": "voiture_moyenne",
+     "distancia_km": 0.5,
+     "trayecto": "ida",
+     "ocupantes": 1
+    },
+    "esperado": 0.128,
+    "esperado_detalle": {
+     "factor": 0.256,
+     "km_totales": 0.5,
+     "kg_persona": 0.128
+    },
+    "origen": "Caso límite de distancia mínima. ADEME, Base carbone® V23.6 (data.ademe.fr, jeu «base-carboner», consulté le 21/12/2026), élément 43791 «Voiture, Moyenne parc - toutes motorisations, Motorisation moyenne», valeur 2026 (frontière 2023): 0.256 kgCO2e/km. 0.5 × 0.256 = 0.128 kg, a mano"
+   },
+   {
+    "entrada": {
+     "vehiculo": "voiture_moyenne",
+     "distancia_km": 20000,
+     "trayecto": "ida_vuelta",
+     "ocupantes": 9
+    },
+    "esperado": 10240.0,
+    "esperado_detalle": {
+     "factor": 0.256,
+     "km_totales": 40000,
+     "kg_persona": 1137.777778
+    },
+    "origen": "Caso límite de distancia y personas máximas. ADEME, Base carbone® V23.6 (data.ademe.fr, jeu «base-carboner», consulté le 21/12/2026), élément 43791 «Voiture, Moyenne parc - toutes motorisations, Motorisation moyenne», valeur 2026 (frontière 2023): 0.256 kgCO2e/km. Aller-retour: 20000 × 2 = 40000 km; 40000 × 0.256 = 10240 kg; / 9 personas = 1137.777778 kg, a mano"
+   },
+   {
+    "entrada": {
+     "vehiculo": "moto_250",
+     "distancia_km": 12.5,
+     "trayecto": "ida_vuelta",
+     "ocupantes": 1
+    },
+    "esperado": 2.175,
+    "esperado_detalle": {
+     "factor": 0.087,
+     "km_totales": 25.0,
+     "kg_persona": 2.175
+    },
+    "origen": "ADEME, Base carbone® V23.6 (data.ademe.fr, jeu «base-carboner», consulté le 21/12/2026), élément 43779 «Deux roues, Moto =< 250 cm3, Mixte», valeur 2026 (frontière 2023): 0.087 kgCO2e/km. Aller-retour: 12.5 × 2 = 25 km; 25 × 0.087 = 2.175 kg, a mano"
+   }
+  ]
+ },
+ "cifras_citables": [
+  0.0166,
+  0.0175,
+  0.0292,
+  0.041,
+  0.0435,
+  0.0455,
+  0.0529,
+  0.0532,
+  0.087,
+  0.1085,
+  0.112,
+  0.128,
+  0.142,
+  0.161,
+  0.217,
+  0.24,
+  0.256,
+  0.5,
+  1.0,
+  2.0,
+  2.175,
+  3.0885,
+  5.425,
+  6.4,
+  7.7035,
+  8.7,
+  9.0,
+  9.088000000000001,
+  12.0,
+  12.5,
+  17.4,
+  21.0,
+  21.7,
+  25.0,
+  25.6,
+  35.5,
+  43.4,
+  51.2,
+  78.3,
+  100.0,
+  115.2,
+  195.3,
+  200.0,
+  230.4,
+  250.0,
+  450.0,
+  900.0,
+  1137.7777777777778,
+  1137.777778,
+  2023.0,
+  2026.0,
+  3479.9999999999995,
+  8680.0,
+  10240.0,
+  20000.0,
+  40000.0,
+  43779.0,
+  43782.0,
+  43791.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}

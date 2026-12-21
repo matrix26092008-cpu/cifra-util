@@ -1,0 +1,251 @@
+{
+ "calculadora": {
+  "id": "emisiones_co2_trayecto_uk__en-gb",
+  "descripcion": "Kilograms of CO₂ equivalent of a journey by car, van or motorbike with the 2026 UK Government conversion factors per mile, shared between the people travelling.",
+  "fuente": "UK Government (DESNZ and Defra), «Greenhouse gas reporting: conversion factors 2026», full set, sheets «Passenger vehicles» (Cars (by size), average car by fuel; Motorbike, average) and «Delivery vehicles» (Vans, average up to 3.5 tonnes), factors in kg CO2e per mile of the year 2026: average car petrol 0.25993, diesel 0.27786, hybrid 0.20857, LPG 0.31468, CNG 0.27865; average van petrol 0.33643, diesel 0.41386; average motorbike 0.18293. Direct emissions (scope 1), without well-to-tank",
+  "url_fuente": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "DESNZ y Defra, Greenhouse gas reporting: conversion factors 2026 (página y fichero ghg-conversion-factors-2026-full-set.xlsx abiertos el 21/12/2026; publicado el 11/6/2026, flat file corregido el 31/7/2026): hoja «Passenger vehicles», tabla «Cars (by size)», fila «Average car» (km y miles) por combustible, y tabla «Motorbike», fila «Average»; hoja «Delivery vehicles», tabla «Vans», fila «Average (up to 3.5 tonnes)». Columna «kg CO2e» (CO2 + CH4 + N2O, PCA del AR5). Los valores coinciden con los del fichero flat revisado. No incluyen emisiones well-to-tank ni vehículos eléctricos (0 en el tubo de escape); no se usan los autobuses ni los camiones (factores por pasajero-km o por carga)."
+  ],
+  "formula": "kg CO2e = factor (kg CO2e/mile) × miles of the journey (× 2 if return); per person = kg CO2e / people in the vehicle",
+  "verificado_el": "2026-12-21",
+  "modulo": "emisiones_co2_trayecto_uk",
+  "avisos_obligatorios": [
+   "Indicative reference"
+  ],
+  "calculadora": "emisiones_co2_trayecto_uk",
+  "idioma": "en-gb",
+  "pais": "GB",
+  "casos_prueba": [
+   {
+    "entrada": {
+     "vehiculo": "car_petrol",
+     "distancia_mi": 100,
+     "trayecto": "ida",
+     "ocupantes": 1
+    },
+    "esperado": 25.993,
+    "esperado_detalle": {
+     "factor": 0.25993,
+     "km_totales": 100,
+     "kg_persona": 25.993
+    },
+    "origen": "DESNZ/Defra, UK Government GHG Conversion Factors for Company Reporting 2026 (full set), hoja «Passenger vehicles», Cars (by size), Average car, Petrol, miles: 0.25993 kg CO2e/mile. 100 × 0.25993 = 25.993 kg, a mano"
+   },
+   {
+    "entrada": {
+     "vehiculo": "car_diesel",
+     "distancia_mi": 250,
+     "trayecto": "ida_vuelta",
+     "ocupantes": 2
+    },
+    "esperado": 138.93,
+    "esperado_detalle": {
+     "factor": 0.27786,
+     "km_totales": 500,
+     "kg_persona": 69.465
+    },
+    "origen": "DESNZ/Defra, UK Government GHG Conversion Factors for Company Reporting 2026 (full set), hoja «Passenger vehicles», Cars (by size), Average car, Diesel, miles: 0.27786 kg CO2e/mile. Ida y vuelta: 250 × 2 = 500 mi; 500 × 0.27786 = 138.93 kg; / 2 personas = 69.465 kg, a mano"
+   },
+   {
+    "entrada": {
+     "vehiculo": "motorbike",
+     "distancia_mi": 35.5,
+     "trayecto": "ida",
+     "ocupantes": 1
+    },
+    "esperado": 6.494015,
+    "esperado_detalle": {
+     "factor": 0.18293,
+     "km_totales": 35.5,
+     "kg_persona": 6.494015
+    },
+    "origen": "DESNZ/Defra, UK Government GHG Conversion Factors for Company Reporting 2026 (full set), hoja «Passenger vehicles», Motorbike, Average, Petrol, miles: 0.18293 kg CO2e/mile. 35.5 × 0.18293 = 6.494015 kg, a mano"
+   },
+   {
+    "entrada": {
+     "vehiculo": "van_diesel",
+     "distancia_mi": 12.5,
+     "trayecto": "ida_vuelta",
+     "ocupantes": 3
+    },
+    "esperado": 10.3465,
+    "esperado_detalle": {
+     "factor": 0.41386,
+     "km_totales": 25.0,
+     "kg_persona": 3.448833
+    },
+    "origen": "DESNZ/Defra, UK Government GHG Conversion Factors for Company Reporting 2026 (full set), hoja «Delivery vehicles», Vans, Average (up to 3.5 tonnes), Diesel, miles: 0.41386 kg CO2e/mile. Ida y vuelta: 12.5 × 2 = 25 mi; 25 × 0.41386 = 10.3465 kg; / 3 personas = 3.448833 kg, a mano"
+   },
+   {
+    "entrada": {
+     "vehiculo": "car_hybrid",
+     "distancia_mi": 60,
+     "trayecto": "ida",
+     "ocupantes": 4
+    },
+    "esperado": 12.5142,
+    "esperado_detalle": {
+     "factor": 0.20857,
+     "km_totales": 60,
+     "kg_persona": 3.12855
+    },
+    "origen": "DESNZ/Defra, UK Government GHG Conversion Factors for Company Reporting 2026 (full set), hoja «Passenger vehicles», Cars (by size), Average car, Hybrid, miles: 0.20857 kg CO2e/mile. 60 × 0.20857 = 12.5142 kg; / 4 personas = 3.12855 kg, a mano"
+   },
+   {
+    "entrada": {
+     "vehiculo": "car_lpg",
+     "distancia_mi": 0.5,
+     "trayecto": "ida",
+     "ocupantes": 1
+    },
+    "esperado": 0.15734,
+    "esperado_detalle": {
+     "factor": 0.31468,
+     "km_totales": 0.5,
+     "kg_persona": 0.15734
+    },
+    "origen": "Caso límite de distancia mínima. DESNZ/Defra, UK Government GHG Conversion Factors for Company Reporting 2026 (full set), hoja «Passenger vehicles», Cars (by size), Average car, LPG, miles: 0.31468 kg CO2e/mile. 0.5 × 0.31468 = 0.15734 kg, a mano"
+   },
+   {
+    "entrada": {
+     "vehiculo": "car_cng",
+     "distancia_mi": 12000,
+     "trayecto": "ida_vuelta",
+     "ocupantes": 9
+    },
+    "esperado": 6687.6,
+    "esperado_detalle": {
+     "factor": 0.27865,
+     "km_totales": 24000,
+     "kg_persona": 743.066667
+    },
+    "origen": "Caso límite de distancia y personas máximas. DESNZ/Defra, UK Government GHG Conversion Factors for Company Reporting 2026 (full set), hoja «Passenger vehicles», Cars (by size), Average car, CNG, miles: 0.27865 kg CO2e/mile. Ida y vuelta: 12000 × 2 = 24000 mi; 24000 × 0.27865 = 6687.6 kg; / 9 personas = 743.066667 kg, a mano"
+   },
+   {
+    "entrada": {
+     "vehiculo": "van_petrol",
+     "distancia_mi": 80,
+     "trayecto": "ida",
+     "ocupantes": 2
+    },
+    "esperado": 26.9144,
+    "esperado_detalle": {
+     "factor": 0.33643,
+     "km_totales": 80,
+     "kg_persona": 13.4572
+    },
+    "origen": "DESNZ/Defra, UK Government GHG Conversion Factors for Company Reporting 2026 (full set), hoja «Delivery vehicles», Vans, Average (up to 3.5 tonnes), Petrol, miles: 0.33643 kg CO2e/mile. 80 × 0.33643 = 26.9144 kg; / 2 personas = 13.4572 kg, a mano"
+   }
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  0.091465,
+  0.104285,
+  0.129965,
+  0.13893,
+  0.139325,
+  0.15734,
+  0.168215,
+  0.18293,
+  0.20693,
+  0.20857,
+  0.25993,
+  0.27786,
+  0.27865,
+  0.31468,
+  0.33643,
+  0.41386,
+  0.5,
+  1.0,
+  2.0,
+  3.0,
+  3.12855,
+  3.448833,
+  3.4488333333333334,
+  4.0,
+  4.57325,
+  5.21425,
+  6.0,
+  6.494015,
+  6.49825,
+  6.9465,
+  6.9662500000000005,
+  7.0,
+  7.404235,
+  7.867,
+  8.41075,
+  9.0,
+  9.227515,
+  9.86403,
+  9.892075,
+  10.3465,
+  10.975800000000001,
+  11.0,
+  11.171140000000001,
+  11.943265,
+  12.0,
+  12.5,
+  12.5142,
+  13.4572,
+  14.634400000000001,
+  14.69203,
+  15.5958,
+  16.671599999999998,
+  16.6856,
+  16.719,
+  18.293,
+  18.8808,
+  20.1858,
+  20.7944,
+  20.857,
+  21.0,
+  22.2288,
+  22.292,
+  24.8316,
+  25.0,
+  25.174400000000002,
+  25.993,
+  26.9144,
+  27.786,
+  27.865000000000002,
+  31.0,
+  31.468,
+  33.1088,
+  33.643,
+  35.5,
+  41.386,
+  60.0,
+  69.465,
+  80.0,
+  91.465,
+  100.0,
+  104.285,
+  129.965,
+  138.93,
+  139.32500000000002,
+  157.34,
+  168.215,
+  206.93,
+  250.0,
+  500.0,
+  743.0666666666667,
+  743.066667,
+  2026.0,
+  4390.320000000001,
+  5005.68,
+  6238.32,
+  6668.64,
+  6687.6,
+  7552.320000000001,
+  8074.32,
+  9932.64,
+  12000.0,
+  24000.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}

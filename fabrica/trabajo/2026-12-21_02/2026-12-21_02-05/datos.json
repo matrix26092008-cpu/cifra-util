@@ -1,0 +1,265 @@
+{
+ "calculadora": {
+  "id": "tiempo_hasta_objetivo_ahorro_con_interes__en-gb",
+  "descripcion": "Months and years needed to reach a savings goal with a monthly deposit and an assumed annual return (compound interest, deposit at the end of each month).",
+  "fuente": "Department for Education (UK Government), «National curriculum in England: mathematics programmes of study», key stage 4, algebra: «set up, solve and interpret the answers in growth and decay problems, including compound interest»",
+  "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+  "referencias": [
+   "Department for Education, National curriculum in England: mathematics programmes of study (page opened on 19/12/2026): key stage 4, algebra, «set up, solve and interpret the answers in growth and decay problems, including compound interest». The curriculum names compound interest without writing the formula: FV = P (1 + r/n)^(nt) is its standard definition and the calculator applies it. The time to reach a goal is our own mathematical derivation (the first month in which the balance reaches the goal), not a figure from the source; its expected values come from a month-by-month simulation."
+  ],
+  "tipo_fuente": "oficial",
+  "formula": "capital(m) = C0 · (1 + i)^m + A · ((1 + i)^m − 1) / i, con i = rentabilidad anual / 12 (si i = 0, C0 + A · m); resultado = primer mes m con capital(m) ≥ objetivo (0 si C0 ya lo alcanza; error si no llega en 100 años)",
+  "verificado_el": "2026-12-21",
+  "modulo": "tiempo_hasta_objetivo_ahorro_con_interes",
+  "avisos_obligatorios": [
+   "Returns are not guaranteed"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "objetivo": 12000,
+     "capital_actual": 0,
+     "aportacion_mensual": 200,
+     "rentabilidad": 0
+    },
+    "esperado": 60,
+    "esperado_detalle": {
+     "anios_completos": 5,
+     "meses_sueltos": 0,
+     "total_aportado": 12000.0,
+     "intereses": 0.0,
+     "capital_final": 12000.0,
+     "ya_alcanzado": false
+    },
+    "origen": "Sin rentabilidad: £12.000 / £200 al mes = 60 meses, aritmética directa"
+   },
+   {
+    "entrada": {
+     "objetivo": 12000,
+     "capital_actual": 2000,
+     "aportacion_mensual": 200,
+     "rentabilidad": 0
+    },
+    "esperado": 50,
+    "origen": "Sin rentabilidad: (12.000 − 2.000) / £200 = 50 meses, aritmética directa"
+   },
+   {
+    "entrada": {
+     "objetivo": 1200,
+     "capital_actual": 0,
+     "aportacion_mensual": 100,
+     "rentabilidad": 0
+    },
+    "esperado": 12,
+    "origen": "Caso límite: £1.200 / £100 = 12 meses exactos (el objetivo se alcanza justo en el mes 12), aritmética directa"
+   },
+   {
+    "entrada": {
+     "objetivo": 10000,
+     "capital_actual": 0,
+     "aportacion_mensual": 100,
+     "rentabilidad": 3
+    },
+    "esperado": 90,
+    "esperado_detalle": {
+     "anios_completos": 7,
+     "meses_sueltos": 6,
+     "total_aportado": 9000.0,
+     "intereses": 1078.85,
+     "capital_final": 10078.85
+    },
+    "origen": "Simulación mes a mes con Decimal de 40 cifras (capital × (1 + 0,03/12) + 100 al final de cada mes): el mes 89 aún no llega y mes 90 = 10.078,85 ≥ 10.000; coincide con n = ceil(ln((obj·i + A)/(C0·i + A)) / ln(1 + i)) calculado con logaritmos"
+   },
+   {
+    "entrada": {
+     "objetivo": 20000,
+     "capital_actual": 1000,
+     "aportacion_mensual": 150,
+     "rentabilidad": 4
+    },
+    "esperado": 104,
+    "origen": "Simulación mes a mes con Decimal (capital × (1 + 0,04/12) + 150): mes 104 = 20.022,38 ≥ 20.000; coincide con el cálculo logarítmico"
+   },
+   {
+    "entrada": {
+     "objetivo": 50000,
+     "capital_actual": 5000,
+     "aportacion_mensual": 300,
+     "rentabilidad": 5
+    },
+    "esperado": 111,
+    "origen": "Simulación mes a mes con Decimal (capital × (1 + 0,05/12) + 300): mes 111 = 50.161,57 ≥ 50.000; coincide con el cálculo logarítmico"
+   },
+   {
+    "entrada": {
+     "objetivo": 2000,
+     "capital_actual": 1000,
+     "aportacion_mensual": 0,
+     "rentabilidad": 6
+    },
+    "esperado": 139,
+    "origen": "Caso límite sin aportación: 1.000 · (1 + 0,06/12)^m ≥ 2.000 ⇒ m = ceil(ln 2 / ln 1,005) = 139 (simulación Decimal: mes 139 = 2.000,24)"
+   },
+   {
+    "entrada": {
+     "objetivo": 1000,
+     "capital_actual": 2000,
+     "aportacion_mensual": 50,
+     "rentabilidad": 3
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "ya_alcanzado": true,
+     "total_aportado": 2000.0
+    },
+    "origen": "Caso límite: £2.000 ya superan el objetivo de £1.000, 0 meses"
+   },
+   {
+    "entrada": {
+     "objetivo": 5000,
+     "capital_actual": 0,
+     "aportacion_mensual": 50,
+     "rentabilidad": -2
+    },
+    "esperado": 110,
+    "origen": "Rentabilidad negativa: simulación mes a mes con Decimal (capital × (1 − 0,02/12) + 50): mes 110 = 5.029,10 ≥ 5.000; coincide con el cálculo logarítmico"
+   }
+  ],
+  "calculadora": "tiempo_hasta_objetivo_ahorro_con_interes",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "cifras_citables": [
+  -470.89884363365127,
+  -2.0,
+  0.0,
+  1.0,
+  2.0,
+  3.0,
+  4.0,
+  5.0,
+  6.0,
+  7.0,
+  8.0,
+  9.0,
+  10.0,
+  11.0,
+  12.0,
+  19.0,
+  50.0,
+  60.0,
+  90.0,
+  100.0,
+  104.0,
+  110.0,
+  111.0,
+  139.0,
+  150.0,
+  200.0,
+  300.0,
+  470.89884363365127,
+  594.5304412771843,
+  600.0,
+  1000.0,
+  1000.2421936121962,
+  1061.6778118644982,
+  1078.8454286718897,
+  1078.85,
+  1127.1597762053887,
+  1177.2786677008605,
+  1196.6805248234148,
+  1200.0,
+  1216.6382765402927,
+  1270.4891610953823,
+  1348.8501525493077,
+  1432.044278491644,
+  1520.3696360820832,
+  1614.1427084608495,
+  1713.6994987557493,
+  1748.4781754508977,
+  1800.0,
+  1819.3967340322913,
+  1931.6131435008172,
+  2000.0,
+  2000.2421936121962,
+  2026.0,
+  2308.35783335427,
+  2400.0,
+  2470.281770479158,
+  2800.0,
+  2857.141974588461,
+  2874.110974310325,
+  3000.0,
+  3395.050486567522,
+  3422.3831080443815,
+  3600.0,
+  3762.0560309145653,
+  3922.2988990467948,
+  4200.0,
+  4400.0,
+  4439.0984704816,
+  4600.0,
+  4800.0,
+  4824.576121316964,
+  4945.656272674506,
+  5000.0,
+  5029.101156366349,
+  5093.120841597355,
+  5400.0,
+  5500.0,
+  6000.0,
+  6400.0,
+  6464.671262210956,
+  6800.0,
+  6854.506227823931,
+  7200.0,
+  7877.938701322641,
+  8200.0,
+  8400.0,
+  8600.0,
+  8939.466136893452,
+  8967.138818889327,
+  9000.0,
+  9200.0,
+  9334.19202196961,
+  9600.0,
+  10000.0,
+  10078.84542867189,
+  10078.85,
+  11165.843321337361,
+  11600.0,
+  11800.0,
+  11861.574340422885,
+  12000.0,
+  12200.0,
+  13080.482837991196,
+  13454.126437639818,
+  13600.0,
+  15400.0,
+  15800.0,
+  15835.637738737745,
+  16600.0,
+  17433.361812677053,
+  18314.175484723317,
+  19400.0,
+  20000.0,
+  20022.38310804438,
+  22008.94233695733,
+  23000.0,
+  26600.0,
+  26818.618244770478,
+  30200.0,
+  31874.36630022339,
+  33800.0,
+  37188.77602140516,
+  37400.0,
+  38300.0,
+  42775.08103004372,
+  48647.192005070465,
+  50000.0,
+  50161.574340422885
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}

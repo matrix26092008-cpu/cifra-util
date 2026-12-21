@@ -1,0 +1,196 @@
+{
+ "calculadora": {
+  "id": "alcohol_unidades__en-gb",
+  "descripcion": "Alcohol units and grams of pure alcohol in what you drink, compared with the NHS advice of no more than 14 units a week.",
+  "fuente": "NHS, «Alcohol units» (página revisada el 27/08/2024): «One unit equals 10ml or 8g of pure alcohol»; unidades = ABV × volumen (ml) ÷ 1.000; «men and women are advised not to drink more than 14 units a week on a regular basis»",
+  "url_fuente": "https://www.nhs.uk/live-well/alcohol-advice/calculating-alcohol-units/",
+  "tipo_fuente": "oficial",
+  "formula": "units = ABV (%) × volumen (ml) / 1.000; 1 unidad = 10 ml = 8 g de alcohol puro; máximo de 14 unidades a la semana (112 g), hombres y mujeres",
+  "verificado_el": "2026-12-21",
+  "modulo": "alcohol_unidades",
+  "avisos_obligatorios": [
+   "14 units a week keeps health risks from alcohol to a low level."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "volumen_ml": 568.0,
+     "graduacion": 5.2,
+     "bebidas": 1,
+     "region": "gb"
+    },
+    "esperado": 2.9536,
+    "esperado_detalle": {
+     "gramos": 23.6288,
+     "etanol_ml": 29.536,
+     "pct_limite": 21.0971,
+     "supera_limite": false
+    },
+    "origen": "Ejemplo del NHS: una pinta (568 ml) de lager fuerte (5,2 % ABV): 5,2 × 568 ÷ 1.000 = 2,9536 unidades (el NHS escribe 2,95). 14 unidades/semana = 112 g: 23,6/112"
+   },
+   {
+    "entrada": {
+     "volumen_ml": 25.0,
+     "graduacion": 40.0,
+     "bebidas": 1,
+     "region": "gb"
+    },
+    "esperado": 1.0,
+    "esperado_detalle": {
+     "gramos": 8.0,
+     "etanol_ml": 10.0,
+     "pct_limite": 7.1429,
+     "supera_limite": false
+    },
+    "origen": "Tabla del NHS: un chupito pequeño de destilado (25 ml, 40 % ABV) = 1 unidad. A mano: 40 × 25 ÷ 1.000 = 1,0"
+   },
+   {
+    "entrada": {
+     "volumen_ml": 125.0,
+     "graduacion": 12.0,
+     "bebidas": 1,
+     "region": "gb"
+    },
+    "esperado": 1.5,
+    "esperado_detalle": {
+     "gramos": 12.0,
+     "etanol_ml": 15.0,
+     "pct_limite": 10.7143,
+     "supera_limite": false
+    },
+    "origen": "Tabla del NHS: copa pequeña de vino (125 ml, 12 %) = 1,5 unidades. A mano: 12 × 125 ÷ 1.000 = 1,5"
+   },
+   {
+    "entrada": {
+     "volumen_ml": 750.0,
+     "graduacion": 13.5,
+     "bebidas": 1,
+     "region": "gb"
+    },
+    "esperado": 10.125,
+    "esperado_detalle": {
+     "gramos": 81.0,
+     "etanol_ml": 101.25,
+     "pct_limite": 72.3214,
+     "supera_limite": false
+    },
+    "origen": "Ejemplo del NHS: una botella de vino de 750 ml al 13,5 % contiene 10 unidades. A mano: 13,5 × 750 ÷ 1.000 = 10,125 unidades; 10,125/14 = 72,3 % del máximo semanal"
+   },
+   {
+    "entrada": {
+     "volumen_ml": 500.0,
+     "graduacion": 10.0,
+     "bebidas": 3,
+     "region": "gb"
+    },
+    "esperado": 15.0,
+    "esperado_detalle": {
+     "gramos": 120.0,
+     "etanol_ml": 150.0,
+     "pct_limite": 107.1429,
+     "supera_limite": true
+    },
+    "origen": "Caso por encima del máximo del NHS de 14 unidades a la semana: tres bebidas de 500 ml al 10 %: 10 × 500 ÷ 1.000 = 5 unidades cada una; 15 unidades en total; 15/14 = 107,1 %"
+   },
+   {
+    "entrada": {
+     "volumen_ml": 330.0,
+     "graduacion": 5.0,
+     "bebidas": 1,
+     "region": "gb"
+    },
+    "esperado": 1.65,
+    "esperado_detalle": {
+     "gramos": 13.2,
+     "etanol_ml": 16.5,
+     "pct_limite": 11.7857,
+     "supera_limite": false
+    },
+    "origen": "Tabla del NHS: botella de cerveza de 330 ml al 5 % = 1,7 unidades (1,65 sin redondear). A mano: 5 × 330 ÷ 1.000 = 1,65"
+   },
+   {
+    "entrada": {
+     "volumen_ml": 330.0,
+     "graduacion": 0.5,
+     "bebidas": 1,
+     "region": "gb"
+    },
+    "esperado": 0.165,
+    "esperado_detalle": {
+     "gramos": 1.32,
+     "etanol_ml": 1.65,
+     "pct_limite": 1.1786,
+     "supera_limite": false
+    },
+    "origen": "Caso límite bajo: cerveza de 330 ml al 0,5 % ABV: 0,5 × 330 ÷ 1.000 = 0,165 unidades"
+   }
+  ],
+  "calculadora": "alcohol_unidades",
+  "idioma": "en-gb",
+  "pais": "GB",
+  "referencias": [
+   "NHS, Alcohol units. https://www.nhs.uk/live-well/alcohol-advice/calculating-alcohol-units/ (página abierta el 21/12/2026; revisada el 27/08/2024, próxima revisión 27/08/2027): «One unit equals 10ml or 8g of pure alcohol»; «strength (ABV) x volume (ml) ÷ 1,000 = units»; «To keep health risks from alcohol to a low level if you drink most weeks: men and women are advised not to drink more than 14 units a week on a regular basis; spread your drinking over 3 or more days if you regularly drink as much as 14 units a week». La tabla de bebidas del NHS (por ejemplo, 125 ml al 12 % = 1,5 unidades; 25 ml al 40 % = 1 unidad) da los ejemplos de los casos de prueba."
+  ]
+ },
+ "cifras_citables": [
+  0.165,
+  0.5,
+  1.0,
+  1.1785714285714286,
+  1.1786,
+  1.32,
+  1.5,
+  1.65,
+  1.6500000000000001,
+  2.9536,
+  3.0,
+  5.0,
+  5.2,
+  7.142857142857142,
+  7.1429,
+  8.0,
+  10.0,
+  10.125,
+  10.714285714285714,
+  10.7143,
+  11.7857,
+  11.785714285714286,
+  12.0,
+  13.2,
+  13.200000000000001,
+  13.5,
+  14.0,
+  15.0,
+  16.5,
+  21.0,
+  21.0971,
+  21.097142857142856,
+  23.6288,
+  25.0,
+  27.0,
+  29.535999999999998,
+  29.536,
+  40.0,
+  72.3214,
+  72.32142857142857,
+  81.0,
+  101.25,
+  107.14285714285714,
+  107.1429,
+  112.0,
+  120.0,
+  125.0,
+  150.0,
+  330.0,
+  500.0,
+  568.0,
+  750.0,
+  1000.0,
+  2024.0,
+  2026.0,
+  2027.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}
