@@ -6,6 +6,7 @@
   "clientebancario.bde.es",
   "data.ademe.fr",
   "economiapertutti.bancaditalia.it",
+  "eduscol.education.fr",
   "eur-lex.europa.eu",
   "files.consumerfinance.gov",
   "nvlpubs.nist.gov",
@@ -46,6 +47,7 @@
   "www.iana.org",
   "www.idae.es",
   "www.inc-conso.fr",
+  "www.indire.it",
   "www.ine.es",
   "www.insee.fr",
   "www.investor.gov",
@@ -59279,6 +59281,2030 @@
     }
    ],
    "calculadora": "energia_kcal_kj",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "combinatoria",
+   "descripcion": "Calcula factoriales, permutaciones, variaciones y combinaciones, con y sin repetición.",
+   "fuente": "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), Matemáticas: «Estrategias y técnicas de recuento sistemático (diagramas de árbol, técnicas de combinatoria...)»",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 243/2022 (BOE-A-2022-5521), sentido numérico, Conteo: «Estrategias y técnicas de recuento sistemático (diagramas de árbol, técnicas de combinatoria...)». https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521 (leído el 21/12/2026). El BOE nombra las técnicas de combinatoria; las fórmulas son las definiciones habituales (las mismas del programa francés de terminale, https://eduscol.education.fr/document/24568/download)."
+   ],
+   "formula": "P = n!; V = n!/(n − k)!; VR = n^k; C = n!/(k!·(n − k)!); CR = (n + k − 1)!/(k!·(n − 1)!).",
+   "verificado_el": "2026-12-21",
+   "modulo": "combinatoria",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "permutaciones",
+      "n": 5
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "exacto": "120",
+      "cifras": 3
+     },
+     "origen": "A mano: 5! = 5 · 4 · 3 · 2 · 1 = 120"
+    },
+    {
+     "entrada": {
+      "modo": "permutaciones",
+      "n": 0
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "exacto": "1",
+      "cifras": 1
+     },
+     "origen": "Caso límite: 0! = 1 por definición"
+    },
+    {
+     "entrada": {
+      "modo": "variaciones",
+      "n": 10,
+      "k": 3
+     },
+     "esperado": 720,
+     "esperado_detalle": {
+      "exacto": "720",
+      "cifras": 3
+     },
+     "origen": "A mano: 10 · 9 · 8 = 720"
+    },
+    {
+     "entrada": {
+      "modo": "variaciones",
+      "n": 5,
+      "k": 5
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "exacto": "120",
+      "cifras": 3
+     },
+     "origen": "Caso límite k = n: coincide con 5! = 120"
+    },
+    {
+     "entrada": {
+      "modo": "variaciones_rep",
+      "n": 10,
+      "k": 4
+     },
+     "esperado": 10000,
+     "esperado_detalle": {
+      "exacto": "10000",
+      "cifras": 5
+     },
+     "origen": "A mano: los códigos de 4 cifras van de 0000 a 9999, 10⁴ = 10000"
+    },
+    {
+     "entrada": {
+      "modo": "variaciones_rep",
+      "n": 2,
+      "k": 8
+     },
+     "esperado": 256,
+     "esperado_detalle": {
+      "exacto": "256",
+      "cifras": 3
+     },
+     "origen": "A mano: 2⁸ = 256"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones",
+      "n": 5,
+      "k": 2
+     },
+     "esperado": 10,
+     "esperado_detalle": {
+      "exacto": "10",
+      "cifras": 2
+     },
+     "origen": "A mano: parejas de {a,b,c,d,e}: ab ac ad ae bc bd be cd ce de = 10"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones",
+      "n": 49,
+      "k": 6
+     },
+     "esperado": 13983816,
+     "esperado_detalle": {
+      "exacto": "13983816",
+      "cifras": 8
+     },
+     "origen": "A mano: (49·48·47·46·45·44)/720 = 10068347520/720 = 13983816"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones",
+      "n": 52,
+      "k": 5
+     },
+     "esperado": 2598960,
+     "esperado_detalle": {
+      "exacto": "2598960",
+      "cifras": 7
+     },
+     "origen": "A mano: (52·51·50·49·48)/120 = 311875200/120 = 2598960"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones",
+      "n": 7,
+      "k": 0
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "exacto": "1",
+      "cifras": 1
+     },
+     "origen": "Caso límite k = 0: hay una sola selección, la vacía"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones_rep",
+      "n": 3,
+      "k": 2
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "exacto": "6",
+      "cifras": 1
+     },
+     "origen": "A mano: con {a,b,c}: aa ab ac bb bc cc = 6"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones_rep",
+      "n": 4,
+      "k": 3
+     },
+     "esperado": 20,
+     "esperado_detalle": {
+      "exacto": "20",
+      "cifras": 2
+     },
+     "origen": "A mano: C(4+3−1, 3) = C(6,3) = (6·5·4)/6 = 20"
+    }
+   ]
+  },
+  {
+   "id": "combinatoria__de",
+   "descripcion": "Berechnet Fakultät, Permutationen, Variationen und Kombinationen mit und ohne Wiederholung.",
+   "fuente": "LehrplanPLUS Bayern, Gymnasium, Mathematik 12: Urnenmodelle „Ziehen mit/ohne Zurücklegen“ und Binomialkoeffizienten; KMK-Bildungsstandards ESA/MSA (2022): systematische Zählprinzipien",
+   "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/mathematik/regulaer",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "LehrplanPLUS Gymnasium, Mathematik 12 (gelesen am 21.12.2026): «führen Sachsituationen durch Analogiebildung auf die Urnenmodelle „Ziehen mit Zurücklegen“ bzw. „Ziehen ohne Zurücklegen“ zurück, um die Anzahl möglicher Ergebnisse auch unter Zuhilfenahme von Binomialkoeffizienten zu bestimmen». https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/mathematik/regulaer",
+    "KMK, Bildungsstandards ESA/MSA (2022): «führen in konkreten Situationen systematische Zählprinzipien aus». https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bista-ESA-MSA-Mathe.pdf"
+   ],
+   "formula": "P = n!; V = n!/(n − k)!; VR = n^k; C = n!/(k!·(n − k)!); CR = (n + k − 1)!/(k!·(n − 1)!).",
+   "verificado_el": "2026-12-21",
+   "modulo": "combinatoria",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "permutaciones",
+      "n": 5
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "exacto": "120",
+      "cifras": 3
+     },
+     "origen": "A mano: 5! = 5 · 4 · 3 · 2 · 1 = 120"
+    },
+    {
+     "entrada": {
+      "modo": "permutaciones",
+      "n": 0
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "exacto": "1",
+      "cifras": 1
+     },
+     "origen": "Caso límite: 0! = 1 por definición"
+    },
+    {
+     "entrada": {
+      "modo": "variaciones",
+      "n": 10,
+      "k": 3
+     },
+     "esperado": 720,
+     "esperado_detalle": {
+      "exacto": "720",
+      "cifras": 3
+     },
+     "origen": "A mano: 10 · 9 · 8 = 720"
+    },
+    {
+     "entrada": {
+      "modo": "variaciones",
+      "n": 5,
+      "k": 5
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "exacto": "120",
+      "cifras": 3
+     },
+     "origen": "Caso límite k = n: coincide con 5! = 120"
+    },
+    {
+     "entrada": {
+      "modo": "variaciones_rep",
+      "n": 10,
+      "k": 4
+     },
+     "esperado": 10000,
+     "esperado_detalle": {
+      "exacto": "10000",
+      "cifras": 5
+     },
+     "origen": "A mano: los códigos de 4 cifras van de 0000 a 9999, 10⁴ = 10000"
+    },
+    {
+     "entrada": {
+      "modo": "variaciones_rep",
+      "n": 2,
+      "k": 8
+     },
+     "esperado": 256,
+     "esperado_detalle": {
+      "exacto": "256",
+      "cifras": 3
+     },
+     "origen": "A mano: 2⁸ = 256"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones",
+      "n": 5,
+      "k": 2
+     },
+     "esperado": 10,
+     "esperado_detalle": {
+      "exacto": "10",
+      "cifras": 2
+     },
+     "origen": "A mano: parejas de {a,b,c,d,e}: ab ac ad ae bc bd be cd ce de = 10"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones",
+      "n": 49,
+      "k": 6
+     },
+     "esperado": 13983816,
+     "esperado_detalle": {
+      "exacto": "13983816",
+      "cifras": 8
+     },
+     "origen": "A mano: (49·48·47·46·45·44)/720 = 10068347520/720 = 13983816"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones",
+      "n": 52,
+      "k": 5
+     },
+     "esperado": 2598960,
+     "esperado_detalle": {
+      "exacto": "2598960",
+      "cifras": 7
+     },
+     "origen": "A mano: (52·51·50·49·48)/120 = 311875200/120 = 2598960"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones",
+      "n": 7,
+      "k": 0
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "exacto": "1",
+      "cifras": 1
+     },
+     "origen": "Caso límite k = 0: hay una sola selección, la vacía"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones_rep",
+      "n": 3,
+      "k": 2
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "exacto": "6",
+      "cifras": 1
+     },
+     "origen": "A mano: con {a,b,c}: aa ab ac bb bc cc = 6"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones_rep",
+      "n": 4,
+      "k": 3
+     },
+     "esperado": 20,
+     "esperado_detalle": {
+      "exacto": "20",
+      "cifras": 2
+     },
+     "origen": "A mano: C(4+3−1, 3) = C(6,3) = (6·5·4)/6 = 20"
+    }
+   ],
+   "calculadora": "combinatoria",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "combinatoria__en-gb",
+   "descripcion": "Calculates factorials, permutations and combinations, with and without repetition.",
+   "fuente": "Department for Education, GCSE mathematics subject content («systematic listing strategies including use of the product rule for counting») and GCE AS and A level subject content (notations n! and nCr)",
+   "url_fuente": "https://www.gov.uk/government/publications/gcse-mathematics-subject-content-and-assessment-objectives",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "DfE, GCSE mathematics subject content and assessment objectives, Number 5: «apply systematic listing strategies including use of the product rule for counting» (PDF read on 12/21/2026). https://www.gov.uk/government/publications/gcse-mathematics-subject-content-and-assessment-objectives",
+    "DfE, GCE AS and A level subject content for mathematics, D1: «the notations n! and nCr». https://www.gov.uk/government/publications/gce-as-and-a-level-mathematics"
+   ],
+   "formula": "P = n!; V = n!/(n − k)!; VR = n^k; C = n!/(k!·(n − k)!); CR = (n + k − 1)!/(k!·(n − 1)!).",
+   "verificado_el": "2026-12-21",
+   "modulo": "combinatoria",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "permutaciones",
+      "n": 5
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "exacto": "120",
+      "cifras": 3
+     },
+     "origen": "A mano: 5! = 5 · 4 · 3 · 2 · 1 = 120"
+    },
+    {
+     "entrada": {
+      "modo": "permutaciones",
+      "n": 0
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "exacto": "1",
+      "cifras": 1
+     },
+     "origen": "Caso límite: 0! = 1 por definición"
+    },
+    {
+     "entrada": {
+      "modo": "variaciones",
+      "n": 10,
+      "k": 3
+     },
+     "esperado": 720,
+     "esperado_detalle": {
+      "exacto": "720",
+      "cifras": 3
+     },
+     "origen": "A mano: 10 · 9 · 8 = 720"
+    },
+    {
+     "entrada": {
+      "modo": "variaciones",
+      "n": 5,
+      "k": 5
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "exacto": "120",
+      "cifras": 3
+     },
+     "origen": "Caso límite k = n: coincide con 5! = 120"
+    },
+    {
+     "entrada": {
+      "modo": "variaciones_rep",
+      "n": 10,
+      "k": 4
+     },
+     "esperado": 10000,
+     "esperado_detalle": {
+      "exacto": "10000",
+      "cifras": 5
+     },
+     "origen": "A mano: los códigos de 4 cifras van de 0000 a 9999, 10⁴ = 10000"
+    },
+    {
+     "entrada": {
+      "modo": "variaciones_rep",
+      "n": 2,
+      "k": 8
+     },
+     "esperado": 256,
+     "esperado_detalle": {
+      "exacto": "256",
+      "cifras": 3
+     },
+     "origen": "A mano: 2⁸ = 256"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones",
+      "n": 5,
+      "k": 2
+     },
+     "esperado": 10,
+     "esperado_detalle": {
+      "exacto": "10",
+      "cifras": 2
+     },
+     "origen": "A mano: parejas de {a,b,c,d,e}: ab ac ad ae bc bd be cd ce de = 10"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones",
+      "n": 49,
+      "k": 6
+     },
+     "esperado": 13983816,
+     "esperado_detalle": {
+      "exacto": "13983816",
+      "cifras": 8
+     },
+     "origen": "A mano: (49·48·47·46·45·44)/720 = 10068347520/720 = 13983816"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones",
+      "n": 52,
+      "k": 5
+     },
+     "esperado": 2598960,
+     "esperado_detalle": {
+      "exacto": "2598960",
+      "cifras": 7
+     },
+     "origen": "A mano: (52·51·50·49·48)/120 = 311875200/120 = 2598960"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones",
+      "n": 7,
+      "k": 0
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "exacto": "1",
+      "cifras": 1
+     },
+     "origen": "Caso límite k = 0: hay una sola selección, la vacía"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones_rep",
+      "n": 3,
+      "k": 2
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "exacto": "6",
+      "cifras": 1
+     },
+     "origen": "A mano: con {a,b,c}: aa ab ac bb bc cc = 6"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones_rep",
+      "n": 4,
+      "k": 3
+     },
+     "esperado": 20,
+     "esperado_detalle": {
+      "exacto": "20",
+      "cifras": 2
+     },
+     "origen": "A mano: C(4+3−1, 3) = C(6,3) = (6·5·4)/6 = 20"
+    }
+   ],
+   "calculadora": "combinatoria",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "combinatoria__en-us",
+   "descripcion": "Computes factorials, permutations and combinations, with and without repetition.",
+   "fuente": "California Common Core State Standards: Mathematics, HSS-CP.B.9 «Use permutations and combinations to compute probabilities of compound events and solve problems»",
+   "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "California Department of Education, CCSS Mathematics (PDF read on 12/21/2026), HSS-CP.B.9: «(+) Use permutations and combinations to compute probabilities of compound events and solve problems». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf"
+   ],
+   "formula": "P = n!; V = n!/(n − k)!; VR = n^k; C = n!/(k!·(n − k)!); CR = (n + k − 1)!/(k!·(n − 1)!).",
+   "verificado_el": "2026-12-21",
+   "modulo": "combinatoria",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "permutaciones",
+      "n": 5
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "exacto": "120",
+      "cifras": 3
+     },
+     "origen": "A mano: 5! = 5 · 4 · 3 · 2 · 1 = 120"
+    },
+    {
+     "entrada": {
+      "modo": "permutaciones",
+      "n": 0
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "exacto": "1",
+      "cifras": 1
+     },
+     "origen": "Caso límite: 0! = 1 por definición"
+    },
+    {
+     "entrada": {
+      "modo": "variaciones",
+      "n": 10,
+      "k": 3
+     },
+     "esperado": 720,
+     "esperado_detalle": {
+      "exacto": "720",
+      "cifras": 3
+     },
+     "origen": "A mano: 10 · 9 · 8 = 720"
+    },
+    {
+     "entrada": {
+      "modo": "variaciones",
+      "n": 5,
+      "k": 5
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "exacto": "120",
+      "cifras": 3
+     },
+     "origen": "Caso límite k = n: coincide con 5! = 120"
+    },
+    {
+     "entrada": {
+      "modo": "variaciones_rep",
+      "n": 10,
+      "k": 4
+     },
+     "esperado": 10000,
+     "esperado_detalle": {
+      "exacto": "10000",
+      "cifras": 5
+     },
+     "origen": "A mano: los códigos de 4 cifras van de 0000 a 9999, 10⁴ = 10000"
+    },
+    {
+     "entrada": {
+      "modo": "variaciones_rep",
+      "n": 2,
+      "k": 8
+     },
+     "esperado": 256,
+     "esperado_detalle": {
+      "exacto": "256",
+      "cifras": 3
+     },
+     "origen": "A mano: 2⁸ = 256"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones",
+      "n": 5,
+      "k": 2
+     },
+     "esperado": 10,
+     "esperado_detalle": {
+      "exacto": "10",
+      "cifras": 2
+     },
+     "origen": "A mano: parejas de {a,b,c,d,e}: ab ac ad ae bc bd be cd ce de = 10"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones",
+      "n": 49,
+      "k": 6
+     },
+     "esperado": 13983816,
+     "esperado_detalle": {
+      "exacto": "13983816",
+      "cifras": 8
+     },
+     "origen": "A mano: (49·48·47·46·45·44)/720 = 10068347520/720 = 13983816"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones",
+      "n": 52,
+      "k": 5
+     },
+     "esperado": 2598960,
+     "esperado_detalle": {
+      "exacto": "2598960",
+      "cifras": 7
+     },
+     "origen": "A mano: (52·51·50·49·48)/120 = 311875200/120 = 2598960"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones",
+      "n": 7,
+      "k": 0
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "exacto": "1",
+      "cifras": 1
+     },
+     "origen": "Caso límite k = 0: hay una sola selección, la vacía"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones_rep",
+      "n": 3,
+      "k": 2
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "exacto": "6",
+      "cifras": 1
+     },
+     "origen": "A mano: con {a,b,c}: aa ab ac bb bc cc = 6"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones_rep",
+      "n": 4,
+      "k": 3
+     },
+     "esperado": 20,
+     "esperado_detalle": {
+      "exacto": "20",
+      "cifras": 2
+     },
+     "origen": "A mano: C(4+3−1, 3) = C(6,3) = (6·5·4)/6 = 20"
+    }
+   ],
+   "calculadora": "combinatoria",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "combinatoria__fr",
+   "descripcion": "Calcule factorielles, permutations, arrangements et combinaisons, avec et sans répétition.",
+   "fuente": "Ministère de l’Éducation nationale, programme de spécialité de mathématiques de terminale générale, « Combinatoire et dénombrement »",
+   "url_fuente": "https://eduscol.education.fr/document/24568/download",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Programme de spécialité de mathématiques de terminale générale (éduscol, PDF lu le 21/12/2026) : « Nombre des k-uplets d’éléments distincts d’un ensemble à n éléments. Définition de n! Nombre de permutations d’un ensemble fini à n éléments. Combinaisons de k éléments d’un ensemble à n éléments » ; « Combinaisons avec répétitions » (approfondissement). https://eduscol.education.fr/document/24568/download"
+   ],
+   "formula": "P = n!; V = n!/(n − k)!; VR = n^k; C = n!/(k!·(n − k)!); CR = (n + k − 1)!/(k!·(n − 1)!).",
+   "verificado_el": "2026-12-21",
+   "modulo": "combinatoria",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "permutaciones",
+      "n": 5
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "exacto": "120",
+      "cifras": 3
+     },
+     "origen": "A mano: 5! = 5 · 4 · 3 · 2 · 1 = 120"
+    },
+    {
+     "entrada": {
+      "modo": "permutaciones",
+      "n": 0
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "exacto": "1",
+      "cifras": 1
+     },
+     "origen": "Caso límite: 0! = 1 por definición"
+    },
+    {
+     "entrada": {
+      "modo": "variaciones",
+      "n": 10,
+      "k": 3
+     },
+     "esperado": 720,
+     "esperado_detalle": {
+      "exacto": "720",
+      "cifras": 3
+     },
+     "origen": "A mano: 10 · 9 · 8 = 720"
+    },
+    {
+     "entrada": {
+      "modo": "variaciones",
+      "n": 5,
+      "k": 5
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "exacto": "120",
+      "cifras": 3
+     },
+     "origen": "Caso límite k = n: coincide con 5! = 120"
+    },
+    {
+     "entrada": {
+      "modo": "variaciones_rep",
+      "n": 10,
+      "k": 4
+     },
+     "esperado": 10000,
+     "esperado_detalle": {
+      "exacto": "10000",
+      "cifras": 5
+     },
+     "origen": "A mano: los códigos de 4 cifras van de 0000 a 9999, 10⁴ = 10000"
+    },
+    {
+     "entrada": {
+      "modo": "variaciones_rep",
+      "n": 2,
+      "k": 8
+     },
+     "esperado": 256,
+     "esperado_detalle": {
+      "exacto": "256",
+      "cifras": 3
+     },
+     "origen": "A mano: 2⁸ = 256"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones",
+      "n": 5,
+      "k": 2
+     },
+     "esperado": 10,
+     "esperado_detalle": {
+      "exacto": "10",
+      "cifras": 2
+     },
+     "origen": "A mano: parejas de {a,b,c,d,e}: ab ac ad ae bc bd be cd ce de = 10"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones",
+      "n": 49,
+      "k": 6
+     },
+     "esperado": 13983816,
+     "esperado_detalle": {
+      "exacto": "13983816",
+      "cifras": 8
+     },
+     "origen": "A mano: (49·48·47·46·45·44)/720 = 10068347520/720 = 13983816"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones",
+      "n": 52,
+      "k": 5
+     },
+     "esperado": 2598960,
+     "esperado_detalle": {
+      "exacto": "2598960",
+      "cifras": 7
+     },
+     "origen": "A mano: (52·51·50·49·48)/120 = 311875200/120 = 2598960"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones",
+      "n": 7,
+      "k": 0
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "exacto": "1",
+      "cifras": 1
+     },
+     "origen": "Caso límite k = 0: hay una sola selección, la vacía"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones_rep",
+      "n": 3,
+      "k": 2
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "exacto": "6",
+      "cifras": 1
+     },
+     "origen": "A mano: con {a,b,c}: aa ab ac bb bc cc = 6"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones_rep",
+      "n": 4,
+      "k": 3
+     },
+     "esperado": 20,
+     "esperado_detalle": {
+      "exacto": "20",
+      "cifras": 2
+     },
+     "origen": "A mano: C(4+3−1, 3) = C(6,3) = (6·5·4)/6 = 20"
+    }
+   ],
+   "calculadora": "combinatoria",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "combinatoria__it",
+   "descripcion": "Calcola fattoriali, permutazioni, disposizioni e combinazioni, con e senza ripetizione.",
+   "fuente": "Indicazioni nazionali per i licei (DM 211/2010), Matematica, Dati e previsioni: «elementi di base del calcolo combinatorio»",
+   "url_fuente": "https://www.indire.it/lucabas/lkmw_file/licei2010/indicazioni_nuovo_impaginato/_decreto_indicazioni_nazionali.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Indicazioni nazionali per i licei, Matematica, quinto anno, Dati e previsioni (PDF Indire, letto il 21/12/2026): «Studierà la probabilità condizionata e composta, la formula di Bayes e le sue applicazioni, nonché gli elementi di base del calcolo combinatorio». https://www.indire.it/lucabas/lkmw_file/licei2010/indicazioni_nuovo_impaginato/_decreto_indicazioni_nazionali.pdf"
+   ],
+   "formula": "P = n!; V = n!/(n − k)!; VR = n^k; C = n!/(k!·(n − k)!); CR = (n + k − 1)!/(k!·(n − 1)!).",
+   "verificado_el": "2026-12-21",
+   "modulo": "combinatoria",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "permutaciones",
+      "n": 5
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "exacto": "120",
+      "cifras": 3
+     },
+     "origen": "A mano: 5! = 5 · 4 · 3 · 2 · 1 = 120"
+    },
+    {
+     "entrada": {
+      "modo": "permutaciones",
+      "n": 0
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "exacto": "1",
+      "cifras": 1
+     },
+     "origen": "Caso límite: 0! = 1 por definición"
+    },
+    {
+     "entrada": {
+      "modo": "variaciones",
+      "n": 10,
+      "k": 3
+     },
+     "esperado": 720,
+     "esperado_detalle": {
+      "exacto": "720",
+      "cifras": 3
+     },
+     "origen": "A mano: 10 · 9 · 8 = 720"
+    },
+    {
+     "entrada": {
+      "modo": "variaciones",
+      "n": 5,
+      "k": 5
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "exacto": "120",
+      "cifras": 3
+     },
+     "origen": "Caso límite k = n: coincide con 5! = 120"
+    },
+    {
+     "entrada": {
+      "modo": "variaciones_rep",
+      "n": 10,
+      "k": 4
+     },
+     "esperado": 10000,
+     "esperado_detalle": {
+      "exacto": "10000",
+      "cifras": 5
+     },
+     "origen": "A mano: los códigos de 4 cifras van de 0000 a 9999, 10⁴ = 10000"
+    },
+    {
+     "entrada": {
+      "modo": "variaciones_rep",
+      "n": 2,
+      "k": 8
+     },
+     "esperado": 256,
+     "esperado_detalle": {
+      "exacto": "256",
+      "cifras": 3
+     },
+     "origen": "A mano: 2⁸ = 256"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones",
+      "n": 5,
+      "k": 2
+     },
+     "esperado": 10,
+     "esperado_detalle": {
+      "exacto": "10",
+      "cifras": 2
+     },
+     "origen": "A mano: parejas de {a,b,c,d,e}: ab ac ad ae bc bd be cd ce de = 10"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones",
+      "n": 49,
+      "k": 6
+     },
+     "esperado": 13983816,
+     "esperado_detalle": {
+      "exacto": "13983816",
+      "cifras": 8
+     },
+     "origen": "A mano: (49·48·47·46·45·44)/720 = 10068347520/720 = 13983816"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones",
+      "n": 52,
+      "k": 5
+     },
+     "esperado": 2598960,
+     "esperado_detalle": {
+      "exacto": "2598960",
+      "cifras": 7
+     },
+     "origen": "A mano: (52·51·50·49·48)/120 = 311875200/120 = 2598960"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones",
+      "n": 7,
+      "k": 0
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "exacto": "1",
+      "cifras": 1
+     },
+     "origen": "Caso límite k = 0: hay una sola selección, la vacía"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones_rep",
+      "n": 3,
+      "k": 2
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "exacto": "6",
+      "cifras": 1
+     },
+     "origen": "A mano: con {a,b,c}: aa ab ac bb bc cc = 6"
+    },
+    {
+     "entrada": {
+      "modo": "combinaciones_rep",
+      "n": 4,
+      "k": 3
+     },
+     "esperado": 20,
+     "esperado_detalle": {
+      "exacto": "20",
+      "cifras": 2
+     },
+     "origen": "A mano: C(4+3−1, 3) = C(6,3) = (6·5·4)/6 = 20"
+    }
+   ],
+   "calculadora": "combinatoria",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "desviacion_tipica",
+   "descripcion": "Calcula la varianza y la desviación típica, poblacional y muestral, de una lista de datos.",
+   "fuente": "INE, «Manual básico de Estadística», cap. 8 (varianza y desviación típica; cuasivarianza con divisor n − 1); Real Decreto 243/2022 (Bachillerato): «Estimación de la media, la proporción y la desviación típica»",
+   "url_fuente": "https://www.ine.es/ine/oposiciones/temario_2021/manual_basico_estadistica.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "INE, Julio Casado, «Manual básico de Estadística», cap. 8: se suman los cuadrados de las diferencias a la media y se dividen por el número de unidades (varianza); su raíz es la desviación típica. Nota sobre s²: con divisor n − 1 se denomina cuasivarianza. https://www.ine.es/ine/oposiciones/temario_2021/manual_basico_estadistica.pdf (leído el 21/12/2026).",
+    "Real Decreto 243/2022 (BOE-A-2022-5521), saberes de inferencia: «Estimación de la media, la proporción y la desviación típica». https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521"
+   ],
+   "formula": "x̄ = Σx/n; poblacional: σ² = Σ(x − x̄)²/n, σ = √σ²; muestral: s² = Σ(x − x̄)²/(n − 1), s = √s².",
+   "verificado_el": "2026-12-21",
+   "modulo": "desviacion_tipica",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "datos": [
+       2,
+       4,
+       4,
+       4,
+       5,
+       5,
+       7,
+       9
+      ],
+      "tipo": "poblacional"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "media": 5,
+      "suma_cuadrados": 32,
+      "varianza_poblacional": 4,
+      "n": 8
+     },
+     "origen": "A mano: suma 40, media 5; cuadrados de las desviaciones 9+1+1+1+0+0+4+16 = 32; 32/8 = 4 y √4 = 2"
+    },
+    {
+     "entrada": {
+      "datos": [
+       2,
+       4,
+       4,
+       4,
+       5,
+       5,
+       7,
+       9
+      ],
+      "tipo": "muestral"
+     },
+     "esperado": 2.13809,
+     "esperado_detalle": {
+      "varianza_muestral": 4.571429,
+      "desviacion_poblacional": 2
+     },
+     "origen": "A mano: SC = 32, 32/7 = 4,571429 y √4,571429 = 2,138090 (2,13809² = 4,571429)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "tipo": "muestral"
+     },
+     "esperado": 1.581139,
+     "esperado_detalle": {
+      "media": 3,
+      "varianza_muestral": 2.5,
+      "varianza_poblacional": 2
+     },
+     "origen": "A mano: media 3, SC = 4+1+0+1+4 = 10; 10/4 = 2,5 y √2,5 = 1,581139"
+    },
+    {
+     "entrada": {
+      "datos": [
+       10,
+       10,
+       10
+      ],
+      "tipo": "poblacional"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "media": 10,
+      "varianza_muestral": 0
+     },
+     "origen": "Caso límite: datos iguales, todas las desviaciones son 0"
+    },
+    {
+     "entrada": {
+      "datos": [
+       3,
+       7
+      ],
+      "tipo": "muestral"
+     },
+     "esperado": 2.828427,
+     "esperado_detalle": {
+      "desviacion_poblacional": 2
+     },
+     "origen": "Caso límite n = 2: media 5, SC = 4+4 = 8; 8/1 = 8 y √8 = 2,828427"
+    },
+    {
+     "entrada": {
+      "datos": [
+       -2,
+       0,
+       2
+      ],
+      "tipo": "muestral"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "varianza_poblacional": 2.666667,
+      "desviacion_poblacional": 1.632993
+     },
+     "origen": "A mano: media 0, SC = 4+0+4 = 8; muestral 8/2 = 4, √4 = 2; poblacional 8/3 = 2,666667"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1.5,
+       2.5,
+       3.5,
+       4.5
+      ],
+      "tipo": "poblacional"
+     },
+     "esperado": 1.118034,
+     "esperado_detalle": {
+      "varianza_muestral": 1.666667,
+      "desviacion_muestral": 1.290994
+     },
+     "origen": "A mano: media 3, SC = 2,25+0,25+0,25+2,25 = 5; 5/4 = 1,25 y √1,25 = 1,118034; muestral 5/3 = 1,666667"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1000000,
+       1000002
+      ],
+      "tipo": "poblacional"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "media": 1000001,
+      "varianza_muestral": 2
+     },
+     "origen": "Valores grandes: media 1000001, desviaciones −1 y +1, SC = 2; 2/2 = 1"
+    }
+   ]
+  },
+  {
+   "id": "desviacion_tipica__de",
+   "descripcion": "Berechnet Varianz und Standardabweichung (Stichprobe und Grundgesamtheit) einer Datenliste.",
+   "fuente": "Kultusministerkonferenz, «Bildungsstandards im Fach Mathematik für die Allgemeine Hochschulreife» (18.10.2012), Leitidee Daten und Zufall: Lage- und Streumaße, Standardabweichung",
+   "url_fuente": "https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2012/2012_10_18-Bildungsstandards-Mathe-Abi.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "KMK, Bildungsstandards AHR (PDF gelesen am 21.12.2026): «Lage- und Streumaße einer Stichprobe bestimmen und deuten», «Erwartungswert und Standardabweichung diskreter Zufallsgrößen bestimmen und deuten». https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2012/2012_10_18-Bildungsstandards-Mathe-Abi.pdf",
+    "NIST/SEMATECH e-Handbook, 1.3.5.6 (Stichprobenformel mit Divisor N − 1). https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm"
+   ],
+   "formula": "x̄ = Σx/n; Grundgesamtheit: σ² = Σ(x − x̄)²/n, σ = √σ²; Stichprobe: s² = Σ(x − x̄)²/(n − 1), s = √s².",
+   "verificado_el": "2026-12-21",
+   "modulo": "desviacion_tipica",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "datos": [
+       2,
+       4,
+       4,
+       4,
+       5,
+       5,
+       7,
+       9
+      ],
+      "tipo": "poblacional"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "media": 5,
+      "suma_cuadrados": 32,
+      "varianza_poblacional": 4,
+      "n": 8
+     },
+     "origen": "A mano: suma 40, media 5; cuadrados de las desviaciones 9+1+1+1+0+0+4+16 = 32; 32/8 = 4 y √4 = 2"
+    },
+    {
+     "entrada": {
+      "datos": [
+       2,
+       4,
+       4,
+       4,
+       5,
+       5,
+       7,
+       9
+      ],
+      "tipo": "muestral"
+     },
+     "esperado": 2.13809,
+     "esperado_detalle": {
+      "varianza_muestral": 4.571429,
+      "desviacion_poblacional": 2
+     },
+     "origen": "A mano: SC = 32, 32/7 = 4,571429 y √4,571429 = 2,138090 (2,13809² = 4,571429)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "tipo": "muestral"
+     },
+     "esperado": 1.581139,
+     "esperado_detalle": {
+      "media": 3,
+      "varianza_muestral": 2.5,
+      "varianza_poblacional": 2
+     },
+     "origen": "A mano: media 3, SC = 4+1+0+1+4 = 10; 10/4 = 2,5 y √2,5 = 1,581139"
+    },
+    {
+     "entrada": {
+      "datos": [
+       10,
+       10,
+       10
+      ],
+      "tipo": "poblacional"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "media": 10,
+      "varianza_muestral": 0
+     },
+     "origen": "Caso límite: datos iguales, todas las desviaciones son 0"
+    },
+    {
+     "entrada": {
+      "datos": [
+       3,
+       7
+      ],
+      "tipo": "muestral"
+     },
+     "esperado": 2.828427,
+     "esperado_detalle": {
+      "desviacion_poblacional": 2
+     },
+     "origen": "Caso límite n = 2: media 5, SC = 4+4 = 8; 8/1 = 8 y √8 = 2,828427"
+    },
+    {
+     "entrada": {
+      "datos": [
+       -2,
+       0,
+       2
+      ],
+      "tipo": "muestral"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "varianza_poblacional": 2.666667,
+      "desviacion_poblacional": 1.632993
+     },
+     "origen": "A mano: media 0, SC = 4+0+4 = 8; muestral 8/2 = 4, √4 = 2; poblacional 8/3 = 2,666667"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1.5,
+       2.5,
+       3.5,
+       4.5
+      ],
+      "tipo": "poblacional"
+     },
+     "esperado": 1.118034,
+     "esperado_detalle": {
+      "varianza_muestral": 1.666667,
+      "desviacion_muestral": 1.290994
+     },
+     "origen": "A mano: media 3, SC = 2,25+0,25+0,25+2,25 = 5; 5/4 = 1,25 y √1,25 = 1,118034; muestral 5/3 = 1,666667"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1000000,
+       1000002
+      ],
+      "tipo": "poblacional"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "media": 1000001,
+      "varianza_muestral": 2
+     },
+     "origen": "Valores grandes: media 1000001, desviaciones −1 y +1, SC = 2; 2/2 = 1"
+    }
+   ],
+   "calculadora": "desviacion_tipica",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "desviacion_tipica__en-gb",
+   "descripcion": "Calculates the variance and standard deviation, sample and population, of a list of data.",
+   "fuente": "Department for Education, «GCE AS and A level subject content for mathematics», L3 («be able to calculate standard deviation») and appendix (population and sample standard deviation notation)",
+   "url_fuente": "https://www.gov.uk/government/publications/gce-as-and-a-level-mathematics",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "DfE, GCE AS and A level subject content for mathematics (PDF read on 12/21/2026), L3: «Interpret measures of central tendency and variation, extending to standard deviation» and «Be able to calculate standard deviation, including from summary statistics»; appendix notation 11.23–11.27: population and sample variance and standard deviation. https://www.gov.uk/government/publications/gce-as-and-a-level-mathematics",
+    "NIST/SEMATECH e-Handbook, 1.3.5.6, sample formula with divisor N − 1. https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm"
+   ],
+   "formula": "x̄ = Σx/n; population: σ² = Σ(x − x̄)²/n, σ = √σ²; sample: s² = Σ(x − x̄)²/(n − 1), s = √s².",
+   "verificado_el": "2026-12-21",
+   "modulo": "desviacion_tipica",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "datos": [
+       2,
+       4,
+       4,
+       4,
+       5,
+       5,
+       7,
+       9
+      ],
+      "tipo": "poblacional"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "media": 5,
+      "suma_cuadrados": 32,
+      "varianza_poblacional": 4,
+      "n": 8
+     },
+     "origen": "A mano: suma 40, media 5; cuadrados de las desviaciones 9+1+1+1+0+0+4+16 = 32; 32/8 = 4 y √4 = 2"
+    },
+    {
+     "entrada": {
+      "datos": [
+       2,
+       4,
+       4,
+       4,
+       5,
+       5,
+       7,
+       9
+      ],
+      "tipo": "muestral"
+     },
+     "esperado": 2.13809,
+     "esperado_detalle": {
+      "varianza_muestral": 4.571429,
+      "desviacion_poblacional": 2
+     },
+     "origen": "A mano: SC = 32, 32/7 = 4,571429 y √4,571429 = 2,138090 (2,13809² = 4,571429)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "tipo": "muestral"
+     },
+     "esperado": 1.581139,
+     "esperado_detalle": {
+      "media": 3,
+      "varianza_muestral": 2.5,
+      "varianza_poblacional": 2
+     },
+     "origen": "A mano: media 3, SC = 4+1+0+1+4 = 10; 10/4 = 2,5 y √2,5 = 1,581139"
+    },
+    {
+     "entrada": {
+      "datos": [
+       10,
+       10,
+       10
+      ],
+      "tipo": "poblacional"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "media": 10,
+      "varianza_muestral": 0
+     },
+     "origen": "Caso límite: datos iguales, todas las desviaciones son 0"
+    },
+    {
+     "entrada": {
+      "datos": [
+       3,
+       7
+      ],
+      "tipo": "muestral"
+     },
+     "esperado": 2.828427,
+     "esperado_detalle": {
+      "desviacion_poblacional": 2
+     },
+     "origen": "Caso límite n = 2: media 5, SC = 4+4 = 8; 8/1 = 8 y √8 = 2,828427"
+    },
+    {
+     "entrada": {
+      "datos": [
+       -2,
+       0,
+       2
+      ],
+      "tipo": "muestral"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "varianza_poblacional": 2.666667,
+      "desviacion_poblacional": 1.632993
+     },
+     "origen": "A mano: media 0, SC = 4+0+4 = 8; muestral 8/2 = 4, √4 = 2; poblacional 8/3 = 2,666667"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1.5,
+       2.5,
+       3.5,
+       4.5
+      ],
+      "tipo": "poblacional"
+     },
+     "esperado": 1.118034,
+     "esperado_detalle": {
+      "varianza_muestral": 1.666667,
+      "desviacion_muestral": 1.290994
+     },
+     "origen": "A mano: media 3, SC = 2,25+0,25+0,25+2,25 = 5; 5/4 = 1,25 y √1,25 = 1,118034; muestral 5/3 = 1,666667"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1000000,
+       1000002
+      ],
+      "tipo": "poblacional"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "media": 1000001,
+      "varianza_muestral": 2
+     },
+     "origen": "Valores grandes: media 1000001, desviaciones −1 y +1, SC = 2; 2/2 = 1"
+    }
+   ],
+   "calculadora": "desviacion_tipica",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "desviacion_tipica__en-us",
+   "descripcion": "Computes the variance and standard deviation, sample and population, of a list of data.",
+   "fuente": "NIST/SEMATECH e-Handbook of Statistical Methods, section 1.3.5.6 «Measures of Scale»; California Common Core State Standards: Mathematics, HSS-ID.A.2 (standard deviation)",
+   "url_fuente": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST, e-Handbook, 1.3.5.6: variance s² = Σ(Y − Ȳ)²/(N − 1) and standard deviation s = its square root (page read on 12/21/2026). https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm",
+    "California Department of Education, CCSS Mathematics, HSS-ID.A.2: «compare center (median, mean) and spread (interquartile range, standard deviation) of two or more different data sets». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf"
+   ],
+   "formula": "x̄ = Σx/n; population: σ² = Σ(x − x̄)²/n, σ = √σ²; sample: s² = Σ(x − x̄)²/(n − 1), s = √s².",
+   "verificado_el": "2026-12-21",
+   "modulo": "desviacion_tipica",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "datos": [
+       2,
+       4,
+       4,
+       4,
+       5,
+       5,
+       7,
+       9
+      ],
+      "tipo": "poblacional"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "media": 5,
+      "suma_cuadrados": 32,
+      "varianza_poblacional": 4,
+      "n": 8
+     },
+     "origen": "A mano: suma 40, media 5; cuadrados de las desviaciones 9+1+1+1+0+0+4+16 = 32; 32/8 = 4 y √4 = 2"
+    },
+    {
+     "entrada": {
+      "datos": [
+       2,
+       4,
+       4,
+       4,
+       5,
+       5,
+       7,
+       9
+      ],
+      "tipo": "muestral"
+     },
+     "esperado": 2.13809,
+     "esperado_detalle": {
+      "varianza_muestral": 4.571429,
+      "desviacion_poblacional": 2
+     },
+     "origen": "A mano: SC = 32, 32/7 = 4,571429 y √4,571429 = 2,138090 (2,13809² = 4,571429)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "tipo": "muestral"
+     },
+     "esperado": 1.581139,
+     "esperado_detalle": {
+      "media": 3,
+      "varianza_muestral": 2.5,
+      "varianza_poblacional": 2
+     },
+     "origen": "A mano: media 3, SC = 4+1+0+1+4 = 10; 10/4 = 2,5 y √2,5 = 1,581139"
+    },
+    {
+     "entrada": {
+      "datos": [
+       10,
+       10,
+       10
+      ],
+      "tipo": "poblacional"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "media": 10,
+      "varianza_muestral": 0
+     },
+     "origen": "Caso límite: datos iguales, todas las desviaciones son 0"
+    },
+    {
+     "entrada": {
+      "datos": [
+       3,
+       7
+      ],
+      "tipo": "muestral"
+     },
+     "esperado": 2.828427,
+     "esperado_detalle": {
+      "desviacion_poblacional": 2
+     },
+     "origen": "Caso límite n = 2: media 5, SC = 4+4 = 8; 8/1 = 8 y √8 = 2,828427"
+    },
+    {
+     "entrada": {
+      "datos": [
+       -2,
+       0,
+       2
+      ],
+      "tipo": "muestral"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "varianza_poblacional": 2.666667,
+      "desviacion_poblacional": 1.632993
+     },
+     "origen": "A mano: media 0, SC = 4+0+4 = 8; muestral 8/2 = 4, √4 = 2; poblacional 8/3 = 2,666667"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1.5,
+       2.5,
+       3.5,
+       4.5
+      ],
+      "tipo": "poblacional"
+     },
+     "esperado": 1.118034,
+     "esperado_detalle": {
+      "varianza_muestral": 1.666667,
+      "desviacion_muestral": 1.290994
+     },
+     "origen": "A mano: media 3, SC = 2,25+0,25+0,25+2,25 = 5; 5/4 = 1,25 y √1,25 = 1,118034; muestral 5/3 = 1,666667"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1000000,
+       1000002
+      ],
+      "tipo": "poblacional"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "media": 1000001,
+      "varianza_muestral": 2
+     },
+     "origen": "Valores grandes: media 1000001, desviaciones −1 y +1, SC = 2; 2/2 = 1"
+    }
+   ],
+   "calculadora": "desviacion_tipica",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "desviacion_tipica__fr",
+   "descripcion": "Calcule la variance et l’écart type (échantillon et population) d’une liste de données.",
+   "fuente": "Ministère de l’Éducation nationale, programme de mathématiques de seconde générale et technologique : « Indicateurs de dispersion : écart interquartile, écart type »",
+   "url_fuente": "https://eduscol.education.fr/document/24553/download",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Programme de mathématiques de seconde générale et technologique (éduscol, PDF lu le 21/12/2026) : « Indicateurs de dispersion : écart interquartile, écart type ». https://eduscol.education.fr/document/24553/download",
+    "NIST/SEMATECH e-Handbook, 1.3.5.6 (formule d’échantillon avec le diviseur N − 1). https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm"
+   ],
+   "formula": "x̄ = Σx/n ; population : σ² = Σ(x − x̄)²/n, σ = √σ² ; échantillon : s² = Σ(x − x̄)²/(n − 1), s = √s².",
+   "verificado_el": "2026-12-21",
+   "modulo": "desviacion_tipica",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "datos": [
+       2,
+       4,
+       4,
+       4,
+       5,
+       5,
+       7,
+       9
+      ],
+      "tipo": "poblacional"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "media": 5,
+      "suma_cuadrados": 32,
+      "varianza_poblacional": 4,
+      "n": 8
+     },
+     "origen": "A mano: suma 40, media 5; cuadrados de las desviaciones 9+1+1+1+0+0+4+16 = 32; 32/8 = 4 y √4 = 2"
+    },
+    {
+     "entrada": {
+      "datos": [
+       2,
+       4,
+       4,
+       4,
+       5,
+       5,
+       7,
+       9
+      ],
+      "tipo": "muestral"
+     },
+     "esperado": 2.13809,
+     "esperado_detalle": {
+      "varianza_muestral": 4.571429,
+      "desviacion_poblacional": 2
+     },
+     "origen": "A mano: SC = 32, 32/7 = 4,571429 y √4,571429 = 2,138090 (2,13809² = 4,571429)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "tipo": "muestral"
+     },
+     "esperado": 1.581139,
+     "esperado_detalle": {
+      "media": 3,
+      "varianza_muestral": 2.5,
+      "varianza_poblacional": 2
+     },
+     "origen": "A mano: media 3, SC = 4+1+0+1+4 = 10; 10/4 = 2,5 y √2,5 = 1,581139"
+    },
+    {
+     "entrada": {
+      "datos": [
+       10,
+       10,
+       10
+      ],
+      "tipo": "poblacional"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "media": 10,
+      "varianza_muestral": 0
+     },
+     "origen": "Caso límite: datos iguales, todas las desviaciones son 0"
+    },
+    {
+     "entrada": {
+      "datos": [
+       3,
+       7
+      ],
+      "tipo": "muestral"
+     },
+     "esperado": 2.828427,
+     "esperado_detalle": {
+      "desviacion_poblacional": 2
+     },
+     "origen": "Caso límite n = 2: media 5, SC = 4+4 = 8; 8/1 = 8 y √8 = 2,828427"
+    },
+    {
+     "entrada": {
+      "datos": [
+       -2,
+       0,
+       2
+      ],
+      "tipo": "muestral"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "varianza_poblacional": 2.666667,
+      "desviacion_poblacional": 1.632993
+     },
+     "origen": "A mano: media 0, SC = 4+0+4 = 8; muestral 8/2 = 4, √4 = 2; poblacional 8/3 = 2,666667"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1.5,
+       2.5,
+       3.5,
+       4.5
+      ],
+      "tipo": "poblacional"
+     },
+     "esperado": 1.118034,
+     "esperado_detalle": {
+      "varianza_muestral": 1.666667,
+      "desviacion_muestral": 1.290994
+     },
+     "origen": "A mano: media 3, SC = 2,25+0,25+0,25+2,25 = 5; 5/4 = 1,25 y √1,25 = 1,118034; muestral 5/3 = 1,666667"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1000000,
+       1000002
+      ],
+      "tipo": "poblacional"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "media": 1000001,
+      "varianza_muestral": 2
+     },
+     "origen": "Valores grandes: media 1000001, desviaciones −1 y +1, SC = 2; 2/2 = 1"
+    }
+   ],
+   "calculadora": "desviacion_tipica",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "desviacion_tipica__it",
+   "descripcion": "Calcola varianza e deviazione standard, campionaria e della popolazione, di un elenco di dati.",
+   "fuente": "Indicazioni nazionali per i licei (DM 211/2010), Matematica, Dati e previsioni: «deviazione standard»",
+   "url_fuente": "https://www.indire.it/lucabas/lkmw_file/licei2010/indicazioni_nuovo_impaginato/_decreto_indicazioni_nazionali.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Indicazioni nazionali per i licei, Matematica, secondo biennio, Dati e previsioni (PDF Indire, letto il 21/12/2026): «far uso delle distribuzioni doppie condizionate e marginali, dei concetti di deviazione standard, dipendenza, correlazione e regressione, e di campione». https://www.indire.it/lucabas/lkmw_file/licei2010/indicazioni_nuovo_impaginato/_decreto_indicazioni_nazionali.pdf",
+    "NIST/SEMATECH e-Handbook, 1.3.5.6 (formula campionaria con divisore N − 1). https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm"
+   ],
+   "formula": "x̄ = Σx/n; popolazione: σ² = Σ(x − x̄)²/n, σ = √σ²; campione: s² = Σ(x − x̄)²/(n − 1), s = √s².",
+   "verificado_el": "2026-12-21",
+   "modulo": "desviacion_tipica",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "datos": [
+       2,
+       4,
+       4,
+       4,
+       5,
+       5,
+       7,
+       9
+      ],
+      "tipo": "poblacional"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "media": 5,
+      "suma_cuadrados": 32,
+      "varianza_poblacional": 4,
+      "n": 8
+     },
+     "origen": "A mano: suma 40, media 5; cuadrados de las desviaciones 9+1+1+1+0+0+4+16 = 32; 32/8 = 4 y √4 = 2"
+    },
+    {
+     "entrada": {
+      "datos": [
+       2,
+       4,
+       4,
+       4,
+       5,
+       5,
+       7,
+       9
+      ],
+      "tipo": "muestral"
+     },
+     "esperado": 2.13809,
+     "esperado_detalle": {
+      "varianza_muestral": 4.571429,
+      "desviacion_poblacional": 2
+     },
+     "origen": "A mano: SC = 32, 32/7 = 4,571429 y √4,571429 = 2,138090 (2,13809² = 4,571429)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "tipo": "muestral"
+     },
+     "esperado": 1.581139,
+     "esperado_detalle": {
+      "media": 3,
+      "varianza_muestral": 2.5,
+      "varianza_poblacional": 2
+     },
+     "origen": "A mano: media 3, SC = 4+1+0+1+4 = 10; 10/4 = 2,5 y √2,5 = 1,581139"
+    },
+    {
+     "entrada": {
+      "datos": [
+       10,
+       10,
+       10
+      ],
+      "tipo": "poblacional"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "media": 10,
+      "varianza_muestral": 0
+     },
+     "origen": "Caso límite: datos iguales, todas las desviaciones son 0"
+    },
+    {
+     "entrada": {
+      "datos": [
+       3,
+       7
+      ],
+      "tipo": "muestral"
+     },
+     "esperado": 2.828427,
+     "esperado_detalle": {
+      "desviacion_poblacional": 2
+     },
+     "origen": "Caso límite n = 2: media 5, SC = 4+4 = 8; 8/1 = 8 y √8 = 2,828427"
+    },
+    {
+     "entrada": {
+      "datos": [
+       -2,
+       0,
+       2
+      ],
+      "tipo": "muestral"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "varianza_poblacional": 2.666667,
+      "desviacion_poblacional": 1.632993
+     },
+     "origen": "A mano: media 0, SC = 4+0+4 = 8; muestral 8/2 = 4, √4 = 2; poblacional 8/3 = 2,666667"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1.5,
+       2.5,
+       3.5,
+       4.5
+      ],
+      "tipo": "poblacional"
+     },
+     "esperado": 1.118034,
+     "esperado_detalle": {
+      "varianza_muestral": 1.666667,
+      "desviacion_muestral": 1.290994
+     },
+     "origen": "A mano: media 3, SC = 2,25+0,25+0,25+2,25 = 5; 5/4 = 1,25 y √1,25 = 1,118034; muestral 5/3 = 1,666667"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1000000,
+       1000002
+      ],
+      "tipo": "poblacional"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "media": 1000001,
+      "varianza_muestral": 2
+     },
+     "origen": "Valores grandes: media 1000001, desviaciones −1 y +1, SC = 2; 2/2 = 1"
+    }
+   ],
+   "calculadora": "desviacion_tipica",
    "idioma": "it",
    "pais": "IT"
   }

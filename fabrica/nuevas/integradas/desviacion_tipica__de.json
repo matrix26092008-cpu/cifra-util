@@ -1,0 +1,185 @@
+{
+ "formula": {
+  "id": "desviacion_tipica__de",
+  "descripcion": "Berechnet Varianz und Standardabweichung (Stichprobe und Grundgesamtheit) einer Datenliste.",
+  "fuente": "Kultusministerkonferenz, «Bildungsstandards im Fach Mathematik für die Allgemeine Hochschulreife» (18.10.2012), Leitidee Daten und Zufall: Lage- und Streumaße, Standardabweichung",
+  "url_fuente": "https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2012/2012_10_18-Bildungsstandards-Mathe-Abi.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "KMK, Bildungsstandards AHR (PDF gelesen am 21.12.2026): «Lage- und Streumaße einer Stichprobe bestimmen und deuten», «Erwartungswert und Standardabweichung diskreter Zufallsgrößen bestimmen und deuten». https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2012/2012_10_18-Bildungsstandards-Mathe-Abi.pdf",
+   "NIST/SEMATECH e-Handbook, 1.3.5.6 (Stichprobenformel mit Divisor N − 1). https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm"
+  ],
+  "formula": "x̄ = Σx/n; Grundgesamtheit: σ² = Σ(x − x̄)²/n, σ = √σ²; Stichprobe: s² = Σ(x − x̄)²/(n − 1), s = √s².",
+  "verificado_el": "2026-12-21",
+  "modulo": "desviacion_tipica",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "datos": [
+      2,
+      4,
+      4,
+      4,
+      5,
+      5,
+      7,
+      9
+     ],
+     "tipo": "poblacional"
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "media": 5,
+     "suma_cuadrados": 32,
+     "varianza_poblacional": 4,
+     "n": 8
+    },
+    "origen": "A mano: suma 40, media 5; cuadrados de las desviaciones 9+1+1+1+0+0+4+16 = 32; 32/8 = 4 y √4 = 2"
+   },
+   {
+    "entrada": {
+     "datos": [
+      2,
+      4,
+      4,
+      4,
+      5,
+      5,
+      7,
+      9
+     ],
+     "tipo": "muestral"
+    },
+    "esperado": 2.13809,
+    "esperado_detalle": {
+     "varianza_muestral": 4.571429,
+     "desviacion_poblacional": 2
+    },
+    "origen": "A mano: SC = 32, 32/7 = 4,571429 y √4,571429 = 2,138090 (2,13809² = 4,571429)"
+   },
+   {
+    "entrada": {
+     "datos": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "tipo": "muestral"
+    },
+    "esperado": 1.581139,
+    "esperado_detalle": {
+     "media": 3,
+     "varianza_muestral": 2.5,
+     "varianza_poblacional": 2
+    },
+    "origen": "A mano: media 3, SC = 4+1+0+1+4 = 10; 10/4 = 2,5 y √2,5 = 1,581139"
+   },
+   {
+    "entrada": {
+     "datos": [
+      10,
+      10,
+      10
+     ],
+     "tipo": "poblacional"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "media": 10,
+     "varianza_muestral": 0
+    },
+    "origen": "Caso límite: datos iguales, todas las desviaciones son 0"
+   },
+   {
+    "entrada": {
+     "datos": [
+      3,
+      7
+     ],
+     "tipo": "muestral"
+    },
+    "esperado": 2.828427,
+    "esperado_detalle": {
+     "desviacion_poblacional": 2
+    },
+    "origen": "Caso límite n = 2: media 5, SC = 4+4 = 8; 8/1 = 8 y √8 = 2,828427"
+   },
+   {
+    "entrada": {
+     "datos": [
+      -2,
+      0,
+      2
+     ],
+     "tipo": "muestral"
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "varianza_poblacional": 2.666667,
+     "desviacion_poblacional": 1.632993
+    },
+    "origen": "A mano: media 0, SC = 4+0+4 = 8; muestral 8/2 = 4, √4 = 2; poblacional 8/3 = 2,666667"
+   },
+   {
+    "entrada": {
+     "datos": [
+      1.5,
+      2.5,
+      3.5,
+      4.5
+     ],
+     "tipo": "poblacional"
+    },
+    "esperado": 1.118034,
+    "esperado_detalle": {
+     "varianza_muestral": 1.666667,
+     "desviacion_muestral": 1.290994
+    },
+    "origen": "A mano: media 3, SC = 2,25+0,25+0,25+2,25 = 5; 5/4 = 1,25 y √1,25 = 1,118034; muestral 5/3 = 1,666667"
+   },
+   {
+    "entrada": {
+     "datos": [
+      1000000,
+      1000002
+     ],
+     "tipo": "poblacional"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "media": 1000001,
+     "varianza_muestral": 2
+    },
+    "origen": "Valores grandes: media 1000001, desviaciones −1 y +1, SC = 2; 2/2 = 1"
+   }
+  ],
+  "calculadora": "desviacion_tipica",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-desviacion-tipica-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "desviacion_tipica__de",
+  "slug": "standardabweichung-varianz-rechner",
+  "titulo_provisional": "Standardabweichung-Rechner: Varianz für Stichprobe und Grundgesamtheit",
+  "palabras_clave": [
+   "standardabweichung rechner",
+   "varianz rechner",
+   "standardabweichung berechnen",
+   "varianz berechnen",
+   "stichprobenvarianz",
+   "streumaße berechnen"
+  ],
+  "grupo": "desviacion_tipica",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": []
+}
