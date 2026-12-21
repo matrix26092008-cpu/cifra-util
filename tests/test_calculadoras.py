@@ -300,6 +300,10 @@ def pagina_de(tema):
     meta, cuerpo = E5.leer_redaccion(FAB / "redaccion" / f"{tema['slug']}.md")
     meta["h1"] = meta.get("h1") or meta["titulo"]
     datos = {"periodo_datos": None, "actualizado": f["verificado_el"]}
+    dv = calc.datos_calculadora(f)  # como la estación 4: las que usan datos oficiales los llevan incrustados
+    if dv:
+        datos.update({"periodo_datos": dv["periodo"], "datos_incrustados": dv["datos"], "fuentes_datos": dv["fuentes"],
+                      "actualizado": max(fu["ultima_actualizacion_fuente"] for fu in dv["fuentes"])[:10]})
     return E5.construir_calculadora(tema, f, datos, meta, cuerpo), f, meta
 
 
