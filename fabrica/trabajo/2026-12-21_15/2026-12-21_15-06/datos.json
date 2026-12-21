@@ -1,0 +1,205 @@
+{
+ "calculadora": {
+  "id": "combinatoria__fr",
+  "descripcion": "Calcule factorielles, permutations, arrangements et combinaisons, avec et sans répétition.",
+  "fuente": "Ministère de l’Éducation nationale, programme de spécialité de mathématiques de terminale générale, « Combinatoire et dénombrement »",
+  "url_fuente": "https://eduscol.education.fr/document/24568/download",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Programme de spécialité de mathématiques de terminale générale (éduscol, PDF lu le 21/12/2026) : « Nombre des k-uplets d’éléments distincts d’un ensemble à n éléments. Définition de n! Nombre de permutations d’un ensemble fini à n éléments. Combinaisons de k éléments d’un ensemble à n éléments » ; « Combinaisons avec répétitions » (approfondissement). https://eduscol.education.fr/document/24568/download"
+  ],
+  "formula": "P = n!; V = n!/(n − k)!; VR = n^k; C = n!/(k!·(n − k)!); CR = (n + k − 1)!/(k!·(n − 1)!).",
+  "verificado_el": "2026-12-21",
+  "modulo": "combinatoria",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "permutaciones",
+     "n": 5
+    },
+    "esperado": 120,
+    "esperado_detalle": {
+     "exacto": "120",
+     "cifras": 3
+    },
+    "origen": "A mano: 5! = 5 · 4 · 3 · 2 · 1 = 120"
+   },
+   {
+    "entrada": {
+     "modo": "permutaciones",
+     "n": 0
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "exacto": "1",
+     "cifras": 1
+    },
+    "origen": "Caso límite: 0! = 1 por definición"
+   },
+   {
+    "entrada": {
+     "modo": "variaciones",
+     "n": 10,
+     "k": 3
+    },
+    "esperado": 720,
+    "esperado_detalle": {
+     "exacto": "720",
+     "cifras": 3
+    },
+    "origen": "A mano: 10 · 9 · 8 = 720"
+   },
+   {
+    "entrada": {
+     "modo": "variaciones",
+     "n": 5,
+     "k": 5
+    },
+    "esperado": 120,
+    "esperado_detalle": {
+     "exacto": "120",
+     "cifras": 3
+    },
+    "origen": "Caso límite k = n: coincide con 5! = 120"
+   },
+   {
+    "entrada": {
+     "modo": "variaciones_rep",
+     "n": 10,
+     "k": 4
+    },
+    "esperado": 10000,
+    "esperado_detalle": {
+     "exacto": "10000",
+     "cifras": 5
+    },
+    "origen": "A mano: los códigos de 4 cifras van de 0000 a 9999, 10⁴ = 10000"
+   },
+   {
+    "entrada": {
+     "modo": "variaciones_rep",
+     "n": 2,
+     "k": 8
+    },
+    "esperado": 256,
+    "esperado_detalle": {
+     "exacto": "256",
+     "cifras": 3
+    },
+    "origen": "A mano: 2⁸ = 256"
+   },
+   {
+    "entrada": {
+     "modo": "combinaciones",
+     "n": 5,
+     "k": 2
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "exacto": "10",
+     "cifras": 2
+    },
+    "origen": "A mano: parejas de {a,b,c,d,e}: ab ac ad ae bc bd be cd ce de = 10"
+   },
+   {
+    "entrada": {
+     "modo": "combinaciones",
+     "n": 49,
+     "k": 6
+    },
+    "esperado": 13983816,
+    "esperado_detalle": {
+     "exacto": "13983816",
+     "cifras": 8
+    },
+    "origen": "A mano: (49·48·47·46·45·44)/720 = 10068347520/720 = 13983816"
+   },
+   {
+    "entrada": {
+     "modo": "combinaciones",
+     "n": 52,
+     "k": 5
+    },
+    "esperado": 2598960,
+    "esperado_detalle": {
+     "exacto": "2598960",
+     "cifras": 7
+    },
+    "origen": "A mano: (52·51·50·49·48)/120 = 311875200/120 = 2598960"
+   },
+   {
+    "entrada": {
+     "modo": "combinaciones",
+     "n": 7,
+     "k": 0
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "exacto": "1",
+     "cifras": 1
+    },
+    "origen": "Caso límite k = 0: hay una sola selección, la vacía"
+   },
+   {
+    "entrada": {
+     "modo": "combinaciones_rep",
+     "n": 3,
+     "k": 2
+    },
+    "esperado": 6,
+    "esperado_detalle": {
+     "exacto": "6",
+     "cifras": 1
+    },
+    "origen": "A mano: con {a,b,c}: aa ab ac bb bc cc = 6"
+   },
+   {
+    "entrada": {
+     "modo": "combinaciones_rep",
+     "n": 4,
+     "k": 3
+    },
+    "esperado": 20,
+    "esperado_detalle": {
+     "exacto": "20",
+     "cifras": 2
+    },
+    "origen": "A mano: C(4+3−1, 3) = C(6,3) = (6·5·4)/6 = 20"
+   }
+  ],
+  "calculadora": "combinatoria",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "cifras_citables": [
+  0.0,
+  1.0,
+  2.0,
+  3.0,
+  4.0,
+  5.0,
+  6.0,
+  7.0,
+  8.0,
+  10.0,
+  12.0,
+  20.0,
+  21.0,
+  49.0,
+  52.0,
+  120.0,
+  256.0,
+  720.0,
+  2026.0,
+  10000.0,
+  24568.0,
+  2598960.0,
+  13983816.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}
