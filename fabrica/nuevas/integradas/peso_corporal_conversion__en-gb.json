@@ -1,0 +1,162 @@
+{
+ "formula": {
+  "id": "peso_corporal_conversion__en-gb",
+  "descripcion": "Converts a weight between kilograms, pounds and stone (also stone and pounds, such as 11 st 4 lb) using the exact definitions of the pound and the stone.",
+  "fuente": "UK legislation: Weights and Measures Act 1985, Schedule 1, Part VI («Stone = 14 pounds», «POUND = 0.453 592 37 kilogram»); the kilogram as the SI unit of mass per the BIPM SI Brochure and NIST SP 811, appendix B.8",
+  "url_fuente": "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "legislation.gov.uk, Weights and Measures Act 1985, Schedule 1, Part VI (page opened and read on 21 December 2026): «Stone = 14 pounds» and «POUND = 0.453 592 37 kilogram» (Measurement of mass or weight). https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+   "NIST SP 811, appendix B.8 (page opened and read on 21 December 2026): «pound (avoirdupois) (lb) → kilogram (kg): 4.535 924 E-01» (exact value 0.45359237). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "BIPM, The International System of Units (SI), 9th edition (PDF opened and read on): «The kilogram, symbol kg, is the SI unit of mass.» https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+  ],
+  "formula": "Everything goes through the kilogram: 1 lb = 0.45359237 kg; 1 st = 14 lb = 6.35029318 kg. With stones and pounds: kg = (stones · 14 + pounds) · 0.45359237. Result = value · (kg of the source unit) / (kg of the target unit)",
+  "verificado_el": "2026-12-21",
+  "modulo": "peso_corporal_conversion",
+  "avisos_obligatorios": [
+   "Your own circumstances may differ"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "valor": 70,
+     "de": "kg",
+     "a": "lb"
+    },
+    "esperado": 154.323584,
+    "esperado_detalle": {
+     "kg": 70.0,
+     "lb": 154.323584,
+     "st": 11.023113,
+     "st_enteras": 11,
+     "st_libras": 0.323584
+    },
+    "origen": "NIST SP 811 B.8: 1 lb = 0,45359237 kg exacto; 70 / 0,45359237 = 154,323584 lb; 70 / (14 · 0,45359237) = 11,023113 st, es decir 11 st y 154,323584 − 154 = 0,323584 lb"
+   },
+   {
+    "entrada": {
+     "valor": 150,
+     "de": "lb",
+     "a": "kg"
+    },
+    "esperado": 68.038856,
+    "esperado_detalle": {
+     "kg": 68.038856,
+     "lb": 150.0,
+     "st": 10.714286,
+     "st_enteras": 10,
+     "st_libras": 10.0
+    },
+    "origen": "NIST SP 811 B.8: 150 · 0,45359237 = 68,0388555 kg; 150 / 14 = 10,714286 st = 10 st 10 lb"
+   },
+   {
+    "entrada": {
+     "valor": 11,
+     "de": "st",
+     "a": "kg",
+     "libras": 4
+    },
+    "esperado": 71.667594,
+    "esperado_detalle": {
+     "kg": 71.667594,
+     "lb": 158.0,
+     "st": 11.285714,
+     "st_enteras": 11,
+     "st_libras": 4.0
+    },
+    "origen": "WMA 1985: 1 stone = 14 libras, luego 11 st 4 lb = 11 · 14 + 4 = 158 lb; 158 · 0,45359237 = 71,66759446 kg; 158 / 14 = 11,285714 st"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "st",
+     "a": "kg"
+    },
+    "esperado": 6.350293,
+    "esperado_detalle": {
+     "kg": 6.350293,
+     "lb": 14.0,
+     "st": 1.0,
+     "st_enteras": 1,
+     "st_libras": 0.0
+    },
+    "origen": "WMA 1985: 1 stone = 14 libras = 14 · 0,45359237 = 6,35029318 kg exacto"
+   },
+   {
+    "entrada": {
+     "valor": 0,
+     "de": "kg",
+     "a": "lb"
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "kg": 0.0,
+     "lb": 0.0,
+     "st": 0.0,
+     "st_enteras": 0,
+     "st_libras": 0.0
+    },
+    "origen": "Límite: peso 0; cualquier factor por 0 da 0 en todas las unidades"
+   },
+   {
+    "entrada": {
+     "valor": 100,
+     "de": "kg",
+     "a": "st"
+    },
+    "esperado": 15.747304,
+    "esperado_detalle": {
+     "kg": 100.0,
+     "lb": 220.462262,
+     "st": 15.747304,
+     "st_enteras": 15,
+     "st_libras": 10.462262
+    },
+    "origen": "100 / 0,45359237 = 220,462262 lb; 220,462262 / 14 = 15,747304 st: 15 st y 220,462262 − 210 = 10,462262 lb"
+   },
+   {
+    "entrada": {
+     "valor": 13,
+     "de": "st",
+     "a": "lb",
+     "libras": 14
+    },
+    "esperado": 196.0,
+    "esperado_detalle": {
+     "kg": 88.904105,
+     "lb": 196.0,
+     "st": 14.0,
+     "st_enteras": 14,
+     "st_libras": 0.0
+    },
+    "origen": "Límite de acarreo: 13 st 14 lb = 13 · 14 + 14 = 196 lb = exactamente 14 st (0 lb sueltas); 196 · 0,45359237 = 88,90409252 kg"
+   }
+  ],
+  "calculadora": "peso_corporal_conversion",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "tema": {
+  "id": "calc-conversor-peso-corporal-gb",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "peso_corporal_conversion__en-gb",
+  "slug": "kg-to-stone-and-pounds-converter",
+  "titulo_provisional": "Kg to stone and pounds converter: body weight in st, lb and kg",
+  "palabras_clave": [
+   "kg to stone and pounds",
+   "stone to kg",
+   "stone and pounds to kg",
+   "kg to stone",
+   "pounds to stone",
+   "stone to pounds",
+   "weight converter kg to st lb",
+   "11 stone in kg",
+   "kg to lbs"
+  ],
+  "grupo": "peso_corporal_conversion",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "dominios_nuevos": []
+}

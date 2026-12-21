@@ -1,0 +1,212 @@
+{
+ "formula": {
+  "id": "fecha_mas_meses_semanas__fr",
+  "descripcion": "Date obtenue en ajoutant ou en retirant des mois, des semaines et des jours à une date, avec la règle « de date à date » et de fin de mois de Justice.fr.",
+  "fuente": "Justice.fr (Ministère de la Justice), « Comment calcule-t-on un délai dans une procédure civile ? » : « Le délai se compte si possible de date à date » ; exemple officiel d'un délai de 4 mois à partir du lundi 31 juillet 2026 dont le dernier jour est le lundi 30 novembre 2026 « (dernier jour du mois) » ; un délai en mois et en jours se décompte en mois, puis on ajoute les jours (texte relu à partir d'une copie de la page du 17/12/2026 ; le 21/12/2026 le site affichait une page de maintenance)",
+  "url_fuente": "https://www.justice.fr/fiche/calcule-on-delai-procedure-civile",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Justice.fr, fiche « Comment calcule-t-on un délai dans une procédure civile ? », https://www.justice.fr/fiche/calcule-on-delai-procedure-civile : « Le délai se compte si possible de date à date » ; tableau d'exemples pour un délai de 4 mois (départ le 31 juillet 2026, dernier jour théorique et véritable dernier jour le 30 novembre 2026, « dernier jour du mois ») ; « Si le délai comporte des mois et des jours, il se décompte comme délai exprimé en mois, auquel on ajoute un délai exprimé en jours ». Texte relu dans une copie de la page enregistrée le 17/12/2026 (le site affichait une page de maintenance le 21/12/2026). Appliquer la règle en retranchant et compter la semaine pour 7 jours sont des conventions déclarées du calculateur. Les valeurs attendues viennent du calcul à la main, de l'exemple de Justice.fr et de GNU date (nombres de jours, jours de la semaine)."
+  ],
+  "formula": "date après les mois = même quantième du mois d'arrivée (ou son dernier jour s'il n'existe pas) ; résultat = cette date ± (semaines × 7 + jours) ; jours entre les deux = |résultat − départ|",
+  "verificado_el": "2026-12-17",
+  "modulo": "fecha_mas_meses_semanas",
+  "avisos_obligatorios": [
+   "de date à date"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2026-01-15",
+     "meses": 3,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 90,
+    "esperado_detalle": {
+     "fecha_fin": "2026-04-15",
+     "ajustado": 0,
+     "dia_semana_inicio": 4,
+     "dia_semana_fin": 3
+    },
+    "origen": "Du 15/01/2026 au 15/04/2026 : 16 + 28 + 31 + 15 = 90 jours, à la main ; le 15/04/2026 est un mercredi (GNU date)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2026-01-31",
+     "meses": 1,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 28,
+    "esperado_detalle": {
+     "fecha_fin": "2026-02-28",
+     "ajustado": 1,
+     "dia_semana_inicio": 6,
+     "dia_semana_fin": 6
+    },
+    "origen": "Cas limite de fin de mois : février 2026 compte 28 jours, donc 31/01/2026 + 1 mois = 28/02/2026 (Justice.fr, dernier jour du mois) ; 28 jours à la main (GNU date : les deux dates sont des samedis)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2024-01-31",
+     "meses": 1,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 29,
+    "esperado_detalle": {
+     "fecha_fin": "2024-02-29",
+     "ajustado": 1,
+     "dia_semana_fin": 4
+    },
+    "origen": "Année bissextile : février 2024 compte 29 jours, donc 31/01/2024 + 1 mois = 29/02/2024 (Justice.fr, dernier jour du mois) ; 29 jours à la main ; le 29/02/2024 est un jeudi (GNU date)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2026-07-31",
+     "meses": 4,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 122,
+    "esperado_detalle": {
+     "fecha_fin": "2026-11-30",
+     "ajustado": 1,
+     "dia_semana_inicio": 5,
+     "dia_semana_fin": 1
+    },
+    "origen": "Exemple officiel de Justice.fr (délai de 4 mois à partir du 31 juillet 2026 : dernier jour le 30 novembre 2026, « dernier jour du mois ») ; 31 + 30 + 31 + 30 = 122 jours à la main"
+   },
+   {
+    "entrada": {
+     "operacion": "restar",
+     "fecha_inicio": "2026-03-31",
+     "meses": 1,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 31,
+    "esperado_detalle": {
+     "fecha_fin": "2026-02-28",
+     "ajustado": 1,
+     "dia_semana_inicio": 2,
+     "dia_semana_fin": 6
+    },
+    "origen": "Retrancher un mois en fin de mois : 31/03/2026 − 1 mois = 28/02/2026 (même règle de fin de mois, convention en retranchant) ; 3 + 28 = 31 jours à la main"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2026-01-15",
+     "meses": 2,
+     "semanas": 3,
+     "dias": 2
+    },
+    "esperado": 82,
+    "esperado_detalle": {
+     "fecha_fin": "2026-04-07",
+     "fecha_tras_meses": "2026-03-15",
+     "ajustado": 0,
+     "dia_semana_fin": 2
+    },
+    "origen": "D'abord les mois : 15/01/2026 + 2 mois = 15/03/2026 ; puis 3 semaines et 2 jours = 23 jours : 15/03 + 23 = 07/04/2026 ; 59 + 23 = 82 jours à la main (GNU date : mardi)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2024-02-29",
+     "meses": 12,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 365,
+    "esperado_detalle": {
+     "fecha_fin": "2025-02-28",
+     "ajustado": 1,
+     "dia_semana_inicio": 4,
+     "dia_semana_fin": 5
+    },
+    "origen": "Cas limite : 29/02/2024 + 12 mois tombe dans une année sans 29 février, donc 28/02/2025 (Justice.fr, dernier jour du mois) ; du 29/02/2024 au 28/02/2025 il y a 365 jours (à la main : 366 − 1)"
+   },
+   {
+    "entrada": {
+     "operacion": "restar",
+     "fecha_inicio": "2026-01-01",
+     "meses": 0,
+     "semanas": 1,
+     "dias": 0
+    },
+    "esperado": 7,
+    "esperado_detalle": {
+     "fecha_fin": "2025-12-25",
+     "ajustado": 0,
+     "dia_semana_inicio": 4,
+     "dia_semana_fin": 4
+    },
+    "origen": "Retrancher une semaine à cheval sur deux années : 01/01/2026 − 7 jours = 25/12/2025, tous deux des jeudis (GNU date)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2026-05-10",
+     "meses": 0,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "fecha_fin": "2026-05-10",
+     "ajustado": 0
+    },
+    "origen": "Cas limite : ajouter 0 mois, 0 semaine et 0 jour laisse la même date (0 jour)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2026-12-31",
+     "meses": 2,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 59,
+    "esperado_detalle": {
+     "fecha_fin": "2027-02-28",
+     "ajustado": 1,
+     "dia_semana_fin": 7
+    },
+    "origen": "Changement d'année et fin de mois : 31/12/2026 + 2 mois = 28/02/2027 (Justice.fr, dernier jour du mois) ; 31 + 28 = 59 jours à la main ; le 28/02/2027 est un dimanche (GNU date)"
+   }
+  ],
+  "calculadora": "fecha_mas_meses_semanas",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "tema": {
+  "id": "calc-fecha-mas-meses-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "fecha_mas_meses_semanas__fr",
+  "slug": "calculateur-ajouter-mois-semaines-date",
+  "titulo_provisional": "Calculateur de dates : ajouter ou retirer des mois et des semaines",
+  "palabras_clave": [
+   "ajouter des mois à une date",
+   "calculateur de date ajouter mois",
+   "date dans 3 mois",
+   "date dans 6 mois",
+   "retirer des mois à une date",
+   "ajouter des semaines à une date",
+   "date dans 12 semaines",
+   "date il y a 2 mois",
+   "31 janvier plus un mois"
+  ],
+  "grupo": "fecha_mas_meses_semanas",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "dominios_nuevos": []
+}

@@ -1,0 +1,187 @@
+{
+ "formula": {
+  "id": "horas_minutos_decimal__de",
+  "descripcion": "Umrechnung von Stunden und Minuten in Dezimalstunden (1 Std. 20 Min. = 1,33 Std.) und von Dezimalstunden in Stunden, Minuten und Sekunden, mit 1 h = 60 min = 3600 s.",
+  "fuente": "BIPM, Das Internationale Einheitensystem (SI-Broschüre, englische Ausgabe), 9. Ausgabe (2019), Tabelle der nicht zum SI gehörenden, aber zugelassenen Einheiten: «minute, min, 1 min = 60 s» und «hour, h, 1 h = 60 min = 3600 s» (PDF am 21.12.2026 geöffnet)",
+  "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "BIPM, The International System of Units (SI Brochure), 9th edition, 2019, https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf (englische Ausgabe, am 21.12.2026 geöffnet), Tabelle der nicht zum SI gehörenden, aber zugelassenen Einheiten: minute, min, 1 min = 60 s; hour, h, 1 h = 60 min = 3600 s. Eine deutsche amtliche Fassung (Einheitengesetz) war am 21.12.2026 nicht abrufbar. Alles Übrige ist Arithmetik; die Rundung des Dezimalwerts auf 2 Stellen und der Sekunden auf die nächste Sekunde (.5 wird aufgerundet) sind Konventionen des Rechners. Die Sollwerte stammen aus Handrechnung."
+  ],
+  "formula": "Dezimalstunden = Stunden + Minuten / 60; umgekehrt: Gesamtsekunden = gerundet(Dezimalstunden × 3600), Stunden = ⌊s/3600⌋, Minuten = ⌊(s mod 3600)/60⌋, Sekunden = s mod 60",
+  "verificado_el": "2026-12-21",
+  "modulo": "horas_minutos_decimal",
+  "avisos_obligatorios": [
+   "1 h = 60 min = 3600 s"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "horas": 1,
+     "minutos": 30
+    },
+    "esperado": 90,
+    "esperado_detalle": {
+     "decimal": 1.5,
+     "decimal_2": 1.5,
+     "segundos_totales": 5400
+    },
+    "origen": "1 Std. 30 Min. = 1 + 30/60 = 1,5 Std.; 90 Min., von Hand"
+   },
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "horas": 2,
+     "minutos": 20
+    },
+    "esperado": 140,
+    "esperado_detalle": {
+     "decimal": 2.3333333333,
+     "decimal_2": 2.33,
+     "segundos_totales": 8400
+    },
+    "origen": "2 Std. 20 Min. = 2 + 20/60 = 2 + 1/3 = 2,3333 Std. (gerundet 2,33); 140 Min., von Hand"
+   },
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "horas": 8,
+     "minutos": 15
+    },
+    "esperado": 495,
+    "esperado_detalle": {
+     "decimal": 8.25,
+     "decimal_2": 8.25,
+     "segundos_totales": 29700
+    },
+    "origen": "Eine Viertelstunde: 15 Min. = 0,25 Std., also 8 Std. 15 Min. = 8,25 Std.; 8 · 60 + 15 = 495 Min., von Hand"
+   },
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "horas": 0,
+     "minutos": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "decimal": 0,
+     "decimal_2": 0,
+     "segundos_totales": 0
+    },
+    "origen": "Grenzfall: 0 Std. 0 Min. = 0 Std. und 0 Minuten"
+   },
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "horas": 9999,
+     "minutos": 59
+    },
+    "esperado": 599999,
+    "esperado_detalle": {
+     "decimal": 9999.9833333333,
+     "decimal_2": 9999.98,
+     "segundos_totales": 35999940
+    },
+    "origen": "Grenzfall Maximum: 9999 · 60 + 59 = 599.999 Min.; 59/60 = 0,98333 Std., von Hand"
+   },
+   {
+    "entrada": {
+     "modo": "a_horas",
+     "decimal": 1.5
+    },
+    "esperado": 90,
+    "esperado_detalle": {
+     "horas": 1,
+     "minutos": 30,
+     "segundos": 0,
+     "decimal_2": 1.5,
+     "segundos_totales": 5400
+    },
+    "origen": "1,5 Std. = 1 Std. + 0,5 · 60 Min. = 1 Std. 30 Min., von Hand"
+   },
+   {
+    "entrada": {
+     "modo": "a_horas",
+     "decimal": 7.75
+    },
+    "esperado": 465,
+    "esperado_detalle": {
+     "horas": 7,
+     "minutos": 45,
+     "segundos": 0,
+     "segundos_totales": 27900
+    },
+    "origen": "7,75 Std. = 7 Std. + 0,75 · 60 Min. = 7 Std. 45 Min.; 7 · 60 + 45 = 465 Min., von Hand"
+   },
+   {
+    "entrada": {
+     "modo": "a_horas",
+     "decimal": 2.33
+    },
+    "esperado": 139.8,
+    "esperado_detalle": {
+     "horas": 2,
+     "minutos": 19,
+     "segundos": 48,
+     "segundos_totales": 8388
+    },
+    "origen": "2,33 Std. · 3600 = 8388 s = 2 Std. (7200 s) + 1188 s = 2 Std. 19 Min. 48 Sek.; 8388/60 = 139,8 Min., von Hand"
+   },
+   {
+    "entrada": {
+     "modo": "a_horas",
+     "decimal": 0.01
+    },
+    "esperado": 0.6,
+    "esperado_detalle": {
+     "horas": 0,
+     "minutos": 0,
+     "segundos": 36,
+     "segundos_totales": 36
+    },
+    "origen": "Grenzfall: 0,01 Std. · 3600 = 36 s = 0,6 Min., von Hand"
+   },
+   {
+    "entrada": {
+     "modo": "a_horas",
+     "decimal": 1.9999
+    },
+    "esperado": 120,
+    "esperado_detalle": {
+     "horas": 2,
+     "minutos": 0,
+     "segundos": 0,
+     "segundos_totales": 7200
+    },
+    "origen": "Rundungs-Grenzfall: 1,9999 Std. · 3600 = 7199,64 s, gerundet 7200 s = 2 Std. 0 Min. 0 Sek. (die Rundung auf die Sekunde schlägt auf die nächste Stunde durch), von Hand"
+   }
+  ],
+  "calculadora": "horas_minutos_decimal",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-horas-minutos-decimal-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "horas_minutos_decimal__de",
+  "slug": "stunden-minuten-in-dezimal-rechner",
+  "titulo_provisional": "Stunden und Minuten in Dezimal umrechnen (und Dezimalstunden zurück)",
+  "palabras_clave": [
+   "stunden und minuten in dezimal umrechnen",
+   "minuten in dezimalstunden",
+   "zeit in dezimal rechner",
+   "1 stunde 30 minuten dezimal",
+   "dezimalstunden in stunden und minuten",
+   "7,75 stunden in minuten",
+   "industrieminuten umrechnen",
+   "minuten in dezimal tabelle",
+   "arbeitszeit dezimal umrechnen"
+  ],
+  "grupo": "horas_minutos_decimal",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": []
+}

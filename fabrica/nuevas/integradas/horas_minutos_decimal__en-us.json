@@ -1,0 +1,187 @@
+{
+ "formula": {
+  "id": "horas_minutos_decimal__en-us",
+  "descripcion": "Conversion of hours and minutes to decimal hours (1 h 20 min = 1.33 h) and of decimal hours to hours, minutes and seconds, with 1 h = 60 min = 3600 s.",
+  "fuente": "NIST Special Publication 811 (2008), Guide for the Use of the International System of Units (SI), Table 6, non-SI units accepted for use with the SI: «minute, min, 1 min = 60 s» and «hour, h, 1 h = 60 min = 3600 s» (PDF opened on 21/12/2026)",
+  "url_fuente": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "NIST SP 811, 2008 edition, section 5.1.1 and Table 6 (non-SI units accepted for use with the SI by the CIPM): time, minute, min, 1 min = 60 s; hour, h, 1 h = 60 min = 3600 s (PDF opened on 21/12/2026). Everything else is arithmetic; rounding the decimal to 2 places and the seconds to the nearest one (.5 rounds up) are conventions of the calculator. Expected values come from hand arithmetic."
+  ],
+  "formula": "decimal hours = hours + minutes / 60; in reverse, total seconds = round(decimal hours × 3600), hours = ⌊s/3600⌋, minutes = ⌊(s mod 3600)/60⌋, seconds = s mod 60",
+  "verificado_el": "2026-12-21",
+  "modulo": "horas_minutos_decimal",
+  "avisos_obligatorios": [
+   "1 h = 60 min = 3600 s"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "horas": 1,
+     "minutos": 30
+    },
+    "esperado": 90,
+    "esperado_detalle": {
+     "decimal": 1.5,
+     "decimal_2": 1.5,
+     "segundos_totales": 5400
+    },
+    "origen": "1 h 30 min = 1 + 30/60 = 1.5 h; 90 min, by hand"
+   },
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "horas": 2,
+     "minutos": 20
+    },
+    "esperado": 140,
+    "esperado_detalle": {
+     "decimal": 2.3333333333,
+     "decimal_2": 2.33,
+     "segundos_totales": 8400
+    },
+    "origen": "2 h 20 min = 2 + 20/60 = 2 + 1/3 = 2.3333 h (2.33 rounded); 140 min, by hand"
+   },
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "horas": 8,
+     "minutos": 15
+    },
+    "esperado": 495,
+    "esperado_detalle": {
+     "decimal": 8.25,
+     "decimal_2": 8.25,
+     "segundos_totales": 29700
+    },
+    "origen": "A quarter of an hour: 15 min = 0.25 h, so 8 h 15 min = 8.25 h; 8 · 60 + 15 = 495 min, by hand"
+   },
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "horas": 0,
+     "minutos": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "decimal": 0,
+     "decimal_2": 0,
+     "segundos_totales": 0
+    },
+    "origen": "Edge case: 0 h 0 min = 0 h and 0 minutes"
+   },
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "horas": 9999,
+     "minutos": 59
+    },
+    "esperado": 599999,
+    "esperado_detalle": {
+     "decimal": 9999.9833333333,
+     "decimal_2": 9999.98,
+     "segundos_totales": 35999940
+    },
+    "origen": "Upper-limit edge case: 9999 · 60 + 59 = 599,999 min; 59/60 = 0.98333 h, by hand"
+   },
+   {
+    "entrada": {
+     "modo": "a_horas",
+     "decimal": 1.5
+    },
+    "esperado": 90,
+    "esperado_detalle": {
+     "horas": 1,
+     "minutos": 30,
+     "segundos": 0,
+     "decimal_2": 1.5,
+     "segundos_totales": 5400
+    },
+    "origen": "1.5 h = 1 h + 0.5 · 60 min = 1 h 30 min, by hand"
+   },
+   {
+    "entrada": {
+     "modo": "a_horas",
+     "decimal": 7.75
+    },
+    "esperado": 465,
+    "esperado_detalle": {
+     "horas": 7,
+     "minutos": 45,
+     "segundos": 0,
+     "segundos_totales": 27900
+    },
+    "origen": "7.75 h = 7 h + 0.75 · 60 min = 7 h 45 min; 7 · 60 + 45 = 465 min, by hand"
+   },
+   {
+    "entrada": {
+     "modo": "a_horas",
+     "decimal": 2.33
+    },
+    "esperado": 139.8,
+    "esperado_detalle": {
+     "horas": 2,
+     "minutos": 19,
+     "segundos": 48,
+     "segundos_totales": 8388
+    },
+    "origen": "2.33 h · 3600 = 8388 s = 2 h (7200 s) + 1188 s = 2 h 19 min 48 s; 8388/60 = 139.8 min, by hand"
+   },
+   {
+    "entrada": {
+     "modo": "a_horas",
+     "decimal": 0.01
+    },
+    "esperado": 0.6,
+    "esperado_detalle": {
+     "horas": 0,
+     "minutos": 0,
+     "segundos": 36,
+     "segundos_totales": 36
+    },
+    "origen": "Edge case: 0.01 h · 3600 = 36 s = 0.6 min, by hand"
+   },
+   {
+    "entrada": {
+     "modo": "a_horas",
+     "decimal": 1.9999
+    },
+    "esperado": 120,
+    "esperado_detalle": {
+     "horas": 2,
+     "minutos": 0,
+     "segundos": 0,
+     "segundos_totales": 7200
+    },
+    "origen": "Rounding edge case: 1.9999 h · 3600 = 7199.64 s, which rounds to 7200 s = 2 h 0 min 0 s (rounding to the second carries into the next hour), by hand"
+   }
+  ],
+  "calculadora": "horas_minutos_decimal",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "tema": {
+  "id": "calc-horas-minutos-decimal-us",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "horas_minutos_decimal__en-us",
+  "slug": "hours-minutes-to-decimal-calculator",
+  "titulo_provisional": "Hours and minutes to decimal calculator (and decimal to hours)",
+  "palabras_clave": [
+   "hours and minutes to decimal",
+   "convert minutes to decimal hours",
+   "time to decimal calculator",
+   "1 hour 30 minutes in decimal",
+   "decimal hours to hours and minutes",
+   "convert 7.75 hours to minutes",
+   "minutes to decimal hours chart",
+   "payroll minutes to decimal",
+   "timesheet decimal hours"
+  ],
+  "grupo": "horas_minutos_decimal",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "dominios_nuevos": []
+}

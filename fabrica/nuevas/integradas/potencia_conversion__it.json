@@ -1,0 +1,159 @@
+{
+ "formula": {
+  "id": "potencia_conversion__it",
+  "descripcion": "Converte una potenza tra watt, chilowatt, cavalli vapore metrici (CV), horsepower meccanici (hp) ed elettrici con le definizioni esatte di ciascun cavallo.",
+  "fuente": "BIPM (Bureau international des poids et mesures): The International System of Units (SI), opuscolo, 9a edizione, tabella 4 (watt = J/s), e per il cavallo vapore e l'horsepower NIST SP 811, appendice B.8 (735,4988 W; 745,6999 W; 746 W)",
+  "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "BIPM, The International System of Units (SI), 9a edizione, tabella 4 (PDF aperto e letto il; in inglese): «power, radiant flux: watt, W, J/s». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+   "NIST SP 811, appendice B.8 (pagina aperta e letta il 21/12/2026; in inglese): «horsepower (550 ft · lbf/s) (hp) → watt (W): 7.456 999 E+02», «horsepower (electric) → watt: 7.46 E+02», «horsepower (metric) → watt: 7.354 988 E+02» e «kilogram-force (kgf) → newton (N): 9.806 65 E+00». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+  ],
+  "formula": "Tutto passa per il watt: 1 kW = 1000 W; 1 CV = 75 kgf·m/s = 75 · 9,80665 W = 735,49875 W; 1 hp = 550 ft·lbf/s = 550 · 0,3048 · 0,45359237 · 9,80665 W = 745,69987158 W; 1 hp elettrico = 746 W. Valore di arrivo = valore · (W dell'unità di partenza) / (W dell'unità di arrivo)",
+  "verificado_el": "2026-12-21",
+  "modulo": "potencia_conversion",
+  "avisos_obligatorios": [
+   "Il tuo caso concreto può essere diverso"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "valor": 100,
+     "de": "kW",
+     "a": "CV"
+    },
+    "esperado": 135.962162,
+    "esperado_detalle": {
+     "W": 100000.0,
+     "kW": 100.0,
+     "CV": 135.962162,
+     "hp": 134.102209,
+     "hp_e": 134.048257
+    },
+    "origen": "1 CV = 75 kgf·m/s = 75 · 9,80665 = 735,49875 W (NIST B.8: 7.354 988 E+02 W; kgf = 9.806 65 N exacto); 100 000 / 735,49875 = 135,962162 CV; 100 000 / 745,699872 = 134,102209 hp; 100 000 / 746 = 134,048257 hp eléctricos"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "hp",
+     "a": "W"
+    },
+    "esperado": 745.699872,
+    "esperado_detalle": {
+     "W": 745.699872,
+     "kW": 0.7457,
+     "CV": 1.01387,
+     "hp": 1.0,
+     "hp_e": 0.999598
+    },
+    "origen": "NIST SP 811 B.8: 1 hp = 550 ft·lbf/s = 7.456 999 E+02 W; exacto 550 · 0,3048 m · (0,45359237 kg · 9,80665 m/s²) = 167,64 · 4,4482216152605 = 745,699872 W; 745,699872 / 735,49875 = 1,01387 CV"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "CV",
+     "a": "W"
+    },
+    "esperado": 735.49875,
+    "esperado_detalle": {
+     "W": 735.49875,
+     "kW": 0.735499,
+     "CV": 1.0,
+     "hp": 0.98632,
+     "hp_e": 0.985923
+    },
+    "origen": "75 kgf·m/s con kgf = 9,80665 N (NIST B.8): 75 · 9,80665 = 735,49875 W; 735,49875 / 745,699872 = 0,98632 hp; 735,49875 / 746 = 0,985923 hp eléctricos"
+   },
+   {
+    "entrada": {
+     "valor": 150,
+     "de": "CV",
+     "a": "kW"
+    },
+    "esperado": 110.324812,
+    "esperado_detalle": {
+     "W": 110324.8125,
+     "kW": 110.324812,
+     "CV": 150.0,
+     "hp": 147.948011,
+     "hp_e": 147.888489
+    },
+    "origen": "150 · 735,49875 = 110 324,8125 W = 110,324813 kW; 110 324,8125 / 745,699872 = 147,948011 hp"
+   },
+   {
+    "entrada": {
+     "valor": 0,
+     "de": "W",
+     "a": "kW"
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "W": 0.0,
+     "kW": 0.0,
+     "CV": 0.0,
+     "hp": 0.0,
+     "hp_e": 0.0
+    },
+    "origen": "Límite: potencia 0; cualquier factor por 0 da 0 en todas las unidades"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "hp_e",
+     "a": "W"
+    },
+    "esperado": 746.0,
+    "esperado_detalle": {
+     "W": 746.0,
+     "kW": 0.746,
+     "CV": 1.014278,
+     "hp": 1.000402,
+     "hp_e": 1.0
+    },
+    "origen": "NIST SP 811 B.8: «horsepower (electric) → watt: 7.46 E+02», es decir 746 W exactos; 746 / 745,699872 = 1,000402 hp; 746 / 735,49875 = 1,014278 CV"
+   },
+   {
+    "entrada": {
+     "valor": 1500,
+     "de": "W",
+     "a": "kW"
+    },
+    "esperado": 1.5,
+    "esperado_detalle": {
+     "W": 1500.0,
+     "kW": 1.5,
+     "CV": 2.039432,
+     "hp": 2.011533,
+     "hp_e": 2.010724
+    },
+    "origen": "BOE RD 2032/2009 y SI: 1 kW = 1000 W, luego 1500 W = 1,5 kW; 1500 / 735,49875 = 2,039432 CV; 1500 / 745,699872 = 2,011533 hp"
+   }
+  ],
+  "calculadora": "potencia_conversion",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "tema": {
+  "id": "calc-conversor-potencia-it",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "potencia_conversion__it",
+  "slug": "convertitore-kw-cv-hp",
+  "titulo_provisional": "Convertitore kW in CV e hp: potenza del motore",
+  "palabras_clave": [
+   "kw in cv",
+   "cv in kw",
+   "hp in kw",
+   "kw in hp",
+   "cavalli in kw",
+   "watt in cavalli",
+   "convertitore di potenza",
+   "quanti cv sono 100 kw",
+   "cv in watt"
+  ],
+  "grupo": "potencia_conversion",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "dominios_nuevos": []
+}

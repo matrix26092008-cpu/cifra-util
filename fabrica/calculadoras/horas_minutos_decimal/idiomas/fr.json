@@ -1,0 +1,75 @@
+{
+ "meta": {
+  "nombre_corto": "Calculateur d'heures et minutes en décimal",
+  "app_categoria": "UtilitiesApplication",
+  "aviso_titulo": "Conversion indicative de durées.",
+  "aviso_texto": "Convertit des heures et des minutes en heures décimales, et inversement. Les systèmes de pointage, la paie et les contrats peuvent arrondir les minutes autrement (par exemple à 5 ou 15 minutes) ou utiliser des centièmes d'heure : demandez à votre employeur ou vérifiez votre contrat avant d'utiliser le résultat pour une paie ou une facture.",
+  "nota_metodo": "Une heure compte 60 minutes et 3 600 secondes (1 h = 60 min = 3600 s, brochure sur le SI du BIPM) : les heures décimales sont donc les heures plus les minutes divisées par 60, soit 1 h 20 min = 1 + 20/60 = 1,33 heure. Dans l'autre sens, la partie décimale est multipliée par 60 pour obtenir les minutes et le résultat est arrondi à la seconde la plus proche. À l'écran, le décimal est arrondi à 2 chiffres, une convention de ce calculateur ; la valeur à 4 chiffres s'affiche en dessous. Votre situation personnelle peut différer.",
+  "formula_html": "Heures décimales = heures + minutes ÷ 60 (1 h = 60 min = 3600 s). Dans l'autre sens : minutes = partie décimale × 60, arrondie à la seconde."
+ },
+ "t": {
+  "titulo": "Convertissez des heures et minutes en heures décimales, et inversement",
+  "ejemplo": "Valeurs d'exemple : remplacez-les par les vôtres.",
+  "modo": "Que voulez-vous convertir ?",
+  "modo_decimal": "Heures et minutes → décimal",
+  "modo_horas": "Décimal → heures et minutes",
+  "horas": "Heures",
+  "uni_horas": "h",
+  "minutos": "Minutes",
+  "uni_minutos": "min",
+  "ayuda_minutos": "De 0 à 59. Par exemple, 30 minutes font 0,5 heure.",
+  "decimal": "Heures décimales",
+  "ayuda_decimal": "Par exemple, 1,75 heure font 1 heure et 45 minutes.",
+  "res_decimal": "Heures décimales",
+  "res_hm": "Heures et minutes",
+  "res_dec2": "En décimal (2 chiffres)",
+  "res_min": "Minutes au total",
+  "res_seg": "Secondes au total",
+  "nota_decimal": "Valeur exacte à 4 chiffres : {x}",
+  "nota_horas": "Arrondi à la seconde la plus proche",
+  "uni_h": "h",
+  "uni_min": "min",
+  "hm": "{h} h {m} min",
+  "hms": "{h} h {m} min {s} s",
+  "graf_titulo": "Où cela tombe dans l'heure",
+  "leg_fraccion": "Part de l'heure",
+  "aria_graf": "Barre d'une heure avec des repères toutes les 15 minutes et leur équivalent décimal",
+  "regla": "BIPM, Le Système international d'unités (brochure sur le SI, 9e édition, 2019), unités hors SI dont l'usage est accepté : « minute, min, 1 min = 60 s » et « heure, h, 1 h = 60 min = 3600 s ».",
+  "voz_decimal": "Cela fait {x} heures décimales.",
+  "voz_horas": "Cela fait {t}."
+ },
+ "err": {
+  "modo": "Choisissez ce que vous voulez convertir.",
+  "horas": "Saisissez un nombre entier d'heures entre 0 et 9 999.",
+  "minutos": "Saisissez un nombre entier de minutes entre 0 et 59.",
+  "decimal": "Saisissez des heures décimales entre 0 et 9 999."
+ },
+ "cfg": {
+  "campos": {
+   "horas": {
+    "min": 0,
+    "max": 9999,
+    "rmin": 0,
+    "rmax": 24,
+    "paso_rango": 1,
+    "valor": 7
+   },
+   "minutos": {
+    "min": 0,
+    "max": 59,
+    "rmin": 0,
+    "rmax": 59,
+    "paso_rango": 1,
+    "valor": 45
+   },
+   "decimal": {
+    "min": 0,
+    "max": 9999,
+    "rmin": 0,
+    "rmax": 24,
+    "paso_rango": 0.01,
+    "valor": 2.33
+   }
+  }
+ }
+}

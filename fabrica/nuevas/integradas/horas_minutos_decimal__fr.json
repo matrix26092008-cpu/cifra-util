@@ -1,0 +1,187 @@
+{
+ "formula": {
+  "id": "horas_minutos_decimal__fr",
+  "descripcion": "Conversion d'heures et minutes en heures décimales (1 h 20 min = 1,33 h) et d'heures décimales en heures, minutes et secondes, avec 1 h = 60 min = 3600 s.",
+  "fuente": "BIPM, Le Système international d'unités (brochure sur le SI), 9e édition (2019), tableau des unités hors SI dont l'usage est accepté avec le SI : « minute, min, 1 min = 60 s » et « heure, h, 1 h = 60 min = 3600 s » (PDF ouvert le 21/12/2026)",
+  "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-FR.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "BIPM, Le Système international d'unités (brochure sur le SI), 9e édition, 2019, https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-FR.pdf (édition en français, ouverte le 21/12/2026), unités hors SI dont l'usage est accepté avec le SI : temps, minute, min, 1 min = 60 s ; heure, h, 1 h = 60 min = 3600 s. Tout le reste est de l'arithmétique ; l'arrondi du décimal à 2 chiffres et celui des secondes à la plus proche (.5 arrondi vers le haut) sont des conventions du calculateur. Les valeurs attendues viennent du calcul à la main."
+  ],
+  "formula": "heures décimales = heures + minutes / 60 ; dans l'autre sens, secondes totales = arrondi(heures décimales × 3600), heures = ⌊s/3600⌋, minutes = ⌊(s mod 3600)/60⌋, secondes = s mod 60",
+  "verificado_el": "2026-12-21",
+  "modulo": "horas_minutos_decimal",
+  "avisos_obligatorios": [
+   "1 h = 60 min = 3600 s"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "horas": 1,
+     "minutos": 30
+    },
+    "esperado": 90,
+    "esperado_detalle": {
+     "decimal": 1.5,
+     "decimal_2": 1.5,
+     "segundos_totales": 5400
+    },
+    "origen": "1 h 30 min = 1 + 30/60 = 1,5 h ; 90 min, à la main"
+   },
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "horas": 2,
+     "minutos": 20
+    },
+    "esperado": 140,
+    "esperado_detalle": {
+     "decimal": 2.3333333333,
+     "decimal_2": 2.33,
+     "segundos_totales": 8400
+    },
+    "origen": "2 h 20 min = 2 + 20/60 = 2 + 1/3 = 2,3333 h (2,33 arrondi) ; 140 min, à la main"
+   },
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "horas": 8,
+     "minutos": 15
+    },
+    "esperado": 495,
+    "esperado_detalle": {
+     "decimal": 8.25,
+     "decimal_2": 8.25,
+     "segundos_totales": 29700
+    },
+    "origen": "Un quart d'heure : 15 min = 0,25 h, donc 8 h 15 min = 8,25 h ; 8 · 60 + 15 = 495 min, à la main"
+   },
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "horas": 0,
+     "minutos": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "decimal": 0,
+     "decimal_2": 0,
+     "segundos_totales": 0
+    },
+    "origen": "Cas limite : 0 h 0 min = 0 h et 0 minute"
+   },
+   {
+    "entrada": {
+     "modo": "a_decimal",
+     "horas": 9999,
+     "minutos": 59
+    },
+    "esperado": 599999,
+    "esperado_detalle": {
+     "decimal": 9999.9833333333,
+     "decimal_2": 9999.98,
+     "segundos_totales": 35999940
+    },
+    "origen": "Cas limite du maximum : 9999 · 60 + 59 = 599 999 min ; 59/60 = 0,98333 h, à la main"
+   },
+   {
+    "entrada": {
+     "modo": "a_horas",
+     "decimal": 1.5
+    },
+    "esperado": 90,
+    "esperado_detalle": {
+     "horas": 1,
+     "minutos": 30,
+     "segundos": 0,
+     "decimal_2": 1.5,
+     "segundos_totales": 5400
+    },
+    "origen": "1,5 h = 1 h + 0,5 · 60 min = 1 h 30 min, à la main"
+   },
+   {
+    "entrada": {
+     "modo": "a_horas",
+     "decimal": 7.75
+    },
+    "esperado": 465,
+    "esperado_detalle": {
+     "horas": 7,
+     "minutos": 45,
+     "segundos": 0,
+     "segundos_totales": 27900
+    },
+    "origen": "7,75 h = 7 h + 0,75 · 60 min = 7 h 45 min ; 7 · 60 + 45 = 465 min, à la main"
+   },
+   {
+    "entrada": {
+     "modo": "a_horas",
+     "decimal": 2.33
+    },
+    "esperado": 139.8,
+    "esperado_detalle": {
+     "horas": 2,
+     "minutos": 19,
+     "segundos": 48,
+     "segundos_totales": 8388
+    },
+    "origen": "2,33 h · 3600 = 8388 s = 2 h (7200 s) + 1188 s = 2 h 19 min 48 s ; 8388/60 = 139,8 min, à la main"
+   },
+   {
+    "entrada": {
+     "modo": "a_horas",
+     "decimal": 0.01
+    },
+    "esperado": 0.6,
+    "esperado_detalle": {
+     "horas": 0,
+     "minutos": 0,
+     "segundos": 36,
+     "segundos_totales": 36
+    },
+    "origen": "Cas limite : 0,01 h · 3600 = 36 s = 0,6 min, à la main"
+   },
+   {
+    "entrada": {
+     "modo": "a_horas",
+     "decimal": 1.9999
+    },
+    "esperado": 120,
+    "esperado_detalle": {
+     "horas": 2,
+     "minutos": 0,
+     "segundos": 0,
+     "segundos_totales": 7200
+    },
+    "origen": "Cas limite d'arrondi : 1,9999 h · 3600 = 7199,64 s, arrondi à 7200 s = 2 h 0 min 0 s (l'arrondi à la seconde passe à l'heure suivante), à la main"
+   }
+  ],
+  "calculadora": "horas_minutos_decimal",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "tema": {
+  "id": "calc-horas-minutos-decimal-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "horas_minutos_decimal__fr",
+  "slug": "calculateur-heures-minutes-en-decimal",
+  "titulo_provisional": "Calculateur d'heures et minutes en décimal (et décimal en heures)",
+  "palabras_clave": [
+   "convertir heures et minutes en décimal",
+   "minutes en centièmes d'heure",
+   "calculateur heures décimales",
+   "1 heure 30 minutes en décimal",
+   "heures décimales en heures et minutes",
+   "convertir 7,75 heures en minutes",
+   "tableau minutes en centièmes",
+   "temps de travail en décimal",
+   "heure en centième"
+  ],
+  "grupo": "horas_minutos_decimal",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "dominios_nuevos": []
+}

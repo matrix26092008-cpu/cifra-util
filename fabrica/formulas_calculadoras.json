@@ -49137,6 +49137,4608 @@
    "referencias": [
     "National Weather Service, «Cold / Wind Chill Chart» (pagina aperta il 21/12/2026): esempio ufficiale, 0 °F e 15 mph danno −19 °F. https://www.weather.gov/safety/cold-wind-chill-chart"
    ]
+  },
+  {
+   "id": "peso_corporal_conversion",
+   "descripcion": "Convierte un peso entre kilogramos, libras y stones (también stones y libras, como 11 st 4 lb) con las definiciones exactas de la libra y del stone.",
+   "fuente": "BOE: Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida (tabla 1: el kilogramo es la unidad SI de masa); libra y stone según NIST SP 811, apéndice B.8 (1 lb = 0,45359237 kg) y la Weights and Measures Act 1985 (1 stone = 14 libras)",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BOE-A-2010-927, Real Decreto 2032/2009 (página abierta y leída el 21/12/2026): tabla 1, unidades SI básicas, «masa kilogramo kg»; el resto de unidades se definen respecto a él. https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+    "NIST SP 811, apéndice B.8 (página abierta y leída el 21/12/2026; fuente en inglés): «pound (avoirdupois) (lb) → kilogram (kg): 4.535 924 E-01» (valor exacto 0,45359237). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "legislation.gov.uk, Weights and Measures Act 1985, anexo 1, parte VI (página abierta y leída el 21/12/2026; fuente en inglés): «Stone = 14 pounds» y «POUND = 0.453 592 37 kilogram» (Measurement of mass or weight). https://www.legislation.gov.uk/ukpga/1985/72/schedule/1"
+   ],
+   "formula": "Todo pasa por el kilogramo: 1 lb = 0,45359237 kg; 1 st = 14 lb = 6,35029318 kg. Con stones y libras: kg = (stones · 14 + libras) · 0,45359237. Valor en destino = valor · (kg de la unidad de origen) / (kg de la unidad de destino)",
+   "verificado_el": "2026-12-21",
+   "modulo": "peso_corporal_conversion",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 70,
+      "de": "kg",
+      "a": "lb"
+     },
+     "esperado": 154.323584,
+     "esperado_detalle": {
+      "kg": 70.0,
+      "lb": 154.323584,
+      "st": 11.023113,
+      "st_enteras": 11,
+      "st_libras": 0.323584
+     },
+     "origen": "NIST SP 811 B.8: 1 lb = 0,45359237 kg exacto; 70 / 0,45359237 = 154,323584 lb; 70 / (14 · 0,45359237) = 11,023113 st, es decir 11 st y 154,323584 − 154 = 0,323584 lb"
+    },
+    {
+     "entrada": {
+      "valor": 150,
+      "de": "lb",
+      "a": "kg"
+     },
+     "esperado": 68.038856,
+     "esperado_detalle": {
+      "kg": 68.038856,
+      "lb": 150.0,
+      "st": 10.714286,
+      "st_enteras": 10,
+      "st_libras": 10.0
+     },
+     "origen": "NIST SP 811 B.8: 150 · 0,45359237 = 68,0388555 kg; 150 / 14 = 10,714286 st = 10 st 10 lb"
+    },
+    {
+     "entrada": {
+      "valor": 11,
+      "de": "st",
+      "a": "kg",
+      "libras": 4
+     },
+     "esperado": 71.667594,
+     "esperado_detalle": {
+      "kg": 71.667594,
+      "lb": 158.0,
+      "st": 11.285714,
+      "st_enteras": 11,
+      "st_libras": 4.0
+     },
+     "origen": "WMA 1985: 1 stone = 14 libras, luego 11 st 4 lb = 11 · 14 + 4 = 158 lb; 158 · 0,45359237 = 71,66759446 kg; 158 / 14 = 11,285714 st"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "st",
+      "a": "kg"
+     },
+     "esperado": 6.350293,
+     "esperado_detalle": {
+      "kg": 6.350293,
+      "lb": 14.0,
+      "st": 1.0,
+      "st_enteras": 1,
+      "st_libras": 0.0
+     },
+     "origen": "WMA 1985: 1 stone = 14 libras = 14 · 0,45359237 = 6,35029318 kg exacto"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "kg",
+      "a": "lb"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "kg": 0.0,
+      "lb": 0.0,
+      "st": 0.0,
+      "st_enteras": 0,
+      "st_libras": 0.0
+     },
+     "origen": "Límite: peso 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "kg",
+      "a": "st"
+     },
+     "esperado": 15.747304,
+     "esperado_detalle": {
+      "kg": 100.0,
+      "lb": 220.462262,
+      "st": 15.747304,
+      "st_enteras": 15,
+      "st_libras": 10.462262
+     },
+     "origen": "100 / 0,45359237 = 220,462262 lb; 220,462262 / 14 = 15,747304 st: 15 st y 220,462262 − 210 = 10,462262 lb"
+    },
+    {
+     "entrada": {
+      "valor": 13,
+      "de": "st",
+      "a": "lb",
+      "libras": 14
+     },
+     "esperado": 196.0,
+     "esperado_detalle": {
+      "kg": 88.904105,
+      "lb": 196.0,
+      "st": 14.0,
+      "st_enteras": 14,
+      "st_libras": 0.0
+     },
+     "origen": "Límite de acarreo: 13 st 14 lb = 13 · 14 + 14 = 196 lb = exactamente 14 st (0 lb sueltas); 196 · 0,45359237 = 88,90409252 kg"
+    }
+   ]
+  },
+  {
+   "id": "peso_corporal_conversion__de",
+   "descripcion": "Rechnet ein Gewicht zwischen Kilogramm, Pound und Stone (auch Stones und Pfund, etwa 11 st 4 lb) mit den exakten Definitionen von Pound und Stone um.",
+   "fuente": "Einheitenverordnung (EinhV), Anlage 1 (Kilogramm und Gramm als gesetzliche Masseeinheiten); Pound und Stone nach NIST SP 811, Anhang B.8 (1 lb = 0,45359237 kg) und der Weights and Measures Act 1985 (1 Stone = 14 Pound)",
+   "url_fuente": "https://www.gesetze-im-internet.de/einhv/BJNR022720985.html",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Einheitenverordnung (EinhV), Anlage 1 (Seite geöffnet und gelesen am 21.12.2026): Nr. 23 «Kilogramm kg Masse» und Nr. 15 «Gramm g Masse». https://www.gesetze-im-internet.de/einhv/BJNR022720985.html",
+    "NIST SP 811, Anhang B.8 (Seite geöffnet und gelesen am 21.12.2026; englisch): «pound (avoirdupois) (lb) → kilogram (kg): 4.535 924 E-01» (exakter Wert 0,45359237). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "legislation.gov.uk, Weights and Measures Act 1985, Anlage 1, Teil VI (Seite geöffnet und gelesen am 21.12.2026; englisch): «Stone = 14 pounds» und «POUND = 0.453 592 37 kilogram» (Measurement of mass or weight). https://www.legislation.gov.uk/ukpga/1985/72/schedule/1"
+   ],
+   "formula": "Alles läuft über das Kilogramm: 1 lb = 0,45359237 kg; 1 st = 14 lb = 6,35029318 kg. Mit Stones und Pfund: kg = (Stones · 14 + Pfund) · 0,45359237. Ergebnis = Wert · (kg der Ausgangseinheit) / (kg der Zieleinheit)",
+   "verificado_el": "2026-12-21",
+   "modulo": "peso_corporal_conversion",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 70,
+      "de": "kg",
+      "a": "lb"
+     },
+     "esperado": 154.323584,
+     "esperado_detalle": {
+      "kg": 70.0,
+      "lb": 154.323584,
+      "st": 11.023113,
+      "st_enteras": 11,
+      "st_libras": 0.323584
+     },
+     "origen": "NIST SP 811 B.8: 1 lb = 0,45359237 kg exacto; 70 / 0,45359237 = 154,323584 lb; 70 / (14 · 0,45359237) = 11,023113 st, es decir 11 st y 154,323584 − 154 = 0,323584 lb"
+    },
+    {
+     "entrada": {
+      "valor": 150,
+      "de": "lb",
+      "a": "kg"
+     },
+     "esperado": 68.038856,
+     "esperado_detalle": {
+      "kg": 68.038856,
+      "lb": 150.0,
+      "st": 10.714286,
+      "st_enteras": 10,
+      "st_libras": 10.0
+     },
+     "origen": "NIST SP 811 B.8: 150 · 0,45359237 = 68,0388555 kg; 150 / 14 = 10,714286 st = 10 st 10 lb"
+    },
+    {
+     "entrada": {
+      "valor": 11,
+      "de": "st",
+      "a": "kg",
+      "libras": 4
+     },
+     "esperado": 71.667594,
+     "esperado_detalle": {
+      "kg": 71.667594,
+      "lb": 158.0,
+      "st": 11.285714,
+      "st_enteras": 11,
+      "st_libras": 4.0
+     },
+     "origen": "WMA 1985: 1 stone = 14 libras, luego 11 st 4 lb = 11 · 14 + 4 = 158 lb; 158 · 0,45359237 = 71,66759446 kg; 158 / 14 = 11,285714 st"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "st",
+      "a": "kg"
+     },
+     "esperado": 6.350293,
+     "esperado_detalle": {
+      "kg": 6.350293,
+      "lb": 14.0,
+      "st": 1.0,
+      "st_enteras": 1,
+      "st_libras": 0.0
+     },
+     "origen": "WMA 1985: 1 stone = 14 libras = 14 · 0,45359237 = 6,35029318 kg exacto"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "kg",
+      "a": "lb"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "kg": 0.0,
+      "lb": 0.0,
+      "st": 0.0,
+      "st_enteras": 0,
+      "st_libras": 0.0
+     },
+     "origen": "Límite: peso 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "kg",
+      "a": "st"
+     },
+     "esperado": 15.747304,
+     "esperado_detalle": {
+      "kg": 100.0,
+      "lb": 220.462262,
+      "st": 15.747304,
+      "st_enteras": 15,
+      "st_libras": 10.462262
+     },
+     "origen": "100 / 0,45359237 = 220,462262 lb; 220,462262 / 14 = 15,747304 st: 15 st y 220,462262 − 210 = 10,462262 lb"
+    },
+    {
+     "entrada": {
+      "valor": 13,
+      "de": "st",
+      "a": "lb",
+      "libras": 14
+     },
+     "esperado": 196.0,
+     "esperado_detalle": {
+      "kg": 88.904105,
+      "lb": 196.0,
+      "st": 14.0,
+      "st_enteras": 14,
+      "st_libras": 0.0
+     },
+     "origen": "Límite de acarreo: 13 st 14 lb = 13 · 14 + 14 = 196 lb = exactamente 14 st (0 lb sueltas); 196 · 0,45359237 = 88,90409252 kg"
+    }
+   ],
+   "calculadora": "peso_corporal_conversion",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "peso_corporal_conversion__en-gb",
+   "descripcion": "Converts a weight between kilograms, pounds and stone (also stone and pounds, such as 11 st 4 lb) using the exact definitions of the pound and the stone.",
+   "fuente": "UK legislation: Weights and Measures Act 1985, Schedule 1, Part VI («Stone = 14 pounds», «POUND = 0.453 592 37 kilogram»); the kilogram as the SI unit of mass per the BIPM SI Brochure and NIST SP 811, appendix B.8",
+   "url_fuente": "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "legislation.gov.uk, Weights and Measures Act 1985, Schedule 1, Part VI (page opened and read on 21 December 2026): «Stone = 14 pounds» and «POUND = 0.453 592 37 kilogram» (Measurement of mass or weight). https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+    "NIST SP 811, appendix B.8 (page opened and read on 21 December 2026): «pound (avoirdupois) (lb) → kilogram (kg): 4.535 924 E-01» (exact value 0.45359237). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "BIPM, The International System of Units (SI), 9th edition (PDF opened and read on): «The kilogram, symbol kg, is the SI unit of mass.» https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+   ],
+   "formula": "Everything goes through the kilogram: 1 lb = 0.45359237 kg; 1 st = 14 lb = 6.35029318 kg. With stones and pounds: kg = (stones · 14 + pounds) · 0.45359237. Result = value · (kg of the source unit) / (kg of the target unit)",
+   "verificado_el": "2026-12-21",
+   "modulo": "peso_corporal_conversion",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 70,
+      "de": "kg",
+      "a": "lb"
+     },
+     "esperado": 154.323584,
+     "esperado_detalle": {
+      "kg": 70.0,
+      "lb": 154.323584,
+      "st": 11.023113,
+      "st_enteras": 11,
+      "st_libras": 0.323584
+     },
+     "origen": "NIST SP 811 B.8: 1 lb = 0,45359237 kg exacto; 70 / 0,45359237 = 154,323584 lb; 70 / (14 · 0,45359237) = 11,023113 st, es decir 11 st y 154,323584 − 154 = 0,323584 lb"
+    },
+    {
+     "entrada": {
+      "valor": 150,
+      "de": "lb",
+      "a": "kg"
+     },
+     "esperado": 68.038856,
+     "esperado_detalle": {
+      "kg": 68.038856,
+      "lb": 150.0,
+      "st": 10.714286,
+      "st_enteras": 10,
+      "st_libras": 10.0
+     },
+     "origen": "NIST SP 811 B.8: 150 · 0,45359237 = 68,0388555 kg; 150 / 14 = 10,714286 st = 10 st 10 lb"
+    },
+    {
+     "entrada": {
+      "valor": 11,
+      "de": "st",
+      "a": "kg",
+      "libras": 4
+     },
+     "esperado": 71.667594,
+     "esperado_detalle": {
+      "kg": 71.667594,
+      "lb": 158.0,
+      "st": 11.285714,
+      "st_enteras": 11,
+      "st_libras": 4.0
+     },
+     "origen": "WMA 1985: 1 stone = 14 libras, luego 11 st 4 lb = 11 · 14 + 4 = 158 lb; 158 · 0,45359237 = 71,66759446 kg; 158 / 14 = 11,285714 st"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "st",
+      "a": "kg"
+     },
+     "esperado": 6.350293,
+     "esperado_detalle": {
+      "kg": 6.350293,
+      "lb": 14.0,
+      "st": 1.0,
+      "st_enteras": 1,
+      "st_libras": 0.0
+     },
+     "origen": "WMA 1985: 1 stone = 14 libras = 14 · 0,45359237 = 6,35029318 kg exacto"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "kg",
+      "a": "lb"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "kg": 0.0,
+      "lb": 0.0,
+      "st": 0.0,
+      "st_enteras": 0,
+      "st_libras": 0.0
+     },
+     "origen": "Límite: peso 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "kg",
+      "a": "st"
+     },
+     "esperado": 15.747304,
+     "esperado_detalle": {
+      "kg": 100.0,
+      "lb": 220.462262,
+      "st": 15.747304,
+      "st_enteras": 15,
+      "st_libras": 10.462262
+     },
+     "origen": "100 / 0,45359237 = 220,462262 lb; 220,462262 / 14 = 15,747304 st: 15 st y 220,462262 − 210 = 10,462262 lb"
+    },
+    {
+     "entrada": {
+      "valor": 13,
+      "de": "st",
+      "a": "lb",
+      "libras": 14
+     },
+     "esperado": 196.0,
+     "esperado_detalle": {
+      "kg": 88.904105,
+      "lb": 196.0,
+      "st": 14.0,
+      "st_enteras": 14,
+      "st_libras": 0.0
+     },
+     "origen": "Límite de acarreo: 13 st 14 lb = 13 · 14 + 14 = 196 lb = exactamente 14 st (0 lb sueltas); 196 · 0,45359237 = 88,90409252 kg"
+    }
+   ],
+   "calculadora": "peso_corporal_conversion",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "peso_corporal_conversion__en-us",
+   "descripcion": "Converts a weight between kilograms, pounds and stone (also stone and pounds, such as 11 st 4 lb) using the exact definitions of the pound and the stone.",
+   "fuente": "NIST (National Institute of Standards and Technology): Guide for the Use of the International System of Units, SP 811, appendix B.8, conversion factors (pound = 0.45359237 kg exactly); stone = 14 pounds per the Weights and Measures Act 1985, Schedule 1",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, appendix B.8 (page opened and read on December 21, 2026): «pound (avoirdupois) (lb) → kilogram (kg): 4.535 924 E-01» (exact value 0.45359237). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "legislation.gov.uk, Weights and Measures Act 1985, Schedule 1, Part VI (page opened and read on December 21, 2026): «Stone = 14 pounds» and «POUND = 0.453 592 37 kilogram» (Measurement of mass or weight); the stone is a British unit that NIST does not list. https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+    "BIPM, The International System of Units (SI), 9th edition (PDF opened and read on): «The kilogram, symbol kg, is the SI unit of mass.» https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+   ],
+   "formula": "Everything goes through the kilogram: 1 lb = 0.45359237 kg; 1 st = 14 lb = 6.35029318 kg. With stones and pounds: kg = (stones · 14 + pounds) · 0.45359237. Result = value · (kg of the source unit) / (kg of the target unit)",
+   "verificado_el": "2026-12-21",
+   "modulo": "peso_corporal_conversion",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 70,
+      "de": "kg",
+      "a": "lb"
+     },
+     "esperado": 154.323584,
+     "esperado_detalle": {
+      "kg": 70.0,
+      "lb": 154.323584,
+      "st": 11.023113,
+      "st_enteras": 11,
+      "st_libras": 0.323584
+     },
+     "origen": "NIST SP 811 B.8: 1 lb = 0,45359237 kg exacto; 70 / 0,45359237 = 154,323584 lb; 70 / (14 · 0,45359237) = 11,023113 st, es decir 11 st y 154,323584 − 154 = 0,323584 lb"
+    },
+    {
+     "entrada": {
+      "valor": 150,
+      "de": "lb",
+      "a": "kg"
+     },
+     "esperado": 68.038856,
+     "esperado_detalle": {
+      "kg": 68.038856,
+      "lb": 150.0,
+      "st": 10.714286,
+      "st_enteras": 10,
+      "st_libras": 10.0
+     },
+     "origen": "NIST SP 811 B.8: 150 · 0,45359237 = 68,0388555 kg; 150 / 14 = 10,714286 st = 10 st 10 lb"
+    },
+    {
+     "entrada": {
+      "valor": 11,
+      "de": "st",
+      "a": "kg",
+      "libras": 4
+     },
+     "esperado": 71.667594,
+     "esperado_detalle": {
+      "kg": 71.667594,
+      "lb": 158.0,
+      "st": 11.285714,
+      "st_enteras": 11,
+      "st_libras": 4.0
+     },
+     "origen": "WMA 1985: 1 stone = 14 libras, luego 11 st 4 lb = 11 · 14 + 4 = 158 lb; 158 · 0,45359237 = 71,66759446 kg; 158 / 14 = 11,285714 st"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "st",
+      "a": "kg"
+     },
+     "esperado": 6.350293,
+     "esperado_detalle": {
+      "kg": 6.350293,
+      "lb": 14.0,
+      "st": 1.0,
+      "st_enteras": 1,
+      "st_libras": 0.0
+     },
+     "origen": "WMA 1985: 1 stone = 14 libras = 14 · 0,45359237 = 6,35029318 kg exacto"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "kg",
+      "a": "lb"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "kg": 0.0,
+      "lb": 0.0,
+      "st": 0.0,
+      "st_enteras": 0,
+      "st_libras": 0.0
+     },
+     "origen": "Límite: peso 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "kg",
+      "a": "st"
+     },
+     "esperado": 15.747304,
+     "esperado_detalle": {
+      "kg": 100.0,
+      "lb": 220.462262,
+      "st": 15.747304,
+      "st_enteras": 15,
+      "st_libras": 10.462262
+     },
+     "origen": "100 / 0,45359237 = 220,462262 lb; 220,462262 / 14 = 15,747304 st: 15 st y 220,462262 − 210 = 10,462262 lb"
+    },
+    {
+     "entrada": {
+      "valor": 13,
+      "de": "st",
+      "a": "lb",
+      "libras": 14
+     },
+     "esperado": 196.0,
+     "esperado_detalle": {
+      "kg": 88.904105,
+      "lb": 196.0,
+      "st": 14.0,
+      "st_enteras": 14,
+      "st_libras": 0.0
+     },
+     "origen": "Límite de acarreo: 13 st 14 lb = 13 · 14 + 14 = 196 lb = exactamente 14 st (0 lb sueltas); 196 · 0,45359237 = 88,90409252 kg"
+    }
+   ],
+   "calculadora": "peso_corporal_conversion",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "peso_corporal_conversion__fr",
+   "descripcion": "Convertit un poids entre kilogrammes, livres et stones (aussi stones et livres, par exemple 11 st 4 lb) avec les définitions exactes de la livre et du stone.",
+   "fuente": "BIPM (Bureau international des poids et mesures) : Le Système international d'unités (SI), brochure, 9e édition (le kilogramme est l'unité SI de masse), et pour la livre et le stone NIST SP 811, annexe B.8 (1 lb = 0,45359237 kg) et la Weights and Measures Act 1985 (1 stone = 14 livres)",
+   "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BIPM, The International System of Units (SI), 9e édition (PDF ouvert et lu le ; en anglais) : «The kilogram, symbol kg, is the SI unit of mass.» https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+    "NIST SP 811, annexe B.8 (page ouverte et lue le 21/12/2026 ; en anglais) : «pound (avoirdupois) (lb) → kilogram (kg): 4.535 924 E-01» (valeur exacte 0,45359237). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "legislation.gov.uk, Weights and Measures Act 1985, annexe 1, partie VI (page ouverte et lue le 21/12/2026 ; en anglais) : «Stone = 14 pounds» et «POUND = 0.453 592 37 kilogram» (Measurement of mass or weight). https://www.legislation.gov.uk/ukpga/1985/72/schedule/1"
+   ],
+   "formula": "Tout passe par le kilogramme : 1 lb = 0,45359237 kg ; 1 st = 14 lb = 6,35029318 kg. Avec stones et livres : kg = (stones · 14 + livres) · 0,45359237. Valeur d'arrivée = valeur · (kg de l'unité de départ) / (kg de l'unité d'arrivée)",
+   "verificado_el": "2026-12-21",
+   "modulo": "peso_corporal_conversion",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 70,
+      "de": "kg",
+      "a": "lb"
+     },
+     "esperado": 154.323584,
+     "esperado_detalle": {
+      "kg": 70.0,
+      "lb": 154.323584,
+      "st": 11.023113,
+      "st_enteras": 11,
+      "st_libras": 0.323584
+     },
+     "origen": "NIST SP 811 B.8: 1 lb = 0,45359237 kg exacto; 70 / 0,45359237 = 154,323584 lb; 70 / (14 · 0,45359237) = 11,023113 st, es decir 11 st y 154,323584 − 154 = 0,323584 lb"
+    },
+    {
+     "entrada": {
+      "valor": 150,
+      "de": "lb",
+      "a": "kg"
+     },
+     "esperado": 68.038856,
+     "esperado_detalle": {
+      "kg": 68.038856,
+      "lb": 150.0,
+      "st": 10.714286,
+      "st_enteras": 10,
+      "st_libras": 10.0
+     },
+     "origen": "NIST SP 811 B.8: 150 · 0,45359237 = 68,0388555 kg; 150 / 14 = 10,714286 st = 10 st 10 lb"
+    },
+    {
+     "entrada": {
+      "valor": 11,
+      "de": "st",
+      "a": "kg",
+      "libras": 4
+     },
+     "esperado": 71.667594,
+     "esperado_detalle": {
+      "kg": 71.667594,
+      "lb": 158.0,
+      "st": 11.285714,
+      "st_enteras": 11,
+      "st_libras": 4.0
+     },
+     "origen": "WMA 1985: 1 stone = 14 libras, luego 11 st 4 lb = 11 · 14 + 4 = 158 lb; 158 · 0,45359237 = 71,66759446 kg; 158 / 14 = 11,285714 st"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "st",
+      "a": "kg"
+     },
+     "esperado": 6.350293,
+     "esperado_detalle": {
+      "kg": 6.350293,
+      "lb": 14.0,
+      "st": 1.0,
+      "st_enteras": 1,
+      "st_libras": 0.0
+     },
+     "origen": "WMA 1985: 1 stone = 14 libras = 14 · 0,45359237 = 6,35029318 kg exacto"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "kg",
+      "a": "lb"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "kg": 0.0,
+      "lb": 0.0,
+      "st": 0.0,
+      "st_enteras": 0,
+      "st_libras": 0.0
+     },
+     "origen": "Límite: peso 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "kg",
+      "a": "st"
+     },
+     "esperado": 15.747304,
+     "esperado_detalle": {
+      "kg": 100.0,
+      "lb": 220.462262,
+      "st": 15.747304,
+      "st_enteras": 15,
+      "st_libras": 10.462262
+     },
+     "origen": "100 / 0,45359237 = 220,462262 lb; 220,462262 / 14 = 15,747304 st: 15 st y 220,462262 − 210 = 10,462262 lb"
+    },
+    {
+     "entrada": {
+      "valor": 13,
+      "de": "st",
+      "a": "lb",
+      "libras": 14
+     },
+     "esperado": 196.0,
+     "esperado_detalle": {
+      "kg": 88.904105,
+      "lb": 196.0,
+      "st": 14.0,
+      "st_enteras": 14,
+      "st_libras": 0.0
+     },
+     "origen": "Límite de acarreo: 13 st 14 lb = 13 · 14 + 14 = 196 lb = exactamente 14 st (0 lb sueltas); 196 · 0,45359237 = 88,90409252 kg"
+    }
+   ],
+   "calculadora": "peso_corporal_conversion",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "peso_corporal_conversion__it",
+   "descripcion": "Converte un peso tra chilogrammi, libbre e stone (anche stone e libbre, per esempio 11 st 4 lb) con le definizioni esatte della libbra e dello stone.",
+   "fuente": "BIPM (Bureau international des poids et mesures): The International System of Units (SI), opuscolo, 9a edizione (il chilogrammo è l'unità SI di massa), e per libbra e stone NIST SP 811, appendice B.8 (1 lb = 0,45359237 kg) e la Weights and Measures Act 1985 (1 stone = 14 libbre)",
+   "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BIPM, The International System of Units (SI), 9a edizione (PDF aperto e letto il; in inglese): «The kilogram, symbol kg, is the SI unit of mass.» https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+    "NIST SP 811, appendice B.8 (pagina aperta e letta il 21/12/2026; in inglese): «pound (avoirdupois) (lb) → kilogram (kg): 4.535 924 E-01» (valore esatto 0,45359237). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "legislation.gov.uk, Weights and Measures Act 1985, allegato 1, parte VI (pagina aperta e letta il 21/12/2026; in inglese): «Stone = 14 pounds» e «POUND = 0.453 592 37 kilogram» (Measurement of mass or weight). https://www.legislation.gov.uk/ukpga/1985/72/schedule/1"
+   ],
+   "formula": "Tutto passa per il chilogrammo: 1 lb = 0,45359237 kg; 1 st = 14 lb = 6,35029318 kg. Con stone e libbre: kg = (stone · 14 + libbre) · 0,45359237. Valore di arrivo = valore · (kg dell'unità di partenza) / (kg dell'unità di arrivo)",
+   "verificado_el": "2026-12-21",
+   "modulo": "peso_corporal_conversion",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 70,
+      "de": "kg",
+      "a": "lb"
+     },
+     "esperado": 154.323584,
+     "esperado_detalle": {
+      "kg": 70.0,
+      "lb": 154.323584,
+      "st": 11.023113,
+      "st_enteras": 11,
+      "st_libras": 0.323584
+     },
+     "origen": "NIST SP 811 B.8: 1 lb = 0,45359237 kg exacto; 70 / 0,45359237 = 154,323584 lb; 70 / (14 · 0,45359237) = 11,023113 st, es decir 11 st y 154,323584 − 154 = 0,323584 lb"
+    },
+    {
+     "entrada": {
+      "valor": 150,
+      "de": "lb",
+      "a": "kg"
+     },
+     "esperado": 68.038856,
+     "esperado_detalle": {
+      "kg": 68.038856,
+      "lb": 150.0,
+      "st": 10.714286,
+      "st_enteras": 10,
+      "st_libras": 10.0
+     },
+     "origen": "NIST SP 811 B.8: 150 · 0,45359237 = 68,0388555 kg; 150 / 14 = 10,714286 st = 10 st 10 lb"
+    },
+    {
+     "entrada": {
+      "valor": 11,
+      "de": "st",
+      "a": "kg",
+      "libras": 4
+     },
+     "esperado": 71.667594,
+     "esperado_detalle": {
+      "kg": 71.667594,
+      "lb": 158.0,
+      "st": 11.285714,
+      "st_enteras": 11,
+      "st_libras": 4.0
+     },
+     "origen": "WMA 1985: 1 stone = 14 libras, luego 11 st 4 lb = 11 · 14 + 4 = 158 lb; 158 · 0,45359237 = 71,66759446 kg; 158 / 14 = 11,285714 st"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "st",
+      "a": "kg"
+     },
+     "esperado": 6.350293,
+     "esperado_detalle": {
+      "kg": 6.350293,
+      "lb": 14.0,
+      "st": 1.0,
+      "st_enteras": 1,
+      "st_libras": 0.0
+     },
+     "origen": "WMA 1985: 1 stone = 14 libras = 14 · 0,45359237 = 6,35029318 kg exacto"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "kg",
+      "a": "lb"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "kg": 0.0,
+      "lb": 0.0,
+      "st": 0.0,
+      "st_enteras": 0,
+      "st_libras": 0.0
+     },
+     "origen": "Límite: peso 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "kg",
+      "a": "st"
+     },
+     "esperado": 15.747304,
+     "esperado_detalle": {
+      "kg": 100.0,
+      "lb": 220.462262,
+      "st": 15.747304,
+      "st_enteras": 15,
+      "st_libras": 10.462262
+     },
+     "origen": "100 / 0,45359237 = 220,462262 lb; 220,462262 / 14 = 15,747304 st: 15 st y 220,462262 − 210 = 10,462262 lb"
+    },
+    {
+     "entrada": {
+      "valor": 13,
+      "de": "st",
+      "a": "lb",
+      "libras": 14
+     },
+     "esperado": 196.0,
+     "esperado_detalle": {
+      "kg": 88.904105,
+      "lb": 196.0,
+      "st": 14.0,
+      "st_enteras": 14,
+      "st_libras": 0.0
+     },
+     "origen": "Límite de acarreo: 13 st 14 lb = 13 · 14 + 14 = 196 lb = exactamente 14 st (0 lb sueltas); 196 · 0,45359237 = 88,90409252 kg"
+    }
+   ],
+   "calculadora": "peso_corporal_conversion",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "potencia_conversion",
+   "descripcion": "Convierte una potencia entre vatios, kilovatios, caballos de vapor métricos (CV), hp mecánicos y hp eléctricos con las definiciones exactas de cada caballo.",
+   "fuente": "BOE: Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida (tabla 3: vatio = J/s); caballo de vapor métrico y caballos de potencia según NIST SP 811, apéndice B.8 (735,4988 W; 745,6999 W; 746 W)",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BOE-A-2010-927, Real Decreto 2032/2009 (página abierta y leída el 21/12/2026): tabla 3, unidades SI derivadas con nombre propio, «vatio W J/s»; el caballo de vapor no figura en sus tablas. https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+    "NIST SP 811, apéndice B.8 (página abierta y leída el 21/12/2026; fuente en inglés): «horsepower (550 ft · lbf/s) (hp) → watt (W): 7.456 999 E+02», «horsepower (electric) → watt: 7.46 E+02», «horsepower (metric) → watt: 7.354 988 E+02» y «kilogram-force (kgf) → newton (N): 9.806 65 E+00». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "BIPM, The International System of Units (SI), 9.ª edición, tabla 4 (PDF abierto y leído el; fuente en inglés): «power, radiant flux: watt, W, J/s». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+   ],
+   "formula": "Todo pasa por el vatio: 1 kW = 1000 W; 1 CV = 75 kgf·m/s = 75 · 9,80665 W = 735,49875 W; 1 hp = 550 ft·lbf/s = 550 · 0,3048 · 0,45359237 · 9,80665 W = 745,69987158 W; 1 hp eléctrico = 746 W. Valor en destino = valor · (W de la unidad de origen) / (W de la unidad de destino)",
+   "verificado_el": "2026-12-21",
+   "modulo": "potencia_conversion",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "kW",
+      "a": "CV"
+     },
+     "esperado": 135.962162,
+     "esperado_detalle": {
+      "W": 100000.0,
+      "kW": 100.0,
+      "CV": 135.962162,
+      "hp": 134.102209,
+      "hp_e": 134.048257
+     },
+     "origen": "1 CV = 75 kgf·m/s = 75 · 9,80665 = 735,49875 W (NIST B.8: 7.354 988 E+02 W; kgf = 9.806 65 N exacto); 100 000 / 735,49875 = 135,962162 CV; 100 000 / 745,699872 = 134,102209 hp; 100 000 / 746 = 134,048257 hp eléctricos"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "hp",
+      "a": "W"
+     },
+     "esperado": 745.699872,
+     "esperado_detalle": {
+      "W": 745.699872,
+      "kW": 0.7457,
+      "CV": 1.01387,
+      "hp": 1.0,
+      "hp_e": 0.999598
+     },
+     "origen": "NIST SP 811 B.8: 1 hp = 550 ft·lbf/s = 7.456 999 E+02 W; exacto 550 · 0,3048 m · (0,45359237 kg · 9,80665 m/s²) = 167,64 · 4,4482216152605 = 745,699872 W; 745,699872 / 735,49875 = 1,01387 CV"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "CV",
+      "a": "W"
+     },
+     "esperado": 735.49875,
+     "esperado_detalle": {
+      "W": 735.49875,
+      "kW": 0.735499,
+      "CV": 1.0,
+      "hp": 0.98632,
+      "hp_e": 0.985923
+     },
+     "origen": "75 kgf·m/s con kgf = 9,80665 N (NIST B.8): 75 · 9,80665 = 735,49875 W; 735,49875 / 745,699872 = 0,98632 hp; 735,49875 / 746 = 0,985923 hp eléctricos"
+    },
+    {
+     "entrada": {
+      "valor": 150,
+      "de": "CV",
+      "a": "kW"
+     },
+     "esperado": 110.324812,
+     "esperado_detalle": {
+      "W": 110324.8125,
+      "kW": 110.324812,
+      "CV": 150.0,
+      "hp": 147.948011,
+      "hp_e": 147.888489
+     },
+     "origen": "150 · 735,49875 = 110 324,8125 W = 110,324813 kW; 110 324,8125 / 745,699872 = 147,948011 hp"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "W",
+      "a": "kW"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "W": 0.0,
+      "kW": 0.0,
+      "CV": 0.0,
+      "hp": 0.0,
+      "hp_e": 0.0
+     },
+     "origen": "Límite: potencia 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "hp_e",
+      "a": "W"
+     },
+     "esperado": 746.0,
+     "esperado_detalle": {
+      "W": 746.0,
+      "kW": 0.746,
+      "CV": 1.014278,
+      "hp": 1.000402,
+      "hp_e": 1.0
+     },
+     "origen": "NIST SP 811 B.8: «horsepower (electric) → watt: 7.46 E+02», es decir 746 W exactos; 746 / 745,699872 = 1,000402 hp; 746 / 735,49875 = 1,014278 CV"
+    },
+    {
+     "entrada": {
+      "valor": 1500,
+      "de": "W",
+      "a": "kW"
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "W": 1500.0,
+      "kW": 1.5,
+      "CV": 2.039432,
+      "hp": 2.011533,
+      "hp_e": 2.010724
+     },
+     "origen": "BOE RD 2032/2009 y SI: 1 kW = 1000 W, luego 1500 W = 1,5 kW; 1500 / 735,49875 = 2,039432 CV; 1500 / 745,699872 = 2,011533 hp"
+    }
+   ]
+  },
+  {
+   "id": "potencia_conversion__de",
+   "descripcion": "Rechnet eine Leistung zwischen Watt, Kilowatt, metrischer Pferdestärke (PS), mechanischem und elektrischem Horsepower (hp) mit den exakten Definitionen um.",
+   "fuente": "Einheitenverordnung (EinhV), Anlage 1 (Watt als gesetzliche Einheit der Leistung); Pferdestärke und Horsepower nach NIST SP 811, Anhang B.8 (735,4988 W; 745,6999 W; 746 W)",
+   "url_fuente": "https://www.gesetze-im-internet.de/einhv/BJNR022720985.html",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Einheitenverordnung (EinhV), Anlage 1 (Seite geöffnet und gelesen am 21.12.2026): Nr. 50 «Watt W Leistung, Energiestrom»; die Pferdestärke steht nicht in der Anlage. https://www.gesetze-im-internet.de/einhv/BJNR022720985.html",
+    "NIST SP 811, Anhang B.8 (Seite geöffnet und gelesen am 21.12.2026; englisch): «horsepower (550 ft · lbf/s) (hp) → watt (W): 7.456 999 E+02», «horsepower (electric) → watt: 7.46 E+02», «horsepower (metric) → watt: 7.354 988 E+02» und «kilogram-force (kgf) → newton (N): 9.806 65 E+00». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "BIPM, The International System of Units (SI), 9. Ausgabe, Tabelle 4 (PDF geöffnet und gelesen am; englisch): «power, radiant flux: watt, W, J/s». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+   ],
+   "formula": "Alles läuft über das Watt: 1 kW = 1000 W; 1 PS = 75 kgf·m/s = 75 · 9,80665 W = 735,49875 W; 1 hp = 550 ft·lbf/s = 550 · 0,3048 · 0,45359237 · 9,80665 W = 745,69987158 W; 1 elektrisches hp = 746 W. Ergebnis = Wert · (W der Ausgangseinheit) / (W der Zieleinheit)",
+   "verificado_el": "2026-12-21",
+   "modulo": "potencia_conversion",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "kW",
+      "a": "CV"
+     },
+     "esperado": 135.962162,
+     "esperado_detalle": {
+      "W": 100000.0,
+      "kW": 100.0,
+      "CV": 135.962162,
+      "hp": 134.102209,
+      "hp_e": 134.048257
+     },
+     "origen": "1 CV = 75 kgf·m/s = 75 · 9,80665 = 735,49875 W (NIST B.8: 7.354 988 E+02 W; kgf = 9.806 65 N exacto); 100 000 / 735,49875 = 135,962162 CV; 100 000 / 745,699872 = 134,102209 hp; 100 000 / 746 = 134,048257 hp eléctricos"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "hp",
+      "a": "W"
+     },
+     "esperado": 745.699872,
+     "esperado_detalle": {
+      "W": 745.699872,
+      "kW": 0.7457,
+      "CV": 1.01387,
+      "hp": 1.0,
+      "hp_e": 0.999598
+     },
+     "origen": "NIST SP 811 B.8: 1 hp = 550 ft·lbf/s = 7.456 999 E+02 W; exacto 550 · 0,3048 m · (0,45359237 kg · 9,80665 m/s²) = 167,64 · 4,4482216152605 = 745,699872 W; 745,699872 / 735,49875 = 1,01387 CV"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "CV",
+      "a": "W"
+     },
+     "esperado": 735.49875,
+     "esperado_detalle": {
+      "W": 735.49875,
+      "kW": 0.735499,
+      "CV": 1.0,
+      "hp": 0.98632,
+      "hp_e": 0.985923
+     },
+     "origen": "75 kgf·m/s con kgf = 9,80665 N (NIST B.8): 75 · 9,80665 = 735,49875 W; 735,49875 / 745,699872 = 0,98632 hp; 735,49875 / 746 = 0,985923 hp eléctricos"
+    },
+    {
+     "entrada": {
+      "valor": 150,
+      "de": "CV",
+      "a": "kW"
+     },
+     "esperado": 110.324812,
+     "esperado_detalle": {
+      "W": 110324.8125,
+      "kW": 110.324812,
+      "CV": 150.0,
+      "hp": 147.948011,
+      "hp_e": 147.888489
+     },
+     "origen": "150 · 735,49875 = 110 324,8125 W = 110,324813 kW; 110 324,8125 / 745,699872 = 147,948011 hp"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "W",
+      "a": "kW"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "W": 0.0,
+      "kW": 0.0,
+      "CV": 0.0,
+      "hp": 0.0,
+      "hp_e": 0.0
+     },
+     "origen": "Límite: potencia 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "hp_e",
+      "a": "W"
+     },
+     "esperado": 746.0,
+     "esperado_detalle": {
+      "W": 746.0,
+      "kW": 0.746,
+      "CV": 1.014278,
+      "hp": 1.000402,
+      "hp_e": 1.0
+     },
+     "origen": "NIST SP 811 B.8: «horsepower (electric) → watt: 7.46 E+02», es decir 746 W exactos; 746 / 745,699872 = 1,000402 hp; 746 / 735,49875 = 1,014278 CV"
+    },
+    {
+     "entrada": {
+      "valor": 1500,
+      "de": "W",
+      "a": "kW"
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "W": 1500.0,
+      "kW": 1.5,
+      "CV": 2.039432,
+      "hp": 2.011533,
+      "hp_e": 2.010724
+     },
+     "origen": "BOE RD 2032/2009 y SI: 1 kW = 1000 W, luego 1500 W = 1,5 kW; 1500 / 735,49875 = 2,039432 CV; 1500 / 745,699872 = 2,011533 hp"
+    }
+   ],
+   "calculadora": "potencia_conversion",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "potencia_conversion__en-gb",
+   "descripcion": "Converts a power between watts, kilowatts, metric horsepower (PS, CV), mechanical horsepower (hp) and electrical horsepower using the exact definition of each horsepower.",
+   "fuente": "NIST (National Institute of Standards and Technology): Guide for the Use of the International System of Units, SP 811, appendix B.8, conversion factors (horsepower 550 ft·lbf/s = 745.6999 W; electric = 746 W; metric = 735.4988 W; U.K. = 745.70 W); watt = J/s per the BIPM SI Brochure, table 4",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, appendix B.8 (page opened and read on 21 December 2026): «horsepower (550 ft · lbf/s) (hp) → watt (W): 7.456 999 E+02», «horsepower (electric) → watt: 7.46 E+02», «horsepower (metric) → watt: 7.354 988 E+02» and «kilogram-force (kgf) → newton (N): 9.806 65 E+00»; it also lists «horsepower (U.K.) → watt: 7.4570 E+02». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "legislation.gov.uk, Weights and Measures Act 1985, Schedule 1 (page opened and read on 21 December 2026): «YARD = 0.9144 metre», «Foot = 1/3 yard» and «POUND = 0.453 592 37 kilogram», the length and mass behind the 550 ft·lbf/s of the mechanical horsepower. https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+    "BIPM, The International System of Units (SI), 9th edition, table 4 (PDF opened and read on): «power, radiant flux: watt, W, J/s». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+   ],
+   "formula": "Everything goes through the watt: 1 kW = 1,000 W; 1 PS = 75 kgf·m/s = 75 · 9.80665 W = 735.49875 W; 1 hp = 550 ft·lbf/s = 550 · 0.3048 · 0.45359237 · 9.80665 W = 745.69987158 W; 1 electrical hp = 746 W. Result = value · (W of the source unit) / (W of the target unit)",
+   "verificado_el": "2026-12-21",
+   "modulo": "potencia_conversion",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "kW",
+      "a": "CV"
+     },
+     "esperado": 135.962162,
+     "esperado_detalle": {
+      "W": 100000.0,
+      "kW": 100.0,
+      "CV": 135.962162,
+      "hp": 134.102209,
+      "hp_e": 134.048257
+     },
+     "origen": "1 CV = 75 kgf·m/s = 75 · 9,80665 = 735,49875 W (NIST B.8: 7.354 988 E+02 W; kgf = 9.806 65 N exacto); 100 000 / 735,49875 = 135,962162 CV; 100 000 / 745,699872 = 134,102209 hp; 100 000 / 746 = 134,048257 hp eléctricos"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "hp",
+      "a": "W"
+     },
+     "esperado": 745.699872,
+     "esperado_detalle": {
+      "W": 745.699872,
+      "kW": 0.7457,
+      "CV": 1.01387,
+      "hp": 1.0,
+      "hp_e": 0.999598
+     },
+     "origen": "NIST SP 811 B.8: 1 hp = 550 ft·lbf/s = 7.456 999 E+02 W; exacto 550 · 0,3048 m · (0,45359237 kg · 9,80665 m/s²) = 167,64 · 4,4482216152605 = 745,699872 W; 745,699872 / 735,49875 = 1,01387 CV"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "CV",
+      "a": "W"
+     },
+     "esperado": 735.49875,
+     "esperado_detalle": {
+      "W": 735.49875,
+      "kW": 0.735499,
+      "CV": 1.0,
+      "hp": 0.98632,
+      "hp_e": 0.985923
+     },
+     "origen": "75 kgf·m/s con kgf = 9,80665 N (NIST B.8): 75 · 9,80665 = 735,49875 W; 735,49875 / 745,699872 = 0,98632 hp; 735,49875 / 746 = 0,985923 hp eléctricos"
+    },
+    {
+     "entrada": {
+      "valor": 150,
+      "de": "CV",
+      "a": "kW"
+     },
+     "esperado": 110.324812,
+     "esperado_detalle": {
+      "W": 110324.8125,
+      "kW": 110.324812,
+      "CV": 150.0,
+      "hp": 147.948011,
+      "hp_e": 147.888489
+     },
+     "origen": "150 · 735,49875 = 110 324,8125 W = 110,324813 kW; 110 324,8125 / 745,699872 = 147,948011 hp"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "W",
+      "a": "kW"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "W": 0.0,
+      "kW": 0.0,
+      "CV": 0.0,
+      "hp": 0.0,
+      "hp_e": 0.0
+     },
+     "origen": "Límite: potencia 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "hp_e",
+      "a": "W"
+     },
+     "esperado": 746.0,
+     "esperado_detalle": {
+      "W": 746.0,
+      "kW": 0.746,
+      "CV": 1.014278,
+      "hp": 1.000402,
+      "hp_e": 1.0
+     },
+     "origen": "NIST SP 811 B.8: «horsepower (electric) → watt: 7.46 E+02», es decir 746 W exactos; 746 / 745,699872 = 1,000402 hp; 746 / 735,49875 = 1,014278 CV"
+    },
+    {
+     "entrada": {
+      "valor": 1500,
+      "de": "W",
+      "a": "kW"
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "W": 1500.0,
+      "kW": 1.5,
+      "CV": 2.039432,
+      "hp": 2.011533,
+      "hp_e": 2.010724
+     },
+     "origen": "BOE RD 2032/2009 y SI: 1 kW = 1000 W, luego 1500 W = 1,5 kW; 1500 / 735,49875 = 2,039432 CV; 1500 / 745,699872 = 2,011533 hp"
+    }
+   ],
+   "calculadora": "potencia_conversion",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "potencia_conversion__en-us",
+   "descripcion": "Converts a power between watts, kilowatts, metric horsepower (PS, CV), mechanical horsepower (hp) and electrical horsepower using the exact definition of each horsepower.",
+   "fuente": "NIST (National Institute of Standards and Technology): Guide for the Use of the International System of Units, SP 811, appendix B.8, conversion factors (horsepower 550 ft·lbf/s = 745.6999 W; electric = 746 W; metric = 735.4988 W)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, appendix B.8 (page opened and read on December 21, 2026): «horsepower (550 ft · lbf/s) (hp) → watt (W): 7.456 999 E+02», «horsepower (electric) → watt: 7.46 E+02», «horsepower (metric) → watt: 7.354 988 E+02» and «kilogram-force (kgf) → newton (N): 9.806 65 E+00». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "BIPM, The International System of Units (SI), 9th edition, table 4 (PDF opened and read on): «power, radiant flux: watt, W, J/s». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+   ],
+   "formula": "Everything goes through the watt: 1 kW = 1,000 W; 1 PS = 75 kgf·m/s = 75 · 9.80665 W = 735.49875 W; 1 hp = 550 ft·lbf/s = 550 · 0.3048 · 0.45359237 · 9.80665 W = 745.69987158 W; 1 electrical hp = 746 W. Result = value · (W of the source unit) / (W of the target unit)",
+   "verificado_el": "2026-12-21",
+   "modulo": "potencia_conversion",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "kW",
+      "a": "CV"
+     },
+     "esperado": 135.962162,
+     "esperado_detalle": {
+      "W": 100000.0,
+      "kW": 100.0,
+      "CV": 135.962162,
+      "hp": 134.102209,
+      "hp_e": 134.048257
+     },
+     "origen": "1 CV = 75 kgf·m/s = 75 · 9,80665 = 735,49875 W (NIST B.8: 7.354 988 E+02 W; kgf = 9.806 65 N exacto); 100 000 / 735,49875 = 135,962162 CV; 100 000 / 745,699872 = 134,102209 hp; 100 000 / 746 = 134,048257 hp eléctricos"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "hp",
+      "a": "W"
+     },
+     "esperado": 745.699872,
+     "esperado_detalle": {
+      "W": 745.699872,
+      "kW": 0.7457,
+      "CV": 1.01387,
+      "hp": 1.0,
+      "hp_e": 0.999598
+     },
+     "origen": "NIST SP 811 B.8: 1 hp = 550 ft·lbf/s = 7.456 999 E+02 W; exacto 550 · 0,3048 m · (0,45359237 kg · 9,80665 m/s²) = 167,64 · 4,4482216152605 = 745,699872 W; 745,699872 / 735,49875 = 1,01387 CV"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "CV",
+      "a": "W"
+     },
+     "esperado": 735.49875,
+     "esperado_detalle": {
+      "W": 735.49875,
+      "kW": 0.735499,
+      "CV": 1.0,
+      "hp": 0.98632,
+      "hp_e": 0.985923
+     },
+     "origen": "75 kgf·m/s con kgf = 9,80665 N (NIST B.8): 75 · 9,80665 = 735,49875 W; 735,49875 / 745,699872 = 0,98632 hp; 735,49875 / 746 = 0,985923 hp eléctricos"
+    },
+    {
+     "entrada": {
+      "valor": 150,
+      "de": "CV",
+      "a": "kW"
+     },
+     "esperado": 110.324812,
+     "esperado_detalle": {
+      "W": 110324.8125,
+      "kW": 110.324812,
+      "CV": 150.0,
+      "hp": 147.948011,
+      "hp_e": 147.888489
+     },
+     "origen": "150 · 735,49875 = 110 324,8125 W = 110,324813 kW; 110 324,8125 / 745,699872 = 147,948011 hp"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "W",
+      "a": "kW"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "W": 0.0,
+      "kW": 0.0,
+      "CV": 0.0,
+      "hp": 0.0,
+      "hp_e": 0.0
+     },
+     "origen": "Límite: potencia 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "hp_e",
+      "a": "W"
+     },
+     "esperado": 746.0,
+     "esperado_detalle": {
+      "W": 746.0,
+      "kW": 0.746,
+      "CV": 1.014278,
+      "hp": 1.000402,
+      "hp_e": 1.0
+     },
+     "origen": "NIST SP 811 B.8: «horsepower (electric) → watt: 7.46 E+02», es decir 746 W exactos; 746 / 745,699872 = 1,000402 hp; 746 / 735,49875 = 1,014278 CV"
+    },
+    {
+     "entrada": {
+      "valor": 1500,
+      "de": "W",
+      "a": "kW"
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "W": 1500.0,
+      "kW": 1.5,
+      "CV": 2.039432,
+      "hp": 2.011533,
+      "hp_e": 2.010724
+     },
+     "origen": "BOE RD 2032/2009 y SI: 1 kW = 1000 W, luego 1500 W = 1,5 kW; 1500 / 735,49875 = 2,039432 CV; 1500 / 745,699872 = 2,011533 hp"
+    }
+   ],
+   "calculadora": "potencia_conversion",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "potencia_conversion__fr",
+   "descripcion": "Convertit une puissance entre watts, kilowatts, chevaux-vapeur métriques (ch, CV), horsepower mécaniques (hp) et horsepower électriques avec les définitions exactes de chaque cheval.",
+   "fuente": "BIPM (Bureau international des poids et mesures) : Le Système international d'unités (SI), brochure, 9e édition, tableau 4 (watt = J/s), et pour le cheval-vapeur et le horsepower NIST SP 811, annexe B.8 (735,4988 W ; 745,6999 W ; 746 W)",
+   "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BIPM, The International System of Units (SI), 9e édition, tableau 4 (PDF ouvert et lu le ; en anglais) : «power, radiant flux: watt, W, J/s». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+    "NIST SP 811, annexe B.8 (page ouverte et lue le 21/12/2026 ; en anglais) : «horsepower (550 ft · lbf/s) (hp) → watt (W): 7.456 999 E+02», «horsepower (electric) → watt: 7.46 E+02», «horsepower (metric) → watt: 7.354 988 E+02» et «kilogram-force (kgf) → newton (N): 9.806 65 E+00». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+   ],
+   "formula": "Tout passe par le watt : 1 kW = 1000 W ; 1 ch = 75 kgf·m/s = 75 · 9,80665 W = 735,49875 W ; 1 hp = 550 ft·lbf/s = 550 · 0,3048 · 0,45359237 · 9,80665 W = 745,69987158 W ; 1 hp électrique = 746 W. Valeur d'arrivée = valeur · (W de l'unité de départ) / (W de l'unité d'arrivée)",
+   "verificado_el": "2026-12-21",
+   "modulo": "potencia_conversion",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "kW",
+      "a": "CV"
+     },
+     "esperado": 135.962162,
+     "esperado_detalle": {
+      "W": 100000.0,
+      "kW": 100.0,
+      "CV": 135.962162,
+      "hp": 134.102209,
+      "hp_e": 134.048257
+     },
+     "origen": "1 CV = 75 kgf·m/s = 75 · 9,80665 = 735,49875 W (NIST B.8: 7.354 988 E+02 W; kgf = 9.806 65 N exacto); 100 000 / 735,49875 = 135,962162 CV; 100 000 / 745,699872 = 134,102209 hp; 100 000 / 746 = 134,048257 hp eléctricos"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "hp",
+      "a": "W"
+     },
+     "esperado": 745.699872,
+     "esperado_detalle": {
+      "W": 745.699872,
+      "kW": 0.7457,
+      "CV": 1.01387,
+      "hp": 1.0,
+      "hp_e": 0.999598
+     },
+     "origen": "NIST SP 811 B.8: 1 hp = 550 ft·lbf/s = 7.456 999 E+02 W; exacto 550 · 0,3048 m · (0,45359237 kg · 9,80665 m/s²) = 167,64 · 4,4482216152605 = 745,699872 W; 745,699872 / 735,49875 = 1,01387 CV"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "CV",
+      "a": "W"
+     },
+     "esperado": 735.49875,
+     "esperado_detalle": {
+      "W": 735.49875,
+      "kW": 0.735499,
+      "CV": 1.0,
+      "hp": 0.98632,
+      "hp_e": 0.985923
+     },
+     "origen": "75 kgf·m/s con kgf = 9,80665 N (NIST B.8): 75 · 9,80665 = 735,49875 W; 735,49875 / 745,699872 = 0,98632 hp; 735,49875 / 746 = 0,985923 hp eléctricos"
+    },
+    {
+     "entrada": {
+      "valor": 150,
+      "de": "CV",
+      "a": "kW"
+     },
+     "esperado": 110.324812,
+     "esperado_detalle": {
+      "W": 110324.8125,
+      "kW": 110.324812,
+      "CV": 150.0,
+      "hp": 147.948011,
+      "hp_e": 147.888489
+     },
+     "origen": "150 · 735,49875 = 110 324,8125 W = 110,324813 kW; 110 324,8125 / 745,699872 = 147,948011 hp"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "W",
+      "a": "kW"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "W": 0.0,
+      "kW": 0.0,
+      "CV": 0.0,
+      "hp": 0.0,
+      "hp_e": 0.0
+     },
+     "origen": "Límite: potencia 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "hp_e",
+      "a": "W"
+     },
+     "esperado": 746.0,
+     "esperado_detalle": {
+      "W": 746.0,
+      "kW": 0.746,
+      "CV": 1.014278,
+      "hp": 1.000402,
+      "hp_e": 1.0
+     },
+     "origen": "NIST SP 811 B.8: «horsepower (electric) → watt: 7.46 E+02», es decir 746 W exactos; 746 / 745,699872 = 1,000402 hp; 746 / 735,49875 = 1,014278 CV"
+    },
+    {
+     "entrada": {
+      "valor": 1500,
+      "de": "W",
+      "a": "kW"
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "W": 1500.0,
+      "kW": 1.5,
+      "CV": 2.039432,
+      "hp": 2.011533,
+      "hp_e": 2.010724
+     },
+     "origen": "BOE RD 2032/2009 y SI: 1 kW = 1000 W, luego 1500 W = 1,5 kW; 1500 / 735,49875 = 2,039432 CV; 1500 / 745,699872 = 2,011533 hp"
+    }
+   ],
+   "calculadora": "potencia_conversion",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "potencia_conversion__it",
+   "descripcion": "Converte una potenza tra watt, chilowatt, cavalli vapore metrici (CV), horsepower meccanici (hp) ed elettrici con le definizioni esatte di ciascun cavallo.",
+   "fuente": "BIPM (Bureau international des poids et mesures): The International System of Units (SI), opuscolo, 9a edizione, tabella 4 (watt = J/s), e per il cavallo vapore e l'horsepower NIST SP 811, appendice B.8 (735,4988 W; 745,6999 W; 746 W)",
+   "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BIPM, The International System of Units (SI), 9a edizione, tabella 4 (PDF aperto e letto il; in inglese): «power, radiant flux: watt, W, J/s». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+    "NIST SP 811, appendice B.8 (pagina aperta e letta il 21/12/2026; in inglese): «horsepower (550 ft · lbf/s) (hp) → watt (W): 7.456 999 E+02», «horsepower (electric) → watt: 7.46 E+02», «horsepower (metric) → watt: 7.354 988 E+02» e «kilogram-force (kgf) → newton (N): 9.806 65 E+00». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+   ],
+   "formula": "Tutto passa per il watt: 1 kW = 1000 W; 1 CV = 75 kgf·m/s = 75 · 9,80665 W = 735,49875 W; 1 hp = 550 ft·lbf/s = 550 · 0,3048 · 0,45359237 · 9,80665 W = 745,69987158 W; 1 hp elettrico = 746 W. Valore di arrivo = valore · (W dell'unità di partenza) / (W dell'unità di arrivo)",
+   "verificado_el": "2026-12-21",
+   "modulo": "potencia_conversion",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "kW",
+      "a": "CV"
+     },
+     "esperado": 135.962162,
+     "esperado_detalle": {
+      "W": 100000.0,
+      "kW": 100.0,
+      "CV": 135.962162,
+      "hp": 134.102209,
+      "hp_e": 134.048257
+     },
+     "origen": "1 CV = 75 kgf·m/s = 75 · 9,80665 = 735,49875 W (NIST B.8: 7.354 988 E+02 W; kgf = 9.806 65 N exacto); 100 000 / 735,49875 = 135,962162 CV; 100 000 / 745,699872 = 134,102209 hp; 100 000 / 746 = 134,048257 hp eléctricos"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "hp",
+      "a": "W"
+     },
+     "esperado": 745.699872,
+     "esperado_detalle": {
+      "W": 745.699872,
+      "kW": 0.7457,
+      "CV": 1.01387,
+      "hp": 1.0,
+      "hp_e": 0.999598
+     },
+     "origen": "NIST SP 811 B.8: 1 hp = 550 ft·lbf/s = 7.456 999 E+02 W; exacto 550 · 0,3048 m · (0,45359237 kg · 9,80665 m/s²) = 167,64 · 4,4482216152605 = 745,699872 W; 745,699872 / 735,49875 = 1,01387 CV"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "CV",
+      "a": "W"
+     },
+     "esperado": 735.49875,
+     "esperado_detalle": {
+      "W": 735.49875,
+      "kW": 0.735499,
+      "CV": 1.0,
+      "hp": 0.98632,
+      "hp_e": 0.985923
+     },
+     "origen": "75 kgf·m/s con kgf = 9,80665 N (NIST B.8): 75 · 9,80665 = 735,49875 W; 735,49875 / 745,699872 = 0,98632 hp; 735,49875 / 746 = 0,985923 hp eléctricos"
+    },
+    {
+     "entrada": {
+      "valor": 150,
+      "de": "CV",
+      "a": "kW"
+     },
+     "esperado": 110.324812,
+     "esperado_detalle": {
+      "W": 110324.8125,
+      "kW": 110.324812,
+      "CV": 150.0,
+      "hp": 147.948011,
+      "hp_e": 147.888489
+     },
+     "origen": "150 · 735,49875 = 110 324,8125 W = 110,324813 kW; 110 324,8125 / 745,699872 = 147,948011 hp"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "W",
+      "a": "kW"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "W": 0.0,
+      "kW": 0.0,
+      "CV": 0.0,
+      "hp": 0.0,
+      "hp_e": 0.0
+     },
+     "origen": "Límite: potencia 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "hp_e",
+      "a": "W"
+     },
+     "esperado": 746.0,
+     "esperado_detalle": {
+      "W": 746.0,
+      "kW": 0.746,
+      "CV": 1.014278,
+      "hp": 1.000402,
+      "hp_e": 1.0
+     },
+     "origen": "NIST SP 811 B.8: «horsepower (electric) → watt: 7.46 E+02», es decir 746 W exactos; 746 / 745,699872 = 1,000402 hp; 746 / 735,49875 = 1,014278 CV"
+    },
+    {
+     "entrada": {
+      "valor": 1500,
+      "de": "W",
+      "a": "kW"
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "W": 1500.0,
+      "kW": 1.5,
+      "CV": 2.039432,
+      "hp": 2.011533,
+      "hp_e": 2.010724
+     },
+     "origen": "BOE RD 2032/2009 y SI: 1 kW = 1000 W, luego 1500 W = 1,5 kW; 1500 / 735,49875 = 2,039432 CV; 1500 / 745,699872 = 2,011533 hp"
+    }
+   ],
+   "calculadora": "potencia_conversion",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "superficie_conversion",
+   "descripcion": "Convierte una superficie entre metros cuadrados, hectáreas, kilómetros cuadrados, pies cuadrados, yardas cuadradas, acres y millas cuadradas con factores exactos.",
+   "fuente": "BOE: Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida (tabla 6: 1 ha = 1 hm² = 10⁴ m²); pie, yarda, acre y milla cuadrada según la Weights and Measures Act 1985 (anexo 1) y NIST SP 811, apéndice B.8",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BOE-A-2010-927, Real Decreto 2032/2009 (página abierta y leída el 21/12/2026): tabla 6, «hectárea ha 1 ha = 1 hm² = 10⁴ m²». https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+    "NIST SP 811, apéndice B.8 (página abierta y leída el 21/12/2026; fuente en inglés): «square foot (ft²) → square meter (m²): 9.290 304 E-02», «square yard (yd²) → m²: 8.361 274 E-01», «square mile (mi²) → m²: 2.589 988 E+06», «hectare (ha) → m²: 1.0 E+04» y «acre (based on U.S. survey foot) → m²: 4.046 873 E+03» (acre de agrimensor, que no se usa aquí). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "legislation.gov.uk, Weights and Measures Act 1985, anexo 1, partes V y VI (página abierta y leída el 21/12/2026; fuente en inglés): «YARD = 0.9144 metre», «Foot = 1/3 yard», «Acre = 4840 square yards», «Square mile = 640 acres», «Square foot = 1/9 square yard». https://www.legislation.gov.uk/ukpga/1985/72/schedule/1"
+   ],
+   "formula": "Todo pasa por el m²: 1 ha = 10 000 m²; 1 ft² = 0,3048² m² = 0,09290304 m²; 1 yd² = 0,9144² m² = 0,83612736 m²; 1 ac = 4840 yd² = 4046,8564224 m²; 1 mi² = (1760 · 0,9144)² m² = 2 589 988,110336 m². Valor en destino = valor · (m² de la unidad de origen) / (m² de la unidad de destino)",
+   "verificado_el": "2026-12-21",
+   "modulo": "superficie_conversion",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "ha",
+      "a": "m2"
+     },
+     "esperado": 10000.0,
+     "esperado_detalle": {
+      "m2": 10000.0,
+      "ha": 1.0,
+      "km2": 0.01,
+      "ft2": 107639.104167,
+      "yd2": 11959.900463,
+      "ac": 2.471054,
+      "mi2": 0.003861
+     },
+     "origen": "BOE RD 2032/2009 tabla 6 y BIPM tabla 8: 1 ha = 1 hm² = 10⁴ m² = 10 000 m²; 10 000 / 0,09290304 = 107 639,104167 ft² (NIST B.8: 1 ft² = 9.290 304 E-02 m²); 10 000 / 4046,8564224 = 2,471054 ac"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "ac",
+      "a": "m2"
+     },
+     "esperado": 4046.856422,
+     "esperado_detalle": {
+      "m2": 4046.856422,
+      "ha": 0.404686,
+      "km2": 0.004047,
+      "ft2": 43560.0,
+      "yd2": 4840.0,
+      "ac": 1.0,
+      "mi2": 0.001562
+     },
+     "origen": "Weights and Measures Act 1985: 1 acre = 4840 yd² y 1 yd = 0,9144 m, luego 4840 · 0,9144² = 4840 · 0,83612736 = 4046,8564224 m²; 4840 · 9 = 43 560 ft²; 4046,8564224 / 10 000 = 0,404686 ha"
+    },
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "m2",
+      "a": "ft2"
+     },
+     "esperado": 1076.391042,
+     "esperado_detalle": {
+      "m2": 100.0,
+      "ha": 0.01,
+      "km2": 0.0001,
+      "ft2": 1076.391042,
+      "yd2": 119.599005,
+      "ac": 0.024711,
+      "mi2": 3.9e-05
+     },
+     "origen": "NIST SP 811 B.8: 1 ft² = 0,09290304 m² exacto; 100 / 0,09290304 = 1076,391042 ft²; 100 / 0,83612736 = 119,599005 yd²; 100 m² = 0,01 ha"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "mi2",
+      "a": "km2"
+     },
+     "esperado": 2.589988,
+     "esperado_detalle": {
+      "m2": 2589988.110336,
+      "ha": 258.998811,
+      "km2": 2.589988,
+      "ft2": 27878400.0,
+      "yd2": 3097600.0,
+      "ac": 640.0,
+      "mi2": 1.0
+     },
+     "origen": "NIST SP 811 B.8: 1 mi² = 2.589 988 E+06 m²; exacto (1760 · 0,9144)² = 1609,344² = 2 589 988,110336 m²; WMA 1985: 1 mi² = 640 acres; 3 097 600 yd² = 640 · 4840"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "m2",
+      "a": "ha"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "m2": 0.0,
+      "ha": 0.0,
+      "km2": 0.0,
+      "ft2": 0.0,
+      "yd2": 0.0,
+      "ac": 0.0,
+      "mi2": 0.0
+     },
+     "origen": "Límite: superficie 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 250,
+      "de": "ft2",
+      "a": "m2"
+     },
+     "esperado": 23.22576,
+     "esperado_detalle": {
+      "m2": 23.22576,
+      "ha": 0.002323,
+      "km2": 2.3e-05,
+      "ft2": 250.0,
+      "yd2": 27.777778,
+      "ac": 0.005739,
+      "mi2": 9e-06
+     },
+     "origen": "NIST SP 811 B.8: 250 · 0,09290304 = 23,22576 m²; 250 / 9 = 27,777778 yd² (WMA 1985: 1 ft² = 1/9 yd²)"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "km2",
+      "a": "ha"
+     },
+     "esperado": 100.0,
+     "esperado_detalle": {
+      "m2": 1000000.0,
+      "ha": 100.0,
+      "km2": 1.0,
+      "ft2": 10763910.41671,
+      "yd2": 1195990.046301,
+      "ac": 247.105381,
+      "mi2": 0.386102
+     },
+     "origen": "1 km² = 10⁶ m² = 100 ha (1 ha = 10⁴ m²); 10⁶ / 4046,8564224 = 247,105381 ac; 10⁶ / 0,09290304 = 10 763 910,41671 ft²"
+    }
+   ]
+  },
+  {
+   "id": "superficie_conversion__de",
+   "descripcion": "Rechnet eine Fläche zwischen Quadratmeter, Hektar, Quadratkilometer, Quadratfuß, Quadratyard, Acre und Quadratmeile mit exakten Faktoren um.",
+   "fuente": "Einheitenverordnung (EinhV), Anlage 1 (Hektar und Ar als gesetzliche Flächeneinheiten; Definitionen nach der Richtlinie 80/181/EG); Quadratfuß, Quadratyard, Acre und Quadratmeile nach der Weights and Measures Act 1985 (Anlage 1) und NIST SP 811, Anhang B.8",
+   "url_fuente": "https://www.gesetze-im-internet.de/einhv/BJNR022720985.html",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Einheitenverordnung (EinhV), Anlage 1 (Seite geöffnet und gelesen am 21.12.2026): Nr. 17 «Hektar ha Fläche von Grundstücken und Flurstücken» und Nr. 2 «Ar a Fläche von Grundstücken und Flurstücken». https://www.gesetze-im-internet.de/einhv/BJNR022720985.html",
+    "NIST SP 811, Anhang B.8 (Seite geöffnet und gelesen am 21.12.2026; englisch): «square foot (ft²) → square meter (m²): 9.290 304 E-02», «square yard (yd²) → m²: 8.361 274 E-01», «square mile (mi²) → m²: 2.589 988 E+06», «hectare (ha) → m²: 1.0 E+04» und «acre (based on U.S. survey foot) → m²: 4.046 873 E+03» (Vermessungs-Acre, hier nicht verwendet). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "legislation.gov.uk, Weights and Measures Act 1985, Anlage 1, Teile V und VI (Seite geöffnet und gelesen am 21.12.2026; englisch): «YARD = 0.9144 metre», «Acre = 4840 square yards», «Square mile = 640 acres», «Square foot = 1/9 square yard». https://www.legislation.gov.uk/ukpga/1985/72/schedule/1"
+   ],
+   "formula": "Alles läuft über den Quadratmeter: 1 ha = 10 000 m²; 1 ft² = 0,3048² m² = 0,09290304 m²; 1 yd² = 0,9144² m² = 0,83612736 m²; 1 ac = 4840 yd² = 4046,8564224 m²; 1 mi² = (1760 · 0,9144)² m² = 2 589 988,110336 m². Ergebnis = Wert · (m² der Ausgangseinheit) / (m² der Zieleinheit)",
+   "verificado_el": "2026-12-21",
+   "modulo": "superficie_conversion",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "ha",
+      "a": "m2"
+     },
+     "esperado": 10000.0,
+     "esperado_detalle": {
+      "m2": 10000.0,
+      "ha": 1.0,
+      "km2": 0.01,
+      "ft2": 107639.104167,
+      "yd2": 11959.900463,
+      "ac": 2.471054,
+      "mi2": 0.003861
+     },
+     "origen": "BOE RD 2032/2009 tabla 6 y BIPM tabla 8: 1 ha = 1 hm² = 10⁴ m² = 10 000 m²; 10 000 / 0,09290304 = 107 639,104167 ft² (NIST B.8: 1 ft² = 9.290 304 E-02 m²); 10 000 / 4046,8564224 = 2,471054 ac"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "ac",
+      "a": "m2"
+     },
+     "esperado": 4046.856422,
+     "esperado_detalle": {
+      "m2": 4046.856422,
+      "ha": 0.404686,
+      "km2": 0.004047,
+      "ft2": 43560.0,
+      "yd2": 4840.0,
+      "ac": 1.0,
+      "mi2": 0.001562
+     },
+     "origen": "Weights and Measures Act 1985: 1 acre = 4840 yd² y 1 yd = 0,9144 m, luego 4840 · 0,9144² = 4840 · 0,83612736 = 4046,8564224 m²; 4840 · 9 = 43 560 ft²; 4046,8564224 / 10 000 = 0,404686 ha"
+    },
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "m2",
+      "a": "ft2"
+     },
+     "esperado": 1076.391042,
+     "esperado_detalle": {
+      "m2": 100.0,
+      "ha": 0.01,
+      "km2": 0.0001,
+      "ft2": 1076.391042,
+      "yd2": 119.599005,
+      "ac": 0.024711,
+      "mi2": 3.9e-05
+     },
+     "origen": "NIST SP 811 B.8: 1 ft² = 0,09290304 m² exacto; 100 / 0,09290304 = 1076,391042 ft²; 100 / 0,83612736 = 119,599005 yd²; 100 m² = 0,01 ha"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "mi2",
+      "a": "km2"
+     },
+     "esperado": 2.589988,
+     "esperado_detalle": {
+      "m2": 2589988.110336,
+      "ha": 258.998811,
+      "km2": 2.589988,
+      "ft2": 27878400.0,
+      "yd2": 3097600.0,
+      "ac": 640.0,
+      "mi2": 1.0
+     },
+     "origen": "NIST SP 811 B.8: 1 mi² = 2.589 988 E+06 m²; exacto (1760 · 0,9144)² = 1609,344² = 2 589 988,110336 m²; WMA 1985: 1 mi² = 640 acres; 3 097 600 yd² = 640 · 4840"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "m2",
+      "a": "ha"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "m2": 0.0,
+      "ha": 0.0,
+      "km2": 0.0,
+      "ft2": 0.0,
+      "yd2": 0.0,
+      "ac": 0.0,
+      "mi2": 0.0
+     },
+     "origen": "Límite: superficie 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 250,
+      "de": "ft2",
+      "a": "m2"
+     },
+     "esperado": 23.22576,
+     "esperado_detalle": {
+      "m2": 23.22576,
+      "ha": 0.002323,
+      "km2": 2.3e-05,
+      "ft2": 250.0,
+      "yd2": 27.777778,
+      "ac": 0.005739,
+      "mi2": 9e-06
+     },
+     "origen": "NIST SP 811 B.8: 250 · 0,09290304 = 23,22576 m²; 250 / 9 = 27,777778 yd² (WMA 1985: 1 ft² = 1/9 yd²)"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "km2",
+      "a": "ha"
+     },
+     "esperado": 100.0,
+     "esperado_detalle": {
+      "m2": 1000000.0,
+      "ha": 100.0,
+      "km2": 1.0,
+      "ft2": 10763910.41671,
+      "yd2": 1195990.046301,
+      "ac": 247.105381,
+      "mi2": 0.386102
+     },
+     "origen": "1 km² = 10⁶ m² = 100 ha (1 ha = 10⁴ m²); 10⁶ / 4046,8564224 = 247,105381 ac; 10⁶ / 0,09290304 = 10 763 910,41671 ft²"
+    }
+   ],
+   "calculadora": "superficie_conversion",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "superficie_conversion__en-gb",
+   "descripcion": "Converts an area between square metres, hectares, square kilometres, square feet, square yards, acres and square miles using exact factors.",
+   "fuente": "UK legislation: Weights and Measures Act 1985, Schedule 1, Part VI («Acre = 4840 square yards», «Square mile = 640 acres», «Square foot = 1/9 square yard», «YARD = 0.9144 metre»); hectare and square-metre factors as listed in NIST SP 811, appendix B.8, and the BIPM SI Brochure, table 8",
+   "url_fuente": "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "legislation.gov.uk, Weights and Measures Act 1985, Schedule 1, Part VI, «Measurement of area» (page opened and read on 21 December 2026): «Square mile = 640 acres. Acre = 4840 square yards. Rood = 1210 square yards. Square yard = a superficial area equal to that of a square each side of which measures one yard. Square foot = 1/9 square yard», and «YARD = 0.9144 metre». https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+    "NIST SP 811, appendix B.8 (page opened and read on 21 December 2026): «square foot (ft²) → square meter (m²): 9.290 304 E-02», «square yard (yd²) → m²: 8.361 274 E-01», «square mile (mi²) → m²: 2.589 988 E+06» and «hectare (ha) → m²: 1.0 E+04». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "BIPM, The International System of Units (SI), 9th edition, table 8 (PDF opened and read on): «hectare ha 1 ha = 1 hm² = 10⁴ m²». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+   ],
+   "formula": "Everything goes through the square metre: 1 ha = 10,000 m²; 1 ft² = 0.3048² m² = 0.09290304 m²; 1 yd² = 0.9144² m² = 0.83612736 m²; 1 ac = 4,840 yd² = 4,046.8564224 m²; 1 mi² = (1,760 · 0.9144)² m² = 2,589,988.110336 m². Result = value · (m² of the source unit) / (m² of the target unit)",
+   "verificado_el": "2026-12-21",
+   "modulo": "superficie_conversion",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "ha",
+      "a": "m2"
+     },
+     "esperado": 10000.0,
+     "esperado_detalle": {
+      "m2": 10000.0,
+      "ha": 1.0,
+      "km2": 0.01,
+      "ft2": 107639.104167,
+      "yd2": 11959.900463,
+      "ac": 2.471054,
+      "mi2": 0.003861
+     },
+     "origen": "BOE RD 2032/2009 tabla 6 y BIPM tabla 8: 1 ha = 1 hm² = 10⁴ m² = 10 000 m²; 10 000 / 0,09290304 = 107 639,104167 ft² (NIST B.8: 1 ft² = 9.290 304 E-02 m²); 10 000 / 4046,8564224 = 2,471054 ac"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "ac",
+      "a": "m2"
+     },
+     "esperado": 4046.856422,
+     "esperado_detalle": {
+      "m2": 4046.856422,
+      "ha": 0.404686,
+      "km2": 0.004047,
+      "ft2": 43560.0,
+      "yd2": 4840.0,
+      "ac": 1.0,
+      "mi2": 0.001562
+     },
+     "origen": "Weights and Measures Act 1985: 1 acre = 4840 yd² y 1 yd = 0,9144 m, luego 4840 · 0,9144² = 4840 · 0,83612736 = 4046,8564224 m²; 4840 · 9 = 43 560 ft²; 4046,8564224 / 10 000 = 0,404686 ha"
+    },
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "m2",
+      "a": "ft2"
+     },
+     "esperado": 1076.391042,
+     "esperado_detalle": {
+      "m2": 100.0,
+      "ha": 0.01,
+      "km2": 0.0001,
+      "ft2": 1076.391042,
+      "yd2": 119.599005,
+      "ac": 0.024711,
+      "mi2": 3.9e-05
+     },
+     "origen": "NIST SP 811 B.8: 1 ft² = 0,09290304 m² exacto; 100 / 0,09290304 = 1076,391042 ft²; 100 / 0,83612736 = 119,599005 yd²; 100 m² = 0,01 ha"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "mi2",
+      "a": "km2"
+     },
+     "esperado": 2.589988,
+     "esperado_detalle": {
+      "m2": 2589988.110336,
+      "ha": 258.998811,
+      "km2": 2.589988,
+      "ft2": 27878400.0,
+      "yd2": 3097600.0,
+      "ac": 640.0,
+      "mi2": 1.0
+     },
+     "origen": "NIST SP 811 B.8: 1 mi² = 2.589 988 E+06 m²; exacto (1760 · 0,9144)² = 1609,344² = 2 589 988,110336 m²; WMA 1985: 1 mi² = 640 acres; 3 097 600 yd² = 640 · 4840"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "m2",
+      "a": "ha"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "m2": 0.0,
+      "ha": 0.0,
+      "km2": 0.0,
+      "ft2": 0.0,
+      "yd2": 0.0,
+      "ac": 0.0,
+      "mi2": 0.0
+     },
+     "origen": "Límite: superficie 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 250,
+      "de": "ft2",
+      "a": "m2"
+     },
+     "esperado": 23.22576,
+     "esperado_detalle": {
+      "m2": 23.22576,
+      "ha": 0.002323,
+      "km2": 2.3e-05,
+      "ft2": 250.0,
+      "yd2": 27.777778,
+      "ac": 0.005739,
+      "mi2": 9e-06
+     },
+     "origen": "NIST SP 811 B.8: 250 · 0,09290304 = 23,22576 m²; 250 / 9 = 27,777778 yd² (WMA 1985: 1 ft² = 1/9 yd²)"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "km2",
+      "a": "ha"
+     },
+     "esperado": 100.0,
+     "esperado_detalle": {
+      "m2": 1000000.0,
+      "ha": 100.0,
+      "km2": 1.0,
+      "ft2": 10763910.41671,
+      "yd2": 1195990.046301,
+      "ac": 247.105381,
+      "mi2": 0.386102
+     },
+     "origen": "1 km² = 10⁶ m² = 100 ha (1 ha = 10⁴ m²); 10⁶ / 4046,8564224 = 247,105381 ac; 10⁶ / 0,09290304 = 10 763 910,41671 ft²"
+    }
+   ],
+   "calculadora": "superficie_conversion",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "superficie_conversion__en-us",
+   "descripcion": "Converts an area between square meters, hectares, square kilometers, square feet, square yards, acres and square miles using exact factors.",
+   "fuente": "NIST (National Institute of Standards and Technology): Guide for the Use of the International System of Units, SP 811, appendix B.8, conversion factors (square foot = 0.09290304 m², square yard = 0.83612736 m², hectare = 10⁴ m²; international acre = 4840 square yards per the Weights and Measures Act 1985)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, appendix B.8 (page opened and read on December 21, 2026): «square foot (ft²) → square meter (m²): 9.290 304 E-02», «square yard (yd²) → m²: 8.361 274 E-01», «square mile (mi²) → m²: 2.589 988 E+06», «hectare (ha) → m²: 1.0 E+04» and «acre (based on U.S. survey foot) → m²: 4.046 873 E+03» (the survey acre, which this tool does not use). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "legislation.gov.uk, Weights and Measures Act 1985, Schedule 1, Part VI (page opened and read on December 21, 2026): «YARD = 0.9144 metre», «Acre = 4840 square yards», «Square mile = 640 acres», «Square foot = 1/9 square yard» (the international acre used here). https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+    "BIPM, The International System of Units (SI), 9th edition, table 8 (PDF opened and read on): «hectare ha 1 ha = 1 hm² = 10⁴ m²». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+   ],
+   "formula": "Everything goes through the square meter: 1 ha = 10,000 m²; 1 ft² = 0.3048² m² = 0.09290304 m²; 1 yd² = 0.9144² m² = 0.83612736 m²; 1 ac = 4,840 yd² = 4,046.8564224 m²; 1 mi² = (1,760 · 0.9144)² m² = 2,589,988.110336 m². Result = value · (m² of the source unit) / (m² of the target unit)",
+   "verificado_el": "2026-12-21",
+   "modulo": "superficie_conversion",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "ha",
+      "a": "m2"
+     },
+     "esperado": 10000.0,
+     "esperado_detalle": {
+      "m2": 10000.0,
+      "ha": 1.0,
+      "km2": 0.01,
+      "ft2": 107639.104167,
+      "yd2": 11959.900463,
+      "ac": 2.471054,
+      "mi2": 0.003861
+     },
+     "origen": "BOE RD 2032/2009 tabla 6 y BIPM tabla 8: 1 ha = 1 hm² = 10⁴ m² = 10 000 m²; 10 000 / 0,09290304 = 107 639,104167 ft² (NIST B.8: 1 ft² = 9.290 304 E-02 m²); 10 000 / 4046,8564224 = 2,471054 ac"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "ac",
+      "a": "m2"
+     },
+     "esperado": 4046.856422,
+     "esperado_detalle": {
+      "m2": 4046.856422,
+      "ha": 0.404686,
+      "km2": 0.004047,
+      "ft2": 43560.0,
+      "yd2": 4840.0,
+      "ac": 1.0,
+      "mi2": 0.001562
+     },
+     "origen": "Weights and Measures Act 1985: 1 acre = 4840 yd² y 1 yd = 0,9144 m, luego 4840 · 0,9144² = 4840 · 0,83612736 = 4046,8564224 m²; 4840 · 9 = 43 560 ft²; 4046,8564224 / 10 000 = 0,404686 ha"
+    },
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "m2",
+      "a": "ft2"
+     },
+     "esperado": 1076.391042,
+     "esperado_detalle": {
+      "m2": 100.0,
+      "ha": 0.01,
+      "km2": 0.0001,
+      "ft2": 1076.391042,
+      "yd2": 119.599005,
+      "ac": 0.024711,
+      "mi2": 3.9e-05
+     },
+     "origen": "NIST SP 811 B.8: 1 ft² = 0,09290304 m² exacto; 100 / 0,09290304 = 1076,391042 ft²; 100 / 0,83612736 = 119,599005 yd²; 100 m² = 0,01 ha"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "mi2",
+      "a": "km2"
+     },
+     "esperado": 2.589988,
+     "esperado_detalle": {
+      "m2": 2589988.110336,
+      "ha": 258.998811,
+      "km2": 2.589988,
+      "ft2": 27878400.0,
+      "yd2": 3097600.0,
+      "ac": 640.0,
+      "mi2": 1.0
+     },
+     "origen": "NIST SP 811 B.8: 1 mi² = 2.589 988 E+06 m²; exacto (1760 · 0,9144)² = 1609,344² = 2 589 988,110336 m²; WMA 1985: 1 mi² = 640 acres; 3 097 600 yd² = 640 · 4840"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "m2",
+      "a": "ha"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "m2": 0.0,
+      "ha": 0.0,
+      "km2": 0.0,
+      "ft2": 0.0,
+      "yd2": 0.0,
+      "ac": 0.0,
+      "mi2": 0.0
+     },
+     "origen": "Límite: superficie 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 250,
+      "de": "ft2",
+      "a": "m2"
+     },
+     "esperado": 23.22576,
+     "esperado_detalle": {
+      "m2": 23.22576,
+      "ha": 0.002323,
+      "km2": 2.3e-05,
+      "ft2": 250.0,
+      "yd2": 27.777778,
+      "ac": 0.005739,
+      "mi2": 9e-06
+     },
+     "origen": "NIST SP 811 B.8: 250 · 0,09290304 = 23,22576 m²; 250 / 9 = 27,777778 yd² (WMA 1985: 1 ft² = 1/9 yd²)"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "km2",
+      "a": "ha"
+     },
+     "esperado": 100.0,
+     "esperado_detalle": {
+      "m2": 1000000.0,
+      "ha": 100.0,
+      "km2": 1.0,
+      "ft2": 10763910.41671,
+      "yd2": 1195990.046301,
+      "ac": 247.105381,
+      "mi2": 0.386102
+     },
+     "origen": "1 km² = 10⁶ m² = 100 ha (1 ha = 10⁴ m²); 10⁶ / 4046,8564224 = 247,105381 ac; 10⁶ / 0,09290304 = 10 763 910,41671 ft²"
+    }
+   ],
+   "calculadora": "superficie_conversion",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "superficie_conversion__fr",
+   "descripcion": "Convertit une superficie entre mètres carrés, hectares, kilomètres carrés, pieds carrés, yards carrés, acres et milles carrés avec des facteurs exacts.",
+   "fuente": "BIPM (Bureau international des poids et mesures) : Le Système international d'unités (SI), brochure, 9e édition, tableau 8 (1 ha = 1 hm² = 10⁴ m²), et pour le pied, le yard, l'acre et le mille carré la Weights and Measures Act 1985 (annexe 1) et NIST SP 811, annexe B.8",
+   "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BIPM, The International System of Units (SI), 9e édition, tableau 8 (PDF ouvert et lu le ; en anglais) : «hectare ha 1 ha = 1 hm² = 10⁴ m²». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+    "NIST SP 811, annexe B.8 (page ouverte et lue le 21/12/2026 ; en anglais) : «square foot (ft²) → square meter (m²): 9.290 304 E-02», «square yard (yd²) → m²: 8.361 274 E-01», «square mile (mi²) → m²: 2.589 988 E+06», «hectare (ha) → m²: 1.0 E+04» et «acre (based on U.S. survey foot) → m²: 4.046 873 E+03» (acre d'arpentage, non utilisé ici). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "legislation.gov.uk, Weights and Measures Act 1985, annexe 1, parties V et VI (page ouverte et lue le 21/12/2026 ; en anglais) : «YARD = 0.9144 metre», «Acre = 4840 square yards», «Square mile = 640 acres», «Square foot = 1/9 square yard». https://www.legislation.gov.uk/ukpga/1985/72/schedule/1"
+   ],
+   "formula": "Tout passe par le mètre carré : 1 ha = 10 000 m² ; 1 ft² = 0,3048² m² = 0,09290304 m² ; 1 yd² = 0,9144² m² = 0,83612736 m² ; 1 ac = 4840 yd² = 4046,8564224 m² ; 1 mi² = (1760 · 0,9144)² m² = 2 589 988,110336 m². Valeur d'arrivée = valeur · (m² de l'unité de départ) / (m² de l'unité d'arrivée)",
+   "verificado_el": "2026-12-21",
+   "modulo": "superficie_conversion",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "ha",
+      "a": "m2"
+     },
+     "esperado": 10000.0,
+     "esperado_detalle": {
+      "m2": 10000.0,
+      "ha": 1.0,
+      "km2": 0.01,
+      "ft2": 107639.104167,
+      "yd2": 11959.900463,
+      "ac": 2.471054,
+      "mi2": 0.003861
+     },
+     "origen": "BOE RD 2032/2009 tabla 6 y BIPM tabla 8: 1 ha = 1 hm² = 10⁴ m² = 10 000 m²; 10 000 / 0,09290304 = 107 639,104167 ft² (NIST B.8: 1 ft² = 9.290 304 E-02 m²); 10 000 / 4046,8564224 = 2,471054 ac"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "ac",
+      "a": "m2"
+     },
+     "esperado": 4046.856422,
+     "esperado_detalle": {
+      "m2": 4046.856422,
+      "ha": 0.404686,
+      "km2": 0.004047,
+      "ft2": 43560.0,
+      "yd2": 4840.0,
+      "ac": 1.0,
+      "mi2": 0.001562
+     },
+     "origen": "Weights and Measures Act 1985: 1 acre = 4840 yd² y 1 yd = 0,9144 m, luego 4840 · 0,9144² = 4840 · 0,83612736 = 4046,8564224 m²; 4840 · 9 = 43 560 ft²; 4046,8564224 / 10 000 = 0,404686 ha"
+    },
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "m2",
+      "a": "ft2"
+     },
+     "esperado": 1076.391042,
+     "esperado_detalle": {
+      "m2": 100.0,
+      "ha": 0.01,
+      "km2": 0.0001,
+      "ft2": 1076.391042,
+      "yd2": 119.599005,
+      "ac": 0.024711,
+      "mi2": 3.9e-05
+     },
+     "origen": "NIST SP 811 B.8: 1 ft² = 0,09290304 m² exacto; 100 / 0,09290304 = 1076,391042 ft²; 100 / 0,83612736 = 119,599005 yd²; 100 m² = 0,01 ha"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "mi2",
+      "a": "km2"
+     },
+     "esperado": 2.589988,
+     "esperado_detalle": {
+      "m2": 2589988.110336,
+      "ha": 258.998811,
+      "km2": 2.589988,
+      "ft2": 27878400.0,
+      "yd2": 3097600.0,
+      "ac": 640.0,
+      "mi2": 1.0
+     },
+     "origen": "NIST SP 811 B.8: 1 mi² = 2.589 988 E+06 m²; exacto (1760 · 0,9144)² = 1609,344² = 2 589 988,110336 m²; WMA 1985: 1 mi² = 640 acres; 3 097 600 yd² = 640 · 4840"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "m2",
+      "a": "ha"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "m2": 0.0,
+      "ha": 0.0,
+      "km2": 0.0,
+      "ft2": 0.0,
+      "yd2": 0.0,
+      "ac": 0.0,
+      "mi2": 0.0
+     },
+     "origen": "Límite: superficie 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 250,
+      "de": "ft2",
+      "a": "m2"
+     },
+     "esperado": 23.22576,
+     "esperado_detalle": {
+      "m2": 23.22576,
+      "ha": 0.002323,
+      "km2": 2.3e-05,
+      "ft2": 250.0,
+      "yd2": 27.777778,
+      "ac": 0.005739,
+      "mi2": 9e-06
+     },
+     "origen": "NIST SP 811 B.8: 250 · 0,09290304 = 23,22576 m²; 250 / 9 = 27,777778 yd² (WMA 1985: 1 ft² = 1/9 yd²)"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "km2",
+      "a": "ha"
+     },
+     "esperado": 100.0,
+     "esperado_detalle": {
+      "m2": 1000000.0,
+      "ha": 100.0,
+      "km2": 1.0,
+      "ft2": 10763910.41671,
+      "yd2": 1195990.046301,
+      "ac": 247.105381,
+      "mi2": 0.386102
+     },
+     "origen": "1 km² = 10⁶ m² = 100 ha (1 ha = 10⁴ m²); 10⁶ / 4046,8564224 = 247,105381 ac; 10⁶ / 0,09290304 = 10 763 910,41671 ft²"
+    }
+   ],
+   "calculadora": "superficie_conversion",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "superficie_conversion__it",
+   "descripcion": "Converte una superficie tra metri quadrati, ettari, chilometri quadrati, piedi quadrati, iarde quadrate, acri e miglia quadrate con fattori esatti.",
+   "fuente": "BIPM (Bureau international des poids et mesures): The International System of Units (SI), opuscolo, 9a edizione, tabella 8 (1 ha = 1 hm² = 10⁴ m²), e per piede, iarda, acro e miglio quadrato la Weights and Measures Act 1985 (allegato 1) e NIST SP 811, appendice B.8",
+   "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BIPM, The International System of Units (SI), 9a edizione, tabella 8 (PDF aperto e letto il; in inglese): «hectare ha 1 ha = 1 hm² = 10⁴ m²». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+    "NIST SP 811, appendice B.8 (pagina aperta e letta il 21/12/2026; in inglese): «square foot (ft²) → square meter (m²): 9.290 304 E-02», «square yard (yd²) → m²: 8.361 274 E-01», «square mile (mi²) → m²: 2.589 988 E+06», «hectare (ha) → m²: 1.0 E+04» e «acre (based on U.S. survey foot) → m²: 4.046 873 E+03» (acro di rilevamento, non usato qui). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "legislation.gov.uk, Weights and Measures Act 1985, allegato 1, parti V e VI (pagina aperta e letta il 21/12/2026; in inglese): «YARD = 0.9144 metre», «Acre = 4840 square yards», «Square mile = 640 acres», «Square foot = 1/9 square yard». https://www.legislation.gov.uk/ukpga/1985/72/schedule/1"
+   ],
+   "formula": "Tutto passa per il metro quadrato: 1 ha = 10 000 m²; 1 ft² = 0,3048² m² = 0,09290304 m²; 1 yd² = 0,9144² m² = 0,83612736 m²; 1 ac = 4840 yd² = 4046,8564224 m²; 1 mi² = (1760 · 0,9144)² m² = 2 589 988,110336 m². Valore di arrivo = valore · (m² dell'unità di partenza) / (m² dell'unità di arrivo)",
+   "verificado_el": "2026-12-21",
+   "modulo": "superficie_conversion",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "ha",
+      "a": "m2"
+     },
+     "esperado": 10000.0,
+     "esperado_detalle": {
+      "m2": 10000.0,
+      "ha": 1.0,
+      "km2": 0.01,
+      "ft2": 107639.104167,
+      "yd2": 11959.900463,
+      "ac": 2.471054,
+      "mi2": 0.003861
+     },
+     "origen": "BOE RD 2032/2009 tabla 6 y BIPM tabla 8: 1 ha = 1 hm² = 10⁴ m² = 10 000 m²; 10 000 / 0,09290304 = 107 639,104167 ft² (NIST B.8: 1 ft² = 9.290 304 E-02 m²); 10 000 / 4046,8564224 = 2,471054 ac"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "ac",
+      "a": "m2"
+     },
+     "esperado": 4046.856422,
+     "esperado_detalle": {
+      "m2": 4046.856422,
+      "ha": 0.404686,
+      "km2": 0.004047,
+      "ft2": 43560.0,
+      "yd2": 4840.0,
+      "ac": 1.0,
+      "mi2": 0.001562
+     },
+     "origen": "Weights and Measures Act 1985: 1 acre = 4840 yd² y 1 yd = 0,9144 m, luego 4840 · 0,9144² = 4840 · 0,83612736 = 4046,8564224 m²; 4840 · 9 = 43 560 ft²; 4046,8564224 / 10 000 = 0,404686 ha"
+    },
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "m2",
+      "a": "ft2"
+     },
+     "esperado": 1076.391042,
+     "esperado_detalle": {
+      "m2": 100.0,
+      "ha": 0.01,
+      "km2": 0.0001,
+      "ft2": 1076.391042,
+      "yd2": 119.599005,
+      "ac": 0.024711,
+      "mi2": 3.9e-05
+     },
+     "origen": "NIST SP 811 B.8: 1 ft² = 0,09290304 m² exacto; 100 / 0,09290304 = 1076,391042 ft²; 100 / 0,83612736 = 119,599005 yd²; 100 m² = 0,01 ha"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "mi2",
+      "a": "km2"
+     },
+     "esperado": 2.589988,
+     "esperado_detalle": {
+      "m2": 2589988.110336,
+      "ha": 258.998811,
+      "km2": 2.589988,
+      "ft2": 27878400.0,
+      "yd2": 3097600.0,
+      "ac": 640.0,
+      "mi2": 1.0
+     },
+     "origen": "NIST SP 811 B.8: 1 mi² = 2.589 988 E+06 m²; exacto (1760 · 0,9144)² = 1609,344² = 2 589 988,110336 m²; WMA 1985: 1 mi² = 640 acres; 3 097 600 yd² = 640 · 4840"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "m2",
+      "a": "ha"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "m2": 0.0,
+      "ha": 0.0,
+      "km2": 0.0,
+      "ft2": 0.0,
+      "yd2": 0.0,
+      "ac": 0.0,
+      "mi2": 0.0
+     },
+     "origen": "Límite: superficie 0; cualquier factor por 0 da 0 en todas las unidades"
+    },
+    {
+     "entrada": {
+      "valor": 250,
+      "de": "ft2",
+      "a": "m2"
+     },
+     "esperado": 23.22576,
+     "esperado_detalle": {
+      "m2": 23.22576,
+      "ha": 0.002323,
+      "km2": 2.3e-05,
+      "ft2": 250.0,
+      "yd2": 27.777778,
+      "ac": 0.005739,
+      "mi2": 9e-06
+     },
+     "origen": "NIST SP 811 B.8: 250 · 0,09290304 = 23,22576 m²; 250 / 9 = 27,777778 yd² (WMA 1985: 1 ft² = 1/9 yd²)"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "km2",
+      "a": "ha"
+     },
+     "esperado": 100.0,
+     "esperado_detalle": {
+      "m2": 1000000.0,
+      "ha": 100.0,
+      "km2": 1.0,
+      "ft2": 10763910.41671,
+      "yd2": 1195990.046301,
+      "ac": 247.105381,
+      "mi2": 0.386102
+     },
+     "origen": "1 km² = 10⁶ m² = 100 ha (1 ha = 10⁴ m²); 10⁶ / 4046,8564224 = 247,105381 ac; 10⁶ / 0,09290304 = 10 763 910,41671 ft²"
+    }
+   ],
+   "calculadora": "superficie_conversion",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "fecha_mas_meses_semanas",
+   "descripcion": "Fecha resultante de sumar o restar meses, semanas y días a una fecha, con la regla de «fecha a fecha» y de fin de mes del Código Civil.",
+   "fuente": "Código Civil, artículo 5 (BOE-A-1889-4763): «si los plazos estuviesen fijados por meses o años, se computarán de fecha a fecha. Cuando en el mes del vencimiento no hubiera día equivalente al inicial del cómputo, se entenderá que el plazo expira el último del mes» (página abierta y comprobada el 21/12/2026)",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BOE, Código Civil (Real Decreto de 24 de julio de 1889, BOE-A-1889-4763), art. 5.1, texto consolidado abierto el 21/12/2026: «si los plazos estuviesen fijados por meses o años, se computarán de fecha a fecha. Cuando en el mes del vencimiento no hubiera día equivalente al inicial del cómputo, se entenderá que el plazo expira el último del mes». La regla está fijada hacia delante; aplicarla al restar meses, hacer primero los meses y después las semanas y los días, y contar la semana como 7 días son convenciones declaradas de la calculadora. Los esperados salen de aritmética a mano y de GNU date (días y día de la semana)."
+   ],
+   "formula": "fecha tras los meses = mismo día del mes de llegada (o el último día de ese mes si no existe); fecha resultante = esa fecha ± (semanas × 7 + días); días entre ambas fechas = |resultado − inicio|",
+   "verificado_el": "2026-12-21",
+   "modulo": "fecha_mas_meses_semanas",
+   "avisos_obligatorios": [
+    "de fecha a fecha"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-01-15",
+      "meses": 3,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "fecha_fin": "2026-04-15",
+      "ajustado": 0,
+      "dia_semana_inicio": 4,
+      "dia_semana_fin": 3
+     },
+     "origen": "Del 15-1-2026 al 15-4-2026: 16 + 28 + 31 + 15 = 90 días, a mano; el 15-4-2026 es miércoles (GNU date)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-01-31",
+      "meses": 1,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 28,
+     "esperado_detalle": {
+      "fecha_fin": "2026-02-28",
+      "ajustado": 1,
+      "dia_semana_inicio": 6,
+      "dia_semana_fin": 6
+     },
+     "origen": "Caso límite de fin de mes: febrero de 2026 tiene 28 días, así que 31-1-2026 + 1 mes = 28-2-2026 (art. 5 CC); 28 días a mano (GNU date: ambas fechas son sábado)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2024-01-31",
+      "meses": 1,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 29,
+     "esperado_detalle": {
+      "fecha_fin": "2024-02-29",
+      "ajustado": 1,
+      "dia_semana_fin": 4
+     },
+     "origen": "Año bisiesto: febrero de 2024 tiene 29 días, así que 31-1-2024 + 1 mes = 29-2-2024 (art. 5 CC); 29 días a mano; el 29-2-2024 es jueves (GNU date)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-07-31",
+      "meses": 4,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 122,
+     "esperado_detalle": {
+      "fecha_fin": "2026-11-30",
+      "ajustado": 1,
+      "dia_semana_inicio": 5,
+      "dia_semana_fin": 1
+     },
+     "origen": "Ejemplo oficial de Justice.fr (délai de 4 mois desde el 31-7-2026: último día 30-11-2026, «dernier jour du mois»); 31 + 30 + 31 + 30 = 122 días a mano"
+    },
+    {
+     "entrada": {
+      "operacion": "restar",
+      "fecha_inicio": "2026-03-31",
+      "meses": 1,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 31,
+     "esperado_detalle": {
+      "fecha_fin": "2026-02-28",
+      "ajustado": 1,
+      "dia_semana_inicio": 2,
+      "dia_semana_fin": 6
+     },
+     "origen": "Restar un mes a fin de mes: 31-3-2026 − 1 mes = 28-2-2026 (misma regla de fin de mes, convención al restar); 3 + 28 = 31 días a mano"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-01-15",
+      "meses": 2,
+      "semanas": 3,
+      "dias": 2
+     },
+     "esperado": 82,
+     "esperado_detalle": {
+      "fecha_fin": "2026-04-07",
+      "fecha_tras_meses": "2026-03-15",
+      "ajustado": 0,
+      "dia_semana_fin": 2
+     },
+     "origen": "Primero los meses: 15-1-2026 + 2 meses = 15-3-2026; después 3 semanas y 2 días = 23 días: 15-3 + 23 = 7-4-2026; 59 + 23 = 82 días a mano (GNU date: martes)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2024-02-29",
+      "meses": 12,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 365,
+     "esperado_detalle": {
+      "fecha_fin": "2025-02-28",
+      "ajustado": 1,
+      "dia_semana_inicio": 4,
+      "dia_semana_fin": 5
+     },
+     "origen": "Caso límite: 29-2-2024 + 12 meses cae en un año sin 29 de febrero, así que 28-2-2025 (art. 5 CC); de 29-2-2024 a 28-2-2025 hay 365 días (a mano: 366 − 1)"
+    },
+    {
+     "entrada": {
+      "operacion": "restar",
+      "fecha_inicio": "2026-01-01",
+      "meses": 0,
+      "semanas": 1,
+      "dias": 0
+     },
+     "esperado": 7,
+     "esperado_detalle": {
+      "fecha_fin": "2025-12-25",
+      "ajustado": 0,
+      "dia_semana_inicio": 4,
+      "dia_semana_fin": 4
+     },
+     "origen": "Restar una semana cruzando el año: 1-1-2026 − 7 días = 25-12-2025, ambos jueves (GNU date)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-05-10",
+      "meses": 0,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "fecha_fin": "2026-05-10",
+      "ajustado": 0
+     },
+     "origen": "Caso límite: sumar 0 meses, 0 semanas y 0 días deja la misma fecha (0 días)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-12-31",
+      "meses": 2,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 59,
+     "esperado_detalle": {
+      "fecha_fin": "2027-02-28",
+      "ajustado": 1,
+      "dia_semana_fin": 7
+     },
+     "origen": "Cambio de año y fin de mes: 31-12-2026 + 2 meses = 28-2-2027 (art. 5 CC); 31 + 28 = 59 días a mano; el 28-2-2027 es domingo (GNU date)"
+    }
+   ]
+  },
+  {
+   "id": "fecha_mas_meses_semanas__de",
+   "descripcion": "Datum, das sich ergibt, wenn man zu einem Datum Monate, Wochen und Tage addiert oder abzieht, mit der Fristendregel des BGB für Wochen und Monate und für fehlende Monatstage.",
+   "fuente": "Bürgerliches Gesetzbuch (BGB), § 188 Abs. 2 und 3: eine nach Wochen oder Monaten bestimmte Frist endet mit dem Ablauf des Tages, der durch seine Benennung oder seine Zahl dem Anfangstag entspricht, und «Fehlt bei einer nach Monaten bestimmten Frist in dem letzten Monat der für ihren Ablauf maßgebende Tag, so endigt die Frist mit dem Ablauf des letzten Tages dieses Monats» (Seite geöffnet und geprüft am 21.12.2026)",
+   "url_fuente": "https://www.gesetze-im-internet.de/bgb/__188.html",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Gesetze im Internet (Bundesministerium der Justiz), BGB § 188 «Fristende», Absätze 2 und 3, https://www.gesetze-im-internet.de/bgb/__188.html (Seite am 21.12.2026 geöffnet). Die Regel gilt für Fristen; sie hier auch beim Abziehen anzuwenden, zuerst die Monate und dann Wochen und Tage zu rechnen und die Woche mit 7 Tagen anzusetzen, sind erklärte Konventionen des Rechners. Die Sollwerte stammen aus Handrechnung und GNU date (Tageszahlen, Wochentage)."
+   ],
+   "formula": "Datum nach den Monaten = gleicher Tag des Zielmonats (oder dessen letzter Tag, wenn er fehlt); Ergebnis = dieses Datum ± (Wochen × 7 + Tage); Tage dazwischen = |Ergebnis − Start|",
+   "verificado_el": "2026-12-21",
+   "modulo": "fecha_mas_meses_semanas",
+   "avisos_obligatorios": [
+    "letzten Tages dieses Monats"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-01-15",
+      "meses": 3,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "fecha_fin": "2026-04-15",
+      "ajustado": 0,
+      "dia_semana_inicio": 4,
+      "dia_semana_fin": 3
+     },
+     "origen": "Vom 15.1.2026 bis 15.4.2026: 16 + 28 + 31 + 15 = 90 Tage, von Hand; der 15.4.2026 ist ein Mittwoch (GNU date)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-01-31",
+      "meses": 1,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 28,
+     "esperado_detalle": {
+      "fecha_fin": "2026-02-28",
+      "ajustado": 1,
+      "dia_semana_inicio": 6,
+      "dia_semana_fin": 6
+     },
+     "origen": "Grenzfall Monatsende: Der Februar 2026 hat 28 Tage, also 31.1.2026 + 1 Monat = 28.2.2026 (§ 188 Abs. 3 BGB); 28 Tage von Hand (GNU date: beide Daten sind Samstage)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2024-01-31",
+      "meses": 1,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 29,
+     "esperado_detalle": {
+      "fecha_fin": "2024-02-29",
+      "ajustado": 1,
+      "dia_semana_fin": 4
+     },
+     "origen": "Schaltjahr: Der Februar 2024 hat 29 Tage, also 31.1.2024 + 1 Monat = 29.2.2024 (§ 188 Abs. 3 BGB); 29 Tage von Hand; der 29.2.2024 ist ein Donnerstag (GNU date)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-07-31",
+      "meses": 4,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 122,
+     "esperado_detalle": {
+      "fecha_fin": "2026-11-30",
+      "ajustado": 1,
+      "dia_semana_inicio": 5,
+      "dia_semana_fin": 1
+     },
+     "origen": "Offizielles Beispiel von Justice.fr (Frist von 4 Monaten ab 31.7.2026 endet am 30.11.2026, «dernier jour du mois»); 31 + 30 + 31 + 30 = 122 Tage von Hand"
+    },
+    {
+     "entrada": {
+      "operacion": "restar",
+      "fecha_inicio": "2026-03-31",
+      "meses": 1,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 31,
+     "esperado_detalle": {
+      "fecha_fin": "2026-02-28",
+      "ajustado": 1,
+      "dia_semana_inicio": 2,
+      "dia_semana_fin": 6
+     },
+     "origen": "Einen Monat am Monatsende abziehen: 31.3.2026 − 1 Monat = 28.2.2026 (dieselbe Monatsende-Regel, beim Abziehen eine Konvention); 3 + 28 = 31 Tage von Hand"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-01-15",
+      "meses": 2,
+      "semanas": 3,
+      "dias": 2
+     },
+     "esperado": 82,
+     "esperado_detalle": {
+      "fecha_fin": "2026-04-07",
+      "fecha_tras_meses": "2026-03-15",
+      "ajustado": 0,
+      "dia_semana_fin": 2
+     },
+     "origen": "Zuerst die Monate: 15.1.2026 + 2 Monate = 15.3.2026; dann 3 Wochen und 2 Tage = 23 Tage: 15.3. + 23 = 7.4.2026; 59 + 23 = 82 Tage von Hand (GNU date: Dienstag)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2024-02-29",
+      "meses": 12,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 365,
+     "esperado_detalle": {
+      "fecha_fin": "2025-02-28",
+      "ajustado": 1,
+      "dia_semana_inicio": 4,
+      "dia_semana_fin": 5
+     },
+     "origen": "Grenzfall: 29.2.2024 + 12 Monate fällt in ein Jahr ohne 29. Februar, also 28.2.2025 (§ 188 Abs. 3 BGB); vom 29.2.2024 bis 28.2.2025 sind es 365 Tage (von Hand: 366 − 1)"
+    },
+    {
+     "entrada": {
+      "operacion": "restar",
+      "fecha_inicio": "2026-01-01",
+      "meses": 0,
+      "semanas": 1,
+      "dias": 0
+     },
+     "esperado": 7,
+     "esperado_detalle": {
+      "fecha_fin": "2025-12-25",
+      "ajustado": 0,
+      "dia_semana_inicio": 4,
+      "dia_semana_fin": 4
+     },
+     "origen": "Eine Woche über den Jahreswechsel abziehen: 1.1.2026 − 7 Tage = 25.12.2025, beide Donnerstage (GNU date)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-05-10",
+      "meses": 0,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "fecha_fin": "2026-05-10",
+      "ajustado": 0
+     },
+     "origen": "Grenzfall: 0 Monate, 0 Wochen und 0 Tage addieren ergibt dasselbe Datum (0 Tage)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-12-31",
+      "meses": 2,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 59,
+     "esperado_detalle": {
+      "fecha_fin": "2027-02-28",
+      "ajustado": 1,
+      "dia_semana_fin": 7
+     },
+     "origen": "Jahreswechsel und Monatsende: 31.12.2026 + 2 Monate = 28.2.2027 (§ 188 Abs. 3 BGB); 31 + 28 = 59 Tage von Hand; der 28.2.2027 ist ein Sonntag (GNU date)"
+    }
+   ],
+   "calculadora": "fecha_mas_meses_semanas",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "fecha_mas_meses_semanas__en-gb",
+   "descripcion": "Date you get by adding or subtracting months, weeks and days to a date, using calendar months and seven-day weeks and a stated end-of-month convention.",
+   "fuente": "Interpretation Act 1978, Schedule 1 (legislation.gov.uk): «“Month” means calendar month» (page opened on 21/12/2026); the rule for a day missing from a shorter month is a stated convention, not a statutory rule",
+   "url_fuente": "https://www.legislation.gov.uk/ukpga/1978/30/schedule/1",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Interpretation Act 1978, Schedule 1, definitions (legislation.gov.uk), https://www.legislation.gov.uk/ukpga/1978/30/schedule/1 (page opened on 21/12/2026): «“Month” means calendar month.» The Act does not say what happens when the month you land in is shorter, so clamping to its last day is a convention declared in the note; applying it when subtracting, doing months before weeks and days, and counting a week as seven days (NIST FIPS PUB 4-1, clause 3.17, reproducing ISO 8601) are conventions too. Expected values come from hand arithmetic, the Justice.fr worked example and GNU date (day counts and weekdays)."
+   ],
+   "formula": "date after the months = same day of the calendar month you land in (or the last day of that month if it does not exist); result = that date ± (weeks × 7 + days); days between = |result − start|",
+   "verificado_el": "2026-12-21",
+   "modulo": "fecha_mas_meses_semanas",
+   "avisos_obligatorios": [
+    "calendar month"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-01-15",
+      "meses": 3,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "fecha_fin": "2026-04-15",
+      "ajustado": 0,
+      "dia_semana_inicio": 4,
+      "dia_semana_fin": 3
+     },
+     "origen": "From 15 Jan 2026 to 15 Apr 2026: 16 + 28 + 31 + 15 = 90 days, by hand; 15 Apr 2026 is a Wednesday (GNU date)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-01-31",
+      "meses": 1,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 28,
+     "esperado_detalle": {
+      "fecha_fin": "2026-02-28",
+      "ajustado": 1,
+      "dia_semana_inicio": 6,
+      "dia_semana_fin": 6
+     },
+     "origen": "End-of-month edge case: February 2026 has 28 days, so 31 Jan 2026 + 1 month = 28 Feb 2026 (stated convention); 28 days by hand (GNU date: both dates are Saturdays)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2024-01-31",
+      "meses": 1,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 29,
+     "esperado_detalle": {
+      "fecha_fin": "2024-02-29",
+      "ajustado": 1,
+      "dia_semana_fin": 4
+     },
+     "origen": "Leap year: February 2024 has 29 days, so 31 Jan 2024 + 1 month = 29 Feb 2024 (stated convention); 29 days by hand; 29 Feb 2024 is a Thursday (GNU date)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-07-31",
+      "meses": 4,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 122,
+     "esperado_detalle": {
+      "fecha_fin": "2026-11-30",
+      "ajustado": 1,
+      "dia_semana_inicio": 5,
+      "dia_semana_fin": 1
+     },
+     "origen": "Official example on Justice.fr (4-month period from 31 Jul 2026 ends 30 Nov 2026, «dernier jour du mois»); 31 + 30 + 31 + 30 = 122 days by hand"
+    },
+    {
+     "entrada": {
+      "operacion": "restar",
+      "fecha_inicio": "2026-03-31",
+      "meses": 1,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 31,
+     "esperado_detalle": {
+      "fecha_fin": "2026-02-28",
+      "ajustado": 1,
+      "dia_semana_inicio": 2,
+      "dia_semana_fin": 6
+     },
+     "origen": "Subtracting a month at month end: 31 Mar 2026 − 1 month = 28 Feb 2026 (same end-of-month rule, a convention when subtracting); 3 + 28 = 31 days by hand"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-01-15",
+      "meses": 2,
+      "semanas": 3,
+      "dias": 2
+     },
+     "esperado": 82,
+     "esperado_detalle": {
+      "fecha_fin": "2026-04-07",
+      "fecha_tras_meses": "2026-03-15",
+      "ajustado": 0,
+      "dia_semana_fin": 2
+     },
+     "origen": "Months first: 15 Jan 2026 + 2 months = 15 Mar 2026; then 3 weeks and 2 days = 23 days: 15 Mar + 23 = 7 Apr 2026; 59 + 23 = 82 days by hand (GNU date: Tuesday)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2024-02-29",
+      "meses": 12,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 365,
+     "esperado_detalle": {
+      "fecha_fin": "2025-02-28",
+      "ajustado": 1,
+      "dia_semana_inicio": 4,
+      "dia_semana_fin": 5
+     },
+     "origen": "Edge case: 29 Feb 2024 + 12 months lands in a year without 29 February, so 28 Feb 2025 (stated convention); from 29 Feb 2024 to 28 Feb 2025 is 365 days (by hand: 366 − 1)"
+    },
+    {
+     "entrada": {
+      "operacion": "restar",
+      "fecha_inicio": "2026-01-01",
+      "meses": 0,
+      "semanas": 1,
+      "dias": 0
+     },
+     "esperado": 7,
+     "esperado_detalle": {
+      "fecha_fin": "2025-12-25",
+      "ajustado": 0,
+      "dia_semana_inicio": 4,
+      "dia_semana_fin": 4
+     },
+     "origen": "Subtracting a week across the new year: 1 Jan 2026 − 7 days = 25 Dec 2025, both Thursdays (GNU date)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-05-10",
+      "meses": 0,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "fecha_fin": "2026-05-10",
+      "ajustado": 0
+     },
+     "origen": "Edge case: adding 0 months, 0 weeks and 0 days leaves the same date (0 days)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-12-31",
+      "meses": 2,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 59,
+     "esperado_detalle": {
+      "fecha_fin": "2027-02-28",
+      "ajustado": 1,
+      "dia_semana_fin": 7
+     },
+     "origen": "Year change and month end: 31 Dec 2026 + 2 months = 28 Feb 2027 (stated convention); 31 + 28 = 59 days by hand; 28 Feb 2027 is a Sunday (GNU date)"
+    }
+   ],
+   "calculadora": "fecha_mas_meses_semanas",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "fecha_mas_meses_semanas__en-us",
+   "descripcion": "Date you get by adding or subtracting months, weeks and days to a date, with month lengths and seven-day weeks from the Gregorian calendar and a stated end-of-month convention.",
+   "fuente": "NIST, Federal Information Processing Standards Publication 4-1 (1991), reproducing ISO 8601:1988, clause 3.12 (the months of the Gregorian calendar: January 31, February 28 or 29, March 31, April 30 and so on) and clause 3.17 (a calendar week is a seven day period); the rule for a day missing from a shorter month is a stated convention, not an official rule (PDF opened on 21/12/2026)",
+   "url_fuente": "https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub4-1-1991.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST FIPS PUB 4-1 (1991), clauses 3.8 and 3.12 (Gregorian calendar and the number of days of each month) and 3.17 (calendar week: a seven day period). Withdrawn publication that reproduces ISO 8601:1988; the current ISO standard is paywalled and was not consulted. FRCP Rule 6(a) was also checked: it only covers periods stated in days, hours and minutes, not months. No U.S. official source fixing end-of-month rules for months was found, so clamping to the last day of the shorter month is a convention declared in the note; applying it when subtracting and doing months before weeks and days are conventions too. Expected values come from hand arithmetic, the Justice.fr worked example and GNU date (day counts and weekdays)."
+   ],
+   "formula": "date after the months = same day of the month you land in (or the last day of that month if it does not exist); result = that date ± (weeks × 7 + days); days between = |result − start|",
+   "verificado_el": "2026-12-21",
+   "modulo": "fecha_mas_meses_semanas",
+   "avisos_obligatorios": [
+    "same day of the month"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-01-15",
+      "meses": 3,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "fecha_fin": "2026-04-15",
+      "ajustado": 0,
+      "dia_semana_inicio": 4,
+      "dia_semana_fin": 3
+     },
+     "origen": "From 15 Jan 2026 to 15 Apr 2026: 16 + 28 + 31 + 15 = 90 days, by hand; 15 Apr 2026 is a Wednesday (GNU date)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-01-31",
+      "meses": 1,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 28,
+     "esperado_detalle": {
+      "fecha_fin": "2026-02-28",
+      "ajustado": 1,
+      "dia_semana_inicio": 6,
+      "dia_semana_fin": 6
+     },
+     "origen": "End-of-month edge case: February 2026 has 28 days, so 31 Jan 2026 + 1 month = 28 Feb 2026 (stated convention); 28 days by hand (GNU date: both dates are Saturdays)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2024-01-31",
+      "meses": 1,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 29,
+     "esperado_detalle": {
+      "fecha_fin": "2024-02-29",
+      "ajustado": 1,
+      "dia_semana_fin": 4
+     },
+     "origen": "Leap year: February 2024 has 29 days, so 31 Jan 2024 + 1 month = 29 Feb 2024 (stated convention); 29 days by hand; 29 Feb 2024 is a Thursday (GNU date)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-07-31",
+      "meses": 4,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 122,
+     "esperado_detalle": {
+      "fecha_fin": "2026-11-30",
+      "ajustado": 1,
+      "dia_semana_inicio": 5,
+      "dia_semana_fin": 1
+     },
+     "origen": "Official example on Justice.fr (4-month period from 31 Jul 2026 ends 30 Nov 2026, «dernier jour du mois»); 31 + 30 + 31 + 30 = 122 days by hand"
+    },
+    {
+     "entrada": {
+      "operacion": "restar",
+      "fecha_inicio": "2026-03-31",
+      "meses": 1,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 31,
+     "esperado_detalle": {
+      "fecha_fin": "2026-02-28",
+      "ajustado": 1,
+      "dia_semana_inicio": 2,
+      "dia_semana_fin": 6
+     },
+     "origen": "Subtracting a month at month end: 31 Mar 2026 − 1 month = 28 Feb 2026 (same end-of-month rule, a convention when subtracting); 3 + 28 = 31 days by hand"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-01-15",
+      "meses": 2,
+      "semanas": 3,
+      "dias": 2
+     },
+     "esperado": 82,
+     "esperado_detalle": {
+      "fecha_fin": "2026-04-07",
+      "fecha_tras_meses": "2026-03-15",
+      "ajustado": 0,
+      "dia_semana_fin": 2
+     },
+     "origen": "Months first: 15 Jan 2026 + 2 months = 15 Mar 2026; then 3 weeks and 2 days = 23 days: 15 Mar + 23 = 7 Apr 2026; 59 + 23 = 82 days by hand (GNU date: Tuesday)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2024-02-29",
+      "meses": 12,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 365,
+     "esperado_detalle": {
+      "fecha_fin": "2025-02-28",
+      "ajustado": 1,
+      "dia_semana_inicio": 4,
+      "dia_semana_fin": 5
+     },
+     "origen": "Edge case: 29 Feb 2024 + 12 months lands in a year without 29 February, so 28 Feb 2025 (stated convention); from 29 Feb 2024 to 28 Feb 2025 is 365 days (by hand: 366 − 1)"
+    },
+    {
+     "entrada": {
+      "operacion": "restar",
+      "fecha_inicio": "2026-01-01",
+      "meses": 0,
+      "semanas": 1,
+      "dias": 0
+     },
+     "esperado": 7,
+     "esperado_detalle": {
+      "fecha_fin": "2025-12-25",
+      "ajustado": 0,
+      "dia_semana_inicio": 4,
+      "dia_semana_fin": 4
+     },
+     "origen": "Subtracting a week across the new year: 1 Jan 2026 − 7 days = 25 Dec 2025, both Thursdays (GNU date)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-05-10",
+      "meses": 0,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "fecha_fin": "2026-05-10",
+      "ajustado": 0
+     },
+     "origen": "Edge case: adding 0 months, 0 weeks and 0 days leaves the same date (0 days)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-12-31",
+      "meses": 2,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 59,
+     "esperado_detalle": {
+      "fecha_fin": "2027-02-28",
+      "ajustado": 1,
+      "dia_semana_fin": 7
+     },
+     "origen": "Year change and month end: 31 Dec 2026 + 2 months = 28 Feb 2027 (stated convention); 31 + 28 = 59 days by hand; 28 Feb 2027 is a Sunday (GNU date)"
+    }
+   ],
+   "calculadora": "fecha_mas_meses_semanas",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "fecha_mas_meses_semanas__fr",
+   "descripcion": "Date obtenue en ajoutant ou en retirant des mois, des semaines et des jours à une date, avec la règle « de date à date » et de fin de mois de Justice.fr.",
+   "fuente": "Justice.fr (Ministère de la Justice), « Comment calcule-t-on un délai dans une procédure civile ? » : « Le délai se compte si possible de date à date » ; exemple officiel d'un délai de 4 mois à partir du lundi 31 juillet 2026 dont le dernier jour est le lundi 30 novembre 2026 « (dernier jour du mois) » ; un délai en mois et en jours se décompte en mois, puis on ajoute les jours (texte relu à partir d'une copie de la page du 17/12/2026 ; le 21/12/2026 le site affichait une page de maintenance)",
+   "url_fuente": "https://www.justice.fr/fiche/calcule-on-delai-procedure-civile",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Justice.fr, fiche « Comment calcule-t-on un délai dans une procédure civile ? », https://www.justice.fr/fiche/calcule-on-delai-procedure-civile : « Le délai se compte si possible de date à date » ; tableau d'exemples pour un délai de 4 mois (départ le 31 juillet 2026, dernier jour théorique et véritable dernier jour le 30 novembre 2026, « dernier jour du mois ») ; « Si le délai comporte des mois et des jours, il se décompte comme délai exprimé en mois, auquel on ajoute un délai exprimé en jours ». Texte relu dans une copie de la page enregistrée le 17/12/2026 (le site affichait une page de maintenance le 21/12/2026). Appliquer la règle en retranchant et compter la semaine pour 7 jours sont des conventions déclarées du calculateur. Les valeurs attendues viennent du calcul à la main, de l'exemple de Justice.fr et de GNU date (nombres de jours, jours de la semaine)."
+   ],
+   "formula": "date après les mois = même quantième du mois d'arrivée (ou son dernier jour s'il n'existe pas) ; résultat = cette date ± (semaines × 7 + jours) ; jours entre les deux = |résultat − départ|",
+   "verificado_el": "2026-12-17",
+   "modulo": "fecha_mas_meses_semanas",
+   "avisos_obligatorios": [
+    "de date à date"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-01-15",
+      "meses": 3,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "fecha_fin": "2026-04-15",
+      "ajustado": 0,
+      "dia_semana_inicio": 4,
+      "dia_semana_fin": 3
+     },
+     "origen": "Du 15/01/2026 au 15/04/2026 : 16 + 28 + 31 + 15 = 90 jours, à la main ; le 15/04/2026 est un mercredi (GNU date)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-01-31",
+      "meses": 1,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 28,
+     "esperado_detalle": {
+      "fecha_fin": "2026-02-28",
+      "ajustado": 1,
+      "dia_semana_inicio": 6,
+      "dia_semana_fin": 6
+     },
+     "origen": "Cas limite de fin de mois : février 2026 compte 28 jours, donc 31/01/2026 + 1 mois = 28/02/2026 (Justice.fr, dernier jour du mois) ; 28 jours à la main (GNU date : les deux dates sont des samedis)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2024-01-31",
+      "meses": 1,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 29,
+     "esperado_detalle": {
+      "fecha_fin": "2024-02-29",
+      "ajustado": 1,
+      "dia_semana_fin": 4
+     },
+     "origen": "Année bissextile : février 2024 compte 29 jours, donc 31/01/2024 + 1 mois = 29/02/2024 (Justice.fr, dernier jour du mois) ; 29 jours à la main ; le 29/02/2024 est un jeudi (GNU date)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-07-31",
+      "meses": 4,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 122,
+     "esperado_detalle": {
+      "fecha_fin": "2026-11-30",
+      "ajustado": 1,
+      "dia_semana_inicio": 5,
+      "dia_semana_fin": 1
+     },
+     "origen": "Exemple officiel de Justice.fr (délai de 4 mois à partir du 31 juillet 2026 : dernier jour le 30 novembre 2026, « dernier jour du mois ») ; 31 + 30 + 31 + 30 = 122 jours à la main"
+    },
+    {
+     "entrada": {
+      "operacion": "restar",
+      "fecha_inicio": "2026-03-31",
+      "meses": 1,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 31,
+     "esperado_detalle": {
+      "fecha_fin": "2026-02-28",
+      "ajustado": 1,
+      "dia_semana_inicio": 2,
+      "dia_semana_fin": 6
+     },
+     "origen": "Retrancher un mois en fin de mois : 31/03/2026 − 1 mois = 28/02/2026 (même règle de fin de mois, convention en retranchant) ; 3 + 28 = 31 jours à la main"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-01-15",
+      "meses": 2,
+      "semanas": 3,
+      "dias": 2
+     },
+     "esperado": 82,
+     "esperado_detalle": {
+      "fecha_fin": "2026-04-07",
+      "fecha_tras_meses": "2026-03-15",
+      "ajustado": 0,
+      "dia_semana_fin": 2
+     },
+     "origen": "D'abord les mois : 15/01/2026 + 2 mois = 15/03/2026 ; puis 3 semaines et 2 jours = 23 jours : 15/03 + 23 = 07/04/2026 ; 59 + 23 = 82 jours à la main (GNU date : mardi)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2024-02-29",
+      "meses": 12,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 365,
+     "esperado_detalle": {
+      "fecha_fin": "2025-02-28",
+      "ajustado": 1,
+      "dia_semana_inicio": 4,
+      "dia_semana_fin": 5
+     },
+     "origen": "Cas limite : 29/02/2024 + 12 mois tombe dans une année sans 29 février, donc 28/02/2025 (Justice.fr, dernier jour du mois) ; du 29/02/2024 au 28/02/2025 il y a 365 jours (à la main : 366 − 1)"
+    },
+    {
+     "entrada": {
+      "operacion": "restar",
+      "fecha_inicio": "2026-01-01",
+      "meses": 0,
+      "semanas": 1,
+      "dias": 0
+     },
+     "esperado": 7,
+     "esperado_detalle": {
+      "fecha_fin": "2025-12-25",
+      "ajustado": 0,
+      "dia_semana_inicio": 4,
+      "dia_semana_fin": 4
+     },
+     "origen": "Retrancher une semaine à cheval sur deux années : 01/01/2026 − 7 jours = 25/12/2025, tous deux des jeudis (GNU date)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-05-10",
+      "meses": 0,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "fecha_fin": "2026-05-10",
+      "ajustado": 0
+     },
+     "origen": "Cas limite : ajouter 0 mois, 0 semaine et 0 jour laisse la même date (0 jour)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-12-31",
+      "meses": 2,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 59,
+     "esperado_detalle": {
+      "fecha_fin": "2027-02-28",
+      "ajustado": 1,
+      "dia_semana_fin": 7
+     },
+     "origen": "Changement d'année et fin de mois : 31/12/2026 + 2 mois = 28/02/2027 (Justice.fr, dernier jour du mois) ; 31 + 28 = 59 jours à la main ; le 28/02/2027 est un dimanche (GNU date)"
+    }
+   ],
+   "calculadora": "fecha_mas_meses_semanas",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "fecha_mas_meses_semanas__it",
+   "descripcion": "Data che si ottiene aggiungendo o sottraendo mesi, settimane e giorni a una data, con la regola «di data in data» e di fine mese del Codice civile.",
+   "fuente": "Codice civile, art. 2963 (Normattiva): «La prescrizione a mesi si verifica nel mese di scadenza e nel giorno di questo corrispondente al giorno del mese iniziale. Se nel mese di scadenza manca tale giorno, il termine si compie con l'ultimo giorno dello stesso mese» (pagina aperta e verificata il 21/12/2026; la norma riguarda i termini di prescrizione e qui si applica per analogia)",
+   "url_fuente": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art2963",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Normattiva, Regio decreto 16 marzo 1942, n. 262 (Codice civile), art. 2963 «Computo dei termini di prescrizione», pagina aperta il 21/12/2026: «La prescrizione a mesi si verifica nel mese di scadenza e nel giorno di questo corrispondente al giorno del mese iniziale. Se nel mese di scadenza manca tale giorno, il termine si compie con l'ultimo giorno dello stesso mese». La norma riguarda i termini di prescrizione e qui si applica per analogia; applicarla nella sottrazione, spostare prima i mesi e poi settimane e giorni, e contare la settimana per 7 giorni sono convenzioni dichiarate del calcolatore. I valori attesi vengono dal calcolo a mano e da GNU date (numero di giorni, giorni della settimana)."
+   ],
+   "formula": "data dopo i mesi = stesso giorno del mese di arrivo (o il suo ultimo giorno se non esiste); risultato = quella data ± (settimane × 7 + giorni); giorni tra le due = |risultato − partenza|",
+   "verificado_el": "2026-12-21",
+   "modulo": "fecha_mas_meses_semanas",
+   "avisos_obligatorios": [
+    "di data in data"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-01-15",
+      "meses": 3,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "fecha_fin": "2026-04-15",
+      "ajustado": 0,
+      "dia_semana_inicio": 4,
+      "dia_semana_fin": 3
+     },
+     "origen": "Dal 15/01/2026 al 15/04/2026: 16 + 28 + 31 + 15 = 90 giorni, a mano; il 15/04/2026 è un mercoledì (GNU date)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-01-31",
+      "meses": 1,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 28,
+     "esperado_detalle": {
+      "fecha_fin": "2026-02-28",
+      "ajustado": 1,
+      "dia_semana_inicio": 6,
+      "dia_semana_fin": 6
+     },
+     "origen": "Caso limite di fine mese: febbraio 2026 ha 28 giorni, quindi 31/01/2026 + 1 mese = 28/02/2026 (art. 2963 c.c.); 28 giorni a mano (GNU date: entrambe le date sono sabati)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2024-01-31",
+      "meses": 1,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 29,
+     "esperado_detalle": {
+      "fecha_fin": "2024-02-29",
+      "ajustado": 1,
+      "dia_semana_fin": 4
+     },
+     "origen": "Anno bisestile: febbraio 2024 ha 29 giorni, quindi 31/01/2024 + 1 mese = 29/02/2024 (art. 2963 c.c.); 29 giorni a mano; il 29/02/2024 è un giovedì (GNU date)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-07-31",
+      "meses": 4,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 122,
+     "esperado_detalle": {
+      "fecha_fin": "2026-11-30",
+      "ajustado": 1,
+      "dia_semana_inicio": 5,
+      "dia_semana_fin": 1
+     },
+     "origen": "Esempio ufficiale di Justice.fr (termine di 4 mesi dal 31/07/2026: ultimo giorno il 30/11/2026, «dernier jour du mois»); 31 + 30 + 31 + 30 = 122 giorni a mano"
+    },
+    {
+     "entrada": {
+      "operacion": "restar",
+      "fecha_inicio": "2026-03-31",
+      "meses": 1,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 31,
+     "esperado_detalle": {
+      "fecha_fin": "2026-02-28",
+      "ajustado": 1,
+      "dia_semana_inicio": 2,
+      "dia_semana_fin": 6
+     },
+     "origen": "Sottrarre un mese a fine mese: 31/03/2026 − 1 mese = 28/02/2026 (stessa regola di fine mese, convenzione nella sottrazione); 3 + 28 = 31 giorni a mano"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-01-15",
+      "meses": 2,
+      "semanas": 3,
+      "dias": 2
+     },
+     "esperado": 82,
+     "esperado_detalle": {
+      "fecha_fin": "2026-04-07",
+      "fecha_tras_meses": "2026-03-15",
+      "ajustado": 0,
+      "dia_semana_fin": 2
+     },
+     "origen": "Prima i mesi: 15/01/2026 + 2 mesi = 15/03/2026; poi 3 settimane e 2 giorni = 23 giorni: 15/03 + 23 = 07/04/2026; 59 + 23 = 82 giorni a mano (GNU date: martedì)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2024-02-29",
+      "meses": 12,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 365,
+     "esperado_detalle": {
+      "fecha_fin": "2025-02-28",
+      "ajustado": 1,
+      "dia_semana_inicio": 4,
+      "dia_semana_fin": 5
+     },
+     "origen": "Caso limite: 29/02/2024 + 12 mesi cade in un anno senza il 29 febbraio, quindi 28/02/2025 (art. 2963 c.c.); dal 29/02/2024 al 28/02/2025 sono 365 giorni (a mano: 366 − 1)"
+    },
+    {
+     "entrada": {
+      "operacion": "restar",
+      "fecha_inicio": "2026-01-01",
+      "meses": 0,
+      "semanas": 1,
+      "dias": 0
+     },
+     "esperado": 7,
+     "esperado_detalle": {
+      "fecha_fin": "2025-12-25",
+      "ajustado": 0,
+      "dia_semana_inicio": 4,
+      "dia_semana_fin": 4
+     },
+     "origen": "Sottrarre una settimana a cavallo dell'anno: 01/01/2026 − 7 giorni = 25/12/2025, entrambi giovedì (GNU date)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-05-10",
+      "meses": 0,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "fecha_fin": "2026-05-10",
+      "ajustado": 0
+     },
+     "origen": "Caso limite: aggiungere 0 mesi, 0 settimane e 0 giorni lascia la stessa data (0 giorni)"
+    },
+    {
+     "entrada": {
+      "operacion": "sumar",
+      "fecha_inicio": "2026-12-31",
+      "meses": 2,
+      "semanas": 0,
+      "dias": 0
+     },
+     "esperado": 59,
+     "esperado_detalle": {
+      "fecha_fin": "2027-02-28",
+      "ajustado": 1,
+      "dia_semana_fin": 7
+     },
+     "origen": "Cambio d'anno e fine mese: 31/12/2026 + 2 mesi = 28/02/2027 (art. 2963 c.c.); 31 + 28 = 59 giorni a mano; il 28/02/2027 è una domenica (GNU date)"
+    }
+   ],
+   "calculadora": "fecha_mas_meses_semanas",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "horas_minutos_decimal",
+   "descripcion": "Conversión de horas y minutos a horas decimales (1 h 20 min = 1,33 h) y de horas decimales a horas, minutos y segundos, con 1 h = 60 min = 3600 s.",
+   "fuente": "Real Decreto 2032/2009, por el que se establecen las unidades legales de medida (BOE-A-2010-927), tabla 6: «minuto, min, 1 min = 60 s» y «hora, h, 1 h = 60 min = 3600 s» (página abierta y comprobada el 21/12/2026)",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BOE, Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida (BOE-A-2010-927), tabla 6 «Unidades no pertenecientes al SI cuyo uso es aceptado por el Sistema Internacional»: tiempo, minuto, min, 1 min = 60 s; hora, h, 1 h = 60 min = 3600 s (texto consolidado abierto el 21/12/2026). Todo lo demás es aritmética; el redondeo del decimal a 2 cifras y el de los segundos al más cercano (el .5 sube) son convenciones de la calculadora. Los esperados salen de aritmética a mano."
+   ],
+   "formula": "horas decimales = horas + minutos / 60; al revés, segundos totales = redondeo de (horas decimales × 3600), horas = ⌊s/3600⌋, minutos = ⌊(s mod 3600)/60⌋, segundos = s mod 60",
+   "verificado_el": "2026-12-21",
+   "modulo": "horas_minutos_decimal",
+   "avisos_obligatorios": [
+    "1 h = 60 min = 3600 s"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 1,
+      "minutos": 30
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "decimal": 1.5,
+      "decimal_2": 1.5,
+      "segundos_totales": 5400
+     },
+     "origen": "1 h 30 min = 1 + 30/60 = 1,5 h; 90 min, a mano"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 2,
+      "minutos": 20
+     },
+     "esperado": 140,
+     "esperado_detalle": {
+      "decimal": 2.3333333333,
+      "decimal_2": 2.33,
+      "segundos_totales": 8400
+     },
+     "origen": "2 h 20 min = 2 + 20/60 = 2 + 1/3 = 2,3333 h (2,33 redondeado); 140 min, a mano"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 8,
+      "minutos": 15
+     },
+     "esperado": 495,
+     "esperado_detalle": {
+      "decimal": 8.25,
+      "decimal_2": 8.25,
+      "segundos_totales": 29700
+     },
+     "origen": "Un cuarto de hora: 15 min = 0,25 h, así que 8 h 15 min = 8,25 h; 8 · 60 + 15 = 495 min, a mano"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 0,
+      "minutos": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "decimal": 0,
+      "decimal_2": 0,
+      "segundos_totales": 0
+     },
+     "origen": "Caso límite: 0 h 0 min = 0 h y 0 minutos"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 9999,
+      "minutos": 59
+     },
+     "esperado": 599999,
+     "esperado_detalle": {
+      "decimal": 9999.9833333333,
+      "decimal_2": 9999.98,
+      "segundos_totales": 35999940
+     },
+     "origen": "Caso límite del máximo: 9999 · 60 + 59 = 599 999 min; 59/60 = 0,98333 h, a mano"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 1.5
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "horas": 1,
+      "minutos": 30,
+      "segundos": 0,
+      "decimal_2": 1.5,
+      "segundos_totales": 5400
+     },
+     "origen": "1,5 h = 1 h + 0,5 · 60 min = 1 h 30 min, a mano"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 7.75
+     },
+     "esperado": 465,
+     "esperado_detalle": {
+      "horas": 7,
+      "minutos": 45,
+      "segundos": 0,
+      "segundos_totales": 27900
+     },
+     "origen": "7,75 h = 7 h + 0,75 · 60 min = 7 h 45 min; 7 · 60 + 45 = 465 min, a mano"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 2.33
+     },
+     "esperado": 139.8,
+     "esperado_detalle": {
+      "horas": 2,
+      "minutos": 19,
+      "segundos": 48,
+      "segundos_totales": 8388
+     },
+     "origen": "2,33 h · 3600 = 8388 s = 2 h (7200 s) + 1188 s = 2 h 19 min 48 s; 8388/60 = 139,8 min, a mano"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 0.01
+     },
+     "esperado": 0.6,
+     "esperado_detalle": {
+      "horas": 0,
+      "minutos": 0,
+      "segundos": 36,
+      "segundos_totales": 36
+     },
+     "origen": "Caso límite: 0,01 h · 3600 = 36 s = 0,6 min, a mano"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 1.9999
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "horas": 2,
+      "minutos": 0,
+      "segundos": 0,
+      "segundos_totales": 7200
+     },
+     "origen": "Caso límite de redondeo: 1,9999 h · 3600 = 7199,64 s, que redondea a 7200 s = 2 h 0 min 0 s (el redondeo al segundo arrastra a la hora siguiente), a mano"
+    }
+   ]
+  },
+  {
+   "id": "horas_minutos_decimal__de",
+   "descripcion": "Umrechnung von Stunden und Minuten in Dezimalstunden (1 Std. 20 Min. = 1,33 Std.) und von Dezimalstunden in Stunden, Minuten und Sekunden, mit 1 h = 60 min = 3600 s.",
+   "fuente": "BIPM, Das Internationale Einheitensystem (SI-Broschüre, englische Ausgabe), 9. Ausgabe (2019), Tabelle der nicht zum SI gehörenden, aber zugelassenen Einheiten: «minute, min, 1 min = 60 s» und «hour, h, 1 h = 60 min = 3600 s» (PDF am 21.12.2026 geöffnet)",
+   "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BIPM, The International System of Units (SI Brochure), 9th edition, 2019, https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf (englische Ausgabe, am 21.12.2026 geöffnet), Tabelle der nicht zum SI gehörenden, aber zugelassenen Einheiten: minute, min, 1 min = 60 s; hour, h, 1 h = 60 min = 3600 s. Eine deutsche amtliche Fassung (Einheitengesetz) war am 21.12.2026 nicht abrufbar. Alles Übrige ist Arithmetik; die Rundung des Dezimalwerts auf 2 Stellen und der Sekunden auf die nächste Sekunde (.5 wird aufgerundet) sind Konventionen des Rechners. Die Sollwerte stammen aus Handrechnung."
+   ],
+   "formula": "Dezimalstunden = Stunden + Minuten / 60; umgekehrt: Gesamtsekunden = gerundet(Dezimalstunden × 3600), Stunden = ⌊s/3600⌋, Minuten = ⌊(s mod 3600)/60⌋, Sekunden = s mod 60",
+   "verificado_el": "2026-12-21",
+   "modulo": "horas_minutos_decimal",
+   "avisos_obligatorios": [
+    "1 h = 60 min = 3600 s"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 1,
+      "minutos": 30
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "decimal": 1.5,
+      "decimal_2": 1.5,
+      "segundos_totales": 5400
+     },
+     "origen": "1 Std. 30 Min. = 1 + 30/60 = 1,5 Std.; 90 Min., von Hand"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 2,
+      "minutos": 20
+     },
+     "esperado": 140,
+     "esperado_detalle": {
+      "decimal": 2.3333333333,
+      "decimal_2": 2.33,
+      "segundos_totales": 8400
+     },
+     "origen": "2 Std. 20 Min. = 2 + 20/60 = 2 + 1/3 = 2,3333 Std. (gerundet 2,33); 140 Min., von Hand"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 8,
+      "minutos": 15
+     },
+     "esperado": 495,
+     "esperado_detalle": {
+      "decimal": 8.25,
+      "decimal_2": 8.25,
+      "segundos_totales": 29700
+     },
+     "origen": "Eine Viertelstunde: 15 Min. = 0,25 Std., also 8 Std. 15 Min. = 8,25 Std.; 8 · 60 + 15 = 495 Min., von Hand"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 0,
+      "minutos": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "decimal": 0,
+      "decimal_2": 0,
+      "segundos_totales": 0
+     },
+     "origen": "Grenzfall: 0 Std. 0 Min. = 0 Std. und 0 Minuten"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 9999,
+      "minutos": 59
+     },
+     "esperado": 599999,
+     "esperado_detalle": {
+      "decimal": 9999.9833333333,
+      "decimal_2": 9999.98,
+      "segundos_totales": 35999940
+     },
+     "origen": "Grenzfall Maximum: 9999 · 60 + 59 = 599.999 Min.; 59/60 = 0,98333 Std., von Hand"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 1.5
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "horas": 1,
+      "minutos": 30,
+      "segundos": 0,
+      "decimal_2": 1.5,
+      "segundos_totales": 5400
+     },
+     "origen": "1,5 Std. = 1 Std. + 0,5 · 60 Min. = 1 Std. 30 Min., von Hand"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 7.75
+     },
+     "esperado": 465,
+     "esperado_detalle": {
+      "horas": 7,
+      "minutos": 45,
+      "segundos": 0,
+      "segundos_totales": 27900
+     },
+     "origen": "7,75 Std. = 7 Std. + 0,75 · 60 Min. = 7 Std. 45 Min.; 7 · 60 + 45 = 465 Min., von Hand"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 2.33
+     },
+     "esperado": 139.8,
+     "esperado_detalle": {
+      "horas": 2,
+      "minutos": 19,
+      "segundos": 48,
+      "segundos_totales": 8388
+     },
+     "origen": "2,33 Std. · 3600 = 8388 s = 2 Std. (7200 s) + 1188 s = 2 Std. 19 Min. 48 Sek.; 8388/60 = 139,8 Min., von Hand"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 0.01
+     },
+     "esperado": 0.6,
+     "esperado_detalle": {
+      "horas": 0,
+      "minutos": 0,
+      "segundos": 36,
+      "segundos_totales": 36
+     },
+     "origen": "Grenzfall: 0,01 Std. · 3600 = 36 s = 0,6 Min., von Hand"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 1.9999
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "horas": 2,
+      "minutos": 0,
+      "segundos": 0,
+      "segundos_totales": 7200
+     },
+     "origen": "Rundungs-Grenzfall: 1,9999 Std. · 3600 = 7199,64 s, gerundet 7200 s = 2 Std. 0 Min. 0 Sek. (die Rundung auf die Sekunde schlägt auf die nächste Stunde durch), von Hand"
+    }
+   ],
+   "calculadora": "horas_minutos_decimal",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "horas_minutos_decimal__en-gb",
+   "descripcion": "Conversion of hours and minutes to decimal hours (1 h 20 min = 1.33 h) and of decimal hours to hours, minutes and seconds, with 1 h = 60 min = 3600 s.",
+   "fuente": "BIPM, The International System of Units (SI Brochure), 9th edition (2019), table of non-SI units accepted for use with the SI: «minute, min, 1 min = 60 s» and «hour, h, 1 h = 60 min = 3600 s» (PDF opened on 21/12/2026)",
+   "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BIPM, The International System of Units (SI Brochure), 9th edition, 2019, https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf (English edition, opened on 21/12/2026), table of non-SI units accepted for use with the SI: time, minute, min, 1 min = 60 s; hour, h, 1 h = 60 min = 3600 s. Everything else is arithmetic; rounding the decimal to 2 places and the seconds to the nearest one (.5 rounds up) are conventions of the calculator. Expected values come from hand arithmetic."
+   ],
+   "formula": "decimal hours = hours + minutes / 60; in reverse, total seconds = round(decimal hours × 3600), hours = ⌊s/3600⌋, minutes = ⌊(s mod 3600)/60⌋, seconds = s mod 60",
+   "verificado_el": "2026-12-21",
+   "modulo": "horas_minutos_decimal",
+   "avisos_obligatorios": [
+    "1 h = 60 min = 3600 s"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 1,
+      "minutos": 30
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "decimal": 1.5,
+      "decimal_2": 1.5,
+      "segundos_totales": 5400
+     },
+     "origen": "1 h 30 min = 1 + 30/60 = 1.5 h; 90 min, by hand"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 2,
+      "minutos": 20
+     },
+     "esperado": 140,
+     "esperado_detalle": {
+      "decimal": 2.3333333333,
+      "decimal_2": 2.33,
+      "segundos_totales": 8400
+     },
+     "origen": "2 h 20 min = 2 + 20/60 = 2 + 1/3 = 2.3333 h (2.33 rounded); 140 min, by hand"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 8,
+      "minutos": 15
+     },
+     "esperado": 495,
+     "esperado_detalle": {
+      "decimal": 8.25,
+      "decimal_2": 8.25,
+      "segundos_totales": 29700
+     },
+     "origen": "A quarter of an hour: 15 min = 0.25 h, so 8 h 15 min = 8.25 h; 8 · 60 + 15 = 495 min, by hand"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 0,
+      "minutos": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "decimal": 0,
+      "decimal_2": 0,
+      "segundos_totales": 0
+     },
+     "origen": "Edge case: 0 h 0 min = 0 h and 0 minutes"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 9999,
+      "minutos": 59
+     },
+     "esperado": 599999,
+     "esperado_detalle": {
+      "decimal": 9999.9833333333,
+      "decimal_2": 9999.98,
+      "segundos_totales": 35999940
+     },
+     "origen": "Upper-limit edge case: 9999 · 60 + 59 = 599,999 min; 59/60 = 0.98333 h, by hand"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 1.5
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "horas": 1,
+      "minutos": 30,
+      "segundos": 0,
+      "decimal_2": 1.5,
+      "segundos_totales": 5400
+     },
+     "origen": "1.5 h = 1 h + 0.5 · 60 min = 1 h 30 min, by hand"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 7.75
+     },
+     "esperado": 465,
+     "esperado_detalle": {
+      "horas": 7,
+      "minutos": 45,
+      "segundos": 0,
+      "segundos_totales": 27900
+     },
+     "origen": "7.75 h = 7 h + 0.75 · 60 min = 7 h 45 min; 7 · 60 + 45 = 465 min, by hand"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 2.33
+     },
+     "esperado": 139.8,
+     "esperado_detalle": {
+      "horas": 2,
+      "minutos": 19,
+      "segundos": 48,
+      "segundos_totales": 8388
+     },
+     "origen": "2.33 h · 3600 = 8388 s = 2 h (7200 s) + 1188 s = 2 h 19 min 48 s; 8388/60 = 139.8 min, by hand"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 0.01
+     },
+     "esperado": 0.6,
+     "esperado_detalle": {
+      "horas": 0,
+      "minutos": 0,
+      "segundos": 36,
+      "segundos_totales": 36
+     },
+     "origen": "Edge case: 0.01 h · 3600 = 36 s = 0.6 min, by hand"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 1.9999
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "horas": 2,
+      "minutos": 0,
+      "segundos": 0,
+      "segundos_totales": 7200
+     },
+     "origen": "Rounding edge case: 1.9999 h · 3600 = 7199.64 s, which rounds to 7200 s = 2 h 0 min 0 s (rounding to the second carries into the next hour), by hand"
+    }
+   ],
+   "calculadora": "horas_minutos_decimal",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "horas_minutos_decimal__en-us",
+   "descripcion": "Conversion of hours and minutes to decimal hours (1 h 20 min = 1.33 h) and of decimal hours to hours, minutes and seconds, with 1 h = 60 min = 3600 s.",
+   "fuente": "NIST Special Publication 811 (2008), Guide for the Use of the International System of Units (SI), Table 6, non-SI units accepted for use with the SI: «minute, min, 1 min = 60 s» and «hour, h, 1 h = 60 min = 3600 s» (PDF opened on 21/12/2026)",
+   "url_fuente": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, 2008 edition, section 5.1.1 and Table 6 (non-SI units accepted for use with the SI by the CIPM): time, minute, min, 1 min = 60 s; hour, h, 1 h = 60 min = 3600 s (PDF opened on 21/12/2026). Everything else is arithmetic; rounding the decimal to 2 places and the seconds to the nearest one (.5 rounds up) are conventions of the calculator. Expected values come from hand arithmetic."
+   ],
+   "formula": "decimal hours = hours + minutes / 60; in reverse, total seconds = round(decimal hours × 3600), hours = ⌊s/3600⌋, minutes = ⌊(s mod 3600)/60⌋, seconds = s mod 60",
+   "verificado_el": "2026-12-21",
+   "modulo": "horas_minutos_decimal",
+   "avisos_obligatorios": [
+    "1 h = 60 min = 3600 s"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 1,
+      "minutos": 30
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "decimal": 1.5,
+      "decimal_2": 1.5,
+      "segundos_totales": 5400
+     },
+     "origen": "1 h 30 min = 1 + 30/60 = 1.5 h; 90 min, by hand"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 2,
+      "minutos": 20
+     },
+     "esperado": 140,
+     "esperado_detalle": {
+      "decimal": 2.3333333333,
+      "decimal_2": 2.33,
+      "segundos_totales": 8400
+     },
+     "origen": "2 h 20 min = 2 + 20/60 = 2 + 1/3 = 2.3333 h (2.33 rounded); 140 min, by hand"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 8,
+      "minutos": 15
+     },
+     "esperado": 495,
+     "esperado_detalle": {
+      "decimal": 8.25,
+      "decimal_2": 8.25,
+      "segundos_totales": 29700
+     },
+     "origen": "A quarter of an hour: 15 min = 0.25 h, so 8 h 15 min = 8.25 h; 8 · 60 + 15 = 495 min, by hand"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 0,
+      "minutos": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "decimal": 0,
+      "decimal_2": 0,
+      "segundos_totales": 0
+     },
+     "origen": "Edge case: 0 h 0 min = 0 h and 0 minutes"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 9999,
+      "minutos": 59
+     },
+     "esperado": 599999,
+     "esperado_detalle": {
+      "decimal": 9999.9833333333,
+      "decimal_2": 9999.98,
+      "segundos_totales": 35999940
+     },
+     "origen": "Upper-limit edge case: 9999 · 60 + 59 = 599,999 min; 59/60 = 0.98333 h, by hand"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 1.5
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "horas": 1,
+      "minutos": 30,
+      "segundos": 0,
+      "decimal_2": 1.5,
+      "segundos_totales": 5400
+     },
+     "origen": "1.5 h = 1 h + 0.5 · 60 min = 1 h 30 min, by hand"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 7.75
+     },
+     "esperado": 465,
+     "esperado_detalle": {
+      "horas": 7,
+      "minutos": 45,
+      "segundos": 0,
+      "segundos_totales": 27900
+     },
+     "origen": "7.75 h = 7 h + 0.75 · 60 min = 7 h 45 min; 7 · 60 + 45 = 465 min, by hand"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 2.33
+     },
+     "esperado": 139.8,
+     "esperado_detalle": {
+      "horas": 2,
+      "minutos": 19,
+      "segundos": 48,
+      "segundos_totales": 8388
+     },
+     "origen": "2.33 h · 3600 = 8388 s = 2 h (7200 s) + 1188 s = 2 h 19 min 48 s; 8388/60 = 139.8 min, by hand"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 0.01
+     },
+     "esperado": 0.6,
+     "esperado_detalle": {
+      "horas": 0,
+      "minutos": 0,
+      "segundos": 36,
+      "segundos_totales": 36
+     },
+     "origen": "Edge case: 0.01 h · 3600 = 36 s = 0.6 min, by hand"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 1.9999
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "horas": 2,
+      "minutos": 0,
+      "segundos": 0,
+      "segundos_totales": 7200
+     },
+     "origen": "Rounding edge case: 1.9999 h · 3600 = 7199.64 s, which rounds to 7200 s = 2 h 0 min 0 s (rounding to the second carries into the next hour), by hand"
+    }
+   ],
+   "calculadora": "horas_minutos_decimal",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "horas_minutos_decimal__fr",
+   "descripcion": "Conversion d'heures et minutes en heures décimales (1 h 20 min = 1,33 h) et d'heures décimales en heures, minutes et secondes, avec 1 h = 60 min = 3600 s.",
+   "fuente": "BIPM, Le Système international d'unités (brochure sur le SI), 9e édition (2019), tableau des unités hors SI dont l'usage est accepté avec le SI : « minute, min, 1 min = 60 s » et « heure, h, 1 h = 60 min = 3600 s » (PDF ouvert le 21/12/2026)",
+   "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-FR.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BIPM, Le Système international d'unités (brochure sur le SI), 9e édition, 2019, https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-FR.pdf (édition en français, ouverte le 21/12/2026), unités hors SI dont l'usage est accepté avec le SI : temps, minute, min, 1 min = 60 s ; heure, h, 1 h = 60 min = 3600 s. Tout le reste est de l'arithmétique ; l'arrondi du décimal à 2 chiffres et celui des secondes à la plus proche (.5 arrondi vers le haut) sont des conventions du calculateur. Les valeurs attendues viennent du calcul à la main."
+   ],
+   "formula": "heures décimales = heures + minutes / 60 ; dans l'autre sens, secondes totales = arrondi(heures décimales × 3600), heures = ⌊s/3600⌋, minutes = ⌊(s mod 3600)/60⌋, secondes = s mod 60",
+   "verificado_el": "2026-12-21",
+   "modulo": "horas_minutos_decimal",
+   "avisos_obligatorios": [
+    "1 h = 60 min = 3600 s"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 1,
+      "minutos": 30
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "decimal": 1.5,
+      "decimal_2": 1.5,
+      "segundos_totales": 5400
+     },
+     "origen": "1 h 30 min = 1 + 30/60 = 1,5 h ; 90 min, à la main"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 2,
+      "minutos": 20
+     },
+     "esperado": 140,
+     "esperado_detalle": {
+      "decimal": 2.3333333333,
+      "decimal_2": 2.33,
+      "segundos_totales": 8400
+     },
+     "origen": "2 h 20 min = 2 + 20/60 = 2 + 1/3 = 2,3333 h (2,33 arrondi) ; 140 min, à la main"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 8,
+      "minutos": 15
+     },
+     "esperado": 495,
+     "esperado_detalle": {
+      "decimal": 8.25,
+      "decimal_2": 8.25,
+      "segundos_totales": 29700
+     },
+     "origen": "Un quart d'heure : 15 min = 0,25 h, donc 8 h 15 min = 8,25 h ; 8 · 60 + 15 = 495 min, à la main"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 0,
+      "minutos": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "decimal": 0,
+      "decimal_2": 0,
+      "segundos_totales": 0
+     },
+     "origen": "Cas limite : 0 h 0 min = 0 h et 0 minute"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 9999,
+      "minutos": 59
+     },
+     "esperado": 599999,
+     "esperado_detalle": {
+      "decimal": 9999.9833333333,
+      "decimal_2": 9999.98,
+      "segundos_totales": 35999940
+     },
+     "origen": "Cas limite du maximum : 9999 · 60 + 59 = 599 999 min ; 59/60 = 0,98333 h, à la main"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 1.5
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "horas": 1,
+      "minutos": 30,
+      "segundos": 0,
+      "decimal_2": 1.5,
+      "segundos_totales": 5400
+     },
+     "origen": "1,5 h = 1 h + 0,5 · 60 min = 1 h 30 min, à la main"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 7.75
+     },
+     "esperado": 465,
+     "esperado_detalle": {
+      "horas": 7,
+      "minutos": 45,
+      "segundos": 0,
+      "segundos_totales": 27900
+     },
+     "origen": "7,75 h = 7 h + 0,75 · 60 min = 7 h 45 min ; 7 · 60 + 45 = 465 min, à la main"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 2.33
+     },
+     "esperado": 139.8,
+     "esperado_detalle": {
+      "horas": 2,
+      "minutos": 19,
+      "segundos": 48,
+      "segundos_totales": 8388
+     },
+     "origen": "2,33 h · 3600 = 8388 s = 2 h (7200 s) + 1188 s = 2 h 19 min 48 s ; 8388/60 = 139,8 min, à la main"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 0.01
+     },
+     "esperado": 0.6,
+     "esperado_detalle": {
+      "horas": 0,
+      "minutos": 0,
+      "segundos": 36,
+      "segundos_totales": 36
+     },
+     "origen": "Cas limite : 0,01 h · 3600 = 36 s = 0,6 min, à la main"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 1.9999
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "horas": 2,
+      "minutos": 0,
+      "segundos": 0,
+      "segundos_totales": 7200
+     },
+     "origen": "Cas limite d'arrondi : 1,9999 h · 3600 = 7199,64 s, arrondi à 7200 s = 2 h 0 min 0 s (l'arrondi à la seconde passe à l'heure suivante), à la main"
+    }
+   ],
+   "calculadora": "horas_minutos_decimal",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "horas_minutos_decimal__it",
+   "descripcion": "Conversione di ore e minuti in ore decimali (1 h 20 min = 1,33 h) e di ore decimali in ore, minuti e secondi, con 1 h = 60 min = 3600 s.",
+   "fuente": "BIPM, Il Sistema internazionale di unità (opuscolo sul SI, edizione in inglese), 9ª edizione (2019), tabella delle unità non SI accettate per l'uso con il SI: «minute, min, 1 min = 60 s» e «hour, h, 1 h = 60 min = 3600 s» (PDF aperto il 21/12/2026)",
+   "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BIPM, The International System of Units (SI Brochure), 9th edition, 2019, https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf (edizione in inglese, aperta il 21/12/2026), tabella delle unità non SI accettate per l'uso con il SI: minute, min, 1 min = 60 s; hour, h, 1 h = 60 min = 3600 s. Una fonte normativa italiana non è stata verificata. Tutto il resto è aritmetica; l'arrotondamento del decimale a 2 cifre e quello dei secondi al più vicino (.5 sale) sono convenzioni del calcolatore. I valori attesi vengono dal calcolo a mano."
+   ],
+   "formula": "ore decimali = ore + minuti / 60; al contrario, secondi totali = arrotondamento(ore decimali × 3600), ore = ⌊s/3600⌋, minuti = ⌊(s mod 3600)/60⌋, secondi = s mod 60",
+   "verificado_el": "2026-12-21",
+   "modulo": "horas_minutos_decimal",
+   "avisos_obligatorios": [
+    "1 h = 60 min = 3600 s"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 1,
+      "minutos": 30
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "decimal": 1.5,
+      "decimal_2": 1.5,
+      "segundos_totales": 5400
+     },
+     "origen": "1 h 30 min = 1 + 30/60 = 1,5 h; 90 min, a mano"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 2,
+      "minutos": 20
+     },
+     "esperado": 140,
+     "esperado_detalle": {
+      "decimal": 2.3333333333,
+      "decimal_2": 2.33,
+      "segundos_totales": 8400
+     },
+     "origen": "2 h 20 min = 2 + 20/60 = 2 + 1/3 = 2,3333 h (2,33 arrotondato); 140 min, a mano"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 8,
+      "minutos": 15
+     },
+     "esperado": 495,
+     "esperado_detalle": {
+      "decimal": 8.25,
+      "decimal_2": 8.25,
+      "segundos_totales": 29700
+     },
+     "origen": "Un quarto d'ora: 15 min = 0,25 h, quindi 8 h 15 min = 8,25 h; 8 · 60 + 15 = 495 min, a mano"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 0,
+      "minutos": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "decimal": 0,
+      "decimal_2": 0,
+      "segundos_totales": 0
+     },
+     "origen": "Caso limite: 0 h 0 min = 0 h e 0 minuti"
+    },
+    {
+     "entrada": {
+      "modo": "a_decimal",
+      "horas": 9999,
+      "minutos": 59
+     },
+     "esperado": 599999,
+     "esperado_detalle": {
+      "decimal": 9999.9833333333,
+      "decimal_2": 9999.98,
+      "segundos_totales": 35999940
+     },
+     "origen": "Caso limite del massimo: 9999 · 60 + 59 = 599.999 min; 59/60 = 0,98333 h, a mano"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 1.5
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "horas": 1,
+      "minutos": 30,
+      "segundos": 0,
+      "decimal_2": 1.5,
+      "segundos_totales": 5400
+     },
+     "origen": "1,5 h = 1 h + 0,5 · 60 min = 1 h 30 min, a mano"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 7.75
+     },
+     "esperado": 465,
+     "esperado_detalle": {
+      "horas": 7,
+      "minutos": 45,
+      "segundos": 0,
+      "segundos_totales": 27900
+     },
+     "origen": "7,75 h = 7 h + 0,75 · 60 min = 7 h 45 min; 7 · 60 + 45 = 465 min, a mano"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 2.33
+     },
+     "esperado": 139.8,
+     "esperado_detalle": {
+      "horas": 2,
+      "minutos": 19,
+      "segundos": 48,
+      "segundos_totales": 8388
+     },
+     "origen": "2,33 h · 3600 = 8388 s = 2 h (7200 s) + 1188 s = 2 h 19 min 48 s; 8388/60 = 139,8 min, a mano"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 0.01
+     },
+     "esperado": 0.6,
+     "esperado_detalle": {
+      "horas": 0,
+      "minutos": 0,
+      "segundos": 36,
+      "segundos_totales": 36
+     },
+     "origen": "Caso limite: 0,01 h · 3600 = 36 s = 0,6 min, a mano"
+    },
+    {
+     "entrada": {
+      "modo": "a_horas",
+      "decimal": 1.9999
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "horas": 2,
+      "minutos": 0,
+      "segundos": 0,
+      "segundos_totales": 7200
+     },
+     "origen": "Caso limite di arrotondamento: 1,9999 h · 3600 = 7199,64 s, arrotondato a 7200 s = 2 h 0 min 0 s (l'arrotondamento al secondo passa all'ora successiva), a mano"
+    }
+   ],
+   "calculadora": "horas_minutos_decimal",
+   "idioma": "it",
+   "pais": "IT"
   }
  ]
 }

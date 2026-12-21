@@ -1,0 +1,174 @@
+{
+ "formula": {
+  "id": "superficie_conversion__it",
+  "descripcion": "Converte una superficie tra metri quadrati, ettari, chilometri quadrati, piedi quadrati, iarde quadrate, acri e miglia quadrate con fattori esatti.",
+  "fuente": "BIPM (Bureau international des poids et mesures): The International System of Units (SI), opuscolo, 9a edizione, tabella 8 (1 ha = 1 hm² = 10⁴ m²), e per piede, iarda, acro e miglio quadrato la Weights and Measures Act 1985 (allegato 1) e NIST SP 811, appendice B.8",
+  "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "BIPM, The International System of Units (SI), 9a edizione, tabella 8 (PDF aperto e letto il; in inglese): «hectare ha 1 ha = 1 hm² = 10⁴ m²». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+   "NIST SP 811, appendice B.8 (pagina aperta e letta il 21/12/2026; in inglese): «square foot (ft²) → square meter (m²): 9.290 304 E-02», «square yard (yd²) → m²: 8.361 274 E-01», «square mile (mi²) → m²: 2.589 988 E+06», «hectare (ha) → m²: 1.0 E+04» e «acre (based on U.S. survey foot) → m²: 4.046 873 E+03» (acro di rilevamento, non usato qui). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "legislation.gov.uk, Weights and Measures Act 1985, allegato 1, parti V e VI (pagina aperta e letta il 21/12/2026; in inglese): «YARD = 0.9144 metre», «Acre = 4840 square yards», «Square mile = 640 acres», «Square foot = 1/9 square yard». https://www.legislation.gov.uk/ukpga/1985/72/schedule/1"
+  ],
+  "formula": "Tutto passa per il metro quadrato: 1 ha = 10 000 m²; 1 ft² = 0,3048² m² = 0,09290304 m²; 1 yd² = 0,9144² m² = 0,83612736 m²; 1 ac = 4840 yd² = 4046,8564224 m²; 1 mi² = (1760 · 0,9144)² m² = 2 589 988,110336 m². Valore di arrivo = valore · (m² dell'unità di partenza) / (m² dell'unità di arrivo)",
+  "verificado_el": "2026-12-21",
+  "modulo": "superficie_conversion",
+  "avisos_obligatorios": [
+   "Il tuo caso concreto può essere diverso"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "ha",
+     "a": "m2"
+    },
+    "esperado": 10000.0,
+    "esperado_detalle": {
+     "m2": 10000.0,
+     "ha": 1.0,
+     "km2": 0.01,
+     "ft2": 107639.104167,
+     "yd2": 11959.900463,
+     "ac": 2.471054,
+     "mi2": 0.003861
+    },
+    "origen": "BOE RD 2032/2009 tabla 6 y BIPM tabla 8: 1 ha = 1 hm² = 10⁴ m² = 10 000 m²; 10 000 / 0,09290304 = 107 639,104167 ft² (NIST B.8: 1 ft² = 9.290 304 E-02 m²); 10 000 / 4046,8564224 = 2,471054 ac"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "ac",
+     "a": "m2"
+    },
+    "esperado": 4046.856422,
+    "esperado_detalle": {
+     "m2": 4046.856422,
+     "ha": 0.404686,
+     "km2": 0.004047,
+     "ft2": 43560.0,
+     "yd2": 4840.0,
+     "ac": 1.0,
+     "mi2": 0.001562
+    },
+    "origen": "Weights and Measures Act 1985: 1 acre = 4840 yd² y 1 yd = 0,9144 m, luego 4840 · 0,9144² = 4840 · 0,83612736 = 4046,8564224 m²; 4840 · 9 = 43 560 ft²; 4046,8564224 / 10 000 = 0,404686 ha"
+   },
+   {
+    "entrada": {
+     "valor": 100,
+     "de": "m2",
+     "a": "ft2"
+    },
+    "esperado": 1076.391042,
+    "esperado_detalle": {
+     "m2": 100.0,
+     "ha": 0.01,
+     "km2": 0.0001,
+     "ft2": 1076.391042,
+     "yd2": 119.599005,
+     "ac": 0.024711,
+     "mi2": 3.9e-05
+    },
+    "origen": "NIST SP 811 B.8: 1 ft² = 0,09290304 m² exacto; 100 / 0,09290304 = 1076,391042 ft²; 100 / 0,83612736 = 119,599005 yd²; 100 m² = 0,01 ha"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "mi2",
+     "a": "km2"
+    },
+    "esperado": 2.589988,
+    "esperado_detalle": {
+     "m2": 2589988.110336,
+     "ha": 258.998811,
+     "km2": 2.589988,
+     "ft2": 27878400.0,
+     "yd2": 3097600.0,
+     "ac": 640.0,
+     "mi2": 1.0
+    },
+    "origen": "NIST SP 811 B.8: 1 mi² = 2.589 988 E+06 m²; exacto (1760 · 0,9144)² = 1609,344² = 2 589 988,110336 m²; WMA 1985: 1 mi² = 640 acres; 3 097 600 yd² = 640 · 4840"
+   },
+   {
+    "entrada": {
+     "valor": 0,
+     "de": "m2",
+     "a": "ha"
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "m2": 0.0,
+     "ha": 0.0,
+     "km2": 0.0,
+     "ft2": 0.0,
+     "yd2": 0.0,
+     "ac": 0.0,
+     "mi2": 0.0
+    },
+    "origen": "Límite: superficie 0; cualquier factor por 0 da 0 en todas las unidades"
+   },
+   {
+    "entrada": {
+     "valor": 250,
+     "de": "ft2",
+     "a": "m2"
+    },
+    "esperado": 23.22576,
+    "esperado_detalle": {
+     "m2": 23.22576,
+     "ha": 0.002323,
+     "km2": 2.3e-05,
+     "ft2": 250.0,
+     "yd2": 27.777778,
+     "ac": 0.005739,
+     "mi2": 9e-06
+    },
+    "origen": "NIST SP 811 B.8: 250 · 0,09290304 = 23,22576 m²; 250 / 9 = 27,777778 yd² (WMA 1985: 1 ft² = 1/9 yd²)"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "km2",
+     "a": "ha"
+    },
+    "esperado": 100.0,
+    "esperado_detalle": {
+     "m2": 1000000.0,
+     "ha": 100.0,
+     "km2": 1.0,
+     "ft2": 10763910.41671,
+     "yd2": 1195990.046301,
+     "ac": 247.105381,
+     "mi2": 0.386102
+    },
+    "origen": "1 km² = 10⁶ m² = 100 ha (1 ha = 10⁴ m²); 10⁶ / 4046,8564224 = 247,105381 ac; 10⁶ / 0,09290304 = 10 763 910,41671 ft²"
+   }
+  ],
+  "calculadora": "superficie_conversion",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "tema": {
+  "id": "calc-conversor-superficie-it",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "superficie_conversion__it",
+  "slug": "convertitore-superficie-mq-ettari-acri",
+  "titulo_provisional": "Convertitore di superficie: mq, ettari, acri e piedi quadrati",
+  "palabras_clave": [
+   "convertire mq in ettari",
+   "ettari in metri quadrati",
+   "acri in ettari",
+   "ettari in acri",
+   "piedi quadrati in metri quadrati",
+   "metri quadrati in piedi quadrati",
+   "convertitore di superficie",
+   "mq in ettari",
+   "chilometri quadrati in ettari"
+  ],
+  "grupo": "superficie_conversion",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "dominios_nuevos": []
+}

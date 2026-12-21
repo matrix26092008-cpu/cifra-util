@@ -1,0 +1,212 @@
+{
+ "formula": {
+  "id": "fecha_mas_meses_semanas__de",
+  "descripcion": "Datum, das sich ergibt, wenn man zu einem Datum Monate, Wochen und Tage addiert oder abzieht, mit der Fristendregel des BGB für Wochen und Monate und für fehlende Monatstage.",
+  "fuente": "Bürgerliches Gesetzbuch (BGB), § 188 Abs. 2 und 3: eine nach Wochen oder Monaten bestimmte Frist endet mit dem Ablauf des Tages, der durch seine Benennung oder seine Zahl dem Anfangstag entspricht, und «Fehlt bei einer nach Monaten bestimmten Frist in dem letzten Monat der für ihren Ablauf maßgebende Tag, so endigt die Frist mit dem Ablauf des letzten Tages dieses Monats» (Seite geöffnet und geprüft am 21.12.2026)",
+  "url_fuente": "https://www.gesetze-im-internet.de/bgb/__188.html",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Gesetze im Internet (Bundesministerium der Justiz), BGB § 188 «Fristende», Absätze 2 und 3, https://www.gesetze-im-internet.de/bgb/__188.html (Seite am 21.12.2026 geöffnet). Die Regel gilt für Fristen; sie hier auch beim Abziehen anzuwenden, zuerst die Monate und dann Wochen und Tage zu rechnen und die Woche mit 7 Tagen anzusetzen, sind erklärte Konventionen des Rechners. Die Sollwerte stammen aus Handrechnung und GNU date (Tageszahlen, Wochentage)."
+  ],
+  "formula": "Datum nach den Monaten = gleicher Tag des Zielmonats (oder dessen letzter Tag, wenn er fehlt); Ergebnis = dieses Datum ± (Wochen × 7 + Tage); Tage dazwischen = |Ergebnis − Start|",
+  "verificado_el": "2026-12-21",
+  "modulo": "fecha_mas_meses_semanas",
+  "avisos_obligatorios": [
+   "letzten Tages dieses Monats"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2026-01-15",
+     "meses": 3,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 90,
+    "esperado_detalle": {
+     "fecha_fin": "2026-04-15",
+     "ajustado": 0,
+     "dia_semana_inicio": 4,
+     "dia_semana_fin": 3
+    },
+    "origen": "Vom 15.1.2026 bis 15.4.2026: 16 + 28 + 31 + 15 = 90 Tage, von Hand; der 15.4.2026 ist ein Mittwoch (GNU date)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2026-01-31",
+     "meses": 1,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 28,
+    "esperado_detalle": {
+     "fecha_fin": "2026-02-28",
+     "ajustado": 1,
+     "dia_semana_inicio": 6,
+     "dia_semana_fin": 6
+    },
+    "origen": "Grenzfall Monatsende: Der Februar 2026 hat 28 Tage, also 31.1.2026 + 1 Monat = 28.2.2026 (§ 188 Abs. 3 BGB); 28 Tage von Hand (GNU date: beide Daten sind Samstage)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2024-01-31",
+     "meses": 1,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 29,
+    "esperado_detalle": {
+     "fecha_fin": "2024-02-29",
+     "ajustado": 1,
+     "dia_semana_fin": 4
+    },
+    "origen": "Schaltjahr: Der Februar 2024 hat 29 Tage, also 31.1.2024 + 1 Monat = 29.2.2024 (§ 188 Abs. 3 BGB); 29 Tage von Hand; der 29.2.2024 ist ein Donnerstag (GNU date)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2026-07-31",
+     "meses": 4,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 122,
+    "esperado_detalle": {
+     "fecha_fin": "2026-11-30",
+     "ajustado": 1,
+     "dia_semana_inicio": 5,
+     "dia_semana_fin": 1
+    },
+    "origen": "Offizielles Beispiel von Justice.fr (Frist von 4 Monaten ab 31.7.2026 endet am 30.11.2026, «dernier jour du mois»); 31 + 30 + 31 + 30 = 122 Tage von Hand"
+   },
+   {
+    "entrada": {
+     "operacion": "restar",
+     "fecha_inicio": "2026-03-31",
+     "meses": 1,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 31,
+    "esperado_detalle": {
+     "fecha_fin": "2026-02-28",
+     "ajustado": 1,
+     "dia_semana_inicio": 2,
+     "dia_semana_fin": 6
+    },
+    "origen": "Einen Monat am Monatsende abziehen: 31.3.2026 − 1 Monat = 28.2.2026 (dieselbe Monatsende-Regel, beim Abziehen eine Konvention); 3 + 28 = 31 Tage von Hand"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2026-01-15",
+     "meses": 2,
+     "semanas": 3,
+     "dias": 2
+    },
+    "esperado": 82,
+    "esperado_detalle": {
+     "fecha_fin": "2026-04-07",
+     "fecha_tras_meses": "2026-03-15",
+     "ajustado": 0,
+     "dia_semana_fin": 2
+    },
+    "origen": "Zuerst die Monate: 15.1.2026 + 2 Monate = 15.3.2026; dann 3 Wochen und 2 Tage = 23 Tage: 15.3. + 23 = 7.4.2026; 59 + 23 = 82 Tage von Hand (GNU date: Dienstag)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2024-02-29",
+     "meses": 12,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 365,
+    "esperado_detalle": {
+     "fecha_fin": "2025-02-28",
+     "ajustado": 1,
+     "dia_semana_inicio": 4,
+     "dia_semana_fin": 5
+    },
+    "origen": "Grenzfall: 29.2.2024 + 12 Monate fällt in ein Jahr ohne 29. Februar, also 28.2.2025 (§ 188 Abs. 3 BGB); vom 29.2.2024 bis 28.2.2025 sind es 365 Tage (von Hand: 366 − 1)"
+   },
+   {
+    "entrada": {
+     "operacion": "restar",
+     "fecha_inicio": "2026-01-01",
+     "meses": 0,
+     "semanas": 1,
+     "dias": 0
+    },
+    "esperado": 7,
+    "esperado_detalle": {
+     "fecha_fin": "2025-12-25",
+     "ajustado": 0,
+     "dia_semana_inicio": 4,
+     "dia_semana_fin": 4
+    },
+    "origen": "Eine Woche über den Jahreswechsel abziehen: 1.1.2026 − 7 Tage = 25.12.2025, beide Donnerstage (GNU date)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2026-05-10",
+     "meses": 0,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "fecha_fin": "2026-05-10",
+     "ajustado": 0
+    },
+    "origen": "Grenzfall: 0 Monate, 0 Wochen und 0 Tage addieren ergibt dasselbe Datum (0 Tage)"
+   },
+   {
+    "entrada": {
+     "operacion": "sumar",
+     "fecha_inicio": "2026-12-31",
+     "meses": 2,
+     "semanas": 0,
+     "dias": 0
+    },
+    "esperado": 59,
+    "esperado_detalle": {
+     "fecha_fin": "2027-02-28",
+     "ajustado": 1,
+     "dia_semana_fin": 7
+    },
+    "origen": "Jahreswechsel und Monatsende: 31.12.2026 + 2 Monate = 28.2.2027 (§ 188 Abs. 3 BGB); 31 + 28 = 59 Tage von Hand; der 28.2.2027 ist ein Sonntag (GNU date)"
+   }
+  ],
+  "calculadora": "fecha_mas_meses_semanas",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-fecha-mas-meses-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "fecha_mas_meses_semanas__de",
+  "slug": "datum-rechner-monate-wochen-addieren",
+  "titulo_provisional": "Datumsrechner: Monate und Wochen zu einem Datum addieren oder abziehen",
+  "palabras_clave": [
+   "datum plus monate rechner",
+   "monate zu datum addieren",
+   "datum in 3 monaten",
+   "datum in 6 monaten berechnen",
+   "monate von datum abziehen",
+   "wochen zu datum addieren",
+   "datum in 12 wochen",
+   "datum vor 2 monaten",
+   "31. januar plus ein monat"
+  ],
+  "grupo": "fecha_mas_meses_semanas",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": []
+}

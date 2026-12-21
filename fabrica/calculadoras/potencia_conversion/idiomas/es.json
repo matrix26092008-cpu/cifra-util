@@ -1,0 +1,72 @@
+{
+ "meta": {
+  "nombre_corto": "Conversor de potencia: kW, CV y hp",
+  "app_categoria": "UtilitiesApplication",
+  "aviso_titulo": "Una conversión matemática, no la potencia real de tu motor ni de tu aparato.",
+  "aviso_texto": "Convierte potencias con factores exactos. Hay varios «caballos»: el caballo de vapor métrico (CV, 735,49875 W), el caballo de potencia mecánico (hp, 745,69987158 W) y el eléctrico (746 W) no valen lo mismo, y por eso la herramienta los separa. El vatio es la unidad legal y el caballo de vapor no figura en el Real Decreto 2032/2009. Los «caballos fiscales» de la documentación de un vehículo no son una potencia mecánica. La potencia anunciada de un motor depende de cómo se mida: esta herramienta solo cambia de unidad.",
+  "nota_metodo": "Todo se pasa por el vatio (W = J/s, Real Decreto 2032/2009, tabla 3) con factores exactos. El caballo de vapor métrico es 75 kgf·m/s con kgf = 9,80665 N (NIST SP 811, apéndice B.8), es decir 735,49875 W, y NIST lo tabula como 735,4988 W. El hp mecánico es 550 ft·lbf/s = 745,69987158 W (NIST: 745,6999 W) y el hp eléctrico, 746 W. Se redondea solo al mostrar. Tu caso concreto puede variar.",
+  "formula_html": "W = kW · 1000 = CV · 735,49875 = hp · 745,69987158 = hp elec. · 746. kW = CV · 0,73549875 = hp · 0,74569987."
+ },
+ "t": {
+  "titulo": "Convierte una potencia entre kW, CV y hp",
+  "ejemplo": "Valor de ejemplo: cámbialo por el tuyo.",
+  "valor": "Potencia",
+  "de": "De",
+  "a": "A",
+  "invertir": "Intercambiar unidades",
+  "res": "Resultado",
+  "graf_titulo": "La misma potencia en las dos escalas",
+  "aria_graf": "Dos reglas paralelas con la misma potencia en la unidad de origen y en la de destino, con una marca en el valor",
+  "exactas": "Factores exactos: BOE (Real Decreto 2032/2009), BIPM y NIST. CV métrico de 735,49875 W; hp de 745,69987158 W.",
+  "voz": "{v} equivalen a {r}.",
+  "u_W": "vatio (W)",
+  "s_W": "W",
+  "u_kW": "kilovatio (kW)",
+  "s_kW": "kW",
+  "u_CV": "caballo de vapor métrico (CV)",
+  "s_CV": "CV",
+  "u_hp": "caballo de potencia mecánico (hp)",
+  "s_hp": "hp",
+  "u_hp_e": "caballo de potencia eléctrico (hp)",
+  "s_hp_e": "hp elec."
+ },
+ "err": {
+  "de": "Elige la unidad de origen.",
+  "a": "Elige la unidad de destino.",
+  "valor": "Escribe un número igual o mayor que 0 y no superior a 1 000 000 000 000."
+ },
+ "cfg": {
+  "campos": {
+   "valor_W": {
+    "rmin": 0,
+    "rmax": 5000,
+    "paso_rango": 50
+   },
+   "valor_kW": {
+    "rmin": 0,
+    "rmax": 300,
+    "paso_rango": 1
+   },
+   "valor_CV": {
+    "rmin": 0,
+    "rmax": 400,
+    "paso_rango": 1
+   },
+   "valor_hp": {
+    "rmin": 0,
+    "rmax": 400,
+    "paso_rango": 1
+   },
+   "valor_hp_e": {
+    "rmin": 0,
+    "rmax": 400,
+    "paso_rango": 1
+   }
+  },
+  "ejemplo": {
+   "valor": 100,
+   "de": "CV",
+   "a": "kW"
+  }
+ }
+}

@@ -1,0 +1,46 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <fieldset class="cx-modo"><legend>{{T_modo}}</legend>
+          <div class="cx-seg"><label><input type="radio" name="operacion" value="sumar" checked><span>{{T_op_sumar}}</span></label><label><input type="radio" name="operacion" value="restar"><span>{{T_op_restar}}</span></label></div>
+        </fieldset>
+        <div class="cx-campo"><label for="c-fecha_inicio">{{T_fecha_inicio}}</label>
+          <div class="cx-entrada"><input id="c-fecha_inicio" type="date" min="1900-01-01" max="2100-12-31"></div></div>
+        <div class="cx-campo"><label for="c-meses">{{T_meses}}</label>
+          <div class="cx-entrada"><input id="c-meses" type="number" inputmode="numeric"><span class="cx-uni">{{T_uni_meses}}</span></div>
+          <input class="cx-rango" id="s-meses" type="range" aria-label="{{T_meses}}">
+          <p class="cx-ayuda">{{T_ayuda_meses}}</p></div>
+        <div class="cx-campo"><label for="c-semanas">{{T_semanas}}</label>
+          <div class="cx-entrada"><input id="c-semanas" type="number" inputmode="numeric"><span class="cx-uni">{{T_uni_semanas}}</span></div>
+          <input class="cx-rango" id="s-semanas" type="range" aria-label="{{T_semanas}}"></div>
+        <div class="cx-campo"><label for="c-dias">{{T_dias}}</label>
+          <div class="cx-entrada"><input id="c-dias" type="number" inputmode="numeric"><span class="cx-uni">{{T_uni_dias}}</span></div>
+          <input class="cx-rango" id="s-dias" type="range" aria-label="{{T_dias}}"></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res_fecha}}</p>
+        <div class="cx-cifra num" id="r-principal">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_inicio}}</span><b id="r-inicio">—</b></li>
+          <li><span>{{T_res_dias}}</span><b id="r-dias">—</b></li>
+          <li><span>{{T_res_semanas}}</span><b id="r-semanas">—</b></li>
+        </ul>
+        <p class="cx-ayuda cx-oculto" id="r-ajuste"></p>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div class="cx-leyenda"><span><i style="background:var(--cx-acento)"></i>{{T_leg_plazo}}</span></div>
+          <div id="g-linea"></div>
+        </div>
+        <p class="cx-ayuda">{{T_regla}}</p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>
