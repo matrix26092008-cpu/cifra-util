@@ -1,0 +1,78 @@
+{
+ "meta": {
+  "nombre_corto": "Savings goal calculator",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Returns are not guaranteed, and this is not financial advice.",
+  "aviso_texto": "Returns are not guaranteed. The monthly amount depends on the annual return that YOU assume, and it uses the same rate every year. Real returns go up and down and can be negative. The result does not include fees or tax. It is an estimate, not a recommendation.",
+  "nota_metodo": "The national curriculum in England (Department for Education, key stage 4) includes setting up, solving and interpreting growth and decay problems, including compound interest. The curriculum does not write out the formula, so this calculator uses the standard compound interest formula, FV = P (1 + r/n)^(nt), with monthly compounding and a deposit at the end of each month. The monthly amount is that formula solved for the deposit (our own derivation, an annuity formula). Constant, assumed return; no fees or tax. Your own circumstances may differ.",
+  "formula_html": "D = (Goal − P<sub>0</sub> · (1 + i)<sup>n</sup>) · i / ((1 + i)<sup>n</sup> − 1), where D is the monthly deposit, P<sub>0</sub> is the amount saved so far, i = annual return / 12 and n = 12 · years. If i = 0, D = (Goal − P<sub>0</sub>) / n. If P<sub>0</sub> · (1 + i)<sup>n</sup> already reaches the goal, D = 0."
+ },
+ "t": {
+  "titulo": "How much do you need to save each month?",
+  "ejemplo": "Example values: replace them with your own.",
+  "objetivo": "Amount you want to reach",
+  "capital_actual": "What you have already saved",
+  "anios": "In how many years",
+  "rentabilidad": "Assumed annual return",
+  "ayuda_rentabilidad": "The return is your own assumption, not data or a promise. Returns are not guaranteed.",
+  "res_cuota": "Monthly savings needed",
+  "res_aportado": "What you put in yourself (already saved + deposits)",
+  "res_intereses": "Assumed interest",
+  "res_final": "Balance at the end",
+  "graf_titulo": "How much you put in and how much it grows, year by year",
+  "leg_aportado": "Contributed",
+  "leg_intereses": "Interest",
+  "tabla_resumen": "Show the table by year",
+  "th_anio": "Year",
+  "th_aportado": "Total contributed",
+  "th_capital": "Balance",
+  "th_intereses": "Interest",
+  "nota_cifra": "Every month for {a} years, deposited at the end of each month",
+  "nota_alcanzado": "With what you already have and that assumed return, you reach the goal without saving more",
+  "aria_graf": "Total contributed and accumulated interest by year",
+  "leer": "Year {a}: balance {c} · contributed {p} · interest {i}",
+  "voz": "You need to save {c} per month; assumed interest {i}."
+ },
+ "err": {
+  "objetivo": "Enter a goal amount greater than 0.",
+  "capital_actual": "Enter what you have already saved (0 if you are starting from zero).",
+  "rentabilidad": "The assumed return must be between -50% and 100%.",
+  "anios": "Years must be a whole number between 1 and 60."
+ },
+ "cfg": {
+  "campos": {
+   "objetivo": {
+    "min": 1,
+    "max": 10000000000,
+    "rmin": 1000,
+    "rmax": 500000,
+    "paso_rango": 1000,
+    "valor": 20000
+   },
+   "capital_actual": {
+    "min": 0,
+    "max": 10000000000,
+    "rmin": 0,
+    "rmax": 200000,
+    "paso_rango": 500,
+    "valor": 1000
+   },
+   "rentabilidad": {
+    "min": -50,
+    "max": 100,
+    "rmin": -5,
+    "rmax": 15,
+    "paso_rango": 0.1,
+    "valor": 3
+   },
+   "anios": {
+    "min": 1,
+    "max": 60,
+    "rmin": 1,
+    "rmax": 40,
+    "paso_rango": 1,
+    "valor": 5
+   }
+  }
+ }
+}

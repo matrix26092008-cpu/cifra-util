@@ -1,0 +1,120 @@
+{
+ "formula": {
+  "id": "interes_compuesto_aportaciones__en-gb",
+  "calculadora": "interes_compuesto_aportaciones",
+  "idioma": "en-gb",
+  "pais": "GB",
+  "descripcion": "Ending balance with monthly compounding and monthly contributions at month end, in pounds sterling.",
+  "fuente": "Department for Education (UK Government), «National curriculum in England: mathematics programmes of study», key stage 4, algebra: «set up, solve and interpret the answers in growth and decay problems, including compound interest»",
+  "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+  "tipo_fuente": "oficial",
+  "formula": "B = P · (1 + r/m)^(m·t) + A · ((1 + r/m)^(m·t) − 1) / (r/m), m = 12 (if r = 0: P + A · m · t)",
+  "verificado_el": "2026-12-21",
+  "modulo": "interes_compuesto_aportaciones",
+  "avisos_obligatorios": [
+   "Returns are not guaranteed, and this is not investment advice."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "capital_inicial": 10000,
+     "aportacion_mensual": 300,
+     "rentabilidad": 6,
+     "anios": 20
+    },
+    "esperado": 171714.31,
+    "esperado_detalle": {
+     "capital_final": 171714.31,
+     "total_aportado": 82000,
+     "intereses": 89714.31
+    },
+    "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 0,
+     "aportacion_mensual": 500,
+     "rentabilidad": 7,
+     "anios": 30
+    },
+    "esperado": 609985.5,
+    "esperado_detalle": {
+     "capital_final": 609985.5,
+     "total_aportado": 180000,
+     "intereses": 429985.5
+    },
+    "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 5000,
+     "aportacion_mensual": 0,
+     "rentabilidad": 4,
+     "anios": 10
+    },
+    "esperado": 7454.16,
+    "esperado_detalle": {
+     "capital_final": 7454.16,
+     "total_aportado": 5000,
+     "intereses": 2454.16
+    },
+    "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 20000,
+     "aportacion_mensual": 200,
+     "rentabilidad": 0,
+     "anios": 5
+    },
+    "esperado": 32000.0,
+    "esperado_detalle": {
+     "capital_final": 32000.0,
+     "total_aportado": 32000,
+     "intereses": 0.0
+    },
+    "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "capital_inicial": 1000,
+     "aportacion_mensual": 50,
+     "rentabilidad": 8,
+     "anios": 1
+    },
+    "esperado": 1705.5,
+    "esperado_detalle": {
+     "capital_final": 1705.5,
+     "total_aportado": 1600,
+     "intereses": 105.5
+    },
+    "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+   }
+  ],
+  "referencias": [
+   "Department for Education, National curriculum in England: mathematics programmes of study (page opened on 19/12/2026): key stage 4, algebra, «set up, solve and interpret the answers in growth and decay problems, including compound interest». The curriculum names compound interest without writing the formula: FV = P (1 + r/n)^(nt) is its standard definition and the calculator applies it. The sum of the monthly contributions is our own mathematical derivation (a geometric series); the expected values of the test cases come from a month-by-month simulation."
+  ]
+ },
+ "tema": {
+  "id": "calc-interes-gb",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "interes_compuesto_aportaciones__en-gb",
+  "slug": "compound-interest-calculator-monthly-contributions-uk",
+  "titulo_provisional": "Compound interest calculator with monthly contributions",
+  "palabras_clave": [
+   "compound interest calculator",
+   "compound interest calculator uk",
+   "compound interest with monthly contributions",
+   "savings growth calculator",
+   "investment growth calculator",
+   "compound interest calculator with monthly deposits",
+   "how much will my savings grow",
+   "monthly savings interest calculator"
+  ],
+  "idioma": "en-gb",
+  "pais": "GB",
+  "grupo": "interes"
+ },
+ "dominios_nuevos": []
+}

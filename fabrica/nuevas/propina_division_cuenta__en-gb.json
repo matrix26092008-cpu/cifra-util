@@ -1,0 +1,157 @@
+{
+ "formula": {
+  "id": "propina_division_cuenta__en-gb",
+  "descripcion": "Tip amount, total with tip and each person's share when splitting a bill equally.",
+  "fuente": "Department for Education (UK Government), «National curriculum in England: mathematics programmes of study», key stage 2, year 6, ratio and proportion: «solve problems involving the calculation of percentages [for example, of measures, and such as 15% of 360] and the use of percentages for comparison»",
+  "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Department for Education, National curriculum in England: mathematics programmes of study (página abierta y leída el 21/12/2026): key stage 2, year 6, ratio and proportion, «solve problems involving the calculation of percentages [for example, of measures and such as 15% of 360] and the use of percentages for comparison». La fuente solo respalda la aritmética del porcentaje; la calculadora no recomienda ningún porcentaje de propina y el reparto a partes iguales es la división del total entre las personas."
+  ],
+  "formula": "tip = bill · p / 100; total = bill + tip; per person = total / people",
+  "verificado_el": "2026-12-21",
+  "modulo": "propina_division_cuenta",
+  "avisos_obligatorios": [
+   "the tip percentage"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "cuenta": 60,
+     "propina_pct": 10,
+     "personas": 4
+    },
+    "esperado": 66.0,
+    "esperado_detalle": {
+     "propina": 6.0,
+     "total": 66.0,
+     "por_persona": 16.5,
+     "propina_por_persona": 1.5,
+     "cuenta_por_persona": 15.0
+    },
+    "origen": "A mano: 60·10/100 = 6; total 66; 66/4 = 16,5"
+   },
+   {
+    "entrada": {
+     "cuenta": 85.5,
+     "propina_pct": 15,
+     "personas": 3
+    },
+    "esperado": 98.325,
+    "esperado_detalle": {
+     "propina": 12.825,
+     "total": 98.325,
+     "por_persona": 32.775,
+     "propina_por_persona": 4.275,
+     "cuenta_por_persona": 28.5
+    },
+    "origen": "A mano: 85,5·0,15 = 12,825; total 98,325; /3 = 32,775"
+   },
+   {
+    "entrada": {
+     "cuenta": 100,
+     "propina_pct": 0,
+     "personas": 5
+    },
+    "esperado": 100.0,
+    "esperado_detalle": {
+     "propina": 0.0,
+     "total": 100.0,
+     "por_persona": 20.0,
+     "propina_por_persona": 0.0,
+     "cuenta_por_persona": 20.0
+    },
+    "origen": "Sin propina: total 100; 100/5 = 20 por persona"
+   },
+   {
+    "entrada": {
+     "cuenta": 23.4,
+     "propina_pct": 5,
+     "personas": 1
+    },
+    "esperado": 24.57,
+    "esperado_detalle": {
+     "propina": 1.17,
+     "total": 24.57,
+     "por_persona": 24.57,
+     "propina_por_persona": 1.17,
+     "cuenta_por_persona": 23.4
+    },
+    "origen": "A mano: 23,4·0,05 = 1,17; total 24,57; una persona"
+   },
+   {
+    "entrada": {
+     "cuenta": 250,
+     "propina_pct": 20,
+     "personas": 8
+    },
+    "esperado": 300.0,
+    "esperado_detalle": {
+     "propina": 50.0,
+     "total": 300.0,
+     "por_persona": 37.5,
+     "propina_por_persona": 6.25,
+     "cuenta_por_persona": 31.25
+    },
+    "origen": "A mano: 250·0,2 = 50; total 300; 300/8 = 37,5"
+   },
+   {
+    "entrada": {
+     "cuenta": 0.01,
+     "propina_pct": 0,
+     "personas": 1
+    },
+    "esperado": 0.01,
+    "esperado_detalle": {
+     "propina": 0.0,
+     "total": 0.01,
+     "por_persona": 0.01,
+     "propina_por_persona": 0.0,
+     "cuenta_por_persona": 0.01
+    },
+    "origen": "Límite: cuenta mínima 0,01 £ sin propina"
+   },
+   {
+    "entrada": {
+     "cuenta": 1200,
+     "propina_pct": 100,
+     "personas": 6
+    },
+    "esperado": 2400.0,
+    "esperado_detalle": {
+     "propina": 1200.0,
+     "total": 2400.0,
+     "por_persona": 400.0,
+     "propina_por_persona": 200.0,
+     "cuenta_por_persona": 200.0
+    },
+    "origen": "Límite: propina del 100 %: total 2400; 2400/6 = 400"
+   }
+  ],
+  "idioma": "en-gb",
+  "pais": "GB",
+  "calculadora": "propina_division_cuenta"
+ },
+ "tema": {
+  "id": "calc-propina-division-cuenta-gb",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "propina_division_cuenta__en-gb",
+  "slug": "tip-calculator-split-bill-uk",
+  "titulo_provisional": "Tip calculator and bill splitter",
+  "palabras_clave": [
+   "tip calculator",
+   "tip calculator split bill",
+   "bill splitter calculator",
+   "how to calculate a tip",
+   "split the bill calculator",
+   "10 percent tip calculator",
+   "restaurant tip calculator",
+   "service charge and tip split calculator"
+  ],
+  "idioma": "en-gb",
+  "pais": "GB",
+  "grupo": "propina_division_cuenta"
+ },
+ "dominios_nuevos": []
+}

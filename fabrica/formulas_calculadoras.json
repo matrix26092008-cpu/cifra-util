@@ -10,6 +10,7 @@
   "revista.dgt.es",
   "sede.agenciatributaria.gob.es",
   "service.destatis.de",
+  "technology.blog.gov.uk",
   "www.bafin.de",
   "www.bancaditalia.it",
   "www.bde.es",
@@ -28201,6 +28202,842 @@
    "calculadora": "tiempo_hasta_objetivo_ahorro_con_interes",
    "idioma": "it",
    "pais": "IT"
+  },
+  {
+   "id": "ahorro_objetivo__en-gb",
+   "descripcion": "Monthly savings needed to reach a goal in N years with an assumed annual return (annuity, deposit at the end of each month).",
+   "fuente": "Department for Education (UK Government), «National curriculum in England: mathematics programmes of study», key stage 4, algebra: «set up, solve and interpret the answers in growth and decay problems, including compound interest»",
+   "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+   "tipo_fuente": "oficial",
+   "formula": "A = (Objetivo − C0 · (1 + i)^n) · i / ((1 + i)^n − 1), con i = rentabilidad anual / 12 y n = 12 · años (si i = 0, A = (Objetivo − C0) / n; si C0 · (1 + i)^n ya alcanza el objetivo, A = 0)",
+   "verificado_el": "2026-12-21",
+   "modulo": "ahorro_objetivo",
+   "avisos_obligatorios": [
+    "Returns are not guaranteed"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "objetivo": 12000,
+      "capital_actual": 0,
+      "rentabilidad": 0,
+      "anios": 5
+     },
+     "esperado": 200.0,
+     "esperado_detalle": {
+      "total_aportado": 12000.0,
+      "intereses": 0.0,
+      "capital_final": 12000.0,
+      "ya_alcanzado": false
+     },
+     "origen": "Sin rentabilidad: £12.000 / 60 meses = £200, aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 12000,
+      "capital_actual": 2000,
+      "rentabilidad": 0,
+      "anios": 5
+     },
+     "esperado": 166.67,
+     "origen": "Sin rentabilidad: (12.000 − 2.000) / 60 meses = £166,67, aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 10000,
+      "capital_actual": 0,
+      "rentabilidad": 3,
+      "anios": 10
+     },
+     "esperado": 71.56,
+     "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "objetivo": 30000,
+      "capital_actual": 5000,
+      "rentabilidad": 4,
+      "anios": 8
+     },
+     "esperado": 204.73,
+     "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "objetivo": 100000,
+      "capital_actual": 0,
+      "rentabilidad": 5,
+      "anios": 20
+     },
+     "esperado": 243.29,
+     "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "objetivo": 10000,
+      "capital_actual": 20000,
+      "rentabilidad": 2,
+      "anios": 3
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "ya_alcanzado": true,
+      "total_aportado": 20000.0
+     },
+     "origen": "Caso límite: £20.000 ya superan el objetivo de £10.000 sin aportar nada (con rentabilidad 2 % positiva)"
+    },
+    {
+     "entrada": {
+      "objetivo": 47526.55,
+      "capital_actual": 10000,
+      "rentabilidad": 5,
+      "anios": 10
+     },
+     "esperado": 200.0,
+     "origen": "Inverso del caso verificado de la calculadora de interés compuesto (£10.000 iniciales, £200/mes, 5 %, 10 años dan £47.526,55 por simulación mes a mes)"
+    },
+    {
+     "entrada": {
+      "objetivo": 25000,
+      "capital_actual": 1000,
+      "rentabilidad": -2,
+      "anios": 6
+     },
+     "esperado": 355.12,
+     "origen": "Simulación mes a mes con búsqueda por bisección de la cuota (capital × (1 + r/12) + cuota al final de cada mes), independiente de la fórmula cerrada (rentabilidad negativa)"
+    }
+   ],
+   "calculadora": "ahorro_objetivo",
+   "idioma": "en-gb",
+   "pais": "GB",
+   "referencias": [
+    "Department for Education, National curriculum in England: mathematics programmes of study (page opened on 19/12/2026): key stage 4, algebra, «set up, solve and interpret the answers in growth and decay problems, including compound interest». The curriculum names compound interest without writing the formula: FV = P (1 + r/n)^(nt) is its standard definition and the calculator applies it. The monthly deposit needed to reach a goal is our own mathematical derivation (the formula solved for the deposit), not a figure from the source; its expected values come from a month-by-month simulation."
+   ]
+  },
+  {
+   "id": "interes_compuesto_aportaciones__en-gb",
+   "calculadora": "interes_compuesto_aportaciones",
+   "idioma": "en-gb",
+   "pais": "GB",
+   "descripcion": "Ending balance with monthly compounding and monthly contributions at month end, in pounds sterling.",
+   "fuente": "Department for Education (UK Government), «National curriculum in England: mathematics programmes of study», key stage 4, algebra: «set up, solve and interpret the answers in growth and decay problems, including compound interest»",
+   "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+   "tipo_fuente": "oficial",
+   "formula": "B = P · (1 + r/m)^(m·t) + A · ((1 + r/m)^(m·t) − 1) / (r/m), m = 12 (if r = 0: P + A · m · t)",
+   "verificado_el": "2026-12-21",
+   "modulo": "interes_compuesto_aportaciones",
+   "avisos_obligatorios": [
+    "Returns are not guaranteed, and this is not investment advice."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital_inicial": 10000,
+      "aportacion_mensual": 300,
+      "rentabilidad": 6,
+      "anios": 20
+     },
+     "esperado": 171714.31,
+     "esperado_detalle": {
+      "capital_final": 171714.31,
+      "total_aportado": 82000,
+      "intereses": 89714.31
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion_mensual": 500,
+      "rentabilidad": 7,
+      "anios": 30
+     },
+     "esperado": 609985.5,
+     "esperado_detalle": {
+      "capital_final": 609985.5,
+      "total_aportado": 180000,
+      "intereses": 429985.5
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 5000,
+      "aportacion_mensual": 0,
+      "rentabilidad": 4,
+      "anios": 10
+     },
+     "esperado": 7454.16,
+     "esperado_detalle": {
+      "capital_final": 7454.16,
+      "total_aportado": 5000,
+      "intereses": 2454.16
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 20000,
+      "aportacion_mensual": 200,
+      "rentabilidad": 0,
+      "anios": 5
+     },
+     "esperado": 32000.0,
+     "esperado_detalle": {
+      "capital_final": 32000.0,
+      "total_aportado": 32000,
+      "intereses": 0.0
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 1000,
+      "aportacion_mensual": 50,
+      "rentabilidad": 8,
+      "anios": 1
+     },
+     "esperado": 1705.5,
+     "esperado_detalle": {
+      "capital_final": 1705.5,
+      "total_aportado": 1600,
+      "intereses": 105.5
+     },
+     "origen": "Simulación mes a mes (capital × (1 + r/12) + aportación al final de cada mes), independiente de la fórmula cerrada"
+    }
+   ],
+   "referencias": [
+    "Department for Education, National curriculum in England: mathematics programmes of study (page opened on 19/12/2026): key stage 4, algebra, «set up, solve and interpret the answers in growth and decay problems, including compound interest». The curriculum names compound interest without writing the formula: FV = P (1 + r/n)^(nt) is its standard definition and the calculator applies it. The sum of the monthly contributions is our own mathematical derivation (a geometric series); the expected values of the test cases come from a month-by-month simulation."
+   ]
+  },
+  {
+   "id": "media_mediana_moda__fr",
+   "descripcion": "Moyenne arithmétique, médiane et mode d'une liste de valeurs (de 1 à 500), avec un diagramme en points des données.",
+   "fuente": "Insee, définitions « Moyenne » (la moyenne est égale à la somme des données divisée par leur nombre) et « Médiane » (elle partage la distribution ordonnée en deux parties d'effectifs égaux) ; Ministère de l'Éducation nationale, programme de mathématiques du cycle 4 (calculer une moyenne, déterminer une médiane). Le mode suit la définition usuelle",
+   "url_fuente": "https://www.insee.fr/fr/metadonnees/definition/c1970",
+   "tipo_fuente": "oficial",
+   "formula": "Moyenne = Σx / n ; médiane = valeur centrale des données ordonnées (n impair) ou moyenne des deux valeurs centrales (n pair) ; mode = valeur la plus fréquente (en cas d'égalité, toutes sont affichées)",
+   "verificado_el": "2026-12-21",
+   "modulo": "media_mediana_moda",
+   "avisos_obligatorios": [
+    "calcul indicatif"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "datos": [
+       5,
+       5,
+       6,
+       8,
+       8,
+       10,
+       10
+      ]
+     },
+     "esperado": 7.4286,
+     "esperado_detalle": {
+      "mediana": 8,
+      "n": 7,
+      "suma": 52,
+      "num_modas": 3,
+      "moda_menor": 5,
+      "frecuencia_moda": 2
+     },
+     "origen": "A mano: suma 52 / 7 = 7,4286; ordenados: 5, 5, 6, 8, 8, 10, 10; mediana 8; más frecuentes: 5, 8 y 10 (2 veces cada uno)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       5,
+       5,
+       6,
+       8,
+       8,
+       10
+      ]
+     },
+     "esperado": 7,
+     "esperado_detalle": {
+      "mediana": 7,
+      "n": 6,
+      "suma": 42,
+      "num_modas": 2,
+      "moda_menor": 5,
+      "frecuencia_moda": 2
+     },
+     "origen": "A mano: suma 42 / 6 = 7; ordenados: 5, 5, 6, 8, 8, 10; mediana (6 + 8)/2 = 7; más frecuentes: 5 y 8 (2 veces)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       5,
+       5,
+       6,
+       8,
+       8,
+       10,
+       100
+      ]
+     },
+     "esperado": 20.2857,
+     "esperado_detalle": {
+      "mediana": 8,
+      "n": 7,
+      "suma": 142,
+      "num_modas": 2,
+      "moda_menor": 5
+     },
+     "origen": "A mano: suma 142 / 7 = 20,2857; ordenados: 5, 5, 6, 8, 8, 10, 100; mediana 8; más frecuentes: 5 y 8 (2 veces)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       9,
+       1,
+       5,
+       5,
+       3
+      ]
+     },
+     "esperado": 4.6,
+     "esperado_detalle": {
+      "mediana": 5,
+      "num_modas": 1,
+      "moda_menor": 5,
+      "frecuencia_moda": 2,
+      "minimo": 1,
+      "maximo": 9,
+      "rango": 8
+     },
+     "origen": "A mano: suma 23 / 5 = 4,6; ordenados: 1, 3, 5, 5, 9; mediana 5; el 5 es el único que se repite (2 veces)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1.5,
+       2.5,
+       2.5,
+       4
+      ]
+     },
+     "esperado": 2.625,
+     "esperado_detalle": {
+      "mediana": 2.5,
+      "num_modas": 1,
+      "moda_menor": 2.5,
+      "frecuencia_moda": 2
+     },
+     "origen": "A mano: suma 10,5 / 4 = 2,625; ordenados: 1,5; 2,5; 2,5; 4; mediana (2,5 + 2,5)/2 = 2,5; moda 2,5 (2 veces)"
+    },
+    {
+     "entrada": {
+      "datos": [
+       -3,
+       -1,
+       4
+      ]
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "mediana": -1,
+      "num_modas": 3,
+      "moda_menor": -3,
+      "frecuencia_moda": 1,
+      "sin_repetidos": true
+     },
+     "origen": "Caso límite a mano: suma 0 / 3 = 0; ordenados: -3, -1, 4; mediana -1; ningún valor se repite"
+    },
+    {
+     "entrada": {
+      "datos": [
+       7
+      ]
+     },
+     "esperado": 7,
+     "esperado_detalle": {
+      "mediana": 7,
+      "n": 1,
+      "num_modas": 1,
+      "moda_menor": 7,
+      "frecuencia_moda": 1,
+      "sin_repetidos": false,
+      "rango": 0
+     },
+     "origen": "Caso límite a mano: un solo valor; media, mediana y moda valen 7 y el rango es 0"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     "esperado": 2.5,
+     "esperado_detalle": {
+      "mediana": 2.5,
+      "num_modas": 4,
+      "suma": 10
+     },
+     "origen": "A mano: suma 10 / 4 = 2,5; ordenados: 1, 2, 3, 4; mediana (2 + 3)/2 = 2,5; ningún valor se repite"
+    }
+   ],
+   "calculadora": "media_mediana_moda",
+   "idioma": "fr",
+   "pais": "FR",
+   "referencias": [
+    "Insee, définition « Moyenne » https://www.insee.fr/fr/metadonnees/definition/c1970 (page ouverte le 21/12/2026) : « elle est égale à la somme de ces données divisée par leur nombre ».",
+    "Insee, définition « Médiane » https://www.insee.fr/fr/metadonnees/definition/c1376 (page ouverte le 21/12/2026) : « Si on ordonne une distribution, la médiane partage cette distribution en deux parties d'effectifs égaux. »",
+    "Ministère de l'Éducation nationale, Programme de mathématiques pour le cycle 4 (annexe 2) https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf (document ouvert le 21/12/2026) : Quatrième, « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes » ; Troisième, « Donner une médiane pour une série comportant un petit nombre de valeurs ». Ni l'Insee ni le programme ne définissent le mode ni le cas d'un nombre pair de valeurs : le calculateur applique les définitions usuelles (mode = valeur la plus fréquente ; médiane = moyenne des deux valeurs centrales)."
+   ]
+  },
+  {
+   "id": "semana_del_anio__en-gb",
+   "descripcion": "ISO 8601 week number of a date (weeks run Monday to Sunday; week 1 contains the first Thursday) and the start and end dates of an ISO week.",
+   "fuente": "GOV.UK, Government Digital Service (Technology in government blog), «How we fixed a strange ‘week year’ bug» (24 March 2021): «ISO 8601 states that the first day of the week is Monday. The first week of the year is the week containing the first Thursday in January»; and GOV.UK open standard «Date times and time stamps», which requires ISO 8601 in government systems",
+   "url_fuente": "https://technology.blog.gov.uk/2021/03/24/how-we-fixed-a-strange-week-year-bug/",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "GOV.UK Technology in government blog, Alex Bishop (GDS), «How we fixed a strange ‘week year’ bug», 24 March 2021. https://technology.blog.gov.uk/2021/03/24/how-we-fixed-a-strange-week-year-bug/ (page opened on 21/12/2026): «ISO 8601 states that the first day of the week is Monday. The first week of the year is the week containing the first Thursday in January»; «Why Thursday? Because that week is the first to contain the majority of its days (at least 4) from January». GOV.UK, Open standards for government, «Date times and time stamps» https://www.gov.uk/government/publications/open-standards-for-government/date-times-and-time-stamps-standard (page opened on 21/12/2026): «Use ISO 8601:2004 to represent dates and times in a machine-readable format in government systems». The ISO standard itself was not consulted; the test cases come from GNU date (%G-W%V), an independent implementation."
+   ],
+   "formula": "jueves de la semana = fecha + (4 − día ISO) días; año ISO = año de ese jueves; semana = ⌊(día del año del jueves − 1)/7⌋ + 1",
+   "verificado_el": "2026-12-21",
+   "modulo": "semana_del_anio",
+   "avisos_obligatorios": [
+    "ISO 8601"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2026-12-16"
+     },
+     "esperado": 51,
+     "esperado_detalle": {
+      "anio_iso": 2026,
+      "semanas_en_anio": 53,
+      "dia_semana": 3
+     },
+     "origen": "GNU date +%G-W%V-%u: 2026-W51-3 (miércoles)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2021-01-01"
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "anio_iso": 2020,
+      "semanas_en_anio": 53,
+      "dia_semana": 5
+     },
+     "origen": "Caso límite: el 1-1-2021 (viernes) pertenece a la semana 53 de 2020 porque su jueves es el 31-12-2020 (GNU date: 2020-W53-5)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2024-12-30"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "anio_iso": 2025,
+      "semanas_en_anio": 52,
+      "dia_semana": 1
+     },
+     "origen": "Caso límite: el lunes 30-12-2024 abre la semana 1 de 2025 (su jueves es el 2-1-2025); GNU date: 2025-W01-1"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2026-01-01"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "anio_iso": 2026,
+      "dia_semana": 4
+     },
+     "origen": "Caso límite: el 1-1-2026 es jueves, el primer jueves del año: semana 1 (FIPS 4-1, 3.17; GNU date: 2026-W01-4)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2027-01-03"
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "anio_iso": 2026,
+      "semanas_en_anio": 53,
+      "dia_semana": 7
+     },
+     "origen": "Caso límite: el domingo 3-1-2027 cierra la semana 53 de 2026 (2026 empieza en jueves y tiene 53 semanas); GNU date: 2026-W53-7"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2024-12-29"
+     },
+     "esperado": 52,
+     "esperado_detalle": {
+      "anio_iso": 2024,
+      "semanas_en_anio": 52
+     },
+     "origen": "2024 tiene 52 semanas; el domingo 29-12-2024 cierra la 52 (GNU date: 2024-W52-7)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2008-12-29"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "anio_iso": 2009
+     },
+     "origen": "Lunes 29-12-2008: su jueves es el 1-1-2009, semana 1 de 2009 (GNU date: 2009-W01-1)"
+    },
+    {
+     "entrada": {
+      "modo": "fecha",
+      "fecha": "2024-02-29"
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "anio_iso": 2024,
+      "dia_semana": 4
+     },
+     "origen": "Día bisiesto: 29-2-2024, jueves, semana 9 (GNU date: 2024-W09-4)"
+    },
+    {
+     "entrada": {
+      "modo": "semana",
+      "anio": 2026,
+      "semana": 53
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "anio_iso": 2026,
+      "semanas_en_anio": 53
+     },
+     "origen": "Semana 53 de 2026: del lunes 28-12-2026 al domingo 3-1-2027 (GNU date: 2026-12-28 es 2026-W53-1)"
+    },
+    {
+     "entrada": {
+      "modo": "semana",
+      "anio": 2025,
+      "semana": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "anio_iso": 2025,
+      "semanas_en_anio": 52
+     },
+     "origen": "Semana 1 de 2025: empieza el lunes 30-12-2024 y termina el domingo 5-1-2025 (incluye el 4 de enero; GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "semana",
+      "anio": 2020,
+      "semana": 53
+     },
+     "esperado": 53,
+     "esperado_detalle": {
+      "anio_iso": 2020,
+      "semanas_en_anio": 53
+     },
+     "origen": "Semana 53 de 2020: del lunes 28-12-2020 al domingo 3-1-2021 (GNU date: 2020-12-28 es 2020-W53-1)"
+    }
+   ],
+   "calculadora": "semana_del_anio",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "tiempo_hasta_objetivo_ahorro_con_interes__en-gb",
+   "descripcion": "Months and years needed to reach a savings goal with a monthly deposit and an assumed annual return (compound interest, deposit at the end of each month).",
+   "fuente": "Department for Education (UK Government), «National curriculum in England: mathematics programmes of study», key stage 4, algebra: «set up, solve and interpret the answers in growth and decay problems, including compound interest»",
+   "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+   "referencias": [
+    "Department for Education, National curriculum in England: mathematics programmes of study (page opened on 19/12/2026): key stage 4, algebra, «set up, solve and interpret the answers in growth and decay problems, including compound interest». The curriculum names compound interest without writing the formula: FV = P (1 + r/n)^(nt) is its standard definition and the calculator applies it. The time to reach a goal is our own mathematical derivation (the first month in which the balance reaches the goal), not a figure from the source; its expected values come from a month-by-month simulation."
+   ],
+   "tipo_fuente": "oficial",
+   "formula": "capital(m) = C0 · (1 + i)^m + A · ((1 + i)^m − 1) / i, con i = rentabilidad anual / 12 (si i = 0, C0 + A · m); resultado = primer mes m con capital(m) ≥ objetivo (0 si C0 ya lo alcanza; error si no llega en 100 años)",
+   "verificado_el": "2026-12-21",
+   "modulo": "tiempo_hasta_objetivo_ahorro_con_interes",
+   "avisos_obligatorios": [
+    "Returns are not guaranteed"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "objetivo": 12000,
+      "capital_actual": 0,
+      "aportacion_mensual": 200,
+      "rentabilidad": 0
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "anios_completos": 5,
+      "meses_sueltos": 0,
+      "total_aportado": 12000.0,
+      "intereses": 0.0,
+      "capital_final": 12000.0,
+      "ya_alcanzado": false
+     },
+     "origen": "Sin rentabilidad: £12.000 / £200 al mes = 60 meses, aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 12000,
+      "capital_actual": 2000,
+      "aportacion_mensual": 200,
+      "rentabilidad": 0
+     },
+     "esperado": 50,
+     "origen": "Sin rentabilidad: (12.000 − 2.000) / £200 = 50 meses, aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 1200,
+      "capital_actual": 0,
+      "aportacion_mensual": 100,
+      "rentabilidad": 0
+     },
+     "esperado": 12,
+     "origen": "Caso límite: £1.200 / £100 = 12 meses exactos (el objetivo se alcanza justo en el mes 12), aritmética directa"
+    },
+    {
+     "entrada": {
+      "objetivo": 10000,
+      "capital_actual": 0,
+      "aportacion_mensual": 100,
+      "rentabilidad": 3
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "anios_completos": 7,
+      "meses_sueltos": 6,
+      "total_aportado": 9000.0,
+      "intereses": 1078.85,
+      "capital_final": 10078.85
+     },
+     "origen": "Simulación mes a mes con Decimal de 40 cifras (capital × (1 + 0,03/12) + 100 al final de cada mes): el mes 89 aún no llega y mes 90 = 10.078,85 ≥ 10.000; coincide con n = ceil(ln((obj·i + A)/(C0·i + A)) / ln(1 + i)) calculado con logaritmos"
+    },
+    {
+     "entrada": {
+      "objetivo": 20000,
+      "capital_actual": 1000,
+      "aportacion_mensual": 150,
+      "rentabilidad": 4
+     },
+     "esperado": 104,
+     "origen": "Simulación mes a mes con Decimal (capital × (1 + 0,04/12) + 150): mes 104 = 20.022,38 ≥ 20.000; coincide con el cálculo logarítmico"
+    },
+    {
+     "entrada": {
+      "objetivo": 50000,
+      "capital_actual": 5000,
+      "aportacion_mensual": 300,
+      "rentabilidad": 5
+     },
+     "esperado": 111,
+     "origen": "Simulación mes a mes con Decimal (capital × (1 + 0,05/12) + 300): mes 111 = 50.161,57 ≥ 50.000; coincide con el cálculo logarítmico"
+    },
+    {
+     "entrada": {
+      "objetivo": 2000,
+      "capital_actual": 1000,
+      "aportacion_mensual": 0,
+      "rentabilidad": 6
+     },
+     "esperado": 139,
+     "origen": "Caso límite sin aportación: 1.000 · (1 + 0,06/12)^m ≥ 2.000 ⇒ m = ceil(ln 2 / ln 1,005) = 139 (simulación Decimal: mes 139 = 2.000,24)"
+    },
+    {
+     "entrada": {
+      "objetivo": 1000,
+      "capital_actual": 2000,
+      "aportacion_mensual": 50,
+      "rentabilidad": 3
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "ya_alcanzado": true,
+      "total_aportado": 2000.0
+     },
+     "origen": "Caso límite: £2.000 ya superan el objetivo de £1.000, 0 meses"
+    },
+    {
+     "entrada": {
+      "objetivo": 5000,
+      "capital_actual": 0,
+      "aportacion_mensual": 50,
+      "rentabilidad": -2
+     },
+     "esperado": 110,
+     "origen": "Rentabilidad negativa: simulación mes a mes con Decimal (capital × (1 − 0,02/12) + 50): mes 110 = 5.029,10 ≥ 5.000; coincide con el cálculo logarítmico"
+    }
+   ],
+   "calculadora": "tiempo_hasta_objetivo_ahorro_con_interes",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "valor_futuro_aportaciones__en-gb",
+   "descripcion": "Ending balance of a starting amount with periodic contributions (yearly, every six months, quarterly or monthly, at the start or the end of the period) and compound interest at the same frequency.",
+   "fuente": "Department for Education (UK Government), «National curriculum in England: mathematics programmes of study», key stage 4, algebra: «set up, solve and interpret the answers in growth and decay problems, including compound interest»",
+   "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+   "tipo_fuente": "oficial",
+   "formula": "With i = r/(100·m) and N = m·years: ending balance = P·(1+i)^N + A·((1+i)^N − 1)/i (contribution at the end of each period; at the start, the contribution part is multiplied by (1+i)); if i = 0, P + A·N",
+   "verificado_el": "2026-12-21",
+   "modulo": "valor_futuro_aportaciones",
+   "avisos_obligatorios": [
+    "Returns are not guaranteed"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 100,
+      "rentabilidad": 0,
+      "anios": 10,
+      "frecuencia": 12,
+      "momento": "final"
+     },
+     "esperado": 12000.0,
+     "esperado_detalle": {
+      "capital_final": 12000.0,
+      "total_aportado": 12000.0,
+      "intereses": 0.0
+     },
+     "origen": "Sin interés: £100 · 12 · 10 = £12.000 (suma simple)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 1200,
+      "rentabilidad": 5,
+      "anios": 10,
+      "frecuencia": 1,
+      "momento": "final"
+     },
+     "esperado": 15093.471,
+     "esperado_detalle": {
+      "capital_final": 15093.471,
+      "total_aportado": 12000.0,
+      "intereses": 3093.471
+     },
+     "origen": "Simulación año a año con Decimal: s = s·1,05 + 1200 durante 10 años (anualidad de £1200 al 5 %)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 1000,
+      "aportacion": 100,
+      "rentabilidad": 6,
+      "anios": 5,
+      "frecuencia": 12,
+      "momento": "final"
+     },
+     "esperado": 8325.8532,
+     "esperado_detalle": {
+      "capital_final": 8325.8532,
+      "total_aportado": 7000.0,
+      "intereses": 1325.8532
+     },
+     "origen": "Simulación mes a mes con Decimal (i = 0,5 %, 60 meses), aportación al final del mes"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 1000,
+      "aportacion": 100,
+      "rentabilidad": 6,
+      "anios": 5,
+      "frecuencia": 12,
+      "momento": "inicio"
+     },
+     "esperado": 8360.7382,
+     "esperado_detalle": {
+      "capital_final": 8360.7382,
+      "total_aportado": 7000.0,
+      "intereses": 1360.7382
+     },
+     "origen": "Misma simulación con la aportación al inicio de cada mes: s = (s + 100)·1,005"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 5000,
+      "aportacion": 500,
+      "rentabilidad": 3.5,
+      "anios": 20,
+      "frecuencia": 4,
+      "momento": "final"
+     },
+     "esperado": 67617.0478,
+     "esperado_detalle": {
+      "capital_final": 67617.0478,
+      "total_aportado": 45000.0,
+      "intereses": 22617.0478
+     },
+     "origen": "Simulación trimestre a trimestre con Decimal (i = 0,875 %, 80 trimestres)"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 0,
+      "aportacion": 2000,
+      "rentabilidad": 4,
+      "anios": 8,
+      "frecuencia": 2,
+      "momento": "inicio"
+     },
+     "esperado": 38024.1419,
+     "esperado_detalle": {
+      "capital_final": 38024.1419,
+      "total_aportado": 32000.0,
+      "intereses": 6024.1419
+     },
+     "origen": "Simulación semestre a semestre con Decimal (i = 2 %, 16 semestres), aportación al inicio"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 10000,
+      "aportacion": 0,
+      "rentabilidad": 3,
+      "anios": 1,
+      "frecuencia": 12,
+      "momento": "final"
+     },
+     "esperado": 10304.1596,
+     "esperado_detalle": {
+      "capital_final": 10304.1596,
+      "total_aportado": 10000.0,
+      "intereses": 304.1596
+     },
+     "origen": "Solo capital: 10.000 · (1+0,03/12)^12 = 10.304,1596 (fórmula del interés compuesto con 12 periodos); simulación mes a mes con Decimal"
+    },
+    {
+     "entrada": {
+      "capital_inicial": 2000,
+      "aportacion": 150,
+      "rentabilidad": -2,
+      "anios": 3,
+      "frecuencia": 12,
+      "momento": "final"
+     },
+     "esperado": 7128.8693,
+     "esperado_detalle": {
+      "capital_final": 7128.8693,
+      "total_aportado": 7400.0,
+      "intereses": -271.1307
+     },
+     "origen": "Rentabilidad negativa: simulación mes a mes con Decimal (i = −0,1667 %)"
+    }
+   ],
+   "calculadora": "valor_futuro_aportaciones",
+   "idioma": "en-gb",
+   "pais": "GB",
+   "referencias": [
+    "Department for Education, National curriculum in England: mathematics programmes of study (page opened on 19/12/2026): key stage 4, algebra, «set up, solve and interpret the answers in growth and decay problems, including compound interest». The curriculum names compound interest without writing the formula: FV = P (1 + r/n)^(nt) is its standard definition and the calculator applies it. The sum of the periodic contributions (a geometric series of that same formula) is our own mathematical derivation, not a figure from the source; its expected values come from a period-by-period simulation."
+   ]
   }
  ]
 }

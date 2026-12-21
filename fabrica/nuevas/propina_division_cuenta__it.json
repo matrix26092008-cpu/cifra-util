@@ -1,0 +1,157 @@
+{
+ "formula": {
+  "id": "propina_division_cuenta__it",
+  "descripcion": "Importo della mancia, totale con la mancia e quota di ciascuna persona quando si divide un conto in parti uguali.",
+  "fuente": "Ministero dell'istruzione, Indicazioni nazionali per il curricolo della scuola dell'infanzia e del primo ciclo d'istruzione (DM 254/2012), Matematica, scuola secondaria di primo grado, obiettivi di apprendimento: «Comprendere il significato di percentuale e saperla calcolare utilizzando strategie diverse»",
+  "url_fuente": "https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Ministero dell'istruzione, Indicazioni nazionali per il curricolo (DM 254/2012) (PDF abierto y leído con pdftotext el 21/12/2026): Matematica, obiettivi di apprendimento al termine della classe terza della scuola secondaria di primo grado, «Comprendere il significato di percentuale e saperla calcolare utilizzando strategie diverse». El documento no escribe la fórmula; p % de una cantidad = cantidad · p/100 es la definición estándar. La calculadora no recomienda ningún porcentaje de mancia y el reparto a partes iguales es la división del total entre las personas."
+  ],
+  "formula": "propina = cuenta · p / 100; total = cuenta + propina; por persona = total / personas",
+  "verificado_el": "2026-12-21",
+  "modulo": "propina_division_cuenta",
+  "avisos_obligatorios": [
+   "percentuale della mancia"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "cuenta": 60,
+     "propina_pct": 10,
+     "personas": 4
+    },
+    "esperado": 66.0,
+    "esperado_detalle": {
+     "propina": 6.0,
+     "total": 66.0,
+     "por_persona": 16.5,
+     "propina_por_persona": 1.5,
+     "cuenta_por_persona": 15.0
+    },
+    "origen": "A mano: 60·10/100 = 6; total 66; 66/4 = 16,5"
+   },
+   {
+    "entrada": {
+     "cuenta": 85.5,
+     "propina_pct": 15,
+     "personas": 3
+    },
+    "esperado": 98.325,
+    "esperado_detalle": {
+     "propina": 12.825,
+     "total": 98.325,
+     "por_persona": 32.775,
+     "propina_por_persona": 4.275,
+     "cuenta_por_persona": 28.5
+    },
+    "origen": "A mano: 85,5·0,15 = 12,825; total 98,325; /3 = 32,775"
+   },
+   {
+    "entrada": {
+     "cuenta": 100,
+     "propina_pct": 0,
+     "personas": 5
+    },
+    "esperado": 100.0,
+    "esperado_detalle": {
+     "propina": 0.0,
+     "total": 100.0,
+     "por_persona": 20.0,
+     "propina_por_persona": 0.0,
+     "cuenta_por_persona": 20.0
+    },
+    "origen": "Sin propina: total 100; 100/5 = 20 por persona"
+   },
+   {
+    "entrada": {
+     "cuenta": 23.4,
+     "propina_pct": 5,
+     "personas": 1
+    },
+    "esperado": 24.57,
+    "esperado_detalle": {
+     "propina": 1.17,
+     "total": 24.57,
+     "por_persona": 24.57,
+     "propina_por_persona": 1.17,
+     "cuenta_por_persona": 23.4
+    },
+    "origen": "A mano: 23,4·0,05 = 1,17; total 24,57; una persona"
+   },
+   {
+    "entrada": {
+     "cuenta": 250,
+     "propina_pct": 20,
+     "personas": 8
+    },
+    "esperado": 300.0,
+    "esperado_detalle": {
+     "propina": 50.0,
+     "total": 300.0,
+     "por_persona": 37.5,
+     "propina_por_persona": 6.25,
+     "cuenta_por_persona": 31.25
+    },
+    "origen": "A mano: 250·0,2 = 50; total 300; 300/8 = 37,5"
+   },
+   {
+    "entrada": {
+     "cuenta": 0.01,
+     "propina_pct": 0,
+     "personas": 1
+    },
+    "esperado": 0.01,
+    "esperado_detalle": {
+     "propina": 0.0,
+     "total": 0.01,
+     "por_persona": 0.01,
+     "propina_por_persona": 0.0,
+     "cuenta_por_persona": 0.01
+    },
+    "origen": "Límite: cuenta mínima 0,01 € sin propina"
+   },
+   {
+    "entrada": {
+     "cuenta": 1200,
+     "propina_pct": 100,
+     "personas": 6
+    },
+    "esperado": 2400.0,
+    "esperado_detalle": {
+     "propina": 1200.0,
+     "total": 2400.0,
+     "por_persona": 400.0,
+     "propina_por_persona": 200.0,
+     "cuenta_por_persona": 200.0
+    },
+    "origen": "Límite: propina del 100 %: total 2400; 2400/6 = 400"
+   }
+  ],
+  "idioma": "it",
+  "pais": "IT",
+  "calculadora": "propina_division_cuenta"
+ },
+ "tema": {
+  "id": "calc-propina-division-cuenta-it",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "propina_division_cuenta__it",
+  "slug": "calcolatore-mancia-dividere-conto",
+  "titulo_provisional": "Calcolatore della mancia e divisione del conto",
+  "palabras_clave": [
+   "calcolatore mancia",
+   "calcolare la mancia al ristorante",
+   "dividere il conto calcolatore",
+   "dividere il conto tra amici",
+   "calcolatore divisione conto",
+   "calcolare una percentuale di mancia",
+   "quanto paga ciascuno conto ristorante",
+   "mancia 10 per cento calcolo"
+  ],
+  "idioma": "it",
+  "pais": "IT",
+  "grupo": "propina_division_cuenta"
+ },
+ "dominios_nuevos": []
+}
