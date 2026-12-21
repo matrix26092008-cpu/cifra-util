@@ -6,6 +6,7 @@
   "clientebancario.bde.es",
   "data.ademe.fr",
   "economiapertutti.bancaditalia.it",
+  "eur-lex.europa.eu",
   "files.consumerfinance.gov",
   "nvlpubs.nist.gov",
   "physics.nist.gov",
@@ -57185,6 +57186,2099 @@
     }
    ],
    "calculadora": "potencias_raices",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "decimal_fraccion",
+   "descripcion": "Convierte un decimal (exacto o periódico) en fracción irreducible, y una fracción en decimal, con su número mixto y el periodo.",
+   "fuente": "Real Decreto 217/2022 (ESO, BOE-A-2022-4975), Matemáticas, sentido numérico: «Diferentes formas de representación de números enteros, fraccionarios y decimales»",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 217/2022, de 29 de marzo (BOE-A-2022-4975), anexo II, Matemáticas, saber «Sentido numérico», bloque Cantidad: «Números enteros, fraccionarios, decimales y raíces en la expresión de cantidades en contextos de la vida cotidiana» y «Diferentes formas de representación de números enteros, fraccionarios y decimales, incluida la recta numérica»; bloque Sentido de las operaciones: «Operaciones con números enteros, fraccionarios o decimales en situaciones contextualizadas». https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975 (página abierta y leída el 21/12/2026). El BOE nombra las distintas formas de representar un número (fraccionaria y decimal); el paso de una a otra con fracción irreducible y periodo es aritmética elemental (a,b(c) = [(abc) − (ab)] / [10ᵏ · (10ᵐ − 1)])."
+   ],
+   "formula": "Decimal exacto: a,b = (ab)/10ᵏ, con k cifras decimales. Periódico: a,b(c) = [(abc) − (ab)] / [10ᵏ · (10ᵐ − 1)], con k cifras antes del periodo y m cifras de periodo. Se divide numerador y denominador entre su mcd para obtener la fracción irreducible. Fracción → decimal: división larga hasta que un resto se repite",
+   "verificado_el": "2026-12-21",
+   "modulo": "decimal_fraccion",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "0.71"
+     },
+     "esperado": 0.71,
+     "esperado_detalle": {
+      "num": 71,
+      "den": 100,
+      "mcd": 1,
+      "decimal": "0.71",
+      "periodico": false
+     },
+     "origen": "Ejemplo del currículo nacional de Inglaterra (year 5): «0.71 = 71/100»; 71 es primo, así que 71/100 ya es irreducible"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "0.375"
+     },
+     "esperado": 0.375,
+     "esperado_detalle": {
+      "num": 3,
+      "den": 8,
+      "mcd": 125,
+      "decimal": "0.375",
+      "periodico": false
+     },
+     "origen": "A mano: 0,375 = 375/1000 y 375 = 3 · 125, 1000 = 8 · 125, luego 3/8 (el currículo de Inglaterra da 3 ÷ 8 = 0.375)"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "0.(3)"
+     },
+     "esperado": 0.333333,
+     "esperado_detalle": {
+      "num": 1,
+      "den": 3,
+      "mcd": 3,
+      "periodico": true,
+      "long_antiperiodo": 0,
+      "long_periodo": 1
+     },
+     "origen": "A mano (método de Common Core 8.NS.A.1): x = 0,333…; 10x − x = 3; 9x = 3; x = 3/9 = 1/3"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "0.(9)"
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {
+      "num": 1,
+      "den": 1,
+      "entero": 1,
+      "resto": 0,
+      "periodico": false
+     },
+     "origen": "Caso límite, a mano: x = 0,999…; 10x − x = 9; 9x = 9; x = 1 (0,(9) y 1 son el mismo número)"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "1.2(45)"
+     },
+     "esperado": 1.245455,
+     "esperado_detalle": {
+      "num": 137,
+      "den": 110,
+      "mcd": 9,
+      "entero": 1,
+      "resto": 27,
+      "periodico": true,
+      "long_antiperiodo": 1,
+      "long_periodo": 2
+     },
+     "origen": "A mano: x = 1,2454545…; 1000x − 10x = 1245,4545… − 12,4545… = 1233; 990x = 1233; x = 1233/990 = 137/110 (÷ 9); 137 = 110 + 27"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "-0,125"
+     },
+     "esperado": -0.125,
+     "esperado_detalle": {
+      "num": -1,
+      "den": 8,
+      "mcd": 125,
+      "negativo": true,
+      "decimal": "-0.125"
+     },
+     "origen": "A mano: 0,125 = 125/1000 = 1/8 (125 · 8 = 1000), con signo negativo; la coma decimal también se acepta"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 1,
+      "den": 7
+     },
+     "esperado": 0.142857,
+     "esperado_detalle": {
+      "num": 1,
+      "den": 7,
+      "mcd": 1,
+      "decimal": "0.(142857)",
+      "periodico": true,
+      "long_antiperiodo": 0,
+      "long_periodo": 6
+     },
+     "origen": "A mano: 142 857 × 7 = 999 999, luego 1/7 = 0,(142857) con periodo de 6 cifras"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 3,
+      "den": 8
+     },
+     "esperado": 0.375,
+     "esperado_detalle": {
+      "num": 3,
+      "den": 8,
+      "mcd": 1,
+      "decimal": "0.375",
+      "periodico": false,
+      "long_antiperiodo": 3
+     },
+     "origen": "A mano: 3/8 = (3 · 125)/(8 · 125) = 375/1000 = 0,375 (el denominador 8 = 2³ solo tiene el factor 2)"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 22,
+      "den": 7
+     },
+     "esperado": 3.142857,
+     "esperado_detalle": {
+      "num": 22,
+      "den": 7,
+      "entero": 3,
+      "resto": 1,
+      "decimal": "3.(142857)"
+     },
+     "origen": "A mano: 22 = 3 · 7 + 1, luego 22/7 = 3 + 1/7 = 3 + 0,(142857)"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": -5,
+      "den": 20
+     },
+     "esperado": -0.25,
+     "esperado_detalle": {
+      "num": -1,
+      "den": 4,
+      "mcd": 5,
+      "negativo": true,
+      "decimal": "-0.25"
+     },
+     "origen": "A mano: mcd(5, 20) = 5 (5 · 4 = 20), luego −5/20 = −1/4 = −25/100 = −0,25"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 0,
+      "den": 5
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "num": 0,
+      "den": 1,
+      "entero": 0,
+      "resto": 0,
+      "decimal": "0",
+      "negativo": false
+     },
+     "origen": "Caso límite: 0 dividido entre cualquier entero positivo es 0, que se escribe 0/1"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 1,
+      "den": 6
+     },
+     "esperado": 0.166667,
+     "esperado_detalle": {
+      "num": 1,
+      "den": 6,
+      "decimal": "0.1(6)",
+      "periodico": true,
+      "long_antiperiodo": 1,
+      "long_periodo": 1
+     },
+     "origen": "A mano, división larga: 10 ÷ 6 = 1 resto 4; 40 ÷ 6 = 6 resto 4; el resto 4 se repite, luego 1/6 = 0,1(6) (el LehrplanPLUS bayerisch cita «0,166666667» en la calculadora al teclear 1 : 6)"
+    }
+   ]
+  },
+  {
+   "id": "decimal_fraccion__de",
+   "descripcion": "Wandelt einen Dezimalbruch (endlich oder periodisch) in einen vollständig gekürzten Bruch um und einen Bruch in einen Dezimalbruch, mit gemischter Zahl und Periode.",
+   "fuente": "Bayerisches Staatsministerium für Unterricht und Kultus, LehrplanPLUS Gymnasium, Mathematik, Jahrgangsstufe 6, 1.2 Dezimalbrüche: «wandeln Brüche in Dezimalbrüche um und stellen umgekehrt endliche Dezimalbrüche sowie rein periodische Dezimalbrüche der Periodenlänge eins als Brüche dar»",
+   "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/6/mathematik",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "LehrplanPLUS Bayern, Fachlehrplan Gymnasium, Mathematik, Jahrgangsstufe 6, 1.2 «Dezimalbrüche» (Seite geöffnet und gelesen am 21.12.2026): «[…] und verstehen, dass man Brüche entweder als endliche oder periodische Dezimalbrüche schreiben kann; sie entscheiden anhand der Primfaktorzerlegung des Nenners des vollständig gekürzten Bruchs, ob sich dieser als endlicher Dezimalbruch darstellen lässt» und «wandeln Brüche in Dezimalbrüche um und stellen umgekehrt endliche Dezimalbrüche sowie rein periodische Dezimalbrüche der Periodenlänge eins als Brüche dar». https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/6/mathematik. Es ist der Lehrplan des Landes Bayern (die Kultusministerkonferenz nennt dieses Thema nicht); die Periodenlänge eins ist dort die Mindestanforderung, der Rechner erlaubt auch längere Perioden mit derselben Rechenregel a,b(c) = [(abc) − (ab)] / [10ᵏ · (10ᵐ − 1)]."
+   ],
+   "formula": "Endlicher Dezimalbruch: a,b = (ab)/10ᵏ mit k Nachkommastellen. Periodisch: a,b(c) = [(abc) − (ab)] / [10ᵏ · (10ᵐ − 1)] mit k Stellen vor der Periode und m Stellen in der Periode. Zähler und Nenner werden durch ihren ggT geteilt (vollständig gekürzter Bruch). Bruch → Dezimalbruch: schriftliche Division, bis sich ein Rest wiederholt",
+   "verificado_el": "2026-12-21",
+   "modulo": "decimal_fraccion",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "0.71"
+     },
+     "esperado": 0.71,
+     "esperado_detalle": {
+      "num": 71,
+      "den": 100,
+      "mcd": 1,
+      "decimal": "0.71",
+      "periodico": false
+     },
+     "origen": "Ejemplo del currículo nacional de Inglaterra (year 5): «0.71 = 71/100»; 71 es primo, así que 71/100 ya es irreducible"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "0.375"
+     },
+     "esperado": 0.375,
+     "esperado_detalle": {
+      "num": 3,
+      "den": 8,
+      "mcd": 125,
+      "decimal": "0.375",
+      "periodico": false
+     },
+     "origen": "A mano: 0,375 = 375/1000 y 375 = 3 · 125, 1000 = 8 · 125, luego 3/8 (el currículo de Inglaterra da 3 ÷ 8 = 0.375)"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "0.(3)"
+     },
+     "esperado": 0.333333,
+     "esperado_detalle": {
+      "num": 1,
+      "den": 3,
+      "mcd": 3,
+      "periodico": true,
+      "long_antiperiodo": 0,
+      "long_periodo": 1
+     },
+     "origen": "A mano (método de Common Core 8.NS.A.1): x = 0,333…; 10x − x = 3; 9x = 3; x = 3/9 = 1/3"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "0.(9)"
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {
+      "num": 1,
+      "den": 1,
+      "entero": 1,
+      "resto": 0,
+      "periodico": false
+     },
+     "origen": "Caso límite, a mano: x = 0,999…; 10x − x = 9; 9x = 9; x = 1 (0,(9) y 1 son el mismo número)"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "1.2(45)"
+     },
+     "esperado": 1.245455,
+     "esperado_detalle": {
+      "num": 137,
+      "den": 110,
+      "mcd": 9,
+      "entero": 1,
+      "resto": 27,
+      "periodico": true,
+      "long_antiperiodo": 1,
+      "long_periodo": 2
+     },
+     "origen": "A mano: x = 1,2454545…; 1000x − 10x = 1245,4545… − 12,4545… = 1233; 990x = 1233; x = 1233/990 = 137/110 (÷ 9); 137 = 110 + 27"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "-0,125"
+     },
+     "esperado": -0.125,
+     "esperado_detalle": {
+      "num": -1,
+      "den": 8,
+      "mcd": 125,
+      "negativo": true,
+      "decimal": "-0.125"
+     },
+     "origen": "A mano: 0,125 = 125/1000 = 1/8 (125 · 8 = 1000), con signo negativo; la coma decimal también se acepta"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 1,
+      "den": 7
+     },
+     "esperado": 0.142857,
+     "esperado_detalle": {
+      "num": 1,
+      "den": 7,
+      "mcd": 1,
+      "decimal": "0.(142857)",
+      "periodico": true,
+      "long_antiperiodo": 0,
+      "long_periodo": 6
+     },
+     "origen": "A mano: 142 857 × 7 = 999 999, luego 1/7 = 0,(142857) con periodo de 6 cifras"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 3,
+      "den": 8
+     },
+     "esperado": 0.375,
+     "esperado_detalle": {
+      "num": 3,
+      "den": 8,
+      "mcd": 1,
+      "decimal": "0.375",
+      "periodico": false,
+      "long_antiperiodo": 3
+     },
+     "origen": "A mano: 3/8 = (3 · 125)/(8 · 125) = 375/1000 = 0,375 (el denominador 8 = 2³ solo tiene el factor 2)"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 22,
+      "den": 7
+     },
+     "esperado": 3.142857,
+     "esperado_detalle": {
+      "num": 22,
+      "den": 7,
+      "entero": 3,
+      "resto": 1,
+      "decimal": "3.(142857)"
+     },
+     "origen": "A mano: 22 = 3 · 7 + 1, luego 22/7 = 3 + 1/7 = 3 + 0,(142857)"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": -5,
+      "den": 20
+     },
+     "esperado": -0.25,
+     "esperado_detalle": {
+      "num": -1,
+      "den": 4,
+      "mcd": 5,
+      "negativo": true,
+      "decimal": "-0.25"
+     },
+     "origen": "A mano: mcd(5, 20) = 5 (5 · 4 = 20), luego −5/20 = −1/4 = −25/100 = −0,25"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 0,
+      "den": 5
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "num": 0,
+      "den": 1,
+      "entero": 0,
+      "resto": 0,
+      "decimal": "0",
+      "negativo": false
+     },
+     "origen": "Caso límite: 0 dividido entre cualquier entero positivo es 0, que se escribe 0/1"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 1,
+      "den": 6
+     },
+     "esperado": 0.166667,
+     "esperado_detalle": {
+      "num": 1,
+      "den": 6,
+      "decimal": "0.1(6)",
+      "periodico": true,
+      "long_antiperiodo": 1,
+      "long_periodo": 1
+     },
+     "origen": "A mano, división larga: 10 ÷ 6 = 1 resto 4; 40 ÷ 6 = 6 resto 4; el resto 4 se repite, luego 1/6 = 0,1(6) (el LehrplanPLUS bayerisch cita «0,166666667» en la calculadora al teclear 1 : 6)"
+    }
+   ],
+   "calculadora": "decimal_fraccion",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "decimal_fraccion__en-gb",
+   "descripcion": "Converts a decimal (terminating or recurring) into a fraction in its simplest form, and a fraction into a decimal, with its mixed number and recurring block.",
+   "fuente": "Department for Education (UK Government), «National curriculum in England: mathematics programmes of study», year 5, fractions: «read and write decimal numbers as fractions [for example, 0.71 = 71/100]»; year 6: «use common factors to simplify fractions»; key stage 4: «change recurring decimals into their corresponding fractions and vice versa»",
+   "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, National curriculum in England: mathematics programmes of study (page opened and read on 21/12/2026): year 5, Number - fractions (including decimals and percentages): «read and write decimal numbers as fractions [for example, 0.71 = 71/100]»; year 6, Number - fractions (including decimals and percentages): «use common factors to simplify fractions»; key stage 4, Number: «{change recurring decimals into their corresponding fractions and vice versa}» (the braces are the curriculum's own marking for content beyond the core of key stage 4); notes and guidance: «Pupils can explore and make conjectures about converting a simple fraction to a decimal fraction (for example, 3 ÷ 8 = 0.375)». https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study"
+   ],
+   "formula": "Terminating decimal: a.b = (ab)/10^k, with k decimal places. Recurring: a.b(c) = [(abc) − (ab)] / [10^k · (10^m − 1)], with k digits before the recurring block and m digits in it. Divide the numerator and denominator by their highest common factor to reach the simplest form. Fraction → decimal: long division until a remainder repeats",
+   "verificado_el": "2026-12-21",
+   "modulo": "decimal_fraccion",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "0.71"
+     },
+     "esperado": 0.71,
+     "esperado_detalle": {
+      "num": 71,
+      "den": 100,
+      "mcd": 1,
+      "decimal": "0.71",
+      "periodico": false
+     },
+     "origen": "Ejemplo del currículo nacional de Inglaterra (year 5): «0.71 = 71/100»; 71 es primo, así que 71/100 ya es irreducible"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "0.375"
+     },
+     "esperado": 0.375,
+     "esperado_detalle": {
+      "num": 3,
+      "den": 8,
+      "mcd": 125,
+      "decimal": "0.375",
+      "periodico": false
+     },
+     "origen": "A mano: 0,375 = 375/1000 y 375 = 3 · 125, 1000 = 8 · 125, luego 3/8 (el currículo de Inglaterra da 3 ÷ 8 = 0.375)"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "0.(3)"
+     },
+     "esperado": 0.333333,
+     "esperado_detalle": {
+      "num": 1,
+      "den": 3,
+      "mcd": 3,
+      "periodico": true,
+      "long_antiperiodo": 0,
+      "long_periodo": 1
+     },
+     "origen": "A mano (método de Common Core 8.NS.A.1): x = 0,333…; 10x − x = 3; 9x = 3; x = 3/9 = 1/3"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "0.(9)"
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {
+      "num": 1,
+      "den": 1,
+      "entero": 1,
+      "resto": 0,
+      "periodico": false
+     },
+     "origen": "Caso límite, a mano: x = 0,999…; 10x − x = 9; 9x = 9; x = 1 (0,(9) y 1 son el mismo número)"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "1.2(45)"
+     },
+     "esperado": 1.245455,
+     "esperado_detalle": {
+      "num": 137,
+      "den": 110,
+      "mcd": 9,
+      "entero": 1,
+      "resto": 27,
+      "periodico": true,
+      "long_antiperiodo": 1,
+      "long_periodo": 2
+     },
+     "origen": "A mano: x = 1,2454545…; 1000x − 10x = 1245,4545… − 12,4545… = 1233; 990x = 1233; x = 1233/990 = 137/110 (÷ 9); 137 = 110 + 27"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "-0,125"
+     },
+     "esperado": -0.125,
+     "esperado_detalle": {
+      "num": -1,
+      "den": 8,
+      "mcd": 125,
+      "negativo": true,
+      "decimal": "-0.125"
+     },
+     "origen": "A mano: 0,125 = 125/1000 = 1/8 (125 · 8 = 1000), con signo negativo; la coma decimal también se acepta"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 1,
+      "den": 7
+     },
+     "esperado": 0.142857,
+     "esperado_detalle": {
+      "num": 1,
+      "den": 7,
+      "mcd": 1,
+      "decimal": "0.(142857)",
+      "periodico": true,
+      "long_antiperiodo": 0,
+      "long_periodo": 6
+     },
+     "origen": "A mano: 142 857 × 7 = 999 999, luego 1/7 = 0,(142857) con periodo de 6 cifras"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 3,
+      "den": 8
+     },
+     "esperado": 0.375,
+     "esperado_detalle": {
+      "num": 3,
+      "den": 8,
+      "mcd": 1,
+      "decimal": "0.375",
+      "periodico": false,
+      "long_antiperiodo": 3
+     },
+     "origen": "A mano: 3/8 = (3 · 125)/(8 · 125) = 375/1000 = 0,375 (el denominador 8 = 2³ solo tiene el factor 2)"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 22,
+      "den": 7
+     },
+     "esperado": 3.142857,
+     "esperado_detalle": {
+      "num": 22,
+      "den": 7,
+      "entero": 3,
+      "resto": 1,
+      "decimal": "3.(142857)"
+     },
+     "origen": "A mano: 22 = 3 · 7 + 1, luego 22/7 = 3 + 1/7 = 3 + 0,(142857)"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": -5,
+      "den": 20
+     },
+     "esperado": -0.25,
+     "esperado_detalle": {
+      "num": -1,
+      "den": 4,
+      "mcd": 5,
+      "negativo": true,
+      "decimal": "-0.25"
+     },
+     "origen": "A mano: mcd(5, 20) = 5 (5 · 4 = 20), luego −5/20 = −1/4 = −25/100 = −0,25"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 0,
+      "den": 5
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "num": 0,
+      "den": 1,
+      "entero": 0,
+      "resto": 0,
+      "decimal": "0",
+      "negativo": false
+     },
+     "origen": "Caso límite: 0 dividido entre cualquier entero positivo es 0, que se escribe 0/1"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 1,
+      "den": 6
+     },
+     "esperado": 0.166667,
+     "esperado_detalle": {
+      "num": 1,
+      "den": 6,
+      "decimal": "0.1(6)",
+      "periodico": true,
+      "long_antiperiodo": 1,
+      "long_periodo": 1
+     },
+     "origen": "A mano, división larga: 10 ÷ 6 = 1 resto 4; 40 ÷ 6 = 6 resto 4; el resto 4 se repite, luego 1/6 = 0,1(6) (el LehrplanPLUS bayerisch cita «0,166666667» en la calculadora al teclear 1 : 6)"
+    }
+   ],
+   "calculadora": "decimal_fraccion",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "decimal_fraccion__en-us",
+   "descripcion": "Converts a decimal (terminating or repeating) into a fraction in lowest terms, and a fraction into a decimal, with its mixed number and repeating block.",
+   "fuente": "California Department of Education, «California Common Core State Standards: Mathematics», 8.NS.A.1 («Understand informally that every number has a decimal expansion; for rational numbers show that the decimal expansion repeats eventually, and convert a decimal expansion which repeats eventually into a rational number»)",
+   "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "California Department of Education, California Common Core State Standards: Mathematics (August 2013, PDF opened and read on 12/21/2026): grade 8, The Number System, 8.NS.A.1: «Know that numbers that are not rational are called irrational. Understand informally that every number has a decimal expansion; for rational numbers show that the decimal expansion repeats eventually, and convert a decimal expansion which repeats eventually into a rational number.» https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf. The standard names the conversion of a repeating decimal into a rational number; terminating decimals and lowest terms are the same arithmetic (a.b(c) = [(abc) − (ab)] / [10^k · (10^m − 1)])."
+   ],
+   "formula": "Terminating decimal: a.b = (ab)/10^k, with k decimal places. Repeating: a.b(c) = [(abc) − (ab)] / [10^k · (10^m − 1)], with k digits before the repeating block and m digits in it. Divide the numerator and denominator by their GCD to reach lowest terms. Fraction → decimal: long division until a remainder repeats",
+   "verificado_el": "2026-12-21",
+   "modulo": "decimal_fraccion",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "0.71"
+     },
+     "esperado": 0.71,
+     "esperado_detalle": {
+      "num": 71,
+      "den": 100,
+      "mcd": 1,
+      "decimal": "0.71",
+      "periodico": false
+     },
+     "origen": "Ejemplo del currículo nacional de Inglaterra (year 5): «0.71 = 71/100»; 71 es primo, así que 71/100 ya es irreducible"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "0.375"
+     },
+     "esperado": 0.375,
+     "esperado_detalle": {
+      "num": 3,
+      "den": 8,
+      "mcd": 125,
+      "decimal": "0.375",
+      "periodico": false
+     },
+     "origen": "A mano: 0,375 = 375/1000 y 375 = 3 · 125, 1000 = 8 · 125, luego 3/8 (el currículo de Inglaterra da 3 ÷ 8 = 0.375)"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "0.(3)"
+     },
+     "esperado": 0.333333,
+     "esperado_detalle": {
+      "num": 1,
+      "den": 3,
+      "mcd": 3,
+      "periodico": true,
+      "long_antiperiodo": 0,
+      "long_periodo": 1
+     },
+     "origen": "A mano (método de Common Core 8.NS.A.1): x = 0,333…; 10x − x = 3; 9x = 3; x = 3/9 = 1/3"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "0.(9)"
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {
+      "num": 1,
+      "den": 1,
+      "entero": 1,
+      "resto": 0,
+      "periodico": false
+     },
+     "origen": "Caso límite, a mano: x = 0,999…; 10x − x = 9; 9x = 9; x = 1 (0,(9) y 1 son el mismo número)"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "1.2(45)"
+     },
+     "esperado": 1.245455,
+     "esperado_detalle": {
+      "num": 137,
+      "den": 110,
+      "mcd": 9,
+      "entero": 1,
+      "resto": 27,
+      "periodico": true,
+      "long_antiperiodo": 1,
+      "long_periodo": 2
+     },
+     "origen": "A mano: x = 1,2454545…; 1000x − 10x = 1245,4545… − 12,4545… = 1233; 990x = 1233; x = 1233/990 = 137/110 (÷ 9); 137 = 110 + 27"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "-0,125"
+     },
+     "esperado": -0.125,
+     "esperado_detalle": {
+      "num": -1,
+      "den": 8,
+      "mcd": 125,
+      "negativo": true,
+      "decimal": "-0.125"
+     },
+     "origen": "A mano: 0,125 = 125/1000 = 1/8 (125 · 8 = 1000), con signo negativo; la coma decimal también se acepta"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 1,
+      "den": 7
+     },
+     "esperado": 0.142857,
+     "esperado_detalle": {
+      "num": 1,
+      "den": 7,
+      "mcd": 1,
+      "decimal": "0.(142857)",
+      "periodico": true,
+      "long_antiperiodo": 0,
+      "long_periodo": 6
+     },
+     "origen": "A mano: 142 857 × 7 = 999 999, luego 1/7 = 0,(142857) con periodo de 6 cifras"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 3,
+      "den": 8
+     },
+     "esperado": 0.375,
+     "esperado_detalle": {
+      "num": 3,
+      "den": 8,
+      "mcd": 1,
+      "decimal": "0.375",
+      "periodico": false,
+      "long_antiperiodo": 3
+     },
+     "origen": "A mano: 3/8 = (3 · 125)/(8 · 125) = 375/1000 = 0,375 (el denominador 8 = 2³ solo tiene el factor 2)"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 22,
+      "den": 7
+     },
+     "esperado": 3.142857,
+     "esperado_detalle": {
+      "num": 22,
+      "den": 7,
+      "entero": 3,
+      "resto": 1,
+      "decimal": "3.(142857)"
+     },
+     "origen": "A mano: 22 = 3 · 7 + 1, luego 22/7 = 3 + 1/7 = 3 + 0,(142857)"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": -5,
+      "den": 20
+     },
+     "esperado": -0.25,
+     "esperado_detalle": {
+      "num": -1,
+      "den": 4,
+      "mcd": 5,
+      "negativo": true,
+      "decimal": "-0.25"
+     },
+     "origen": "A mano: mcd(5, 20) = 5 (5 · 4 = 20), luego −5/20 = −1/4 = −25/100 = −0,25"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 0,
+      "den": 5
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "num": 0,
+      "den": 1,
+      "entero": 0,
+      "resto": 0,
+      "decimal": "0",
+      "negativo": false
+     },
+     "origen": "Caso límite: 0 dividido entre cualquier entero positivo es 0, que se escribe 0/1"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 1,
+      "den": 6
+     },
+     "esperado": 0.166667,
+     "esperado_detalle": {
+      "num": 1,
+      "den": 6,
+      "decimal": "0.1(6)",
+      "periodico": true,
+      "long_antiperiodo": 1,
+      "long_periodo": 1
+     },
+     "origen": "A mano, división larga: 10 ÷ 6 = 1 resto 4; 40 ÷ 6 = 6 resto 4; el resto 4 se repite, luego 1/6 = 0,1(6) (el LehrplanPLUS bayerisch cita «0,166666667» en la calculadora al teclear 1 : 6)"
+    }
+   ],
+   "calculadora": "decimal_fraccion",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "decimal_fraccion__fr",
+   "descripcion": "Convertit un décimal (fini ou périodique) en fraction irréductible, et une fraction en décimal, avec son nombre mixte et sa période.",
+   "fuente": "Ministère de l’Éducation nationale, « Programme de mathématiques pour le cycle 4 » (annexe 2), nombres rationnels : « Entretenir l’écriture décimale des fractions simples » et « Mettre une fraction sous forme irréductible »",
+   "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministère de l’Éducation nationale, Programme de mathématiques pour le cycle 4, annexe 2 (PDF ouvert et lu le 21/12/2026) : cycle 4, « Nombres rationnels », automatismes : « Entretenir l’écriture décimale des fractions simples » ; troisième, « Nombres rationnels », objectifs d’apprentissage : « Mettre une fraction sous forme irréductible. Rendre irréductible une fraction. » ; vocabulaire : « un nombre rationnel est un nombre égal au quotient de deux entiers, sans référence à une écriture particulière ». https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf. Le programme nomme l’écriture décimale des fractions et la fraction irréductible ; la conversion d’un décimal périodique en fraction est la même arithmétique élémentaire (a,b(c) = [(abc) − (ab)] / [10ᵏ · (10ᵐ − 1)])."
+   ],
+   "formula": "Décimal fini : a,b = (ab)/10ᵏ, avec k chiffres après la virgule. Périodique : a,b(c) = [(abc) − (ab)] / [10ᵏ · (10ᵐ − 1)], avec k chiffres avant la période et m chiffres dans la période. On divise le numérateur et le dénominateur par leur PGCD pour obtenir la fraction irréductible. Fraction → décimal : division posée jusqu’à ce qu’un reste se répète",
+   "verificado_el": "2026-12-21",
+   "modulo": "decimal_fraccion",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "0.71"
+     },
+     "esperado": 0.71,
+     "esperado_detalle": {
+      "num": 71,
+      "den": 100,
+      "mcd": 1,
+      "decimal": "0.71",
+      "periodico": false
+     },
+     "origen": "Ejemplo del currículo nacional de Inglaterra (year 5): «0.71 = 71/100»; 71 es primo, así que 71/100 ya es irreducible"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "0.375"
+     },
+     "esperado": 0.375,
+     "esperado_detalle": {
+      "num": 3,
+      "den": 8,
+      "mcd": 125,
+      "decimal": "0.375",
+      "periodico": false
+     },
+     "origen": "A mano: 0,375 = 375/1000 y 375 = 3 · 125, 1000 = 8 · 125, luego 3/8 (el currículo de Inglaterra da 3 ÷ 8 = 0.375)"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "0.(3)"
+     },
+     "esperado": 0.333333,
+     "esperado_detalle": {
+      "num": 1,
+      "den": 3,
+      "mcd": 3,
+      "periodico": true,
+      "long_antiperiodo": 0,
+      "long_periodo": 1
+     },
+     "origen": "A mano (método de Common Core 8.NS.A.1): x = 0,333…; 10x − x = 3; 9x = 3; x = 3/9 = 1/3"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "0.(9)"
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {
+      "num": 1,
+      "den": 1,
+      "entero": 1,
+      "resto": 0,
+      "periodico": false
+     },
+     "origen": "Caso límite, a mano: x = 0,999…; 10x − x = 9; 9x = 9; x = 1 (0,(9) y 1 son el mismo número)"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "1.2(45)"
+     },
+     "esperado": 1.245455,
+     "esperado_detalle": {
+      "num": 137,
+      "den": 110,
+      "mcd": 9,
+      "entero": 1,
+      "resto": 27,
+      "periodico": true,
+      "long_antiperiodo": 1,
+      "long_periodo": 2
+     },
+     "origen": "A mano: x = 1,2454545…; 1000x − 10x = 1245,4545… − 12,4545… = 1233; 990x = 1233; x = 1233/990 = 137/110 (÷ 9); 137 = 110 + 27"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "-0,125"
+     },
+     "esperado": -0.125,
+     "esperado_detalle": {
+      "num": -1,
+      "den": 8,
+      "mcd": 125,
+      "negativo": true,
+      "decimal": "-0.125"
+     },
+     "origen": "A mano: 0,125 = 125/1000 = 1/8 (125 · 8 = 1000), con signo negativo; la coma decimal también se acepta"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 1,
+      "den": 7
+     },
+     "esperado": 0.142857,
+     "esperado_detalle": {
+      "num": 1,
+      "den": 7,
+      "mcd": 1,
+      "decimal": "0.(142857)",
+      "periodico": true,
+      "long_antiperiodo": 0,
+      "long_periodo": 6
+     },
+     "origen": "A mano: 142 857 × 7 = 999 999, luego 1/7 = 0,(142857) con periodo de 6 cifras"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 3,
+      "den": 8
+     },
+     "esperado": 0.375,
+     "esperado_detalle": {
+      "num": 3,
+      "den": 8,
+      "mcd": 1,
+      "decimal": "0.375",
+      "periodico": false,
+      "long_antiperiodo": 3
+     },
+     "origen": "A mano: 3/8 = (3 · 125)/(8 · 125) = 375/1000 = 0,375 (el denominador 8 = 2³ solo tiene el factor 2)"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 22,
+      "den": 7
+     },
+     "esperado": 3.142857,
+     "esperado_detalle": {
+      "num": 22,
+      "den": 7,
+      "entero": 3,
+      "resto": 1,
+      "decimal": "3.(142857)"
+     },
+     "origen": "A mano: 22 = 3 · 7 + 1, luego 22/7 = 3 + 1/7 = 3 + 0,(142857)"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": -5,
+      "den": 20
+     },
+     "esperado": -0.25,
+     "esperado_detalle": {
+      "num": -1,
+      "den": 4,
+      "mcd": 5,
+      "negativo": true,
+      "decimal": "-0.25"
+     },
+     "origen": "A mano: mcd(5, 20) = 5 (5 · 4 = 20), luego −5/20 = −1/4 = −25/100 = −0,25"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 0,
+      "den": 5
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "num": 0,
+      "den": 1,
+      "entero": 0,
+      "resto": 0,
+      "decimal": "0",
+      "negativo": false
+     },
+     "origen": "Caso límite: 0 dividido entre cualquier entero positivo es 0, que se escribe 0/1"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 1,
+      "den": 6
+     },
+     "esperado": 0.166667,
+     "esperado_detalle": {
+      "num": 1,
+      "den": 6,
+      "decimal": "0.1(6)",
+      "periodico": true,
+      "long_antiperiodo": 1,
+      "long_periodo": 1
+     },
+     "origen": "A mano, división larga: 10 ÷ 6 = 1 resto 4; 40 ÷ 6 = 6 resto 4; el resto 4 se repite, luego 1/6 = 0,1(6) (el LehrplanPLUS bayerisch cita «0,166666667» en la calculadora al teclear 1 : 6)"
+    }
+   ],
+   "calculadora": "decimal_fraccion",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "decimal_fraccion__it",
+   "descripcion": "Converte un decimale (finito o periodico) in frazione ridotta ai minimi termini, e una frazione in decimale, con il numero misto e il periodo.",
+   "fuente": "Ministero dell’istruzione, Indicazioni nazionali per il curricolo (DM 254/2012), Matematica, Numeri, scuola secondaria di primo grado: «Utilizzare frazioni equivalenti e numeri decimali per denotare uno stesso numero razionale in diversi modi»",
+   "url_fuente": "https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministero dell’istruzione, Indicazioni nazionali per il curricolo della scuola dell’infanzia e del primo ciclo d’istruzione (DM 254/2012, PDF aperto e letto il 21/12/2026), Matematica, obiettivi di apprendimento al termine della classe terza della scuola secondaria di primo grado, Numeri: «Utilizzare frazioni equivalenti e numeri decimali per denotare uno stesso numero razionale in diversi modi, essendo consapevoli di vantaggi e svantaggi delle diverse rappresentazioni» e «Utilizzare il concetto di rapporto fra numeri o misure ed esprimerlo sia nella forma decimale, sia mediante frazione». https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf. Le Indicazioni nominano il passaggio tra frazioni e numeri decimali; la frazione ridotta ai minimi termini e il periodo sono la stessa aritmetica elementare (a,b(c) = [(abc) − (ab)] / [10ᵏ · (10ᵐ − 1)])."
+   ],
+   "formula": "Decimale finito: a,b = (ab)/10ᵏ, con k cifre decimali. Periodico: a,b(c) = [(abc) − (ab)] / [10ᵏ · (10ᵐ − 1)], con k cifre prima del periodo e m cifre nel periodo. Si dividono numeratore e denominatore per il loro MCD per ottenere la frazione ridotta ai minimi termini. Frazione → decimale: divisione in colonna finché un resto si ripete",
+   "verificado_el": "2026-12-21",
+   "modulo": "decimal_fraccion",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "0.71"
+     },
+     "esperado": 0.71,
+     "esperado_detalle": {
+      "num": 71,
+      "den": 100,
+      "mcd": 1,
+      "decimal": "0.71",
+      "periodico": false
+     },
+     "origen": "Ejemplo del currículo nacional de Inglaterra (year 5): «0.71 = 71/100»; 71 es primo, así que 71/100 ya es irreducible"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "0.375"
+     },
+     "esperado": 0.375,
+     "esperado_detalle": {
+      "num": 3,
+      "den": 8,
+      "mcd": 125,
+      "decimal": "0.375",
+      "periodico": false
+     },
+     "origen": "A mano: 0,375 = 375/1000 y 375 = 3 · 125, 1000 = 8 · 125, luego 3/8 (el currículo de Inglaterra da 3 ÷ 8 = 0.375)"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "0.(3)"
+     },
+     "esperado": 0.333333,
+     "esperado_detalle": {
+      "num": 1,
+      "den": 3,
+      "mcd": 3,
+      "periodico": true,
+      "long_antiperiodo": 0,
+      "long_periodo": 1
+     },
+     "origen": "A mano (método de Common Core 8.NS.A.1): x = 0,333…; 10x − x = 3; 9x = 3; x = 3/9 = 1/3"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "0.(9)"
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {
+      "num": 1,
+      "den": 1,
+      "entero": 1,
+      "resto": 0,
+      "periodico": false
+     },
+     "origen": "Caso límite, a mano: x = 0,999…; 10x − x = 9; 9x = 9; x = 1 (0,(9) y 1 son el mismo número)"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "1.2(45)"
+     },
+     "esperado": 1.245455,
+     "esperado_detalle": {
+      "num": 137,
+      "den": 110,
+      "mcd": 9,
+      "entero": 1,
+      "resto": 27,
+      "periodico": true,
+      "long_antiperiodo": 1,
+      "long_periodo": 2
+     },
+     "origen": "A mano: x = 1,2454545…; 1000x − 10x = 1245,4545… − 12,4545… = 1233; 990x = 1233; x = 1233/990 = 137/110 (÷ 9); 137 = 110 + 27"
+    },
+    {
+     "entrada": {
+      "modo": "decimal",
+      "valor": "-0,125"
+     },
+     "esperado": -0.125,
+     "esperado_detalle": {
+      "num": -1,
+      "den": 8,
+      "mcd": 125,
+      "negativo": true,
+      "decimal": "-0.125"
+     },
+     "origen": "A mano: 0,125 = 125/1000 = 1/8 (125 · 8 = 1000), con signo negativo; la coma decimal también se acepta"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 1,
+      "den": 7
+     },
+     "esperado": 0.142857,
+     "esperado_detalle": {
+      "num": 1,
+      "den": 7,
+      "mcd": 1,
+      "decimal": "0.(142857)",
+      "periodico": true,
+      "long_antiperiodo": 0,
+      "long_periodo": 6
+     },
+     "origen": "A mano: 142 857 × 7 = 999 999, luego 1/7 = 0,(142857) con periodo de 6 cifras"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 3,
+      "den": 8
+     },
+     "esperado": 0.375,
+     "esperado_detalle": {
+      "num": 3,
+      "den": 8,
+      "mcd": 1,
+      "decimal": "0.375",
+      "periodico": false,
+      "long_antiperiodo": 3
+     },
+     "origen": "A mano: 3/8 = (3 · 125)/(8 · 125) = 375/1000 = 0,375 (el denominador 8 = 2³ solo tiene el factor 2)"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 22,
+      "den": 7
+     },
+     "esperado": 3.142857,
+     "esperado_detalle": {
+      "num": 22,
+      "den": 7,
+      "entero": 3,
+      "resto": 1,
+      "decimal": "3.(142857)"
+     },
+     "origen": "A mano: 22 = 3 · 7 + 1, luego 22/7 = 3 + 1/7 = 3 + 0,(142857)"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": -5,
+      "den": 20
+     },
+     "esperado": -0.25,
+     "esperado_detalle": {
+      "num": -1,
+      "den": 4,
+      "mcd": 5,
+      "negativo": true,
+      "decimal": "-0.25"
+     },
+     "origen": "A mano: mcd(5, 20) = 5 (5 · 4 = 20), luego −5/20 = −1/4 = −25/100 = −0,25"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 0,
+      "den": 5
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "num": 0,
+      "den": 1,
+      "entero": 0,
+      "resto": 0,
+      "decimal": "0",
+      "negativo": false
+     },
+     "origen": "Caso límite: 0 dividido entre cualquier entero positivo es 0, que se escribe 0/1"
+    },
+    {
+     "entrada": {
+      "modo": "fraccion",
+      "num": 1,
+      "den": 6
+     },
+     "esperado": 0.166667,
+     "esperado_detalle": {
+      "num": 1,
+      "den": 6,
+      "decimal": "0.1(6)",
+      "periodico": true,
+      "long_antiperiodo": 1,
+      "long_periodo": 1
+     },
+     "origen": "A mano, división larga: 10 ÷ 6 = 1 resto 4; 40 ÷ 6 = 6 resto 4; el resto 4 se repite, luego 1/6 = 0,1(6) (el LehrplanPLUS bayerisch cita «0,166666667» en la calculadora al teclear 1 : 6)"
+    }
+   ],
+   "calculadora": "decimal_fraccion",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "energia_kcal_kj",
+   "descripcion": "Convierte energía entre kilocalorías (kcal), kilojulios (kJ) y kilovatios hora (kWh) con la caloría termoquímica exacta (1 kcal = 4,184 kJ).",
+   "fuente": "NIST SP 811, apéndice B.8 (kilocaloría termoquímica = 4184 J; kilovatio hora = 3,6 · 10⁶ J) y Reglamento (UE) n.º 1169/2011, anexos XIII, XIV y XV (el valor energético de los alimentos se declara en kJ y kcal con factores por nutriente)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, apéndice B.8 (página abierta y leída el 21/12/2026; fuente en inglés): «calorie th (cal th) → joule (J): 4.184 E+00», «kilocalorie th (kcal th) → joule (J): 4.184 E+03», «kilowatt hour (kW·h) → joule (J): 3.6 E+06»; la caloría «IT» (4.1868 E+00 J) y la caloría media o a 15 °C son otras definiciones que no se usan aquí. https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "Reglamento (UE) n.º 1169/2011 sobre la información alimentaria facilitada al consumidor, anexo XIV (texto oficial leído el 21/12/2026 a través de la Oficina de Publicaciones de la UE, publications.europa.eu/resource/celex/32011R1169, porque eur-lex.europa.eu devolvió una comprobación antirrobot; URL canónica https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32011R1169): «El valor energético que se declare se calculará mediante los siguientes factores de conversión: … proteínas 17 kJ/g — 4 kcal/g; grasas 37 kJ/g — 9 kcal/g …»; anexo XV: «valor energético kJ/kcal»; anexo XIII: «Valor energético 8 400 kJ/2 000 kcal». El reglamento NO define 1 kcal = 4,184 kJ: declara el valor con factores por nutriente, por eso la cifra de una etiqueta puede no coincidir con la conversión exacta."
+   ],
+   "formula": "Todo pasa por el julio: 1 kcal = 4184 J = 4,184 kJ; 1 kJ = 1000 J = 0,239006 kcal; 1 kWh = 3 600 000 J = 3600 kJ = 860,42065 kcal. Valor en destino = valor · (J de la unidad de origen) / (J de la unidad de destino)",
+   "verificado_el": "2026-12-21",
+   "modulo": "energia_kcal_kj",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "kcal",
+      "a": "kj"
+     },
+     "esperado": 4.184,
+     "esperado_detalle": {
+      "kcal": 1.0,
+      "kj": 4.184,
+      "kwh": 0.001162
+     },
+     "origen": "NIST SP 811 B.8: 1 kcal th = 4.184 E+03 J = 4,184 kJ; 4,184 / 3600 = 0,0011622 kWh (1 kWh = 3600 kJ)"
+    },
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "kj",
+      "a": "kcal"
+     },
+     "esperado": 23.900574,
+     "esperado_detalle": {
+      "kcal": 23.900574,
+      "kj": 100.0,
+      "kwh": 0.027778
+     },
+     "origen": "A mano: 100 / 4,184 = 23,9006 kcal (comprobación: 23,9006 · 4,184 = 100,0000); 100 kJ / 3600 = 0,027778 kWh"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "kwh",
+      "a": "kj"
+     },
+     "esperado": 3600.0,
+     "esperado_detalle": {
+      "kcal": 860.42065,
+      "kj": 3600.0,
+      "kwh": 1.0
+     },
+     "origen": "NIST SP 811 B.8: 1 kW·h = 3.6 E+06 J = 3600 kJ; 3 600 000 / 4184 = 860,42065 kcal (860 · 4184 = 3 598 240; resto 1760 / 4184 = 0,42065)"
+    },
+    {
+     "entrada": {
+      "valor": 2000,
+      "de": "kcal",
+      "a": "kj"
+     },
+     "esperado": 8368.0,
+     "esperado_detalle": {
+      "kcal": 2000.0,
+      "kj": 8368.0,
+      "kwh": 2.324444
+     },
+     "origen": "A mano: 2000 · 4,184 = 8368 kJ (frente a los 8400 kJ de la ingesta de referencia del Reglamento 1169/2011, anexo XIII, que está redondeada); 8368 / 3600 = 2,324444 kWh"
+    },
+    {
+     "entrada": {
+      "valor": 8400,
+      "de": "kj",
+      "a": "kcal"
+     },
+     "esperado": 2007.648184,
+     "esperado_detalle": {
+      "kcal": 2007.648184,
+      "kj": 8400.0,
+      "kwh": 2.333333
+     },
+     "origen": "A mano: 4,184 · 2000 = 8368 y 8400 − 8368 = 32; 32 / 4,184 = 7,6482, luego 8400 kJ = 2007,6482 kcal (el Reglamento 1169/2011, anexo XIII, redondea esta ingesta a «8 400 kJ/2 000 kcal»); 8400 / 3600 = 2,333333 kWh"
+    },
+    {
+     "entrada": {
+      "valor": 9,
+      "de": "kcal",
+      "a": "kj"
+     },
+     "esperado": 37.656,
+     "esperado_detalle": {
+      "kcal": 9.0,
+      "kj": 37.656,
+      "kwh": 0.01046
+     },
+     "origen": "A mano: 9 · 4,184 = 37,656 kJ; el anexo XIV del Reglamento 1169/2011 usa 37 kJ/g para 9 kcal/g de grasa, así que el factor del etiquetado no es la conversión exacta"
+    },
+    {
+     "entrada": {
+      "valor": 250,
+      "de": "kj",
+      "a": "kj"
+     },
+     "esperado": 250.0,
+     "esperado_detalle": {
+      "kcal": 59.75143,
+      "kj": 250.0,
+      "kwh": 0.069444
+     },
+     "origen": "Misma unidad: 250 kJ = 250 kJ; 250 / 4,184 = 59,75143 kcal (4,184 · 59,75143 = 250,0000); 250 / 3600 = 0,069444 kWh"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "kwh",
+      "a": "kcal"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "kcal": 0.0,
+      "kj": 0.0,
+      "kwh": 0.0
+     },
+     "origen": "Límite: energía 0; cualquier factor por 0 da 0 en todas las unidades"
+    }
+   ]
+  },
+  {
+   "id": "energia_kcal_kj__de",
+   "descripcion": "Rechnet Energie zwischen Kilokalorien (kcal), Kilojoule (kJ) und Kilowattstunden (kWh) mit der exakten thermochemischen Kalorie um (1 kcal = 4,184 kJ).",
+   "fuente": "NIST SP 811, Anhang B.8 (thermochemische Kilokalorie = 4184 J; Kilowattstunde = 3,6 · 10⁶ J) und Verordnung (EU) Nr. 1169/2011, Anhänge XIII, XIV und XV (Brennwert von Lebensmitteln in kJ und kcal mit Umrechnungsfaktoren je Nährstoff)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, Anhang B.8 (Seite geöffnet und gelesen am 21.12.2026; englisch): «calorie th (cal th) → joule (J): 4.184 E+00», «kilocalorie th (kcal th) → joule (J): 4.184 E+03», «kilowatt hour (kW·h) → joule (J): 3.6 E+06»; die «IT»-Kalorie (4.1868 E+00 J) ist eine andere Definition und wird hier nicht verwendet. https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "Verordnung (EU) Nr. 1169/2011 betreffend die Information der Verbraucher über Lebensmittel, Anhang XIV (amtlicher Text am 21.12.2026 über das Amt für Veröffentlichungen der EU gelesen, publications.europa.eu/resource/celex/32011R1169, weil eur-lex.europa.eu eine Anti-Roboter-Prüfung auslieferte; kanonische URL https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32011R1169): «Der anzugebende Brennwert wird unter Anwendung der folgenden Umrechnungsfaktoren berechnet: … Eiweiß 17 kJ/g — 4 kcal/g; Fett 37 kJ/g — 9 kcal/g …»; Anhang XV: Energiewerte in «Kilojoule (kJ) und Kilokalorien (kcal)»; Anhang XIII: «Brennwert 8 400 kJ/2 000 kcal». Die Verordnung legt NICHT 1 kcal = 4,184 kJ fest: Sie deklariert den Wert mit Faktoren je Nährstoff, deshalb kann eine Verpackungsangabe leicht von der exakten Umrechnung abweichen."
+   ],
+   "formula": "Alles läuft über das Joule: 1 kcal = 4184 J = 4,184 kJ; 1 kJ = 1000 J = 0,239006 kcal; 1 kWh = 3 600 000 J = 3600 kJ = 860,42065 kcal. Ergebnis = Wert · (J der Ausgangseinheit) / (J der Zieleinheit)",
+   "verificado_el": "2026-12-21",
+   "modulo": "energia_kcal_kj",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "kcal",
+      "a": "kj"
+     },
+     "esperado": 4.184,
+     "esperado_detalle": {
+      "kcal": 1.0,
+      "kj": 4.184,
+      "kwh": 0.001162
+     },
+     "origen": "NIST SP 811 B.8: 1 kcal th = 4.184 E+03 J = 4,184 kJ; 4,184 / 3600 = 0,0011622 kWh (1 kWh = 3600 kJ)"
+    },
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "kj",
+      "a": "kcal"
+     },
+     "esperado": 23.900574,
+     "esperado_detalle": {
+      "kcal": 23.900574,
+      "kj": 100.0,
+      "kwh": 0.027778
+     },
+     "origen": "A mano: 100 / 4,184 = 23,9006 kcal (comprobación: 23,9006 · 4,184 = 100,0000); 100 kJ / 3600 = 0,027778 kWh"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "kwh",
+      "a": "kj"
+     },
+     "esperado": 3600.0,
+     "esperado_detalle": {
+      "kcal": 860.42065,
+      "kj": 3600.0,
+      "kwh": 1.0
+     },
+     "origen": "NIST SP 811 B.8: 1 kW·h = 3.6 E+06 J = 3600 kJ; 3 600 000 / 4184 = 860,42065 kcal (860 · 4184 = 3 598 240; resto 1760 / 4184 = 0,42065)"
+    },
+    {
+     "entrada": {
+      "valor": 2000,
+      "de": "kcal",
+      "a": "kj"
+     },
+     "esperado": 8368.0,
+     "esperado_detalle": {
+      "kcal": 2000.0,
+      "kj": 8368.0,
+      "kwh": 2.324444
+     },
+     "origen": "A mano: 2000 · 4,184 = 8368 kJ (frente a los 8400 kJ de la ingesta de referencia del Reglamento 1169/2011, anexo XIII, que está redondeada); 8368 / 3600 = 2,324444 kWh"
+    },
+    {
+     "entrada": {
+      "valor": 8400,
+      "de": "kj",
+      "a": "kcal"
+     },
+     "esperado": 2007.648184,
+     "esperado_detalle": {
+      "kcal": 2007.648184,
+      "kj": 8400.0,
+      "kwh": 2.333333
+     },
+     "origen": "A mano: 4,184 · 2000 = 8368 y 8400 − 8368 = 32; 32 / 4,184 = 7,6482, luego 8400 kJ = 2007,6482 kcal (el Reglamento 1169/2011, anexo XIII, redondea esta ingesta a «8 400 kJ/2 000 kcal»); 8400 / 3600 = 2,333333 kWh"
+    },
+    {
+     "entrada": {
+      "valor": 9,
+      "de": "kcal",
+      "a": "kj"
+     },
+     "esperado": 37.656,
+     "esperado_detalle": {
+      "kcal": 9.0,
+      "kj": 37.656,
+      "kwh": 0.01046
+     },
+     "origen": "A mano: 9 · 4,184 = 37,656 kJ; el anexo XIV del Reglamento 1169/2011 usa 37 kJ/g para 9 kcal/g de grasa, así que el factor del etiquetado no es la conversión exacta"
+    },
+    {
+     "entrada": {
+      "valor": 250,
+      "de": "kj",
+      "a": "kj"
+     },
+     "esperado": 250.0,
+     "esperado_detalle": {
+      "kcal": 59.75143,
+      "kj": 250.0,
+      "kwh": 0.069444
+     },
+     "origen": "Misma unidad: 250 kJ = 250 kJ; 250 / 4,184 = 59,75143 kcal (4,184 · 59,75143 = 250,0000); 250 / 3600 = 0,069444 kWh"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "kwh",
+      "a": "kcal"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "kcal": 0.0,
+      "kj": 0.0,
+      "kwh": 0.0
+     },
+     "origen": "Límite: energía 0; cualquier factor por 0 da 0 en todas las unidades"
+    }
+   ],
+   "calculadora": "energia_kcal_kj",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "energia_kcal_kj__en-gb",
+   "descripcion": "Converts energy between kilocalories (kcal), kilojoules (kJ) and kilowatt hours (kWh) with the exact thermochemical calorie (1 kcal = 4.184 kJ).",
+   "fuente": "NIST SP 811, appendix B.8 (thermochemical kilocalorie = 4184 J; kilowatt hour = 3.6 · 10⁶ J) and Regulation (EU) No 1169/2011 as it has effect in Great Britain, Annex XIV (energy value declared in kJ and kcal with factors per nutrient)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, appendix B.8 (page opened and read on 21/12/2026): «calorie th (cal th) → joule (J): 4.184 E+00», «kilocalorie th (kcal th) → joule (J): 4.184 E+03», «kilowatt hour (kW·h) → joule (J): 3.6 E+06»; the «IT» calorie (4.1868 E+00 J) is a different definition and is not used here. https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "legislation.gov.uk, Regulation (EU) No 1169/2011 on the provision of food information to consumers, Annex XIV, «Conversion factors for the calculation of energy» (page opened and read on 21/12/2026): «The energy value to be declared shall be calculated using the following conversion factors: … protein, 17 kJ/g — 4 kcal/g; fat, 37 kJ/g — 9 kcal/g …». https://www.legislation.gov.uk/eur/2011/1169/annex/XIV. The regulation does NOT define 1 kcal = 4.184 kJ: it declares the value with factors per nutrient, so a label can differ slightly from the exact conversion."
+   ],
+   "formula": "Everything goes through the joule: 1 kcal = 4184 J = 4.184 kJ; 1 kJ = 1000 J = 0.239006 kcal; 1 kWh = 3,600,000 J = 3600 kJ = 860.42065 kcal. Result = value · (J of the source unit) / (J of the target unit)",
+   "verificado_el": "2026-12-21",
+   "modulo": "energia_kcal_kj",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "kcal",
+      "a": "kj"
+     },
+     "esperado": 4.184,
+     "esperado_detalle": {
+      "kcal": 1.0,
+      "kj": 4.184,
+      "kwh": 0.001162
+     },
+     "origen": "NIST SP 811 B.8: 1 kcal th = 4.184 E+03 J = 4,184 kJ; 4,184 / 3600 = 0,0011622 kWh (1 kWh = 3600 kJ)"
+    },
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "kj",
+      "a": "kcal"
+     },
+     "esperado": 23.900574,
+     "esperado_detalle": {
+      "kcal": 23.900574,
+      "kj": 100.0,
+      "kwh": 0.027778
+     },
+     "origen": "A mano: 100 / 4,184 = 23,9006 kcal (comprobación: 23,9006 · 4,184 = 100,0000); 100 kJ / 3600 = 0,027778 kWh"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "kwh",
+      "a": "kj"
+     },
+     "esperado": 3600.0,
+     "esperado_detalle": {
+      "kcal": 860.42065,
+      "kj": 3600.0,
+      "kwh": 1.0
+     },
+     "origen": "NIST SP 811 B.8: 1 kW·h = 3.6 E+06 J = 3600 kJ; 3 600 000 / 4184 = 860,42065 kcal (860 · 4184 = 3 598 240; resto 1760 / 4184 = 0,42065)"
+    },
+    {
+     "entrada": {
+      "valor": 2000,
+      "de": "kcal",
+      "a": "kj"
+     },
+     "esperado": 8368.0,
+     "esperado_detalle": {
+      "kcal": 2000.0,
+      "kj": 8368.0,
+      "kwh": 2.324444
+     },
+     "origen": "A mano: 2000 · 4,184 = 8368 kJ (frente a los 8400 kJ de la ingesta de referencia del Reglamento 1169/2011, anexo XIII, que está redondeada); 8368 / 3600 = 2,324444 kWh"
+    },
+    {
+     "entrada": {
+      "valor": 8400,
+      "de": "kj",
+      "a": "kcal"
+     },
+     "esperado": 2007.648184,
+     "esperado_detalle": {
+      "kcal": 2007.648184,
+      "kj": 8400.0,
+      "kwh": 2.333333
+     },
+     "origen": "A mano: 4,184 · 2000 = 8368 y 8400 − 8368 = 32; 32 / 4,184 = 7,6482, luego 8400 kJ = 2007,6482 kcal (el Reglamento 1169/2011, anexo XIII, redondea esta ingesta a «8 400 kJ/2 000 kcal»); 8400 / 3600 = 2,333333 kWh"
+    },
+    {
+     "entrada": {
+      "valor": 9,
+      "de": "kcal",
+      "a": "kj"
+     },
+     "esperado": 37.656,
+     "esperado_detalle": {
+      "kcal": 9.0,
+      "kj": 37.656,
+      "kwh": 0.01046
+     },
+     "origen": "A mano: 9 · 4,184 = 37,656 kJ; el anexo XIV del Reglamento 1169/2011 usa 37 kJ/g para 9 kcal/g de grasa, así que el factor del etiquetado no es la conversión exacta"
+    },
+    {
+     "entrada": {
+      "valor": 250,
+      "de": "kj",
+      "a": "kj"
+     },
+     "esperado": 250.0,
+     "esperado_detalle": {
+      "kcal": 59.75143,
+      "kj": 250.0,
+      "kwh": 0.069444
+     },
+     "origen": "Misma unidad: 250 kJ = 250 kJ; 250 / 4,184 = 59,75143 kcal (4,184 · 59,75143 = 250,0000); 250 / 3600 = 0,069444 kWh"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "kwh",
+      "a": "kcal"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "kcal": 0.0,
+      "kj": 0.0,
+      "kwh": 0.0
+     },
+     "origen": "Límite: energía 0; cualquier factor por 0 da 0 en todas las unidades"
+    }
+   ],
+   "calculadora": "energia_kcal_kj",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "energia_kcal_kj__en-us",
+   "descripcion": "Converts energy between kilocalories (kcal, the food «Calorie»), kilojoules (kJ) and kilowatt hours (kWh) with the exact thermochemical calorie (1 kcal = 4.184 kJ).",
+   "fuente": "NIST SP 811, appendix B.8 (thermochemical kilocalorie = 4184 J; kilowatt hour = 3.6 · 10⁶ J)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, Guide for the Use of the International System of Units, appendix B.8 (page opened and read on 12/21/2026): «calorie th (cal th) → joule (J): 4.184 E+00», «kilocalorie th (kcal th) → joule (J): 4.184 E+03», «kilowatt hour (kW·h) → joule (J): 3.6 E+06», and, for nutrition, «calorie th, kilogram (nutrition) → joule (J): 4.184 E+03»; the «IT» calorie (4.1868 E+00 J) and the mean and 15 °C calories are other definitions that are not used here. https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+   ],
+   "formula": "Everything goes through the joule: 1 kcal = 4184 J = 4.184 kJ; 1 kJ = 1000 J = 0.239006 kcal; 1 kWh = 3,600,000 J = 3600 kJ = 860.42065 kcal. Result = value · (J of the source unit) / (J of the target unit)",
+   "verificado_el": "2026-12-21",
+   "modulo": "energia_kcal_kj",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "kcal",
+      "a": "kj"
+     },
+     "esperado": 4.184,
+     "esperado_detalle": {
+      "kcal": 1.0,
+      "kj": 4.184,
+      "kwh": 0.001162
+     },
+     "origen": "NIST SP 811 B.8: 1 kcal th = 4.184 E+03 J = 4,184 kJ; 4,184 / 3600 = 0,0011622 kWh (1 kWh = 3600 kJ)"
+    },
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "kj",
+      "a": "kcal"
+     },
+     "esperado": 23.900574,
+     "esperado_detalle": {
+      "kcal": 23.900574,
+      "kj": 100.0,
+      "kwh": 0.027778
+     },
+     "origen": "A mano: 100 / 4,184 = 23,9006 kcal (comprobación: 23,9006 · 4,184 = 100,0000); 100 kJ / 3600 = 0,027778 kWh"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "kwh",
+      "a": "kj"
+     },
+     "esperado": 3600.0,
+     "esperado_detalle": {
+      "kcal": 860.42065,
+      "kj": 3600.0,
+      "kwh": 1.0
+     },
+     "origen": "NIST SP 811 B.8: 1 kW·h = 3.6 E+06 J = 3600 kJ; 3 600 000 / 4184 = 860,42065 kcal (860 · 4184 = 3 598 240; resto 1760 / 4184 = 0,42065)"
+    },
+    {
+     "entrada": {
+      "valor": 2000,
+      "de": "kcal",
+      "a": "kj"
+     },
+     "esperado": 8368.0,
+     "esperado_detalle": {
+      "kcal": 2000.0,
+      "kj": 8368.0,
+      "kwh": 2.324444
+     },
+     "origen": "A mano: 2000 · 4,184 = 8368 kJ (frente a los 8400 kJ de la ingesta de referencia del Reglamento 1169/2011, anexo XIII, que está redondeada); 8368 / 3600 = 2,324444 kWh"
+    },
+    {
+     "entrada": {
+      "valor": 8400,
+      "de": "kj",
+      "a": "kcal"
+     },
+     "esperado": 2007.648184,
+     "esperado_detalle": {
+      "kcal": 2007.648184,
+      "kj": 8400.0,
+      "kwh": 2.333333
+     },
+     "origen": "A mano: 4,184 · 2000 = 8368 y 8400 − 8368 = 32; 32 / 4,184 = 7,6482, luego 8400 kJ = 2007,6482 kcal (el Reglamento 1169/2011, anexo XIII, redondea esta ingesta a «8 400 kJ/2 000 kcal»); 8400 / 3600 = 2,333333 kWh"
+    },
+    {
+     "entrada": {
+      "valor": 9,
+      "de": "kcal",
+      "a": "kj"
+     },
+     "esperado": 37.656,
+     "esperado_detalle": {
+      "kcal": 9.0,
+      "kj": 37.656,
+      "kwh": 0.01046
+     },
+     "origen": "A mano: 9 · 4,184 = 37,656 kJ; el anexo XIV del Reglamento 1169/2011 usa 37 kJ/g para 9 kcal/g de grasa, así que el factor del etiquetado no es la conversión exacta"
+    },
+    {
+     "entrada": {
+      "valor": 250,
+      "de": "kj",
+      "a": "kj"
+     },
+     "esperado": 250.0,
+     "esperado_detalle": {
+      "kcal": 59.75143,
+      "kj": 250.0,
+      "kwh": 0.069444
+     },
+     "origen": "Misma unidad: 250 kJ = 250 kJ; 250 / 4,184 = 59,75143 kcal (4,184 · 59,75143 = 250,0000); 250 / 3600 = 0,069444 kWh"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "kwh",
+      "a": "kcal"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "kcal": 0.0,
+      "kj": 0.0,
+      "kwh": 0.0
+     },
+     "origen": "Límite: energía 0; cualquier factor por 0 da 0 en todas las unidades"
+    }
+   ],
+   "calculadora": "energia_kcal_kj",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "energia_kcal_kj__fr",
+   "descripcion": "Convertit l’énergie entre kilocalories (kcal), kilojoules (kJ) et kilowattheures (kWh) avec la calorie thermochimique exacte (1 kcal = 4,184 kJ).",
+   "fuente": "NIST SP 811, annexe B.8 (kilocalorie thermochimique = 4184 J ; kilowattheure = 3,6 · 10⁶ J) et règlement (UE) n° 1169/2011, annexes XIII, XIV et XV (valeur énergétique des denrées en kJ et kcal, avec des coefficients par nutriment)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, annexe B.8 (page ouverte et lue le 21/12/2026 ; en anglais) : «calorie th (cal th) → joule (J): 4.184 E+00», «kilocalorie th (kcal th) → joule (J): 4.184 E+03», «kilowatt hour (kW·h) → joule (J): 3.6 E+06» ; la calorie « IT » (4.1868 E+00 J) est une autre définition, non utilisée ici. https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "Règlement (UE) n° 1169/2011 concernant l’information des consommateurs sur les denrées alimentaires, annexe XIV (texte officiel lu le 21/12/2026 via l’Office des publications de l’UE, publications.europa.eu/resource/celex/32011R1169, car eur-lex.europa.eu a renvoyé un contrôle anti-robot ; URL canonique https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32011R1169) : « La valeur énergétique à déclarer se calcule à l’aide des coefficients de conversion suivants : … protéines 17 kJ/g – 4 kcal/g ; graisses 37 kJ/g – 9 kcal/g … » ; annexe XV : énergie en « kilojoules (kJ) et kilocalories (kcal) » ; annexe XIII : « Valeur énergétique 8 400 kJ/2 000 kcal ». Le règlement NE définit PAS 1 kcal = 4,184 kJ : il déclare la valeur avec des coefficients par nutriment, donc une étiquette peut différer légèrement de la conversion exacte."
+   ],
+   "formula": "Tout passe par le joule : 1 kcal = 4184 J = 4,184 kJ ; 1 kJ = 1000 J = 0,239006 kcal ; 1 kWh = 3 600 000 J = 3600 kJ = 860,42065 kcal. Résultat = valeur · (J de l’unité de départ) / (J de l’unité d’arrivée)",
+   "verificado_el": "2026-12-21",
+   "modulo": "energia_kcal_kj",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "kcal",
+      "a": "kj"
+     },
+     "esperado": 4.184,
+     "esperado_detalle": {
+      "kcal": 1.0,
+      "kj": 4.184,
+      "kwh": 0.001162
+     },
+     "origen": "NIST SP 811 B.8: 1 kcal th = 4.184 E+03 J = 4,184 kJ; 4,184 / 3600 = 0,0011622 kWh (1 kWh = 3600 kJ)"
+    },
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "kj",
+      "a": "kcal"
+     },
+     "esperado": 23.900574,
+     "esperado_detalle": {
+      "kcal": 23.900574,
+      "kj": 100.0,
+      "kwh": 0.027778
+     },
+     "origen": "A mano: 100 / 4,184 = 23,9006 kcal (comprobación: 23,9006 · 4,184 = 100,0000); 100 kJ / 3600 = 0,027778 kWh"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "kwh",
+      "a": "kj"
+     },
+     "esperado": 3600.0,
+     "esperado_detalle": {
+      "kcal": 860.42065,
+      "kj": 3600.0,
+      "kwh": 1.0
+     },
+     "origen": "NIST SP 811 B.8: 1 kW·h = 3.6 E+06 J = 3600 kJ; 3 600 000 / 4184 = 860,42065 kcal (860 · 4184 = 3 598 240; resto 1760 / 4184 = 0,42065)"
+    },
+    {
+     "entrada": {
+      "valor": 2000,
+      "de": "kcal",
+      "a": "kj"
+     },
+     "esperado": 8368.0,
+     "esperado_detalle": {
+      "kcal": 2000.0,
+      "kj": 8368.0,
+      "kwh": 2.324444
+     },
+     "origen": "A mano: 2000 · 4,184 = 8368 kJ (frente a los 8400 kJ de la ingesta de referencia del Reglamento 1169/2011, anexo XIII, que está redondeada); 8368 / 3600 = 2,324444 kWh"
+    },
+    {
+     "entrada": {
+      "valor": 8400,
+      "de": "kj",
+      "a": "kcal"
+     },
+     "esperado": 2007.648184,
+     "esperado_detalle": {
+      "kcal": 2007.648184,
+      "kj": 8400.0,
+      "kwh": 2.333333
+     },
+     "origen": "A mano: 4,184 · 2000 = 8368 y 8400 − 8368 = 32; 32 / 4,184 = 7,6482, luego 8400 kJ = 2007,6482 kcal (el Reglamento 1169/2011, anexo XIII, redondea esta ingesta a «8 400 kJ/2 000 kcal»); 8400 / 3600 = 2,333333 kWh"
+    },
+    {
+     "entrada": {
+      "valor": 9,
+      "de": "kcal",
+      "a": "kj"
+     },
+     "esperado": 37.656,
+     "esperado_detalle": {
+      "kcal": 9.0,
+      "kj": 37.656,
+      "kwh": 0.01046
+     },
+     "origen": "A mano: 9 · 4,184 = 37,656 kJ; el anexo XIV del Reglamento 1169/2011 usa 37 kJ/g para 9 kcal/g de grasa, así que el factor del etiquetado no es la conversión exacta"
+    },
+    {
+     "entrada": {
+      "valor": 250,
+      "de": "kj",
+      "a": "kj"
+     },
+     "esperado": 250.0,
+     "esperado_detalle": {
+      "kcal": 59.75143,
+      "kj": 250.0,
+      "kwh": 0.069444
+     },
+     "origen": "Misma unidad: 250 kJ = 250 kJ; 250 / 4,184 = 59,75143 kcal (4,184 · 59,75143 = 250,0000); 250 / 3600 = 0,069444 kWh"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "kwh",
+      "a": "kcal"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "kcal": 0.0,
+      "kj": 0.0,
+      "kwh": 0.0
+     },
+     "origen": "Límite: energía 0; cualquier factor por 0 da 0 en todas las unidades"
+    }
+   ],
+   "calculadora": "energia_kcal_kj",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "energia_kcal_kj__it",
+   "descripcion": "Converte l’energia tra chilocalorie (kcal), chilojoule (kJ) e chilowattora (kWh) con la caloria termochimica esatta (1 kcal = 4,184 kJ).",
+   "fuente": "NIST SP 811, appendice B.8 (chilocaloria termochimica = 4184 J; chilowattora = 3,6 · 10⁶ J) e regolamento (UE) n. 1169/2011, allegati XIII, XIV e XV (valore energetico degli alimenti in kJ e kcal con coefficienti per nutriente)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, appendice B.8 (pagina aperta e letta il 21/12/2026; in inglese): «calorie th (cal th) → joule (J): 4.184 E+00», «kilocalorie th (kcal th) → joule (J): 4.184 E+03», «kilowatt hour (kW·h) → joule (J): 3.6 E+06»; la caloria «IT» (4.1868 E+00 J) è un’altra definizione e qui non si usa. https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "Regolamento (UE) n. 1169/2011 relativo alla fornitura di informazioni sugli alimenti ai consumatori, allegato XIV (testo ufficiale letto il 21/12/2026 tramite l’Ufficio delle pubblicazioni dell’UE, publications.europa.eu/resource/celex/32011R1169, perché eur-lex.europa.eu ha restituito un controllo anti-robot; URL canonico https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32011R1169): «Per la dichiarazione il valore energetico deve essere calcolato usando i seguenti coefficienti di conversione: … proteine 17 kJ/g — 4 kcal/g; grassi 37 kJ/g — 9 kcal/g …»; allegato XV: energia in «kilojoule (kJ) e kilocalorie (kcal)»; allegato XIII: «Valore energetico 8 400 kJ/2 000 kcal». Il regolamento NON definisce 1 kcal = 4,184 kJ: dichiara il valore con coefficienti per nutriente, quindi un’etichetta può differire leggermente dalla conversione esatta."
+   ],
+   "formula": "Tutto passa per il joule: 1 kcal = 4184 J = 4,184 kJ; 1 kJ = 1000 J = 0,239006 kcal; 1 kWh = 3 600 000 J = 3600 kJ = 860,42065 kcal. Risultato = valore · (J dell’unità di partenza) / (J dell’unità di arrivo)",
+   "verificado_el": "2026-12-21",
+   "modulo": "energia_kcal_kj",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "kcal",
+      "a": "kj"
+     },
+     "esperado": 4.184,
+     "esperado_detalle": {
+      "kcal": 1.0,
+      "kj": 4.184,
+      "kwh": 0.001162
+     },
+     "origen": "NIST SP 811 B.8: 1 kcal th = 4.184 E+03 J = 4,184 kJ; 4,184 / 3600 = 0,0011622 kWh (1 kWh = 3600 kJ)"
+    },
+    {
+     "entrada": {
+      "valor": 100,
+      "de": "kj",
+      "a": "kcal"
+     },
+     "esperado": 23.900574,
+     "esperado_detalle": {
+      "kcal": 23.900574,
+      "kj": 100.0,
+      "kwh": 0.027778
+     },
+     "origen": "A mano: 100 / 4,184 = 23,9006 kcal (comprobación: 23,9006 · 4,184 = 100,0000); 100 kJ / 3600 = 0,027778 kWh"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "kwh",
+      "a": "kj"
+     },
+     "esperado": 3600.0,
+     "esperado_detalle": {
+      "kcal": 860.42065,
+      "kj": 3600.0,
+      "kwh": 1.0
+     },
+     "origen": "NIST SP 811 B.8: 1 kW·h = 3.6 E+06 J = 3600 kJ; 3 600 000 / 4184 = 860,42065 kcal (860 · 4184 = 3 598 240; resto 1760 / 4184 = 0,42065)"
+    },
+    {
+     "entrada": {
+      "valor": 2000,
+      "de": "kcal",
+      "a": "kj"
+     },
+     "esperado": 8368.0,
+     "esperado_detalle": {
+      "kcal": 2000.0,
+      "kj": 8368.0,
+      "kwh": 2.324444
+     },
+     "origen": "A mano: 2000 · 4,184 = 8368 kJ (frente a los 8400 kJ de la ingesta de referencia del Reglamento 1169/2011, anexo XIII, que está redondeada); 8368 / 3600 = 2,324444 kWh"
+    },
+    {
+     "entrada": {
+      "valor": 8400,
+      "de": "kj",
+      "a": "kcal"
+     },
+     "esperado": 2007.648184,
+     "esperado_detalle": {
+      "kcal": 2007.648184,
+      "kj": 8400.0,
+      "kwh": 2.333333
+     },
+     "origen": "A mano: 4,184 · 2000 = 8368 y 8400 − 8368 = 32; 32 / 4,184 = 7,6482, luego 8400 kJ = 2007,6482 kcal (el Reglamento 1169/2011, anexo XIII, redondea esta ingesta a «8 400 kJ/2 000 kcal»); 8400 / 3600 = 2,333333 kWh"
+    },
+    {
+     "entrada": {
+      "valor": 9,
+      "de": "kcal",
+      "a": "kj"
+     },
+     "esperado": 37.656,
+     "esperado_detalle": {
+      "kcal": 9.0,
+      "kj": 37.656,
+      "kwh": 0.01046
+     },
+     "origen": "A mano: 9 · 4,184 = 37,656 kJ; el anexo XIV del Reglamento 1169/2011 usa 37 kJ/g para 9 kcal/g de grasa, así que el factor del etiquetado no es la conversión exacta"
+    },
+    {
+     "entrada": {
+      "valor": 250,
+      "de": "kj",
+      "a": "kj"
+     },
+     "esperado": 250.0,
+     "esperado_detalle": {
+      "kcal": 59.75143,
+      "kj": 250.0,
+      "kwh": 0.069444
+     },
+     "origen": "Misma unidad: 250 kJ = 250 kJ; 250 / 4,184 = 59,75143 kcal (4,184 · 59,75143 = 250,0000); 250 / 3600 = 0,069444 kWh"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "kwh",
+      "a": "kcal"
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "kcal": 0.0,
+      "kj": 0.0,
+      "kwh": 0.0
+     },
+     "origen": "Límite: energía 0; cualquier factor por 0 da 0 en todas las unidades"
+    }
+   ],
+   "calculadora": "energia_kcal_kj",
    "idioma": "it",
    "pais": "IT"
   }
