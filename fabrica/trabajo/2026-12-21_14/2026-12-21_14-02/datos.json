@@ -1,0 +1,276 @@
+{
+ "calculadora": {
+  "id": "potencias_raices__en-us",
+  "descripcion": "Computes a power with a whole-number exponent (positive, zero or negative) or a root of any index (square, cube, nth), tells you whether the root is exact and which whole numbers it lies between.",
+  "fuente": "California Department of Education, «California Common Core State Standards: Mathematics», 8.EE.A.1 («Know and apply the properties of integer exponents to generate equivalent numerical expressions»), 8.EE.A.2 («Use square root and cube root symbols to represent solutions to equations of the form x² = p and x³ = p… Evaluate square roots of small perfect squares and cube roots of small perfect cubes») and 6.EE.A.1 («Write and evaluate numerical expressions involving whole-number exponents»)",
+  "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "California Department of Education, California Common Core State Standards: Mathematics (August 2013, PDF opened and read on 12/21/2026): grade 6, Expressions and Equations, 6.EE.A.1: «Write and evaluate numerical expressions involving whole-number exponents»; grade 8, Expressions and Equations, 8.EE.A.1: «Know and apply the properties of integer exponents to generate equivalent numerical expressions. For example, 3² × 3⁻⁵ = 3⁻³ = 1/3³ = 1/27»; 8.EE.A.2: «Use square root and cube root symbols to represent solutions to equations of the form x² = p and x³ = p, where p is a positive rational number. Evaluate square roots of small perfect squares and cube roots of small perfect cubes. Know that √2 is irrational.» https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf. The standards name integer exponents and square and cube roots; roots of other indices are the same definition with another index (the nth root of x is the number y with yⁿ = x)."
+  ],
+  "formula": "aⁿ = a · a · … · a (n factors) for n > 0; a⁰ = 1 (a ≠ 0); a⁻ⁿ = 1/aⁿ (a ≠ 0); the nth root of x is y if yⁿ = x (n ≥ 2; if n is even, x ≥ 0)",
+  "verificado_el": "2026-12-21",
+  "modulo": "potencias_raices",
+  "avisos_obligatorios": [
+   "Your own situation may differ"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "potencia",
+     "a": 2,
+     "n": 10
+    },
+    "esperado": 1024,
+    "origen": "A mano: 2⁵ = 32 y 32 · 32 = 1024, luego 2¹⁰ = 1024"
+   },
+   {
+    "entrada": {
+     "modo": "potencia",
+     "a": 3,
+     "n": -3
+    },
+    "esperado": 0.037037,
+    "esperado_detalle": {
+     "exponente_negativo": true
+    },
+    "origen": "Ejemplo del currículo de California (8.EE.A.1): 3² × 3⁻⁵ = 3⁻³ = 1/3³ = 1/27; 1 ÷ 27 = 0,037037 (27 · 0,037037 = 0,999999)"
+   },
+   {
+    "entrada": {
+     "modo": "potencia",
+     "a": -2,
+     "n": 3
+    },
+    "esperado": -8,
+    "esperado_detalle": {
+     "exponente_negativo": false
+    },
+    "origen": "A mano: (−2) · (−2) = 4 y 4 · (−2) = −8 (base negativa, exponente impar: resultado negativo)"
+   },
+   {
+    "entrada": {
+     "modo": "potencia",
+     "a": 10,
+     "n": -3
+    },
+    "esperado": 0.001,
+    "origen": "A mano: 10⁻³ = 1/10³ = 1/1000 = 0,001"
+   },
+   {
+    "entrada": {
+     "modo": "potencia",
+     "a": 7,
+     "n": 0
+    },
+    "esperado": 1,
+    "origen": "Caso límite, exponente 0: 7⁰ = 1 (7³ ÷ 7³ = 343 ÷ 343 = 1)"
+   },
+   {
+    "entrada": {
+     "modo": "potencia",
+     "a": 0,
+     "n": 5
+    },
+    "esperado": 0,
+    "origen": "Caso límite, base 0: 0 · 0 · 0 · 0 · 0 = 0"
+   },
+   {
+    "entrada": {
+     "modo": "potencia",
+     "a": 1.5,
+     "n": 2
+    },
+    "esperado": 2.25,
+    "origen": "A mano: 1,5 · 1,5 = 15 · 15 / 100 = 225 / 100 = 2,25"
+   },
+   {
+    "entrada": {
+     "modo": "potencia",
+     "a": 12,
+     "n": 2
+    },
+    "esperado": 144,
+    "origen": "Automatismo del programa francés (carrés des entiers de 0 à 12): 12 × 12 = 144"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 144,
+     "n": 2
+    },
+    "esperado": 12,
+    "esperado_detalle": {
+     "raiz_entera": true,
+     "inferior": 12,
+     "superior": 12,
+     "comprobacion": 144
+    },
+    "origen": "A mano: 12 · 12 = 144, luego la raíz cuadrada de 144 es 12 (cuadrado perfecto)"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 27,
+     "n": 3
+    },
+    "esperado": 3,
+    "esperado_detalle": {
+     "raiz_entera": true,
+     "inferior": 3,
+     "superior": 3,
+     "comprobacion": 27
+    },
+    "origen": "Ejemplo del currículo de California (8.EE.A.2, cubos perfectos pequeños): 3 · 3 · 3 = 27, luego la raíz cúbica de 27 es 3"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": -8,
+     "n": 3
+    },
+    "esperado": -2,
+    "esperado_detalle": {
+     "raiz_entera": true,
+     "inferior": -2,
+     "superior": -2
+    },
+    "origen": "A mano: (−2) · (−2) · (−2) = −8, luego la raíz cúbica de −8 es −2 (índice impar: radicando negativo permitido)"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 2,
+     "n": 2
+    },
+    "esperado": 1.414214,
+    "esperado_detalle": {
+     "raiz_entera": false,
+     "inferior": 1,
+     "superior": 2
+    },
+    "origen": "A mano: 1,4142² = 1,99996 y 1,4143² = 2,00024, así que √2 está entre ellos (valor conocido 1,41421356…); 1 < √2 < 2 porque 1² = 1 y 2² = 4"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 50,
+     "n": 2
+    },
+    "esperado": 7.071068,
+    "esperado_detalle": {
+     "raiz_entera": false,
+     "inferior": 7,
+     "superior": 8
+    },
+    "origen": "A mano: 7² = 49 < 50 < 64 = 8²; √50 = √(25 · 2) = 5 · √2 = 5 · 1,41421356 = 7,0710678"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 2.25,
+     "n": 2
+    },
+    "esperado": 1.5,
+    "esperado_detalle": {
+     "raiz_entera": false,
+     "inferior": 1,
+     "superior": 2
+    },
+    "origen": "A mano: 1,5 · 1,5 = 2,25; la raíz es 1,5, que no es entera (está entre 1 y 2)"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 32,
+     "n": 5
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "raiz_entera": true,
+     "inferior": 2,
+     "superior": 2
+    },
+    "origen": "A mano: 2 · 2 · 2 · 2 · 2 = 32, luego la raíz quinta de 32 es 2"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 1024,
+     "n": 10
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "raiz_entera": true
+    },
+    "origen": "A mano: 2¹⁰ = 1024 (2⁵ = 32 y 32² = 1024), luego la raíz décima de 1024 es 2"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 0,
+     "n": 2
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "raiz_entera": true,
+     "inferior": 0,
+     "superior": 0
+    },
+    "origen": "Caso límite: 0 · 0 = 0, luego la raíz cuadrada de 0 es 0"
+   },
+   {
+    "entrada": {
+     "modo": "raiz",
+     "a": 1,
+     "n": 7
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "raiz_entera": true
+    },
+    "origen": "Caso límite: 1 elevado a cualquier exponente es 1, luego cualquier raíz de 1 es 1"
+   }
+  ],
+  "calculadora": "potencias_raices",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "cifras_citables": [
+  -8.0,
+  -3.0,
+  -2.0,
+  0.0,
+  0.001,
+  0.037037,
+  0.037037037037037035,
+  1.0,
+  1.4142135623730951,
+  1.414214,
+  1.5,
+  2.0,
+  2.0000000000000004,
+  2.25,
+  3.0,
+  5.0,
+  6.0,
+  7.0,
+  7.0710678118654755,
+  7.071068,
+  8.0,
+  10.0,
+  12.0,
+  21.0,
+  27.0,
+  32.0,
+  50.0,
+  50.00000000000001,
+  144.0,
+  1024.0,
+  2013.0,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}

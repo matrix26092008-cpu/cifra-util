@@ -1,0 +1,183 @@
+{
+ "calculadora": {
+  "id": "energia_kcal_kj__en-us",
+  "descripcion": "Converts energy between kilocalories (kcal, the food «Calorie»), kilojoules (kJ) and kilowatt hours (kWh) with the exact thermochemical calorie (1 kcal = 4.184 kJ).",
+  "fuente": "NIST SP 811, appendix B.8 (thermochemical kilocalorie = 4184 J; kilowatt hour = 3.6 · 10⁶ J)",
+  "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "NIST SP 811, Guide for the Use of the International System of Units, appendix B.8 (page opened and read on 12/21/2026): «calorie th (cal th) → joule (J): 4.184 E+00», «kilocalorie th (kcal th) → joule (J): 4.184 E+03», «kilowatt hour (kW·h) → joule (J): 3.6 E+06», and, for nutrition, «calorie th, kilogram (nutrition) → joule (J): 4.184 E+03»; the «IT» calorie (4.1868 E+00 J) and the mean and 15 °C calories are other definitions that are not used here. https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+  ],
+  "formula": "Everything goes through the joule: 1 kcal = 4184 J = 4.184 kJ; 1 kJ = 1000 J = 0.239006 kcal; 1 kWh = 3,600,000 J = 3600 kJ = 860.42065 kcal. Result = value · (J of the source unit) / (J of the target unit)",
+  "verificado_el": "2026-12-21",
+  "modulo": "energia_kcal_kj",
+  "avisos_obligatorios": [
+   "Your own situation may differ"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "kcal",
+     "a": "kj"
+    },
+    "esperado": 4.184,
+    "esperado_detalle": {
+     "kcal": 1.0,
+     "kj": 4.184,
+     "kwh": 0.001162
+    },
+    "origen": "NIST SP 811 B.8: 1 kcal th = 4.184 E+03 J = 4,184 kJ; 4,184 / 3600 = 0,0011622 kWh (1 kWh = 3600 kJ)"
+   },
+   {
+    "entrada": {
+     "valor": 100,
+     "de": "kj",
+     "a": "kcal"
+    },
+    "esperado": 23.900574,
+    "esperado_detalle": {
+     "kcal": 23.900574,
+     "kj": 100.0,
+     "kwh": 0.027778
+    },
+    "origen": "A mano: 100 / 4,184 = 23,9006 kcal (comprobación: 23,9006 · 4,184 = 100,0000); 100 kJ / 3600 = 0,027778 kWh"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "kwh",
+     "a": "kj"
+    },
+    "esperado": 3600.0,
+    "esperado_detalle": {
+     "kcal": 860.42065,
+     "kj": 3600.0,
+     "kwh": 1.0
+    },
+    "origen": "NIST SP 811 B.8: 1 kW·h = 3.6 E+06 J = 3600 kJ; 3 600 000 / 4184 = 860,42065 kcal (860 · 4184 = 3 598 240; resto 1760 / 4184 = 0,42065)"
+   },
+   {
+    "entrada": {
+     "valor": 2000,
+     "de": "kcal",
+     "a": "kj"
+    },
+    "esperado": 8368.0,
+    "esperado_detalle": {
+     "kcal": 2000.0,
+     "kj": 8368.0,
+     "kwh": 2.324444
+    },
+    "origen": "A mano: 2000 · 4,184 = 8368 kJ (frente a los 8400 kJ de la ingesta de referencia del Reglamento 1169/2011, anexo XIII, que está redondeada); 8368 / 3600 = 2,324444 kWh"
+   },
+   {
+    "entrada": {
+     "valor": 8400,
+     "de": "kj",
+     "a": "kcal"
+    },
+    "esperado": 2007.648184,
+    "esperado_detalle": {
+     "kcal": 2007.648184,
+     "kj": 8400.0,
+     "kwh": 2.333333
+    },
+    "origen": "A mano: 4,184 · 2000 = 8368 y 8400 − 8368 = 32; 32 / 4,184 = 7,6482, luego 8400 kJ = 2007,6482 kcal (el Reglamento 1169/2011, anexo XIII, redondea esta ingesta a «8 400 kJ/2 000 kcal»); 8400 / 3600 = 2,333333 kWh"
+   },
+   {
+    "entrada": {
+     "valor": 9,
+     "de": "kcal",
+     "a": "kj"
+    },
+    "esperado": 37.656,
+    "esperado_detalle": {
+     "kcal": 9.0,
+     "kj": 37.656,
+     "kwh": 0.01046
+    },
+    "origen": "A mano: 9 · 4,184 = 37,656 kJ; el anexo XIV del Reglamento 1169/2011 usa 37 kJ/g para 9 kcal/g de grasa, así que el factor del etiquetado no es la conversión exacta"
+   },
+   {
+    "entrada": {
+     "valor": 250,
+     "de": "kj",
+     "a": "kj"
+    },
+    "esperado": 250.0,
+    "esperado_detalle": {
+     "kcal": 59.75143,
+     "kj": 250.0,
+     "kwh": 0.069444
+    },
+    "origen": "Misma unidad: 250 kJ = 250 kJ; 250 / 4,184 = 59,75143 kcal (4,184 · 59,75143 = 250,0000); 250 / 3600 = 0,069444 kWh"
+   },
+   {
+    "entrada": {
+     "valor": 0,
+     "de": "kwh",
+     "a": "kcal"
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "kcal": 0.0,
+     "kj": 0.0,
+     "kwh": 0.0
+    },
+    "origen": "Límite: energía 0; cualquier factor por 0 da 0 en todas las unidades"
+   }
+  ],
+  "calculadora": "energia_kcal_kj",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "cifras_citables": [
+  0.0,
+  0.001162,
+  0.0011622222222222223,
+  0.01046,
+  0.027777777777777776,
+  0.027778,
+  0.069444,
+  0.06944444444444445,
+  1.0,
+  2.324444,
+  2.3244444444444445,
+  2.333333,
+  2.3333333333333335,
+  3.0,
+  3.6,
+  4.0,
+  4.184,
+  6.0,
+  9.0,
+  10.0,
+  12.0,
+  15.0,
+  21.0,
+  23.90057361376673,
+  23.900574,
+  37.656,
+  59.75143,
+  59.751434034416825,
+  100.0,
+  250.0,
+  811.0,
+  860.0,
+  860.42065,
+  860.4206500956022,
+  1000.0,
+  2000.0,
+  2007.6481835564055,
+  2007.648184,
+  2026.0,
+  3600.0,
+  4184.0,
+  8368.0,
+  8400.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}
