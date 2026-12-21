@@ -1,0 +1,229 @@
+{
+ "calculadora": {
+  "id": "sensacion_termica_viento__fr",
+  "descripcion": "Refroidissement éolien (température ressentie par temps froid et venteux) à partir de la température de l'air et de la vitesse du vent, avec la formule du NWS.",
+  "fuente": "NOAA / service météorologique américain (NWS), Weather Prediction Center, Meteorological Calculators et FAQ sur le refroidissement éolien : «Wind chill (ºF) = 35.74 + 0.6215T − 35.75(V^0.16) + 0.4275T(V^0.16)», avec T en °F et V en mph, définie seulement pour des températures de 50 °F ou moins et un vent supérieur à 3 mph",
+  "url_fuente": "https://www.weather.gov/epz/wxcalc_rh",
+  "tipo_fuente": "oficial",
+  "formula": "Refroidissement éolien (°F) = 35,74 + 0,6215·T − 35,75·V^0,16 + 0,4275·T·V^0,16, avec T en °F et V en mph (NWS). Défini pour T ≤ 50 °F et V > 3 mph. Le calculateur convertit les unités (°F = 1,8·°C + 32 ; 1 mph = 1,609344 km/h) et rend le résultat dans l'unité de température choisie. Exemple : 0 °F et 15 mph donnent −19 °F.",
+  "verificado_el": "2026-12-21",
+  "modulo": "sensacion_termica_viento",
+  "avisos_obligatorios": [
+   "Ceci est une estimation indicative"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "temperatura": -10,
+     "viento": 30
+    },
+    "esperado": -19.49,
+    "esperado_detalle": {
+     "sensacion_f": -3.09,
+     "diferencia": -9.49
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos; la tabla de AEMET da −19 °C para −10 °C y 30 km/h"
+   },
+   {
+    "entrada": {
+     "temperatura": 0,
+     "viento": 10
+    },
+    "esperado": -3.3,
+    "esperado_detalle": {
+     "sensacion_f": 26.07,
+     "diferencia": -3.3
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS convertida a °C y km/h; la tabla de AEMET da −3 °C"
+   },
+   {
+    "entrada": {
+     "temperatura": -20,
+     "viento": 50
+    },
+    "esperado": -35.37,
+    "esperado_detalle": {
+     "sensacion_f": -31.66,
+     "diferencia": -15.37
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos; la tabla de AEMET da −35 °C"
+   },
+   {
+    "entrada": {
+     "temperatura": 10,
+     "viento": 5
+    },
+    "esperado": 9.77,
+    "esperado_detalle": {
+     "sensacion_f": 49.58,
+     "diferencia": -0.23
+    },
+    "origen": "Límite superior de temperatura (10 °C) con viento de 5 km/h, algo por encima del umbral (4,8 km/h); recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": 5,
+     "viento": 20
+    },
+    "esperado": 1.08,
+    "esperado_detalle": {
+     "sensacion_f": 33.95,
+     "diferencia": -3.92
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS"
+   },
+   {
+    "entrada": {
+     "temperatura": -50,
+     "viento": 80
+    },
+    "esperado": -80.79,
+    "esperado_detalle": {
+     "sensacion_f": -113.42,
+     "diferencia": -30.79
+    },
+    "origen": "Límite inferior de temperatura admitido (−50 °C); la tabla de AEMET da −81 °C para −50 °C y 80 km/h; recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": -30,
+     "viento": 15
+    },
+    "esperado": -41.37,
+    "esperado_detalle": {
+     "sensacion_f": -42.47,
+     "diferencia": -11.37
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS"
+   }
+  ],
+  "calculadora": "sensacion_termica_viento",
+  "idioma": "fr",
+  "pais": "FR",
+  "referencias": [
+   "Institut royal météorologique de Belgique, «Température sensible» (page ouverte le 21/12/2026): même formule en °C et km/h, «Tg = 13.12 + 0.6215T – 11.37(V0.16) + 0.3965T(V0.16)». https://www.meteo.be/fr/infos/dico-meteo/temperature-sensible",
+   "National Weather Service, «Cold / Wind Chill Chart» (page ouverte le 21/12/2026) : exemple officiel, 0 °F et 15 mph donnent −19 °F. https://www.weather.gov/safety/cold-wind-chill-chart"
+  ]
+ },
+ "cifras_citables": [
+  -113.42,
+  -113.41904645022686,
+  -80.79,
+  -80.78835913901491,
+  -58.0,
+  -50.0,
+  -42.47116698983427,
+  -42.47,
+  -41.37287054990793,
+  -41.37,
+  -35.37,
+  -35.366731513762225,
+  -31.660116724772013,
+  -31.66,
+  -30.79,
+  -30.788359139014915,
+  -30.0,
+  -22.0,
+  -20.0,
+  -19.494718940442564,
+  -19.49,
+  -15.37,
+  -15.366731513762225,
+  -11.37287054990793,
+  -11.37,
+  -10.0,
+  -9.494718940442564,
+  -9.49,
+  -4.0,
+  -3.92,
+  -3.916663551501192,
+  -3.3,
+  -3.2968443607048985,
+  -3.0904940927966162,
+  -3.09,
+  -0.23262662767152165,
+  -0.23,
+  0.0,
+  0.16,
+  0.23,
+  0.23262662767152165,
+  0.4275,
+  0.6215,
+  1.0,
+  1.08,
+  1.0833364484988077,
+  1.609344,
+  1.8,
+  3.0,
+  3.09,
+  3.0904940927966162,
+  3.1068559611866697,
+  3.2968443607048985,
+  3.3,
+  3.916663551501192,
+  3.92,
+  4.0,
+  5.0,
+  6.2137119223733395,
+  9.32056788356001,
+  9.49,
+  9.494718940442564,
+  9.767373372328478,
+  9.77,
+  10.0,
+  11.0,
+  11.37,
+  11.37287054990793,
+  12.0,
+  12.427423844746679,
+  13.0,
+  14.0,
+  15.0,
+  15.000000000000002,
+  15.366731513762225,
+  15.37,
+  18.64113576712002,
+  19.0,
+  19.49,
+  19.494718940442564,
+  20.0,
+  21.0,
+  22.0,
+  26.065680150731183,
+  26.07,
+  30.0,
+  30.000000000000004,
+  30.788359139014915,
+  30.79,
+  31.068559611866696,
+  31.66,
+  31.660116724772013,
+  32.0,
+  33.95,
+  33.950005607297854,
+  35.0,
+  35.366731513762225,
+  35.37,
+  35.74,
+  35.75,
+  41.0,
+  41.37,
+  41.37287054990793,
+  42.47,
+  42.47116698983427,
+  49.58,
+  49.58127207019126,
+  49.709695378986716,
+  50.0,
+  58.0,
+  80.0,
+  80.78835913901491,
+  80.79,
+  113.41904645022686,
+  113.42,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}

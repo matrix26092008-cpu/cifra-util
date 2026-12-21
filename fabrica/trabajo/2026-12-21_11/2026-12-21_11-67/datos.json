@@ -1,0 +1,206 @@
+{
+ "calculadora": {
+  "id": "sensacion_termica_viento__en-us",
+  "descripcion": "Wind chill (feels-like temperature in cold, windy weather) from air temperature and wind speed, using the National Weather Service formula.",
+  "fuente": "NOAA / National Weather Service (NWS), Weather Prediction Center, Meteorological Calculators and wind chill FAQ: «Wind chill (ºF) = 35.74 + 0.6215T − 35.75(V^0.16) + 0.4275T(V^0.16)», with T in °F and V in mph, defined only for temperatures at or below 50 °F and wind speeds above 3 mph",
+  "url_fuente": "https://www.weather.gov/epz/wxcalc_rh",
+  "tipo_fuente": "oficial",
+  "formula": "Wind chill (°F) = 35.74 + 0.6215·T − 35.75·V^0.16 + 0.4275·T·V^0.16, with T in °F and V in mph (NWS). Defined for T ≤ 50 °F and V > 3 mph. The calculator converts units (°F = 1.8·°C + 32; 1 mph = 1.609344 km/h) and returns the result in the chosen temperature unit. Example: 0 °F and 15 mph give −19 °F.",
+  "verificado_el": "2026-12-21",
+  "modulo": "sensacion_termica_viento",
+  "avisos_obligatorios": [
+   "This is a rough estimate"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "temperatura_f": 0,
+     "viento_mph": 15
+    },
+    "esperado": -19.4,
+    "esperado_detalle": {
+     "sensacion_f": -19.4,
+     "diferencia": -19.4
+    },
+    "origen": "Ejemplo oficial del NWS (weather.gov/safety/cold-wind-chill-chart): 0 °F con viento de 15 mph da −19 °F; valor exacto recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura_f": 50,
+     "viento_mph": 4
+    },
+    "esperado": 48.87,
+    "esperado_detalle": {
+     "sensacion_f": 48.87,
+     "diferencia": -1.13
+    },
+    "origen": "Límite superior de la fórmula (50 °F) con viento algo mayor de 3 mph; recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura_f": 32,
+     "viento_mph": 10
+    },
+    "esperado": 23.73,
+    "esperado_detalle": {
+     "sensacion_f": 23.73,
+     "diferencia": -8.27
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS"
+   },
+   {
+    "entrada": {
+     "temperatura_f": -20,
+     "viento_mph": 30
+    },
+    "esperado": -53.03,
+    "esperado_detalle": {
+     "sensacion_f": -53.03,
+     "diferencia": -33.03
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS"
+   },
+   {
+    "entrada": {
+     "temperatura_f": 20,
+     "viento_mph": 25
+    },
+    "esperado": 2.65,
+    "esperado_detalle": {
+     "sensacion_f": 2.65,
+     "diferencia": -17.35
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos sobre la fórmula del NWS"
+   },
+   {
+    "entrada": {
+     "temperatura_f": -58,
+     "viento_mph": 100
+    },
+    "esperado": -126.8,
+    "esperado_detalle": {
+     "sensacion_f": -126.8,
+     "diferencia": -68.8
+    },
+    "origen": "Límites inferior de temperatura (−58 °F) y superior de viento (100 mph) admitidos; recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura_f": 10,
+     "viento_mph": 3.5
+    },
+    "esperado": 3.49,
+    "esperado_detalle": {
+     "sensacion_f": 3.49,
+     "diferencia": -6.51
+    },
+    "origen": "Viento apenas por encima del umbral de 3 mph; recalculado con Decimal de 50 dígitos"
+   }
+  ],
+  "calculadora": "sensacion_termica_viento",
+  "idioma": "en-us",
+  "pais": "US",
+  "referencias": [
+   "National Weather Service, «Cold / Wind Chill Chart» (weather.gov/safety/cold-wind-chill-chart, page opened on 12/21/2026): the official example of 0 °F and 15 mph giving a wind chill of −19 °F. https://www.weather.gov/safety/cold-wind-chill-chart"
+  ]
+ },
+ "cifras_citables": [
+  -126.80343424255784,
+  -126.8,
+  -88.22413013475436,
+  -68.80343424255784,
+  -68.8,
+  -58.0,
+  -53.03,
+  -53.02841296896488,
+  -50.0,
+  -47.23800720498049,
+  -33.03,
+  -33.02841296896488,
+  -28.88888888888889,
+  -28.55441894888688,
+  -20.0,
+  -19.4,
+  -19.397954107996384,
+  -17.77777777777778,
+  -17.353883725534686,
+  -17.35,
+  -16.307713180852602,
+  -15.836472525544782,
+  -12.222222222222221,
+  -8.272855740362619,
+  -8.27,
+  -6.666666666666666,
+  -6.51,
+  -6.5056505459806075,
+  -4.596030966868121,
+  -1.13,
+  -1.1297516404606682,
+  0.0,
+  1.0,
+  1.1297516404606682,
+  1.13,
+  2.646116274465312,
+  2.65,
+  3.0,
+  3.49,
+  3.4943494540193925,
+  3.5,
+  4.0,
+  4.596030966868121,
+  5.632704,
+  6.437376,
+  6.5056505459806075,
+  6.51,
+  6.666666666666666,
+  8.27,
+  8.272855740362619,
+  9.372360199744072,
+  10.0,
+  12.0,
+  12.222222222222221,
+  15.0,
+  15.836472525544782,
+  16.09344,
+  16.307713180852602,
+  17.35,
+  17.353883725534686,
+  17.77777777777778,
+  19.0,
+  19.397954107996384,
+  19.4,
+  20.0,
+  21.0,
+  23.72714425963738,
+  23.73,
+  24.14016,
+  25.0,
+  28.55441894888688,
+  28.88888888888889,
+  30.0,
+  32.0,
+  33.02841296896488,
+  33.03,
+  35.0,
+  40.2336,
+  47.23800720498049,
+  48.28032,
+  48.87,
+  48.87024835953933,
+  50.0,
+  53.02841296896488,
+  53.03,
+  58.0,
+  68.8,
+  68.80343424255784,
+  88.22413013475436,
+  100.0,
+  126.8,
+  126.80343424255784,
+  160.9344,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}

@@ -1,0 +1,235 @@
+{
+ "calculadora": {
+  "id": "punto_rocio_humedad",
+  "descripcion": "Punto de rocío a partir de la temperatura del aire y la humedad relativa, o humedad relativa a partir del punto de rocío, con la fórmula de Magnus-Tetens del NWS/NOAA.",
+  "fuente": "NOAA / Servicio Meteorológico Nacional de EE. UU. (NWS), calculadoras meteorológicas, «Vapor Pressure»: es = 6.11 × 10^(7.5·T / (237.3 + T)) hPa y HR = e / es × 100, con T en °C",
+  "url_fuente": "https://www.weather.gov/media/epz/wxcalc/vaporPressure.pdf",
+  "tipo_fuente": "oficial",
+  "formula": "Presión de vapor de saturación: es(T) = 6,11 · 10^(7,5·T / (237,3 + T)) hPa, con T en °C. Humedad relativa: HR = es(Td) / es(T) · 100. Punto de rocío: Td = 237,3 · ln(e / 6,11) / (7,5 · ln 10 − ln(e / 6,11)), con e = es(T) · HR / 100. °C = (°F − 32) / 1,8. Ejemplo: 20 °C y 50 % dan un punto de rocío de 9,27 °C.",
+  "verificado_el": "2026-12-21",
+  "modulo": "punto_rocio_humedad",
+  "avisos_obligatorios": [
+   "Es un cálculo orientativo"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "temperatura": 20,
+     "humedad": 50
+    },
+    "esperado": 9.27,
+    "esperado_detalle": {
+     "presion_vapor": 11.69,
+     "rocio_c": 9.27
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos: el rocío se halla por bisección sobre es(Td) = HR · es(T), sin usar la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "temperatura": 25,
+     "humedad": 100
+    },
+    "esperado": 25.0,
+    "esperado_detalle": {
+     "presion_vapor": 31.69,
+     "rocio_c": 25.0
+    },
+    "origen": "Caso límite: con 100 % de humedad el punto de rocío es la propia temperatura (25 °C)"
+   },
+   {
+    "entrada": {
+     "temperatura": 30,
+     "humedad": 60
+    },
+    "esperado": 21.38,
+    "esperado_detalle": {
+     "presion_vapor": 25.46,
+     "rocio_c": 21.38
+    },
+    "origen": "Rocío por bisección sobre la presión de vapor del NWS, Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": -10,
+     "humedad": 80
+    },
+    "esperado": -12.78,
+    "esperado_detalle": {
+     "presion_vapor": 2.29,
+     "rocio_c": -12.78
+    },
+    "origen": "Temperatura bajo cero: rocío por bisección, Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": 40,
+     "humedad": 1
+    },
+    "esperado": -25.88,
+    "esperado_detalle": {
+     "presion_vapor": 0.74,
+     "rocio_c": -25.88
+    },
+    "origen": "Humedad mínima admitida (1 %): rocío por bisección, Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": 5,
+     "humedad": 30
+    },
+    "esperado": -11.1,
+    "esperado_detalle": {
+     "presion_vapor": 2.62,
+     "rocio_c": -11.1
+    },
+    "origen": "Rocío por bisección sobre la presión de vapor del NWS, Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": 20,
+     "rocio": 10
+    },
+    "esperado": 52.52,
+    "esperado_detalle": {
+     "presion_vapor": 12.28,
+     "rocio_c": 10.0
+    },
+    "origen": "Humedad relativa = es(Td)/es(T) · 100 con la presión de vapor del NWS, Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": 30,
+     "rocio": 20
+    },
+    "esperado": 55.11,
+    "esperado_detalle": {
+     "presion_vapor": 23.39,
+     "rocio_c": 20.0
+    },
+    "origen": "Humedad relativa por cociente de presiones de vapor, Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": 25,
+     "rocio": 25
+    },
+    "esperado": 100.0,
+    "esperado_detalle": {
+     "presion_vapor": 31.69,
+     "rocio_c": 25.0
+    },
+    "origen": "Caso límite: punto de rocío igual a la temperatura, humedad del 100 %"
+   },
+   {
+    "entrada": {
+     "temperatura": 0,
+     "rocio": -5
+    },
+    "esperado": 68.96,
+    "esperado_detalle": {
+     "presion_vapor": 4.21,
+     "rocio_c": -5.0
+    },
+    "origen": "Temperatura de 0 °C y rocío bajo cero, Decimal de 50 dígitos"
+   }
+  ],
+  "referencias": [
+   "National Weather Service, «Wet-bulb Temperature and Dewpoint Temperature from Air Temperature and Relative Humidity» (weather.gov/media/epz/wxcalc/wetBulbTdFromRh.pdf, documento abierto el 21/12/2026): da el punto de rocío a partir de la temperatura y la humedad relativa como inversión de la misma fórmula de presión de vapor (constantes 237,3 y 7,5; presión de referencia 611 Pa = 6,11 hPa). https://www.weather.gov/media/epz/wxcalc/wetBulbTdFromRh.pdf"
+  ]
+ },
+ "cifras_citables": [
+  -25.88154304196029,
+  -25.88,
+  -14.586777475528521,
+  -12.78,
+  -12.778857833651493,
+  -11.102150192101442,
+  -11.1,
+  -10.0,
+  -5.0,
+  0.0,
+  3.552713678800501e-15,
+  0.7377377567402509,
+  0.74,
+  1.0,
+  1.8,
+  2.2864978243834746,
+  2.29,
+  2.6177567189240722,
+  2.62,
+  2.778857833651493,
+  2.8581222804793436,
+  4.21,
+  4.213199498762341,
+  5.0,
+  6.0,
+  6.11,
+  7.0,
+  7.5,
+  8.61908821161666,
+  8.725855729746907,
+  8.99805589942731,
+  9.269264346300414,
+  9.27,
+  10.0,
+  10.730735653699586,
+  11.1,
+  11.102150192101442,
+  11.69,
+  11.694678421549668,
+  12.0,
+  12.016129654217405,
+  12.28,
+  12.283343142218987,
+  12.778857833651493,
+  12.78,
+  14.0,
+  14.586777475528521,
+  16.10215019210144,
+  20.0,
+  21.0,
+  21.38,
+  21.38091178838334,
+  23.0,
+  23.389356843099335,
+  23.39,
+  24.999999999999996,
+  25.0,
+  25.46,
+  25.46497782793014,
+  25.88,
+  25.88154304196029,
+  30.0,
+  31.686302003674946,
+  31.69,
+  32.0,
+  40.0,
+  41.0,
+  42.441629713216905,
+  48.68467582334075,
+  50.0,
+  52.5168059327933,
+  52.52,
+  55.10946917247047,
+  55.11,
+  60.0,
+  65.88154304196028,
+  68.0,
+  68.95580194373717,
+  68.96,
+  70.48564121909001,
+  73.77377567402509,
+  77.0,
+  80.0,
+  86.0,
+  100.0,
+  104.0,
+  237.0,
+  237.3,
+  611.0,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}

@@ -1,0 +1,216 @@
+{
+ "calculadora": {
+  "id": "indice_calor__en-gb",
+  "descripcion": "Heat index (feels-like temperature in hot weather) from air temperature and relative humidity, using the Rothfusz regression and the NWS/NOAA adjustments.",
+  "fuente": "NOAA / US National Weather Service (NWS), Weather Prediction Center, «The Heat Index Equation»: the Rothfusz regression (NWS Technical Attachment SR 90-23, 1990) with the low- and high-humidity adjustments and the simple Steadman formula",
+  "url_fuente": "https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml",
+  "tipo_fuente": "oficial",
+  "formula": "HI = −42.379 + 2.04901523·T + 10.14333127·RH − 0.22475541·T·RH − 0.00683783·T² − 0.05481717·RH² + 0.00122874·T²·RH + 0.00085282·T·RH² − 0.00000199·T²·RH², with T in °F and RH in %. NWS adjustments: subtract ((13 − RH)/4)·√((17 − |T − 95|)/17) if RH < 13% and T is between 80 and 112 °F; add ((RH − 85)/10)·((87 − T)/5) if RH > 85% and T is between 80 and 87 °F. If the average of T and the simple formula 0.5·(T + 61 + 1.2·(T − 68) + 0.094·RH) is below 80 °F, the simple formula is used. °F = 1.8·°C + 32. Example: 96 °F and 65% give 121 °F.",
+  "verificado_el": "2026-12-21",
+  "modulo": "indice_calor",
+  "avisos_obligatorios": [
+   "This is a rough estimate"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "temperatura": 35,
+     "humedad": 50
+    },
+    "esperado": 40.68,
+    "esperado_detalle": {
+     "sensacion_f": 105.22,
+     "aplica_tabla": true
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos sobre la regresión del NWS (95 °F); la tabla de AEMET da 41 °C en 35 °C y 50 % de humedad"
+   },
+   {
+    "entrada": {
+     "temperatura": 27,
+     "humedad": 40
+    },
+    "esperado": 26.86,
+    "esperado_detalle": {
+     "sensacion_f": 80.35,
+     "aplica_tabla": true
+    },
+    "origen": "Esquina de la tabla de AEMET (27 °C, 40 %): 80,6 °F; recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": 30,
+     "humedad": 70
+    },
+    "esperado": 35.04,
+    "esperado_detalle": {
+     "sensacion_f": 95.07,
+     "aplica_tabla": true
+    },
+    "origen": "Regresión de Rothfusz del NWS (86 °F, sin ajustes) recalculada con Decimal de 50 dígitos; la tabla de AEMET da 35 °C"
+   },
+   {
+    "entrada": {
+     "temperatura": 38,
+     "humedad": 10
+    },
+    "esperado": 34.73,
+    "esperado_detalle": {
+     "sensacion_f": 94.51,
+     "aplica_tabla": false
+    },
+    "origen": "Ajuste por aire seco del NWS (HR < 13 % y 80 a 112 °F), recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": 29,
+     "humedad": 90
+    },
+    "esperado": 37.23,
+    "esperado_detalle": {
+     "sensacion_f": 99.02,
+     "aplica_tabla": true
+    },
+    "origen": "Ajuste por aire muy húmedo del NWS (HR > 85 % y 80 a 87 °F), recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": 20,
+     "humedad": 50
+    },
+    "esperado": 19.36,
+    "esperado_detalle": {
+     "sensacion_f": 66.85,
+     "aplica_tabla": false
+    },
+    "origen": "Límite inferior admitido (20 °C = 68 °F): fórmula simple de Steadman, recalculada con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": 43,
+     "humedad": 60
+    },
+    "esperado": 75.78,
+    "esperado_detalle": {
+     "sensacion_f": 168.4,
+     "aplica_tabla": true
+    },
+    "origen": "Cerca del límite superior de la tabla del NWS (109,4 °F), recalculado con Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura": 50,
+     "humedad": 100
+    },
+    "esperado": 206.15,
+    "esperado_detalle": {
+     "sensacion_f": 403.08,
+     "aplica_tabla": false
+    },
+    "origen": "Límite superior admitido (50 °C = 122 °F, 100 %): fuera de la tabla del NWS, solo orientativo; recalculado con Decimal de 50 dígitos"
+   }
+  ],
+  "calculadora": "indice_calor",
+  "idioma": "en-gb",
+  "pais": "GB",
+  "referencias": [
+   "Met Office, «Wind chill factor» (page opened on 21/12/2026): says its «feels like» temperature applies the heat index when temperatures are higher; it does not publish the coefficients, so the formula used here is the NWS one. https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/wind-chill-factor",
+   "National Weather Service, «Heat Safety» (page opened on 21/12/2026): the official example of 96 °F and 65% humidity giving a heat index of 121 °F. https://www.weather.gov/safety/heat-index"
+  ]
+ },
+ "cifras_citables": [
+  -3.27296849263152,
+  -0.6388888888888928,
+  -0.619534929936775,
+  -0.13682688044439573,
+  0.0,
+  0.13682688044439573,
+  0.2799999999999997,
+  0.619534929936775,
+  0.6388888888888928,
+  1.0,
+  2.0,
+  3.27296849263152,
+  4.0,
+  5.0,
+  5.038017555555463,
+  5.675428944444484,
+  8.231189815999826,
+  10.0,
+  12.0,
+  13.0,
+  17.0,
+  19.36,
+  19.361111111111107,
+  20.0,
+  21.0,
+  23.0,
+  26.86,
+  26.8631731195556,
+  26.999999999999996,
+  27.0,
+  29.0,
+  30.0,
+  32.0,
+  32.77925878177787,
+  34.72703150736848,
+  34.73,
+  35.0,
+  35.03801755555546,
+  35.04,
+  37.23,
+  37.23118981599983,
+  38.0,
+  40.0,
+  40.675428944444484,
+  40.68,
+  43.0,
+  50.0,
+  60.0,
+  61.0,
+  65.0,
+  66.85,
+  68.0,
+  70.0,
+  75.77925878177787,
+  75.78,
+  80.0,
+  80.35,
+  80.35371161520008,
+  80.6,
+  84.2,
+  85.0,
+  86.0,
+  87.0,
+  90.0,
+  94.0,
+  94.50865671326326,
+  94.51,
+  95.0,
+  95.06843159999984,
+  95.07,
+  96.0,
+  99.01614166879969,
+  99.02,
+  100.0,
+  100.4,
+  105.21577210000007,
+  105.22,
+  109.4,
+  112.0,
+  121.0,
+  122.0,
+  156.1541318555557,
+  168.4,
+  168.40266580720018,
+  206.15,
+  206.1541318555557,
+  403.0774373400003,
+  403.08,
+  1990.0,
+  2026.0,
+  42379.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}

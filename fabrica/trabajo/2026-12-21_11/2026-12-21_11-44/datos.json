@@ -1,0 +1,186 @@
+{
+ "calculadora": {
+  "id": "velocidad_conversion__fr",
+  "descripcion": "Convertit une vitesse entre km/h, miles par heure (mph), mètres par seconde et nœuds avec les définitions exactes de l'heure, du mile international et du mille marin.",
+  "fuente": "BIPM (Bureau international des poids et mesures) : Le Système international d'unités (SI), brochure, 9e édition, tableau 8 (mille marin = 1852 m ; nœud = 1852/3600 m/s ; heure = 3600 s), et NIST SP 811, annexe B.8 pour le mile international",
+  "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "BIPM, The International System of Units (SI), 9e édition, tableaux 6 et 8 (PDF ouvert et lu le 21/12/2026 ; en anglais) : «1 h = 60 min = 3600 s», «1 nautical mile = 1852 m» et «knot: 1 nautical mile per hour = (1852/3600) m/s». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+   "NIST SP 811, annexe B.8 (page ouverte et lue le 21/12/2026 ; en anglais) : «mile per hour (mi/h) → meter per second (m/s): 4.4704 E-01» et «→ kilometer per hour (km/h): 1.609 344 E+00». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+  ],
+  "formula": "Tout passe par m/s : 1 km/h = 1000/3600 m/s ; 1 mph = 1609,344/3600 m/s = 0,44704 m/s ; 1 kn = 1852/3600 m/s. Résultat = valeur · (m/s de l'unité de départ) / (m/s de l'unité d'arrivée)",
+  "verificado_el": "2026-12-21",
+  "modulo": "velocidad_conversion",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "valor": 100,
+     "de": "kmh",
+     "a": "mph"
+    },
+    "esperado": 62.137119,
+    "esperado_detalle": {
+     "kmh": 100.0,
+     "mph": 62.137119,
+     "ms": 27.777778,
+     "kn": 53.99568
+    },
+    "origen": "NIST SP 811 B.8: 1 mi/h = 1,609 344 km/h exacto; 100 / 1,609344 = 62,137119 mph; 100 / 3,6 = 27,777778 m/s; 100 / 1,852 = 53,995680 kn (1 kn = 1,852 km/h)"
+   },
+   {
+    "entrada": {
+     "valor": 60,
+     "de": "mph",
+     "a": "kmh"
+    },
+    "esperado": 96.56064,
+    "esperado_detalle": {
+     "kmh": 96.56064,
+     "mph": 60.0,
+     "ms": 26.8224,
+     "kn": 52.138575
+    },
+    "origen": "NIST SP 811 B.8: 60 · 1,609344 = 96,56064 km/h; 60 · 0,44704 = 26,8224 m/s; 96,56064 / 1,852 = 52,138… kn"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "kn",
+     "a": "kmh"
+    },
+    "esperado": 1.852,
+    "esperado_detalle": {
+     "kmh": 1.852,
+     "mph": 1.150779,
+     "ms": 0.514444,
+     "kn": 1.0
+    },
+    "origen": "BIPM/BOE: 1 milla náutica = 1852 m recorrida en 1 h = 1,852 km/h; 1852/3600 = 0,514444 m/s; 1,852 / 1,609344 = 1,150779 mph"
+   },
+   {
+    "entrada": {
+     "valor": 10,
+     "de": "ms",
+     "a": "kmh"
+    },
+    "esperado": 36.0,
+    "esperado_detalle": {
+     "kmh": 36.0,
+     "mph": 22.369363,
+     "ms": 10.0,
+     "kn": 19.438445
+    },
+    "origen": "1 m/s = 3600 m/h = 3,6 km/h, luego 10 m/s = 36 km/h; 10 / 0,44704 = 22,369363 mph; 10 / 0,514444 = 19,438445 kn"
+   },
+   {
+    "entrada": {
+     "valor": 0,
+     "de": "kmh",
+     "a": "mph"
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "kmh": 0.0,
+     "mph": 0.0,
+     "ms": 0.0,
+     "kn": 0.0
+    },
+    "origen": "Límite: velocidad 0; cualquier factor por 0 da 0 en todas las unidades"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "mph",
+     "a": "ms"
+    },
+    "esperado": 0.44704,
+    "esperado_detalle": {
+     "kmh": 1.609344,
+     "mph": 1.0,
+     "ms": 0.44704,
+     "kn": 0.868976
+    },
+    "origen": "NIST SP 811 B.8: «mile per hour → meter per second: 4.4704 E-01» exacto; 0,44704 · 3,6 = 1,609344 km/h"
+   },
+   {
+    "entrada": {
+     "valor": 130,
+     "de": "kmh",
+     "a": "mph"
+    },
+    "esperado": 80.778255,
+    "esperado_detalle": {
+     "kmh": 130.0,
+     "mph": 80.778255,
+     "ms": 36.111111,
+     "kn": 70.194384
+    },
+    "origen": "130 / 1,609344 = 80,778… mph; 130 / 3,6 = 36,111111 m/s; 130 / 1,852 = 70,194… kn"
+   }
+  ],
+  "calculadora": "velocidad_conversion",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "cifras_citables": [
+  0.0,
+  0.44704,
+  0.514444,
+  0.5144444444444445,
+  0.868976,
+  0.8689762419006479,
+  1.0,
+  1.150779,
+  1.1507794480235425,
+  1.609344,
+  1.852,
+  4.0,
+  6.0,
+  8.0,
+  9.0,
+  10.0,
+  12.0,
+  19.43844492440605,
+  19.438445,
+  21.0,
+  22.369362920544024,
+  22.369363,
+  26.8224,
+  27.77777777777778,
+  27.777778,
+  36.0,
+  36.111111,
+  36.111111111111114,
+  52.13857451403888,
+  52.138575,
+  53.99568,
+  53.99568034557235,
+  60.0,
+  62.137119,
+  62.1371192237334,
+  70.194384,
+  70.19438444924405,
+  80.77825499085341,
+  80.778255,
+  96.56064,
+  100.0,
+  130.0,
+  344.0,
+  811.0,
+  1000.0,
+  1609.0,
+  1609.344,
+  1852.0,
+  2026.0,
+  3600.0,
+  20126.0,
+  41483022.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}

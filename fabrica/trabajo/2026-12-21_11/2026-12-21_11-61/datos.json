@@ -1,0 +1,201 @@
+{
+ "calculadora": {
+  "id": "punto_rocio_humedad__en-us",
+  "descripcion": "Dew point from air temperature and relative humidity, or relative humidity from the dew point, using the Magnus-Tetens formula published by the NWS/NOAA.",
+  "fuente": "NOAA / National Weather Service (NWS), meteorological calculators, «Vapor Pressure»: es = 6.11 × 10^(7.5·T / (237.3 + T)) hPa and RH = e / es × 100, with T in °C",
+  "url_fuente": "https://www.weather.gov/media/epz/wxcalc/vaporPressure.pdf",
+  "tipo_fuente": "oficial",
+  "formula": "Saturation vapor pressure: es(T) = 6.11 · 10^(7.5·T / (237.3 + T)) hPa, with T in °C. Relative humidity: RH = es(Td) / es(T) · 100. Dew point: Td = 237.3 · ln(e / 6.11) / (7.5 · ln 10 − ln(e / 6.11)), with e = es(T) · RH / 100. °C = (°F − 32) / 1.8. Example: 68 °F and 50% give a dew point of 48.68 °F.",
+  "verificado_el": "2026-12-21",
+  "modulo": "punto_rocio_humedad",
+  "avisos_obligatorios": [
+   "This is a rough calculation"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "temperatura_f": 68,
+     "humedad": 50
+    },
+    "esperado": 48.68,
+    "esperado_detalle": {
+     "presion_vapor": 11.69,
+     "rocio_c": 9.27
+    },
+    "origen": "Recalculado con Decimal de 50 dígitos: se halla el rocío por bisección sobre es(Td) = HR · es(T), sin usar la fórmula cerrada"
+   },
+   {
+    "entrada": {
+     "temperatura_f": 95,
+     "humedad": 40
+    },
+    "esperado": 66.87,
+    "esperado_detalle": {
+     "presion_vapor": 22.5,
+     "rocio_c": 19.37
+    },
+    "origen": "Rocío por bisección sobre la presión de vapor del NWS, Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura_f": 32,
+     "humedad": 100
+    },
+    "esperado": 32.0,
+    "esperado_detalle": {
+     "presion_vapor": 6.11,
+     "rocio_c": -0.0
+    },
+    "origen": "Caso límite: con 100 % de humedad el punto de rocío es la propia temperatura (32 °F)"
+   },
+   {
+    "entrada": {
+     "temperatura_f": 86,
+     "humedad": 70
+    },
+    "esperado": 75.06,
+    "esperado_detalle": {
+     "presion_vapor": 29.71,
+     "rocio_c": 23.92
+    },
+    "origen": "Rocío por bisección sobre la presión de vapor del NWS, Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura_f": 14,
+     "humedad": 80
+    },
+    "esperado": 9.0,
+    "esperado_detalle": {
+     "presion_vapor": 2.29,
+     "rocio_c": -12.78
+    },
+    "origen": "Temperatura bajo cero: rocío por bisección, Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura_f": 77,
+     "rocio_f": 59
+    },
+    "esperado": 53.84,
+    "esperado_detalle": {
+     "presion_vapor": 17.06,
+     "rocio_c": 15.0
+    },
+    "origen": "Humedad relativa = es(Td)/es(T) · 100 con la presión de vapor del NWS, Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura_f": 104,
+     "rocio_f": 50
+    },
+    "esperado": 16.65,
+    "esperado_detalle": {
+     "presion_vapor": 12.28,
+     "rocio_c": 10.0
+    },
+    "origen": "Humedad relativa por cociente de presiones de vapor, Decimal de 50 dígitos"
+   },
+   {
+    "entrada": {
+     "temperatura_f": 50,
+     "rocio_f": 50
+    },
+    "esperado": 100.0,
+    "esperado_detalle": {
+     "presion_vapor": 12.28,
+     "rocio_c": 10.0
+    },
+    "origen": "Caso límite: punto de rocío igual a la temperatura, humedad del 100 %"
+   }
+  ],
+  "calculadora": "punto_rocio_humedad",
+  "idioma": "en-us",
+  "pais": "US",
+  "referencias": [
+   "National Weather Service, «Wet-bulb Temperature and Dewpoint Temperature from Air Temperature and Relative Humidity» (weather.gov/media/epz/wxcalc/wetBulbTdFromRh.pdf, document opened on 12/21/2026): gives the dew point from temperature and relative humidity as the inversion of the same vapor-pressure formula (constants 237.3 and 7.5, reference pressure 611 Pa = 6.11 hPa). https://www.weather.gov/media/epz/wxcalc/wetBulbTdFromRh.pdf"
+  ]
+ },
+ "cifras_citables": [
+  -12.78,
+  -12.778857833651493,
+  -10.0,
+  -0.0,
+  1.0,
+  2.2864978243834746,
+  2.29,
+  2.8581222804793436,
+  5.001944100572688,
+  6.0,
+  6.11,
+  7.0,
+  8.99805589942731,
+  9.0,
+  9.269264346300414,
+  9.27,
+  10.0,
+  10.939068829409596,
+  11.69,
+  11.694678421549668,
+  12.0,
+  12.28,
+  12.283343142218987,
+  12.778857833651493,
+  12.78,
+  14.0,
+  15.0,
+  16.65,
+  16.650012867029947,
+  17.05842581081802,
+  17.06,
+  18.0,
+  19.315324176659256,
+  19.37,
+  19.372633031350976,
+  20.0,
+  21.0,
+  22.49632017198427,
+  22.5,
+  23.389356843099335,
+  23.92,
+  23.92273953921689,
+  25.0,
+  28.129260543568243,
+  29.70914079925183,
+  29.71,
+  30.0,
+  31.686302003674946,
+  32.0,
+  35.0,
+  40.0,
+  42.441629713216905,
+  48.0,
+  48.68,
+  48.68467582334075,
+  50.0,
+  53.83533177471956,
+  53.84,
+  54.0,
+  56.24080042996068,
+  59.0,
+  66.87,
+  66.87073945643175,
+  68.0,
+  70.0,
+  73.77377567402509,
+  75.06,
+  75.06093117059041,
+  77.0,
+  80.0,
+  86.0,
+  95.0,
+  100.0,
+  104.0,
+  237.0,
+  611.0,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}
