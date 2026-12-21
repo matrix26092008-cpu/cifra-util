@@ -1,0 +1,76 @@
+{
+ "meta": {
+  "nombre_corto": "Calcolatore del costo di ricarica di un'auto elettrica",
+  "aviso_titulo": "Valore indicativo, non è la tua bolletta.",
+  "aviso_texto": "Il consumo reale di un'auto elettrica cambia con velocità, temperatura, percorso, carico e stile di guida, e il prezzo del kWh dipende dal tuo contratto o dalla colonnina pubblica. Consumo, prezzo e perdite di ricarica li inserisci tu, con i tuoi dati: qui non ci sono valori di riferimento. La bolletta comprende inoltre quota fissa, imposte e altre voci che questo calcolatore non somma.",
+  "nota_metodo": "L'ARERA, nella Relazione 417/2024/I/eel, indica come caratteristiche medie dei veicoli elettrici circolanti in Italia una batteria stimabile in 53 kWh e un consumo di 15,2 kWh/100 km, da cui un'autonomia media di 350 km con una ricarica completa. Da qui: i kWh dalla rete sono i chilometri divisi per 100, per il consumo in kWh ogni 100 km, più le perdite di ricarica che indichi (0 se non le conosci), e il costo è quei kWh per il prezzo del kWh. Il documento non descrive la moltiplicazione per il prezzo né le perdite di ricarica: sono aritmetica e un'aggiunta nostra. Il tuo caso concreto può essere diverso.",
+  "formula_html": "kWh dalla rete = km / 100 × consumo (kWh/100 km) × (1 + perdite / 100). Costo = kWh dalla rete × prezzo del kWh.",
+  "app_categoria": "UtilitiesApplication"
+ },
+ "t": {
+  "titulo": "Calcola quanto costa ricaricare la tua auto elettrica",
+  "ejemplo": "Valori di esempio: sostituiscili con i tuoi, soprattutto il consumo e il prezzo del kWh.",
+  "u_dist": "km",
+  "u_cons": "kWh/100 km",
+  "km": "Chilometri che vuoi percorrere",
+  "consumo": "Consumo dell'auto",
+  "ayuda_consumo": "In kWh ogni 100 km: lo trovi nella scheda del costruttore o nel computer di bordo. Qui è un valore di esempio.",
+  "precio": "Prezzo del kWh",
+  "ayuda_precio": "Guarda il prezzo del tuo contratto o della colonnina di ricarica. Qui è un valore di esempio.",
+  "perdidas": "Perdite di ricarica (facoltativo)",
+  "ayuda_perdidas": "Energia in più che esce dalla rete e non arriva alla batteria. Lascia 0 se non la conosci.",
+  "res_coste": "Costo della ricarica",
+  "nota_cifra": "Per {k} km, senza quota fissa e altre voci",
+  "res_kwh": "Energia dalla rete",
+  "res_100": "Ogni 100 km",
+  "res_km": "Ogni chilometro",
+  "graf_titulo": "Costo in base ai chilometri, con questo consumo e prezzo",
+  "tabla_resumen": "Vedi la tabella per distanza",
+  "th_dist": "Distanza",
+  "th_coste": "Costo",
+  "aria_graf": "Costo della ricarica per 100, 500, 1.000 e 10.000 km con il consumo e il prezzo indicati",
+  "voz": "Servono {k} kWh dalla rete, con un costo di {c}."
+ },
+ "err": {
+  "km": "I chilometri devono essere compresi tra 0 e 1.000.000.",
+  "consumo_kwh_100km": "Il consumo deve essere maggiore di 0 e non superare 100 kWh/100 km.",
+  "precio_kwh": "Il prezzo del kWh deve essere compreso tra 0 e 10.",
+  "perdidas_pct": "Le perdite devono essere comprese tra 0 e 100 %."
+ },
+ "cfg": {
+  "campos": {
+   "km": {
+    "min": 0,
+    "max": 1000000,
+    "rmin": 0,
+    "rmax": 30000,
+    "paso_rango": 100,
+    "valor": 1000
+   },
+   "consumo_kwh_100km": {
+    "min": 0.1,
+    "max": 100,
+    "rmin": 8,
+    "rmax": 30,
+    "paso_rango": 0.5,
+    "valor": 15.2
+   },
+   "precio_kwh": {
+    "min": 0,
+    "max": 10,
+    "rmin": 0,
+    "rmax": 0.8,
+    "paso_rango": 0.01,
+    "valor": 0.25
+   },
+   "perdidas_pct": {
+    "min": 0,
+    "max": 100,
+    "rmin": 0,
+    "rmax": 30,
+    "paso_rango": 1,
+    "valor": 0
+   }
+  }
+ }
+}

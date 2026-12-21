@@ -1,0 +1,76 @@
+{
+ "meta": {
+  "nombre_corto": "Calculateur du coût de recharge d'une voiture électrique",
+  "aviso_titulo": "Valeur indicative, ce n'est pas votre facture.",
+  "aviso_texto": "La consommation réelle d'une voiture électrique change avec la vitesse, la température, le parcours, la charge et le style de conduite, et le prix du kWh dépend de votre contrat ou de la borne publique. Vous saisissez vous-même la consommation, le prix et les pertes de charge, avec vos données : il n'y a ici aucune valeur de référence. Votre facture comprend en plus l'abonnement, les taxes et d'autres postes que ce calculateur n'additionne pas.",
+  "nota_metodo": "Le Médiateur national de l'énergie explique sur énergie-info que la consommation d'électricité liée à la recharge dépend du nombre de kilomètres parcourus et qu'un véhicule électrique consomme en moyenne 18 kWh pour 100 km selon une étude de l'ADEME. De là : les kWh du réseau sont les kilomètres divisés par 100, multipliés par la consommation en kWh pour 100 km, plus les pertes de charge que vous indiquez (0 si vous ne les connaissez pas), et le coût est ces kWh multipliés par le prix du kWh. La fiche ne détaille pas cette multiplication par le prix ni les pertes de charge : c'est de l'arithmétique et notre ajout. Votre situation personnelle peut différer.",
+  "formula_html": "kWh du réseau = km / 100 × consommation (kWh/100 km) × (1 + pertes / 100). Coût = kWh du réseau × prix du kWh.",
+  "app_categoria": "UtilitiesApplication"
+ },
+ "t": {
+  "titulo": "Calculez ce que coûte la recharge de votre voiture électrique",
+  "ejemplo": "Valeurs d'exemple : remplacez-les par les vôtres, surtout la consommation et le prix du kWh.",
+  "u_dist": "km",
+  "u_cons": "kWh/100 km",
+  "km": "Kilomètres que vous voulez parcourir",
+  "consumo": "Consommation de la voiture",
+  "ayuda_consumo": "En kWh pour 100 km : la fiche du constructeur ou l'ordinateur de bord l'indique. Ici, c'est une valeur d'exemple.",
+  "precio": "Prix du kWh",
+  "ayuda_precio": "Regardez le prix de votre contrat ou de la borne de recharge. Ici, c'est une valeur d'exemple.",
+  "perdidas": "Pertes de charge (facultatif)",
+  "ayuda_perdidas": "Énergie supplémentaire qui sort du réseau sans arriver dans la batterie. Laissez 0 si vous ne la connaissez pas.",
+  "res_coste": "Coût de la recharge",
+  "nota_cifra": "Pour {k} km, hors abonnement et autres frais",
+  "res_kwh": "Énergie venant du réseau",
+  "res_100": "Pour 100 km",
+  "res_km": "Pour chaque kilomètre",
+  "graf_titulo": "Coût selon la distance, avec cette consommation et ce prix",
+  "tabla_resumen": "Voir le tableau par distance",
+  "th_dist": "Distance",
+  "th_coste": "Coût",
+  "aria_graf": "Coût de la recharge pour 100, 500, 1 000 et 10 000 km avec la consommation et le prix indiqués",
+  "voz": "Il faut {k} kWh du réseau, pour un coût de {c}."
+ },
+ "err": {
+  "km": "Les kilomètres doivent être compris entre 0 et 1 000 000.",
+  "consumo_kwh_100km": "La consommation doit être supérieure à 0 et ne pas dépasser 100 kWh/100 km.",
+  "precio_kwh": "Le prix du kWh doit être compris entre 0 et 10.",
+  "perdidas_pct": "Les pertes doivent être comprises entre 0 et 100 %."
+ },
+ "cfg": {
+  "campos": {
+   "km": {
+    "min": 0,
+    "max": 1000000,
+    "rmin": 0,
+    "rmax": 30000,
+    "paso_rango": 100,
+    "valor": 1000
+   },
+   "consumo_kwh_100km": {
+    "min": 0.1,
+    "max": 100,
+    "rmin": 8,
+    "rmax": 30,
+    "paso_rango": 0.5,
+    "valor": 18
+   },
+   "precio_kwh": {
+    "min": 0,
+    "max": 10,
+    "rmin": 0,
+    "rmax": 0.6,
+    "paso_rango": 0.01,
+    "valor": 0.25
+   },
+   "perdidas_pct": {
+    "min": 0,
+    "max": 100,
+    "rmin": 0,
+    "rmax": 30,
+    "paso_rango": 1,
+    "valor": 0
+   }
+  }
+ }
+}

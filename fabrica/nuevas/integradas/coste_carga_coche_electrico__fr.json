@@ -1,0 +1,141 @@
+{
+ "formula": {
+  "id": "coste_carga_coche_electrico__fr",
+  "descripcion": "Coût de la recharge d'une voiture électrique pour une distance : kWh du réseau (km/100 × kWh pour 100 km, avec pertes de charge facultatives) multipliés par le prix du kWh saisi par l'utilisateur.",
+  "fuente": "Médiateur national de l'énergie, énergie-info, fiche pratique «Je fais installer une borne de recharge pour un véhicule électrique»: «La consommation électrique liée à la recharge de mon véhicule dépend de la capacité de sa batterie, du nombre de kilomètres parcourus et de la fréquence de recharge. Selon une étude de l'ADEME, un véhicule électrique consomme en moyenne 18 kWh d'électricité pour 100 km»",
+  "url_fuente": "https://www.energie-info.fr/fiche_pratique/je-fais-installer-une-borne-de-rechargement-pour-un-vehicule-electrique/",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Médiateur national de l'énergie, énergie-info, fiche pratique «Je fais installer une borne de recharge pour un véhicule électrique»: «La consommation électrique liée à la recharge de mon véhicule dépend de la capacité de sa batterie, du nombre de kilomètres parcourus et de la fréquence de recharge. Selon une étude de l'ADEME, un véhicule électrique consomme en moyenne 18 kWh d'électricité pour 100 km» (documento abierto y comprobado el 21/12/2026)."
+  ],
+  "formula": "kWh de la red = km / 100 × consumo (kWh/100 km) × (1 + pérdidas / 100); coste = kWh de la red × precio del kWh",
+  "verificado_el": "2026-12-21",
+  "modulo": "coste_carga_coche_electrico",
+  "avisos_obligatorios": [
+   "Valeur indicative"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "km": 50,
+     "consumo_kwh_100km": 18,
+     "precio_kwh": 0.25,
+     "perdidas_pct": 0
+    },
+    "esperado": 2.25,
+    "esperado_detalle": {
+     "kwh": 9.0,
+     "coste_100km": 4.5,
+     "coste_km": 0.045,
+     "kwh_bateria": 9.0
+    },
+    "origen": "À la main : 50 km à 18 kWh/100 km = 9 kWh (dans la fourchette de 6 à 12 kWh pour 40 à 60 km par jour citée par énergie-info) ; 9 × 0,25 € = 2,25 €"
+   },
+   {
+    "entrada": {
+     "km": 0,
+     "consumo_kwh_100km": 18,
+     "precio_kwh": 0.25,
+     "perdidas_pct": 0
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "kwh": 0.0,
+     "coste_100km": 4.5,
+     "coste_km": 0.045,
+     "kwh_bateria": 0.0
+    },
+    "origen": "Cas limite : 0 km exigent 0 kWh et coûtent 0 € ; à la main"
+   },
+   {
+    "entrada": {
+     "km": 250,
+     "consumo_kwh_100km": 18,
+     "precio_kwh": 0,
+     "perdidas_pct": 0
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "kwh": 45.0,
+     "coste_100km": 0.0,
+     "coste_km": 0.0,
+     "kwh_bateria": 45.0
+    },
+    "origen": "Cas limite : borne gratuite (prix 0 €) : 250/100 × 18 = 45 kWh et un coût de 0 € ; à la main"
+   },
+   {
+    "entrada": {
+     "km": 12000,
+     "consumo_kwh_100km": 16,
+     "precio_kwh": 0.2516,
+     "perdidas_pct": 10
+    },
+    "esperado": 531.3792,
+    "esperado_detalle": {
+     "kwh": 2112.0,
+     "coste_100km": 4.42816,
+     "coste_km": 0.044282,
+     "kwh_bateria": 1920.0
+    },
+    "origen": "À la main : 12 000 km = 120 × 16 = 1 920 kWh dans la batterie ; avec 10 % de pertes 1 920 × 1,10 = 2 112 kWh du réseau ; × 0,2516 € = 531,3792 €"
+   },
+   {
+    "entrada": {
+     "km": 500,
+     "consumo_kwh_100km": 25,
+     "precio_kwh": 0.2,
+     "perdidas_pct": 100
+    },
+    "esperado": 50.0,
+    "esperado_detalle": {
+     "kwh": 250.0,
+     "coste_100km": 10.0,
+     "coste_km": 0.1,
+     "kwh_bateria": 125.0
+    },
+    "origen": "Cas limite : 100 % de pertes doublent l'énergie : 500/100 × 25 = 125 kWh dans la batterie, 250 kWh du réseau ; × 0,20 € = 50,00 € ; à la main"
+   },
+   {
+    "entrada": {
+     "km": 100,
+     "consumo_kwh_100km": 18,
+     "precio_kwh": 0.25,
+     "perdidas_pct": 0
+    },
+    "esperado": 4.5,
+    "esperado_detalle": {
+     "kwh": 18.0,
+     "coste_100km": 4.5,
+     "coste_km": 0.045,
+     "kwh_bateria": 18.0
+    },
+    "origen": "À la main : 100 km à 18 kWh/100 km (moyenne citée par énergie-info) = 18 kWh ; × 0,25 € = 4,50 €"
+   }
+  ],
+  "calculadora": "coste_carga_coche_electrico",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "tema": {
+  "id": "calc-coste-carga-coche-electrico-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "coste_carga_coche_electrico__fr",
+  "slug": "calculateur-cout-recharge-voiture-electrique",
+  "titulo_provisional": "Calculateur du coût de recharge d'une voiture électrique",
+  "palabras_clave": [
+   "calculateur coût recharge voiture électrique",
+   "combien coûte la recharge d'une voiture électrique",
+   "coût recharge voiture électrique à domicile",
+   "coût au km voiture électrique",
+   "calculer le coût d'une recharge électrique",
+   "consommation voiture électrique kwh 100 km",
+   "prix recharge voiture électrique",
+   "combien coûte 100 km en voiture électrique"
+  ],
+  "idioma": "fr",
+  "pais": "FR",
+  "grupo": "coche_electrico"
+ },
+ "dominios_nuevos": []
+}

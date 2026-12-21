@@ -7,7 +7,7 @@
       h='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+escapar(T('aria_graf'))+'">';
     f.forEach(function(r,k){
       var y=k*fila+4,w=Math.max(2,(W-ml-mr)*r.coste/max);
-      h+='<text class="cx-txt-f" x="'+(ml-8)+'" y="'+(y+17)+'" text-anchor="end">'+fmt(r.km,0)+' km</text>'
+      h+='<text class="cx-txt-f" x="'+(ml-8)+'" y="'+(y+17)+'" text-anchor="end">'+fmt(r.km,0)+' '+T('u_dist')+'</text>'
         +'<rect class="'+(k===3?'cx-a':'cx-b')+'" x="'+ml+'" y="'+y+'" width="'+w.toFixed(1)+'" height="24" rx="3"/>'
         +'<text class="cx-txt-f" x="'+(ml+w+8).toFixed(1)+'" y="'+(y+17)+'">'+dinero(r.coste,2)+' · '+fmt(r.kwh,r.kwh<10?2:0)+' kWh</text>';
     });
@@ -23,7 +23,7 @@
     $('r-100').textContent=dinero(d.coste_100km,2);
     $('r-km').textContent=dinero(d.coste_km,3);
     var f=filas(e);barras(f);
-    $('r-tabla').innerHTML=f.map(function(r){return '<tr><td>'+fmt(r.km,0)+' km</td><td class="n">'+fmt(r.kwh,2)+'</td><td class="n">'+dinero(r.coste,2)+'</td></tr>';}).join('');
+    $('r-tabla').innerHTML=f.map(function(r){return '<tr><td>'+fmt(r.km,0)+' '+T('u_dist')+'</td><td class="n">'+fmt(r.kwh,2)+'</td><td class="n">'+dinero(r.coste,2)+'</td></tr>';}).join('');
     clearTimeout(voz);voz=setTimeout(function(){$('r-voz').textContent=T('voz',{k:fmt(d.kwh,2),c:dinero(d.coste,2)});},700);
   }
   ids.forEach(function(k){ligarCampo(k,pintar);});

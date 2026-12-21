@@ -1,0 +1,141 @@
+{
+ "formula": {
+  "id": "coste_carga_coche_electrico__en-us",
+  "descripcion": "Cost of charging an electric vehicle for some miles: grid kWh (miles/100 × kWh per 100 miles, with optional charging losses) times the price per kWh that the user enters.",
+  "fuente": "U.S. Department of Energy, Alternative Fuels Data Center, «Charging at Home» (Electricity Costs for Charging): «The fuel efficiency of an EV may be measured in kilowatt-hours (kWh) per 100 miles. To calculate the cost per mile of an EV, the cost of electricity (in dollars per kWh) and the efficiency of the vehicle (how much electricity is used to travel 100 miles) must be known. If electricity costs ¢10.7 per kWh and the vehicle consumes 27 kWh to travel 100 miles, the cost per mile is about $0.03.»",
+  "url_fuente": "https://afdc.energy.gov/fuels/electricity-charging-home",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "U.S. Department of Energy, Alternative Fuels Data Center, «Charging at Home» (Electricity Costs for Charging): «The fuel efficiency of an EV may be measured in kilowatt-hours (kWh) per 100 miles. To calculate the cost per mile of an EV, the cost of electricity (in dollars per kWh) and the efficiency of the vehicle (how much electricity is used to travel 100 miles) must be known. If electricity costs ¢10.7 per kWh and the vehicle consumes 27 kWh to travel 100 miles, the cost per mile is about $0.03.» (documento abierto y comprobado el 21/12/2026)."
+  ],
+  "formula": "kWh de la red = km / 100 × consumo (kWh/100 km) × (1 + pérdidas / 100); coste = kWh de la red × precio del kWh",
+  "verificado_el": "2026-12-21",
+  "modulo": "coste_carga_coche_electrico",
+  "avisos_obligatorios": [
+   "Rough guide"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "km": 100,
+     "consumo_kwh_100km": 27,
+     "precio_kwh": 0.107,
+     "perdidas_pct": 0
+    },
+    "esperado": 2.889,
+    "esperado_detalle": {
+     "kwh": 27.0,
+     "coste_100km": 2.889,
+     "coste_km": 0.02889,
+     "kwh_bateria": 27.0
+    },
+    "origen": "AFDC example: 27 kWh per 100 miles at 10.7 cents/kWh: 27 × 0.107 = $2.889 per 100 miles, $0.02889 per mile (AFDC rounds to about $0.03); by hand"
+   },
+   {
+    "entrada": {
+     "km": 0,
+     "consumo_kwh_100km": 27,
+     "precio_kwh": 0.107,
+     "perdidas_pct": 0
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "kwh": 0.0,
+     "coste_100km": 2.889,
+     "coste_km": 0.02889,
+     "kwh_bateria": 0.0
+    },
+    "origen": "Edge case: 0 miles need 0 kWh and cost $0; by hand"
+   },
+   {
+    "entrada": {
+     "km": 250,
+     "consumo_kwh_100km": 30,
+     "precio_kwh": 0,
+     "perdidas_pct": 0
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "kwh": 75.0,
+     "coste_100km": 0.0,
+     "coste_km": 0.0,
+     "kwh_bateria": 75.0
+    },
+    "origen": "Edge case: a free charger (price $0): 250/100 × 30 = 75 kWh and a cost of $0; by hand"
+   },
+   {
+    "entrada": {
+     "km": 12000,
+     "consumo_kwh_100km": 28,
+     "precio_kwh": 0.16,
+     "perdidas_pct": 10
+    },
+    "esperado": 591.36,
+    "esperado_detalle": {
+     "kwh": 3696.0,
+     "coste_100km": 4.928,
+     "coste_km": 0.04928,
+     "kwh_bateria": 3360.0
+    },
+    "origen": "By hand: 12,000 miles = 120 × 28 = 3,360 kWh in the battery; with 10% losses 3,360 × 1.10 = 3,696 kWh from the grid; × $0.16 = $591.36"
+   },
+   {
+    "entrada": {
+     "km": 500,
+     "consumo_kwh_100km": 25,
+     "precio_kwh": 0.2,
+     "perdidas_pct": 100
+    },
+    "esperado": 50.0,
+    "esperado_detalle": {
+     "kwh": 250.0,
+     "coste_100km": 10.0,
+     "coste_km": 0.1,
+     "kwh_bateria": 125.0
+    },
+    "origen": "Edge case: 100% losses double the energy: 500/100 × 25 = 125 kWh in the battery, 250 kWh from the grid; × $0.20 = $50.00; by hand"
+   },
+   {
+    "entrada": {
+     "km": 1000,
+     "consumo_kwh_100km": 32,
+     "precio_kwh": 0.1325,
+     "perdidas_pct": 0
+    },
+    "esperado": 42.4,
+    "esperado_detalle": {
+     "kwh": 320.0,
+     "coste_100km": 4.24,
+     "coste_km": 0.0424,
+     "kwh_bateria": 320.0
+    },
+    "origen": "By hand: 1,000 miles = 10 × 32 = 320 kWh; × $0.1325 = $42.40"
+   }
+  ],
+  "calculadora": "coste_carga_coche_electrico",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "tema": {
+  "id": "calc-coste-carga-coche-electrico-en-us",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "coste_carga_coche_electrico__en-us",
+  "slug": "ev-charging-cost-calculator",
+  "titulo_provisional": "EV charging cost calculator: what does it cost to charge an electric car?",
+  "palabras_clave": [
+   "ev charging cost calculator",
+   "how much does it cost to charge an electric car",
+   "cost to charge ev at home",
+   "electric car cost per mile",
+   "kwh per 100 miles calculator",
+   "ev charging cost per mile",
+   "electric vehicle charging cost calculator",
+   "how much to charge a tesla at home"
+  ],
+  "idioma": "en-us",
+  "pais": "US",
+  "grupo": "coche_electrico"
+ },
+ "dominios_nuevos": []
+}

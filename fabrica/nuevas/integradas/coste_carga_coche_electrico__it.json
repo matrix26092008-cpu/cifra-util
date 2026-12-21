@@ -1,0 +1,143 @@
+{
+ "formula": {
+  "id": "coste_carga_coche_electrico__it",
+  "descripcion": "Costo della ricarica di un'auto elettrica per una distanza: kWh dalla rete (km/100 × kWh per 100 km, con perdite di ricarica facoltative) moltiplicati per il prezzo del kWh inserito dall'utente.",
+  "fuente": "ARERA (Autorità di regolazione per energia reti e ambiente), Relazione 417/2024/I/eel, Box 2.1: caratteristiche medie dei veicoli elettrici in Italia: «batteria di capacità stimabile in 53 kWh; consumo di 15,2 kWh/100km» e «L'autonomia media è dunque pari a 350 km con una ricarica completa»",
+  "url_fuente": "https://www.arera.it/fileadmin/allegati/docs/24/417-2024-I-eel.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "ARERA (Autorità di regolazione per energia reti e ambiente), Relazione 417/2024/I/eel, Box 2.1: caratteristiche medie dei veicoli elettrici in Italia: «batteria di capacità stimabile in 53 kWh; consumo di 15,2 kWh/100km» e «L'autonomia media è dunque pari a 350 km con una ricarica completa» (documento abierto y comprobado el 21/12/2026)."
+  ],
+  "formula": "kWh de la red = km / 100 × consumo (kWh/100 km) × (1 + pérdidas / 100); coste = kWh de la red × precio del kWh",
+  "verificado_el": "2026-12-21",
+  "modulo": "coste_carga_coche_electrico",
+  "avisos_obligatorios": [
+   "Valore indicativo"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "km": 350,
+     "consumo_kwh_100km": 15.2,
+     "precio_kwh": 0.25,
+     "perdidas_pct": 0
+    },
+    "esperado": 13.3,
+    "esperado_detalle": {
+     "kwh": 53.2,
+     "coste_100km": 3.8,
+     "coste_km": 0.038,
+     "kwh_bateria": 53.2
+    },
+    "origen": "A mano: 350 km a 15,2 kWh/100 km = 3,5 × 15,2 = 53,2 kWh (la batteria media di 53 kWh di ARERA per 350 km di autonomia); × 0,25 € = 13,30 €"
+   },
+   {
+    "entrada": {
+     "km": 0,
+     "consumo_kwh_100km": 15.2,
+     "precio_kwh": 0.25,
+     "perdidas_pct": 0
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "kwh": 0.0,
+     "coste_100km": 3.8,
+     "coste_km": 0.038,
+     "kwh_bateria": 0.0
+    },
+    "origen": "Caso limite: 0 km richiedono 0 kWh e costano 0 €; a mano"
+   },
+   {
+    "entrada": {
+     "km": 250,
+     "consumo_kwh_100km": 15.2,
+     "precio_kwh": 0,
+     "perdidas_pct": 0
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "kwh": 38.0,
+     "coste_100km": 0.0,
+     "coste_km": 0.0,
+     "kwh_bateria": 38.0
+    },
+    "origen": "Caso limite: colonnina gratuita (prezzo 0 €): 250/100 × 15,2 = 38 kWh e costo 0 €; a mano"
+   },
+   {
+    "entrada": {
+     "km": 12000,
+     "consumo_kwh_100km": 15.2,
+     "precio_kwh": 0.22,
+     "perdidas_pct": 10
+    },
+    "esperado": 441.408,
+    "esperado_detalle": {
+     "kwh": 2006.4,
+     "coste_100km": 3.6784,
+     "coste_km": 0.036784,
+     "kwh_bateria": 1824.0
+    },
+    "origen": "A mano: 12.000 km = 120 × 15,2 = 1.824 kWh in batteria; con il 10 % di perdite 1.824 × 1,10 = 2.006,4 kWh dalla rete; × 0,22 € = 441,408 €"
+   },
+   {
+    "entrada": {
+     "km": 500,
+     "consumo_kwh_100km": 25,
+     "precio_kwh": 0.2,
+     "perdidas_pct": 100
+    },
+    "esperado": 50.0,
+    "esperado_detalle": {
+     "kwh": 250.0,
+     "coste_100km": 10.0,
+     "coste_km": 0.1,
+     "kwh_bateria": 125.0
+    },
+    "origen": "Caso limite: il 100 % di perdite raddoppia l'energia: 500/100 × 25 = 125 kWh in batteria, 250 kWh dalla rete; × 0,20 € = 50,00 €; a mano"
+   },
+   {
+    "entrada": {
+     "km": 100,
+     "consumo_kwh_100km": 15.2,
+     "precio_kwh": 0.3,
+     "perdidas_pct": 0
+    },
+    "esperado": 4.56,
+    "esperado_detalle": {
+     "kwh": 15.2,
+     "coste_100km": 4.56,
+     "coste_km": 0.0456,
+     "kwh_bateria": 15.2
+    },
+    "origen": "A mano: 100 km a 15,2 kWh/100 km = 15,2 kWh; × 0,30 € = 4,56 €"
+   }
+  ],
+  "calculadora": "coste_carga_coche_electrico",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "tema": {
+  "id": "calc-coste-carga-coche-electrico-it",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "coste_carga_coche_electrico__it",
+  "slug": "calcolatore-costo-ricarica-auto-elettrica",
+  "titulo_provisional": "Calcolatore del costo di ricarica di un'auto elettrica",
+  "palabras_clave": [
+   "calcolatore costo ricarica auto elettrica",
+   "quanto costa ricaricare un'auto elettrica",
+   "costo ricarica auto elettrica a casa",
+   "costo al km auto elettrica",
+   "calcolare costo ricarica elettrica",
+   "consumo auto elettrica kwh 100 km",
+   "costo ricarica per 100 km",
+   "quanto costa 100 km con auto elettrica"
+  ],
+  "idioma": "it",
+  "pais": "IT",
+  "grupo": "coche_electrico"
+ },
+ "dominios_nuevos": [
+  "www.arera.it"
+ ]
+}

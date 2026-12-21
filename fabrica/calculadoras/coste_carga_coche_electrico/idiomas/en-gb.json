@@ -1,0 +1,76 @@
+{
+ "meta": {
+  "nombre_corto": "EV charging cost calculator (UK)",
+  "aviso_titulo": "Rough guide, not your energy bill.",
+  "aviso_texto": "Real consumption of an electric car changes with speed, temperature, terrain, load and driving style, and the price per kWh depends on your tariff or on the public charge point. You enter the consumption, the price and the charging losses yourself, with your own data: there are no reference values here. Your bill also includes standing charges and other items that this calculator does not add.",
+  "nota_metodo": "GOV.UK explains that its advisory electric rate for fully electric cars is built from the price of electricity in pence per kilowatt-hour and from car electrical consumption rates; this calculator applies the same two ingredients to your own figures. Grid kWh are the miles divided by 100, times the consumption in kWh per 100 miles, plus any charging losses you enter (0 if you do not know them), and the cost is those kWh times the price per kWh. The GOV.UK page does not set out that multiplication step by step, and the losses step is our own addition, flagged by an optional field. Your own circumstances may differ.",
+  "formula_html": "Grid kWh = miles / 100 × consumption (kWh/100 miles) × (1 + losses / 100). Cost = grid kWh × price per kWh.",
+  "app_categoria": "UtilitiesApplication"
+ },
+ "t": {
+  "titulo": "Calculate what it costs to charge your electric car",
+  "ejemplo": "Example values: replace them with your own, especially the consumption and the price per kWh.",
+  "u_dist": "miles",
+  "u_cons": "kWh/100 miles",
+  "km": "Miles you want to drive",
+  "consumo": "Car consumption",
+  "ayuda_consumo": "In kWh per 100 miles: the manufacturer's data or the car's trip computer give it. Here it is an example value.",
+  "precio": "Price per kWh",
+  "ayuda_precio": "Look at your tariff's unit rate or the charge point's price, in pounds (for example 25p is 0.25). Here it is an example value.",
+  "perdidas": "Charging losses (optional)",
+  "ayuda_perdidas": "Extra energy that leaves the grid and never reaches the battery. Leave it at 0 if you do not know it.",
+  "res_coste": "Charging cost",
+  "nota_cifra": "For {k} miles, before standing charges",
+  "res_kwh": "Energy from the grid",
+  "res_100": "Every 100 miles",
+  "res_km": "Every mile",
+  "graf_titulo": "Cost by distance, with this consumption and price",
+  "tabla_resumen": "See the table by distance",
+  "th_dist": "Distance",
+  "th_coste": "Cost",
+  "aria_graf": "Charging cost for 100, 500, 1,000 and 10,000 miles with the consumption and price entered",
+  "voz": "You need {k} kWh from the grid, at a cost of {c}."
+ },
+ "err": {
+  "km": "Miles must be between 0 and 1,000,000.",
+  "consumo_kwh_100km": "Consumption must be greater than 0 and no more than 100 kWh per 100 miles.",
+  "precio_kwh": "The price per kWh must be between 0 and 10.",
+  "perdidas_pct": "Losses must be between 0 and 100%."
+ },
+ "cfg": {
+  "campos": {
+   "km": {
+    "min": 0,
+    "max": 1000000,
+    "rmin": 0,
+    "rmax": 30000,
+    "paso_rango": 100,
+    "valor": 1000
+   },
+   "consumo_kwh_100km": {
+    "min": 0.1,
+    "max": 100,
+    "rmin": 15,
+    "rmax": 50,
+    "paso_rango": 0.5,
+    "valor": 28
+   },
+   "precio_kwh": {
+    "min": 0,
+    "max": 10,
+    "rmin": 0,
+    "rmax": 0.8,
+    "paso_rango": 0.01,
+    "valor": 0.25
+   },
+   "perdidas_pct": {
+    "min": 0,
+    "max": 100,
+    "rmin": 0,
+    "rmax": 30,
+    "paso_rango": 1,
+    "valor": 0
+   }
+  }
+ }
+}
