@@ -1,0 +1,93 @@
+{
+ "meta": {
+  "nombre_corto": "Child BMI-for-age percentile calculator",
+  "aviso_titulo": "General guidance. It does not replace a health professional.",
+  "aviso_texto": "The BMI-for-age percentile compares a child's or teenager's body mass index with the WHO tables for their sex and age. This is not a diagnosis and not an assessment of their health, weight or diet: a high or low percentile does not by itself mean something is wrong, and every child grows at their own pace. If you have questions about your child's growth, talk to their pediatrician.",
+  "nota_metodo": "WHO LMS method with the official L, M and S tables by sex and age in months: from birth to 5 years, the WHO Child Growth Standards (2006); from 5 to 19 years, the WHO Growth Reference (2007). BMI = weight (kg) / height (m)²; z = ((BMI / M)^L − 1) / (L · S), and the percentile is the area under the standard normal curve up to that z. Beyond +3 and −3 standard deviations the WHO adjusts the z-score, and outside that range the percentile is only a rough reference. Up to 23 months height is recumbent length (measured lying down) and from 24 months standing height; the WHO uses separate tables. Age is in completed months (0 to 228, that is, up to 19 years); the tables switch from the Standards to the Reference between 60 and 61 months. Pounds and inches are converted with their exact definitions (1 lb = 0.45359237 kg, 1 in = 2.54 cm). The CDC recommends the WHO Child Growth Standards for children in the United States from birth to 2 years; from age 2 the CDC uses its own BMI-for-age growth charts, so a percentile after 24 months here is the WHO one and can differ from the one in a CDC chart. Your own situation may differ.",
+  "formula_html": "BMI = weight (kg) / height (m)<sup>2</sup>; z = ((BMI / M)<sup>L</sup> − 1) / (L · S) if L ≠ 0 (z = ln(BMI / M) / S if L = 0); percentile = 100 · Φ(z), where Φ is the standard normal distribution. L, M and S come from the WHO tables for the child's sex and age in months. If z &gt; 3: z* = 3 + (BMI − SD<sub>3</sub>) / (SD<sub>3</sub> − SD<sub>2</sub>); if z &lt; −3: z* = −3 + (BMI − SD<sub>−3</sub>) / (SD<sub>−2</sub> − SD<sub>−3</sub>), where SD<sub>k</sub> = M · (1 + L · S · k)<sup>1/L</sup>.",
+  "app_categoria": "HealthApplication"
+ },
+ "t": {
+  "titulo": "What percentile is your child's BMI in?",
+  "ejemplo": "Example values: replace them with your child's.",
+  "unidad": "Units",
+  "sexo": "Sex",
+  "nino": "Boy",
+  "nina": "Girl",
+  "meses": "Age in completed months",
+  "uni_meses": "months",
+  "ayuda_meses": "From 0 to 228 months (up to 19 years).",
+  "peso": "Weight",
+  "talla": "Height (length lying down up to 23 months; standing height from 24)",
+  "ayuda_talla": "Measured lying down up to 23 months, standing from 24 months.",
+  "res_pct": "BMI-for-age percentile",
+  "res_z": "BMI z-score",
+  "res_imc": "Calculated BMI (weight / height²)",
+  "res_mediana": "WHO median BMI for this age and sex",
+  "res_tabla": "WHO table used",
+  "graf_titulo": "Your BMI on the WHO curves by age",
+  "g_edad": "Age (years)",
+  "g_leyenda": "Solid line: WHO median. Dashed lines: −2 and +2 standard deviations. Dot: the calculated BMI.",
+  "nota_cifra": "Out of 100 children of the same sex and {m} months in the WHO tables, this percentile is how many have the same BMI or lower.",
+  "nota_fuera": "Beyond ±3 standard deviations the WHO does not define percentiles precisely: this is only a rough reference.",
+  "edad_txt": "{a} years and {m} months",
+  "tabla_patron": "WHO Child Growth Standards 2006 (0 to 5 years)",
+  "tabla_ref": "WHO Growth Reference 2007 (5 to 19 years)",
+  "aria_graf": "WHO BMI-for-age curves (median and plus or minus 2 standard deviations) with the calculated BMI marked as a dot",
+  "voz": "BMI percentile {p}; z-score {z}; BMI {i}."
+ },
+ "err": {
+  "sexo": "Choose boy or girl.",
+  "meses": "Age must be a whole number of months from 0 to 228.",
+  "peso": "Enter a weight between 2.3 and 440 lb (1 to 200 kg).",
+  "talla": "Enter a height between 14 and 86 in (35 to 220 cm)."
+ },
+ "cfg": {
+  "campos": {
+   "meses": {
+    "min": 0,
+    "max": 228,
+    "rmin": 0,
+    "rmax": 228,
+    "paso_rango": 1,
+    "valor": 120
+   },
+   "peso": {
+    "min": 1,
+    "max": 200,
+    "rmin": 10,
+    "rmax": 100,
+    "paso_rango": 0.5,
+    "valor": 32
+   },
+   "talla": {
+    "min": 35,
+    "max": 220,
+    "rmin": 60,
+    "rmax": 200,
+    "paso_rango": 0.5,
+    "valor": 138
+   },
+   "peso_lb": {
+    "min": 2.3,
+    "max": 440,
+    "rmin": 22,
+    "rmax": 220,
+    "paso_rango": 0.5,
+    "valor": 70.5
+   },
+   "talla_in": {
+    "min": 14,
+    "max": 86,
+    "rmin": 24,
+    "rmax": 79,
+    "paso_rango": 0.5,
+    "valor": 54.5
+   }
+  },
+  "unidades": [
+   "imperial",
+   "metrico"
+  ]
+ }
+}

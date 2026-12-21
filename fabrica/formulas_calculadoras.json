@@ -35,6 +35,7 @@
   "www.finanzasparatodos.es",
   "www.gesetze-im-internet.de",
   "www.gov.uk",
+  "www.govinfo.gov",
   "www.iana.org",
   "www.idae.es",
   "www.inc-conso.fr",
@@ -44,8 +45,10 @@
   "www.istat.it",
   "www.itl.nist.gov",
   "www.justice.fr",
+  "www.justice.gov.uk",
   "www.kmk.org",
   "www.legislation.gov.uk",
+  "www.lehrplanplus.bayern.de",
   "www.mesquestionsdargent.fr",
   "www.mim.gov.it",
   "www.miteco.gob.es",
@@ -36512,6 +36515,2258 @@
    "calculadora": "cargas_porcentaje_1rm",
    "idioma": "it",
    "pais": "IT"
+  },
+  {
+   "id": "dias_entre_fechas__en-gb",
+   "descripcion": "Calendar days between two dates and the due date of a period in calendar days (date plus or minus N days), counting as the Civil Procedure Rules do for periods stated in days.",
+   "fuente": "Civil Procedure Rules, Part 2, rule 2.8 (Ministry of Justice, England and Wales): «A period of time expressed as a number of days shall be computed as clear days», where «the day on which the period begins» is not included",
+   "url_fuente": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part02",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministry of Justice, Civil Procedure Rules, Part 2, rule 2.8 «Time», https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part02 (page opened on 21/12/2026): «(2) A period of time expressed as a number of days shall be computed as clear days. (3) In this rule ‘clear days’ means that in computing the number of days – (a) the day on which the period begins; and (b) if the end of the period is defined by reference to an event, the day on which that event occurs are not included.» Example (iii): «Particulars of claim must be served within 14 days of service of the claim form. The claim form is served on 2 October. The last day for service of the particulars of claim is 16 October.» Rule 2.8(4): where the specified period is 5 days or less and includes a Saturday, Sunday, Bank Holiday, Christmas Day or Good Friday, that day does not count."
+   ],
+   "formula": "days between two dates = end date − start date (the start day is excluded; weekends and bank holidays count); due date of an N-day period = start date + N days; also counting the start day (optional) adds 1",
+   "verificado_el": "2026-12-21",
+   "modulo": "dias_entre_fechas",
+   "avisos_obligatorios": [
+    "calendar days"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2023-10-02",
+      "dias": 14
+     },
+     "esperado": 14,
+     "esperado_detalle": {
+      "fecha_fin": "2023-10-16",
+      "dia_semana_fin": 1,
+      "semanas": 2,
+      "dias_resto": 0
+     },
+     "origen": "Ejemplo (iii) de la regla 2.8 CPR: notificación el 2 de octubre, plazo de 14 días, último día el 16 de octubre; el 16-10-2023 fue lunes (como dice la propia regla en otro ejemplo, «Monday 16 October»)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2024-01-01",
+      "fecha_fin": "2025-01-01"
+     },
+     "esperado": 366,
+     "esperado_detalle": {
+      "semanas": 52,
+      "dias_resto": 2,
+      "sentido": 1,
+      "dia_semana_inicio": 1,
+      "dia_semana_fin": 3
+     },
+     "origen": "2024 es bisiesto (366 días); semanas 366 = 52·7 + 2; 1-1-2024 fue lunes y 1-1-2025 miércoles (comprobado con GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2023-01-01",
+      "fecha_fin": "2024-01-01"
+     },
+     "esperado": 365,
+     "esperado_detalle": {
+      "semanas": 52,
+      "dias_resto": 1
+     },
+     "origen": "2023 no es bisiesto: 365 días = 52·7 + 1"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2026-03-01",
+      "fecha_fin": "2026-03-31"
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "dia_semana_inicio": 7,
+      "dia_semana_fin": 2
+     },
+     "origen": "Art. 5 CC: el día inicial se excluye, del 1 al 31 de marzo hay 30 días (a mano y con GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2026-03-01",
+      "fecha_fin": "2026-03-31",
+      "incluir_inicio": 1
+     },
+     "esperado": 31,
+     "esperado_detalle": {
+      "semanas": 4,
+      "dias_resto": 3
+     },
+     "origen": "Mismo caso contando también el día inicial: 30 + 1 = 31 (opción del usuario, no del art. 5)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2026-02-26",
+      "fecha_fin": "2026-02-26"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "sentido": 0,
+      "dia_semana_inicio": 4
+     },
+     "origen": "Caso límite: misma fecha, 0 días"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2026-02-26",
+      "fecha_fin": "2026-02-26",
+      "incluir_inicio": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "sentido": 0
+     },
+     "origen": "Caso límite: misma fecha contando el día inicial, 1 día"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2025-03-10",
+      "fecha_fin": "2025-03-01"
+     },
+     "esperado": 9,
+     "esperado_detalle": {
+      "sentido": -1,
+      "dia_semana_inicio": 1,
+      "dia_semana_fin": 6
+     },
+     "origen": "Caso límite: fecha final anterior; 9 días de diferencia (10 − 1)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "1900-02-28",
+      "fecha_fin": "1900-03-01"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "sentido": 1
+     },
+     "origen": "Caso límite: 1900 no es bisiesto (divisible por 100 y no por 400), del 28 de febrero al 1 de marzo hay 1 día (GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "entre",
+      "fecha_inicio": "2000-02-28",
+      "fecha_fin": "2000-03-01"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "sentido": 1
+     },
+     "origen": "Caso límite: 2000 sí es bisiesto (divisible por 400), existe el 29 de febrero: 2 días (GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2026-12-16",
+      "dias": 30
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "fecha_fin": "2027-01-15",
+      "dia_semana_inicio": 3,
+      "dia_semana_fin": 5,
+      "semanas": 4,
+      "dias_resto": 2
+     },
+     "origen": "16-12-2026 + 30 días: 15 días hasta el 31-12 y 15 más = 15-01-2027, viernes (a mano y con GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2024-02-28",
+      "dias": 2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "fecha_fin": "2024-03-01",
+      "dia_semana_fin": 5
+     },
+     "origen": "Caso límite: año bisiesto, 28-02-2024 + 2 = 1-3-2024 (pasa por el 29 de febrero), viernes"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2025-01-31",
+      "dias": 30
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "fecha_fin": "2025-03-02",
+      "dia_semana_fin": 7
+     },
+     "origen": "31-01-2025 + 30: +28 llega al 28-02 y +2 al 2-3-2025, domingo (GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2026-01-15",
+      "dias": -15
+     },
+     "esperado": 15,
+     "esperado_detalle": {
+      "fecha_fin": "2025-12-31",
+      "sentido": -1,
+      "dia_semana_fin": 3
+     },
+     "origen": "Hacia atrás: 15-01-2026 − 15 días = 31-12-2025, miércoles (GNU date)"
+    },
+    {
+     "entrada": {
+      "modo": "sumar",
+      "fecha_inicio": "2026-02-26",
+      "dias": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "fecha_fin": "2026-02-26",
+      "sentido": 0
+     },
+     "origen": "Caso límite: sumar 0 días deja la misma fecha"
+    }
+   ],
+   "calculadora": "dias_entre_fechas",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "edad_exacta__en-gb",
+   "descripcion": "Exact age in years, months and days between a date of birth and a reference date, with the total days and the days left until the next birthday.",
+   "fuente": "Family Law Reform Act 1969, section 9(1) (legislation.gov.uk, England and Wales): «The time at which a person attains a particular age expressed in years shall be the commencement of the relevant anniversary of the date of his birth»",
+   "url_fuente": "https://www.legislation.gov.uk/ukpga/1969/46/section/9",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Family Law Reform Act 1969, section 9 «Time at which a person attains a particular age» (legislation.gov.uk), https://www.legislation.gov.uk/ukpga/1969/46/section/9 (page opened on 21/12/2026): «(1) The time at which a person attains a particular age expressed in years shall be the commencement of the relevant anniversary of the date of his birth.» The page marks the section as applying to England and Wales (E+W)."
+   ],
+   "formula": "years = completed years date to date; months = completed months date to date after the years; days = remaining calendar days; if the target month does not have that day, its last day is used",
+   "verificado_el": "2026-12-21",
+   "modulo": "edad_exacta",
+   "avisos_obligatorios": [
+    "completed years"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "fecha_nacimiento": "2000-01-01",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 26,
+     "esperado_detalle": {
+      "meses": 11,
+      "dias": 15,
+      "dias_totales": 9846,
+      "dias_hasta_cumple": 16
+     },
+     "origen": "26 años (2026-01-01), 11 meses (2026-12-01) y 15 días; 9846 días y 16 hasta el 1-1-2027 (comprobado con GNU date)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1985-06-15",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 41,
+     "esperado_detalle": {
+      "meses": 6,
+      "dias": 1,
+      "dias_totales": 15159
+     },
+     "origen": "41 años (2026-06-15), 6 meses (2026-12-15) y 1 día; 15159 días (GNU date)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2025-12-17",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "meses": 11,
+      "dias": 29,
+      "dias_totales": 364
+     },
+     "origen": "Un día antes del primer cumpleaños: 11 meses (hasta 2026-11-17) y 29 días; 364 días (GNU date)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2000-02-29",
+      "fecha_referencia": "2004-02-29"
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "meses": 0,
+      "dias": 0,
+      "dias_totales": 1461
+     },
+     "origen": "Caso límite: nacido en 29 de febrero, cumple 4 años exactos en 29-2-2004; 1461 días = 4·365 + 1 (GNU date)"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2026-01-31",
+      "fecha_referencia": "2026-03-31"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "meses": 2,
+      "dias": 0,
+      "dias_totales": 59
+     },
+     "origen": "Mismo día del mes: 2 meses exactos; 31 + 28 = 59 días"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "2026-12-16",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "meses": 0,
+      "dias": 0,
+      "dias_totales": 0,
+      "dias_hasta_cumple": 365
+     },
+     "origen": "Caso límite: nacimiento el mismo día de referencia (0 años, 0 meses, 0 días); faltan 365 días para el primer cumpleaños"
+    },
+    {
+     "entrada": {
+      "fecha_nacimiento": "1990-03-10",
+      "fecha_referencia": "2026-12-16"
+     },
+     "esperado": 36,
+     "esperado_detalle": {
+      "meses": 9,
+      "dias": 6,
+      "dias_totales": 13430
+     },
+     "origen": "36 años (2026-03-10), 9 meses (2026-12-10) y 6 días; 13430 días (GNU date)"
+    }
+   ],
+   "calculadora": "edad_exacta",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "numeros_romanos__de",
+   "descripcion": "Wandelt eine arabische Zahl (1 bis 3999) in eine römische Zahl um und eine römische Zahl in eine arabische Zahl, mit der Aufschlüsselung Symbol für Symbol.",
+   "fuente": "Bayerisches Staatsministerium für Unterricht und Kultus, LehrplanPLUS Realschule, Mathematik, Jahrgangsstufe 5, M5 1.2 «Andere Zahlensysteme»: «wandeln Zahlen aus einem anderen Zahlensystem (z. B. Dualsystem, römisches Zahlensystem) ins Dezimalsystem und umgekehrt um»; die Schreibregeln sind die übliche Standardkonvention, der Lehrplan legt sie nicht fest",
+   "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/5/mathematik",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "LehrplanPLUS Bayern, Realschule, Mathematik, Jahrgangsstufe 5, Kompetenzerwartung M5 1.2 «Andere Zahlensysteme», https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/5/mathematik (Seite am 21.12.2026 geöffnet): «wandeln Zahlen aus einem anderen Zahlensystem (z. B. Dualsystem, römisches Zahlensystem) ins Dezimalsystem und umgekehrt um und begründen Vor- und Nachteile der verschiedenen Zahlensysteme». Der Lehrplan legt die Schreibregeln der römischen Zahlen nicht fest."
+   ],
+   "formula": "I=1, V=5, X=10, L=50, C=100, D=500, M=1000; se suman de mayor a menor; I, X y C restan delante de V/X, L/C y D/M (IV, IX, XL, XC, CD, CM); I, X, C y M no más de tres veces seguidas; V, L y D no se repiten; rango 1–3999",
+   "verificado_el": "2026-12-21",
+   "modulo": "numeros_romanos",
+   "avisos_obligatorios": [
+    "Standardschreibweise"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": "1994"
+     },
+     "esperado": 1994,
+     "esperado_detalle": {
+      "romano": "MCMXCIV"
+     },
+     "origen": "1994 = 1000 (M) + 900 (CM) + 90 (XC) + 4 (IV)"
+    },
+    {
+     "entrada": {
+      "valor": "MCMXCIV"
+     },
+     "esperado": 1994,
+     "esperado_detalle": {
+      "romano": "MCMXCIV"
+     },
+     "origen": "M + CM + XC + IV = 1000 + 900 + 90 + 4 = 1994"
+    },
+    {
+     "entrada": {
+      "valor": "2026"
+     },
+     "esperado": 2026,
+     "esperado_detalle": {
+      "romano": "MMXXVI"
+     },
+     "origen": "2026 = 2000 (MM) + 20 (XX) + 6 (VI)"
+    },
+    {
+     "entrada": {
+      "valor": "4"
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "romano": "IV"
+     },
+     "origen": "Resta: V − I = 5 − 1 = 4"
+    },
+    {
+     "entrada": {
+      "valor": "1"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "romano": "I"
+     },
+     "origen": "Límite inferior: 1 = I"
+    },
+    {
+     "entrada": {
+      "valor": "3999"
+     },
+     "esperado": 3999,
+     "esperado_detalle": {
+      "romano": "MMMCMXCIX"
+     },
+     "origen": "Límite superior: 3000 (MMM) + 900 (CM) + 90 (XC) + 9 (IX)"
+    },
+    {
+     "entrada": {
+      "valor": "XLIX"
+     },
+     "esperado": 49,
+     "esperado_detalle": {
+      "romano": "XLIX"
+     },
+     "origen": "XL (40) + IX (9) = 49"
+    },
+    {
+     "entrada": {
+      "valor": "mdclxvi"
+     },
+     "esperado": 1666,
+     "esperado_detalle": {
+      "romano": "MDCLXVI"
+     },
+     "origen": "Minúsculas aceptadas: M+D+C+L+X+V+I = 1000+500+100+50+10+5+1 = 1666"
+    },
+    {
+     "entrada": {
+      "valor": "3888"
+     },
+     "esperado": 3888,
+     "esperado_detalle": {
+      "romano": "MMMDCCCLXXXVIII"
+     },
+     "origen": "3000 (MMM) + 800 (DCCC) + 80 (LXXX) + 8 (VIII): el más largo del rango"
+    }
+   ],
+   "calculadora": "numeros_romanos",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "numeros_romanos__en-gb",
+   "descripcion": "Converts an Arabic number (1 to 3,999) into a Roman numeral and a Roman numeral into an Arabic number, with the symbol-by-symbol breakdown.",
+   "fuente": "Department for Education, «National curriculum in England: mathematics programmes of study» (GOV.UK): Year 4 «read Roman numerals to 100 (I to C)» and Year 5 «read Roman numerals to 1,000 (M) and recognise years written in Roman numerals»; the writing rules are the standard convention, which the curriculum does not set out",
+   "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, National curriculum in England: mathematics programmes of study, GOV.UK, https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study (page opened on 21/12/2026): Year 4, number and place value: «read Roman numerals to 100 (I to C) and know that over time, the numeral system changed to include the concept of 0 and place value»; Year 5, number and place value: «read Roman numerals to 1,000 (M) and recognise years written in Roman numerals»; Year 3, measurement: «tell and write the time from an analogue clock, including using Roman numerals from I to XII». The curriculum does not set out the writing rules."
+   ],
+   "formula": "I=1, V=5, X=10, L=50, C=100, D=500, M=1000; se suman de mayor a menor; I, X y C restan delante de V/X, L/C y D/M (IV, IX, XL, XC, CD, CM); I, X, C y M no más de tres veces seguidas; V, L y D no se repiten; rango 1–3999",
+   "verificado_el": "2026-12-21",
+   "modulo": "numeros_romanos",
+   "avisos_obligatorios": [
+    "standard form"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": "12"
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "romano": "XII"
+     },
+     "origen": "Hora de las 12 en un reloj (currículo, Year 3: I a XII): X (10) + II (2) = XII"
+    },
+    {
+     "entrada": {
+      "valor": "XII"
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "romano": "XII"
+     },
+     "origen": "X + II = 10 + 2 = 12"
+    },
+    {
+     "entrada": {
+      "valor": "100"
+     },
+     "esperado": 100,
+     "esperado_detalle": {
+      "romano": "C"
+     },
+     "origen": "Límite del Year 4 (I a C): 100 = C"
+    },
+    {
+     "entrada": {
+      "valor": "1000"
+     },
+     "esperado": 1000,
+     "esperado_detalle": {
+      "romano": "M"
+     },
+     "origen": "Límite del Year 5 (hasta M): 1000 = M"
+    },
+    {
+     "entrada": {
+      "valor": "1994"
+     },
+     "esperado": 1994,
+     "esperado_detalle": {
+      "romano": "MCMXCIV"
+     },
+     "origen": "1994 = 1000 (M) + 900 (CM) + 90 (XC) + 4 (IV)"
+    },
+    {
+     "entrada": {
+      "valor": "2026"
+     },
+     "esperado": 2026,
+     "esperado_detalle": {
+      "romano": "MMXXVI"
+     },
+     "origen": "2026 = 2000 (MM) + 20 (XX) + 6 (VI)"
+    },
+    {
+     "entrada": {
+      "valor": "4"
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "romano": "IV"
+     },
+     "origen": "Resta: V − I = 5 − 1 = 4"
+    },
+    {
+     "entrada": {
+      "valor": "1"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "romano": "I"
+     },
+     "origen": "Límite inferior: 1 = I"
+    },
+    {
+     "entrada": {
+      "valor": "3999"
+     },
+     "esperado": 3999,
+     "esperado_detalle": {
+      "romano": "MMMCMXCIX"
+     },
+     "origen": "Límite superior: 3000 (MMM) + 900 (CM) + 90 (XC) + 9 (IX)"
+    },
+    {
+     "entrada": {
+      "valor": "mdclxvi"
+     },
+     "esperado": 1666,
+     "esperado_detalle": {
+      "romano": "MDCLXVI"
+     },
+     "origen": "Minúsculas aceptadas: M+D+C+L+X+V+I = 1000+500+100+50+10+5+1 = 1666"
+    }
+   ],
+   "calculadora": "numeros_romanos",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "numeros_romanos__en-us",
+   "descripcion": "Converts an Arabic number (1 to 3,999) into a Roman numeral and a Roman numeral into an Arabic number, with the symbol-by-symbol breakdown.",
+   "fuente": "U.S. Government Publishing Office, Style Manual (2016), chapter 12 «Numerals», rule 12.29: «A repeated letter repeats its value; a letter placed after one of greater value adds to it; a letter placed before one of greater value subtracts from it; a dashline over a letter denotes multiplied by 1,000», with a table of Roman numerals and dates",
+   "url_fuente": "https://www.govinfo.gov/content/pkg/GPO-STYLEMANUAL-2016/pdf/GPO-STYLEMANUAL-2016-14.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "U.S. Government Publishing Office, Style Manual (2016), chapter 12 «Numerals», rule 12.29, https://www.govinfo.gov/content/pkg/GPO-STYLEMANUAL-2016/pdf/GPO-STYLEMANUAL-2016-14.pdf (document opened on 21/12/2026): «A repeated letter repeats its value; a letter placed after one of greater value adds to it; a letter placed before one of greater value subtracts from it; a dashline over a letter denotes multiplied by 1,000». Its table gives, among others, XLIX = 49, CM = 900, MD = 1,500, MMM = 3,000, MCMLXX = 1970, MCMXC = 1990 and MMX = 2010; it also lists IC = 99, MMMM = 4,000 and MDCCCC = 1900, forms this calculator does not accept."
+   ],
+   "formula": "I=1, V=5, X=10, L=50, C=100, D=500, M=1000; se suman de mayor a menor; I, X y C restan delante de V/X, L/C y D/M (IV, IX, XL, XC, CD, CM); I, X, C y M no más de tres veces seguidas; V, L y D no se repiten; rango 1–3999",
+   "verificado_el": "2026-12-21",
+   "modulo": "numeros_romanos",
+   "avisos_obligatorios": [
+    "standard form"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": "XLIX"
+     },
+     "esperado": 49,
+     "esperado_detalle": {
+      "romano": "XLIX"
+     },
+     "origen": "GPO Style Manual 2016, table in rule 12.29: XLIX = 49 (XL 40 + IX 9)"
+    },
+    {
+     "entrada": {
+      "valor": "1990"
+     },
+     "esperado": 1990,
+     "esperado_detalle": {
+      "romano": "MCMXC"
+     },
+     "origen": "GPO Style Manual 2016, table of dates: MCMXC = 1990 (M 1000 + CM 900 + XC 90)"
+    },
+    {
+     "entrada": {
+      "valor": "MMX"
+     },
+     "esperado": 2010,
+     "esperado_detalle": {
+      "romano": "MMX"
+     },
+     "origen": "GPO Style Manual 2016, table of dates: MMX = 2010 (2000 + 10)"
+    },
+    {
+     "entrada": {
+      "valor": "1970"
+     },
+     "esperado": 1970,
+     "esperado_detalle": {
+      "romano": "MCMLXX"
+     },
+     "origen": "GPO Style Manual 2016, table of dates: MCMLXX = 1970 (1000 + 900 + 70)"
+    },
+    {
+     "entrada": {
+      "valor": "900"
+     },
+     "esperado": 900,
+     "esperado_detalle": {
+      "romano": "CM"
+     },
+     "origen": "GPO Style Manual 2016, table in rule 12.29: CM = 900 (M − C)"
+    },
+    {
+     "entrada": {
+      "valor": "MD"
+     },
+     "esperado": 1500,
+     "esperado_detalle": {
+      "romano": "MD"
+     },
+     "origen": "GPO Style Manual 2016, table in rule 12.29: MD = 1,500 (1000 + 500)"
+    },
+    {
+     "entrada": {
+      "valor": "1"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "romano": "I"
+     },
+     "origen": "Caso límite inferior: 1 = I"
+    },
+    {
+     "entrada": {
+      "valor": "3999"
+     },
+     "esperado": 3999,
+     "esperado_detalle": {
+      "romano": "MMMCMXCIX"
+     },
+     "origen": "Caso límite superior: 3000 (MMM) + 900 (CM) + 90 (XC) + 9 (IX)"
+    },
+    {
+     "entrada": {
+      "valor": "mdclxvi"
+     },
+     "esperado": 1666,
+     "esperado_detalle": {
+      "romano": "MDCLXVI"
+     },
+     "origen": "Minúsculas aceptadas: M+D+C+L+X+V+I = 1000+500+100+50+10+5+1 = 1666"
+    }
+   ],
+   "calculadora": "numeros_romanos",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "imc_infantil_percentil",
+   "descripcion": "Percentil y puntuación z del IMC para la edad de un niño, niña o adolescente de 0 a 19 años con las tablas de la OMS (Patrones de Crecimiento Infantil de 0 a 5 años y Referencia 2007 de 5 a 19 años; método LMS).",
+   "fuente": "Organización Mundial de la Salud (OMS): Patrones de Crecimiento Infantil (WHO Child Growth Standards, 2006), tablas de IMC para la edad de 0 a 5 años y capítulo «Computation of centiles and z-scores» (pp. 301-303) del informe técnico; y Referencia de Crecimiento de la OMS 2007 para 5 a 19 años (tablas ampliadas de IMC para la edad y documento «Computation of centiles and z-scores for height-for-age, weight-for-age and BMI-for-age»)",
+   "url_fuente": "https://www.who.int/toolkits/child-growth-standards/standards/body-mass-index-for-age-bmi-for-age",
+   "tipo_fuente": "oficial",
+   "formula": "IMC = peso (kg) / talla (m)²; z = ((IMC/M)^L − 1) / (L·S) si L ≠ 0 (z = ln(IMC/M)/S si L = 0); si z > 3, z* = 3 + (IMC − SD3)/(SD3 − SD2); si z < −3, z* = −3 + (IMC − SD−3)/(SD−2 − SD−3), con SDk = M·(1 + L·S·k)^(1/L); percentil = 100·Φ(z); L, M, S de las tablas de la OMS por sexo y mes de edad (0 a 228 meses: Patrones 2006 hasta 60 meses, Referencia 2007 de 61 a 228)",
+   "verificado_el": "2026-12-21",
+   "modulo": "imc_infantil_percentil",
+   "usa_datos": "who_imc",
+   "avisos_obligatorios": [
+    "No es un diagnóstico"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 0,
+      "peso": 3.351725,
+      "talla": 50
+     },
+     "esperado": 50.0,
+     "esperado_detalle": {
+      "z": 0.0,
+      "imc": 13.4069
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_boys_0-to-2-years_zcores.xlsx mes 0: L=-0.3053, M=13.4069, S=0.0956. IMC = peso / talla² = 13.4069 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Caso base: el IMC es la mediana M de la OMS al nacer (peso = M · 0,5² kg con 50 cm)."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 12,
+      "peso": 9.0,
+      "talla": 74
+     },
+     "esperado": 52.1698,
+     "esperado_detalle": {
+      "z": 0.0544,
+      "imc": 16.4354
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_girls_0-to-2-years_zscores.xlsx mes 12: L=-0.3667, M=16.3568, S=0.08797. IMC = peso / talla² = 16.4354 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 23,
+      "peso": 12.0,
+      "talla": 86
+     },
+     "esperado": 63.6788,
+     "esperado_detalle": {
+      "z": 0.3499,
+      "imc": 16.225
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_boys_0-to-2-years_zcores.xlsx mes 23: L=-0.6328, M=15.7852, S=0.07786. IMC = peso / talla² = 16.2250 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Último mes de la tabla 0 a 2 años (longitud tumbado)."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 24,
+      "peso": 12.0,
+      "talla": 87
+     },
+     "esperado": 44.7007,
+     "esperado_detalle": {
+      "z": -0.1332,
+      "imc": 15.8541
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_boys_2-to-5-years_zscores.xlsx mes 24: L=-0.6187, M=16.0189, S=0.07785. IMC = peso / talla² = 15.8541 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Primer mes de la tabla 2 a 5 años (estatura de pie)."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 60,
+      "peso": 18.0,
+      "talla": 108
+     },
+     "esperado": 57.1254,
+     "esperado_detalle": {
+      "z": 0.1796,
+      "imc": 15.4321
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_boys_2-to-5-years_zscores.xlsx mes 60: L=-0.6892, M=15.1916, S=0.087. IMC = peso / talla² = 15.4321 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Último mes de los Patrones 2006."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 61,
+      "peso": 19.0,
+      "talla": 110
+     },
+     "esperado": 61.8555,
+     "esperado_detalle": {
+      "z": 0.3017,
+      "imc": 15.7025
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 61: L=-0.8886, M=15.2441, S=0.09692. IMC = peso / talla² = 15.7025 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Primer mes de la Referencia OMS 2007 (5 años y 1 mes)."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 45.0,
+      "talla": 140
+     },
+     "esperado": 99.1714,
+     "esperado_detalle": {
+      "z": 2.396,
+      "imc": 22.9592
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 22.9592 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 228,
+      "peso": 60.0,
+      "talla": 165
+     },
+     "esperado": 57.6469,
+     "esperado_detalle": {
+      "z": 0.1929,
+      "imc": 22.0386
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 228: L=-0.7496, M=21.4269, S=0.14441. IMC = peso / talla² = 22.0386 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Último mes de la Referencia 2007 (19 años)."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 18.48,
+      "talla": 100
+     },
+     "esperado": 84.1363,
+     "esperado_detalle": {
+      "z": 1.0001,
+      "imc": 18.48
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 18.4800 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Con talla 100 cm el IMC es igual al peso: 18,48 es el valor SD1 de la propia tabla oficial (columna SD1, mes 120), así que z ≈ 1 (la tabla redondea a 3 decimales) y el percentil es ≈ Φ(1) = 84,1345."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 21.4,
+      "talla": 100
+     },
+     "esperado": 97.7251,
+     "esperado_detalle": {
+      "z": 2.0,
+      "imc": 21.4
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 21.4000 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD2 de la tabla oficial (mes 120, talla 100 cm): z ≈ 2, percentil ≈ Φ(2) = 97,7250."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 26.073,
+      "talla": 100
+     },
+     "esperado": 99.865,
+     "esperado_detalle": {
+      "z": 3.0,
+      "imc": 26.073
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 26.0730 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD3 de la tabla oficial (mes 120, talla 100 cm): z ≈ 3, percentil ≈ Φ(3) = 99,8650."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 30.746,
+      "talla": 100
+     },
+     "esperado": 99.9968,
+     "esperado_detalle": {
+      "z": 3.9999,
+      "imc": 30.746
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 30.7460 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD4 de la tabla oficial (mes 120, talla 100 cm): con la restricción de la OMS fuera de ±3 DE da z ≈ 4 (z* = 3 + (SD4 − SD3)/(SD3 − SD2))."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 11.815,
+      "talla": 100
+     },
+     "esperado": 0.0032,
+     "esperado_detalle": {
+      "z": -3.9998,
+      "imc": 11.815
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 11.8150 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD4neg de la tabla oficial (mes 120, talla 100 cm): con la restricción de la OMS da z ≈ −4."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 100,
+      "peso": 15.0,
+      "talla": 120
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "z": -5.2223,
+      "imc": 10.4167
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 100: L=-1.5252, M=15.8344, S=0.09693. IMC = peso / talla² = 10.4167 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. IMC muy bajo (z restringido por debajo de −3)."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 150,
+      "peso": 80.0,
+      "talla": 150
+     },
+     "esperado": 99.9664,
+     "esperado_detalle": {
+      "z": 3.4004,
+      "imc": 35.5556
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 150: L=-1.3621, M=18.3986, S=0.13295. IMC = peso / talla² = 35.5556 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. IMC muy alto (z restringido por encima de +3)."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 100,
+      "peso": 15.806,
+      "talla": 100
+     },
+     "esperado": 50.0044,
+     "esperado_detalle": {
+      "z": 0.0001,
+      "imc": 15.806
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 100: L=-1.4199, M=15.8058, S=0.11469. IMC = peso / talla² = 15.8060 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD0 (mediana) de la tabla oficial a 100 meses con talla 100 cm: percentil 50."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 100,
+      "peso": 88,
+      "talla": 56,
+      "unidades": "imperial"
+     },
+     "esperado": 95.1384,
+     "esperado_detalle": {
+      "z": 1.6584,
+      "imc": 19.729
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 100: L=-1.4199, M=15.8058, S=0.11469. IMC = peso / talla² = 19.7290 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Unidades imperiales: 88 lb = 39,9168 kg (1 lb = 0,45359237 kg) y 56 in = 142,24 cm (1 in = 2,54 cm)."
+    }
+   ]
+  },
+  {
+   "id": "imc_infantil_percentil__de",
+   "descripcion": "Perzentil und z-Wert des BMI für das Alter eines Kindes oder Jugendlichen von 0 bis 19 Jahren mit den WHO-Tabellen (Wachstumsstandards von 0 bis 5 Jahren und Wachstumsreferenz 2007 von 5 bis 19 Jahren; LMS-Methode).",
+   "fuente": "Organización Mundial de la Salud (OMS): Patrones de Crecimiento Infantil (WHO Child Growth Standards, 2006), tablas de IMC para la edad de 0 a 5 años y capítulo «Computation of centiles and z-scores» (pp. 301-303) del informe técnico; y Referencia de Crecimiento de la OMS 2007 para 5 a 19 años (tablas ampliadas de IMC para la edad y documento «Computation of centiles and z-scores for height-for-age, weight-for-age and BMI-for-age»)",
+   "url_fuente": "https://www.who.int/toolkits/child-growth-standards/standards/body-mass-index-for-age-bmi-for-age",
+   "tipo_fuente": "oficial",
+   "formula": "IMC = peso (kg) / talla (m)²; z = ((IMC/M)^L − 1) / (L·S) si L ≠ 0 (z = ln(IMC/M)/S si L = 0); si z > 3, z* = 3 + (IMC − SD3)/(SD3 − SD2); si z < −3, z* = −3 + (IMC − SD−3)/(SD−2 − SD−3), con SDk = M·(1 + L·S·k)^(1/L); percentil = 100·Φ(z); L, M, S de las tablas de la OMS por sexo y mes de edad (0 a 228 meses: Patrones 2006 hasta 60 meses, Referencia 2007 de 61 a 228)",
+   "verificado_el": "2026-12-21",
+   "modulo": "imc_infantil_percentil",
+   "usa_datos": "who_imc",
+   "avisos_obligatorios": [
+    "Das ist keine Diagnose"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 0,
+      "peso": 3.351725,
+      "talla": 50
+     },
+     "esperado": 50.0,
+     "esperado_detalle": {
+      "z": 0.0,
+      "imc": 13.4069
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_boys_0-to-2-years_zcores.xlsx mes 0: L=-0.3053, M=13.4069, S=0.0956. IMC = peso / talla² = 13.4069 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Caso base: el IMC es la mediana M de la OMS al nacer (peso = M · 0,5² kg con 50 cm)."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 12,
+      "peso": 9.0,
+      "talla": 74
+     },
+     "esperado": 52.1698,
+     "esperado_detalle": {
+      "z": 0.0544,
+      "imc": 16.4354
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_girls_0-to-2-years_zscores.xlsx mes 12: L=-0.3667, M=16.3568, S=0.08797. IMC = peso / talla² = 16.4354 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 23,
+      "peso": 12.0,
+      "talla": 86
+     },
+     "esperado": 63.6788,
+     "esperado_detalle": {
+      "z": 0.3499,
+      "imc": 16.225
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_boys_0-to-2-years_zcores.xlsx mes 23: L=-0.6328, M=15.7852, S=0.07786. IMC = peso / talla² = 16.2250 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Último mes de la tabla 0 a 2 años (longitud tumbado)."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 24,
+      "peso": 12.0,
+      "talla": 87
+     },
+     "esperado": 44.7007,
+     "esperado_detalle": {
+      "z": -0.1332,
+      "imc": 15.8541
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_boys_2-to-5-years_zscores.xlsx mes 24: L=-0.6187, M=16.0189, S=0.07785. IMC = peso / talla² = 15.8541 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Primer mes de la tabla 2 a 5 años (estatura de pie)."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 60,
+      "peso": 18.0,
+      "talla": 108
+     },
+     "esperado": 57.1254,
+     "esperado_detalle": {
+      "z": 0.1796,
+      "imc": 15.4321
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_boys_2-to-5-years_zscores.xlsx mes 60: L=-0.6892, M=15.1916, S=0.087. IMC = peso / talla² = 15.4321 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Último mes de los Patrones 2006."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 61,
+      "peso": 19.0,
+      "talla": 110
+     },
+     "esperado": 61.8555,
+     "esperado_detalle": {
+      "z": 0.3017,
+      "imc": 15.7025
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 61: L=-0.8886, M=15.2441, S=0.09692. IMC = peso / talla² = 15.7025 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Primer mes de la Referencia OMS 2007 (5 años y 1 mes)."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 45.0,
+      "talla": 140
+     },
+     "esperado": 99.1714,
+     "esperado_detalle": {
+      "z": 2.396,
+      "imc": 22.9592
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 22.9592 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 228,
+      "peso": 60.0,
+      "talla": 165
+     },
+     "esperado": 57.6469,
+     "esperado_detalle": {
+      "z": 0.1929,
+      "imc": 22.0386
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 228: L=-0.7496, M=21.4269, S=0.14441. IMC = peso / talla² = 22.0386 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Último mes de la Referencia 2007 (19 años)."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 18.48,
+      "talla": 100
+     },
+     "esperado": 84.1363,
+     "esperado_detalle": {
+      "z": 1.0001,
+      "imc": 18.48
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 18.4800 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Con talla 100 cm el IMC es igual al peso: 18,48 es el valor SD1 de la propia tabla oficial (columna SD1, mes 120), así que z ≈ 1 (la tabla redondea a 3 decimales) y el percentil es ≈ Φ(1) = 84,1345."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 21.4,
+      "talla": 100
+     },
+     "esperado": 97.7251,
+     "esperado_detalle": {
+      "z": 2.0,
+      "imc": 21.4
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 21.4000 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD2 de la tabla oficial (mes 120, talla 100 cm): z ≈ 2, percentil ≈ Φ(2) = 97,7250."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 26.073,
+      "talla": 100
+     },
+     "esperado": 99.865,
+     "esperado_detalle": {
+      "z": 3.0,
+      "imc": 26.073
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 26.0730 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD3 de la tabla oficial (mes 120, talla 100 cm): z ≈ 3, percentil ≈ Φ(3) = 99,8650."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 30.746,
+      "talla": 100
+     },
+     "esperado": 99.9968,
+     "esperado_detalle": {
+      "z": 3.9999,
+      "imc": 30.746
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 30.7460 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD4 de la tabla oficial (mes 120, talla 100 cm): con la restricción de la OMS fuera de ±3 DE da z ≈ 4 (z* = 3 + (SD4 − SD3)/(SD3 − SD2))."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 11.815,
+      "talla": 100
+     },
+     "esperado": 0.0032,
+     "esperado_detalle": {
+      "z": -3.9998,
+      "imc": 11.815
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 11.8150 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD4neg de la tabla oficial (mes 120, talla 100 cm): con la restricción de la OMS da z ≈ −4."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 100,
+      "peso": 15.0,
+      "talla": 120
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "z": -5.2223,
+      "imc": 10.4167
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 100: L=-1.5252, M=15.8344, S=0.09693. IMC = peso / talla² = 10.4167 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. IMC muy bajo (z restringido por debajo de −3)."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 150,
+      "peso": 80.0,
+      "talla": 150
+     },
+     "esperado": 99.9664,
+     "esperado_detalle": {
+      "z": 3.4004,
+      "imc": 35.5556
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 150: L=-1.3621, M=18.3986, S=0.13295. IMC = peso / talla² = 35.5556 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. IMC muy alto (z restringido por encima de +3)."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 100,
+      "peso": 15.806,
+      "talla": 100
+     },
+     "esperado": 50.0044,
+     "esperado_detalle": {
+      "z": 0.0001,
+      "imc": 15.806
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 100: L=-1.4199, M=15.8058, S=0.11469. IMC = peso / talla² = 15.8060 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD0 (mediana) de la tabla oficial a 100 meses con talla 100 cm: percentil 50."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 100,
+      "peso": 88,
+      "talla": 56,
+      "unidades": "imperial"
+     },
+     "esperado": 95.1384,
+     "esperado_detalle": {
+      "z": 1.6584,
+      "imc": 19.729
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 100: L=-1.4199, M=15.8058, S=0.11469. IMC = peso / talla² = 19.7290 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Unidades imperiales: 88 lb = 39,9168 kg (1 lb = 0,45359237 kg) y 56 in = 142,24 cm (1 in = 2,54 cm)."
+    }
+   ],
+   "calculadora": "imc_infantil_percentil",
+   "idioma": "de",
+   "pais": "DE",
+   "referencias": [
+    "OMS (2006). WHO Child Growth Standards: Length/height-for-age, weight-for-age, weight-for-length, weight-for-height and body mass index-for-age. Methods and development, capítulo «Computation of centiles and z-scores», pp. 301-303. https://www.who.int/publications/i/item/924154693X (informe abierto y comprobado el 21/12/2026).",
+    "OMS, tablas oficiales L, M, S de IMC para la edad: Patrones de Crecimiento Infantil 0 a 2 y 2 a 5 años (https://www.who.int/toolkits/child-growth-standards/standards/body-mass-index-for-age-bmi-for-age) y Referencia de Crecimiento 2007 de 5 a 19 años, tablas ampliadas de z-scores (https://www.who.int/tools/growth-reference-data-for-5to19-years/indicators/bmi-for-age); ficheros xlsx descargados y comprobados el 21/12/2026; copia en data/who_crecimiento_lms.json.",
+    "OMS, «Computation of centiles and z-scores for height-for-age, weight-for-age and BMI-for-age» (Referencia 2007): restricción del z fuera de ±3 DE en el IMC para la edad; PDF abierto y comprobado el 21/12/2026."
+   ]
+  },
+  {
+   "id": "imc_infantil_percentil__en-gb",
+   "descripcion": "Centile and z-score of BMI-for-age for a child or teenager from birth to 19 years, using the WHO tables (Child Growth Standards from birth to 5 years and the 2007 Growth Reference from 5 to 19 years; LMS method), in kg and cm.",
+   "fuente": "Organización Mundial de la Salud (OMS): Patrones de Crecimiento Infantil (WHO Child Growth Standards, 2006), tablas de IMC para la edad de 0 a 5 años y capítulo «Computation of centiles and z-scores» (pp. 301-303) del informe técnico; y Referencia de Crecimiento de la OMS 2007 para 5 a 19 años (tablas ampliadas de IMC para la edad y documento «Computation of centiles and z-scores for height-for-age, weight-for-age and BMI-for-age»)",
+   "url_fuente": "https://www.who.int/toolkits/child-growth-standards/standards/body-mass-index-for-age-bmi-for-age",
+   "tipo_fuente": "oficial",
+   "formula": "IMC = peso (kg) / talla (m)²; z = ((IMC/M)^L − 1) / (L·S) si L ≠ 0 (z = ln(IMC/M)/S si L = 0); si z > 3, z* = 3 + (IMC − SD3)/(SD3 − SD2); si z < −3, z* = −3 + (IMC − SD−3)/(SD−2 − SD−3), con SDk = M·(1 + L·S·k)^(1/L); percentil = 100·Φ(z); L, M, S de las tablas de la OMS por sexo y mes de edad (0 a 228 meses: Patrones 2006 hasta 60 meses, Referencia 2007 de 61 a 228)",
+   "verificado_el": "2026-12-21",
+   "modulo": "imc_infantil_percentil",
+   "usa_datos": "who_imc",
+   "avisos_obligatorios": [
+    "This is not a diagnosis"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 0,
+      "peso": 3.351725,
+      "talla": 50
+     },
+     "esperado": 50.0,
+     "esperado_detalle": {
+      "z": 0.0,
+      "imc": 13.4069
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_boys_0-to-2-years_zcores.xlsx mes 0: L=-0.3053, M=13.4069, S=0.0956. IMC = peso / talla² = 13.4069 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Caso base: el IMC es la mediana M de la OMS al nacer (peso = M · 0,5² kg con 50 cm)."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 12,
+      "peso": 9.0,
+      "talla": 74
+     },
+     "esperado": 52.1698,
+     "esperado_detalle": {
+      "z": 0.0544,
+      "imc": 16.4354
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_girls_0-to-2-years_zscores.xlsx mes 12: L=-0.3667, M=16.3568, S=0.08797. IMC = peso / talla² = 16.4354 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 23,
+      "peso": 12.0,
+      "talla": 86
+     },
+     "esperado": 63.6788,
+     "esperado_detalle": {
+      "z": 0.3499,
+      "imc": 16.225
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_boys_0-to-2-years_zcores.xlsx mes 23: L=-0.6328, M=15.7852, S=0.07786. IMC = peso / talla² = 16.2250 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Último mes de la tabla 0 a 2 años (longitud tumbado)."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 24,
+      "peso": 12.0,
+      "talla": 87
+     },
+     "esperado": 44.7007,
+     "esperado_detalle": {
+      "z": -0.1332,
+      "imc": 15.8541
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_boys_2-to-5-years_zscores.xlsx mes 24: L=-0.6187, M=16.0189, S=0.07785. IMC = peso / talla² = 15.8541 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Primer mes de la tabla 2 a 5 años (estatura de pie)."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 60,
+      "peso": 18.0,
+      "talla": 108
+     },
+     "esperado": 57.1254,
+     "esperado_detalle": {
+      "z": 0.1796,
+      "imc": 15.4321
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_boys_2-to-5-years_zscores.xlsx mes 60: L=-0.6892, M=15.1916, S=0.087. IMC = peso / talla² = 15.4321 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Último mes de los Patrones 2006."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 61,
+      "peso": 19.0,
+      "talla": 110
+     },
+     "esperado": 61.8555,
+     "esperado_detalle": {
+      "z": 0.3017,
+      "imc": 15.7025
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 61: L=-0.8886, M=15.2441, S=0.09692. IMC = peso / talla² = 15.7025 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Primer mes de la Referencia OMS 2007 (5 años y 1 mes)."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 45.0,
+      "talla": 140
+     },
+     "esperado": 99.1714,
+     "esperado_detalle": {
+      "z": 2.396,
+      "imc": 22.9592
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 22.9592 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 228,
+      "peso": 60.0,
+      "talla": 165
+     },
+     "esperado": 57.6469,
+     "esperado_detalle": {
+      "z": 0.1929,
+      "imc": 22.0386
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 228: L=-0.7496, M=21.4269, S=0.14441. IMC = peso / talla² = 22.0386 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Último mes de la Referencia 2007 (19 años)."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 18.48,
+      "talla": 100
+     },
+     "esperado": 84.1363,
+     "esperado_detalle": {
+      "z": 1.0001,
+      "imc": 18.48
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 18.4800 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Con talla 100 cm el IMC es igual al peso: 18,48 es el valor SD1 de la propia tabla oficial (columna SD1, mes 120), así que z ≈ 1 (la tabla redondea a 3 decimales) y el percentil es ≈ Φ(1) = 84,1345."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 21.4,
+      "talla": 100
+     },
+     "esperado": 97.7251,
+     "esperado_detalle": {
+      "z": 2.0,
+      "imc": 21.4
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 21.4000 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD2 de la tabla oficial (mes 120, talla 100 cm): z ≈ 2, percentil ≈ Φ(2) = 97,7250."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 26.073,
+      "talla": 100
+     },
+     "esperado": 99.865,
+     "esperado_detalle": {
+      "z": 3.0,
+      "imc": 26.073
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 26.0730 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD3 de la tabla oficial (mes 120, talla 100 cm): z ≈ 3, percentil ≈ Φ(3) = 99,8650."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 30.746,
+      "talla": 100
+     },
+     "esperado": 99.9968,
+     "esperado_detalle": {
+      "z": 3.9999,
+      "imc": 30.746
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 30.7460 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD4 de la tabla oficial (mes 120, talla 100 cm): con la restricción de la OMS fuera de ±3 DE da z ≈ 4 (z* = 3 + (SD4 − SD3)/(SD3 − SD2))."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 11.815,
+      "talla": 100
+     },
+     "esperado": 0.0032,
+     "esperado_detalle": {
+      "z": -3.9998,
+      "imc": 11.815
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 11.8150 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD4neg de la tabla oficial (mes 120, talla 100 cm): con la restricción de la OMS da z ≈ −4."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 100,
+      "peso": 15.0,
+      "talla": 120
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "z": -5.2223,
+      "imc": 10.4167
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 100: L=-1.5252, M=15.8344, S=0.09693. IMC = peso / talla² = 10.4167 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. IMC muy bajo (z restringido por debajo de −3)."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 150,
+      "peso": 80.0,
+      "talla": 150
+     },
+     "esperado": 99.9664,
+     "esperado_detalle": {
+      "z": 3.4004,
+      "imc": 35.5556
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 150: L=-1.3621, M=18.3986, S=0.13295. IMC = peso / talla² = 35.5556 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. IMC muy alto (z restringido por encima de +3)."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 100,
+      "peso": 15.806,
+      "talla": 100
+     },
+     "esperado": 50.0044,
+     "esperado_detalle": {
+      "z": 0.0001,
+      "imc": 15.806
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 100: L=-1.4199, M=15.8058, S=0.11469. IMC = peso / talla² = 15.8060 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD0 (mediana) de la tabla oficial a 100 meses con talla 100 cm: percentil 50."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 100,
+      "peso": 88,
+      "talla": 56,
+      "unidades": "imperial"
+     },
+     "esperado": 95.1384,
+     "esperado_detalle": {
+      "z": 1.6584,
+      "imc": 19.729
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 100: L=-1.4199, M=15.8058, S=0.11469. IMC = peso / talla² = 19.7290 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Unidades imperiales: 88 lb = 39,9168 kg (1 lb = 0,45359237 kg) y 56 in = 142,24 cm (1 in = 2,54 cm)."
+    }
+   ],
+   "calculadora": "imc_infantil_percentil",
+   "idioma": "en-gb",
+   "pais": "GB",
+   "referencias": [
+    "OMS (2006). WHO Child Growth Standards: Length/height-for-age, weight-for-age, weight-for-length, weight-for-height and body mass index-for-age. Methods and development, capítulo «Computation of centiles and z-scores», pp. 301-303. https://www.who.int/publications/i/item/924154693X (informe abierto y comprobado el 21/12/2026).",
+    "OMS, tablas oficiales L, M, S de IMC para la edad: Patrones de Crecimiento Infantil 0 a 2 y 2 a 5 años (https://www.who.int/toolkits/child-growth-standards/standards/body-mass-index-for-age-bmi-for-age) y Referencia de Crecimiento 2007 de 5 a 19 años, tablas ampliadas de z-scores (https://www.who.int/tools/growth-reference-data-for-5to19-years/indicators/bmi-for-age); ficheros xlsx descargados y comprobados el 21/12/2026; copia en data/who_crecimiento_lms.json.",
+    "OMS, «Computation of centiles and z-scores for height-for-age, weight-for-age and BMI-for-age» (Referencia 2007): restricción del z fuera de ±3 DE en el IMC para la edad; PDF abierto y comprobado el 21/12/2026."
+   ]
+  },
+  {
+   "id": "imc_infantil_percentil__en-us",
+   "descripcion": "Percentile and z-score of BMI-for-age for a child or teenager from birth to 19 years, using the WHO tables (Child Growth Standards from birth to 5 years and the 2007 Growth Reference from 5 to 19 years; LMS method), in lb and in or kg and cm.",
+   "fuente": "Organización Mundial de la Salud (OMS): Patrones de Crecimiento Infantil (WHO Child Growth Standards, 2006), tablas de IMC para la edad de 0 a 5 años y capítulo «Computation of centiles and z-scores» (pp. 301-303) del informe técnico; y Referencia de Crecimiento de la OMS 2007 para 5 a 19 años (tablas ampliadas de IMC para la edad y documento «Computation of centiles and z-scores for height-for-age, weight-for-age and BMI-for-age»)",
+   "url_fuente": "https://www.who.int/toolkits/child-growth-standards/standards/body-mass-index-for-age-bmi-for-age",
+   "tipo_fuente": "oficial",
+   "formula": "IMC = peso (kg) / talla (m)²; z = ((IMC/M)^L − 1) / (L·S) si L ≠ 0 (z = ln(IMC/M)/S si L = 0); si z > 3, z* = 3 + (IMC − SD3)/(SD3 − SD2); si z < −3, z* = −3 + (IMC − SD−3)/(SD−2 − SD−3), con SDk = M·(1 + L·S·k)^(1/L); percentil = 100·Φ(z); L, M, S de las tablas de la OMS por sexo y mes de edad (0 a 228 meses: Patrones 2006 hasta 60 meses, Referencia 2007 de 61 a 228)",
+   "verificado_el": "2026-12-21",
+   "modulo": "imc_infantil_percentil",
+   "usa_datos": "who_imc",
+   "avisos_obligatorios": [
+    "This is not a diagnosis"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 0,
+      "peso": 3.351725,
+      "talla": 50
+     },
+     "esperado": 50.0,
+     "esperado_detalle": {
+      "z": 0.0,
+      "imc": 13.4069
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_boys_0-to-2-years_zcores.xlsx mes 0: L=-0.3053, M=13.4069, S=0.0956. IMC = peso / talla² = 13.4069 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Caso base: el IMC es la mediana M de la OMS al nacer (peso = M · 0,5² kg con 50 cm)."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 12,
+      "peso": 9.0,
+      "talla": 74
+     },
+     "esperado": 52.1698,
+     "esperado_detalle": {
+      "z": 0.0544,
+      "imc": 16.4354
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_girls_0-to-2-years_zscores.xlsx mes 12: L=-0.3667, M=16.3568, S=0.08797. IMC = peso / talla² = 16.4354 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 23,
+      "peso": 12.0,
+      "talla": 86
+     },
+     "esperado": 63.6788,
+     "esperado_detalle": {
+      "z": 0.3499,
+      "imc": 16.225
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_boys_0-to-2-years_zcores.xlsx mes 23: L=-0.6328, M=15.7852, S=0.07786. IMC = peso / talla² = 16.2250 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Último mes de la tabla 0 a 2 años (longitud tumbado)."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 24,
+      "peso": 12.0,
+      "talla": 87
+     },
+     "esperado": 44.7007,
+     "esperado_detalle": {
+      "z": -0.1332,
+      "imc": 15.8541
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_boys_2-to-5-years_zscores.xlsx mes 24: L=-0.6187, M=16.0189, S=0.07785. IMC = peso / talla² = 15.8541 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Primer mes de la tabla 2 a 5 años (estatura de pie)."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 60,
+      "peso": 18.0,
+      "talla": 108
+     },
+     "esperado": 57.1254,
+     "esperado_detalle": {
+      "z": 0.1796,
+      "imc": 15.4321
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_boys_2-to-5-years_zscores.xlsx mes 60: L=-0.6892, M=15.1916, S=0.087. IMC = peso / talla² = 15.4321 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Último mes de los Patrones 2006."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 61,
+      "peso": 19.0,
+      "talla": 110
+     },
+     "esperado": 61.8555,
+     "esperado_detalle": {
+      "z": 0.3017,
+      "imc": 15.7025
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 61: L=-0.8886, M=15.2441, S=0.09692. IMC = peso / talla² = 15.7025 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Primer mes de la Referencia OMS 2007 (5 años y 1 mes)."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 45.0,
+      "talla": 140
+     },
+     "esperado": 99.1714,
+     "esperado_detalle": {
+      "z": 2.396,
+      "imc": 22.9592
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 22.9592 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 228,
+      "peso": 60.0,
+      "talla": 165
+     },
+     "esperado": 57.6469,
+     "esperado_detalle": {
+      "z": 0.1929,
+      "imc": 22.0386
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 228: L=-0.7496, M=21.4269, S=0.14441. IMC = peso / talla² = 22.0386 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Último mes de la Referencia 2007 (19 años)."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 18.48,
+      "talla": 100
+     },
+     "esperado": 84.1363,
+     "esperado_detalle": {
+      "z": 1.0001,
+      "imc": 18.48
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 18.4800 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Con talla 100 cm el IMC es igual al peso: 18,48 es el valor SD1 de la propia tabla oficial (columna SD1, mes 120), así que z ≈ 1 (la tabla redondea a 3 decimales) y el percentil es ≈ Φ(1) = 84,1345."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 21.4,
+      "talla": 100
+     },
+     "esperado": 97.7251,
+     "esperado_detalle": {
+      "z": 2.0,
+      "imc": 21.4
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 21.4000 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD2 de la tabla oficial (mes 120, talla 100 cm): z ≈ 2, percentil ≈ Φ(2) = 97,7250."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 26.073,
+      "talla": 100
+     },
+     "esperado": 99.865,
+     "esperado_detalle": {
+      "z": 3.0,
+      "imc": 26.073
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 26.0730 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD3 de la tabla oficial (mes 120, talla 100 cm): z ≈ 3, percentil ≈ Φ(3) = 99,8650."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 30.746,
+      "talla": 100
+     },
+     "esperado": 99.9968,
+     "esperado_detalle": {
+      "z": 3.9999,
+      "imc": 30.746
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 30.7460 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD4 de la tabla oficial (mes 120, talla 100 cm): con la restricción de la OMS fuera de ±3 DE da z ≈ 4 (z* = 3 + (SD4 − SD3)/(SD3 − SD2))."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 11.815,
+      "talla": 100
+     },
+     "esperado": 0.0032,
+     "esperado_detalle": {
+      "z": -3.9998,
+      "imc": 11.815
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 11.8150 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD4neg de la tabla oficial (mes 120, talla 100 cm): con la restricción de la OMS da z ≈ −4."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 100,
+      "peso": 15.0,
+      "talla": 120
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "z": -5.2223,
+      "imc": 10.4167
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 100: L=-1.5252, M=15.8344, S=0.09693. IMC = peso / talla² = 10.4167 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. IMC muy bajo (z restringido por debajo de −3)."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 150,
+      "peso": 80.0,
+      "talla": 150
+     },
+     "esperado": 99.9664,
+     "esperado_detalle": {
+      "z": 3.4004,
+      "imc": 35.5556
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 150: L=-1.3621, M=18.3986, S=0.13295. IMC = peso / talla² = 35.5556 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. IMC muy alto (z restringido por encima de +3)."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 100,
+      "peso": 15.806,
+      "talla": 100
+     },
+     "esperado": 50.0044,
+     "esperado_detalle": {
+      "z": 0.0001,
+      "imc": 15.806
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 100: L=-1.4199, M=15.8058, S=0.11469. IMC = peso / talla² = 15.8060 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD0 (mediana) de la tabla oficial a 100 meses con talla 100 cm: percentil 50."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 100,
+      "peso": 88,
+      "talla": 56,
+      "unidades": "imperial"
+     },
+     "esperado": 95.1384,
+     "esperado_detalle": {
+      "z": 1.6584,
+      "imc": 19.729
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 100: L=-1.4199, M=15.8058, S=0.11469. IMC = peso / talla² = 19.7290 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Unidades imperiales: 88 lb = 39,9168 kg (1 lb = 0,45359237 kg) y 56 in = 142,24 cm (1 in = 2,54 cm)."
+    }
+   ],
+   "calculadora": "imc_infantil_percentil",
+   "idioma": "en-us",
+   "pais": "US",
+   "referencias": [
+    "OMS (2006). WHO Child Growth Standards: Length/height-for-age, weight-for-age, weight-for-length, weight-for-height and body mass index-for-age. Methods and development, capítulo «Computation of centiles and z-scores», pp. 301-303. https://www.who.int/publications/i/item/924154693X (informe abierto y comprobado el 21/12/2026).",
+    "OMS, tablas oficiales L, M, S de IMC para la edad: Patrones de Crecimiento Infantil 0 a 2 y 2 a 5 años (https://www.who.int/toolkits/child-growth-standards/standards/body-mass-index-for-age-bmi-for-age) y Referencia de Crecimiento 2007 de 5 a 19 años, tablas ampliadas de z-scores (https://www.who.int/tools/growth-reference-data-for-5to19-years/indicators/bmi-for-age); ficheros xlsx descargados y comprobados el 21/12/2026; copia en data/who_crecimiento_lms.json.",
+    "OMS, «Computation of centiles and z-scores for height-for-age, weight-for-age and BMI-for-age» (Referencia 2007): restricción del z fuera de ±3 DE en el IMC para la edad; PDF abierto y comprobado el 21/12/2026."
+   ]
+  },
+  {
+   "id": "imc_infantil_percentil__fr",
+   "descripcion": "Percentile et score z de l'IMC pour l'âge d'un enfant ou d'un adolescent de 0 à 19 ans avec les tables de l'OMS (normes de croissance de 0 à 5 ans et référence de croissance 2007 de 5 à 19 ans ; méthode LMS).",
+   "fuente": "Organización Mundial de la Salud (OMS): Patrones de Crecimiento Infantil (WHO Child Growth Standards, 2006), tablas de IMC para la edad de 0 a 5 años y capítulo «Computation of centiles and z-scores» (pp. 301-303) del informe técnico; y Referencia de Crecimiento de la OMS 2007 para 5 a 19 años (tablas ampliadas de IMC para la edad y documento «Computation of centiles and z-scores for height-for-age, weight-for-age and BMI-for-age»)",
+   "url_fuente": "https://www.who.int/toolkits/child-growth-standards/standards/body-mass-index-for-age-bmi-for-age",
+   "tipo_fuente": "oficial",
+   "formula": "IMC = peso (kg) / talla (m)²; z = ((IMC/M)^L − 1) / (L·S) si L ≠ 0 (z = ln(IMC/M)/S si L = 0); si z > 3, z* = 3 + (IMC − SD3)/(SD3 − SD2); si z < −3, z* = −3 + (IMC − SD−3)/(SD−2 − SD−3), con SDk = M·(1 + L·S·k)^(1/L); percentil = 100·Φ(z); L, M, S de las tablas de la OMS por sexo y mes de edad (0 a 228 meses: Patrones 2006 hasta 60 meses, Referencia 2007 de 61 a 228)",
+   "verificado_el": "2026-12-21",
+   "modulo": "imc_infantil_percentil",
+   "usa_datos": "who_imc",
+   "avisos_obligatorios": [
+    "Ce n'est pas un diagnostic"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 0,
+      "peso": 3.351725,
+      "talla": 50
+     },
+     "esperado": 50.0,
+     "esperado_detalle": {
+      "z": 0.0,
+      "imc": 13.4069
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_boys_0-to-2-years_zcores.xlsx mes 0: L=-0.3053, M=13.4069, S=0.0956. IMC = peso / talla² = 13.4069 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Caso base: el IMC es la mediana M de la OMS al nacer (peso = M · 0,5² kg con 50 cm)."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 12,
+      "peso": 9.0,
+      "talla": 74
+     },
+     "esperado": 52.1698,
+     "esperado_detalle": {
+      "z": 0.0544,
+      "imc": 16.4354
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_girls_0-to-2-years_zscores.xlsx mes 12: L=-0.3667, M=16.3568, S=0.08797. IMC = peso / talla² = 16.4354 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 23,
+      "peso": 12.0,
+      "talla": 86
+     },
+     "esperado": 63.6788,
+     "esperado_detalle": {
+      "z": 0.3499,
+      "imc": 16.225
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_boys_0-to-2-years_zcores.xlsx mes 23: L=-0.6328, M=15.7852, S=0.07786. IMC = peso / talla² = 16.2250 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Último mes de la tabla 0 a 2 años (longitud tumbado)."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 24,
+      "peso": 12.0,
+      "talla": 87
+     },
+     "esperado": 44.7007,
+     "esperado_detalle": {
+      "z": -0.1332,
+      "imc": 15.8541
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_boys_2-to-5-years_zscores.xlsx mes 24: L=-0.6187, M=16.0189, S=0.07785. IMC = peso / talla² = 15.8541 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Primer mes de la tabla 2 a 5 años (estatura de pie)."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 60,
+      "peso": 18.0,
+      "talla": 108
+     },
+     "esperado": 57.1254,
+     "esperado_detalle": {
+      "z": 0.1796,
+      "imc": 15.4321
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_boys_2-to-5-years_zscores.xlsx mes 60: L=-0.6892, M=15.1916, S=0.087. IMC = peso / talla² = 15.4321 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Último mes de los Patrones 2006."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 61,
+      "peso": 19.0,
+      "talla": 110
+     },
+     "esperado": 61.8555,
+     "esperado_detalle": {
+      "z": 0.3017,
+      "imc": 15.7025
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 61: L=-0.8886, M=15.2441, S=0.09692. IMC = peso / talla² = 15.7025 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Primer mes de la Referencia OMS 2007 (5 años y 1 mes)."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 45.0,
+      "talla": 140
+     },
+     "esperado": 99.1714,
+     "esperado_detalle": {
+      "z": 2.396,
+      "imc": 22.9592
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 22.9592 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 228,
+      "peso": 60.0,
+      "talla": 165
+     },
+     "esperado": 57.6469,
+     "esperado_detalle": {
+      "z": 0.1929,
+      "imc": 22.0386
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 228: L=-0.7496, M=21.4269, S=0.14441. IMC = peso / talla² = 22.0386 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Último mes de la Referencia 2007 (19 años)."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 18.48,
+      "talla": 100
+     },
+     "esperado": 84.1363,
+     "esperado_detalle": {
+      "z": 1.0001,
+      "imc": 18.48
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 18.4800 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Con talla 100 cm el IMC es igual al peso: 18,48 es el valor SD1 de la propia tabla oficial (columna SD1, mes 120), así que z ≈ 1 (la tabla redondea a 3 decimales) y el percentil es ≈ Φ(1) = 84,1345."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 21.4,
+      "talla": 100
+     },
+     "esperado": 97.7251,
+     "esperado_detalle": {
+      "z": 2.0,
+      "imc": 21.4
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 21.4000 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD2 de la tabla oficial (mes 120, talla 100 cm): z ≈ 2, percentil ≈ Φ(2) = 97,7250."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 26.073,
+      "talla": 100
+     },
+     "esperado": 99.865,
+     "esperado_detalle": {
+      "z": 3.0,
+      "imc": 26.073
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 26.0730 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD3 de la tabla oficial (mes 120, talla 100 cm): z ≈ 3, percentil ≈ Φ(3) = 99,8650."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 30.746,
+      "talla": 100
+     },
+     "esperado": 99.9968,
+     "esperado_detalle": {
+      "z": 3.9999,
+      "imc": 30.746
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 30.7460 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD4 de la tabla oficial (mes 120, talla 100 cm): con la restricción de la OMS fuera de ±3 DE da z ≈ 4 (z* = 3 + (SD4 − SD3)/(SD3 − SD2))."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 11.815,
+      "talla": 100
+     },
+     "esperado": 0.0032,
+     "esperado_detalle": {
+      "z": -3.9998,
+      "imc": 11.815
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 11.8150 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD4neg de la tabla oficial (mes 120, talla 100 cm): con la restricción de la OMS da z ≈ −4."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 100,
+      "peso": 15.0,
+      "talla": 120
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "z": -5.2223,
+      "imc": 10.4167
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 100: L=-1.5252, M=15.8344, S=0.09693. IMC = peso / talla² = 10.4167 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. IMC muy bajo (z restringido por debajo de −3)."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 150,
+      "peso": 80.0,
+      "talla": 150
+     },
+     "esperado": 99.9664,
+     "esperado_detalle": {
+      "z": 3.4004,
+      "imc": 35.5556
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 150: L=-1.3621, M=18.3986, S=0.13295. IMC = peso / talla² = 35.5556 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. IMC muy alto (z restringido por encima de +3)."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 100,
+      "peso": 15.806,
+      "talla": 100
+     },
+     "esperado": 50.0044,
+     "esperado_detalle": {
+      "z": 0.0001,
+      "imc": 15.806
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 100: L=-1.4199, M=15.8058, S=0.11469. IMC = peso / talla² = 15.8060 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD0 (mediana) de la tabla oficial a 100 meses con talla 100 cm: percentil 50."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 100,
+      "peso": 88,
+      "talla": 56,
+      "unidades": "imperial"
+     },
+     "esperado": 95.1384,
+     "esperado_detalle": {
+      "z": 1.6584,
+      "imc": 19.729
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 100: L=-1.4199, M=15.8058, S=0.11469. IMC = peso / talla² = 19.7290 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Unidades imperiales: 88 lb = 39,9168 kg (1 lb = 0,45359237 kg) y 56 in = 142,24 cm (1 in = 2,54 cm)."
+    }
+   ],
+   "calculadora": "imc_infantil_percentil",
+   "idioma": "fr",
+   "pais": "FR",
+   "referencias": [
+    "OMS (2006). WHO Child Growth Standards: Length/height-for-age, weight-for-age, weight-for-length, weight-for-height and body mass index-for-age. Methods and development, capítulo «Computation of centiles and z-scores», pp. 301-303. https://www.who.int/publications/i/item/924154693X (informe abierto y comprobado el 21/12/2026).",
+    "OMS, tablas oficiales L, M, S de IMC para la edad: Patrones de Crecimiento Infantil 0 a 2 y 2 a 5 años (https://www.who.int/toolkits/child-growth-standards/standards/body-mass-index-for-age-bmi-for-age) y Referencia de Crecimiento 2007 de 5 a 19 años, tablas ampliadas de z-scores (https://www.who.int/tools/growth-reference-data-for-5to19-years/indicators/bmi-for-age); ficheros xlsx descargados y comprobados el 21/12/2026; copia en data/who_crecimiento_lms.json.",
+    "OMS, «Computation of centiles and z-scores for height-for-age, weight-for-age and BMI-for-age» (Referencia 2007): restricción del z fuera de ±3 DE en el IMC para la edad; PDF abierto y comprobado el 21/12/2026."
+   ]
+  },
+  {
+   "id": "imc_infantil_percentil__it",
+   "descripcion": "Percentile e punteggio z dell'IMC per età di un bambino o adolescente da 0 a 19 anni con le tabelle dell'OMS (standard di crescita da 0 a 5 anni e riferimento di crescita 2007 da 5 a 19 anni; metodo LMS).",
+   "fuente": "Organización Mundial de la Salud (OMS): Patrones de Crecimiento Infantil (WHO Child Growth Standards, 2006), tablas de IMC para la edad de 0 a 5 años y capítulo «Computation of centiles and z-scores» (pp. 301-303) del informe técnico; y Referencia de Crecimiento de la OMS 2007 para 5 a 19 años (tablas ampliadas de IMC para la edad y documento «Computation of centiles and z-scores for height-for-age, weight-for-age and BMI-for-age»)",
+   "url_fuente": "https://www.who.int/toolkits/child-growth-standards/standards/body-mass-index-for-age-bmi-for-age",
+   "tipo_fuente": "oficial",
+   "formula": "IMC = peso (kg) / talla (m)²; z = ((IMC/M)^L − 1) / (L·S) si L ≠ 0 (z = ln(IMC/M)/S si L = 0); si z > 3, z* = 3 + (IMC − SD3)/(SD3 − SD2); si z < −3, z* = −3 + (IMC − SD−3)/(SD−2 − SD−3), con SDk = M·(1 + L·S·k)^(1/L); percentil = 100·Φ(z); L, M, S de las tablas de la OMS por sexo y mes de edad (0 a 228 meses: Patrones 2006 hasta 60 meses, Referencia 2007 de 61 a 228)",
+   "verificado_el": "2026-12-21",
+   "modulo": "imc_infantil_percentil",
+   "usa_datos": "who_imc",
+   "avisos_obligatorios": [
+    "Non è una diagnosi"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 0,
+      "peso": 3.351725,
+      "talla": 50
+     },
+     "esperado": 50.0,
+     "esperado_detalle": {
+      "z": 0.0,
+      "imc": 13.4069
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_boys_0-to-2-years_zcores.xlsx mes 0: L=-0.3053, M=13.4069, S=0.0956. IMC = peso / talla² = 13.4069 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Caso base: el IMC es la mediana M de la OMS al nacer (peso = M · 0,5² kg con 50 cm)."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 12,
+      "peso": 9.0,
+      "talla": 74
+     },
+     "esperado": 52.1698,
+     "esperado_detalle": {
+      "z": 0.0544,
+      "imc": 16.4354
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_girls_0-to-2-years_zscores.xlsx mes 12: L=-0.3667, M=16.3568, S=0.08797. IMC = peso / talla² = 16.4354 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 23,
+      "peso": 12.0,
+      "talla": 86
+     },
+     "esperado": 63.6788,
+     "esperado_detalle": {
+      "z": 0.3499,
+      "imc": 16.225
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_boys_0-to-2-years_zcores.xlsx mes 23: L=-0.6328, M=15.7852, S=0.07786. IMC = peso / talla² = 16.2250 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Último mes de la tabla 0 a 2 años (longitud tumbado)."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 24,
+      "peso": 12.0,
+      "talla": 87
+     },
+     "esperado": 44.7007,
+     "esperado_detalle": {
+      "z": -0.1332,
+      "imc": 15.8541
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_boys_2-to-5-years_zscores.xlsx mes 24: L=-0.6187, M=16.0189, S=0.07785. IMC = peso / talla² = 15.8541 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Primer mes de la tabla 2 a 5 años (estatura de pie)."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 60,
+      "peso": 18.0,
+      "talla": 108
+     },
+     "esperado": 57.1254,
+     "esperado_detalle": {
+      "z": 0.1796,
+      "imc": 15.4321
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi_boys_2-to-5-years_zscores.xlsx mes 60: L=-0.6892, M=15.1916, S=0.087. IMC = peso / talla² = 15.4321 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Último mes de los Patrones 2006."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 61,
+      "peso": 19.0,
+      "talla": 110
+     },
+     "esperado": 61.8555,
+     "esperado_detalle": {
+      "z": 0.3017,
+      "imc": 15.7025
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 61: L=-0.8886, M=15.2441, S=0.09692. IMC = peso / talla² = 15.7025 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Primer mes de la Referencia OMS 2007 (5 años y 1 mes)."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 45.0,
+      "talla": 140
+     },
+     "esperado": 99.1714,
+     "esperado_detalle": {
+      "z": 2.396,
+      "imc": 22.9592
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 22.9592 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 228,
+      "peso": 60.0,
+      "talla": 165
+     },
+     "esperado": 57.6469,
+     "esperado_detalle": {
+      "z": 0.1929,
+      "imc": 22.0386
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 228: L=-0.7496, M=21.4269, S=0.14441. IMC = peso / talla² = 22.0386 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Último mes de la Referencia 2007 (19 años)."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 18.48,
+      "talla": 100
+     },
+     "esperado": 84.1363,
+     "esperado_detalle": {
+      "z": 1.0001,
+      "imc": 18.48
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 18.4800 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Con talla 100 cm el IMC es igual al peso: 18,48 es el valor SD1 de la propia tabla oficial (columna SD1, mes 120), así que z ≈ 1 (la tabla redondea a 3 decimales) y el percentil es ≈ Φ(1) = 84,1345."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 21.4,
+      "talla": 100
+     },
+     "esperado": 97.7251,
+     "esperado_detalle": {
+      "z": 2.0,
+      "imc": 21.4
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 21.4000 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD2 de la tabla oficial (mes 120, talla 100 cm): z ≈ 2, percentil ≈ Φ(2) = 97,7250."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 26.073,
+      "talla": 100
+     },
+     "esperado": 99.865,
+     "esperado_detalle": {
+      "z": 3.0,
+      "imc": 26.073
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 26.0730 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD3 de la tabla oficial (mes 120, talla 100 cm): z ≈ 3, percentil ≈ Φ(3) = 99,8650."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 30.746,
+      "talla": 100
+     },
+     "esperado": 99.9968,
+     "esperado_detalle": {
+      "z": 3.9999,
+      "imc": 30.746
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 30.7460 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD4 de la tabla oficial (mes 120, talla 100 cm): con la restricción de la OMS fuera de ±3 DE da z ≈ 4 (z* = 3 + (SD4 − SD3)/(SD3 − SD2))."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 120,
+      "peso": 11.815,
+      "talla": 100
+     },
+     "esperado": 0.0032,
+     "esperado_detalle": {
+      "z": -3.9998,
+      "imc": 11.815
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 120: L=-1.7407, M=16.4433, S=0.10566. IMC = peso / talla² = 11.8150 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD4neg de la tabla oficial (mes 120, talla 100 cm): con la restricción de la OMS da z ≈ −4."
+    },
+    {
+     "entrada": {
+      "sexo": "nino",
+      "meses": 100,
+      "peso": 15.0,
+      "talla": 120
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "z": -5.2223,
+      "imc": 10.4167
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-boys-z-who-2007-exp.xlsx mes 100: L=-1.5252, M=15.8344, S=0.09693. IMC = peso / talla² = 10.4167 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. IMC muy bajo (z restringido por debajo de −3)."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 150,
+      "peso": 80.0,
+      "talla": 150
+     },
+     "esperado": 99.9664,
+     "esperado_detalle": {
+      "z": 3.4004,
+      "imc": 35.5556
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 150: L=-1.3621, M=18.3986, S=0.13295. IMC = peso / talla² = 35.5556 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. IMC muy alto (z restringido por encima de +3)."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 100,
+      "peso": 15.806,
+      "talla": 100
+     },
+     "esperado": 50.0044,
+     "esperado_detalle": {
+      "z": 0.0001,
+      "imc": 15.806
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 100: L=-1.4199, M=15.8058, S=0.11469. IMC = peso / talla² = 15.8060 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Valor SD0 (mediana) de la tabla oficial a 100 meses con talla 100 cm: percentil 50."
+    },
+    {
+     "entrada": {
+      "sexo": "nina",
+      "meses": 100,
+      "peso": 88,
+      "talla": 56,
+      "unidades": "imperial"
+     },
+     "esperado": 95.1384,
+     "esperado_detalle": {
+      "z": 1.6584,
+      "imc": 19.729
+     },
+     "origen": "Cálculo independiente con aritmética decimal de 60 cifras (script aparte, sin usar el módulo) a partir de la fórmula LMS de la OMS y de L, M, S leídos directamente del xlsx oficial bmi-girls-z-who-2007-exp.xlsx mes 100: L=-1.4199, M=15.8058, S=0.11469. IMC = peso / talla² = 19.7290 kg/m²; percentil = 100·Φ(z) con Φ por serie de Taylor. Unidades imperiales: 88 lb = 39,9168 kg (1 lb = 0,45359237 kg) y 56 in = 142,24 cm (1 in = 2,54 cm)."
+    }
+   ],
+   "calculadora": "imc_infantil_percentil",
+   "idioma": "it",
+   "pais": "IT",
+   "referencias": [
+    "OMS (2006). WHO Child Growth Standards: Length/height-for-age, weight-for-age, weight-for-length, weight-for-height and body mass index-for-age. Methods and development, capítulo «Computation of centiles and z-scores», pp. 301-303. https://www.who.int/publications/i/item/924154693X (informe abierto y comprobado el 21/12/2026).",
+    "OMS, tablas oficiales L, M, S de IMC para la edad: Patrones de Crecimiento Infantil 0 a 2 y 2 a 5 años (https://www.who.int/toolkits/child-growth-standards/standards/body-mass-index-for-age-bmi-for-age) y Referencia de Crecimiento 2007 de 5 a 19 años, tablas ampliadas de z-scores (https://www.who.int/tools/growth-reference-data-for-5to19-years/indicators/bmi-for-age); ficheros xlsx descargados y comprobados el 21/12/2026; copia en data/who_crecimiento_lms.json.",
+    "OMS, «Computation of centiles and z-scores for height-for-age, weight-for-age and BMI-for-age» (Referencia 2007): restricción del z fuera de ±3 DE en el IMC para la edad; PDF abierto y comprobado el 21/12/2026."
+   ]
   }
  ]
 }

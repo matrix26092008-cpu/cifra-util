@@ -1,0 +1,177 @@
+{
+ "formula": {
+  "id": "conversor_unidades__en-gb",
+  "descripcion": "Converts length, mass, volume and temperature between SI and the UK-defined units (inch, foot, yard, mile, pound, ounce, U.S. gallon, degrees Celsius, kelvin and Fahrenheit) with exact factors.",
+  "fuente": "Weights and Measures Act 1985, Schedule 1 (legislation.gov.uk): yard = 0.9144 metre, mile = 1760 yards, foot = 1/3 yard, inch = 1/36 yard, pound = 0.453 592 37 kilogram, ounce = 1/16 pound; BIPM, The International System of Units (SI), 9th edition: t/°C = T/K − 273.15; U.S. gallon from NIST Handbook 44, appendix C",
+  "url_fuente": "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Weights and Measures Act 1985, Schedule 1 (legislation.gov.uk), https://www.legislation.gov.uk/ukpga/1985/72/schedule/1 (page opened on 21/12/2026): Part VI «YARD = 0.9144 metre. Foot = 1/3 yard. Inch = 1/36 yard», «Mile = 1760 yards», «GALLON = 4.54609 cubic decimetres», «Pint = 0.568 261 25 cubic decimetre», «POUND = 0.453 592 37 kilogram», «Ounce = 1/16 pound», «Stone = 14 pounds»; Part V «Tonne, metric tonne = 1000 kilograms»; Part III «LITRE = a cubic decimetre». The page flags an outstanding change: «Sch. 1 omitted by 2025 c. 20 s. 11(3)».",
+   "BIPM, The International System of Units (SI), 9th edition, https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf (PDF opened on 21/12/2026): t/°C = T/K − 273.15.",
+   "NIST Handbook 44 (2023), appendix C, https://www.nist.gov/system/files/documents/2023/01/30/appc-23-HB44.pdf (PDF opened on 21/12/2026): 1 gallon = 231 cubic inches; 1 gallon = 3.785 411 784 L."
+  ],
+  "formula": "Length: 1 in = 0.0254 m, 1 ft = 0.3048 m, 1 yd = 0.9144 m, 1 mi = 1609.344 m (1760 yd). Mass: 1 lb = 0.453 592 37 kg, 1 oz = 1/16 lb. Volume: 1 U.S. gal = 3.785 411 784 L, 1 qt = 1/4 gal, 1 fl oz = 1/128 gal. Temperature: T/K = t/°C + 273.15; t/°F = 1.8·t/°C + 32. Target value = value · factor(source) / factor(target)",
+  "verificado_el": "2026-12-21",
+  "modulo": "conversor_unidades",
+  "avisos_obligatorios": [
+   "exact"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "magnitud": "longitud",
+     "valor": 26.2,
+     "de": "mi",
+     "a": "km"
+    },
+    "esperado": 42.1648128,
+    "origen": "WMA 1985 Sch. 1: 1 mi = 1760 yd y 1 yd = 0,9144 m; 26,2 · 1760 · 0,9144 / 1000 = 42,164 812 8 km"
+   },
+   {
+    "entrada": {
+     "magnitud": "longitud",
+     "valor": 36,
+     "de": "in",
+     "a": "m"
+    },
+    "esperado": 0.9144,
+    "origen": "WMA 1985 Sch. 1: 1 in = 1/36 yd; 36 in = 1 yd = 0,9144 m"
+   },
+   {
+    "entrada": {
+     "magnitud": "longitud",
+     "valor": 1,
+     "de": "ft",
+     "a": "in"
+    },
+    "esperado": 12.0,
+    "origen": "WMA 1985 Sch. 1: 1 ft = 1/3 yd y 1 in = 1/36 yd; (1/3)/(1/36) = 12"
+   },
+   {
+    "entrada": {
+     "magnitud": "masa",
+     "valor": 10,
+     "de": "lb",
+     "a": "kg"
+    },
+    "esperado": 4.5359237,
+    "origen": "WMA 1985 Sch. 1: 1 lb = 0,453 592 37 kg; 10 lb = 4,535 923 7 kg"
+   },
+   {
+    "entrada": {
+     "magnitud": "masa",
+     "valor": 16,
+     "de": "oz",
+     "a": "kg"
+    },
+    "esperado": 0.45359237,
+    "origen": "WMA 1985 Sch. 1: 1 oz = 1/16 lb; 16 oz = 1 lb = 0,453 592 37 kg"
+   },
+   {
+    "entrada": {
+     "magnitud": "masa",
+     "valor": 5,
+     "de": "t",
+     "a": "kg"
+    },
+    "esperado": 5000.0,
+    "origen": "WMA 1985 Sch. 1, Part V: tonne = 1000 kg; 5 t = 5000 kg"
+   },
+   {
+    "entrada": {
+     "magnitud": "volumen",
+     "valor": 1,
+     "de": "m3",
+     "a": "L"
+    },
+    "esperado": 1000.0,
+    "origen": "WMA 1985 Sch. 1, Part III: litre = 1 dm³; 1 m³ = 1000 dm³ = 1000 L"
+   },
+   {
+    "entrada": {
+     "magnitud": "volumen",
+     "valor": 2.5,
+     "de": "gal",
+     "a": "L"
+    },
+    "esperado": 9.46352946,
+    "origen": "NIST Handbook 44 (2023), apéndice C: 1 gal EE. UU. = 3,785 411 784 L; 2,5 · 3,785 411 784 = 9,463 529 46 L"
+   },
+   {
+    "entrada": {
+     "magnitud": "temperatura",
+     "valor": 100,
+     "de": "C",
+     "a": "F"
+    },
+    "esperado": 212.0,
+    "origen": "1,8 · 100 + 32 = 212 (ebullición del agua a 1 atm en Fahrenheit)"
+   },
+   {
+    "entrada": {
+     "magnitud": "temperatura",
+     "valor": 0,
+     "de": "K",
+     "a": "C"
+    },
+    "esperado": -273.15,
+    "origen": "Caso límite, BIPM: t/°C = T/K − 273,15 con T = 0 K (cero absoluto)"
+   },
+   {
+    "entrada": {
+     "magnitud": "temperatura",
+     "valor": -40,
+     "de": "C",
+     "a": "F"
+    },
+    "esperado": -40.0,
+    "origen": "Caso límite: −40 es el punto en que ambas escalas coinciden: 1,8·(−40) + 32 = −40"
+   },
+   {
+    "entrada": {
+     "magnitud": "temperatura",
+     "valor": 98.6,
+     "de": "F",
+     "a": "C"
+    },
+    "esperado": 37.0,
+    "origen": "(98,6 − 32)/1,8 = 66,6/1,8 = 37"
+   },
+   {
+    "entrada": {
+     "magnitud": "longitud",
+     "valor": 0,
+     "de": "m",
+     "a": "ft"
+    },
+    "esperado": 0.0,
+    "origen": "Caso límite: 0 m = 0 ft"
+   }
+  ],
+  "calculadora": "conversor_unidades",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "tema": {
+  "id": "calc-conversor-unidades-gb",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "conversor_unidades__en-gb",
+  "slug": "unit-converter-uk",
+  "titulo_provisional": "Unit converter: length, weight, volume and temperature",
+  "palabras_clave": [
+   "unit converter",
+   "convert miles to kilometres",
+   "convert pounds to kilograms",
+   "convert fahrenheit to celsius",
+   "inches to centimetres",
+   "feet to metres",
+   "ounces to grams",
+   "metric to imperial converter"
+  ],
+  "idioma": "en-gb",
+  "pais": "GB",
+  "grupo": "conversor_unidades"
+ },
+ "dominios_nuevos": []
+}

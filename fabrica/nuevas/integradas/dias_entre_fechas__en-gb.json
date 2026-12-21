@@ -1,0 +1,251 @@
+{
+ "formula": {
+  "id": "dias_entre_fechas__en-gb",
+  "descripcion": "Calendar days between two dates and the due date of a period in calendar days (date plus or minus N days), counting as the Civil Procedure Rules do for periods stated in days.",
+  "fuente": "Civil Procedure Rules, Part 2, rule 2.8 (Ministry of Justice, England and Wales): «A period of time expressed as a number of days shall be computed as clear days», where «the day on which the period begins» is not included",
+  "url_fuente": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part02",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Ministry of Justice, Civil Procedure Rules, Part 2, rule 2.8 «Time», https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part02 (page opened on 21/12/2026): «(2) A period of time expressed as a number of days shall be computed as clear days. (3) In this rule ‘clear days’ means that in computing the number of days – (a) the day on which the period begins; and (b) if the end of the period is defined by reference to an event, the day on which that event occurs are not included.» Example (iii): «Particulars of claim must be served within 14 days of service of the claim form. The claim form is served on 2 October. The last day for service of the particulars of claim is 16 October.» Rule 2.8(4): where the specified period is 5 days or less and includes a Saturday, Sunday, Bank Holiday, Christmas Day or Good Friday, that day does not count."
+  ],
+  "formula": "days between two dates = end date − start date (the start day is excluded; weekends and bank holidays count); due date of an N-day period = start date + N days; also counting the start day (optional) adds 1",
+  "verificado_el": "2026-12-21",
+  "modulo": "dias_entre_fechas",
+  "avisos_obligatorios": [
+   "calendar days"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "sumar",
+     "fecha_inicio": "2023-10-02",
+     "dias": 14
+    },
+    "esperado": 14,
+    "esperado_detalle": {
+     "fecha_fin": "2023-10-16",
+     "dia_semana_fin": 1,
+     "semanas": 2,
+     "dias_resto": 0
+    },
+    "origen": "Ejemplo (iii) de la regla 2.8 CPR: notificación el 2 de octubre, plazo de 14 días, último día el 16 de octubre; el 16-10-2023 fue lunes (como dice la propia regla en otro ejemplo, «Monday 16 October»)"
+   },
+   {
+    "entrada": {
+     "modo": "entre",
+     "fecha_inicio": "2024-01-01",
+     "fecha_fin": "2025-01-01"
+    },
+    "esperado": 366,
+    "esperado_detalle": {
+     "semanas": 52,
+     "dias_resto": 2,
+     "sentido": 1,
+     "dia_semana_inicio": 1,
+     "dia_semana_fin": 3
+    },
+    "origen": "2024 es bisiesto (366 días); semanas 366 = 52·7 + 2; 1-1-2024 fue lunes y 1-1-2025 miércoles (comprobado con GNU date)"
+   },
+   {
+    "entrada": {
+     "modo": "entre",
+     "fecha_inicio": "2023-01-01",
+     "fecha_fin": "2024-01-01"
+    },
+    "esperado": 365,
+    "esperado_detalle": {
+     "semanas": 52,
+     "dias_resto": 1
+    },
+    "origen": "2023 no es bisiesto: 365 días = 52·7 + 1"
+   },
+   {
+    "entrada": {
+     "modo": "entre",
+     "fecha_inicio": "2026-03-01",
+     "fecha_fin": "2026-03-31"
+    },
+    "esperado": 30,
+    "esperado_detalle": {
+     "dia_semana_inicio": 7,
+     "dia_semana_fin": 2
+    },
+    "origen": "Art. 5 CC: el día inicial se excluye, del 1 al 31 de marzo hay 30 días (a mano y con GNU date)"
+   },
+   {
+    "entrada": {
+     "modo": "entre",
+     "fecha_inicio": "2026-03-01",
+     "fecha_fin": "2026-03-31",
+     "incluir_inicio": 1
+    },
+    "esperado": 31,
+    "esperado_detalle": {
+     "semanas": 4,
+     "dias_resto": 3
+    },
+    "origen": "Mismo caso contando también el día inicial: 30 + 1 = 31 (opción del usuario, no del art. 5)"
+   },
+   {
+    "entrada": {
+     "modo": "entre",
+     "fecha_inicio": "2026-02-26",
+     "fecha_fin": "2026-02-26"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "sentido": 0,
+     "dia_semana_inicio": 4
+    },
+    "origen": "Caso límite: misma fecha, 0 días"
+   },
+   {
+    "entrada": {
+     "modo": "entre",
+     "fecha_inicio": "2026-02-26",
+     "fecha_fin": "2026-02-26",
+     "incluir_inicio": 1
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "sentido": 0
+    },
+    "origen": "Caso límite: misma fecha contando el día inicial, 1 día"
+   },
+   {
+    "entrada": {
+     "modo": "entre",
+     "fecha_inicio": "2025-03-10",
+     "fecha_fin": "2025-03-01"
+    },
+    "esperado": 9,
+    "esperado_detalle": {
+     "sentido": -1,
+     "dia_semana_inicio": 1,
+     "dia_semana_fin": 6
+    },
+    "origen": "Caso límite: fecha final anterior; 9 días de diferencia (10 − 1)"
+   },
+   {
+    "entrada": {
+     "modo": "entre",
+     "fecha_inicio": "1900-02-28",
+     "fecha_fin": "1900-03-01"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "sentido": 1
+    },
+    "origen": "Caso límite: 1900 no es bisiesto (divisible por 100 y no por 400), del 28 de febrero al 1 de marzo hay 1 día (GNU date)"
+   },
+   {
+    "entrada": {
+     "modo": "entre",
+     "fecha_inicio": "2000-02-28",
+     "fecha_fin": "2000-03-01"
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "sentido": 1
+    },
+    "origen": "Caso límite: 2000 sí es bisiesto (divisible por 400), existe el 29 de febrero: 2 días (GNU date)"
+   },
+   {
+    "entrada": {
+     "modo": "sumar",
+     "fecha_inicio": "2026-12-16",
+     "dias": 30
+    },
+    "esperado": 30,
+    "esperado_detalle": {
+     "fecha_fin": "2027-01-15",
+     "dia_semana_inicio": 3,
+     "dia_semana_fin": 5,
+     "semanas": 4,
+     "dias_resto": 2
+    },
+    "origen": "16-12-2026 + 30 días: 15 días hasta el 31-12 y 15 más = 15-01-2027, viernes (a mano y con GNU date)"
+   },
+   {
+    "entrada": {
+     "modo": "sumar",
+     "fecha_inicio": "2024-02-28",
+     "dias": 2
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "fecha_fin": "2024-03-01",
+     "dia_semana_fin": 5
+    },
+    "origen": "Caso límite: año bisiesto, 28-02-2024 + 2 = 1-3-2024 (pasa por el 29 de febrero), viernes"
+   },
+   {
+    "entrada": {
+     "modo": "sumar",
+     "fecha_inicio": "2025-01-31",
+     "dias": 30
+    },
+    "esperado": 30,
+    "esperado_detalle": {
+     "fecha_fin": "2025-03-02",
+     "dia_semana_fin": 7
+    },
+    "origen": "31-01-2025 + 30: +28 llega al 28-02 y +2 al 2-3-2025, domingo (GNU date)"
+   },
+   {
+    "entrada": {
+     "modo": "sumar",
+     "fecha_inicio": "2026-01-15",
+     "dias": -15
+    },
+    "esperado": 15,
+    "esperado_detalle": {
+     "fecha_fin": "2025-12-31",
+     "sentido": -1,
+     "dia_semana_fin": 3
+    },
+    "origen": "Hacia atrás: 15-01-2026 − 15 días = 31-12-2025, miércoles (GNU date)"
+   },
+   {
+    "entrada": {
+     "modo": "sumar",
+     "fecha_inicio": "2026-02-26",
+     "dias": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "fecha_fin": "2026-02-26",
+     "sentido": 0
+    },
+    "origen": "Caso límite: sumar 0 días deja la misma fecha"
+   }
+  ],
+  "calculadora": "dias_entre_fechas",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "tema": {
+  "id": "calc-dias-entre-fechas-gb",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "dias_entre_fechas__en-gb",
+  "slug": "days-between-dates-calculator-uk",
+  "titulo_provisional": "Days between dates calculator: count days or add days to a date",
+  "palabras_clave": [
+   "days between dates calculator",
+   "how many days between two dates",
+   "date calculator add days",
+   "days from date calculator",
+   "how many days until a date",
+   "what date is 28 days from today",
+   "add days to a date",
+   "how many days since a date"
+  ],
+  "idioma": "en-gb",
+  "pais": "GB",
+  "grupo": "dias_entre_fechas"
+ },
+ "dominios_nuevos": [
+  "www.justice.gov.uk"
+ ]
+}

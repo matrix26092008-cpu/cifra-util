@@ -1,0 +1,72 @@
+{
+ "meta": {
+  "nombre_corto": "BMI-Perzentilrechner für Kinder und Jugendliche",
+  "aviso_titulo": "Allgemeine Orientierung. Sie ersetzt keine medizinische Fachperson.",
+  "aviso_texto": "Das BMI-Perzentil für das Alter vergleicht den Body-Mass-Index eines Kindes oder Jugendlichen mit den WHO-Tabellen für Geschlecht und Alter. Das ist keine Diagnose und keine Beurteilung von Gesundheit, Gewicht oder Ernährung: Ein hohes oder niedriges Perzentil bedeutet für sich allein nicht, dass etwas nicht stimmt, und jedes Kind wächst in seinem eigenen Tempo. Bei Fragen zum Wachstum Ihres Kindes wenden Sie sich an die Kinderärztin oder den Kinderarzt.",
+  "nota_metodo": "LMS-Methode der WHO mit den offiziellen L-, M- und S-Tabellen nach Geschlecht und Alter in Monaten: von 0 bis 5 Jahren die WHO-Wachstumsstandards (2006), von 5 bis 19 Jahren die WHO-Wachstumsreferenz (2007). BMI = Gewicht (kg) / Größe (m)²; z = ((BMI / M)^L − 1) / (L · S), und das Perzentil ist die Fläche unter der Standardnormalverteilung bis zu diesem z. Über +3 und unter −3 Standardabweichungen korrigiert die WHO den z-Wert, und außerhalb dieses Bereichs ist das Perzentil nur ein Anhaltspunkt. Bis 23 Monate ist die Größe die Körperlänge (im Liegen gemessen), ab 24 Monaten die Körperhöhe (im Stehen); die WHO verwendet getrennte Tabellen. Das Alter zählt in vollendeten Monaten (0 bis 228, also bis 19 Jahre); der Wechsel von den Standards zur Referenz erfolgt zwischen 60 und 61 Monaten. Das Perzentil hier ist das der WHO und kann von nationalen Referenzkurven abweichen. Ihr konkreter Fall kann abweichen.",
+  "formula_html": "BMI = Gewicht (kg) / Größe (m)<sup>2</sup>; z = ((BMI / M)<sup>L</sup> − 1) / (L · S), wenn L ≠ 0 (z = ln(BMI / M) / S, wenn L = 0); Perzentil = 100 · Φ(z), mit Φ der Standardnormalverteilung. L, M und S stammen aus den WHO-Tabellen für Geschlecht und Alter in Monaten. Wenn z &gt; 3: z* = 3 + (BMI − SD<sub>3</sub>) / (SD<sub>3</sub> − SD<sub>2</sub>); wenn z &lt; −3: z* = −3 + (BMI − SD<sub>−3</sub>) / (SD<sub>−2</sub> − SD<sub>−3</sub>), mit SD<sub>k</sub> = M · (1 + L · S · k)<sup>1/L</sup>.",
+  "app_categoria": "HealthApplication"
+ },
+ "t": {
+  "titulo": "In welchem Perzentil liegt der BMI Ihres Kindes?",
+  "ejemplo": "Beispielwerte: Ersetzen Sie sie durch die Werte Ihres Kindes.",
+  "sexo": "Geschlecht",
+  "nino": "Junge",
+  "nina": "Mädchen",
+  "meses": "Alter in vollendeten Monaten",
+  "uni_meses": "Monate",
+  "ayuda_meses": "Von 0 bis 228 Monate (bis 19 Jahre).",
+  "peso": "Gewicht",
+  "talla": "Größe (Länge im Liegen bis 23 Monate; Körperhöhe im Stehen ab 24)",
+  "ayuda_talla": "Bis 23 Monate im Liegen gemessen, ab 24 Monaten im Stehen.",
+  "res_pct": "BMI-Perzentil für das Alter",
+  "res_z": "z-Wert des BMI",
+  "res_imc": "Berechneter BMI (Gewicht / Größe²)",
+  "res_mediana": "WHO-Median-BMI für dieses Alter und Geschlecht",
+  "res_tabla": "Verwendete WHO-Tabelle",
+  "graf_titulo": "Ihr BMI auf den WHO-Kurven nach Alter",
+  "g_edad": "Alter (Jahre)",
+  "g_leyenda": "Durchgezogene Linie: WHO-Median. Gestrichelte Linien: −2 und +2 Standardabweichungen. Punkt: der berechnete BMI.",
+  "nota_cifra": "Von 100 Kindern gleichen Geschlechts und {m} Monaten in den WHO-Tabellen gibt dieses Perzentil an, wie viele den gleichen BMI oder einen niedrigeren haben.",
+  "nota_fuera": "Jenseits von ±3 Standardabweichungen definiert die WHO keine genauen Perzentile: Das ist nur ein Anhaltspunkt.",
+  "edad_txt": "{a} Jahre und {m} Monate",
+  "tabla_patron": "WHO-Wachstumsstandards 2006 (0 bis 5 Jahre)",
+  "tabla_ref": "WHO-Wachstumsreferenz 2007 (5 bis 19 Jahre)",
+  "aria_graf": "WHO-Kurven des BMI nach Alter (Median und plus/minus 2 Standardabweichungen) mit dem berechneten BMI als Punkt",
+  "voz": "BMI-Perzentil {p}; z-Wert {z}; BMI {i}."
+ },
+ "err": {
+  "sexo": "Wählen Sie Junge oder Mädchen.",
+  "meses": "Das Alter muss eine ganze Zahl von Monaten zwischen 0 und 228 sein.",
+  "peso": "Geben Sie ein Gewicht zwischen 1 und 200 kg ein.",
+  "talla": "Geben Sie eine Größe zwischen 35 und 220 cm ein."
+ },
+ "cfg": {
+  "campos": {
+   "meses": {
+    "min": 0,
+    "max": 228,
+    "rmin": 0,
+    "rmax": 228,
+    "paso_rango": 1,
+    "valor": 120
+   },
+   "peso": {
+    "min": 1,
+    "max": 200,
+    "rmin": 10,
+    "rmax": 100,
+    "paso_rango": 0.5,
+    "valor": 32
+   },
+   "talla": {
+    "min": 35,
+    "max": 220,
+    "rmin": 60,
+    "rmax": 200,
+    "paso_rango": 0.5,
+    "valor": 138
+   }
+  }
+ }
+}

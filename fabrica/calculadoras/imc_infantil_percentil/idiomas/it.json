@@ -1,0 +1,72 @@
+{
+ "meta": {
+  "nombre_corto": "Calcolatore del percentile dell'IMC per età del bambino",
+  "aviso_titulo": "Indicazione generale. Non sostituisce un professionista sanitario.",
+  "aviso_texto": "Il percentile dell'IMC per età confronta l'indice di massa corporea di un bambino o di un adolescente con le tabelle dell'OMS per il suo sesso e la sua età. Non è una diagnosi né una valutazione della sua salute, del suo peso o della sua alimentazione: un percentile alto o basso non indica da solo che qualcosa non va, e ogni bambino cresce con il proprio ritmo. Per qualsiasi dubbio sulla crescita di tuo figlio, parlane con il suo pediatra.",
+  "nota_metodo": "Metodo LMS dell'OMS con le tabelle ufficiali L, M e S per sesso e mese di età: da 0 a 5 anni gli standard di crescita dell'OMS (2006); da 5 a 19 anni il riferimento di crescita dell'OMS (2007). IMC = peso (kg) / altezza (m)²; z = ((IMC / M)^L − 1) / (L · S), e il percentile è l'area sotto la normale standard fino a quel z. Oltre +3 e sotto −3 deviazioni standard l'OMS corregge lo z, e al di fuori di quell'intervallo il percentile è solo un'indicazione. Fino a 23 mesi l'altezza è la lunghezza (misurata sdraiato) e da 24 mesi la statura (in piedi); l'OMS usa tabelle distinte. L'età è in mesi compiuti (da 0 a 228, cioè fino a 19 anni); il passaggio dagli standard al riferimento avviene tra i 60 e i 61 mesi. Il percentile qui è quello dell'OMS e può differire da quello delle curve di riferimento nazionali. Il tuo caso concreto può essere diverso.",
+  "formula_html": "IMC = peso (kg) / altezza (m)<sup>2</sup>; z = ((IMC / M)<sup>L</sup> − 1) / (L · S) se L ≠ 0 (z = ln(IMC / M) / S se L = 0); percentile = 100 · Φ(z), con Φ la distribuzione normale standard. L, M e S provengono dalle tabelle dell'OMS per sesso ed età in mesi. Se z &gt; 3: z* = 3 + (IMC − SD<sub>3</sub>) / (SD<sub>3</sub> − SD<sub>2</sub>); se z &lt; −3: z* = −3 + (IMC − SD<sub>−3</sub>) / (SD<sub>−2</sub> − SD<sub>−3</sub>), con SD<sub>k</sub> = M · (1 + L · S · k)<sup>1/L</sup>.",
+  "app_categoria": "HealthApplication"
+ },
+ "t": {
+  "titulo": "In quale percentile si trova l'IMC di tuo figlio?",
+  "ejemplo": "Valori di esempio: sostituiscili con quelli di tuo figlio.",
+  "sexo": "Sesso",
+  "nino": "Maschio",
+  "nina": "Femmina",
+  "meses": "Età in mesi compiuti",
+  "uni_meses": "mesi",
+  "ayuda_meses": "Da 0 a 228 mesi (fino a 19 anni).",
+  "peso": "Peso",
+  "talla": "Altezza (lunghezza da sdraiato fino a 23 mesi; statura in piedi da 24)",
+  "ayuda_talla": "Fino a 23 mesi si misura da sdraiato; da 24 mesi, in piedi.",
+  "res_pct": "Percentile dell'IMC per età",
+  "res_z": "Punteggio z dell'IMC",
+  "res_imc": "IMC calcolato (peso / altezza²)",
+  "res_mediana": "IMC mediano dell'OMS per questa età e questo sesso",
+  "res_tabla": "Tabella dell'OMS usata",
+  "graf_titulo": "Il tuo IMC sulle curve dell'OMS per età",
+  "g_edad": "Età (anni)",
+  "g_leyenda": "Linea continua: mediana dell'OMS. Linee tratteggiate: −2 e +2 deviazioni standard. Punto: l'IMC calcolato.",
+  "nota_cifra": "Su 100 bambini dello stesso sesso e di {m} mesi nelle tabelle dell'OMS, questo percentile indica quanti hanno lo stesso IMC o inferiore.",
+  "nota_fuera": "Oltre ±3 deviazioni standard l'OMS non definisce percentili precisi: è solo un'indicazione.",
+  "edad_txt": "{a} anni e {m} mesi",
+  "tabla_patron": "Standard di crescita dell'OMS 2006 (da 0 a 5 anni)",
+  "tabla_ref": "Riferimento di crescita dell'OMS 2007 (da 5 a 19 anni)",
+  "aria_graf": "Curve dell'OMS dell'IMC per età (mediana e più o meno 2 deviazioni standard) con l'IMC calcolato indicato da un punto",
+  "voz": "Percentile dell'IMC {p}; punteggio z {z}; IMC {i}."
+ },
+ "err": {
+  "sexo": "Scegli maschio o femmina.",
+  "meses": "L'età deve essere un numero intero di mesi tra 0 e 228.",
+  "peso": "Inserisci un peso tra 1 e 200 kg.",
+  "talla": "Inserisci un'altezza tra 35 e 220 cm."
+ },
+ "cfg": {
+  "campos": {
+   "meses": {
+    "min": 0,
+    "max": 228,
+    "rmin": 0,
+    "rmax": 228,
+    "paso_rango": 1,
+    "valor": 120
+   },
+   "peso": {
+    "min": 1,
+    "max": 200,
+    "rmin": 10,
+    "rmax": 100,
+    "paso_rango": 0.5,
+    "valor": 32
+   },
+   "talla": {
+    "min": 35,
+    "max": 220,
+    "rmin": 60,
+    "rmax": 200,
+    "paso_rango": 0.5,
+    "valor": 138
+   }
+  }
+ }
+}

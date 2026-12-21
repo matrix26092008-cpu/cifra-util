@@ -317,6 +317,8 @@ def datos_who_crecimiento() -> dict:
     datos = {"peso": {}, "talla": {}}
     fuentes = []
     for s in d["series"]:
+        if s["indicador"] not in datos:  # las series de IMC las incrusta datos_who_imc
+            continue
         fu = s["fuente"]
         tabla = datos[s["indicador"]].setdefault(s["sexo"], [])
         assert len(tabla) == s["filas"][0]["mes"], "tablas de la OMS no consecutivas"
@@ -331,6 +333,30 @@ def datos_who_crecimiento() -> dict:
         for t in ind.values():
             assert len(t) == 61, "faltan meses en las tablas de la OMS"
     return {"datos": datos, "fuentes": fuentes, "periodo": "2006"}
+
+
+def datos_who_imc() -> dict:
+    """IMC para la edad de la OMS (data/who_crecimiento_lms.json, series «imc»): Patrones de Crecimiento Infantil 2006 (meses 0 a 60) y
+    Referencia 2007 de 5 a 19 años (meses 61 a 228). Incrusta DATOS = {imc:{nino:[[L,M,S] por mes 0..228], nina:[...]}}.
+    Devuelve {datos, fuentes, periodo}."""
+    d = leer_json(RAIZ / "data" / "who_crecimiento_lms.json")
+    datos = {"imc": {}}
+    fuentes = []
+    for s in d["series"]:
+        if s["indicador"] != "imc":
+            continue
+        fu = s["fuente"]
+        tabla = datos["imc"].setdefault(s["sexo"], [])
+        for o in s["filas"]:
+            assert o["mes"] == len(tabla), "mes salteado en la tabla de IMC de la OMS"
+            tabla.append([o["L"], o["M"], o["S"]])
+        fuentes.append({"id": "oms_" + s["id"], "organismo": fu["organismo"], "operacion": fu["estadistica"],
+                        "tabla": f"{s['nombre']}", "unidad": d["unidad"], "url": fu["url"], "url_pagina": fu["url_pagina"],
+                        "licencia": fu["licencia"], "cita": fu["cita"], "fecha_descarga": fu["fecha_descarga"],
+                        "ultima_actualizacion_fuente": fu["ultima_actualizacion_fuente"], "sha256": fu["sha256"]})
+    for t in datos["imc"].values():
+        assert len(t) == 229, "faltan meses en las tablas de IMC de la OMS"
+    return {"datos": datos, "fuentes": fuentes, "periodo": "2006-2007"}
 
 
 def conjunto_datos(f: dict) -> str | None:
@@ -352,6 +378,8 @@ def conjunto_datos(f: dict) -> str | None:
             return "euribor_bde"
         if n in ("who_crecimiento", "who_crecimiento_lms"):
             return "who_crecimiento"
+        if n in ("who_imc", "who_imc_edad"):
+            return "who_imc"
     raise ValueError(f"{f.get('id')}: conjunto de datos desconocido en usa_datos: {u!r}")
 
 
@@ -359,7 +387,7 @@ def datos_calculadora(f: dict) -> dict | None:
     """Despacha al cargador de datos que pide la fórmula (None si no usa datos): {datos, fuentes, periodo}."""
     c = conjunto_datos(f)
     return None if c is None else {"vivienda": datos_vivienda, "ipc_espana": datos_ipc_espana, "euribor_bde": datos_euribor_bde,
-                                          "who_crecimiento": datos_who_crecimiento}[c]()
+                                          "who_crecimiento": datos_who_crecimiento, "who_imc": datos_who_imc}[c]()
 
 
 def periodo_brief(f: dict) -> str:

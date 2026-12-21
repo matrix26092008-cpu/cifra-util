@@ -28,6 +28,8 @@ def _tablas():
     d = json.loads(DATA.read_text(encoding="utf-8"))
     t = {"peso": {}, "talla": {}}
     for s in d["series"]:
+        if s["indicador"] not in t:  # las series de IMC son de imc_infantil_percentil
+            continue
         t[s["indicador"]].setdefault(s["sexo"], []).extend((o["L"], o["M"], o["S"]) for o in s["filas"])
     return t
 
