@@ -266,30 +266,75 @@ def periodo_txt(p: str) -> str:
     """Periodo de los datos en texto: trimestre «AAAAT#» -> «2.º trimestre de 2026»; mes «AAAA-MM» -> «diciembre de 2025»."""
     if re.fullmatch(r"\d{4}-\d{2}", p or ""):
         return f"{MESES[int(p[5:]) - 1]} de {p[:4]}"
+    if re.fullmatch(r"\d{4}(-\d{4})?", p or ""):  # solo año o rango de años (p. ej. tablas de la OMS de 2006 y 2007)
+        return p.replace("-", "–")
     return f"{p[-1]}.º trimestre de {p[:4]}"
+
+
+MESES_LOC = {
+    "en": "January February March April May June July August September October November December".split(),
+    "de": "Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split(),
+    "fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(),
+    "it": "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split(),
+}
+PREFIJO_DATOS = {"en": "Data: {}.", "de": "Daten: {}.", "fr": "Données : {}.", "it": "Dati: {}."}
+TRIMESTRE_LOC = {"en": "Q{q} {a}", "de": "{q}. Quartal {a}", "fr": "{q}e trimestre {a}", "it": "{q}º trimestre {a}"}
+
+
+def frase_periodo(p: str, loc: str = "es") -> str:
+    """«Datos de diciembre de 2025.» en el idioma de la página (en-us/en-gb → en)."""
+    if loc == "es":
+        return f"Datos {de_periodo(p)}."
+    l = loc.split("-")[0]
+    if re.fullmatch(r"\d{4}-\d{2}", p or ""):
+        t = f"{MESES_LOC[l][int(p[5:]) - 1]} {p[:4]}"
+    elif re.fullmatch(r"\d{4}(-\d{4})?", p or ""):
+        t = p.replace("-", "–")
+    else:
+        t = TRIMESTRE_LOC[l].format(q=p[-1], a=p[:4])
+    return PREFIJO_DATOS[l].format(t)
 
 
 def de_periodo(p: str) -> str:
     """«del 2.º trimestre de 2026» o «de diciembre de 2025» (para «Datos del…»)."""
-    return ("de " if re.fullmatch(r"\d{4}-\d{2}", p or "") else "del ") + periodo_txt(p)
+    return ("de " if re.fullmatch(r"\d{4}(-\d{2}|-\d{4})?", p or "") else "del ") + periodo_txt(p)
 
 
-def datos_ipc_espana() -> dict:
-    """Índices mensuales del IPC general nacional (data/ipc_espana.json) que incrusta la calculadora de inflación como
-    DATOS = {primero:"AAAA-MM", ultimo:"AAAA-MM", v:[índices consecutivos]}. Devuelve {datos, fuentes, periodo} (periodo = último mes)."""
-    d = leer_json(RAIZ / "data" / "ipc_espana.json")
+def _datos_ipc(fichero: str, id_fuente: str) -> dict:
+    """Índices mensuales de data/<fichero>.json (formato de ipc_espana.json) como DATOS = {primero:"AAAA-MM", ultimo:"AAAA-MM",
+    v:[índices consecutivos; null en un mes que el organismo no publicó y que el fichero declara en «meses_sin_dato»]}.
+    Devuelve {datos, fuentes, periodo} (periodo = último mes)."""
+    d = leer_json(RAIZ / "data" / fichero)
     serie = d["series"][0]
     obs = serie["observaciones"]
     primero, ultimo = obs[0]["periodo"], obs[-1]["periodo"]
     ordinal = lambda p: int(p[:4]) * 12 + int(p[5:]) - 1  # noqa: E731
-    assert [ordinal(o["periodo"]) for o in obs] == list(range(ordinal(primero), ordinal(ultimo) + 1)), "IPC con meses salteados"
+    por_mes = {o["periodo"]: o["valor"] for o in obs}
+    todos = [f"{o // 12}-{o % 12 + 1:02d}" for o in range(ordinal(primero), ordinal(ultimo) + 1)]
+    assert [m for m in todos if m not in por_mes] == sorted(d.get("meses_sin_dato", [])), f"{fichero}: meses salteados no declarados"
+    assert len(por_mes) == len(obs), f"{fichero}: periodos repetidos"
     fu = serie["fuente"]
-    fuente = {"id": "ine_ipc_general_nacional", "organismo": fu["organismo"], "operacion": fu["operacion"],
+    fuente = {"id": id_fuente, "organismo": fu["organismo"], "operacion": fu["operacion"],
               "tabla": f"Serie {fu['serie']}: «{serie['nombre']}», {d['unidad']}", "unidad": d["unidad"],
               "url": fu["url"], "url_pagina": fu["url_pagina"], "licencia": fu["licencia"], "cita": fu["cita"],
               "fecha_descarga": fu["fecha_descarga"], "ultima_actualizacion_fuente": fu["ultima_actualizacion_fuente"],
               "sha256": fu["sha256"]}
-    return {"datos": {"primero": primero, "ultimo": ultimo, "v": [o["valor"] for o in obs]}, "fuentes": [fuente], "periodo": ultimo}
+    return {"datos": {"primero": primero, "ultimo": ultimo, "v": [por_mes.get(m) for m in todos]}, "fuentes": [fuente], "periodo": ultimo}
+
+
+def datos_ipc_espana() -> dict:
+    """IPC general nacional de España (INE, data/ipc_espana.json) para la calculadora de inflación."""
+    return _datos_ipc("ipc_espana.json", "ine_ipc_general_nacional")
+
+
+# Variantes por país de la calculadora de inflación: conjunto de «usa_datos» -> (fichero de data/, id de la fuente)
+IPC_PAISES = {"ipc_eeuu": ("ipc_eeuu.json", "bls_cpi_u"), "ipc_reino_unido": ("ipc_reino_unido.json", "ons_cpi_d7bt"),
+              "ipc_alemania": ("ipc_alemania.json", "destatis_vpi"), "ipc_francia": ("ipc_francia.json", "insee_ipc"),
+              "ipc_italia": ("ipc_italia.json", "istat_nic")}
+
+
+def datos_ipc_pais(conjunto: str) -> dict:
+    return _datos_ipc(*IPC_PAISES[conjunto])
 
 
 def datos_euribor_bde() -> dict:
@@ -374,6 +419,8 @@ def conjunto_datos(f: dict) -> str | None:
             return "vivienda"
         if n == "ipc_espana":
             return "ipc_espana"
+        if n in IPC_PAISES:
+            return n
         if n in ("euribor_bde", "euribor_12m_bde"):
             return "euribor_bde"
         if n in ("who_crecimiento", "who_crecimiento_lms"):
@@ -386,8 +433,8 @@ def conjunto_datos(f: dict) -> str | None:
 def datos_calculadora(f: dict) -> dict | None:
     """Despacha al cargador de datos que pide la fórmula (None si no usa datos): {datos, fuentes, periodo}."""
     c = conjunto_datos(f)
-    return None if c is None else {"vivienda": datos_vivienda, "ipc_espana": datos_ipc_espana, "euribor_bde": datos_euribor_bde,
-                                          "who_crecimiento": datos_who_crecimiento, "who_imc": datos_who_imc}[c]()
+    return None if c is None else ({"vivienda": datos_vivienda, "ipc_espana": datos_ipc_espana, "euribor_bde": datos_euribor_bde,
+                                          "who_crecimiento": datos_who_crecimiento, "who_imc": datos_who_imc}.get(c) or (lambda: datos_ipc_pais(c)))()
 
 
 def periodo_brief(f: dict) -> str:

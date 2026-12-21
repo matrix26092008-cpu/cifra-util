@@ -1,0 +1,151 @@
+{
+ "formula": {
+  "id": "inflacion_ipc__en-us",
+  "descripcion": "Updates an amount between two months with the monthly CPI-U (all items, U.S. city average, not seasonally adjusted; 1982-84 = 100) published by the U.S. Bureau of Labor Statistics.",
+  "fuente": "U.S. Bureau of Labor Statistics (BLS), Consumer Price Index for All Urban Consumers (CPI-U), U.S. city average, all items, not seasonally adjusted (series CUUR0000SA0)",
+  "url_fuente": "https://www.bls.gov/cpi/",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "BLS data page of series CUUR0000SA0 (data.bls.gov/timeseries/CUUR0000SA0, opened 21.12.2026): «All items in U.S. city average, all urban consumers, not seasonally adjusted», «Base Period: 1982-84=100», monthly values for every year since 1913. The table itself states «Data unavailable due to the 2025 lapse in appropriations» for October 2025, so that month has no index and cannot be chosen. The bls.gov/cpi page describes the CPI as «a measure of the average change over time in the prices paid by urban consumers for a market basket of consumer goods and services»; the formula (ratio of two index values) is the standard way of using a price index, and the expected values come from a separate hand calculation with exact fractions on the published indices."
+  ],
+  "formula": "Updated amount = amount · CPI-U(end month) / CPI-U(start month), with the monthly CPI-U (all items, U.S. city average, not seasonally adjusted; 1982-84 = 100); change % = (CPI-U end / CPI-U start − 1) · 100",
+  "verificado_el": "2026-12-21",
+  "modulo": "inflacion_ipc_pais",
+  "usa_datos": "ipc_eeuu",
+  "avisos_obligatorios": [
+   "personal inflation"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "cantidad": 1000,
+     "desde": "2020-01",
+     "hasta": "2026-11",
+     "pais": "US"
+    },
+    "esperado": 1302.63,
+    "esperado_detalle": {
+     "indice_desde": 257.971,
+     "indice_hasta": 336.04,
+     "variacion_pct": 30.26
+    },
+    "origen": "Published indices (BLS CPI-U): 1000 × 336.04 / 257.971 = 1302.63"
+   },
+   {
+    "entrada": {
+     "cantidad": 100,
+     "desde": "2024-11",
+     "hasta": "2025-11",
+     "pais": "US"
+    },
+    "esperado": 102.74,
+    "esperado_detalle": {
+     "indice_desde": 315.493,
+     "indice_hasta": 324.122,
+     "variacion_pct": 2.74
+    },
+    "origen": "Published indices (BLS CPI-U): 100 × 324.122 / 315.493 = 102.74"
+   },
+   {
+    "entrada": {
+     "cantidad": 500,
+     "desde": "2026-11",
+     "hasta": "2010-06",
+     "pais": "US"
+    },
+    "esperado": 324.31,
+    "esperado_detalle": {
+     "indice_desde": 336.04,
+     "indice_hasta": 217.965,
+     "variacion_pct": -35.14
+    },
+    "origen": "Published indices (BLS CPI-U): 500 × 217.965 / 336.04 = 324.31"
+   },
+   {
+    "entrada": {
+     "cantidad": 1234.56,
+     "desde": "2000-01",
+     "hasta": "2026-11",
+     "pais": "US"
+    },
+    "esperado": 2457.71,
+    "esperado_detalle": {
+     "indice_desde": 168.8,
+     "indice_hasta": 336.04,
+     "variacion_pct": 99.08
+    },
+    "origen": "Published indices (BLS CPI-U): 1234.56 × 336.04 / 168.8 = 2457.71"
+   },
+   {
+    "entrada": {
+     "cantidad": 750,
+     "desde": "2023-06",
+     "hasta": "2023-06",
+     "pais": "US"
+    },
+    "esperado": 750.0,
+    "esperado_detalle": {
+     "indice_desde": 305.109,
+     "indice_hasta": 305.109,
+     "variacion_pct": 0.0
+    },
+    "origen": "Edge case: same month, the amount does not change"
+   },
+   {
+    "entrada": {
+     "cantidad": 1000,
+     "desde": "2024-10",
+     "hasta": "2026-10",
+     "pais": "US"
+    },
+    "esperado": 1069.21,
+    "esperado_detalle": {
+     "indice_desde": 315.664,
+     "indice_hasta": 337.511,
+     "variacion_pct": 6.92
+    },
+    "origen": "Published indices (BLS CPI-U): 1000 × 337.511 / 315.664 = 1069.21. The span crosses October 2025 (no index published): only the two end months are used, so the gap does not affect the ratio"
+   },
+   {
+    "entrada": {
+     "cantidad": 200,
+     "desde": "2025-09",
+     "hasta": "2025-11",
+     "pais": "US"
+    },
+    "esperado": 199.58,
+    "esperado_detalle": {
+     "indice_desde": 324.8,
+     "indice_hasta": 324.122,
+     "variacion_pct": -0.21
+    },
+    "origen": "Published indices (BLS CPI-U): 200 × 324.122 / 324.8 = 199.58"
+   }
+  ],
+  "calculadora": "inflacion_ipc",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "tema": {
+  "id": "calc-inflacion-ipc-en-us",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "inflacion_ipc__en-us",
+  "slug": "inflation-calculator-us-cpi",
+  "titulo_provisional": "Inflation calculator: update an amount with the US CPI",
+  "palabras_clave": [
+   "inflation calculator",
+   "cpi inflation calculator",
+   "us inflation calculator",
+   "how much is $1000 worth today",
+   "value of a dollar over time",
+   "buying power calculator",
+   "cpi calculator",
+   "inflation calculator since 2000"
+  ],
+  "grupo": "inflacion_ipc",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "dominios_nuevos": []
+}

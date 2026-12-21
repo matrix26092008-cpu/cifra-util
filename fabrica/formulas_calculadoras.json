@@ -29,6 +29,7 @@
   "www.cde.ca.gov",
   "www.cnmv.es",
   "www.consumerfinance.gov",
+  "www.destatis.de",
   "www.education.gouv.fr",
   "www.efficienzaenergetica.enea.it",
   "www.efsa.europa.eu",
@@ -62,6 +63,7 @@
   "www.nist.gov",
   "www.normattiva.it",
   "www.ofgem.gov.uk",
+  "www.ons.gov.uk",
   "www.powerlifting.sport",
   "www.ptb.de",
   "www.sanidad.gob.es",
@@ -40093,6 +40095,633 @@
      "origen": "Límite de eficiencia mínima: 1 MB = 8·10^6 bit; 1000 Gbit/s = 10^12 bit/s al 1 % = 10^10 bit/s; 8·10^6 / 10^10 = 0,0008 s; 10^10/8 = 1,25·10^9 B/s = 1250 MB/s"
     }
    ]
+  },
+  {
+   "id": "inflacion_ipc__de",
+   "descripcion": "Aktualisiert einen Betrag zwischen zwei Monaten mit dem monatlichen Verbraucherpreisindex für Deutschland (Gesamtindex, 2020 = 100) des Statistischen Bundesamts.",
+   "fuente": "Statistisches Bundesamt (Destatis), Verbraucherpreisindex für Deutschland (VPI), Gesamtindex, 2020 = 100 (Statistik 61111)",
+   "url_fuente": "https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Verbraucherpreisindex/_inhalt.html",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Destatis, Statistischer Bericht «Verbraucherpreisindex für Deutschland – Lange Reihen ab 1948» (xlsx, Blatt csv-611xx-03, geöffnet am 21.12.2026: Monatswerte «Verbraucherpreisindex», Basis 2020 = 100, bis Juni 2025) und Tabelle «Gesamtindex und 12 Abteilungen» auf destatis.de (Stand 10. Dezember 2026, Monatswerte ab Januar 2021). Die Werte beider Quellen stimmen in den 54 überlappenden Monaten überein. Die Formel (Verhältnis zweier Indexwerte) ist die übliche Verwendung eines Preisindex; die erwarteten Werte stammen aus einer getrennten Handrechnung mit exakten Brüchen auf den veröffentlichten Indizes."
+   ],
+   "formula": "Aktualisierter Betrag = Betrag · VPI(Endmonat) / VPI(Startmonat), mit dem monatlichen Verbraucherpreisindex (Gesamtindex, 2020 = 100); Veränderung % = (VPI Ende / VPI Start − 1) · 100",
+   "verificado_el": "2026-12-21",
+   "modulo": "inflacion_ipc_pais",
+   "usa_datos": "ipc_alemania",
+   "avisos_obligatorios": [
+    "persönliche Inflation"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "cantidad": 1000,
+      "desde": "2020-01",
+      "hasta": "2026-11",
+      "pais": "DE"
+     },
+     "esperado": 1261.52,
+     "esperado_detalle": {
+      "indice_desde": 99.8,
+      "indice_hasta": 125.9,
+      "variacion_pct": 26.15
+     },
+     "origen": "Veröffentlichte Indizes (Destatis VPI): 1000 × 125.9 / 99.8 = 1261.52"
+    },
+    {
+     "entrada": {
+      "cantidad": 100,
+      "desde": "2024-11",
+      "hasta": "2025-11",
+      "pais": "DE"
+     },
+     "esperado": 102.34,
+     "esperado_detalle": {
+      "indice_desde": 119.9,
+      "indice_hasta": 122.7,
+      "variacion_pct": 2.34
+     },
+     "origen": "Veröffentlichte Indizes (Destatis VPI): 100 × 122.7 / 119.9 = 102.34"
+    },
+    {
+     "entrada": {
+      "cantidad": 500,
+      "desde": "2026-11",
+      "hasta": "2010-06",
+      "pais": "DE"
+     },
+     "esperado": 349.88,
+     "esperado_detalle": {
+      "indice_desde": 125.9,
+      "indice_hasta": 88.1,
+      "variacion_pct": -30.02
+     },
+     "origen": "Veröffentlichte Indizes (Destatis VPI): 500 × 88.1 / 125.9 = 349.88"
+    },
+    {
+     "entrada": {
+      "cantidad": 1234.56,
+      "desde": "2000-01",
+      "hasta": "2026-11",
+      "pais": "DE"
+     },
+     "esperado": 2069.66,
+     "esperado_detalle": {
+      "indice_desde": 75.1,
+      "indice_hasta": 125.9,
+      "variacion_pct": 67.64
+     },
+     "origen": "Veröffentlichte Indizes (Destatis VPI): 1234.56 × 125.9 / 75.1 = 2069.66"
+    },
+    {
+     "entrada": {
+      "cantidad": 750,
+      "desde": "2023-06",
+      "hasta": "2023-06",
+      "pais": "DE"
+     },
+     "esperado": 750.0,
+     "esperado_detalle": {
+      "indice_desde": 116.8,
+      "indice_hasta": 116.8,
+      "variacion_pct": 0.0
+     },
+     "origen": "Grenzfall: derselbe Monat, der Betrag ändert sich nicht"
+    },
+    {
+     "entrada": {
+      "cantidad": 2500,
+      "desde": "2015-03",
+      "hasta": "2019-09",
+      "pais": "DE"
+     },
+     "esperado": 2656.42,
+     "esperado_detalle": {
+      "indice_desde": 94.3,
+      "indice_hasta": 100.2,
+      "variacion_pct": 6.26
+     },
+     "origen": "Veröffentlichte Indizes (Destatis VPI): 2500 × 100.2 / 94.3 = 2656.42"
+    }
+   ],
+   "calculadora": "inflacion_ipc",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "inflacion_ipc__en-gb",
+   "descripcion": "Updates an amount between two months with the monthly CPI Index 00 (all items, 2015 = 100) published by the Office for National Statistics.",
+   "fuente": "Office for National Statistics (ONS), Consumer Prices Index (CPI) INDEX 00: ALL ITEMS 2015=100 (series D7BT, dataset MM23)",
+   "url_fuente": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "ONS time series page and CSV of D7BT (opened 21.12.2026): title «CPI INDEX 00: ALL ITEMS 2015=100», unit «Index, base year = 100», monthly values from January 1988, published under the Open Government Licence v3.0. The formula (ratio of two index values) is the standard way of using a price index; the expected values come from a separate hand calculation with exact fractions on the published indices."
+   ],
+   "formula": "Updated amount = amount · CPI(end month) / CPI(start month), with the monthly CPI Index 00 (all items, 2015 = 100); change % = (CPI end / CPI start − 1) · 100",
+   "verificado_el": "2026-12-21",
+   "modulo": "inflacion_ipc_pais",
+   "usa_datos": "ipc_reino_unido",
+   "avisos_obligatorios": [
+    "personal inflation"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "cantidad": 1000,
+      "desde": "2020-01",
+      "hasta": "2026-11",
+      "pais": "GB"
+     },
+     "esperado": 1335.49,
+     "esperado_detalle": {
+      "indice_desde": 108.2,
+      "indice_hasta": 144.5,
+      "variacion_pct": 33.55
+     },
+     "origen": "Published indices (ONS CPI D7BT): 1000 × 144.5 / 108.2 = 1335.49"
+    },
+    {
+     "entrada": {
+      "cantidad": 100,
+      "desde": "2024-11",
+      "hasta": "2025-11",
+      "pais": "GB"
+     },
+     "esperado": 103.26,
+     "esperado_detalle": {
+      "indice_desde": 135.1,
+      "indice_hasta": 139.5,
+      "variacion_pct": 3.26
+     },
+     "origen": "Published indices (ONS CPI D7BT): 100 × 139.5 / 135.1 = 103.26"
+    },
+    {
+     "entrada": {
+      "cantidad": 500,
+      "desde": "2026-11",
+      "hasta": "2010-06",
+      "pais": "GB"
+     },
+     "esperado": 309.69,
+     "esperado_detalle": {
+      "indice_desde": 144.5,
+      "indice_hasta": 89.5,
+      "variacion_pct": -38.06
+     },
+     "origen": "Published indices (ONS CPI D7BT): 500 × 89.5 / 144.5 = 309.69"
+    },
+    {
+     "entrada": {
+      "cantidad": 1234.56,
+      "desde": "2000-01",
+      "hasta": "2026-11",
+      "pais": "GB"
+     },
+     "esperado": 2481.14,
+     "esperado_detalle": {
+      "indice_desde": 71.9,
+      "indice_hasta": 144.5,
+      "variacion_pct": 100.97
+     },
+     "origen": "Published indices (ONS CPI D7BT): 1234.56 × 144.5 / 71.9 = 2481.14"
+    },
+    {
+     "entrada": {
+      "cantidad": 750,
+      "desde": "2023-06",
+      "hasta": "2023-06",
+      "pais": "GB"
+     },
+     "esperado": 750.0,
+     "esperado_detalle": {
+      "indice_desde": 131.5,
+      "indice_hasta": 131.5,
+      "variacion_pct": 0.0
+     },
+     "origen": "Edge case: same month, the amount does not change"
+    },
+    {
+     "entrada": {
+      "cantidad": 2500,
+      "desde": "2015-03",
+      "hasta": "2019-09",
+      "pais": "GB"
+     },
+     "esperado": 2720.66,
+     "esperado_detalle": {
+      "indice_desde": 99.7,
+      "indice_hasta": 108.5,
+      "variacion_pct": 8.83
+     },
+     "origen": "Published indices (ONS CPI D7BT): 2500 × 108.5 / 99.7 = 2720.66"
+    }
+   ],
+   "calculadora": "inflacion_ipc",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "inflacion_ipc__en-us",
+   "descripcion": "Updates an amount between two months with the monthly CPI-U (all items, U.S. city average, not seasonally adjusted; 1982-84 = 100) published by the U.S. Bureau of Labor Statistics.",
+   "fuente": "U.S. Bureau of Labor Statistics (BLS), Consumer Price Index for All Urban Consumers (CPI-U), U.S. city average, all items, not seasonally adjusted (series CUUR0000SA0)",
+   "url_fuente": "https://www.bls.gov/cpi/",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BLS data page of series CUUR0000SA0 (data.bls.gov/timeseries/CUUR0000SA0, opened 21.12.2026): «All items in U.S. city average, all urban consumers, not seasonally adjusted», «Base Period: 1982-84=100», monthly values for every year since 1913. The table itself states «Data unavailable due to the 2025 lapse in appropriations» for October 2025, so that month has no index and cannot be chosen. The bls.gov/cpi page describes the CPI as «a measure of the average change over time in the prices paid by urban consumers for a market basket of consumer goods and services»; the formula (ratio of two index values) is the standard way of using a price index, and the expected values come from a separate hand calculation with exact fractions on the published indices."
+   ],
+   "formula": "Updated amount = amount · CPI-U(end month) / CPI-U(start month), with the monthly CPI-U (all items, U.S. city average, not seasonally adjusted; 1982-84 = 100); change % = (CPI-U end / CPI-U start − 1) · 100",
+   "verificado_el": "2026-12-21",
+   "modulo": "inflacion_ipc_pais",
+   "usa_datos": "ipc_eeuu",
+   "avisos_obligatorios": [
+    "personal inflation"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "cantidad": 1000,
+      "desde": "2020-01",
+      "hasta": "2026-11",
+      "pais": "US"
+     },
+     "esperado": 1302.63,
+     "esperado_detalle": {
+      "indice_desde": 257.971,
+      "indice_hasta": 336.04,
+      "variacion_pct": 30.26
+     },
+     "origen": "Published indices (BLS CPI-U): 1000 × 336.04 / 257.971 = 1302.63"
+    },
+    {
+     "entrada": {
+      "cantidad": 100,
+      "desde": "2024-11",
+      "hasta": "2025-11",
+      "pais": "US"
+     },
+     "esperado": 102.74,
+     "esperado_detalle": {
+      "indice_desde": 315.493,
+      "indice_hasta": 324.122,
+      "variacion_pct": 2.74
+     },
+     "origen": "Published indices (BLS CPI-U): 100 × 324.122 / 315.493 = 102.74"
+    },
+    {
+     "entrada": {
+      "cantidad": 500,
+      "desde": "2026-11",
+      "hasta": "2010-06",
+      "pais": "US"
+     },
+     "esperado": 324.31,
+     "esperado_detalle": {
+      "indice_desde": 336.04,
+      "indice_hasta": 217.965,
+      "variacion_pct": -35.14
+     },
+     "origen": "Published indices (BLS CPI-U): 500 × 217.965 / 336.04 = 324.31"
+    },
+    {
+     "entrada": {
+      "cantidad": 1234.56,
+      "desde": "2000-01",
+      "hasta": "2026-11",
+      "pais": "US"
+     },
+     "esperado": 2457.71,
+     "esperado_detalle": {
+      "indice_desde": 168.8,
+      "indice_hasta": 336.04,
+      "variacion_pct": 99.08
+     },
+     "origen": "Published indices (BLS CPI-U): 1234.56 × 336.04 / 168.8 = 2457.71"
+    },
+    {
+     "entrada": {
+      "cantidad": 750,
+      "desde": "2023-06",
+      "hasta": "2023-06",
+      "pais": "US"
+     },
+     "esperado": 750.0,
+     "esperado_detalle": {
+      "indice_desde": 305.109,
+      "indice_hasta": 305.109,
+      "variacion_pct": 0.0
+     },
+     "origen": "Edge case: same month, the amount does not change"
+    },
+    {
+     "entrada": {
+      "cantidad": 1000,
+      "desde": "2024-10",
+      "hasta": "2026-10",
+      "pais": "US"
+     },
+     "esperado": 1069.21,
+     "esperado_detalle": {
+      "indice_desde": 315.664,
+      "indice_hasta": 337.511,
+      "variacion_pct": 6.92
+     },
+     "origen": "Published indices (BLS CPI-U): 1000 × 337.511 / 315.664 = 1069.21. The span crosses October 2025 (no index published): only the two end months are used, so the gap does not affect the ratio"
+    },
+    {
+     "entrada": {
+      "cantidad": 200,
+      "desde": "2025-09",
+      "hasta": "2025-11",
+      "pais": "US"
+     },
+     "esperado": 199.58,
+     "esperado_detalle": {
+      "indice_desde": 324.8,
+      "indice_hasta": 324.122,
+      "variacion_pct": -0.21
+     },
+     "origen": "Published indices (BLS CPI-U): 200 × 324.122 / 324.8 = 199.58"
+    }
+   ],
+   "calculadora": "inflacion_ipc",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "inflacion_ipc__fr",
+   "descripcion": "Actualise un montant entre deux mois avec l'indice mensuel des prix à la consommation (ensemble des ménages, France, base 2025 = 100) de l'Insee.",
+   "fuente": "Institut national de la statistique et des études économiques (Insee), indice des prix à la consommation, ensemble des ménages, France, ensemble (série 011814630, base 2025)",
+   "url_fuente": "https://www.insee.fr/fr/statistiques/serie/011814630",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Insee, page de la série 011814630 et service SDMX de la BDM (ouverts le 21.12.2026) : «Indice des prix à la consommation - Base 2025 - Ensemble des ménages - France - Nomenclature Coicop : 00 - Ensemble», valeurs mensuelles depuis janvier 1996, mises en ligne sous Licence Ouverte 2.0. La formule (rapport de deux valeurs de l'indice) est l'usage courant d'un indice de prix ; les valeurs attendues viennent d'un calcul à la main distinct, avec des fractions exactes, sur les indices publiés."
+   ],
+   "formula": "Montant actualisé = montant · IPC(mois final) / IPC(mois initial), avec l'indice mensuel des prix à la consommation (ensemble des ménages, France, base 2025 = 100) ; variation % = (IPC final / IPC initial − 1) · 100",
+   "verificado_el": "2026-12-21",
+   "modulo": "inflacion_ipc_pais",
+   "usa_datos": "ipc_francia",
+   "avisos_obligatorios": [
+    "inflation personnelle"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "cantidad": 1000,
+      "desde": "2020-01",
+      "hasta": "2026-11",
+      "pais": "FR"
+     },
+     "esperado": 1188.48,
+     "esperado_detalle": {
+      "indice_desde": 86.43,
+      "indice_hasta": 102.72,
+      "variacion_pct": 18.85
+     },
+     "origen": "Indices publiés (Insee IPC) : 1000 × 102.72 / 86.43 = 1188.48"
+    },
+    {
+     "entrada": {
+      "cantidad": 100,
+      "desde": "2024-11",
+      "hasta": "2025-11",
+      "pais": "FR"
+     },
+     "esperado": 100.91,
+     "esperado_detalle": {
+      "indice_desde": 98.98,
+      "indice_hasta": 99.88,
+      "variacion_pct": 0.91
+     },
+     "origen": "Indices publiés (Insee IPC) : 100 × 99.88 / 98.98 = 100.91"
+    },
+    {
+     "entrada": {
+      "cantidad": 500,
+      "desde": "2026-11",
+      "hasta": "2010-06",
+      "pais": "FR"
+     },
+     "esperado": 381.96,
+     "esperado_detalle": {
+      "indice_desde": 102.72,
+      "indice_hasta": 78.47,
+      "variacion_pct": -23.61
+     },
+     "origen": "Indices publiés (Insee IPC) : 500 × 78.47 / 102.72 = 381.96"
+    },
+    {
+     "entrada": {
+      "cantidad": 1234.56,
+      "desde": "2000-01",
+      "hasta": "2026-11",
+      "pais": "FR"
+     },
+     "esperado": 1937.27,
+     "esperado_detalle": {
+      "indice_desde": 65.46,
+      "indice_hasta": 102.72,
+      "variacion_pct": 56.92
+     },
+     "origen": "Indices publiés (Insee IPC) : 1234.56 × 102.72 / 65.46 = 1937.27"
+    },
+    {
+     "entrada": {
+      "cantidad": 750,
+      "desde": "2023-06",
+      "hasta": "2023-06",
+      "pais": "FR"
+     },
+     "esperado": 750.0,
+     "esperado_detalle": {
+      "indice_desde": 97.27,
+      "indice_hasta": 97.27,
+      "variacion_pct": 0.0
+     },
+     "origen": "Cas limite : même mois, le montant ne change pas"
+    },
+    {
+     "entrada": {
+      "cantidad": 2500,
+      "desde": "2015-03",
+      "hasta": "2019-09",
+      "pais": "FR"
+     },
+     "esperado": 2608.07,
+     "esperado_detalle": {
+      "indice_desde": 82.82,
+      "indice_hasta": 86.4,
+      "variacion_pct": 4.32
+     },
+     "origen": "Indices publiés (Insee IPC) : 2500 × 86.4 / 82.82 = 2608.07"
+    }
+   ],
+   "calculadora": "inflacion_ipc",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "inflacion_ipc__it",
+   "descripcion": "Rivaluta un importo tra due mesi con l'indice mensile NIC (prezzi al consumo per l'intera collettività, indice generale) dell'Istat, raccordato alla base 2025 = 100.",
+   "fuente": "Istituto nazionale di statistica (Istat), prezzi al consumo per l'intera collettività (NIC), indice generale, serie mensili in base 1995, 2010, 2015 e 2025",
+   "url_fuente": "https://www.istat.it/tag/prezzi-al-consumo/",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Istat, esploradati (SDMX), flussi 167_745_DF_DCSP_NIC1B2025_5 e 167_745_DF_DCSP_NIC1B2025_1 (aperti il 21.12.2026): «indice dei prezzi al consumo per l'intera collettività», dati mensili in base 1995, 2010, 2015 e 2025 (CC BY 4.0). Il raccordo tra basi (moltiplicare la serie precedente per 100 diviso la media dell'anno della nuova base) è un calcolo proprio, verificato mese per mese contro le variazioni tendenziali pubblicate dall'Istat (scarto massimo 0,15 punti). Il rapporto tra due mesi della stessa base non dipende dal raccordo. I valori attesi vengono da un calcolo a mano separato con frazioni esatte sugli indici pubblicati."
+   ],
+   "formula": "Importo rivalutato = importo · NIC(mese finale) / NIC(mese iniziale), con l'indice mensile NIC (indice generale) raccordato alla base 2025 = 100; variazione % = (NIC finale / NIC iniziale − 1) · 100",
+   "verificado_el": "2026-12-21",
+   "modulo": "inflacion_ipc_pais",
+   "usa_datos": "ipc_italia",
+   "avisos_obligatorios": [
+    "inflazione personale"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "cantidad": 1000,
+      "desde": "2020-01",
+      "hasta": "2026-11",
+      "pais": "IT"
+     },
+     "esperado": 1253.74,
+     "esperado_detalle": {
+      "indice_desde": 83.9087,
+      "indice_hasta": 105.2,
+      "variacion_pct": 25.37
+     },
+     "origen": "Indici pubblicati (Istat NIC): 1000 × 105.2 / 83.9087 = 1253.74 (indici in basi diverse raccordati: ogni indice della base precedente × 100 / media dell'anno della nuova base, calcolo a mano con frazioni esatte)"
+    },
+    {
+     "entrada": {
+      "cantidad": 100,
+      "desde": "2024-11",
+      "hasta": "2025-11",
+      "pais": "IT"
+     },
+     "esperado": 101.07,
+     "esperado_detalle": {
+      "indice_desde": 98.7497,
+      "indice_hasta": 99.8097,
+      "variacion_pct": 1.07
+     },
+     "origen": "Indici pubblicati (Istat NIC): 100 × 99.8097 / 98.7497 = 101.07 (indici in basi diverse raccordati: ogni indice della base precedente × 100 / media dell'anno della nuova base, calcolo a mano con frazioni esatte)"
+    },
+    {
+     "entrada": {
+      "cantidad": 500,
+      "desde": "2026-11",
+      "hasta": "2010-06",
+      "pais": "IT"
+     },
+     "esperado": 360.23,
+     "esperado_detalle": {
+      "indice_desde": 105.2,
+      "indice_hasta": 75.7924,
+      "variacion_pct": -27.95
+     },
+     "origen": "Indici pubblicati (Istat NIC): 500 × 75.7924 / 105.2 = 360.23 (indici in basi diverse raccordati: ogni indice della base precedente × 100 / media dell'anno della nuova base, calcolo a mano con frazioni esatte)"
+    },
+    {
+     "entrada": {
+      "cantidad": 1234.56,
+      "desde": "2000-01",
+      "hasta": "2026-11",
+      "pais": "IT"
+     },
+     "esperado": 2149.28,
+     "esperado_detalle": {
+      "indice_desde": 60.4276,
+      "indice_hasta": 105.2,
+      "variacion_pct": 74.09
+     },
+     "origen": "Indici pubblicati (Istat NIC): 1234.56 × 105.2 / 60.4276 = 2149.28 (indici in basi diverse raccordati: ogni indice della base precedente × 100 / media dell'anno della nuova base, calcolo a mano con frazioni esatte)"
+    },
+    {
+     "entrada": {
+      "cantidad": 750,
+      "desde": "2023-06",
+      "hasta": "2023-06",
+      "pais": "IT"
+     },
+     "esperado": 750.0,
+     "esperado_detalle": {
+      "indice_desde": 97.608,
+      "indice_hasta": 97.608,
+      "variacion_pct": 0.0
+     },
+     "origen": "Caso limite: stesso mese, l'importo non cambia"
+    },
+    {
+     "entrada": {
+      "cantidad": 2500,
+      "desde": "2015-03",
+      "hasta": "2019-09",
+      "pais": "IT"
+     },
+     "esperado": 2576.5,
+     "esperado_detalle": {
+      "indice_desde": 81.4174,
+      "indice_hasta": 83.9087,
+      "variacion_pct": 3.06
+     },
+     "origen": "Indici pubblicati (Istat NIC): 2500 × 83.9087 / 81.4174 = 2576.50 (indici in basi diverse raccordati: ogni indice della base precedente × 100 / media dell'anno della nuova base, calcolo a mano con frazioni esatte)"
+    },
+    {
+     "entrada": {
+      "cantidad": 1000,
+      "desde": "2001-05",
+      "hasta": "2009-11",
+      "pais": "IT"
+     },
+     "esperado": 1190.68,
+     "esperado_detalle": {
+      "variacion_pct": 19.07
+     },
+     "origen": "Indici Istat nella stessa base 1995, senza raccordo: 1000 × 138 / 115.9 = 1190.68 €"
+    },
+    {
+     "entrada": {
+      "cantidad": 1000,
+      "desde": "2012-03",
+      "hasta": "2014-09",
+      "pais": "IT"
+     },
+     "esperado": 1018.99,
+     "esperado_detalle": {
+      "variacion_pct": 1.9
+     },
+     "origen": "Indici Istat nella stessa base 2010, senza raccordo: 1000 × 107.3 / 105.3 = 1018.99 €"
+    },
+    {
+     "entrada": {
+      "cantidad": 1000,
+      "desde": "2017-02",
+      "hasta": "2023-08",
+      "pais": "IT"
+     },
+     "esperado": 1189.11,
+     "esperado_detalle": {
+      "variacion_pct": 18.91
+     },
+     "origen": "Indici Istat nella stessa base 2015, senza raccordo: 1000 × 120.1 / 101 = 1189.11 €"
+    },
+    {
+     "entrada": {
+      "cantidad": 1000,
+      "desde": "2026-02",
+      "hasta": "2026-11",
+      "pais": "IT"
+     },
+     "esperado": 1040.55,
+     "esperado_detalle": {
+      "variacion_pct": 4.06
+     },
+     "origen": "Indici Istat nella stessa base 2025, senza raccordo: 1000 × 105.2 / 101.1 = 1040.55 €"
+    }
+   ],
+   "calculadora": "inflacion_ipc",
+   "idioma": "it",
+   "pais": "IT"
   }
  ]
 }

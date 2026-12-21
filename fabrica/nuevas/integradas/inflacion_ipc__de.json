@@ -1,0 +1,138 @@
+{
+ "formula": {
+  "id": "inflacion_ipc__de",
+  "descripcion": "Aktualisiert einen Betrag zwischen zwei Monaten mit dem monatlichen Verbraucherpreisindex für Deutschland (Gesamtindex, 2020 = 100) des Statistischen Bundesamts.",
+  "fuente": "Statistisches Bundesamt (Destatis), Verbraucherpreisindex für Deutschland (VPI), Gesamtindex, 2020 = 100 (Statistik 61111)",
+  "url_fuente": "https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Verbraucherpreisindex/_inhalt.html",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Destatis, Statistischer Bericht «Verbraucherpreisindex für Deutschland – Lange Reihen ab 1948» (xlsx, Blatt csv-611xx-03, geöffnet am 21.12.2026: Monatswerte «Verbraucherpreisindex», Basis 2020 = 100, bis Juni 2025) und Tabelle «Gesamtindex und 12 Abteilungen» auf destatis.de (Stand 10. Dezember 2026, Monatswerte ab Januar 2021). Die Werte beider Quellen stimmen in den 54 überlappenden Monaten überein. Die Formel (Verhältnis zweier Indexwerte) ist die übliche Verwendung eines Preisindex; die erwarteten Werte stammen aus einer getrennten Handrechnung mit exakten Brüchen auf den veröffentlichten Indizes."
+  ],
+  "formula": "Aktualisierter Betrag = Betrag · VPI(Endmonat) / VPI(Startmonat), mit dem monatlichen Verbraucherpreisindex (Gesamtindex, 2020 = 100); Veränderung % = (VPI Ende / VPI Start − 1) · 100",
+  "verificado_el": "2026-12-21",
+  "modulo": "inflacion_ipc_pais",
+  "usa_datos": "ipc_alemania",
+  "avisos_obligatorios": [
+   "persönliche Inflation"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "cantidad": 1000,
+     "desde": "2020-01",
+     "hasta": "2026-11",
+     "pais": "DE"
+    },
+    "esperado": 1261.52,
+    "esperado_detalle": {
+     "indice_desde": 99.8,
+     "indice_hasta": 125.9,
+     "variacion_pct": 26.15
+    },
+    "origen": "Veröffentlichte Indizes (Destatis VPI): 1000 × 125.9 / 99.8 = 1261.52"
+   },
+   {
+    "entrada": {
+     "cantidad": 100,
+     "desde": "2024-11",
+     "hasta": "2025-11",
+     "pais": "DE"
+    },
+    "esperado": 102.34,
+    "esperado_detalle": {
+     "indice_desde": 119.9,
+     "indice_hasta": 122.7,
+     "variacion_pct": 2.34
+    },
+    "origen": "Veröffentlichte Indizes (Destatis VPI): 100 × 122.7 / 119.9 = 102.34"
+   },
+   {
+    "entrada": {
+     "cantidad": 500,
+     "desde": "2026-11",
+     "hasta": "2010-06",
+     "pais": "DE"
+    },
+    "esperado": 349.88,
+    "esperado_detalle": {
+     "indice_desde": 125.9,
+     "indice_hasta": 88.1,
+     "variacion_pct": -30.02
+    },
+    "origen": "Veröffentlichte Indizes (Destatis VPI): 500 × 88.1 / 125.9 = 349.88"
+   },
+   {
+    "entrada": {
+     "cantidad": 1234.56,
+     "desde": "2000-01",
+     "hasta": "2026-11",
+     "pais": "DE"
+    },
+    "esperado": 2069.66,
+    "esperado_detalle": {
+     "indice_desde": 75.1,
+     "indice_hasta": 125.9,
+     "variacion_pct": 67.64
+    },
+    "origen": "Veröffentlichte Indizes (Destatis VPI): 1234.56 × 125.9 / 75.1 = 2069.66"
+   },
+   {
+    "entrada": {
+     "cantidad": 750,
+     "desde": "2023-06",
+     "hasta": "2023-06",
+     "pais": "DE"
+    },
+    "esperado": 750.0,
+    "esperado_detalle": {
+     "indice_desde": 116.8,
+     "indice_hasta": 116.8,
+     "variacion_pct": 0.0
+    },
+    "origen": "Grenzfall: derselbe Monat, der Betrag ändert sich nicht"
+   },
+   {
+    "entrada": {
+     "cantidad": 2500,
+     "desde": "2015-03",
+     "hasta": "2019-09",
+     "pais": "DE"
+    },
+    "esperado": 2656.42,
+    "esperado_detalle": {
+     "indice_desde": 94.3,
+     "indice_hasta": 100.2,
+     "variacion_pct": 6.26
+    },
+    "origen": "Veröffentlichte Indizes (Destatis VPI): 2500 × 100.2 / 94.3 = 2656.42"
+   }
+  ],
+  "calculadora": "inflacion_ipc",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-inflacion-ipc-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "inflacion_ipc__de",
+  "slug": "inflationsrechner-vpi-deutschland",
+  "titulo_provisional": "Inflationsrechner: Betrag mit dem deutschen VPI aktualisieren",
+  "palabras_clave": [
+   "inflationsrechner",
+   "inflationsrechner deutschland",
+   "kaufkraft rechner",
+   "vpi rechner",
+   "verbraucherpreisindex rechner",
+   "inflation berechnen",
+   "wie viel ist 1000 euro heute wert",
+   "geldwert rechner inflation"
+  ],
+  "grupo": "inflacion_ipc",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": [
+  "www.destatis.de"
+ ]
+}

@@ -641,7 +641,7 @@ def construir_calculadora(tema, f, datos, meta, cuerpo_md):
     periodo = datos.get("periodo_datos")
     pie = c["pie_fuentes"]
     if periodo:
-        pie = f"Datos {calc.de_periodo(periodo)}. " + pie
+        pie = calc.frase_periodo(periodo, loc) + " " + pie
     raiz = idiomas.raiz_relativa(loc)
     base = construir.config_sitio().get("url_base", "").strip().rstrip("/")
     url = idiomas.url_publica(base, loc, tema["slug"]) if loc != "es" else f"{base}/{tema['categoria']}/{tema['slug']}/"

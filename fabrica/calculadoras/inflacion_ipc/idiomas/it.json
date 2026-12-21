@@ -1,0 +1,49 @@
+{
+ "meta": {
+  "nombre_corto": "Calcolatore dell'inflazione (NIC Italia)",
+  "aviso_titulo": "Una stima basata sull'indice dei prezzi al consumo italiano.",
+  "aviso_texto": "Usa l'indice NIC (prezzi al consumo per l'intera collettività, indice generale) dell'Istat, espresso in base 2025 = 100. La tua inflazione personale può essere diversa dalla media, perché dipende da come spendi. L'indice di ogni mese esce il mese successivo: dopo l'ultimo mese pubblicato non ci sono dati. Gli indici pubblicati con basi precedenti sono raccordati alla base 2025 con un calcolo proprio.",
+  "nota_metodo": "L'importo viene moltiplicato per il rapporto tra l'indice NIC del mese finale e quello del mese iniziale (Istat, base 2025 = 100). Funziona anche all'indietro nel tempo. Le serie con basi precedenti sono raccordate moltiplicandole per 100 diviso la media dell'anno della nuova base: il rapporto tra due mesi della stessa base non cambia. Il tuo caso concreto può essere diverso.",
+  "formula_html": "Importo rivalutato = Importo · NIC<sub>finale</sub> / NIC<sub>iniziale</sub>. Variazione (%) = (NIC<sub>finale</sub> / NIC<sub>iniziale</sub> − 1) · 100. NIC è l'indice mensile dei prezzi al consumo per l'intera collettività (indice generale, base 2025 = 100) dell'Istat.",
+  "app_categoria": "FinanceApplication"
+ },
+ "t": {
+  "titulo": "Rivaluta un importo con l'indice NIC",
+  "cantidad": "Importo",
+  "desde": "Mese dell'importo",
+  "hasta": "Rivaluta fino a",
+  "meses": "gennaio,febbraio,marzo,aprile,maggio,giugno,luglio,agosto,settembre,ottobre,novembre,dicembre",
+  "rango": "Dati da {a} a {b} (ultimo mese pubblicato dall'Istat).",
+  "res_actualizada": "Importo rivalutato",
+  "res_variacion": "Variazione dell'indice tra i due mesi",
+  "res_diferencia": "Differenza rispetto all'importo iniziale",
+  "res_indices": "Indice NIC (iniziale → finale)",
+  "graf_titulo": "Quanto vale quell'importo, anno per anno",
+  "leg_valor": "Valore rivalutato",
+  "tabla_resumen": "Mostra la tabella anno per anno",
+  "th_mes": "Mese",
+  "th_indice": "Indice NIC",
+  "th_valor": "Valore equivalente",
+  "nota_cifra": "{c} di {d}, espressi a prezzi di {h}",
+  "aria_graf": "Valore equivalente dell'importo nel tempo secondo l'indice NIC",
+  "leer": "{m}: {v}",
+  "voz": "Importo rivalutato {f}; variazione dell'indice {v}."
+ },
+ "err": {
+  "cantidad": "Inserisci un importo maggiore di 0.",
+  "desde": "Il mese iniziale deve essere nel periodo con dati.",
+  "hasta": "Il mese finale deve essere nel periodo con dati."
+ },
+ "cfg": {
+  "campos": {
+   "cantidad": {
+    "min": 0.01,
+    "max": 1000000000000,
+    "rmin": 0,
+    "rmax": 10000,
+    "paso_rango": 50,
+    "valor": 1000
+   }
+  }
+ }
+}

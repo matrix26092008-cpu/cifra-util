@@ -1,0 +1,49 @@
+{
+ "meta": {
+  "nombre_corto": "Inflation calculator (US CPI)",
+  "aviso_titulo": "An estimate based on the US consumer price index.",
+  "aviso_texto": "Uses the CPI-U (all items, U.S. city average, not seasonally adjusted) published by the U.S. Bureau of Labor Statistics (BLS). Your personal inflation can differ from the average, because it depends on what you spend money on. The CPI for each month is published in the following month, so there is no data after the latest published month. There is no index for October 2025: the BLS did not publish one.",
+  "nota_metodo": "The amount is multiplied by the ratio of the CPI-U index of the end month to that of the start month (BLS, 1982-84 = 100). It also works backwards in time. Your own situation may differ.",
+  "formula_html": "Updated amount = Amount · CPI<sub>end</sub> / CPI<sub>start</sub>. Change (%) = (CPI<sub>end</sub> / CPI<sub>start</sub> − 1) · 100. CPI is the monthly CPI-U (all items, U.S. city average, not seasonally adjusted; 1982-84 = 100) from the BLS.",
+  "app_categoria": "FinanceApplication"
+ },
+ "t": {
+  "titulo": "Update an amount with the CPI",
+  "cantidad": "Amount",
+  "desde": "Month of the amount",
+  "hasta": "Update to",
+  "meses": "January,February,March,April,May,June,July,August,September,October,November,December",
+  "rango": "Data from {a} to {b} (latest month published by the BLS). October 2025 has no index.",
+  "res_actualizada": "Updated amount",
+  "res_variacion": "CPI change between the two months",
+  "res_diferencia": "Difference from the original amount",
+  "res_indices": "CPI-U index (start → end)",
+  "graf_titulo": "What that amount is worth, year by year",
+  "leg_valor": "Updated value",
+  "tabla_resumen": "Show the year-by-year table",
+  "th_mes": "Month",
+  "th_indice": "CPI-U index",
+  "th_valor": "Equivalent value",
+  "nota_cifra": "{c} in {d}, expressed in {h} prices",
+  "aria_graf": "Equivalent value of the amount over time according to the CPI",
+  "leer": "{m}: {v}",
+  "voz": "Updated amount {f}; CPI change {v}."
+ },
+ "err": {
+  "cantidad": "Enter an amount greater than 0.",
+  "desde": "The start month must be within the period with data (October 2025 has no index).",
+  "hasta": "The end month must be within the period with data (October 2025 has no index)."
+ },
+ "cfg": {
+  "campos": {
+   "cantidad": {
+    "min": 0.01,
+    "max": 1000000000000,
+    "rmin": 0,
+    "rmax": 10000,
+    "paso_rango": 50,
+    "valor": 1000
+   }
+  }
+ }
+}

@@ -30,6 +30,7 @@ DOMINIOS_INTL = {
     "www.istat.it", "esploradati.istat.it", "www.bancaditalia.it",
     "www.bde.es", "www.bls.gov", "api.bls.gov", "www.fhfa.gov", "www.federalreserve.gov",
     "www.who.int", "cdn.who.int",
+    "www.ons.gov.uk", "www.insee.fr", "bdm.insee.fr", "data.bls.gov",
 }
 
 
