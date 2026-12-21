@@ -1,0 +1,161 @@
+{
+ "formula": {
+  "id": "indice_masa_corporal__en-gb",
+  "descripcion": "Adult body mass index and category (NHS and WHO), in kilograms and centimetres or pounds and inches.",
+  "fuente": "NHS (Reino Unido), «Calculate your body mass index (BMI) for adults»: «The BMI is calculated by dividing an adult's weight in kilograms by their height in metres squared»; «Overweight and obesity in adults»: sobrepeso 25 a 29,9 y obesidad 30 o más; OMS (WHO), Global Health Observatory: bajo peso IMC < 18,5",
+  "url_fuente": "https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults/",
+  "tipo_fuente": "oficial",
+  "formula": "BMI = weight (kg) / height (m)²; pounds and inches converted with 1 lb = 0.45359237 kg and 1 in = 2.54 cm; adults (≥ 18): underweight < 18.5; healthy weight 18.5 to < 25; overweight 25 to < 30; obese ≥ 30",
+  "verificado_el": "2026-12-21",
+  "modulo": "indice_masa_corporal",
+  "avisos_obligatorios": [
+   "General guidance. It does not replace a health professional."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "peso": 70,
+     "altura": 170,
+     "edad": 30,
+     "unidades": "metrico"
+    },
+    "esperado": 24.2215,
+    "esperado_detalle": {
+     "imc": 24.2215,
+     "categoria": 1,
+     "peso_min": 53.465,
+     "peso_max": 72.25
+    },
+    "origen": "Ejemplo del NHS: 70 kg y 1,70 m; 1,70 × 1,70 = 2,89; 70 ÷ 2,89 = 24,2215 (el NHS muestra 24,2); categoría «healthy weight» (18,5 a < 25). Rango de peso saludable: 18,5 × 2,89 = 53,465 kg y 25 × 2,89 = 72,25 kg, a mano"
+   },
+   {
+    "entrada": {
+     "peso": 100,
+     "altura": 180,
+     "edad": 45,
+     "unidades": "metrico"
+    },
+    "esperado": 30.8642,
+    "esperado_detalle": {
+     "imc": 30.8642,
+     "categoria": 3,
+     "peso_min": 59.94,
+     "peso_max": 81.0
+    },
+    "origen": "A mano con fracciones: 100 / 1,8² = 100 / 3,24 = 30,8642; categoría obese (≥ 30)"
+   },
+   {
+    "entrada": {
+     "peso": 50,
+     "altura": 175,
+     "edad": 22,
+     "unidades": "metrico"
+    },
+    "esperado": 16.3265,
+    "esperado_detalle": {
+     "imc": 16.3265,
+     "categoria": 0,
+     "peso_min": 56.6562,
+     "peso_max": 76.5625
+    },
+    "origen": "A mano: 50 / 1,75² = 50 / 3,0625 = 16,3265; categoría underweight (< 18,5, OMS)"
+   },
+   {
+    "entrada": {
+     "peso": 72.25,
+     "altura": 170,
+     "edad": 18,
+     "unidades": "metrico"
+    },
+    "esperado": 25.0,
+    "esperado_detalle": {
+     "imc": 25.0,
+     "categoria": 2,
+     "peso_min": 53.465,
+     "peso_max": 72.25
+    },
+    "origen": "Caso límite en 25: 72,25 / 1,7² = 72,25 / 2,89 = 25 exacto: pasa a overweight (25 a 29,9, NHS); edad mínima admitida (18)"
+   },
+   {
+    "entrada": {
+     "peso": 20,
+     "altura": 100,
+     "edad": 40,
+     "unidades": "metrico"
+    },
+    "esperado": 20.0,
+    "esperado_detalle": {
+     "imc": 20.0,
+     "categoria": 1,
+     "peso_min": 18.5,
+     "peso_max": 25.0
+    },
+    "origen": "Caso límite de entrada (peso y altura mínimos): 20 / 1² = 20; categoría healthy weight"
+   },
+   {
+    "entrada": {
+     "peso": 154,
+     "altura": 67,
+     "edad": 35,
+     "unidades": "imperial"
+    },
+    "esperado": 24.1196,
+    "esperado_detalle": {
+     "imc": 24.1196,
+     "categoria": 1,
+     "peso_min": 53.5783,
+     "peso_max": 72.4031
+    },
+    "origen": "11 stone = 154 lb = 69,853 kg (1 lb = 0,45359237 kg) y 5 ft 7 in = 67 in = 1,7018 m (1 in = 0,0254 m); IMC = 69,853 / 1,7018² = 24,1196, a mano con fracciones; categoría healthy weight"
+   },
+   {
+    "entrada": {
+     "peso": 250,
+     "altura": 68,
+     "edad": 45,
+     "unidades": "imperial"
+    },
+    "esperado": 38.012,
+    "esperado_detalle": {
+     "imc": 38.012,
+     "categoria": 3,
+     "peso_min": 55.1896,
+     "peso_max": 74.5805
+    },
+    "origen": "Aritmética exacta con fracciones: 250 lb = 113,398093 kg y 68 in = 1,7272 m; IMC = 113,398093 / 1,7272² = 38,012; categoría obese (≥ 30)"
+   }
+  ],
+  "calculadora": "indice_masa_corporal",
+  "idioma": "en-gb",
+  "pais": "GB",
+  "referencias": [
+   "NHS, Calculate your body mass index (BMI) for adults. https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults/ (página abierta el 21/12/2026; revisada el 28/11/2023): «The BMI is calculated by dividing an adult's weight in kilograms by their height in metres squared. For example, if you weigh 70 kg (around 11 stone) and are 1.70 m (around 5 foot 7 inches) tall ... 70 ÷ 2.89 = 24.22»; el resultado se muestra con un decimal; categorías: underweight, a healthy weight, overweight, obese; no usar si se está embarazada, con un trastorno alimentario o con una condición que afecta a la altura.",
+   "NHS, Overweight and obesity in adults. https://www.nhs.uk/conditions/obesity/ (página abierta el 21/12/2026): «a BMI of 25 to 29.9 is overweight; a BMI of 30 or more is obese»; para personas de origen surasiático, chino, otro asiático, de Oriente Medio, africano negro o afrocaribeño: sobrepeso de 23 a 27,4 y obesidad de 27,5 o más (la calculadora aplica los puntos de corte generales).",
+   "OMS. Observatorio Mundial de la Salud, índice de masa corporal: «Underweight among adults, BMI < 18.5». https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/body-mass-index (página abierta el 21/12/2026). OMS, Obesity and overweight: IMC = peso (kg) / altura² (m²); sobrepeso ≥ 25 y obesidad ≥ 30. https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight (página abierta el 21/12/2026). El factor de las libras y pulgadas no figura en estas páginas: se usan las definiciones exactas (1 lb = 0,45359237 kg; 1 in = 2,54 cm)."
+  ]
+ },
+ "tema": {
+  "id": "calc-imc-gb",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "indice_masa_corporal__en-gb",
+  "slug": "bmi-calculator-uk",
+  "titulo_provisional": "BMI calculator for adults in kilograms, stones and pounds",
+  "palabras_clave": [
+   "bmi calculator",
+   "bmi calculator uk",
+   "bmi calculator nhs",
+   "body mass index calculator",
+   "bmi calculator stone and pounds",
+   "bmi calculator kg",
+   "healthy weight calculator",
+   "calculate my bmi"
+  ],
+  "idioma": "en-gb",
+  "pais": "GB",
+  "grupo": "salud"
+ },
+ "dominios_nuevos": [
+  "www.nhs.uk"
+ ]
+}

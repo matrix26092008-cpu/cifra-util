@@ -1,0 +1,159 @@
+{
+ "formula": {
+  "id": "alcohol_unidades__de",
+  "descripcion": "Gramm reiner Alkohol und Standardgläser in Ihrem Getränk nach den Rechenbeispielen des BIÖG, verglichen mit 24 Gramm pro Woche.",
+  "fuente": "Bundesinstitut für Öffentliche Gesundheit (BIÖG), «Alkohol? Kenn dein Limit.», häufige Fragen: «Alkoholgehalt (in Gramm reiner Alkohol) = Menge des Getränks (in ml) x (Vol.-% / 100) x 0,8»; «Ein Standardglas Alkohol enthält zwischen 10 und 12 Gramm reinen Alkohol»; DGE 2024: ab 24 g pro Woche (zwei Standardgläser) moderates Risiko, wiedergegeben vom BIÖG",
+  "url_fuente": "https://www.kenn-dein-limit.de/haeufige-fragen-zum-thema-alkohol/",
+  "tipo_fuente": "oficial",
+  "formula": "Gramm Alkohol = ml × (Vol.-% / 100) × 0,8; Standardgläser = Gramm / 12 (ein Standardglas = 10 bis 12 g, hier 12 g); Vergleichswert 24 g pro Woche (zwei Standardgläser)",
+  "verificado_el": "2026-12-21",
+  "modulo": "alcohol_unidades",
+  "avisos_obligatorios": [
+   "Es gibt keinen ganz risikofreien Alkoholkonsum."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "volumen_ml": 300.0,
+     "graduacion": 5.0,
+     "bebidas": 1,
+     "region": "de"
+    },
+    "esperado": 1.0,
+    "esperado_detalle": {
+     "gramos": 12.0,
+     "etanol_ml": 15.0,
+     "pct_limite": 50.0,
+     "supera_limite": false
+    },
+    "origen": "Ejemplo del BIÖG («Kenn dein Limit»): un vaso de cerveza (300 ml, 5 % vol.): 300 × 0,05 × 0,8 = 12 g de alcohol = 1 Standardglas (12 g)"
+   },
+   {
+    "entrada": {
+     "volumen_ml": 125.0,
+     "graduacion": 12.0,
+     "bebidas": 1,
+     "region": "de"
+    },
+    "esperado": 1.0,
+    "esperado_detalle": {
+     "gramos": 12.0,
+     "etanol_ml": 15.0,
+     "pct_limite": 50.0,
+     "supera_limite": false
+    },
+    "origen": "Ejemplo del BIÖG: un vaso de vino (125 ml, 12 % vol.): 125 × 0,12 × 0,8 = 12 g = 1 Standardglas"
+   },
+   {
+    "entrada": {
+     "volumen_ml": 100.0,
+     "graduacion": 12.0,
+     "bebidas": 1,
+     "region": "de"
+    },
+    "esperado": 0.8,
+    "esperado_detalle": {
+     "gramos": 9.6,
+     "etanol_ml": 12.0,
+     "pct_limite": 40.0,
+     "supera_limite": false
+    },
+    "origen": "Ejemplo del BIÖG: un vaso de Sekt (100 ml, 12 % vol.): 100 × 0,12 × 0,8 = 9,6 g; 9,6/12 = 0,8 Standardgläser"
+   },
+   {
+    "entrada": {
+     "volumen_ml": 40.0,
+     "graduacion": 38.0,
+     "bebidas": 1,
+     "region": "de"
+    },
+    "esperado": 1.013333,
+    "esperado_detalle": {
+     "gramos": 12.16,
+     "etanol_ml": 15.2,
+     "pct_limite": 50.6667,
+     "supera_limite": false
+    },
+    "origen": "Ejemplo del BIÖG: un vaso de aguardiente (40 ml, 38 % vol.): 40 × 0,38 × 0,8 = 12,16 g (el BIÖG escribe 12,2 g); 12,16/12 = 1,0133 Standardgläser"
+   },
+   {
+    "entrada": {
+     "volumen_ml": 300.0,
+     "graduacion": 5.0,
+     "bebidas": 3,
+     "region": "de"
+    },
+    "esperado": 3.0,
+    "esperado_detalle": {
+     "gramos": 36.0,
+     "etanol_ml": 45.0,
+     "pct_limite": 150.0,
+     "supera_limite": true
+    },
+    "origen": "Tres vasos de cerveza de 300 ml al 5 %: 3 × 12 g = 36 g = 3 Standardgläser; referencia de 24 g por semana (DGE 2024, citada por el BIÖG): 36/24 = 150 %"
+   },
+   {
+    "entrada": {
+     "volumen_ml": 750.0,
+     "graduacion": 13.0,
+     "bebidas": 1,
+     "region": "de"
+    },
+    "esperado": 6.5,
+    "esperado_detalle": {
+     "gramos": 78.0,
+     "etanol_ml": 97.5,
+     "pct_limite": 325.0,
+     "supera_limite": true
+    },
+    "origen": "Caso límite alto: botella de vino de 750 ml al 13 %: 750 × 0,13 × 0,8 = 78 g; 78/12 = 6,5 Standardgläser; 78/24 = 325 %"
+   },
+   {
+    "entrada": {
+     "volumen_ml": 330.0,
+     "graduacion": 0.5,
+     "bebidas": 1,
+     "region": "de"
+    },
+    "esperado": 0.11,
+    "esperado_detalle": {
+     "gramos": 1.32,
+     "etanol_ml": 1.65,
+     "pct_limite": 5.5,
+     "supera_limite": false
+    },
+    "origen": "Caso límite bajo: cerveza de 330 ml al 0,5 % vol.: 330 × 0,005 × 0,8 = 1,32 g; 1,32/12 = 0,11 Standardgläser"
+   }
+  ],
+  "calculadora": "alcohol_unidades",
+  "idioma": "de",
+  "pais": "DE",
+  "referencias": [
+   "BIÖG (Bundesinstitut für Öffentliche Gesundheit), Alkohol? Kenn dein Limit.: Häufige Fragen. https://www.kenn-dein-limit.de/haeufige-fragen-zum-thema-alkohol/ (Seite geöffnet am 21/12/2026): «Alkoholgehalt (in Gramm reiner Alkohol) = Menge des Getränks (in ml) x (Vol.-% / 100) x 0,8» (spezifisches Gewicht 0,8 g/ml); Rechenbeispiele: Bier 300 ml, 5 Vol.-% = 12 g; Wein 125 ml, 12 Vol.-% = 12 g; Sekt 100 ml, 12 Vol.-% = 9,6 g; Schnaps 40 ml, 38 Vol.-% = 12,2 g; «Ein Standardglas Alkohol enthält zwischen 10 und 12 Gramm reinen Alkohol»; «keinen ganz risikofreien Alkoholkonsum»; die Seite nennt keine Grenzwerte mehr und erwähnt, dass die Deutsche Gesellschaft für Ernährung seit 2024 ab 24 Gramm pro Woche (zwei Standardgläser) ein moderates Risiko sieht. Die DGE-Quelle selbst wurde nicht geöffnet."
+  ]
+ },
+ "tema": {
+  "id": "calc-alcohol-unidades-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "alcohol_unidades__de",
+  "slug": "standardglas-rechner-alkohol-gramm",
+  "titulo_provisional": "Standardglas-Rechner: Wie viel Alkohol steckt in Ihrem Getränk",
+  "palabras_clave": [
+   "standardglas rechner",
+   "alkohol gramm berechnen",
+   "alkoholgehalt berechnen",
+   "wie viel gramm alkohol",
+   "was ist ein standardglas",
+   "alkohol rechner standardgläser",
+   "gramm reiner alkohol bier",
+   "alkoholmenge berechnen"
+  ],
+  "idioma": "de",
+  "pais": "DE",
+  "grupo": "alcohol_unidades"
+ },
+ "dominios_nuevos": [
+  "www.kenn-dein-limit.de"
+ ]
+}

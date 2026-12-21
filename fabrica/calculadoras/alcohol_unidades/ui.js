@@ -4,8 +4,8 @@
   var UNI=Tx('uni_ube','UBE');
   if(CFG.vol_oz){$('c-volumen_ml').parentNode.querySelector('.cx-uni').textContent=CFG.vol_oz;}
   if(CFG.ejemplos){var ops=$('c-ejemplo_bebida').options;CFG.ejemplos.forEach(function(p,i){if(ops[i+1])ops[i+1].value=p[0]+'|'+p[1];});}
-  if(!CON_SEXO){var fs=document.querySelector('input[name="sexo"]').closest('fieldset');if(fs)fs.classList.add('cx-oculto');}
-  ids.forEach(iniciarCampo);parametrosUrl(ids,['sexo']);ids.forEach(sincronizar);
+  if(!CON_SEXO){var fs=document.querySelector('input[name="sexo"]').closest('fieldset');if(fs)fs.parentNode.removeChild(fs);}
+  ids.forEach(iniciarCampo);parametrosUrl(ids,CON_SEXO?['sexo']:[]);ids.forEach(sincronizar);
   function sexo(){var r=document.querySelector('input[name="sexo"]:checked');return r?r.value:'hombre';}
   function barras(d){
     var W=640,fila=34,ml=10,mr=96,filas=[{k:'tu',g:d.gramos,c:d.supera_limite?'cx-c':'cx-a',t:T('b_tu')},{k:'lim',g:d.limite_g,c:'cx-b',t:T('b_limite')}];
@@ -42,5 +42,5 @@
     $('c-volumen_ml').value=p[0];$('c-graduacion').value=p[1];$('c-bebidas').value=1;
     ['volumen_ml','graduacion','bebidas'].forEach(sincronizar);pintar();});
   ['volumen_ml','graduacion'].forEach(function(k){$('c-'+k).addEventListener('input',function(){$('c-ejemplo_bebida').value='';});});
-  iniciarCopiar(ids,['sexo']);pintar();
+  iniciarCopiar(ids,CON_SEXO?['sexo']:[]);pintar();
 })();

@@ -1,0 +1,171 @@
+{
+ "formula": {
+  "id": "alcohol_unidades__en-us",
+  "descripcion": "Standard drinks and grams of pure alcohol in what you drink, compared with the NIAAA standard drink and the CDC moderate and binge drinking definitions.",
+  "fuente": "NIAAA (National Institutes of Health), «What Is A Standard Drink?» (actualizada en diciembre de 2025): «In the United States, one standard drink contains about 14 grams, or about 0.6 fluid ounces, of pure alcohol»; CDC, «Alcohol Use and Your Health» (14/01/2025): consumo moderado de 2 bebidas o menos al día en hombres y 1 o menos en mujeres; consumo intensivo (binge) de 5 o más bebidas en hombres y 4 o más en mujeres en una ocasión. Densidad del etanol 0,7893 g/cm³ a 20 °C (PubChem, NIH/NLM, registro HSDB), usada como 0,789 g/ml",
+  "url_fuente": "https://www.niaaa.nih.gov/alcohols-effects-health/what-standard-drink",
+  "tipo_fuente": "oficial",
+  "formula": "standard drinks = alcohol puro (fl oz) / 0,6 = gramos / 14; gramos = ml × (% vol / 100) × 0,789; moderado: ≤ 2 bebidas/día (hombres) y ≤ 1 (mujeres); binge: ≥ 5 (hombres) o ≥ 4 (mujeres) en una ocasión; 1 fl oz = 29,5735295625 ml",
+  "verificado_el": "2026-12-21",
+  "modulo": "alcohol_unidades",
+  "avisos_obligatorios": [
+   "Drinking less is better for your health than drinking more."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "volumen_ml": 354.882355,
+     "graduacion": 5.0,
+     "bebidas": 1,
+     "region": "us",
+     "sexo": "hombre"
+    },
+    "esperado": 1.0,
+    "esperado_detalle": {
+     "gramos": 14.0001,
+     "etanol_ml": 17.7441,
+     "pct_limite": 50.0004,
+     "supera_limite": false,
+     "supera_episodio": false
+    },
+    "origen": "Ejemplo NIAAA: una lata de 12 fl oz de cerveza normal al 5 % es 1 bebida estándar. A mano: 12 × 0,05 = 0,6 fl oz de alcohol puro = 1 bebida (0,6 fl oz = 14 g); 12 fl oz = 354,882 ml (1 fl oz = 29,5735295625 ml). Límite de hombres 28 g (2 bebidas, CDC): 14/28 = 50 %"
+   },
+   {
+    "entrada": {
+     "volumen_ml": 147.867648,
+     "graduacion": 12.0,
+     "bebidas": 1,
+     "region": "us",
+     "sexo": "mujer"
+    },
+    "esperado": 1.0,
+    "esperado_detalle": {
+     "gramos": 14.0001,
+     "etanol_ml": 17.7441,
+     "supera_episodio": false
+    },
+    "origen": "Ejemplo NIAAA: 5 fl oz de vino de mesa al 12 % es 1 bebida estándar. A mano: 5 × 0,12 = 0,6 fl oz = 1 bebida. Mujeres: límite de 1 bebida al día (CDC), 14 g"
+   },
+   {
+    "entrada": {
+     "volumen_ml": 44.360294,
+     "graduacion": 40.0,
+     "bebidas": 3,
+     "region": "us",
+     "sexo": "hombre"
+    },
+    "esperado": 3.0,
+    "esperado_detalle": {
+     "gramos": 42.0003,
+     "etanol_ml": 53.2324,
+     "pct_limite": 150.0012,
+     "supera_limite": true,
+     "supera_episodio": false
+    },
+    "origen": "Ejemplo NIAAA: un chupito de 1,5 fl oz de destilado al 40 % es 1 bebida. A mano: 1,5 × 0,40 = 0,6 fl oz cada uno; 3 chupitos = 3 bebidas = 42 g. Supera las 2 bebidas al día de los hombres (CDC) y no llega a las 5 del consumo intensivo"
+   },
+   {
+    "entrada": {
+     "volumen_ml": 354.882355,
+     "graduacion": 5.0,
+     "bebidas": 4,
+     "region": "us",
+     "sexo": "mujer"
+    },
+    "esperado": 4.0,
+    "esperado_detalle": {
+     "gramos": 56.0004,
+     "etanol_ml": 70.9765,
+     "supera_episodio": true
+    },
+    "origen": "Consumo intensivo (CDC): 4 bebidas o más en una ocasión en mujeres. A mano: 4 latas de 12 fl oz al 5 % = 4 × 0,6 = 2,4 fl oz de alcohol = 4 bebidas = 56 g; 56 ≥ 56 g (4 × 14)"
+   },
+   {
+    "entrada": {
+     "volumen_ml": 354.882355,
+     "graduacion": 10.0,
+     "bebidas": 1,
+     "region": "us",
+     "sexo": "mujer"
+    },
+    "esperado": 2.0,
+    "esperado_detalle": {
+     "gramos": 28.0002,
+     "etanol_ml": 35.4882,
+     "pct_limite": 200.0016,
+     "supera_limite": true,
+     "supera_episodio": false
+    },
+    "origen": "Ejemplo NIAAA: una cerveza de 12 fl oz al 10 % contiene 2 bebidas estándar. A mano: 12 × 0,10 = 1,2 fl oz = 2 bebidas = 28 g; supera 1 bebida (14 g) al día de las mujeres: 28/14 = 200 %"
+   },
+   {
+    "entrada": {
+     "volumen_ml": 354.882355,
+     "graduacion": 5.0,
+     "bebidas": 4,
+     "region": "us",
+     "sexo": "hombre"
+    },
+    "esperado": 4.0,
+    "esperado_detalle": {
+     "gramos": 56.0004,
+     "etanol_ml": 70.9765,
+     "pct_limite": 200.0016,
+     "supera_limite": true,
+     "supera_episodio": false
+    },
+    "origen": "Cuatro latas de 12 fl oz al 5 %: 2,4 fl oz = 4 bebidas = 56 g. Hombres: supera las 2 al día (CDC) pero no llega a 5 bebidas (70 g) de consumo intensivo; 56/28 = 200 %"
+   },
+   {
+    "entrada": {
+     "volumen_ml": 354.882355,
+     "graduacion": 0.5,
+     "bebidas": 1,
+     "region": "us",
+     "sexo": "hombre"
+    },
+    "esperado": 0.1,
+    "esperado_detalle": {
+     "gramos": 1.4,
+     "etanol_ml": 1.7744,
+     "pct_limite": 5.0,
+     "supera_limite": false,
+     "supera_episodio": false
+    },
+    "origen": "Caso límite bajo: lata de 12 fl oz al 0,5 %: 12 × 0,005 = 0,06 fl oz = 0,06/0,6 = 0,1 bebidas; 1,4 g de alcohol; 1,4/28 = 5 %"
+   }
+  ],
+  "calculadora": "alcohol_unidades",
+  "idioma": "en-us",
+  "pais": "US",
+  "referencias": [
+   "NIAAA, What Is A Standard Drink? https://www.niaaa.nih.gov/alcohols-effects-health/what-standard-drink (página abierta el 21/12/2026; actualizada en diciembre de 2025): «one standard drink contains about 14 grams, or about 0.6 fluid ounces, of pure alcohol»; 12 fl oz de cerveza normal al 5 %, 5 fl oz de vino al 12 % y 1,5 fl oz de destilado al 40 % son una bebida estándar cada uno; una cerveza de 12 fl oz al 10 % contiene dos.",
+   "CDC, Alcohol Use and Your Health. https://www.cdc.gov/alcohol/about-alcohol-use/index.html (página abierta el 21/12/2026; fechada el 14/01/2025): «Binge drinking—Four or more drinks for women, or five or more drinks for men during an occasion»; «Moderate drinking is: For men—two drinks or less in a day. For women—one drink or less in a day»; «Drinking less is better for your health than drinking more».",
+   "La densidad del etanol (0,7893 g/cm³ a 20 °C, PubChem/NIH, registro HSDB) convierte los ml en gramos: 0,6 fl oz = 17,74 ml × 0,789 = 14,0 g, la cifra de 14 g del NIAAA."
+  ]
+ },
+ "tema": {
+  "id": "calc-alcohol-unidades-us",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "alcohol_unidades__en-us",
+  "slug": "standard-drink-calculator",
+  "titulo_provisional": "Standard drink calculator: how many drinks are in your beer, wine or spirits",
+  "palabras_clave": [
+   "standard drink calculator",
+   "how many standard drinks",
+   "what is a standard drink",
+   "alcohol calculator drinks",
+   "standard drink size",
+   "how many drinks is this",
+   "binge drinking calculator",
+   "alcohol units to standard drinks"
+  ],
+  "idioma": "en-us",
+  "pais": "US",
+  "grupo": "alcohol_unidades"
+ },
+ "dominios_nuevos": [
+  "www.niaaa.nih.gov"
+ ]
+}
