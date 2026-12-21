@@ -1,0 +1,253 @@
+{
+ "formula": {
+  "id": "multa_exceso_velocidad",
+  "descripcion": "Multa, puntos y pago con reducción del 50 % por exceso de velocidad captado por radar, según el cuadro del Anexo IV de la Ley de Tráfico y el margen de tolerancia de la DGT.",
+  "fuente": "BOE: Real Decreto Legislativo 6/2015, texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial, Anexo IV (cuadro de sanciones y puntos por exceso de velocidad) y artículo 94; DGT: margen de tolerancia de los radares",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "BOE-A-2015-11722, Real Decreto Legislativo 6/2015, texto consolidado (actualización publicada el 26/06/2026): Anexo IV «Cuadro de sanciones y puntos por exceso de velocidad» (infracción captada por cinemómetro; límites de 20 a 130 km/h; multas de 100, 300, 400, 500 y 600 EUR y puntos 0, 2, 4, 6 y 6) y artículo 94 (pago voluntario en 20 días naturales con reducción del 50 %). https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722 (página abierta y tabla leída celda a celda el 21/12/2026)",
+   "DGT, Tráfico y Seguridad Vial, 19/02/2015, «Medidas de la DGT para gestionar la velocidad»: umbral de tolerancia de 7 km/h por debajo de 100 km/h y del 7 % por encima, para todos los radares fijos y móviles (no los de aeronave), con los ejemplos 109 -> 101, 120 -> 111 y 131 -> 121. https://revista.dgt.es/es/noticias/nacional/2015/02FEBRERO/0219-Unificacion-margen-radares.shtml (abierta y leída el 21/12/2026)",
+   "Orden ICT/155/2020 (BOE-A-2020-2573), anexo de cinemómetros, tabla 2: errores máximos permitidos en la verificación periódica (fijos ±5 km/h o ±5 %; móviles ±7 km/h o ±7 %); no se usa para el cálculo, que sigue el margen de la DGT."
+  ],
+  "formula": "Velocidad corregida = registrada - margen (7 km/h si registrada <= 100; si es mayor, 7 % redondeado al alza). Con ella y el límite se busca el tramo del Anexo IV: multa 100, 300, 400, 500 o 600 EUR y puntos 0, 2, 4, 6 o 6. Pago voluntario en 20 días naturales: 50 % de la multa",
+  "verificado_el": "2026-12-21",
+  "modulo": "multa_exceso_velocidad",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "limite": 120,
+     "velocidad": 131,
+     "margen": 1
+    },
+    "esperado": 100,
+    "esperado_detalle": {
+     "velocidad_corregida": 121,
+     "puntos": 0,
+     "multa_pronto_pago": 50.0,
+     "muy_grave": 0,
+     "sancionado": 1
+    },
+    "origen": "Ejemplo de la DGT (revista.dgt.es, 19/02/2015): con límite 120 se activa a 131 km/h: 7 % de 131 = 9,17 -> 10; 131-10 = 121. Anexo IV, límite 120, primera fila: 121 a 150 km/h = 100 EUR sin puntos"
+   },
+   {
+    "entrada": {
+     "limite": 100,
+     "velocidad": 109,
+     "margen": 1
+    },
+    "esperado": 100,
+    "esperado_detalle": {
+     "velocidad_corregida": 101,
+     "puntos": 0,
+     "multa_pronto_pago": 50.0,
+     "muy_grave": 0,
+     "sancionado": 1
+    },
+    "origen": "Ejemplo de la DGT: límite 100, activación a 109: 7 % de 109 = 7,63 -> 8; 109-8 = 101. Anexo IV, límite 100, primera fila: 101 a 130 = 100 EUR sin puntos"
+   },
+   {
+    "entrada": {
+     "limite": 110,
+     "velocidad": 120,
+     "margen": 1
+    },
+    "esperado": 100,
+    "esperado_detalle": {
+     "velocidad_corregida": 111,
+     "puntos": 0,
+     "multa_pronto_pago": 50.0,
+     "muy_grave": 0,
+     "sancionado": 1
+    },
+    "origen": "Ejemplo de la DGT: límite 110, activación a 120: 7 % de 120 = 8,4 -> 9; 120-9 = 111. Anexo IV, límite 110, primera fila: 111 a 140 = 100 EUR sin puntos"
+   },
+   {
+    "entrada": {
+     "limite": 120,
+     "velocidad": 130,
+     "margen": 1
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "velocidad_corregida": 120,
+     "puntos": 0,
+     "multa_pronto_pago": 0.0,
+     "muy_grave": 0,
+     "sancionado": 0
+    },
+    "origen": "Límite 120: 7 % de 130 = 9,1 -> 10; 130-10 = 120, que no supera el límite, luego no hay sanción (un km/h menos que el ejemplo de la DGT con 131)"
+   },
+   {
+    "entrada": {
+     "limite": 50,
+     "velocidad": 71,
+     "margen": 0
+    },
+    "esperado": 300,
+    "esperado_detalle": {
+     "velocidad_corregida": 71,
+     "puntos": 2,
+     "multa_pronto_pago": 150.0,
+     "muy_grave": 0,
+     "sancionado": 1
+    },
+    "origen": "Sin margen: 71 km/h con límite 50. Anexo IV, límite 50: primera fila 51 a 70 (100 EUR); segunda fila 71 a 80 = 300 EUR y 2 puntos"
+   },
+   {
+    "entrada": {
+     "limite": 50,
+     "velocidad": 71,
+     "margen": 1
+    },
+    "esperado": 100,
+    "esperado_detalle": {
+     "velocidad_corregida": 64,
+     "puntos": 0,
+     "multa_pronto_pago": 50.0,
+     "muy_grave": 0,
+     "sancionado": 1
+    },
+    "origen": "Mismo caso con margen: 71 <= 100 -> margen 7; 71-7 = 64, que cae en la primera fila del límite 50 (51 a 70) = 100 EUR sin puntos"
+   },
+   {
+    "entrada": {
+     "limite": 30,
+     "velocidad": 101,
+     "margen": 0
+    },
+    "esperado": 600,
+    "esperado_detalle": {
+     "velocidad_corregida": 101,
+     "puntos": 6,
+     "multa_pronto_pago": 300.0,
+     "muy_grave": 1,
+     "sancionado": 1
+    },
+    "origen": "Límite 30: la fila muy grave empieza en 71 km/h (Anexo IV, 71 km/h o más = 600 EUR y 6 puntos); 101 la supera"
+   },
+   {
+    "entrada": {
+     "limite": 120,
+     "velocidad": 171,
+     "margen": 0
+    },
+    "esperado": 400,
+    "esperado_detalle": {
+     "velocidad_corregida": 171,
+     "puntos": 4,
+     "multa_pronto_pago": 200.0,
+     "muy_grave": 0,
+     "sancionado": 1
+    },
+    "origen": "Anexo IV, límite 120: segunda fila 151 a 170 (300 EUR), tercera fila 171 a 180 = 400 EUR y 4 puntos; 171 es el primer valor de la tercera fila (caso límite)"
+   },
+   {
+    "entrada": {
+     "limite": 90,
+     "velocidad": 125,
+     "margen": 0
+    },
+    "esperado": 300,
+    "esperado_detalle": {
+     "velocidad_corregida": 125,
+     "puntos": 2,
+     "multa_pronto_pago": 150.0,
+     "muy_grave": 0,
+     "sancionado": 1
+    },
+    "origen": "Anexo IV, límite 90: primera fila 91 a 120 (100 EUR), segunda fila 121 a 140 = 300 EUR y 2 puntos"
+   },
+   {
+    "entrada": {
+     "limite": 130,
+     "velocidad": 190,
+     "margen": 0
+    },
+    "esperado": 500,
+    "esperado_detalle": {
+     "velocidad_corregida": 190,
+     "puntos": 6,
+     "multa_pronto_pago": 250.0,
+     "muy_grave": 0,
+     "sancionado": 1
+    },
+    "origen": "Anexo IV, límite 130: cuarta fila 181 a 190 = 500 EUR y 6 puntos; 190 es el último valor de la fila (caso límite)"
+   },
+   {
+    "entrada": {
+     "limite": 60,
+     "velocidad": 100,
+     "margen": 1
+    },
+    "esperado": 300,
+    "esperado_detalle": {
+     "velocidad_corregida": 93,
+     "puntos": 2,
+     "multa_pronto_pago": 150.0,
+     "muy_grave": 0,
+     "sancionado": 1
+    },
+    "origen": "Límite 60 con margen: 100 <= 100 -> 7 km/h (7 % de 100 = 7); 100-7 = 93. Anexo IV, límite 60: primera fila 61 a 90 (100 EUR), segunda fila 91 a 110 = 300 EUR y 2 puntos"
+   },
+   {
+    "entrada": {
+     "limite": 120,
+     "velocidad": 150,
+     "margen": 1
+    },
+    "esperado": 100,
+    "esperado_detalle": {
+     "velocidad_corregida": 139,
+     "puntos": 0,
+     "multa_pronto_pago": 50.0,
+     "muy_grave": 0,
+     "sancionado": 1
+    },
+    "origen": "Límite 120: 7 % de 150 = 10,5 -> 11 (al alza, como los ejemplos de la DGT); 150-11 = 139, primera fila (121 a 150) = 100 EUR"
+   },
+   {
+    "entrada": {
+     "limite": 120,
+     "velocidad": 191,
+     "margen": 0
+    },
+    "esperado": 600,
+    "esperado_detalle": {
+     "velocidad_corregida": 191,
+     "puntos": 6,
+     "multa_pronto_pago": 300.0,
+     "muy_grave": 1,
+     "sancionado": 1
+    },
+    "origen": "Anexo IV, límite 120: 191 km/h o más = muy grave, 600 EUR y 6 puntos (primer valor de la fila, caso límite)"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-multa-exceso-velocidad",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "multa_exceso_velocidad",
+  "slug": "calculadora-multa-exceso-velocidad-radar",
+  "titulo_provisional": "Calculadora de multas por exceso de velocidad: euros y puntos según el radar",
+  "palabras_clave": [
+   "multa por exceso de velocidad",
+   "calculadora multa velocidad",
+   "cuanto es la multa por ir a 140",
+   "multa radar puntos",
+   "multa por pasarse de velocidad",
+   "margen de error radar dgt",
+   "cuantos puntos quitan por exceso de velocidad",
+   "pronto pago multa trafico 50 por ciento",
+   "tabla multas velocidad dgt"
+  ],
+  "grupo": "multa_exceso_velocidad",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

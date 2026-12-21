@@ -1,0 +1,170 @@
+{
+ "formula": {
+  "id": "reduccion_jornada_cuidado",
+  "descripcion": "Jornada y salario bruto mensual proporcional al reducir la jornada diaria por guarda legal de un menor de doce años o cuidado de un familiar (entre un octavo y la mitad, Estatuto de los Trabajadores art. 37.6).",
+  "fuente": "BOE: Real Decreto Legislativo 2/2015, texto refundido de la Ley del Estatuto de los Trabajadores, artículo 37.6 (reducción de jornada por guarda legal y cuidado de familiares)",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "BOE-A-2015-11430, Estatuto de los Trabajadores, texto consolidado (actualización publicada el 25/11/2026), artículo 37.6: «tendrá derecho a una reducción de la jornada de trabajo diaria, con la disminución proporcional del salario entre, al menos, un octavo y un máximo de la mitad de la duración de aquella». https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430 (página abierta y artículo leído el 21/12/2026)"
+  ],
+  "formula": "Fracción = horas reducidas al día / jornada diaria, entre 1/8 y 1/2; jornada nueva = jornada − horas reducidas; salario reducido = salario de jornada completa · (1 − fracción)",
+  "verificado_el": "2026-12-21",
+  "modulo": "reduccion_jornada_cuidado",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "jornada_diaria": 8,
+     "horas_reducidas": 1,
+     "dias_semana": 5,
+     "salario_mensual": 2000
+    },
+    "esperado": 1750,
+    "esperado_detalle": {
+     "porcentaje_reduccion": 12.5,
+     "horas_dia_nueva": 7,
+     "horas_semana_nueva": 35,
+     "perdida_mensual": 250
+    },
+    "origen": "ET art. 37.6 (BOE-A-2015-11430): reducción entre un octavo y la mitad de la jornada diaria con disminución proporcional del salario. Mínimo: 1/8 de 8 h = 1 h; 1/8 = 12,5 %; 2000·(1−0,125) = 1750; 7 h·5 = 35 h; pérdida 250"
+   },
+   {
+    "entrada": {
+     "jornada_diaria": 8,
+     "horas_reducidas": 4,
+     "dias_semana": 5,
+     "salario_mensual": 2000
+    },
+    "esperado": 1000,
+    "esperado_detalle": {
+     "porcentaje_reduccion": 50,
+     "horas_dia_nueva": 4,
+     "horas_semana_nueva": 20,
+     "perdida_mensual": 1000
+    },
+    "origen": "ET art. 37.6 (BOE-A-2015-11430): reducción entre un octavo y la mitad de la jornada diaria con disminución proporcional del salario. Máximo: la mitad de 8 h = 4 h; 50 %; 2000·0,5 = 1000; 4 h·5 = 20 h"
+   },
+   {
+    "entrada": {
+     "jornada_diaria": 8,
+     "horas_reducidas": 2,
+     "dias_semana": 5,
+     "salario_mensual": 1800
+    },
+    "esperado": 1350,
+    "esperado_detalle": {
+     "porcentaje_reduccion": 25,
+     "horas_dia_nueva": 6,
+     "horas_semana_nueva": 30,
+     "perdida_mensual": 450
+    },
+    "origen": "ET art. 37.6 (BOE-A-2015-11430): reducción entre un octavo y la mitad de la jornada diaria con disminución proporcional del salario. 2 h de 8 = 25 %; 1800·0,75 = 1350; 6·5 = 30 h; 1800 − 1350 = 450"
+   },
+   {
+    "entrada": {
+     "jornada_diaria": 7.5,
+     "horas_reducidas": 1.5,
+     "dias_semana": 5,
+     "salario_mensual": 1500
+    },
+    "esperado": 1200,
+    "esperado_detalle": {
+     "porcentaje_reduccion": 20,
+     "horas_dia_nueva": 6,
+     "horas_semana_nueva": 30,
+     "perdida_mensual": 300
+    },
+    "origen": "ET art. 37.6 (BOE-A-2015-11430): reducción entre un octavo y la mitad de la jornada diaria con disminución proporcional del salario. 1,5 h de 7,5 h = 20 %; 1500·0,8 = 1200; 7,5 − 1,5 = 6 h; 6·5 = 30 h"
+   },
+   {
+    "entrada": {
+     "jornada_diaria": 6,
+     "horas_reducidas": 0.75,
+     "dias_semana": 5,
+     "salario_mensual": 1200
+    },
+    "esperado": 1050,
+    "esperado_detalle": {
+     "porcentaje_reduccion": 12.5,
+     "horas_dia_nueva": 5.25,
+     "horas_semana_nueva": 26.25,
+     "perdida_mensual": 150
+    },
+    "origen": "ET art. 37.6 (BOE-A-2015-11430): reducción entre un octavo y la mitad de la jornada diaria con disminución proporcional del salario. Mínimo con jornada de 6 h: 6/8 = 0,75 h = 12,5 %; 1200·0,875 = 1050; 5,25·5 = 26,25 h"
+   },
+   {
+    "entrada": {
+     "jornada_diaria": 8,
+     "horas_reducidas": 3,
+     "dias_semana": 4,
+     "salario_mensual": 1000
+    },
+    "esperado": 625,
+    "esperado_detalle": {
+     "porcentaje_reduccion": 37.5,
+     "horas_dia_nueva": 5,
+     "horas_semana_nueva": 20,
+     "perdida_mensual": 375
+    },
+    "origen": "ET art. 37.6 (BOE-A-2015-11430): reducción entre un octavo y la mitad de la jornada diaria con disminución proporcional del salario. 3 h de 8 = 37,5 %; 1000·0,625 = 625; 5 h·4 días = 20 h; pérdida 375"
+   },
+   {
+    "entrada": {
+     "jornada_diaria": 4,
+     "horas_reducidas": 2,
+     "dias_semana": 5,
+     "salario_mensual": 900
+    },
+    "esperado": 450,
+    "esperado_detalle": {
+     "porcentaje_reduccion": 50,
+     "horas_dia_nueva": 2,
+     "horas_semana_nueva": 10,
+     "perdida_mensual": 450
+    },
+    "origen": "ET art. 37.6 (BOE-A-2015-11430): reducción entre un octavo y la mitad de la jornada diaria con disminución proporcional del salario. Jornada de 4 h: máximo = 2 h (la mitad); 50 %; 900·0,5 = 450; 2·5 = 10 h"
+   },
+   {
+    "entrada": {
+     "jornada_diaria": 8,
+     "horas_reducidas": 2,
+     "dias_semana": 5,
+     "salario_mensual": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "porcentaje_reduccion": 25,
+     "horas_dia_nueva": 6,
+     "horas_semana_nueva": 30,
+     "perdida_mensual": 0
+    },
+    "origen": "ET art. 37.6 (BOE-A-2015-11430): reducción entre un octavo y la mitad de la jornada diaria con disminución proporcional del salario. Caso límite sin salario escrito: 0 € siguen siendo 0 €; el 25 % y las horas se calculan igual"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-reduccion-jornada-cuidado",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "reduccion_jornada_cuidado",
+  "slug": "calculadora-reduccion-de-jornada-por-cuidado-de-hijos",
+  "titulo_provisional": "Calculadora de reducción de jornada por cuidado de hijos: horas y sueldo",
+  "palabras_clave": [
+   "reduccion de jornada por cuidado de hijos",
+   "calculadora reduccion de jornada",
+   "reduccion de jornada guarda legal cuanto cobro",
+   "cuanto se reduce el sueldo con reduccion de jornada",
+   "reduccion de jornada un octavo mitad",
+   "reduccion jornada 1 hora cuidado menor",
+   "reduccion de jornada por cuidado de familiar",
+   "reduccion de jornada proporcion salario"
+  ],
+  "grupo": "reduccion_jornada_cuidado",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

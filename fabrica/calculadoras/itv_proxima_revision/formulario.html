@@ -1,0 +1,41 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <div class="cx-campo"><label for="c-tipo">{{T_tipo}}</label>
+          <select id="c-tipo"><option value="turismo">{{T_o_turismo}}</option><option value="furgoneta">{{T_o_furgoneta}}</option><option value="moto">{{T_o_moto}}</option><option value="ciclomotor">{{T_o_ciclomotor}}</option><option value="caravana">{{T_o_caravana}}</option><option value="taxi">{{T_o_taxi}}</option><option value="autoescuela">{{T_o_autoescuela}}</option></select>
+          <p class="cx-ayuda">{{T_ayuda_tipo}}</p></div>
+        <div class="cx-campo"><label for="c-fecha_matriculacion">{{T_matricula}}</label>
+          <div class="cx-entrada"><input id="c-fecha_matriculacion" type="date" min="1950-01-01" max="2100-12-31"></div>
+          <p class="cx-ayuda">{{T_ayuda_matricula}}</p></div>
+        <div class="cx-campo"><label for="c-fecha_ultima_itv">{{T_ultima}}</label>
+          <div class="cx-entrada"><input id="c-fecha_ultima_itv" type="date" min="1950-01-01" max="2100-12-31"></div>
+          <p class="cx-ayuda">{{T_ayuda_ultima}}</p></div>
+        <div class="cx-campo"><label for="c-vencimiento_anterior">{{T_venc}}</label>
+          <div class="cx-entrada"><input id="c-vencimiento_anterior" type="date" min="1950-01-01" max="2100-12-31"></div>
+          <p class="cx-ayuda">{{T_ayuda_venc}}</p></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res" id="r-etq">—</p>
+        <div class="cx-cifra num" id="r-fecha" style="font-size:2rem">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_frec}}</span><b id="r-frec">—</b></li>
+          <li id="b-edad"><span>{{T_res_edad}}</span><b id="r-edad">—</b></li>
+          <li id="b-regla"><span>{{T_res_regla}}</span><b>{{T_si}}</b></li>
+        </ul>
+        <div class="cx-graf" id="g-cont">
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-linea"></div>
+        </div>
+        <details class="cx-tabla"><summary>{{T_tabla_resumen}}</summary><div class="tabla-scroll"><table><thead><tr><th>{{T_th_fecha}}</th><th class="n">{{T_th_edad}}</th><th>{{T_th_frec}}</th></tr></thead><tbody id="r-tabla"></tbody></table></div></details>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

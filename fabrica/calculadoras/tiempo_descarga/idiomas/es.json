@@ -1,0 +1,74 @@
+{
+ "meta": {
+  "nombre_corto": "Calculadora de tiempo de descarga",
+  "app_categoria": "UtilitiesApplication",
+  "aviso_titulo": "Es una estimación: la velocidad real de tu conexión varía.",
+  "aviso_texto": "La calculadora divide el tamaño del archivo entre la velocidad que escribes. Las conexiones reales rara vez mantienen la velocidad máxima: la cobertura, el servidor, el wifi o la hora del día la reducen. Por eso puedes indicar el porcentaje de la velocidad que sueles aprovechar. Tu caso concreto puede variar.",
+  "nota_metodo": "Se siguen las definiciones del NIST: 1 byte son 8 bits; los prefijos del SI son potencias de 10 (1 MB = 1 000 000 bytes, 1 GB = 10^9 bytes, 1 kbit = 1000 bits) y los prefijos binarios de la IEC son potencias de 2 (1 MiB = 1 048 576 bytes, 1 GiB = 1 073 741 824 bytes). El tiempo es el tamaño en bits dividido entre la velocidad efectiva en bits por segundo. Tu caso concreto puede variar.",
+  "formula_html": "Tiempo (s) = tamaño (bits) / velocidad efectiva (bit/s). Tamaño en bits = tamaño × bytes de la unidad × 8. Velocidad efectiva = velocidad × eficiencia / 100. Con 1 B = 8 bit, 1 MB = 10<sup>6</sup> B, 1 GB = 10<sup>9</sup> B, 1 MiB = 2<sup>20</sup> B, 1 GiB = 2<sup>30</sup> B y 1 Mbit/s = 10<sup>6</sup> bit/s."
+ },
+ "t": {
+  "titulo": "¿Cuánto tarda en descargarse un archivo?",
+  "ejemplo": "Valores de ejemplo: cámbialos por los tuyos.",
+  "tamano": "Tamaño del archivo",
+  "unidad_tamano": "Unidad del tamaño",
+  "ayuda_tamano": "MB, GB y TB son potencias de 10; MiB y GiB, potencias de 2 (así lo define el NIST).",
+  "velocidad": "Velocidad de tu conexión",
+  "unidad_velocidad": "Unidad de la velocidad",
+  "ayuda_velocidad": "Las operadoras anuncian Mbit/s (Mbps): 8 Mbit/s son 1 MB/s.",
+  "eficiencia": "Porcentaje de la velocidad que aprovechas",
+  "ayuda_eficiencia": "100 % es la velocidad completa. Pon menos si sueles obtener menos de lo contratado.",
+  "res_tiempo": "Tiempo de descarga",
+  "nota_cifra": "Equivale a {t} horas",
+  "res_seg": "En segundos",
+  "res_mbs": "Velocidad efectiva",
+  "res_mbit": "Velocidad efectiva en bits",
+  "graf_titulo": "Mismo archivo a otras velocidades (Mbit/s)",
+  "tabla_resumen": "Ver la tabla de velocidades",
+  "th_vel": "Velocidad",
+  "th_tiempo": "Tiempo",
+  "aria_graf": "Tiempo de descarga del archivo a 10, 50, 100, 300, 600 y 1000 Mbit/s",
+  "leer": "A {v} Mbit/s: {t}.",
+  "voz": "La descarga tarda unos {t}.",
+  "dias_h": "{d} días {h} h"
+ },
+ "err": {
+  "tamano": "Escribe un tamaño mayor que 0 y de hasta un millón.",
+  "velocidad": "Escribe una velocidad mayor que 0 y de hasta un millón.",
+  "eficiencia": "Escribe un porcentaje entre 1 y 100."
+ },
+ "cfg": {
+  "campos": {
+   "tamano": {
+    "min": 0.001,
+    "max": 1000000,
+    "rmin": 1,
+    "rmax": 200,
+    "paso_rango": 1,
+    "valor": 50
+   },
+   "unidad_tamano": {
+    "valor": "GB"
+   },
+   "velocidad": {
+    "min": 0.001,
+    "max": 1000000,
+    "rmin": 1,
+    "rmax": 1000,
+    "paso_rango": 1,
+    "valor": 600
+   },
+   "unidad_velocidad": {
+    "valor": "Mbit/s"
+   },
+   "eficiencia": {
+    "min": 1,
+    "max": 100,
+    "rmin": 10,
+    "rmax": 100,
+    "paso_rango": 5,
+    "valor": 100
+   }
+  }
+ }
+}

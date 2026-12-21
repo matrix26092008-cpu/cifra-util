@@ -1,0 +1,180 @@
+{
+ "formula": {
+  "id": "tiempo_descarga",
+  "descripcion": "Tiempo que tarda en descargarse un archivo según su tamaño (MB, GB, TB, MiB, GiB) y la velocidad de la conexión (Mbit/s, Gbit/s, MB/s), con las definiciones de bit, byte y prefijos del NIST.",
+  "fuente": "NIST (Instituto Nacional de Estándares y Tecnología de EE. UU.): «Definitions of the SI units: The binary prefixes» y Guide for the Use of the SI (SP 811, 2008, nota 5)",
+  "url_fuente": "https://physics.nist.gov/cuu/Units/binary.html",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "NIST, Definitions of the SI units: The binary prefixes. Tabla de ejemplos: «one byte 1 B = 2^3 bit = 8 bit; one kilobit 1 kbit = 10^3 bit = 1000 bit; one megabyte 1 MB = 10^6 B; one mebibyte 1 MiB = 2^20 B = 1 048 576 B; one gigabyte 1 GB = 10^9 B; one gibibyte 1 GiB = 2^30 B = 1 073 741 824 B». https://physics.nist.gov/cuu/Units/binary.html (página abierta y leída el 21/12/2026; la fuente es en inglés, la división tamaño/velocidad es aritmética elemental)",
+   "NIST SP 811 (2008), nota 5 de la bibliografía: los prefijos SI se refieren a potencias de 10 («one kilobit represents 1000 bits and not 1024 bits»); los prefijos binarios kibi, mebi, gibi... se usan para potencias de 2. https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf (PDF abierto y leído el 21/12/2026)"
+  ],
+  "formula": "Tiempo (s) = tamaño en bits / velocidad efectiva en bit/s, con tamaño en bits = tamaño · bytes de la unidad · 8 y velocidad efectiva = velocidad · eficiencia / 100 (1 B = 8 bit; MB = 10^6 B, GB = 10^9 B, TB = 10^12 B, MiB = 2^20 B, GiB = 2^30 B; 1 Mbit/s = 10^6 bit/s)",
+  "verificado_el": "2026-12-21",
+  "modulo": "tiempo_descarga",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "tamano": 1,
+     "unidad_tamano": "GB",
+     "velocidad": 100,
+     "unidad_velocidad": "Mbit/s",
+     "eficiencia": 100
+    },
+    "esperado": 80,
+    "esperado_detalle": {
+     "velocidad_efectiva_mb_s": 12.5,
+     "horas": 0.022222
+    },
+    "origen": "A mano con las definiciones del NIST: 1 GB = 10^9 B = 8·10^9 bit; 100 Mbit/s = 10^8 bit/s; 8·10^9 / 10^8 = 80 s; velocidad = 10^8/8 = 12,5 MB/s"
+   },
+   {
+    "entrada": {
+     "tamano": 1,
+     "unidad_tamano": "GiB",
+     "velocidad": 100,
+     "unidad_velocidad": "Mbit/s",
+     "eficiencia": 100
+    },
+    "esperado": 85.89934592,
+    "esperado_detalle": {
+     "velocidad_efectiva_mb_s": 12.5,
+     "horas": 0.023861
+    },
+    "origen": "NIST: 1 GiB = 2^30 B = 1 073 741 824 B = 8 589 934 592 bit; / 10^8 bit/s = 85,89934592 s"
+   },
+   {
+    "entrada": {
+     "tamano": 50,
+     "unidad_tamano": "GB",
+     "velocidad": 600,
+     "unidad_velocidad": "Mbit/s",
+     "eficiencia": 100
+    },
+    "esperado": 666.6667,
+    "esperado_detalle": {
+     "velocidad_efectiva_mb_s": 75,
+     "horas": 0.185185
+    },
+    "origen": "50 GB = 4·10^11 bit; 600 Mbit/s = 6·10^8 bit/s; 4·10^11 / 6·10^8 = 666,667 s; 600/8 = 75 MB/s"
+   },
+   {
+    "entrada": {
+     "tamano": 100,
+     "unidad_tamano": "MB",
+     "velocidad": 1,
+     "unidad_velocidad": "MB/s",
+     "eficiencia": 100
+    },
+    "esperado": 100,
+    "esperado_detalle": {
+     "velocidad_efectiva_mb_s": 1,
+     "horas": 0.027778
+    },
+    "origen": "1 MB/s = 8 Mbit/s: 100 MB a 1 MB/s son 100 s (mismas unidades, comprobación directa)"
+   },
+   {
+    "entrada": {
+     "tamano": 1,
+     "unidad_tamano": "TB",
+     "velocidad": 1,
+     "unidad_velocidad": "Gbit/s",
+     "eficiencia": 100
+    },
+    "esperado": 8000,
+    "esperado_detalle": {
+     "velocidad_efectiva_mb_s": 125,
+     "horas": 2.222222
+    },
+    "origen": "1 TB = 10^12 B = 8·10^12 bit; 1 Gbit/s = 10^9 bit/s; 8000 s; 125 MB/s"
+   },
+   {
+    "entrada": {
+     "tamano": 700,
+     "unidad_tamano": "MiB",
+     "velocidad": 20,
+     "unidad_velocidad": "Mbit/s",
+     "eficiencia": 80
+    },
+    "esperado": 367.0016,
+    "esperado_detalle": {
+     "velocidad_efectiva_mb_s": 2,
+     "horas": 0.101945
+    },
+    "origen": "700 MiB = 700·1 048 576 B = 734 003 200 B = 5 872 025 600 bit; 20 Mbit/s al 80 % = 1,6·10^7 bit/s; 5 872 025 600 / 16 000 000 = 367,0016 s; 16 Mbit/s = 2 MB/s"
+   },
+   {
+    "entrada": {
+     "tamano": 1,
+     "unidad_tamano": "MiB",
+     "velocidad": 8,
+     "unidad_velocidad": "Mbit/s",
+     "eficiencia": 100
+    },
+    "esperado": 1.048576,
+    "esperado_detalle": {
+     "velocidad_efectiva_mb_s": 1,
+     "horas": 0.000291
+    },
+    "origen": "Caso límite de unidades: 1 MiB = 8 388 608 bit; 8 Mbit/s = 8·10^6 bit/s; 1,048576 s"
+   },
+   {
+    "entrada": {
+     "tamano": 4.7,
+     "unidad_tamano": "GB",
+     "velocidad": 50,
+     "unidad_velocidad": "Mbit/s",
+     "eficiencia": 50
+    },
+    "esperado": 1504,
+    "esperado_detalle": {
+     "velocidad_efectiva_mb_s": 3.125,
+     "horas": 0.417778
+    },
+    "origen": "4,7 GB = 3,76·10^10 bit; 50 Mbit/s al 50 % = 2,5·10^7 bit/s; 3,76·10^10 / 2,5·10^7 = 1504 s; 25 Mbit/s = 3,125 MB/s"
+   },
+   {
+    "entrada": {
+     "tamano": 1,
+     "unidad_tamano": "MB",
+     "velocidad": 1000,
+     "unidad_velocidad": "Gbit/s",
+     "eficiencia": 1
+    },
+    "esperado": 0.0008,
+    "esperado_detalle": {
+     "velocidad_efectiva_mb_s": 1250,
+     "horas": 0.0
+    },
+    "origen": "Límite de eficiencia mínima: 1 MB = 8·10^6 bit; 1000 Gbit/s = 10^12 bit/s al 1 % = 10^10 bit/s; 8·10^6 / 10^10 = 0,0008 s; 10^10/8 = 1,25·10^9 B/s = 1250 MB/s"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-tiempo-descarga",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "tiempo_descarga",
+  "slug": "calculadora-tiempo-de-descarga",
+  "titulo_provisional": "Calculadora de tiempo de descarga: cuánto tarda un archivo según tu velocidad",
+  "palabras_clave": [
+   "calculadora tiempo de descarga",
+   "cuanto tarda en descargar un archivo",
+   "tiempo de descarga segun velocidad",
+   "calcular tiempo descarga gb",
+   "mbps a mb/s",
+   "cuanto tarda en bajar 50 gb con fibra 600 mb",
+   "diferencia mb y mbps",
+   "megabits a megabytes por segundo"
+  ],
+  "grupo": "tiempo_descarga",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": [
+  "physics.nist.gov"
+ ]
+}

@@ -1,0 +1,42 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <div class="cx-campo"><label for="c-tamano">{{T_tamano}}</label>
+          <div class="cx-entrada"><input id="c-tamano" type="number" inputmode="decimal"></div>
+          <select id="c-unidad_tamano" aria-label="{{T_unidad_tamano}}"><option value="MB">MB</option><option value="GB">GB</option><option value="TB">TB</option><option value="MiB">MiB</option><option value="GiB">GiB</option></select>
+          <p class="cx-ayuda">{{T_ayuda_tamano}}</p></div>
+        <div class="cx-campo"><label for="c-velocidad">{{T_velocidad}}</label>
+          <div class="cx-entrada"><input id="c-velocidad" type="number" inputmode="decimal"></div>
+          <select id="c-unidad_velocidad" aria-label="{{T_unidad_velocidad}}"><option value="Mbit/s">Mbit/s (Mbps)</option><option value="Gbit/s">Gbit/s</option><option value="MB/s">MB/s</option></select>
+          <p class="cx-ayuda">{{T_ayuda_velocidad}}</p></div>
+        <div class="cx-campo"><label for="c-eficiencia">{{T_eficiencia}}</label>
+          <div class="cx-entrada"><input id="c-eficiencia" type="number" inputmode="numeric"><span class="cx-uni">%</span></div>
+          <input class="cx-rango" id="s-eficiencia" type="range" aria-label="{{T_eficiencia}}">
+          <p class="cx-ayuda">{{T_ayuda_eficiencia}}</p></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res_tiempo}}</p>
+        <div class="cx-cifra num" id="r-tiempo">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_seg}}</span><b id="r-seg">—</b></li>
+          <li><span>{{T_res_mbs}}</span><b id="r-mbs">—</b></li>
+          <li><span>{{T_res_mbit}}</span><b id="r-mbit">—</b></li>
+        </ul>
+        <div class="cx-graf" id="g-cont">
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-barras"></div>
+          <p class="cx-ayuda cx-leer" id="r-leer" aria-hidden="true"></p>
+        </div>
+        <details class="cx-tabla"><summary>{{T_tabla_resumen}}</summary><div class="tabla-scroll"><table><thead><tr><th>{{T_th_vel}}</th><th class="n">{{T_th_tiempo}}</th></tr></thead><tbody id="r-tabla"></tbody></table></div></details>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

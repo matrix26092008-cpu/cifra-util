@@ -1,0 +1,41 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <div class="cx-campo"><label for="c-limite">{{T_limite}}</label>
+          <select id="c-limite"></select>
+          <p class="cx-ayuda">{{T_ayuda_limite}}</p></div>
+        <div class="cx-campo"><label for="c-velocidad">{{T_velocidad}}</label>
+          <div class="cx-entrada"><input id="c-velocidad" type="number" inputmode="numeric"><span class="cx-uni">km/h</span></div>
+          <input class="cx-rango" id="s-velocidad" type="range" aria-label="{{T_velocidad}}">
+          <p class="cx-ayuda">{{T_ayuda_velocidad}}</p></div>
+        <fieldset class="cx-modo"><legend>{{T_margen}}</legend>
+          <div class="cx-seg"><label><input type="radio" name="margen" value="1" checked><span>{{T_con}}</span></label><label><input type="radio" name="margen" value="0"><span>{{T_sin}}</span></label></div>
+        </fieldset>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res_multa}}</p>
+        <div class="cx-cifra num" id="r-multa">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_corregida}}</span><b id="r-corregida">—</b></li>
+          <li><span>{{T_res_puntos}}</span><b id="r-puntos">—</b></li>
+          <li><span>{{T_res_pronto}}</span><b id="r-pronto">—</b></li>
+          <li><span>{{T_res_minima}}</span><b id="r-minima">—</b></li>
+        </ul>
+        <div class="cx-graf" id="g-cont">
+          <h3>{{T_graf_titulo}}</h3>
+          <div class="cx-leyenda"><span><i style="background:var(--cx-acento)"></i>{{T_leg_tuyo}}</span><span><i style="background:var(--cx-gris)"></i>{{T_leg_otros}}</span></div>
+          <div id="g-barras"></div>
+        </div>
+        <details class="cx-tabla"><summary>{{T_tabla_resumen}}</summary><div class="tabla-scroll"><table><thead><tr><th>{{T_th_tramo}}</th><th class="n">{{T_th_multa}}</th><th class="n">{{T_th_puntos}}</th><th>{{T_th_tipo}}</th></tr></thead><tbody id="r-tabla"></tbody></table></div></details>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

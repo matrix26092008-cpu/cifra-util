@@ -1,0 +1,235 @@
+{
+ "formula": {
+  "id": "itv_proxima_revision",
+  "descripcion": "Fecha límite de la próxima ITV de un vehículo (turismo, furgoneta, moto, ciclomotor, caravana, taxi o autoescuela) a partir de su matriculación y de la última ITV, según la frecuencia del Real Decreto 920/2017.",
+  "fuente": "BOE: Real Decreto 920/2017, de 23 de octubre, por el que se regula la inspección técnica de vehículos, artículo 6 (fecha y frecuencia de las inspecciones técnicas periódicas)",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-12841",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "BOE-A-2017-12841, Real Decreto 920/2017, texto consolidado (actualización publicada el 18/09/2024, en vigor desde el 01/10/2024): artículo 6.1, tabla de frecuencia por categoría y antigüedad contada desde la primera matriculación; apartado sobre escuelas de conductores, taxis, ambulancias y transporte escolar; artículo 6.5, plazo de validez. https://www.boe.es/buscar/act.php?id=BOE-A-2017-12841 (página abierta y artículo 6 leído el 21/12/2026)"
+  ],
+  "formula": "Próxima ITV = fecha base + frecuencia, con la frecuencia de la tabla del artículo 6.1 según la antigüedad en la fecha base (años cumplidos desde la primera matriculación). Fecha base = fecha de la última ITV favorable o, si cae en los 30 días naturales anteriores al vencimiento anterior, ese vencimiento (art. 6.5). Sin ITV previa: matriculación + años de exención (o la frecuencia inicial si no hay exención)",
+  "verificado_el": "2026-12-21",
+  "modulo": "itv_proxima_revision",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "tipo": "turismo",
+     "fecha_matriculacion": "2020-03-15"
+    },
+    "esperado": 48,
+    "esperado_detalle": {
+     "proxima": "2024-03-15",
+     "regla_30_dias": 0
+    },
+    "origen": "RD 920/2017, art. 6.1 (BOE-A-2017-12841, consolidado 18/09/2024): turismo M1 «hasta 4 años: exento»; la primera ITV vence al cumplir 4 años: 15/03/2020 + 4 años = 15/03/2024 (48 meses)"
+   },
+   {
+    "entrada": {
+     "tipo": "turismo",
+     "fecha_matriculacion": "2018-05-20",
+     "fecha_ultima_itv": "2022-06-01"
+    },
+    "esperado": 24,
+    "esperado_detalle": {
+     "proxima": "2024-06-01",
+     "regla_30_dias": 0
+    },
+    "origen": "RD 920/2017, art. 6.1 (BOE-A-2017-12841, consolidado 18/09/2024): con 4 años cumplidos (20/05/2022) la frecuencia es bienal; art. 6.5: 01/06/2022 + 2 años = 01/06/2024"
+   },
+   {
+    "entrada": {
+     "tipo": "turismo",
+     "fecha_matriculacion": "2014-02-10",
+     "fecha_ultima_itv": "2024-03-01"
+    },
+    "esperado": 12,
+    "esperado_detalle": {
+     "proxima": "2025-03-01",
+     "regla_30_dias": 0
+    },
+    "origen": "RD 920/2017, art. 6.1 (BOE-A-2017-12841, consolidado 18/09/2024): a 01/03/2024 tiene 10 años cumplidos (10/02/2024) -> «de más de 10 años: anual»; 01/03/2024 + 1 año = 01/03/2025"
+   },
+   {
+    "entrada": {
+     "tipo": "turismo",
+     "fecha_matriculacion": "2016-01-31",
+     "fecha_ultima_itv": "2020-01-31"
+    },
+    "esperado": 24,
+    "esperado_detalle": {
+     "proxima": "2022-01-31",
+     "regla_30_dias": 0
+    },
+    "origen": "RD 920/2017, art. 6.1 (BOE-A-2017-12841, consolidado 18/09/2024): ITV el mismo día que cumple 4 años (caso límite): bienal; 31/01/2020 + 24 meses = 31/01/2022"
+   },
+   {
+    "entrada": {
+     "tipo": "turismo",
+     "fecha_matriculacion": "2014-06-01",
+     "fecha_ultima_itv": "2024-06-01"
+    },
+    "esperado": 12,
+    "esperado_detalle": {
+     "proxima": "2025-06-01",
+     "regla_30_dias": 0
+    },
+    "origen": "RD 920/2017, art. 6.1 (BOE-A-2017-12841, consolidado 18/09/2024): ITV el día que cumple 10 años (caso límite, criterio del cálculo: ya anual); 01/06/2024 + 12 meses = 01/06/2025"
+   },
+   {
+    "entrada": {
+     "tipo": "turismo",
+     "fecha_matriculacion": "2018-01-10",
+     "fecha_ultima_itv": "2023-12-20",
+     "vencimiento_anterior": "2024-01-10"
+    },
+    "esperado": 24,
+    "esperado_detalle": {
+     "proxima": "2026-01-10",
+     "regla_30_dias": 1
+    },
+    "origen": "Art. 6.5: la ITV del 20/12/2023 cae en los 30 días naturales anteriores al vencimiento del 10/01/2024 (21 días antes), luego se suma la frecuencia al vencimiento: edad a 10/01/2024 = 6 años -> bienal -> 10/01/2026"
+   },
+   {
+    "entrada": {
+     "tipo": "turismo",
+     "fecha_matriculacion": "2018-01-10",
+     "fecha_ultima_itv": "2023-11-20",
+     "vencimiento_anterior": "2024-01-10"
+    },
+    "esperado": 24,
+    "esperado_detalle": {
+     "proxima": "2025-11-20",
+     "regla_30_dias": 0
+    },
+    "origen": "Art. 6.5: la ITV del 20/11/2023 es 51 días anterior al vencimiento del 10/01/2024 (más de 30): no se aplica la regla; 5 años -> bienal -> 20/11/2025"
+   },
+   {
+    "entrada": {
+     "tipo": "furgoneta",
+     "fecha_matriculacion": "2020-06-15"
+    },
+    "esperado": 24,
+    "esperado_detalle": {
+     "proxima": "2022-06-15",
+     "regla_30_dias": 0
+    },
+    "origen": "RD 920/2017, art. 6.1 (BOE-A-2017-12841, consolidado 18/09/2024): N1 «hasta 2 años: exento»; primera ITV a los 2 años: 15/06/2022"
+   },
+   {
+    "entrada": {
+     "tipo": "furgoneta",
+     "fecha_matriculacion": "2010-01-01",
+     "fecha_ultima_itv": "2021-01-01"
+    },
+    "esperado": 6,
+    "esperado_detalle": {
+     "proxima": "2021-07-01",
+     "regla_30_dias": 0
+    },
+    "origen": "RD 920/2017, art. 6.1 (BOE-A-2017-12841, consolidado 18/09/2024): N1 con 11 años a 01/01/2021 -> «de más de 10 años: semestral»; 01/01/2021 + 6 meses = 01/07/2021"
+   },
+   {
+    "entrada": {
+     "tipo": "taxi",
+     "fecha_matriculacion": "2023-02-10"
+    },
+    "esperado": 12,
+    "esperado_detalle": {
+     "proxima": "2024-02-10",
+     "regla_30_dias": 0
+    },
+    "origen": "RD 920/2017, art. 6.1 (BOE-A-2017-12841, consolidado 18/09/2024): taxis «hasta cinco años: anual» (sin exención): primera ITV al año, 10/02/2024"
+   },
+   {
+    "entrada": {
+     "tipo": "taxi",
+     "fecha_matriculacion": "2020-02-10",
+     "fecha_ultima_itv": "2025-02-10"
+    },
+    "esperado": 6,
+    "esperado_detalle": {
+     "proxima": "2025-08-10",
+     "regla_30_dias": 0
+    },
+    "origen": "RD 920/2017, art. 6.1 (BOE-A-2017-12841, consolidado 18/09/2024): taxi con 5 años cumplidos -> «de más de cinco años: semestral»; 10/02/2025 + 6 meses = 10/08/2025"
+   },
+   {
+    "entrada": {
+     "tipo": "moto",
+     "fecha_matriculacion": "2022-09-30"
+    },
+    "esperado": 48,
+    "esperado_detalle": {
+     "proxima": "2026-09-30",
+     "regla_30_dias": 0
+    },
+    "origen": "RD 920/2017, art. 6.1 (BOE-A-2017-12841, consolidado 18/09/2024): «resto L: hasta 4 años exento»; 30/09/2022 + 4 años = 30/09/2026"
+   },
+   {
+    "entrada": {
+     "tipo": "turismo",
+     "fecha_matriculacion": "2020-02-29",
+     "fecha_ultima_itv": "2024-02-29"
+    },
+    "esperado": 24,
+    "esperado_detalle": {
+     "proxima": "2026-02-28",
+     "regla_30_dias": 0
+    },
+    "origen": "Caso 29 de febrero: ITV el 29/02/2024 (4 años cumplidos, bienal); 29/02/2024 + 24 meses no existe (2026 no es bisiesto) y se toma el último día de febrero: 28/02/2026"
+   },
+   {
+    "entrada": {
+     "tipo": "caravana",
+     "fecha_matriculacion": "2015-04-01"
+    },
+    "esperado": 72,
+    "esperado_detalle": {
+     "proxima": "2021-04-01",
+     "regla_30_dias": 0
+    },
+    "origen": "RD 920/2017, art. 6.1 (BOE-A-2017-12841, consolidado 18/09/2024): «O2 caravanas remolcadas: hasta seis años exento»; 01/04/2015 + 6 años = 01/04/2021"
+   },
+   {
+    "entrada": {
+     "tipo": "autoescuela",
+     "fecha_matriculacion": "2021-01-15",
+     "fecha_ultima_itv": "2023-01-15"
+    },
+    "esperado": 12,
+    "esperado_detalle": {
+     "proxima": "2024-01-15",
+     "regla_30_dias": 0
+    },
+    "origen": "RD 920/2017, art. 6.1 (BOE-A-2017-12841, consolidado 18/09/2024): autoescuela «hasta 2 años exento; de 2 a 5 años anual»: ITV con 2 años cumplidos, 15/01/2023 + 1 año = 15/01/2024"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-itv-proxima-revision",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "itv_proxima_revision",
+  "slug": "calculadora-proxima-itv-cuando-toca",
+  "titulo_provisional": "Calculadora de la próxima ITV: cuándo te toca pasarla según tu vehículo",
+  "palabras_clave": [
+   "cuando me toca la itv",
+   "calculadora itv",
+   "fecha proxima itv",
+   "cada cuanto se pasa la itv",
+   "itv coche cuando pasarla primera vez",
+   "itv coche mas de 10 años anual",
+   "itv furgoneta cada cuanto",
+   "itv moto cuando toca",
+   "caducidad itv calcular"
+  ],
+  "grupo": "itv_proxima_revision",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}
