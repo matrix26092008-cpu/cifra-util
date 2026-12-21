@@ -262,6 +262,7 @@ def loc_de_ruta(valor: str) -> str | None:
     return LOCS_PREFIJO.get(seg, "es")
 
 
+CAT_SOLO = ("calculadoras", "pensiones", "impuestos")
 _SOLO = None  # (slugs permitidos, prefijos de URL permitidos) cuando el titular pide ver solo calculadoras
 
 
@@ -730,6 +731,9 @@ def calcular_placas(informe: dict | None, aprobaciones: list[dict], lote: list[d
     Prioriza lo más reciente: lo que el robot está inspeccionando, lo que va por la cinta y los últimos veredictos (24 h).
     También devuelve el marcador del robot (OK e incineradas en 24 h, o «en espera» si aún no ha dictaminado nada)."""
     veredictos = _veredictos_robot(informe, aprobaciones, ahora_dt)
+    if _SOLO is not None:  # solo calculadoras: 1 tablilla = 1 calculadora (nada de vivienda en la cinta)
+        veredictos = [v for v in veredictos if v.get("slug") in _SOLO[0]]
+        lote = [r for r in lote if isinstance(r, dict) and (r.get("slug") in _SOLO[0] or r.get("categoria") in CAT_SOLO)]
     por_slug = {r.get("slug"): r for r in lote if isinstance(r, dict)}
 
     def placa(slug, titulo, estado, motivo, cat=None):
