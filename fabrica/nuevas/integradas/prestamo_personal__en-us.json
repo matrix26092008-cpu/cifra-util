@@ -1,0 +1,137 @@
+{
+ "formula": {
+  "id": "prestamo_personal__en-us",
+  "calculadora": "prestamo_personal",
+  "idioma": "en-us",
+  "pais": "US",
+  "descripcion": "Monthly payment, total interest and total cost of a personal installment loan with equal monthly payments, in dollars.",
+  "fuente": "Consumer Financial Protection Bureau (CFPB): «What is a personal installment loan?» (fixed installments over a set period; payments generally the same throughout the loan) and «Do personal installment loans have fees?» (origination fee); «How does paying down a mortgage work?» (amortization, fixed combined principal and interest payment)",
+  "url_fuente": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-personal-installment-loan-en-2114/",
+  "tipo_fuente": "oficial",
+  "formula": "payment = P·i/(1 − (1+i)^−n), with i = annual rate/12 and n = months (if i = 0, payment = P/n); total cost = interest + origination fee",
+  "verificado_el": "2026-12-21",
+  "modulo": "prestamo_personal",
+  "avisos_obligatorios": [
+   "A reference estimate, not a loan offer."
+  ],
+  "referencias": [
+   "CFPB, What is a personal installment loan? https://www.consumerfinance.gov/ask-cfpb/what-is-a-personal-installment-loan-en-2114/ (page opened on 21/12/2026, last reviewed Aug. 30, 2024): «A personal installment loan is a type of loan where you borrow a sum of money and must pay it back in fixed amounts called “installments.”»; «The payments are generally the same throughout the length of the loan.»",
+   "CFPB, Do personal installment loans have fees? https://www.consumerfinance.gov/ask-cfpb/do-personal-installment-loans-have-fees-en-2120/ (page opened on 21/12/2026): lists the origination fee among the common fees that add to the total cost of the loan.",
+   "CFPB, How does paying down a mortgage work? https://www.consumerfinance.gov/ask-cfpb/how-does-paying-down-a-mortgage-work-en-1943/ (page opened on 21/12/2026): with a typical fixed-rate loan the combined principal and interest payment does not change over the life of the loan; «Lenders use a standard formula to calculate the monthly payment». The CFPB pages do not write the formula: the annuity formula used here is the standard mathematical one, and the expected values of the test cases come from a month-by-month balance simulation (bisection), not from that formula."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "importe": 10000,
+     "meses": 36,
+     "tin": 6,
+     "comision": 0
+    },
+    "esperado": 304.22,
+    "esperado_detalle": {
+     "intereses_totales": 951.9,
+     "coste_total": 951.9,
+     "total_pagado": 10951.9
+    },
+    "origen": "Payment found by bisection on the month-by-month balance in 50-digit Decimal (final balance = 0), independent of the closed formula"
+   },
+   {
+    "entrada": {
+     "importe": 15000,
+     "meses": 60,
+     "tin": 7.5,
+     "comision": 150
+    },
+    "esperado": 300.57,
+    "esperado_detalle": {
+     "intereses_totales": 3034.15,
+     "coste_total": 3184.15,
+     "total_pagado": 18184.15
+    },
+    "origen": "Payment by bisection on the month-by-month balance (final balance = 0); the $150 origination fee is added to the cost: interest + 150"
+   },
+   {
+    "entrada": {
+     "importe": 6000,
+     "meses": 24,
+     "tin": 0,
+     "comision": 0
+    },
+    "esperado": 250.0,
+    "esperado_detalle": {
+     "intereses_totales": 0.0,
+     "coste_total": 0.0,
+     "total_pagado": 6000.0
+    },
+    "origen": "0 % rate: $6,000 / 24 payments = $250 (direct arithmetic); interest 0"
+   },
+   {
+    "entrada": {
+     "importe": 25000,
+     "meses": 84,
+     "tin": 5.2,
+     "comision": 300
+    },
+    "esperado": 355.7,
+    "esperado_detalle": {
+     "intereses_totales": 4878.96,
+     "coste_total": 5178.96,
+     "total_pagado": 30178.96
+    },
+    "origen": "Payment by bisection on the month-by-month balance (final balance = 0) plus a $300 origination fee"
+   },
+   {
+    "entrada": {
+     "importe": 3000,
+     "meses": 6,
+     "tin": 12,
+     "comision": 0
+    },
+    "esperado": 517.65,
+    "esperado_detalle": {
+     "intereses_totales": 105.87,
+     "coste_total": 105.87,
+     "total_pagado": 3105.87
+    },
+    "origen": "Short term: payment by bisection on the month-by-month balance (final balance = 0)"
+   },
+   {
+    "entrada": {
+     "importe": 12000,
+     "meses": 1,
+     "tin": 9,
+     "comision": 0
+    },
+    "esperado": 12090.0,
+    "esperado_detalle": {
+     "intereses_totales": 90.0,
+     "coste_total": 90.0,
+     "total_pagado": 12090.0
+    },
+    "origen": "Single-payment edge case: 12,000 · (1 + 0.09/12) = $12,090 (by hand); interest $90"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-prestamo-personal-us",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "prestamo_personal__en-us",
+  "slug": "personal-loan-calculator-monthly-payment",
+  "titulo_provisional": "Personal loan calculator: monthly payment, interest and total cost",
+  "palabras_clave": [
+   "personal loan calculator",
+   "personal loan payment calculator",
+   "loan payment calculator",
+   "monthly loan payment calculator",
+   "car loan payment calculator",
+   "installment loan calculator",
+   "how much interest will i pay on a loan",
+   "loan interest calculator"
+  ],
+  "grupo": "prestamos",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "dominios_nuevos": []
+}

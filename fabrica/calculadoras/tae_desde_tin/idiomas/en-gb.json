@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "nombre_corto": "APR calculator",
+  "aviso_titulo": "Indicative figure, not a loan offer.",
+  "aviso_texto": "Indicative figure. The APR on your credit agreement may differ from this estimate if it includes insurance, variable rates or other charges. Always compare with the pre-contract information that the lender gives you.",
+  "nota_metodo": "The APR (annual percentage rate of charge) is the rate that equates, on an annual basis, the total present value of drawdowns with the total present value of repayments and payments of charges, as set out in the Schedule to the Consumer Credit (Total Charge for Credit) Regulations 2010 (SI 2010/1011), where a year is 365 days or 12 equal months of 365/12 days. Those Regulations have since been revoked, and the FCA rulebook now carries the APR rules; we could not open the FCA's current text, so the legislation.gov.uk text is our only source. Our own assumptions, which the Regulations do not fix for you: equal repayments, the first one a period after drawdown, and fees paid on the day you take out the loan. Without fees the APR has a closed form; with fees it is solved numerically by bisection. Your own circumstances may differ.",
+  "formula_html": "With i = rate / p (p = payments per year) and n = years × p: payment = C · i / (1 − (1 + i)<sup>−n</sup>). The APR is the X that satisfies C = fees + Σ payment · (1 + X)<sup>−k/p</sup>, for k = 1…n. Without fees, X = (1 + i)<sup>p</sup> − 1.",
+  "app_categoria": "FinanceApplication"
+ },
+ "t": {
+  "titulo": "Work out the APR from the interest rate",
+  "ejemplo": "Example values: replace them with your own.",
+  "importe": "Loan amount",
+  "anios": "Term",
+  "tin": "Annual interest rate (nominal)",
+  "comisiones": "Upfront fees (arrangement, administration...)",
+  "comisiones_ayuda": "Paid on the day you take out the loan. Enter 0 if there are none.",
+  "frecuencia": "How often you repay",
+  "f12": "Monthly",
+  "f4": "Quarterly",
+  "f2": "Every six months",
+  "f1": "Yearly",
+  "res_tae": "APR",
+  "res_tin": "Interest rate",
+  "res_cuota": "Payment",
+  "cuota_12": "Monthly payment",
+  "cuota_4": "Quarterly payment",
+  "cuota_2": "Six-monthly payment",
+  "cuota_1": "Yearly payment",
+  "res_intereses": "Total interest",
+  "res_coste": "Total cost of credit (interest and fees)",
+  "graf_titulo": "Interest rate against APR",
+  "b_tin": "Interest rate",
+  "b_sin": "APR without fees",
+  "b_tae": "APR",
+  "aria_graf": "Comparison of the interest rate, the APR without fees and the APR with fees",
+  "n_dif": "The APR is {x} percentage points higher than the interest rate",
+  "n_igual": "With no fees and yearly payments, the APR equals the interest rate",
+  "voz": "APR of {t} per cent.",
+  "sufijo_res": "APR"
+ },
+ "err": {
+  "importe": "Enter the loan amount (more than 0).",
+  "anios": "The term must be more than 0 and at most 50 years.",
+  "tin": "The interest rate must be between 0 and 100%.",
+  "comisiones": "Fees cannot be negative or equal to or more than the loan amount.",
+  "pagos_anio": "Choose how often you repay."
+ },
+ "cfg": {
+  "campos": {
+   "importe": {
+    "min": 1,
+    "max": 50000000,
+    "rmin": 1000,
+    "rmax": 100000,
+    "paso_rango": 500,
+    "valor": 10000
+   },
+   "anios": {
+    "min": 0.25,
+    "max": 50,
+    "rmin": 1,
+    "rmax": 30,
+    "paso_rango": 1,
+    "valor": 5
+   },
+   "tin": {
+    "min": 0,
+    "max": 100,
+    "rmin": 0,
+    "rmax": 20,
+    "paso_rango": 0.05,
+    "valor": 6
+   },
+   "comisiones": {
+    "min": 0,
+    "max": 50000000,
+    "rmin": 0,
+    "rmax": 5000,
+    "paso_rango": 25,
+    "valor": 300
+   }
+  },
+  "locale": null
+ }
+}

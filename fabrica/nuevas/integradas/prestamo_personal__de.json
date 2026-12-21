@@ -1,0 +1,136 @@
+{
+ "formula": {
+  "id": "prestamo_personal__de",
+  "calculadora": "prestamo_personal",
+  "idioma": "de",
+  "pais": "DE",
+  "descripcion": "Monatliche Rate, Gesamtzinsen und Gesamtkosten eines Ratenkredits mit gleichbleibenden Monatsraten, in Euro.",
+  "fuente": "BaFin: «Ratenkredit: Was zu beachten ist» (fester Zinssatz, festgelegte Laufzeit, monatlich gleiche Raten; Vermittlungsgebühren) y «Immobilienkredit» (Annuitätendarlehen: gleichbleibende Rate aus Zins- und Tilgungsanteil)",
+  "url_fuente": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/kredite-immobilienfinanzierung/kredite/ratenkredit/ratenkredit_node.html",
+  "tipo_fuente": "oficial",
+  "formula": "Rate = K·i/(1 − (1+i)^−n), mit i = Jahreszins/12 und n = Monate (bei i = 0: Rate = K/n); Gesamtkosten = Zinsen + einmalige Gebühr",
+  "verificado_el": "2026-12-21",
+  "modulo": "prestamo_personal",
+  "avisos_obligatorios": [
+   "Orientierungswert, kein Kreditangebot."
+  ],
+  "referencias": [
+   "BaFin, Ratenkredit: Was zu beachten ist, https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/kredite-immobilienfinanzierung/kredite/ratenkredit/ratenkredit_node.html (abierta el 21/12/2026): «Ein Raten- oder Konsumentenkredit bietet Ihnen die Möglichkeit, sich zu einem festen Zinssatz und über eine festgelegte Laufzeit Geld zu leihen.»; «Sie zahlen den Kredit in monatlich gleichen Raten zurück.»; «Je kürzer die Laufzeit, desto höher die monatliche Rate.»; menciona las Vermittlungsgebühren y que una Bearbeitungsgebühr pauschal no puede cobrarse.",
+   "BaFin, Immobilienkredit, https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/kredite-immobilienfinanzierung/immobilienfinanzierung/immobilienkredit/immobilienkredit_node.html (abierta el 21/12/2026): «Die Rate setzt sich aus Zins- und Tilgungsanteil zusammen. Mit jeder Tilgungszahlung sinkt die Restschuld, wodurch der Zinsanteil der Rate abnimmt.» La BaFin no escribe la fórmula: la de anualidad es la matemática estándar y los esperados de los casos salen de una simulación mes a mes (bisección), no de esa fórmula."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "importe": 10000,
+     "meses": 36,
+     "tin": 6,
+     "comision": 0
+    },
+    "esperado": 304.22,
+    "esperado_detalle": {
+     "intereses_totales": 951.9,
+     "coste_total": 951.9,
+     "total_pagado": 10951.9
+    },
+    "origen": "Rate per Bisektion über den monatlichen Restschuldverlauf in 50-stelligem Decimal (Restschuld am Ende = 0), unabhängig von der geschlossenen Formel"
+   },
+   {
+    "entrada": {
+     "importe": 15000,
+     "meses": 60,
+     "tin": 7.5,
+     "comision": 150
+    },
+    "esperado": 300.57,
+    "esperado_detalle": {
+     "intereses_totales": 3034.15,
+     "coste_total": 3184.15,
+     "total_pagado": 18184.15
+    },
+    "origen": "Rate per Bisektion über den monatlichen Restschuldverlauf (Restschuld am Ende = 0); die Gebühr von 150 € wird zu den Kosten addiert: Zinsen + 150"
+   },
+   {
+    "entrada": {
+     "importe": 6000,
+     "meses": 24,
+     "tin": 0,
+     "comision": 0
+    },
+    "esperado": 250.0,
+    "esperado_detalle": {
+     "intereses_totales": 0.0,
+     "coste_total": 0.0,
+     "total_pagado": 6000.0
+    },
+    "origen": "Zinssatz 0: 6.000 € / 24 Raten = 250 € (direkte Rechnung); Zinsen 0"
+   },
+   {
+    "entrada": {
+     "importe": 25000,
+     "meses": 84,
+     "tin": 5.2,
+     "comision": 300
+    },
+    "esperado": 355.7,
+    "esperado_detalle": {
+     "intereses_totales": 4878.96,
+     "coste_total": 5178.96,
+     "total_pagado": 30178.96
+    },
+    "origen": "Rate per Bisektion über den monatlichen Restschuldverlauf (Restschuld am Ende = 0) plus 300 € Gebühr"
+   },
+   {
+    "entrada": {
+     "importe": 3000,
+     "meses": 6,
+     "tin": 12,
+     "comision": 0
+    },
+    "esperado": 517.65,
+    "esperado_detalle": {
+     "intereses_totales": 105.87,
+     "coste_total": 105.87,
+     "total_pagado": 3105.87
+    },
+    "origen": "Kurze Laufzeit: Rate per Bisektion über den monatlichen Restschuldverlauf (Restschuld am Ende = 0)"
+   },
+   {
+    "entrada": {
+     "importe": 12000,
+     "meses": 1,
+     "tin": 9,
+     "comision": 0
+    },
+    "esperado": 12090.0,
+    "esperado_detalle": {
+     "intereses_totales": 90.0,
+     "coste_total": 90.0,
+     "total_pagado": 12090.0
+    },
+    "origen": "Grenzfall mit nur einer Rate: 12.000 · (1 + 0,09/12) = 12.090 € (von Hand); Zinsen 90 €"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-prestamo-personal-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "prestamo_personal__de",
+  "slug": "ratenkredit-rechner-rate-zinsen",
+  "titulo_provisional": "Ratenkredit-Rechner: Rate, Zinsen und Gesamtkosten",
+  "palabras_clave": [
+   "ratenkredit rechner",
+   "kreditrechner",
+   "ratenkredit berechnen",
+   "kredit rate berechnen",
+   "autokredit rechner",
+   "kreditrechner ratenkredit",
+   "zinsen kredit berechnen",
+   "monatliche rate kredit berechnen"
+  ],
+  "grupo": "prestamos",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": []
+}

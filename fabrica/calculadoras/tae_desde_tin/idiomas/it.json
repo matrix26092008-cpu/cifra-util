@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "nombre_corto": "Calcolatore del TAEG",
+  "aviso_titulo": "Valore indicativo, non è un'offerta di prestito.",
+  "aviso_texto": "Valore indicativo. Il TAEG del tuo contratto può differire da questa stima se include assicurazioni, tassi variabili o altri oneri. Confronta sempre con le informazioni precontrattuali che ti fornisce il finanziatore.",
+  "nota_metodo": "Il TAEG esprime su base annua l'eguaglianza tra la somma dei valori attualizzati di tutti i prelievi e la somma dei valori attualizzati dei rimborsi e dei pagamenti delle spese, secondo l'Allegato 5B delle disposizioni di trasparenza della Banca d'Italia (contratti di credito ai consumatori); l'anno è di 365 giorni o di 12 mesi uguali da 365/12 giorni. Si ipotizzano rate di uguale importo, la prima dopo un periodo dall'erogazione, e spese in unica somma pagate alla conclusione del contratto (come l'Allegato prevede per le spese espresse come somma unica quando la data non è nota). Senza spese c'è una soluzione chiusa; con le spese si risolve in modo numerico per bisezione. Il tuo caso concreto può essere diverso.",
+  "formula_html": "Con i = TAN / p (p = pagamenti all'anno) e n = anni × p: rata = C · i / (1 − (1 + i)<sup>−n</sup>). Il TAEG è la X che soddisfa C = spese + Σ rata · (1 + X)<sup>−k/p</sup>, con k = 1…n. Senza spese, X = (1 + i)<sup>p</sup> − 1.",
+  "app_categoria": "FinanceApplication"
+ },
+ "t": {
+  "titulo": "Calcola il TAEG a partire dal TAN",
+  "ejemplo": "Valori di esempio: sostituiscili con i tuoi.",
+  "importe": "Importo del prestito",
+  "anios": "Durata",
+  "tin": "TAN, tasso annuo nominale",
+  "comisiones": "Spese iniziali (istruttoria, apertura...)",
+  "comisiones_ayuda": "Si pagano il giorno della firma. Inserisci 0 se non ce ne sono.",
+  "frecuencia": "Frequenza di pagamento delle rate",
+  "f12": "Mensile",
+  "f4": "Trimestrale",
+  "f2": "Semestrale",
+  "f1": "Annuale",
+  "res_tae": "TAEG",
+  "res_tin": "TAN",
+  "res_cuota": "Rata",
+  "cuota_12": "Rata mensile",
+  "cuota_4": "Rata trimestrale",
+  "cuota_2": "Rata semestrale",
+  "cuota_1": "Rata annuale",
+  "res_intereses": "Interessi totali",
+  "res_coste": "Costo totale (interessi e spese)",
+  "graf_titulo": "TAN a confronto con il TAEG",
+  "b_tin": "TAN",
+  "b_sin": "TAEG senza spese",
+  "b_tae": "TAEG",
+  "aria_graf": "Confronto tra TAN, TAEG senza spese e TAEG con spese",
+  "n_dif": "Il TAEG è di {x} punti percentuali superiore al TAN",
+  "n_igual": "Senza spese e con pagamenti annuali, TAEG e TAN coincidono",
+  "voz": "TAEG del {t} per cento.",
+  "sufijo_res": "TAEG"
+ },
+ "err": {
+  "importe": "Inserisci l'importo del prestito (maggiore di 0).",
+  "anios": "La durata deve essere maggiore di 0 e al massimo 50 anni.",
+  "tin": "Il TAN deve essere compreso tra 0 e 100 %.",
+  "comisiones": "Le spese non possono essere negative né uguali o superiori all'importo.",
+  "pagos_anio": "Scegli la frequenza di pagamento."
+ },
+ "cfg": {
+  "campos": {
+   "importe": {
+    "min": 1,
+    "max": 50000000,
+    "rmin": 1000,
+    "rmax": 100000,
+    "paso_rango": 500,
+    "valor": 10000
+   },
+   "anios": {
+    "min": 0.25,
+    "max": 50,
+    "rmin": 1,
+    "rmax": 30,
+    "paso_rango": 1,
+    "valor": 5
+   },
+   "tin": {
+    "min": 0,
+    "max": 100,
+    "rmin": 0,
+    "rmax": 20,
+    "paso_rango": 0.05,
+    "valor": 6
+   },
+   "comisiones": {
+    "min": 0,
+    "max": 50000000,
+    "rmin": 0,
+    "rmax": 5000,
+    "paso_rango": 25,
+    "valor": 300
+   }
+  },
+  "locale": null
+ }
+}

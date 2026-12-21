@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "nombre_corto": "Rechner für den effektiven Jahreszins",
+  "aviso_titulo": "Unverbindlicher Richtwert, kein Kreditangebot.",
+  "aviso_texto": "Unverbindlicher Richtwert. Der effektive Jahreszins in Ihrem Kreditvertrag kann von dieser Schätzung abweichen, wenn er Versicherungen, variable Zinssätze oder andere Kosten enthält. Vergleichen Sie immer mit den vorvertraglichen Informationen Ihres Kreditgebers.",
+  "nota_metodo": "Der effektive Jahreszins drückt auf jährlicher Basis die Gleichheit zwischen der Summe der Gegenwartswerte der Auszahlungen und der Summe der Gegenwartswerte der Rückzahlungen (Tilgung, Zinsen und Kosten) aus, so die Anlage (zu § 16) der Preisangabenverordnung (PAngV); als Jahr gelten 365 Tage oder 12 Standardmonate zu je 365/12 Tagen. Die Formel selbst steht auf der Seite als Bild; gelesen wurde der erläuternde Text. Angenommen werden gleich hohe Raten, die erste eine Periode nach der Auszahlung, und einmalige Kosten bei Vertragsabschluss (so sieht es die Anlage für Kosten als Einmalbetrag vor, wenn ihr Zeitpunkt nicht bekannt ist). Ohne Kosten gibt es eine geschlossene Lösung; mit Kosten wird der Wert numerisch per Bisektion bestimmt. Ihr konkreter Fall kann abweichen.",
+  "formula_html": "Mit i = Sollzinssatz / p (p = Zahlungen pro Jahr) und n = Jahre × p: Rate = K · i / (1 − (1 + i)<sup>−n</sup>). Der effektive Jahreszins ist das X, das K = Kosten + Σ Rate · (1 + X)<sup>−k/p</sup> erfüllt, mit k = 1…n. Ohne Kosten gilt X = (1 + i)<sup>p</sup> − 1.",
+  "app_categoria": "FinanceApplication"
+ },
+ "t": {
+  "titulo": "Effektiven Jahreszins aus dem Sollzinssatz berechnen",
+  "ejemplo": "Beispielwerte: Ersetzen Sie sie durch Ihre eigenen.",
+  "importe": "Darlehensbetrag",
+  "anios": "Laufzeit",
+  "tin": "Sollzinssatz (nominal, pro Jahr)",
+  "comisiones": "Einmalige Kosten (Bearbeitung, Abschluss ...)",
+  "comisiones_ayuda": "Fallen am Tag des Vertragsabschlusses an. Geben Sie 0 ein, wenn es keine gibt.",
+  "frecuencia": "Zahlungsweise der Raten",
+  "f12": "Monatlich",
+  "f4": "Vierteljährlich",
+  "f2": "Halbjährlich",
+  "f1": "Jährlich",
+  "res_tae": "Effektiver Jahreszins",
+  "res_tin": "Sollzinssatz",
+  "res_cuota": "Rate",
+  "cuota_12": "Monatsrate",
+  "cuota_4": "Vierteljahresrate",
+  "cuota_2": "Halbjahresrate",
+  "cuota_1": "Jahresrate",
+  "res_intereses": "Zinsen insgesamt",
+  "res_coste": "Gesamtkosten (Zinsen und Kosten)",
+  "graf_titulo": "Sollzinssatz im Vergleich zum effektiven Jahreszins",
+  "b_tin": "Sollzinssatz",
+  "b_sin": "Eff. Jahreszins ohne Kosten",
+  "b_tae": "Eff. Jahreszins",
+  "aria_graf": "Vergleich von Sollzinssatz, effektivem Jahreszins ohne Kosten und effektivem Jahreszins mit Kosten",
+  "n_dif": "Der effektive Jahreszins liegt {x} Prozentpunkte über dem Sollzinssatz",
+  "n_igual": "Ohne Kosten und bei jährlichen Zahlungen sind effektiver Jahreszins und Sollzinssatz gleich",
+  "voz": "Effektiver Jahreszins von {t} Prozent.",
+  "sufijo_res": "eff. Jahreszins"
+ },
+ "err": {
+  "importe": "Geben Sie den Darlehensbetrag ein (größer als 0).",
+  "anios": "Die Laufzeit muss größer als 0 und höchstens 50 Jahre sein.",
+  "tin": "Der Sollzinssatz muss zwischen 0 und 100 % liegen.",
+  "comisiones": "Die Kosten dürfen nicht negativ und nicht gleich oder größer als der Darlehensbetrag sein.",
+  "pagos_anio": "Wählen Sie die Zahlungsweise."
+ },
+ "cfg": {
+  "campos": {
+   "importe": {
+    "min": 1,
+    "max": 50000000,
+    "rmin": 1000,
+    "rmax": 100000,
+    "paso_rango": 500,
+    "valor": 10000
+   },
+   "anios": {
+    "min": 0.25,
+    "max": 50,
+    "rmin": 1,
+    "rmax": 30,
+    "paso_rango": 1,
+    "valor": 5
+   },
+   "tin": {
+    "min": 0,
+    "max": 100,
+    "rmin": 0,
+    "rmax": 20,
+    "paso_rango": 0.05,
+    "valor": 6
+   },
+   "comisiones": {
+    "min": 0,
+    "max": 50000000,
+    "rmin": 0,
+    "rmax": 5000,
+    "paso_rango": 25,
+    "valor": 300
+   }
+  },
+  "locale": null
+ }
+}

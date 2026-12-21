@@ -15,7 +15,7 @@
     var d=detalle(e);
     if(d.error){mostrarError(d.error);return;}
     mostrarError('');
-    $('r-tae').innerHTML=fmt(d.tae,2)+'<small>% TAE</small>';
+    $('r-tae').innerHTML=fmt(d.tae,2)+'<small>% '+escapar(T('sufijo_res'))+'</small>';
     var dif=d.tae-d.tin;
     $('r-nota').textContent=T(dif>0.005?'n_dif':'n_igual',{x:fmt(dif,2)});
     $('r-tin').textContent=pct(d.tin,2);

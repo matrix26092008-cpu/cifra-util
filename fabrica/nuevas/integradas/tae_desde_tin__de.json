@@ -1,0 +1,180 @@
+{
+ "formula": {
+  "id": "tae_desde_tin__de",
+  "descripcion": "Effektiver Jahreszins eines Darlehens aus Sollzinssatz, Zahlungsweise und einmaligen Kosten (gleich hohe Raten).",
+  "fuente": "Preisangabenverordnung (PAngV), Anlage (zu § 16) «Berechnung des effektiven Jahreszinses», Nr. 1 und Nr. 3 Buchst. c (gesetze-im-internet.de, Bundesministerium der Justiz): die Gleichung «drückt auf jährlicher Basis die rechnerische Gleichheit zwischen der Summe der Gegenwartswerte der in Anspruch genommenen Verbraucherdarlehens-Auszahlungsbeträge einerseits und der Summe der Gegenwartswerte der Rückzahlungen (Tilgung, Zinsen und Verbraucherdarlehenskosten) andererseits aus»",
+  "url_fuente": "https://www.gesetze-im-internet.de/pangv_2022/anlage.html",
+  "tipo_fuente": "oficial",
+  "formula": "cuota = C·i/(1 − (1+i)^−n), con i = TIN/p y n = años·p; la TAE X cumple C = comisiones + Σ_{k=1..n} cuota·(1+X)^(−k/p). Sin comisiones X = (1+i)^p − 1; con comisiones se resuelve por bisección numérica (200 pasos)",
+  "verificado_el": "2026-12-21",
+  "modulo": "tae_desde_tin",
+  "avisos_obligatorios": [
+   "Unverbindlicher Richtwert"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "importe": 1000,
+     "anios": 1,
+     "tin": 12,
+     "comisiones": 0,
+     "pagos_anio": 12
+    },
+    "esperado": 12.68,
+    "esperado_detalle": {
+     "cuota": 88.85,
+     "tae": 12.68
+    },
+    "origen": "Ohne Kosten gibt es eine geschlossene Lösung (1 + Zins/12)^12 − 1: 1,01^12 − 1 = 12,6825 % (von Hand). Zusätzlich mit dem Newton-Verfahren in 50-stelliger Genauigkeit geprüft"
+   },
+   {
+    "entrada": {
+     "importe": 1000,
+     "anios": 1,
+     "tin": 0,
+     "comisiones": 50,
+     "pagos_anio": 12
+    },
+    "esperado": 10.01,
+    "esperado_detalle": {
+     "cuota": 83.33,
+     "tae": 10.01
+    },
+    "origen": "Grenzfall Zins 0 % mit 50 € Kosten: 12 Raten zu 83,33 €; der effektive Jahreszins (10,0088 %) stammt aus dem Newton-Verfahren in 50-stelliger Decimal-Arithmetik, der Barwert der Raten zu diesem Zins entspricht 950 € (Rest < 1e-40)"
+   },
+   {
+    "entrada": {
+     "importe": 5000,
+     "anios": 10,
+     "tin": 5,
+     "comisiones": 0,
+     "pagos_anio": 1
+    },
+    "esperado": 5.0,
+    "esperado_detalle": {
+     "cuota": 647.52,
+     "tae": 5.0
+    },
+    "origen": "Jährliche Zahlungen ohne Kosten: effektiver Jahreszins = Sollzinssatz = 5 % (von Hand: (1 + 0,05/1)^1 − 1)"
+   },
+   {
+    "entrada": {
+     "importe": 3000,
+     "anios": 3,
+     "tin": 8,
+     "comisiones": 0,
+     "pagos_anio": 4
+    },
+    "esperado": 8.24,
+    "esperado_detalle": {
+     "cuota": 283.68,
+     "tae": 8.24
+    },
+    "origen": "Vierteljährliche Zahlungen ohne Kosten: (1 + 0,08/4)^4 − 1 = 1,02^4 − 1 = 8,2432 % (von Hand)"
+   },
+   {
+    "entrada": {
+     "importe": 10000,
+     "anios": 5,
+     "tin": 6,
+     "comisiones": 300,
+     "pagos_anio": 12
+    },
+    "esperado": 7.52,
+    "esperado_detalle": {
+     "cuota": 193.33,
+     "tae": 7.52
+    },
+    "origen": "Mit 300 € einmaligen Kosten: effektiver Jahreszins aus dem Newton-Verfahren in 50-stelliger Decimal-Arithmetik; der Barwert der Raten zu diesem Zins entspricht 9.700 € (Rest < 1e-40)"
+   },
+   {
+    "entrada": {
+     "importe": 20000,
+     "anios": 8,
+     "tin": 4,
+     "comisiones": 200,
+     "pagos_anio": 12
+    },
+    "esperado": 4.35,
+    "esperado_detalle": {
+     "cuota": 243.79,
+     "tae": 4.35
+    },
+    "origen": "Mit 200 € einmaligen Kosten: effektiver Jahreszins aus dem Newton-Verfahren in 50-stelliger Decimal-Arithmetik; der Barwert der Raten zu diesem Zins entspricht 19.800 € (Rest < 1e-40)"
+   },
+   {
+    "entrada": {
+     "importe": 15000,
+     "anios": 4,
+     "tin": 9.5,
+     "comisiones": 450,
+     "pagos_anio": 12
+    },
+    "esperado": 11.7,
+    "esperado_detalle": {
+     "cuota": 376.85,
+     "tae": 11.7
+    },
+    "origen": "Mit 450 € einmaligen Kosten: effektiver Jahreszins aus dem Newton-Verfahren in 50-stelliger Decimal-Arithmetik; der Barwert der Raten zu diesem Zins entspricht 14.550 € (Rest < 1e-40)"
+   },
+   {
+    "entrada": {
+     "importe": 2000,
+     "anios": 2,
+     "tin": 0,
+     "comisiones": 0,
+     "pagos_anio": 2
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "cuota": 500.0,
+     "tae": 0.0
+    },
+    "origen": "Grenzfall Zins 0 % ohne Kosten: effektiver Jahreszins 0 % (es wird genau der erhaltene Betrag zurückgezahlt)"
+   },
+   {
+    "entrada": {
+     "importe": 8000,
+     "anios": 6,
+     "tin": 7,
+     "comisiones": 160,
+     "pagos_anio": 4
+    },
+    "esperado": 7.93,
+    "esperado_detalle": {
+     "cuota": 411.09,
+     "tae": 7.93
+    },
+    "origen": "Mit 160 € einmaligen Kosten: effektiver Jahreszins aus dem Newton-Verfahren in 50-stelliger Decimal-Arithmetik; der Barwert der Raten zu diesem Zins entspricht 7.840 € (Rest < 1e-40)"
+   }
+  ],
+  "calculadora": "tae_desde_tin",
+  "idioma": "de",
+  "pais": "DE",
+  "referencias": [
+   "Preisangabenverordnung (PAngV), Anlage (zu § 16), Nr. 1 «Grundgleichung», Anmerkung c) und Nr. 3 Buchst. c Doppelbuchst. bb (Seite geöffnet am 21.12.2026, gesetze-im-internet.de): Gleichheit der Gegenwartswerte von Auszahlungen und Rückzahlungen; «Ein Standardmonat hat 30,41666 Tage (das heißt 365/12)»; «Zahlungen für Kosten, die keine Zinsen sind und die als Einmalbetrag ausgedrückt sind, [erfolgen] bei Abschluss des Verbraucherdarlehensvertrags». Die Gleichung selbst ist auf der Seite ein Bild; gelesen wurde der erläuternde Text. Gleich hohe Raten, die erste eine Periode nach der Auszahlung, sind eine Annahme dieses Rechners (wie im Rechner der Bank von Spanien der spanischen Fassung). Die Testfälle stammen aus Handrechnung oder dem Newton-Verfahren in 50-stelliger Decimal-Arithmetik, unabhängig vom Modul."
+  ]
+ },
+ "tema": {
+  "id": "calc-tae-desde-tin-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "tae_desde_tin__de",
+  "slug": "effektiver-jahreszins-rechner",
+  "titulo_provisional": "Effektiver Jahreszins berechnen: aus Sollzinssatz und Kosten",
+  "palabras_clave": [
+   "effektiver jahreszins rechner",
+   "effektivzins berechnen",
+   "effektiver jahreszins berechnen",
+   "sollzins effektivzins unterschied",
+   "effektivzins rechner kredit",
+   "effektivzins mit bearbeitungsgebühr berechnen",
+   "effektivzins aus sollzins",
+   "kredit effektivzins rechner"
+  ],
+  "grupo": "prestamos",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": []
+}

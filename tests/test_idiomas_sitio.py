@@ -26,7 +26,8 @@ class SitioMultilingue(unittest.TestCase):
         construir.RAIZ, construir.SITIO = cls.tmp, cls.tmp / "sitio"
         construir.SITIO.mkdir()
         fichas = []
-        elegidas = [t for t in TEMAS.values() if t.get("grupo") == "hipoteca"]  # es + 4 países
+        red = Path(__file__).resolve().parents[1] / "fabrica" / "redaccion"
+        elegidas = [t for t in TEMAS.values() if t.get("grupo") == "hipoteca" and (red / f"{t['slug']}.md").exists()]  # países con texto
         for t in elegidas:
             html, f, meta = TC.pagina_de(t)
             origen = cls.tmp / "orig" / t["slug"] / "index.html"

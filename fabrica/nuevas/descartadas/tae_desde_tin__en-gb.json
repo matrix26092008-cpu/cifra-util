@@ -1,0 +1,180 @@
+{
+ "formula": {
+  "id": "tae_desde_tin__en-gb",
+  "descripcion": "APR of a loan from the interest rate, the repayment frequency and upfront fees (equal repayments).",
+  "fuente": "UK Government (legislation.gov.uk), The Consumer Credit (Total Charge for Credit) Regulations 2010, SI 2010/1011, Schedule «Calculation of the Annual Percentage Rate of Charge», paragraphs 1 to 3 (original text; the Regulations are now revoked): «The annual percentage rate of charge (“APR”) is calculated by means of the equation in paragraph 2 which equates, on an annual basis, the total present value of drawdowns with the total present value of repayments and payments of charges»",
+  "url_fuente": "https://www.legislation.gov.uk/uksi/2010/1011/schedule/made",
+  "tipo_fuente": "oficial",
+  "formula": "cuota = C·i/(1 − (1+i)^−n), con i = TIN/p y n = años·p; la TAE X cumple C = comisiones + Σ_{k=1..n} cuota·(1+X)^(−k/p). Sin comisiones X = (1+i)^p − 1; con comisiones se resuelve por bisección numérica (200 pasos)",
+  "verificado_el": "2026-12-21",
+  "modulo": "tae_desde_tin",
+  "avisos_obligatorios": [
+   "Indicative figure"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "importe": 1000,
+     "anios": 1,
+     "tin": 12,
+     "comisiones": 0,
+     "pagos_anio": 12
+    },
+    "esperado": 12.68,
+    "esperado_detalle": {
+     "cuota": 88.85,
+     "tae": 12.68
+    },
+    "origen": "Without fees the APR has a closed form, (1 + rate/12)^12 − 1: 1.01^12 − 1 = 12.6825% (by hand). Also checked with Newton's method at 50-digit precision"
+   },
+   {
+    "entrada": {
+     "importe": 1000,
+     "anios": 1,
+     "tin": 0,
+     "comisiones": 50,
+     "pagos_anio": 12
+    },
+    "esperado": 10.01,
+    "esperado_detalle": {
+     "cuota": 83.33,
+     "tae": 10.01
+    },
+    "origen": "Edge case, 0% rate with £50 of fees: 12 payments of £83.33; the APR (10.0088%) comes from Newton's method in 50-digit Decimal arithmetic, and the present value of the payments at that APR equals £950 (residual < 1e-40)"
+   },
+   {
+    "entrada": {
+     "importe": 5000,
+     "anios": 10,
+     "tin": 5,
+     "comisiones": 0,
+     "pagos_anio": 1
+    },
+    "esperado": 5.0,
+    "esperado_detalle": {
+     "cuota": 647.52,
+     "tae": 5.0
+    },
+    "origen": "Annual payments, no fees: APR = interest rate = 5% (by hand: (1 + 0.05/1)^1 − 1)"
+   },
+   {
+    "entrada": {
+     "importe": 3000,
+     "anios": 3,
+     "tin": 8,
+     "comisiones": 0,
+     "pagos_anio": 4
+    },
+    "esperado": 8.24,
+    "esperado_detalle": {
+     "cuota": 283.68,
+     "tae": 8.24
+    },
+    "origen": "Quarterly payments, no fees: (1 + 0.08/4)^4 − 1 = 1.02^4 − 1 = 8.2432% (by hand)"
+   },
+   {
+    "entrada": {
+     "importe": 10000,
+     "anios": 5,
+     "tin": 6,
+     "comisiones": 300,
+     "pagos_anio": 12
+    },
+    "esperado": 7.52,
+    "esperado_detalle": {
+     "cuota": 193.33,
+     "tae": 7.52
+    },
+    "origen": "With £300 of upfront fees: APR from Newton's method in 50-digit Decimal arithmetic; the present value of the payments at that APR equals £9,700 (residual < 1e-40)"
+   },
+   {
+    "entrada": {
+     "importe": 20000,
+     "anios": 8,
+     "tin": 4,
+     "comisiones": 200,
+     "pagos_anio": 12
+    },
+    "esperado": 4.35,
+    "esperado_detalle": {
+     "cuota": 243.79,
+     "tae": 4.35
+    },
+    "origen": "With £200 of upfront fees: APR from Newton's method in 50-digit Decimal arithmetic; the present value of the payments at that APR equals £19,800 (residual < 1e-40)"
+   },
+   {
+    "entrada": {
+     "importe": 15000,
+     "anios": 4,
+     "tin": 9.5,
+     "comisiones": 450,
+     "pagos_anio": 12
+    },
+    "esperado": 11.7,
+    "esperado_detalle": {
+     "cuota": 376.85,
+     "tae": 11.7
+    },
+    "origen": "With £450 of upfront fees: APR from Newton's method in 50-digit Decimal arithmetic; the present value of the payments at that APR equals £14,550 (residual < 1e-40)"
+   },
+   {
+    "entrada": {
+     "importe": 2000,
+     "anios": 2,
+     "tin": 0,
+     "comisiones": 0,
+     "pagos_anio": 2
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "cuota": 500.0,
+     "tae": 0.0
+    },
+    "origen": "Edge case, 0% rate and no fees: APR 0% (you repay exactly what you received)"
+   },
+   {
+    "entrada": {
+     "importe": 8000,
+     "anios": 6,
+     "tin": 7,
+     "comisiones": 160,
+     "pagos_anio": 4
+    },
+    "esperado": 7.93,
+    "esperado_detalle": {
+     "cuota": 411.09,
+     "tae": 7.93
+    },
+    "origen": "With £160 of upfront fees: APR from Newton's method in 50-digit Decimal arithmetic; the present value of the payments at that APR equals £7,840 (residual < 1e-40)"
+   }
+  ],
+  "calculadora": "tae_desde_tin",
+  "idioma": "en-gb",
+  "pais": "GB",
+  "referencias": [
+   "UK Government, legislation.gov.uk, The Consumer Credit (Total Charge for Credit) Regulations 2010 (SI 2010/1011), Schedule paragraphs 1 to 3 and regulation 6 (page opened on 21/12/2026, original version, marked «revoked» on the site): the APR equation equates the present values of drawdowns and of repayments and payments of charges, with tk and sl in years and fractions of a year, «a year is assumed to have 365 days (366 days for leap years), 52 weeks or 12 equal months» and «an equal month is assumed to have 30.41666 days (365/12)». The text of the equation itself is an image on the page; the wording around it was read. The FCA Handbook (CONC) now holds the current APR rules; its website needs JavaScript and could not be opened, so it is not cited. The assumptions of equal repayments, first payment one period after drawdown and fees paid on the day of drawdown are ours (as in the Bank of Spain simulator used by the Spanish version); the Regulations do not state them for this case. The test cases come from an arithmetic calculation by hand or from Newton's method in 50-digit Decimal arithmetic, independent of the module."
+  ]
+ },
+ "tema": {
+  "id": "calc-tae-desde-tin-gb",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "tae_desde_tin__en-gb",
+  "slug": "apr-calculator-uk",
+  "titulo_provisional": "APR calculator: work out the APR from the interest rate and fees",
+  "palabras_clave": [
+   "apr calculator",
+   "apr calculator loan",
+   "calculate apr from interest rate",
+   "apr vs interest rate",
+   "how to calculate apr",
+   "apr calculator with fees",
+   "loan apr calculator uk",
+   "difference between interest rate and apr"
+  ],
+  "grupo": "prestamos",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "dominios_nuevos": []
+}

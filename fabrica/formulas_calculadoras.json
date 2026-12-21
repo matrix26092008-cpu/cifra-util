@@ -26,6 +26,7 @@
   "www.education.gouv.fr",
   "www.efsa.europa.eu",
   "www.epicentro.iss.it",
+  "www.fca.org.uk",
   "www.finanzasparatodos.es",
   "www.gesetze-im-internet.de",
   "www.gov.uk",
@@ -30520,6 +30521,883 @@
    "idioma": "it",
    "pais": "IT",
    "calculadora": "propina_division_cuenta"
+  },
+  {
+   "id": "consumo_combustible_conversion_uk__en-gb",
+   "descripcion": "Converts fuel economy between litres per 100 km, kilometres per litre and miles per imperial gallon (mpg) with the exact legal definitions of the mile and the imperial gallon.",
+   "fuente": "UK Government (legislation.gov.uk), Weights and Measures Act 1985, Schedule 1: «Mile = 1760 yards», «YARD = 0.9144 metre», «GALLON = 4.54609 cubic decimetres» (Part VI, units that may be used as supplementary indications)",
+   "url_fuente": "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Weights and Measures Act 1985 (c. 72), Schedule 1, legislation.gov.uk. https://www.legislation.gov.uk/ukpga/1985/72/schedule/1 (documento abierto y comprobado el 21/12/2026): «Mile = 1760 yards», «YARD = 0.9144 metre» (por tanto 1 milla = 1,609 344 km exactos) y «GALLON = 4.54609 cubic decimetres» (1 dm³ = 1 litro). La conversión l/100 km ↔ mpg es aritmética sobre esas definiciones; la ley no la enuncia."
+   ],
+   "formula": "km/l = 100 / (l/100 km); mpg = (km/l) · 4,54609 / 1,609344 = (km/l) / 0,354006…; l/100 km = 100 / (km/l) = 282,4809363… / mpg",
+   "verificado_el": "2026-12-21",
+   "modulo": "consumo_combustible_conversion_uk",
+   "avisos_obligatorios": [
+    "imperial gallon"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "de": "mpg",
+      "valor": 30,
+      "a": "l100"
+     },
+     "esperado": 9.416031211060739,
+     "origen": "100·4,54609/(1,609344·30) = 454,609/48,28032 = 9,4160 (aritmética decimal a mano; 282,481/30 = 9,416)"
+    },
+    {
+     "entrada": {
+      "de": "l100",
+      "valor": 8,
+      "a": "mpg"
+     },
+     "esperado": 35.31011704147777,
+     "origen": "100·4,54609/(1,609344·8) = 454,609/12,874752 = 35,3101 mpg imperial",
+     "esperado_detalle": {
+      "kml": 12.5,
+      "l100": 8.0
+     }
+    },
+    {
+     "entrada": {
+      "de": "mpg",
+      "valor": 40,
+      "a": "l100"
+     },
+     "esperado": 7.062023408295554,
+     "origen": "454,609/(1,609344·40) = 7,0620 (282,481/40)"
+    },
+    {
+     "entrada": {
+      "de": "kml",
+      "valor": 12.5,
+      "a": "l100"
+     },
+     "esperado": 8.0,
+     "origen": "100/12,5 = 8 (definición de litros a los 100 km)"
+    },
+    {
+     "entrada": {
+      "de": "kml",
+      "valor": 12.5,
+      "a": "mpg"
+     },
+     "esperado": 35.31011704147777,
+     "origen": "12,5 km/l = 8 l/100 km = 35,3101 mpg imperial (misma cuenta)"
+    },
+    {
+     "entrada": {
+      "de": "mpg",
+      "valor": 1,
+      "a": "kml"
+     },
+     "esperado": 0.3540061899346471,
+     "origen": "1,609344/4,54609 = 0,354006 km/l (milla = 1760 yardas · 0,9144 m; galón = 4,54609 dm³, Weights and Measures Act 1985, anexo 1)"
+    },
+    {
+     "entrada": {
+      "de": "mpg",
+      "valor": 100,
+      "a": "l100"
+     },
+     "esperado": 2.8248093633182214,
+     "origen": "Caso límite de consumo muy bajo: 282,4809/100 = 2,8248 l/100 km"
+    },
+    {
+     "entrada": {
+      "de": "l100",
+      "valor": 8,
+      "a": "l100"
+     },
+     "esperado": 8.0,
+     "origen": "Caso límite: misma unidad de origen y destino"
+    },
+    {
+     "entrada": {
+      "de": "mpg",
+      "valor": 20,
+      "a": "l100"
+     },
+     "esperado": 14.124046816591108,
+     "origen": "Caso límite de consumo alto: 282,4809/20 = 14,1240 l/100 km"
+    }
+   ],
+   "calculadora": "consumo_combustible_conversion_uk",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "hipoteca_cuota_francesa__en-gb",
+   "calculadora": "hipoteca_cuota_francesa",
+   "idioma": "en-gb",
+   "pais": "GB",
+   "descripcion": "Monthly payment of a fixed-rate repayment mortgage (equal monthly payments of capital and interest), in pounds sterling.",
+   "fuente": "Financial Conduct Authority (FCA): guidance FG23/2, «Guidance for firms supporting their existing mortgage borrowers impacted by the rising cost of living», para. 2.12: «payments of interest and capital which are designed to repay the mortgage in full over the remaining term» (definition of a repayment mortgage)",
+   "url_fuente": "https://www.fca.org.uk/publication/finalised-guidance/fg23-2.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "FCA, FG23/2 Guidance for firms supporting their existing mortgage borrowers impacted by the rising cost of living, 10/3/2023. https://www.fca.org.uk/publication/finalised-guidance/fg23-2.pdf (documento abierto y comprobado el 21/12/2026): apartado 2.12, «payments of interest and capital which are designed to repay the mortgage in full over the remaining term». El texto define el concepto de hipoteca de amortización (repayment); la fórmula de la cuota constante es la matemática estándar de una anualidad y la calculadora la aplica con interés mensual a 1/12 del tipo anual, sin comisiones, impuestos ni seguros."
+   ],
+   "formula": "payment = L · i / (1 − (1 + i)^−n), with i = rate/12 and n = years · 12 (if i = 0, payment = L / n)",
+   "verificado_el": "2026-12-21",
+   "modulo": "hipoteca_cuota_francesa",
+   "avisos_obligatorios": [
+    "A reference estimate, not a mortgage offer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "precio": 300000,
+      "ahorro": 60000,
+      "anios": 25,
+      "tin": 4.5
+     },
+     "esperado": 1334.0,
+     "esperado_detalle": {
+      "prestamo": 240000,
+      "cuota": 1334.0,
+      "intereses_totales": 160199.38,
+      "total_pagado": 400199.38,
+      "pct_financiado": 80.0
+     },
+     "origen": "Simulación independiente mes a mes (saldo × (1 + i) − pago; pago ajustado por bisección hasta saldo final = 0 tras 300 meses), no la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 250000,
+      "ahorro": 25000,
+      "anios": 30,
+      "tin": 5
+     },
+     "esperado": 1207.85,
+     "esperado_detalle": {
+      "prestamo": 225000,
+      "cuota": 1207.85,
+      "intereses_totales": 209825.51,
+      "total_pagado": 434825.51,
+      "pct_financiado": 90.0
+     },
+     "origen": "Simulación independiente mes a mes (saldo × (1 + i) − pago; pago ajustado por bisección hasta saldo final = 0 tras 360 meses), no la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 450000,
+      "ahorro": 90000,
+      "anios": 35,
+      "tin": 4
+     },
+     "esperado": 1593.99,
+     "esperado_detalle": {
+      "prestamo": 360000,
+      "cuota": 1593.99,
+      "intereses_totales": 309475.41,
+      "total_pagado": 669475.41,
+      "pct_financiado": 80.0
+     },
+     "origen": "Simulación independiente mes a mes (saldo × (1 + i) − pago; pago ajustado por bisección hasta saldo final = 0 tras 420 meses), no la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 200000,
+      "ahorro": 0,
+      "anios": 25,
+      "tin": 6
+     },
+     "esperado": 1288.6,
+     "esperado_detalle": {
+      "prestamo": 200000,
+      "cuota": 1288.6,
+      "intereses_totales": 186580.84,
+      "total_pagado": 386580.84,
+      "pct_financiado": 100.0
+     },
+     "origen": "Caso límite: sin depósito (100 % financiado). Simulación independiente mes a mes (saldo × (1 + i) − pago; pago ajustado por bisección hasta saldo final = 0 tras 300 meses), no la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 180000,
+      "ahorro": 36000,
+      "anios": 20,
+      "tin": 0
+     },
+     "esperado": 600.0,
+     "esperado_detalle": {
+      "prestamo": 144000,
+      "cuota": 600.0,
+      "intereses_totales": 0.0,
+      "total_pagado": 144000.0,
+      "pct_financiado": 80.0
+     },
+     "origen": "Caso límite: tipo 0 % (cuota = préstamo / meses = 144000/240 = 600). Simulación independiente mes a mes (saldo × (1 + i) − pago; pago ajustado por bisección hasta saldo final = 0 tras 240 meses), no la fórmula cerrada"
+    },
+    {
+     "entrada": {
+      "precio": 500000,
+      "ahorro": 100000,
+      "anios": 10,
+      "tin": 3.5
+     },
+     "esperado": 3955.43,
+     "esperado_detalle": {
+      "prestamo": 400000,
+      "cuota": 3955.43,
+      "intereses_totales": 74652.16,
+      "total_pagado": 474652.16,
+      "pct_financiado": 80.0
+     },
+     "origen": "Plazo corto. Simulación independiente mes a mes (saldo × (1 + i) − pago; pago ajustado por bisección hasta saldo final = 0 tras 120 meses), no la fórmula cerrada"
+    }
+   ]
+  },
+  {
+   "id": "prestamo_personal__de",
+   "calculadora": "prestamo_personal",
+   "idioma": "de",
+   "pais": "DE",
+   "descripcion": "Monatliche Rate, Gesamtzinsen und Gesamtkosten eines Ratenkredits mit gleichbleibenden Monatsraten, in Euro.",
+   "fuente": "BaFin: «Ratenkredit: Was zu beachten ist» (fester Zinssatz, festgelegte Laufzeit, monatlich gleiche Raten; Vermittlungsgebühren) y «Immobilienkredit» (Annuitätendarlehen: gleichbleibende Rate aus Zins- und Tilgungsanteil)",
+   "url_fuente": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/kredite-immobilienfinanzierung/kredite/ratenkredit/ratenkredit_node.html",
+   "tipo_fuente": "oficial",
+   "formula": "Rate = K·i/(1 − (1+i)^−n), mit i = Jahreszins/12 und n = Monate (bei i = 0: Rate = K/n); Gesamtkosten = Zinsen + einmalige Gebühr",
+   "verificado_el": "2026-12-21",
+   "modulo": "prestamo_personal",
+   "avisos_obligatorios": [
+    "Orientierungswert, kein Kreditangebot."
+   ],
+   "referencias": [
+    "BaFin, Ratenkredit: Was zu beachten ist, https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/kredite-immobilienfinanzierung/kredite/ratenkredit/ratenkredit_node.html (abierta el 21/12/2026): «Ein Raten- oder Konsumentenkredit bietet Ihnen die Möglichkeit, sich zu einem festen Zinssatz und über eine festgelegte Laufzeit Geld zu leihen.»; «Sie zahlen den Kredit in monatlich gleichen Raten zurück.»; «Je kürzer die Laufzeit, desto höher die monatliche Rate.»; menciona las Vermittlungsgebühren y que una Bearbeitungsgebühr pauschal no puede cobrarse.",
+    "BaFin, Immobilienkredit, https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/kredite-immobilienfinanzierung/immobilienfinanzierung/immobilienkredit/immobilienkredit_node.html (abierta el 21/12/2026): «Die Rate setzt sich aus Zins- und Tilgungsanteil zusammen. Mit jeder Tilgungszahlung sinkt die Restschuld, wodurch der Zinsanteil der Rate abnimmt.» La BaFin no escribe la fórmula: la de anualidad es la matemática estándar y los esperados de los casos salen de una simulación mes a mes (bisección), no de esa fórmula."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "importe": 10000,
+      "meses": 36,
+      "tin": 6,
+      "comision": 0
+     },
+     "esperado": 304.22,
+     "esperado_detalle": {
+      "intereses_totales": 951.9,
+      "coste_total": 951.9,
+      "total_pagado": 10951.9
+     },
+     "origen": "Rate per Bisektion über den monatlichen Restschuldverlauf in 50-stelligem Decimal (Restschuld am Ende = 0), unabhängig von der geschlossenen Formel"
+    },
+    {
+     "entrada": {
+      "importe": 15000,
+      "meses": 60,
+      "tin": 7.5,
+      "comision": 150
+     },
+     "esperado": 300.57,
+     "esperado_detalle": {
+      "intereses_totales": 3034.15,
+      "coste_total": 3184.15,
+      "total_pagado": 18184.15
+     },
+     "origen": "Rate per Bisektion über den monatlichen Restschuldverlauf (Restschuld am Ende = 0); die Gebühr von 150 € wird zu den Kosten addiert: Zinsen + 150"
+    },
+    {
+     "entrada": {
+      "importe": 6000,
+      "meses": 24,
+      "tin": 0,
+      "comision": 0
+     },
+     "esperado": 250.0,
+     "esperado_detalle": {
+      "intereses_totales": 0.0,
+      "coste_total": 0.0,
+      "total_pagado": 6000.0
+     },
+     "origen": "Zinssatz 0: 6.000 € / 24 Raten = 250 € (direkte Rechnung); Zinsen 0"
+    },
+    {
+     "entrada": {
+      "importe": 25000,
+      "meses": 84,
+      "tin": 5.2,
+      "comision": 300
+     },
+     "esperado": 355.7,
+     "esperado_detalle": {
+      "intereses_totales": 4878.96,
+      "coste_total": 5178.96,
+      "total_pagado": 30178.96
+     },
+     "origen": "Rate per Bisektion über den monatlichen Restschuldverlauf (Restschuld am Ende = 0) plus 300 € Gebühr"
+    },
+    {
+     "entrada": {
+      "importe": 3000,
+      "meses": 6,
+      "tin": 12,
+      "comision": 0
+     },
+     "esperado": 517.65,
+     "esperado_detalle": {
+      "intereses_totales": 105.87,
+      "coste_total": 105.87,
+      "total_pagado": 3105.87
+     },
+     "origen": "Kurze Laufzeit: Rate per Bisektion über den monatlichen Restschuldverlauf (Restschuld am Ende = 0)"
+    },
+    {
+     "entrada": {
+      "importe": 12000,
+      "meses": 1,
+      "tin": 9,
+      "comision": 0
+     },
+     "esperado": 12090.0,
+     "esperado_detalle": {
+      "intereses_totales": 90.0,
+      "coste_total": 90.0,
+      "total_pagado": 12090.0
+     },
+     "origen": "Grenzfall mit nur einer Rate: 12.000 · (1 + 0,09/12) = 12.090 € (von Hand); Zinsen 90 €"
+    }
+   ]
+  },
+  {
+   "id": "prestamo_personal__en-us",
+   "calculadora": "prestamo_personal",
+   "idioma": "en-us",
+   "pais": "US",
+   "descripcion": "Monthly payment, total interest and total cost of a personal installment loan with equal monthly payments, in dollars.",
+   "fuente": "Consumer Financial Protection Bureau (CFPB): «What is a personal installment loan?» (fixed installments over a set period; payments generally the same throughout the loan) and «Do personal installment loans have fees?» (origination fee); «How does paying down a mortgage work?» (amortization, fixed combined principal and interest payment)",
+   "url_fuente": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-personal-installment-loan-en-2114/",
+   "tipo_fuente": "oficial",
+   "formula": "payment = P·i/(1 − (1+i)^−n), with i = annual rate/12 and n = months (if i = 0, payment = P/n); total cost = interest + origination fee",
+   "verificado_el": "2026-12-21",
+   "modulo": "prestamo_personal",
+   "avisos_obligatorios": [
+    "A reference estimate, not a loan offer."
+   ],
+   "referencias": [
+    "CFPB, What is a personal installment loan? https://www.consumerfinance.gov/ask-cfpb/what-is-a-personal-installment-loan-en-2114/ (page opened on 21/12/2026, last reviewed Aug. 30, 2024): «A personal installment loan is a type of loan where you borrow a sum of money and must pay it back in fixed amounts called “installments.”»; «The payments are generally the same throughout the length of the loan.»",
+    "CFPB, Do personal installment loans have fees? https://www.consumerfinance.gov/ask-cfpb/do-personal-installment-loans-have-fees-en-2120/ (page opened on 21/12/2026): lists the origination fee among the common fees that add to the total cost of the loan.",
+    "CFPB, How does paying down a mortgage work? https://www.consumerfinance.gov/ask-cfpb/how-does-paying-down-a-mortgage-work-en-1943/ (page opened on 21/12/2026): with a typical fixed-rate loan the combined principal and interest payment does not change over the life of the loan; «Lenders use a standard formula to calculate the monthly payment». The CFPB pages do not write the formula: the annuity formula used here is the standard mathematical one, and the expected values of the test cases come from a month-by-month balance simulation (bisection), not from that formula."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "importe": 10000,
+      "meses": 36,
+      "tin": 6,
+      "comision": 0
+     },
+     "esperado": 304.22,
+     "esperado_detalle": {
+      "intereses_totales": 951.9,
+      "coste_total": 951.9,
+      "total_pagado": 10951.9
+     },
+     "origen": "Payment found by bisection on the month-by-month balance in 50-digit Decimal (final balance = 0), independent of the closed formula"
+    },
+    {
+     "entrada": {
+      "importe": 15000,
+      "meses": 60,
+      "tin": 7.5,
+      "comision": 150
+     },
+     "esperado": 300.57,
+     "esperado_detalle": {
+      "intereses_totales": 3034.15,
+      "coste_total": 3184.15,
+      "total_pagado": 18184.15
+     },
+     "origen": "Payment by bisection on the month-by-month balance (final balance = 0); the $150 origination fee is added to the cost: interest + 150"
+    },
+    {
+     "entrada": {
+      "importe": 6000,
+      "meses": 24,
+      "tin": 0,
+      "comision": 0
+     },
+     "esperado": 250.0,
+     "esperado_detalle": {
+      "intereses_totales": 0.0,
+      "coste_total": 0.0,
+      "total_pagado": 6000.0
+     },
+     "origen": "0 % rate: $6,000 / 24 payments = $250 (direct arithmetic); interest 0"
+    },
+    {
+     "entrada": {
+      "importe": 25000,
+      "meses": 84,
+      "tin": 5.2,
+      "comision": 300
+     },
+     "esperado": 355.7,
+     "esperado_detalle": {
+      "intereses_totales": 4878.96,
+      "coste_total": 5178.96,
+      "total_pagado": 30178.96
+     },
+     "origen": "Payment by bisection on the month-by-month balance (final balance = 0) plus a $300 origination fee"
+    },
+    {
+     "entrada": {
+      "importe": 3000,
+      "meses": 6,
+      "tin": 12,
+      "comision": 0
+     },
+     "esperado": 517.65,
+     "esperado_detalle": {
+      "intereses_totales": 105.87,
+      "coste_total": 105.87,
+      "total_pagado": 3105.87
+     },
+     "origen": "Short term: payment by bisection on the month-by-month balance (final balance = 0)"
+    },
+    {
+     "entrada": {
+      "importe": 12000,
+      "meses": 1,
+      "tin": 9,
+      "comision": 0
+     },
+     "esperado": 12090.0,
+     "esperado_detalle": {
+      "intereses_totales": 90.0,
+      "coste_total": 90.0,
+      "total_pagado": 12090.0
+     },
+     "origen": "Single-payment edge case: 12,000 · (1 + 0.09/12) = $12,090 (by hand); interest $90"
+    }
+   ]
+  },
+  {
+   "id": "prestamo_personal__it",
+   "calculadora": "prestamo_personal",
+   "idioma": "it",
+   "pais": "IT",
+   "descripcion": "Rata mensile, interessi totali e costo totale di un prestito personale con piano di ammortamento «alla francese», in euro.",
+   "fuente": "Banca d'Italia, L'economia per tutti: Calcolatore del prestito personale (piano di ammortamento «alla francese», rata fissa con quota capitale crescente e quota interessi decrescente; spese di istruttoria non incluse)",
+   "url_fuente": "https://economiapertutti.bancaditalia.it/strumenti/calcolatori/calcolatore-del-prestito-personale/",
+   "tipo_fuente": "oficial",
+   "formula": "rata = C·i/(1 − (1+i)^−n), con i = tasso annuo/12 e n = mesi (se i = 0, rata = C/n); costo totale = interessi + spese di istruttoria",
+   "verificado_el": "2026-12-21",
+   "modulo": "prestamo_personal",
+   "avisos_obligatorios": [
+    "Stima indicativa, non è un'offerta di finanziamento."
+   ],
+   "referencias": [
+    "Banca d'Italia, L'economia per tutti, Calcolatore del prestito personale, https://economiapertutti.bancaditalia.it/strumenti/calcolatori/calcolatore-del-prestito-personale/ (abierta el 21/12/2026): «Questo calcolatore crea un piano di ammortamento \"francese\", il più diffuso in Italia, dove la rata ha un importo fisso ed è composta da una quota capitale crescente e da una quota interessi decrescente.»; tasso fisso y rata constante; las spese di istruttoria no se consideran en sus simulaciones; recomienda que la rata no supere un tercio del reddito netto. El sitio no escribe la fórmula: la de anualidad es la matemática estándar y los esperados de los casos salen de una simulación mes a mes (bisección)."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "importe": 10000,
+      "meses": 36,
+      "tin": 6,
+      "comision": 0
+     },
+     "esperado": 304.22,
+     "esperado_detalle": {
+      "intereses_totales": 951.9,
+      "coste_total": 951.9,
+      "total_pagado": 10951.9
+     },
+     "origen": "Rata trovata per bisezione sul debito residuo mese per mese in Decimal a 50 cifre (debito finale = 0), indipendente dalla formula chiusa"
+    },
+    {
+     "entrada": {
+      "importe": 15000,
+      "meses": 60,
+      "tin": 7.5,
+      "comision": 150
+     },
+     "esperado": 300.57,
+     "esperado_detalle": {
+      "intereses_totales": 3034.15,
+      "coste_total": 3184.15,
+      "total_pagado": 18184.15
+     },
+     "origen": "Rata per bisezione sul debito residuo mese per mese (debito finale = 0); le spese di istruttoria di 150 € si sommano al costo: interessi + 150"
+    },
+    {
+     "entrada": {
+      "importe": 6000,
+      "meses": 24,
+      "tin": 0,
+      "comision": 0
+     },
+     "esperado": 250.0,
+     "esperado_detalle": {
+      "intereses_totales": 0.0,
+      "coste_total": 0.0,
+      "total_pagado": 6000.0
+     },
+     "origen": "Tasso 0: 6.000 € / 24 rate = 250 € (calcolo diretto); interessi 0"
+    },
+    {
+     "entrada": {
+      "importe": 25000,
+      "meses": 84,
+      "tin": 5.2,
+      "comision": 300
+     },
+     "esperado": 355.7,
+     "esperado_detalle": {
+      "intereses_totales": 4878.96,
+      "coste_total": 5178.96,
+      "total_pagado": 30178.96
+     },
+     "origen": "Rata per bisezione sul debito residuo mese per mese (debito finale = 0) più 300 € di spese di istruttoria"
+    },
+    {
+     "entrada": {
+      "importe": 3000,
+      "meses": 6,
+      "tin": 12,
+      "comision": 0
+     },
+     "esperado": 517.65,
+     "esperado_detalle": {
+      "intereses_totales": 105.87,
+      "coste_total": 105.87,
+      "total_pagado": 3105.87
+     },
+     "origen": "Durata breve: rata per bisezione sul debito residuo mese per mese (debito finale = 0)"
+    },
+    {
+     "entrada": {
+      "importe": 12000,
+      "meses": 1,
+      "tin": 9,
+      "comision": 0
+     },
+     "esperado": 12090.0,
+     "esperado_detalle": {
+      "intereses_totales": 90.0,
+      "coste_total": 90.0,
+      "total_pagado": 12090.0
+     },
+     "origen": "Caso limite di una sola rata: 12.000 · (1 + 0,09/12) = 12.090 € (a mano); interessi 90 €"
+    }
+   ]
+  },
+  {
+   "id": "tae_desde_tin__de",
+   "descripcion": "Effektiver Jahreszins eines Darlehens aus Sollzinssatz, Zahlungsweise und einmaligen Kosten (gleich hohe Raten).",
+   "fuente": "Preisangabenverordnung (PAngV), Anlage (zu § 16) «Berechnung des effektiven Jahreszinses», Nr. 1 und Nr. 3 Buchst. c (gesetze-im-internet.de, Bundesministerium der Justiz): die Gleichung «drückt auf jährlicher Basis die rechnerische Gleichheit zwischen der Summe der Gegenwartswerte der in Anspruch genommenen Verbraucherdarlehens-Auszahlungsbeträge einerseits und der Summe der Gegenwartswerte der Rückzahlungen (Tilgung, Zinsen und Verbraucherdarlehenskosten) andererseits aus»",
+   "url_fuente": "https://www.gesetze-im-internet.de/pangv_2022/anlage.html",
+   "tipo_fuente": "oficial",
+   "formula": "cuota = C·i/(1 − (1+i)^−n), con i = TIN/p y n = años·p; la TAE X cumple C = comisiones + Σ_{k=1..n} cuota·(1+X)^(−k/p). Sin comisiones X = (1+i)^p − 1; con comisiones se resuelve por bisección numérica (200 pasos)",
+   "verificado_el": "2026-12-21",
+   "modulo": "tae_desde_tin",
+   "avisos_obligatorios": [
+    "Unverbindlicher Richtwert"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "importe": 1000,
+      "anios": 1,
+      "tin": 12,
+      "comisiones": 0,
+      "pagos_anio": 12
+     },
+     "esperado": 12.68,
+     "esperado_detalle": {
+      "cuota": 88.85,
+      "tae": 12.68
+     },
+     "origen": "Ohne Kosten gibt es eine geschlossene Lösung (1 + Zins/12)^12 − 1: 1,01^12 − 1 = 12,6825 % (von Hand). Zusätzlich mit dem Newton-Verfahren in 50-stelliger Genauigkeit geprüft"
+    },
+    {
+     "entrada": {
+      "importe": 1000,
+      "anios": 1,
+      "tin": 0,
+      "comisiones": 50,
+      "pagos_anio": 12
+     },
+     "esperado": 10.01,
+     "esperado_detalle": {
+      "cuota": 83.33,
+      "tae": 10.01
+     },
+     "origen": "Grenzfall Zins 0 % mit 50 € Kosten: 12 Raten zu 83,33 €; der effektive Jahreszins (10,0088 %) stammt aus dem Newton-Verfahren in 50-stelliger Decimal-Arithmetik, der Barwert der Raten zu diesem Zins entspricht 950 € (Rest < 1e-40)"
+    },
+    {
+     "entrada": {
+      "importe": 5000,
+      "anios": 10,
+      "tin": 5,
+      "comisiones": 0,
+      "pagos_anio": 1
+     },
+     "esperado": 5.0,
+     "esperado_detalle": {
+      "cuota": 647.52,
+      "tae": 5.0
+     },
+     "origen": "Jährliche Zahlungen ohne Kosten: effektiver Jahreszins = Sollzinssatz = 5 % (von Hand: (1 + 0,05/1)^1 − 1)"
+    },
+    {
+     "entrada": {
+      "importe": 3000,
+      "anios": 3,
+      "tin": 8,
+      "comisiones": 0,
+      "pagos_anio": 4
+     },
+     "esperado": 8.24,
+     "esperado_detalle": {
+      "cuota": 283.68,
+      "tae": 8.24
+     },
+     "origen": "Vierteljährliche Zahlungen ohne Kosten: (1 + 0,08/4)^4 − 1 = 1,02^4 − 1 = 8,2432 % (von Hand)"
+    },
+    {
+     "entrada": {
+      "importe": 10000,
+      "anios": 5,
+      "tin": 6,
+      "comisiones": 300,
+      "pagos_anio": 12
+     },
+     "esperado": 7.52,
+     "esperado_detalle": {
+      "cuota": 193.33,
+      "tae": 7.52
+     },
+     "origen": "Mit 300 € einmaligen Kosten: effektiver Jahreszins aus dem Newton-Verfahren in 50-stelliger Decimal-Arithmetik; der Barwert der Raten zu diesem Zins entspricht 9.700 € (Rest < 1e-40)"
+    },
+    {
+     "entrada": {
+      "importe": 20000,
+      "anios": 8,
+      "tin": 4,
+      "comisiones": 200,
+      "pagos_anio": 12
+     },
+     "esperado": 4.35,
+     "esperado_detalle": {
+      "cuota": 243.79,
+      "tae": 4.35
+     },
+     "origen": "Mit 200 € einmaligen Kosten: effektiver Jahreszins aus dem Newton-Verfahren in 50-stelliger Decimal-Arithmetik; der Barwert der Raten zu diesem Zins entspricht 19.800 € (Rest < 1e-40)"
+    },
+    {
+     "entrada": {
+      "importe": 15000,
+      "anios": 4,
+      "tin": 9.5,
+      "comisiones": 450,
+      "pagos_anio": 12
+     },
+     "esperado": 11.7,
+     "esperado_detalle": {
+      "cuota": 376.85,
+      "tae": 11.7
+     },
+     "origen": "Mit 450 € einmaligen Kosten: effektiver Jahreszins aus dem Newton-Verfahren in 50-stelliger Decimal-Arithmetik; der Barwert der Raten zu diesem Zins entspricht 14.550 € (Rest < 1e-40)"
+    },
+    {
+     "entrada": {
+      "importe": 2000,
+      "anios": 2,
+      "tin": 0,
+      "comisiones": 0,
+      "pagos_anio": 2
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "cuota": 500.0,
+      "tae": 0.0
+     },
+     "origen": "Grenzfall Zins 0 % ohne Kosten: effektiver Jahreszins 0 % (es wird genau der erhaltene Betrag zurückgezahlt)"
+    },
+    {
+     "entrada": {
+      "importe": 8000,
+      "anios": 6,
+      "tin": 7,
+      "comisiones": 160,
+      "pagos_anio": 4
+     },
+     "esperado": 7.93,
+     "esperado_detalle": {
+      "cuota": 411.09,
+      "tae": 7.93
+     },
+     "origen": "Mit 160 € einmaligen Kosten: effektiver Jahreszins aus dem Newton-Verfahren in 50-stelliger Decimal-Arithmetik; der Barwert der Raten zu diesem Zins entspricht 7.840 € (Rest < 1e-40)"
+    }
+   ],
+   "calculadora": "tae_desde_tin",
+   "idioma": "de",
+   "pais": "DE",
+   "referencias": [
+    "Preisangabenverordnung (PAngV), Anlage (zu § 16), Nr. 1 «Grundgleichung», Anmerkung c) und Nr. 3 Buchst. c Doppelbuchst. bb (Seite geöffnet am 21.12.2026, gesetze-im-internet.de): Gleichheit der Gegenwartswerte von Auszahlungen und Rückzahlungen; «Ein Standardmonat hat 30,41666 Tage (das heißt 365/12)»; «Zahlungen für Kosten, die keine Zinsen sind und die als Einmalbetrag ausgedrückt sind, [erfolgen] bei Abschluss des Verbraucherdarlehensvertrags». Die Gleichung selbst ist auf der Seite ein Bild; gelesen wurde der erläuternde Text. Gleich hohe Raten, die erste eine Periode nach der Auszahlung, sind eine Annahme dieses Rechners (wie im Rechner der Bank von Spanien der spanischen Fassung). Die Testfälle stammen aus Handrechnung oder dem Newton-Verfahren in 50-stelliger Decimal-Arithmetik, unabhängig vom Modul."
+   ]
+  },
+  {
+   "id": "tae_desde_tin__it",
+   "descripcion": "TAEG di un prestito a partire dal TAN, dalla frequenza di pagamento e dalle spese iniziali (rate di uguale importo).",
+   "fuente": "Banca d'Italia, Disposizioni sulla trasparenza delle operazioni e dei servizi bancari e finanziari, Allegato 5B «TAEG per i contratti di credito ai consumatori», parti I e II lett. g): «L'equazione di base, da cui risulta il TAEG, esprime su base annua l'eguaglianza fra la somma dei valori attualizzati di tutti i prelievi e la somma dei valori attualizzati dei rimborsi e dei pagamenti delle spese»",
+   "url_fuente": "https://www.bancaditalia.it/compiti/vigilanza/normativa/archivio-norme/disposizioni/trasparenza_operazioni/Allegato_5B.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "cuota = C·i/(1 − (1+i)^−n), con i = TIN/p y n = años·p; la TAE X cumple C = comisiones + Σ_{k=1..n} cuota·(1+X)^(−k/p). Sin comisiones X = (1+i)^p − 1; con comisiones se resuelve por bisección numérica (200 pasos)",
+   "verificado_el": "2026-12-21",
+   "modulo": "tae_desde_tin",
+   "avisos_obligatorios": [
+    "Valore indicativo"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "importe": 1000,
+      "anios": 1,
+      "tin": 12,
+      "comisiones": 0,
+      "pagos_anio": 12
+     },
+     "esperado": 12.68,
+     "esperado_detalle": {
+      "cuota": 88.85,
+      "tae": 12.68
+     },
+     "origen": "Senza spese il TAEG ha una soluzione chiusa (1 + TAN/12)^12 − 1: 1,01^12 − 1 = 12,6825 % (a mano). Verificato anche con il metodo di Newton a 50 cifre"
+    },
+    {
+     "entrada": {
+      "importe": 1000,
+      "anios": 1,
+      "tin": 0,
+      "comisiones": 50,
+      "pagos_anio": 12
+     },
+     "esperado": 10.01,
+     "esperado_detalle": {
+      "cuota": 83.33,
+      "tae": 10.01
+     },
+     "origen": "Caso limite TAN 0 % con 50 € di spese: 12 rate da 83,33 €; il TAEG (10,0088 %) si ottiene con il metodo di Newton in aritmetica Decimal a 50 cifre e il valore attuale delle rate a quel TAEG è pari a 950 € (residuo < 1e-40)"
+    },
+    {
+     "entrada": {
+      "importe": 5000,
+      "anios": 10,
+      "tin": 5,
+      "comisiones": 0,
+      "pagos_anio": 1
+     },
+     "esperado": 5.0,
+     "esperado_detalle": {
+      "cuota": 647.52,
+      "tae": 5.0
+     },
+     "origen": "Pagamenti annuali senza spese: TAEG = TAN = 5 % (a mano: (1 + 0,05/1)^1 − 1)"
+    },
+    {
+     "entrada": {
+      "importe": 3000,
+      "anios": 3,
+      "tin": 8,
+      "comisiones": 0,
+      "pagos_anio": 4
+     },
+     "esperado": 8.24,
+     "esperado_detalle": {
+      "cuota": 283.68,
+      "tae": 8.24
+     },
+     "origen": "Pagamenti trimestrali senza spese: (1 + 0,08/4)^4 − 1 = 1,02^4 − 1 = 8,2432 % (a mano)"
+    },
+    {
+     "entrada": {
+      "importe": 10000,
+      "anios": 5,
+      "tin": 6,
+      "comisiones": 300,
+      "pagos_anio": 12
+     },
+     "esperado": 7.52,
+     "esperado_detalle": {
+      "cuota": 193.33,
+      "tae": 7.52
+     },
+     "origen": "Con 300 € di spese iniziali: TAEG con il metodo di Newton in aritmetica Decimal a 50 cifre; il valore attuale delle rate a quel TAEG è pari a 9.700 € (residuo < 1e-40)"
+    },
+    {
+     "entrada": {
+      "importe": 20000,
+      "anios": 8,
+      "tin": 4,
+      "comisiones": 200,
+      "pagos_anio": 12
+     },
+     "esperado": 4.35,
+     "esperado_detalle": {
+      "cuota": 243.79,
+      "tae": 4.35
+     },
+     "origen": "Con 200 € di spese iniziali: TAEG con il metodo di Newton in aritmetica Decimal a 50 cifre; il valore attuale delle rate a quel TAEG è pari a 19.800 € (residuo < 1e-40)"
+    },
+    {
+     "entrada": {
+      "importe": 15000,
+      "anios": 4,
+      "tin": 9.5,
+      "comisiones": 450,
+      "pagos_anio": 12
+     },
+     "esperado": 11.7,
+     "esperado_detalle": {
+      "cuota": 376.85,
+      "tae": 11.7
+     },
+     "origen": "Con 450 € di spese iniziali: TAEG con il metodo di Newton in aritmetica Decimal a 50 cifre; il valore attuale delle rate a quel TAEG è pari a 14.550 € (residuo < 1e-40)"
+    },
+    {
+     "entrada": {
+      "importe": 2000,
+      "anios": 2,
+      "tin": 0,
+      "comisiones": 0,
+      "pagos_anio": 2
+     },
+     "esperado": 0.0,
+     "esperado_detalle": {
+      "cuota": 500.0,
+      "tae": 0.0
+     },
+     "origen": "Caso limite TAN 0 % senza spese: TAEG 0 % (si restituisce esattamente quanto ricevuto)"
+    },
+    {
+     "entrada": {
+      "importe": 8000,
+      "anios": 6,
+      "tin": 7,
+      "comisiones": 160,
+      "pagos_anio": 4
+     },
+     "esperado": 7.93,
+     "esperado_detalle": {
+      "cuota": 411.09,
+      "tae": 7.93
+     },
+     "origen": "Con 160 € di spese iniziali: TAEG con il metodo di Newton in aritmetica Decimal a 50 cifre; il valore attuale delle rate a quel TAEG è pari a 7.840 € (residuo < 1e-40)"
+    }
+   ],
+   "calculadora": "tae_desde_tin",
+   "idioma": "it",
+   "pais": "IT",
+   "referencias": [
+    "Banca d'Italia, Allegato 5B «TAEG per i contratti di credito ai consumatori» (PDF aperto il 21/12/2026): equazione di base (eguaglianza dei valori attualizzati di prelievi e di rimborsi e pagamenti delle spese), osservazione c) «un anno [è] composto da 365 giorni [...], 52 settimane o 12 mesi di uguale durata, ciascuno dei quali costituito da 30,41666 giorni (vale a dire 365/12)» e ipotesi II g) ii) «una spesa diversa dagli interessi espressa come somma unica è pagata alla data di conclusione dell'accordo di credito». Rate di uguale importo con la prima dopo un periodo dall'erogazione sono un'ipotesi di questo calcolatore (come nel simulatore della Banca di Spagna della versione spagnola). I casi di prova provengono da calcolo a mano o dal metodo di Newton in aritmetica Decimal a 50 cifre, indipendenti dal modulo."
+   ]
   }
  ]
 }

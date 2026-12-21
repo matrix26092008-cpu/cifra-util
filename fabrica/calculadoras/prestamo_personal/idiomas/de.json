@@ -1,0 +1,82 @@
+{
+ "meta": {
+  "nombre_corto": "Ratenkredit-Rechner",
+  "app_categoria": "FinanceApplication",
+  "aviso_titulo": "Orientierungswert, kein Kreditangebot.",
+  "aviso_texto": "Die tatsächliche Rate hängt von den Bedingungen der Bank ab: Zinssatz, Gebühren und Zusatzprodukte wie eine Restschuldversicherung. Vergleichen Sie vor Vertragsabschluss mehrere personalisierte Angebote und achten Sie auf den Effektivzins.",
+  "nota_metodo": "Rate eines Ratenkredits mit festem Zinssatz, fester Laufzeit und monatlich gleichen Raten, wie ihn die BaFin beschreibt. Die BaFin nennt keine Rechenformel; der Rechner verwendet die übliche Annuitätenformel (Monatszins = Jahreszins / 12), die auch dem von der BaFin beschriebenen Annuitätendarlehen zugrunde liegt: gleichbleibende Rate, sinkender Zinsanteil, steigender Tilgungsanteil. Eine einmalige Gebühr (etwa eine Vermittlungsgebühr) wird zu den Gesamtkosten addiert, nicht zur Rate. Versicherungen und sonstige Kosten sind nicht enthalten. Ihr konkreter Fall kann abweichen.",
+  "formula_html": "Rate = K · i / (1 − (1 + i)<sup>−n</sup>), mit K dem Kreditbetrag, i = Jahreszins / 12 (Monatszins) und n = Anzahl der Monatsraten. Bei einem Zinssatz von 0 gilt Rate = K / n. Gesamtkosten = Zinsen + einmalige Gebühr."
+ },
+ "t": {
+  "titulo": "Berechnen Sie die Rate Ihres Ratenkredits",
+  "ejemplo": "Beispielwerte: ersetzen Sie sie durch Ihre eigenen.",
+  "importe": "Kreditbetrag",
+  "meses": "Laufzeit",
+  "uni_meses": "Monate",
+  "tin": "Sollzins (nominal, pro Jahr)",
+  "comision": "Einmalige Gebühr",
+  "comision_ayuda": "Betrag in Euro, kein Prozentsatz, z. B. eine Vermittlungsgebühr. Geben Sie 0 ein, wenn es keine gibt.",
+  "res_cuota": "Monatliche Rate",
+  "res_importe": "Kreditbetrag",
+  "res_intereses": "Zinsen insgesamt",
+  "res_comision": "Einmalige Gebühr",
+  "res_coste": "Gesamtkosten des Kredits",
+  "res_total": "Insgesamt zu zahlen",
+  "graf_titulo": "Tilgung und Zinsen, die Sie jedes Jahr zahlen",
+  "leg_capital": "Tilgung",
+  "leg_intereses": "Zinsen",
+  "aria_graf": "Gezahlte Tilgung und Zinsen in jedem Jahr der Laufzeit",
+  "leer": "Jahr {a}: Tilgung {c} · Zinsen {i} · Restschuld {s}",
+  "tabla_resumen": "Tabelle nach Jahren anzeigen",
+  "th_anio": "Jahr",
+  "th_capital": "Getilgt",
+  "th_intereses": "Gezahlte Zinsen",
+  "th_saldo": "Restschuld am Jahresende",
+  "n_cuotas": "{n} gleiche Monatsraten",
+  "en_anios": "Das sind {x} Jahre",
+  "voz": "Monatliche Rate {c}; Zinsen insgesamt {i}."
+ },
+ "err": {
+  "importe": "Geben Sie den Kreditbetrag ein (größer als 0).",
+  "meses": "Die Laufzeit muss zwischen 1 und 600 Monaten liegen.",
+  "tin": "Der Zinssatz muss zwischen 0 und 100 % liegen.",
+  "comision": "Die Gebühr darf nicht negativ sein."
+ },
+ "cfg": {
+  "campos": {
+   "importe": {
+    "min": 1,
+    "max": 50000000,
+    "rmin": 1000,
+    "rmax": 60000,
+    "paso_rango": 500,
+    "valor": 10000
+   },
+   "meses": {
+    "min": 1,
+    "max": 600,
+    "rmin": 6,
+    "rmax": 120,
+    "paso_rango": 1,
+    "valor": 36
+   },
+   "tin": {
+    "min": 0,
+    "max": 100,
+    "rmin": 0,
+    "rmax": 20,
+    "paso_rango": 0.05,
+    "valor": 6
+   },
+   "comision": {
+    "min": 0,
+    "max": 50000000,
+    "rmin": 0,
+    "rmax": 2000,
+    "paso_rango": 10,
+    "valor": 0
+   }
+  },
+  "locale": null
+ }
+}
