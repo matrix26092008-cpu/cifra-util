@@ -1,0 +1,139 @@
+{
+ "formula": {
+  "id": "distribucion_binomial__fr",
+  "descripcion": "Loi binomiale : probabilité exacte et cumulée, espérance et écart type.",
+  "fuente": "Ministère de l’Éducation nationale, programme de spécialité de mathématiques de terminale générale : « Loi binomiale ℬ(n,p) : loi du nombre de succès »",
+  "url_fuente": "https://eduscol.education.fr/document/24568/download",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Ministère de l’Éducation nationale, programme de spécialité de mathématiques de terminale générale : « Loi binomiale ℬ(n,p) : loi du nombre de succès ». https://eduscol.education.fr/document/24568/download (leído el 22/12/2026)."
+  ],
+  "formula": "P(X = k) = C(n, k)·p^k·(1 − p)^(n − k); E(X) = n·p; V(X) = n·p·(1 − p).",
+  "verificado_el": "2026-12-22",
+  "modulo": "distribucion_binomial",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "n": 10,
+     "p": 0.5,
+     "k": 5
+    },
+    "esperado": 0.246094,
+    "origen": "C(10,5)=252; 252/1024; acumulada (1+10+45+120+210+252)/1024 = 638/1024",
+    "esperado_detalle": {
+     "como_mucho": 0.623047,
+     "al_menos": 0.623047,
+     "media": 5,
+     "varianza": 2.5
+    }
+   },
+   {
+    "entrada": {
+     "n": 4,
+     "p": 0.25,
+     "k": 1
+    },
+    "esperado": 0.421875,
+    "origen": "A mano: 4·0,25·0,75^3 = 108/256; P(0) = 81/256",
+    "esperado_detalle": {
+     "como_mucho": 0.738281,
+     "al_menos": 0.683594,
+     "media": 1
+    }
+   },
+   {
+    "entrada": {
+     "n": 3,
+     "p": 0.5,
+     "k": 0
+    },
+    "esperado": 0.125,
+    "origen": "A mano: (1/2)^3",
+    "esperado_detalle": {
+     "al_menos": 1,
+     "como_mucho": 0.125
+    }
+   },
+   {
+    "entrada": {
+     "n": 5,
+     "p": 0,
+     "k": 0
+    },
+    "esperado": 1,
+    "origen": "Caso límite p = 0: siempre 0 éxitos",
+    "esperado_detalle": {
+     "media": 0,
+     "varianza": 0
+    }
+   },
+   {
+    "entrada": {
+     "n": 5,
+     "p": 1,
+     "k": 3
+    },
+    "esperado": 0,
+    "origen": "Caso límite p = 1: siempre 5 éxitos",
+    "esperado_detalle": {
+     "como_mucho": 0,
+     "al_menos": 1,
+     "media": 5
+    }
+   },
+   {
+    "entrada": {
+     "n": 20,
+     "p": 0.1,
+     "k": 0
+    },
+    "esperado": 0.121577,
+    "origen": "0,9^20 = 0,1215766546 (potencias sucesivas)",
+    "esperado_detalle": {
+     "media": 2,
+     "varianza": 1.8
+    }
+   },
+   {
+    "entrada": {
+     "n": 2,
+     "p": 0.3,
+     "k": 2
+    },
+    "esperado": 0.09,
+    "origen": "A mano: 0,3^2; varianza 2·0,3·0,7",
+    "esperado_detalle": {
+     "media": 0.6,
+     "varianza": 0.42
+    }
+   }
+  ],
+  "calculadora": "distribucion_binomial",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "tema": {
+  "id": "calc-distribucion-binomial-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "distribucion_binomial__fr",
+  "slug": "calculateur-loi-binomiale",
+  "titulo_provisional": "Calculatrice de loi binomiale : P(X = k) et cumulée",
+  "palabras_clave": [
+   "calculatrice loi binomiale",
+   "loi binomiale calcul",
+   "probabilité binomiale",
+   "loi binomiale cumulée",
+   "espérance loi binomiale",
+   "écart type loi binomiale",
+   "schéma de bernoulli"
+  ],
+  "grupo": "distribucion_binomial",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "dominios_nuevos": []
+}
