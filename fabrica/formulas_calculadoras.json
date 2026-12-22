@@ -10,6 +10,7 @@
   "eur-lex.europa.eu",
   "files.consumerfinance.gov",
   "nvlpubs.nist.gov",
+  "odphp.health.gov",
   "physics.nist.gov",
   "presse.economie.gouv.fr",
   "revista.dgt.es",
@@ -63251,6 +63252,1441 @@
     }
    ],
    "calculadora": "sistema_ecuaciones_2x2",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "actividad_fisica_semanal",
+   "modulo": "actividad_fisica_semanal",
+   "descripcion": "Minutos equivalentes de actividad física a la semana (moderada + 2 × vigorosa) frente a la recomendación para adultos, y días de fuerza.",
+   "fuente": "Ministerio de Sanidad (2023), «Las personas adultas deben realizar actividad física con regularidad»",
+   "url_fuente": "https://www.sanidad.gob.es/areas/promocionPrevencion/actividadFisica/docs/Recomendaciones_ActividadFisica_poblacion_adulta.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Minutos equivalentes = moderados + 2 × vigorosos; referencia ≥ 150 (rango 150-300) y fuerza ≥ 2 días",
+   "verificado_el": "2026-12-22",
+   "avisos_obligatorios": [
+    "No sustituye a un profesional sanitario"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "moderado": 90,
+      "vigoroso": 20,
+      "fuerza": 1
+     },
+     "esperado": 130,
+     "esperado_detalle": {
+      "equivalentes": 130,
+      "porcentaje": 86.6667,
+      "faltan": 20,
+      "categoria": 0,
+      "cumple_fuerza": 0
+     },
+     "origen": "A mano: 90+2·20=130; 130/150=86,6667 %; faltan 20; 1 día < 2"
+    },
+    {
+     "entrada": {
+      "moderado": 150,
+      "vigoroso": 0,
+      "fuerza": 2
+     },
+     "esperado": 150,
+     "esperado_detalle": {
+      "equivalentes": 150,
+      "porcentaje": 100,
+      "faltan": 0,
+      "categoria": 1,
+      "cumple_fuerza": 1
+     },
+     "origen": "Límite a mano: exactamente el mínimo de 150 y 2 días"
+    },
+    {
+     "entrada": {
+      "moderado": 0,
+      "vigoroso": 75,
+      "fuerza": 2
+     },
+     "esperado": 150,
+     "esperado_detalle": {
+      "equivalentes": 150,
+      "porcentaje": 100,
+      "faltan": 0,
+      "categoria": 1,
+      "cumple_fuerza": 1
+     },
+     "origen": "Equivalencia citada por la fuente: 75 vigorosos = 150 moderados"
+    },
+    {
+     "entrada": {
+      "moderado": 0,
+      "vigoroso": 0,
+      "fuerza": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "equivalentes": 0,
+      "porcentaje": 0,
+      "faltan": 150,
+      "categoria": 0,
+      "cumple_fuerza": 0
+     },
+     "origen": "Límite a mano: sin actividad"
+    },
+    {
+     "entrada": {
+      "moderado": 149,
+      "vigoroso": 0,
+      "fuerza": 7
+     },
+     "esperado": 149,
+     "esperado_detalle": {
+      "equivalentes": 149,
+      "porcentaje": 99.3333,
+      "faltan": 1,
+      "categoria": 0,
+      "cumple_fuerza": 1
+     },
+     "origen": "Límite a mano: un minuto por debajo del mínimo"
+    },
+    {
+     "entrada": {
+      "moderado": 300,
+      "vigoroso": 0,
+      "fuerza": 3
+     },
+     "esperado": 300,
+     "esperado_detalle": {
+      "equivalentes": 300,
+      "porcentaje": 200,
+      "faltan": 0,
+      "categoria": 1,
+      "cumple_fuerza": 1
+     },
+     "origen": "Límite a mano: 300 sigue en el rango 150-300"
+    },
+    {
+     "entrada": {
+      "moderado": 200,
+      "vigoroso": 60,
+      "fuerza": 4
+     },
+     "esperado": 320,
+     "esperado_detalle": {
+      "equivalentes": 320,
+      "porcentaje": 213.3333,
+      "faltan": 0,
+      "categoria": 2,
+      "cumple_fuerza": 1
+     },
+     "origen": "A mano: 200+120=320, más de 300"
+    },
+    {
+     "entrada": {
+      "moderado": 0,
+      "vigoroso": 151,
+      "fuerza": 0
+     },
+     "esperado": 302,
+     "esperado_detalle": {
+      "equivalentes": 302,
+      "porcentaje": 201.3333,
+      "faltan": 0,
+      "categoria": 2,
+      "cumple_fuerza": 0
+     },
+     "origen": "A mano: 2·151=302; 302/150=201,3333 %"
+    }
+   ],
+   "referencias": [
+    "Ministerio de Sanidad (2023), «Las personas adultas deben realizar actividad física con regularidad». https://www.sanidad.gob.es/areas/promocionPrevencion/actividadFisica/docs/Recomendaciones_ActividadFisica_poblacion_adulta.pdf (abierto el 22/12/2026: 150-300 min moderados o 75-150 vigorosos o combinación equivalente; un minuto vigoroso ≈ dos moderados; fuerza al menos 2 días; más de 300 para mayores beneficios)",
+    "WHO, «Physical activity», recomendaciones para adultos de 18 a 64 años. https://www.who.int/initiatives/behealthy/physical-activity (abierta el 22/12/2026: 150 min moderados o 75 vigorosos o combinación equivalente; 300 para más beneficios; fuerza 2 días o más)"
+   ]
+  },
+  {
+   "id": "actividad_fisica_semanal__en-gb",
+   "modulo": "actividad_fisica_semanal",
+   "descripcion": "Weekly equivalent minutes of physical activity (moderate + 2 × vigorous) against the NHS adult guideline, plus strength days.",
+   "fuente": "NHS, «Physical activity guidelines for adults aged 19 to 64»",
+   "url_fuente": "https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/",
+   "tipo_fuente": "oficial",
+   "formula": "Equivalent minutes = moderate + 2 × vigorous; benchmark ≥ 150, strength ≥ 2 days",
+   "verificado_el": "2026-12-22",
+   "avisos_obligatorios": [
+    "does not replace a health professional"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "moderado": 90,
+      "vigoroso": 20,
+      "fuerza": 1
+     },
+     "esperado": 130,
+     "esperado_detalle": {
+      "equivalentes": 130,
+      "porcentaje": 86.6667,
+      "faltan": 20,
+      "categoria": 0,
+      "cumple_fuerza": 0
+     },
+     "origen": "A mano: 90+2·20=130; 130/150=86,6667 %; faltan 20; 1 día < 2"
+    },
+    {
+     "entrada": {
+      "moderado": 150,
+      "vigoroso": 0,
+      "fuerza": 2
+     },
+     "esperado": 150,
+     "esperado_detalle": {
+      "equivalentes": 150,
+      "porcentaje": 100,
+      "faltan": 0,
+      "categoria": 1,
+      "cumple_fuerza": 1
+     },
+     "origen": "Límite a mano: exactamente el mínimo de 150 y 2 días"
+    },
+    {
+     "entrada": {
+      "moderado": 0,
+      "vigoroso": 75,
+      "fuerza": 2
+     },
+     "esperado": 150,
+     "esperado_detalle": {
+      "equivalentes": 150,
+      "porcentaje": 100,
+      "faltan": 0,
+      "categoria": 1,
+      "cumple_fuerza": 1
+     },
+     "origen": "Equivalencia citada por la fuente: 75 vigorosos = 150 moderados"
+    },
+    {
+     "entrada": {
+      "moderado": 0,
+      "vigoroso": 0,
+      "fuerza": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "equivalentes": 0,
+      "porcentaje": 0,
+      "faltan": 150,
+      "categoria": 0,
+      "cumple_fuerza": 0
+     },
+     "origen": "Límite a mano: sin actividad"
+    },
+    {
+     "entrada": {
+      "moderado": 149,
+      "vigoroso": 0,
+      "fuerza": 7
+     },
+     "esperado": 149,
+     "esperado_detalle": {
+      "equivalentes": 149,
+      "porcentaje": 99.3333,
+      "faltan": 1,
+      "categoria": 0,
+      "cumple_fuerza": 1
+     },
+     "origen": "Límite a mano: un minuto por debajo del mínimo"
+    },
+    {
+     "entrada": {
+      "moderado": 300,
+      "vigoroso": 0,
+      "fuerza": 3
+     },
+     "esperado": 300,
+     "esperado_detalle": {
+      "equivalentes": 300,
+      "porcentaje": 200,
+      "faltan": 0,
+      "categoria": 1,
+      "cumple_fuerza": 1
+     },
+     "origen": "Límite a mano: 300 sigue en el rango 150-300"
+    },
+    {
+     "entrada": {
+      "moderado": 200,
+      "vigoroso": 60,
+      "fuerza": 4
+     },
+     "esperado": 320,
+     "esperado_detalle": {
+      "equivalentes": 320,
+      "porcentaje": 213.3333,
+      "faltan": 0,
+      "categoria": 2,
+      "cumple_fuerza": 1
+     },
+     "origen": "A mano: 200+120=320, más de 300"
+    },
+    {
+     "entrada": {
+      "moderado": 0,
+      "vigoroso": 151,
+      "fuerza": 0
+     },
+     "esperado": 302,
+     "esperado_detalle": {
+      "equivalentes": 302,
+      "porcentaje": 201.3333,
+      "faltan": 0,
+      "categoria": 2,
+      "cumple_fuerza": 0
+     },
+     "origen": "A mano: 2·151=302; 302/150=201,3333 %"
+    }
+   ],
+   "referencias": [
+    "NHS, «Physical activity guidelines for adults aged 19 to 64». https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/ (abierto el 22/12/2026: at least 150 minutes moderate or 75 vigorous a week; strengthening at least 2 days; 75 vigorous minutes give similar benefits to 150 moderate)",
+    "WHO, «Physical activity», recomendaciones para adultos de 18 a 64 años. https://www.who.int/initiatives/behealthy/physical-activity (abierta el 22/12/2026: 150 min moderados o 75 vigorosos o combinación equivalente; 300 para más beneficios; fuerza 2 días o más)"
+   ],
+   "calculadora": "actividad_fisica_semanal",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "actividad_fisica_semanal__en-us",
+   "modulo": "actividad_fisica_semanal",
+   "descripcion": "Weekly equivalent minutes of physical activity (moderate + 2 × vigorous) against the adult guideline, plus strength days.",
+   "fuente": "U.S. Department of Health and Human Services, Physical Activity Guidelines for Americans, 2nd edition",
+   "url_fuente": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "Equivalent minutes = moderate + 2 × vigorous; benchmark ≥ 150 (range 150-300), strength ≥ 2 days",
+   "verificado_el": "2026-12-22",
+   "avisos_obligatorios": [
+    "does not replace a health professional"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "moderado": 90,
+      "vigoroso": 20,
+      "fuerza": 1
+     },
+     "esperado": 130,
+     "esperado_detalle": {
+      "equivalentes": 130,
+      "porcentaje": 86.6667,
+      "faltan": 20,
+      "categoria": 0,
+      "cumple_fuerza": 0
+     },
+     "origen": "A mano: 90+2·20=130; 130/150=86,6667 %; faltan 20; 1 día < 2"
+    },
+    {
+     "entrada": {
+      "moderado": 150,
+      "vigoroso": 0,
+      "fuerza": 2
+     },
+     "esperado": 150,
+     "esperado_detalle": {
+      "equivalentes": 150,
+      "porcentaje": 100,
+      "faltan": 0,
+      "categoria": 1,
+      "cumple_fuerza": 1
+     },
+     "origen": "Límite a mano: exactamente el mínimo de 150 y 2 días"
+    },
+    {
+     "entrada": {
+      "moderado": 0,
+      "vigoroso": 75,
+      "fuerza": 2
+     },
+     "esperado": 150,
+     "esperado_detalle": {
+      "equivalentes": 150,
+      "porcentaje": 100,
+      "faltan": 0,
+      "categoria": 1,
+      "cumple_fuerza": 1
+     },
+     "origen": "Equivalencia citada por la fuente: 75 vigorosos = 150 moderados"
+    },
+    {
+     "entrada": {
+      "moderado": 0,
+      "vigoroso": 0,
+      "fuerza": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "equivalentes": 0,
+      "porcentaje": 0,
+      "faltan": 150,
+      "categoria": 0,
+      "cumple_fuerza": 0
+     },
+     "origen": "Límite a mano: sin actividad"
+    },
+    {
+     "entrada": {
+      "moderado": 149,
+      "vigoroso": 0,
+      "fuerza": 7
+     },
+     "esperado": 149,
+     "esperado_detalle": {
+      "equivalentes": 149,
+      "porcentaje": 99.3333,
+      "faltan": 1,
+      "categoria": 0,
+      "cumple_fuerza": 1
+     },
+     "origen": "Límite a mano: un minuto por debajo del mínimo"
+    },
+    {
+     "entrada": {
+      "moderado": 300,
+      "vigoroso": 0,
+      "fuerza": 3
+     },
+     "esperado": 300,
+     "esperado_detalle": {
+      "equivalentes": 300,
+      "porcentaje": 200,
+      "faltan": 0,
+      "categoria": 1,
+      "cumple_fuerza": 1
+     },
+     "origen": "Límite a mano: 300 sigue en el rango 150-300"
+    },
+    {
+     "entrada": {
+      "moderado": 200,
+      "vigoroso": 60,
+      "fuerza": 4
+     },
+     "esperado": 320,
+     "esperado_detalle": {
+      "equivalentes": 320,
+      "porcentaje": 213.3333,
+      "faltan": 0,
+      "categoria": 2,
+      "cumple_fuerza": 1
+     },
+     "origen": "A mano: 200+120=320, más de 300"
+    },
+    {
+     "entrada": {
+      "moderado": 0,
+      "vigoroso": 151,
+      "fuerza": 0
+     },
+     "esperado": 302,
+     "esperado_detalle": {
+      "equivalentes": 302,
+      "porcentaje": 201.3333,
+      "faltan": 0,
+      "categoria": 2,
+      "cumple_fuerza": 0
+     },
+     "origen": "A mano: 2·151=302; 302/150=201,3333 %"
+    }
+   ],
+   "referencias": [
+    "U.S. Department of Health and Human Services, Physical Activity Guidelines for Americans, 2nd edition. https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf (abierto el 22/12/2026: 1 minute of vigorous-intensity activity counts the same as 2 minutes of moderate; 150 to 300 minutes; more than 300 is highly active; muscle strengthening 2 or more days)",
+    "WHO, «Physical activity», recomendaciones para adultos de 18 a 64 años. https://www.who.int/initiatives/behealthy/physical-activity (abierta el 22/12/2026: 150 min moderados o 75 vigorosos o combinación equivalente; 300 para más beneficios; fuerza 2 días o más)"
+   ],
+   "calculadora": "actividad_fisica_semanal",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "actividad_fisica_semanal__it",
+   "modulo": "actividad_fisica_semanal",
+   "descripcion": "Minuti equivalenti di attività fisica a settimana (moderata + 2 × intensa) rispetto alle indicazioni per adulti, e giorni di forza.",
+   "fuente": "EpiCentro (Istituto Superiore di Sanità), «Attività fisica»",
+   "url_fuente": "https://www.epicentro.iss.it/attivita_fisica/",
+   "tipo_fuente": "oficial",
+   "formula": "Minuti equivalenti = moderati + 2 × intensi; riferimento ≥ 150 (150-300), forza ≥ 2 giorni",
+   "verificado_el": "2026-12-22",
+   "avisos_obligatorios": [
+    "non sostituisce un professionista sanitario"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "moderado": 90,
+      "vigoroso": 20,
+      "fuerza": 1
+     },
+     "esperado": 130,
+     "esperado_detalle": {
+      "equivalentes": 130,
+      "porcentaje": 86.6667,
+      "faltan": 20,
+      "categoria": 0,
+      "cumple_fuerza": 0
+     },
+     "origen": "A mano: 90+2·20=130; 130/150=86,6667 %; faltan 20; 1 día < 2"
+    },
+    {
+     "entrada": {
+      "moderado": 150,
+      "vigoroso": 0,
+      "fuerza": 2
+     },
+     "esperado": 150,
+     "esperado_detalle": {
+      "equivalentes": 150,
+      "porcentaje": 100,
+      "faltan": 0,
+      "categoria": 1,
+      "cumple_fuerza": 1
+     },
+     "origen": "Límite a mano: exactamente el mínimo de 150 y 2 días"
+    },
+    {
+     "entrada": {
+      "moderado": 0,
+      "vigoroso": 75,
+      "fuerza": 2
+     },
+     "esperado": 150,
+     "esperado_detalle": {
+      "equivalentes": 150,
+      "porcentaje": 100,
+      "faltan": 0,
+      "categoria": 1,
+      "cumple_fuerza": 1
+     },
+     "origen": "Equivalencia citada por la fuente: 75 vigorosos = 150 moderados"
+    },
+    {
+     "entrada": {
+      "moderado": 0,
+      "vigoroso": 0,
+      "fuerza": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "equivalentes": 0,
+      "porcentaje": 0,
+      "faltan": 150,
+      "categoria": 0,
+      "cumple_fuerza": 0
+     },
+     "origen": "Límite a mano: sin actividad"
+    },
+    {
+     "entrada": {
+      "moderado": 149,
+      "vigoroso": 0,
+      "fuerza": 7
+     },
+     "esperado": 149,
+     "esperado_detalle": {
+      "equivalentes": 149,
+      "porcentaje": 99.3333,
+      "faltan": 1,
+      "categoria": 0,
+      "cumple_fuerza": 1
+     },
+     "origen": "Límite a mano: un minuto por debajo del mínimo"
+    },
+    {
+     "entrada": {
+      "moderado": 300,
+      "vigoroso": 0,
+      "fuerza": 3
+     },
+     "esperado": 300,
+     "esperado_detalle": {
+      "equivalentes": 300,
+      "porcentaje": 200,
+      "faltan": 0,
+      "categoria": 1,
+      "cumple_fuerza": 1
+     },
+     "origen": "Límite a mano: 300 sigue en el rango 150-300"
+    },
+    {
+     "entrada": {
+      "moderado": 200,
+      "vigoroso": 60,
+      "fuerza": 4
+     },
+     "esperado": 320,
+     "esperado_detalle": {
+      "equivalentes": 320,
+      "porcentaje": 213.3333,
+      "faltan": 0,
+      "categoria": 2,
+      "cumple_fuerza": 1
+     },
+     "origen": "A mano: 200+120=320, más de 300"
+    },
+    {
+     "entrada": {
+      "moderado": 0,
+      "vigoroso": 151,
+      "fuerza": 0
+     },
+     "esperado": 302,
+     "esperado_detalle": {
+      "equivalentes": 302,
+      "porcentaje": 201.3333,
+      "faltan": 0,
+      "categoria": 2,
+      "cumple_fuerza": 0
+     },
+     "origen": "A mano: 2·151=302; 302/150=201,3333 %"
+    }
+   ],
+   "referencias": [
+    "EpiCentro (Istituto Superiore di Sanità), «Attività fisica». https://www.epicentro.iss.it/attivita_fisica/ (abierto el 22/12/2026: 150-300 minuti moderata o 75-150 vigorosa o combinazioni equivalenti; rafforzamento muscolare)",
+    "WHO, «Physical activity», recomendaciones para adultos de 18 a 64 años. https://www.who.int/initiatives/behealthy/physical-activity (abierta el 22/12/2026: 150 min moderados o 75 vigorosos o combinación equivalente; 300 para más beneficios; fuerza 2 días o más)"
+   ],
+   "calculadora": "actividad_fisica_semanal",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "tasa_sudoracion",
+   "modulo": "tasa_sudoracion",
+   "descripcion": "Tasa de sudoración en L/h y porcentaje de masa corporal perdido a partir del peso antes y después del ejercicio, lo bebido y la orina.",
+   "fuente": "Publicación científica (no organismo oficial): McDermott BP et al. (2017), National Athletic Trainers' Association Position Statement: Fluid Replacement for the Physically Active, J Athl Train 52(9)",
+   "url_fuente": "https://doi.org/10.4085/1062-6050-52.9.02",
+   "tipo_fuente": "publicacion_cientifica",
+   "formula": "Sudor (L) = peso antes − peso después + líquido − orina; tasa = sudor / horas; pérdida % = (antes − después) / antes · 100",
+   "verificado_el": "2026-12-22",
+   "avisos_obligatorios": [
+    "No sustituye a un profesional sanitario"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso_antes": 70,
+      "peso_despues": 69,
+      "liquido": 0.5,
+      "orina": 0,
+      "duracion": 60
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "tasa": 1.5,
+      "sudor": 1.5,
+      "perdida_pct": 1.4286,
+      "supera": 0
+     },
+     "origen": "A mano con la fórmula de la publicación: 70−69+0,5=1,5 L en 1 h; 1/70=1,4286 %"
+    },
+    {
+     "entrada": {
+      "peso_antes": 80,
+      "peso_despues": 78,
+      "liquido": 1,
+      "orina": 0.2,
+      "duracion": 90
+     },
+     "esperado": 1.8667,
+     "esperado_detalle": {
+      "tasa": 1.8667,
+      "sudor": 2.8,
+      "perdida_pct": 2.5,
+      "supera": 1
+     },
+     "origen": "A mano: 2+1−0,2=2,8 L; 2,8/1,5=1,8667; 2/80=2,5 %"
+    },
+    {
+     "entrada": {
+      "peso_antes": 60,
+      "peso_despues": 60,
+      "liquido": 0.6,
+      "orina": 0,
+      "duracion": 60
+     },
+     "esperado": 0.6,
+     "esperado_detalle": {
+      "tasa": 0.6,
+      "sudor": 0.6,
+      "perdida_pct": 0,
+      "supera": 0
+     },
+     "origen": "Límite a mano: sin cambio de peso, el sudor es lo bebido"
+    },
+    {
+     "entrada": {
+      "peso_antes": 70,
+      "peso_despues": 70.3,
+      "liquido": 1.2,
+      "orina": 0,
+      "duracion": 120
+     },
+     "esperado": 0.45,
+     "esperado_detalle": {
+      "tasa": 0.45,
+      "sudor": 0.9,
+      "perdida_pct": -0.4286,
+      "supera": 0
+     },
+     "origen": "Límite a mano: gana 0,3 kg; sudor 1,2−0,3=0,9 L en 2 h"
+    },
+    {
+     "entrada": {
+      "peso_antes": 100,
+      "peso_despues": 98,
+      "liquido": 0,
+      "orina": 0,
+      "duracion": 30
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "tasa": 4,
+      "sudor": 2,
+      "perdida_pct": 2,
+      "supera": 0
+     },
+     "origen": "Límite a mano: exactamente 2 %, no lo supera; 2 L en 0,5 h"
+    },
+    {
+     "entrada": {
+      "peso_antes": 90,
+      "peso_despues": 87,
+      "liquido": 1.5,
+      "orina": 0,
+      "duracion": 180
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "tasa": 1.5,
+      "sudor": 4.5,
+      "perdida_pct": 3.3333,
+      "supera": 1
+     },
+     "origen": "A mano: 3+1,5=4,5 L en 3 h; 3/90=3,3333 %"
+    },
+    {
+     "entrada": {
+      "peso_antes": 75,
+      "peso_despues": 73.5,
+      "liquido": 0.75,
+      "orina": 0.25,
+      "duracion": 45
+     },
+     "esperado": 2.6667,
+     "esperado_detalle": {
+      "tasa": 2.6667,
+      "sudor": 2,
+      "perdida_pct": 2,
+      "supera": 0
+     },
+     "origen": "A mano: 1,5+0,75−0,25=2 L en 0,75 h; 1,5/75=2 %"
+    }
+   ],
+   "referencias": [
+    "McDermott BP, Anderson SA, Armstrong LE, Casa DJ, Cheuvront SN, Cooper L, Kenney WL, O'Connor FG, Roberts WO (2017). National Athletic Trainers' Association Position Statement: Fluid Replacement for the Physically Active. Journal of Athletic Training 52(9). https://doi.org/10.4085/1062-6050-52.9.02 (texto abierto en PMC5634236 el 22/12/2026: pérdida de sudor = masa antes − masa después + líquido − orina, dividida entre la duración; no perder más del 2 % de la masa corporal)"
+   ]
+  },
+  {
+   "id": "tasa_sudoracion__de",
+   "modulo": "tasa_sudoracion",
+   "descripcion": "Schweißrate in Litern pro Stunde und Verlust an Körpermasse aus Gewicht vorher und nachher, Getrunkenem und Urin.",
+   "fuente": "Publicación científica (no organismo oficial): McDermott BP et al. (2017), National Athletic Trainers' Association Position Statement: Fluid Replacement for the Physically Active, J Athl Train 52(9)",
+   "url_fuente": "https://doi.org/10.4085/1062-6050-52.9.02",
+   "tipo_fuente": "publicacion_cientifica",
+   "formula": "Verlust = Gewicht vorher − nachher + Getrunkenes − Urin; Rate = Verlust / Stunden; % = (vorher − nachher) / vorher · 100",
+   "verificado_el": "2026-12-22",
+   "avisos_obligatorios": [
+    "Ersetzt keine medizinische Fachperson"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso_antes": 70,
+      "peso_despues": 69,
+      "liquido": 0.5,
+      "orina": 0,
+      "duracion": 60
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "tasa": 1.5,
+      "sudor": 1.5,
+      "perdida_pct": 1.4286,
+      "supera": 0
+     },
+     "origen": "A mano con la fórmula de la publicación: 70−69+0,5=1,5 L en 1 h; 1/70=1,4286 %"
+    },
+    {
+     "entrada": {
+      "peso_antes": 80,
+      "peso_despues": 78,
+      "liquido": 1,
+      "orina": 0.2,
+      "duracion": 90
+     },
+     "esperado": 1.8667,
+     "esperado_detalle": {
+      "tasa": 1.8667,
+      "sudor": 2.8,
+      "perdida_pct": 2.5,
+      "supera": 1
+     },
+     "origen": "A mano: 2+1−0,2=2,8 L; 2,8/1,5=1,8667; 2/80=2,5 %"
+    },
+    {
+     "entrada": {
+      "peso_antes": 60,
+      "peso_despues": 60,
+      "liquido": 0.6,
+      "orina": 0,
+      "duracion": 60
+     },
+     "esperado": 0.6,
+     "esperado_detalle": {
+      "tasa": 0.6,
+      "sudor": 0.6,
+      "perdida_pct": 0,
+      "supera": 0
+     },
+     "origen": "Límite a mano: sin cambio de peso, el sudor es lo bebido"
+    },
+    {
+     "entrada": {
+      "peso_antes": 70,
+      "peso_despues": 70.3,
+      "liquido": 1.2,
+      "orina": 0,
+      "duracion": 120
+     },
+     "esperado": 0.45,
+     "esperado_detalle": {
+      "tasa": 0.45,
+      "sudor": 0.9,
+      "perdida_pct": -0.4286,
+      "supera": 0
+     },
+     "origen": "Límite a mano: gana 0,3 kg; sudor 1,2−0,3=0,9 L en 2 h"
+    },
+    {
+     "entrada": {
+      "peso_antes": 100,
+      "peso_despues": 98,
+      "liquido": 0,
+      "orina": 0,
+      "duracion": 30
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "tasa": 4,
+      "sudor": 2,
+      "perdida_pct": 2,
+      "supera": 0
+     },
+     "origen": "Límite a mano: exactamente 2 %, no lo supera; 2 L en 0,5 h"
+    },
+    {
+     "entrada": {
+      "peso_antes": 90,
+      "peso_despues": 87,
+      "liquido": 1.5,
+      "orina": 0,
+      "duracion": 180
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "tasa": 1.5,
+      "sudor": 4.5,
+      "perdida_pct": 3.3333,
+      "supera": 1
+     },
+     "origen": "A mano: 3+1,5=4,5 L en 3 h; 3/90=3,3333 %"
+    },
+    {
+     "entrada": {
+      "peso_antes": 75,
+      "peso_despues": 73.5,
+      "liquido": 0.75,
+      "orina": 0.25,
+      "duracion": 45
+     },
+     "esperado": 2.6667,
+     "esperado_detalle": {
+      "tasa": 2.6667,
+      "sudor": 2,
+      "perdida_pct": 2,
+      "supera": 0
+     },
+     "origen": "A mano: 1,5+0,75−0,25=2 L en 0,75 h; 1,5/75=2 %"
+    }
+   ],
+   "referencias": [
+    "McDermott BP, Anderson SA, Armstrong LE, Casa DJ, Cheuvront SN, Cooper L, Kenney WL, O'Connor FG, Roberts WO (2017). National Athletic Trainers' Association Position Statement: Fluid Replacement for the Physically Active. Journal of Athletic Training 52(9). https://doi.org/10.4085/1062-6050-52.9.02 (texto abierto en PMC5634236 el 22/12/2026: pérdida de sudor = masa antes − masa después + líquido − orina, dividida entre la duración; no perder más del 2 % de la masa corporal)"
+   ],
+   "calculadora": "tasa_sudoracion",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "tasa_sudoracion__en-gb",
+   "modulo": "tasa_sudoracion",
+   "descripcion": "Sweat rate in litres per hour and percent body mass lost from weight before and after exercise, fluid and urine.",
+   "fuente": "Publicación científica (no organismo oficial): McDermott BP et al. (2017), National Athletic Trainers' Association Position Statement: Fluid Replacement for the Physically Active, J Athl Train 52(9)",
+   "url_fuente": "https://doi.org/10.4085/1062-6050-52.9.02",
+   "tipo_fuente": "publicacion_cientifica",
+   "formula": "Sweat loss = weight before − after + fluid − urine; rate = loss / hours; % = (before − after) / before · 100",
+   "verificado_el": "2026-12-22",
+   "avisos_obligatorios": [
+    "does not replace a health professional"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso_antes": 70,
+      "peso_despues": 69,
+      "liquido": 0.5,
+      "orina": 0,
+      "duracion": 60
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "tasa": 1.5,
+      "sudor": 1.5,
+      "perdida_pct": 1.4286,
+      "supera": 0
+     },
+     "origen": "A mano con la fórmula de la publicación: 70−69+0,5=1,5 L en 1 h; 1/70=1,4286 %"
+    },
+    {
+     "entrada": {
+      "peso_antes": 80,
+      "peso_despues": 78,
+      "liquido": 1,
+      "orina": 0.2,
+      "duracion": 90
+     },
+     "esperado": 1.8667,
+     "esperado_detalle": {
+      "tasa": 1.8667,
+      "sudor": 2.8,
+      "perdida_pct": 2.5,
+      "supera": 1
+     },
+     "origen": "A mano: 2+1−0,2=2,8 L; 2,8/1,5=1,8667; 2/80=2,5 %"
+    },
+    {
+     "entrada": {
+      "peso_antes": 60,
+      "peso_despues": 60,
+      "liquido": 0.6,
+      "orina": 0,
+      "duracion": 60
+     },
+     "esperado": 0.6,
+     "esperado_detalle": {
+      "tasa": 0.6,
+      "sudor": 0.6,
+      "perdida_pct": 0,
+      "supera": 0
+     },
+     "origen": "Límite a mano: sin cambio de peso, el sudor es lo bebido"
+    },
+    {
+     "entrada": {
+      "peso_antes": 70,
+      "peso_despues": 70.3,
+      "liquido": 1.2,
+      "orina": 0,
+      "duracion": 120
+     },
+     "esperado": 0.45,
+     "esperado_detalle": {
+      "tasa": 0.45,
+      "sudor": 0.9,
+      "perdida_pct": -0.4286,
+      "supera": 0
+     },
+     "origen": "Límite a mano: gana 0,3 kg; sudor 1,2−0,3=0,9 L en 2 h"
+    },
+    {
+     "entrada": {
+      "peso_antes": 100,
+      "peso_despues": 98,
+      "liquido": 0,
+      "orina": 0,
+      "duracion": 30
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "tasa": 4,
+      "sudor": 2,
+      "perdida_pct": 2,
+      "supera": 0
+     },
+     "origen": "Límite a mano: exactamente 2 %, no lo supera; 2 L en 0,5 h"
+    },
+    {
+     "entrada": {
+      "peso_antes": 90,
+      "peso_despues": 87,
+      "liquido": 1.5,
+      "orina": 0,
+      "duracion": 180
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "tasa": 1.5,
+      "sudor": 4.5,
+      "perdida_pct": 3.3333,
+      "supera": 1
+     },
+     "origen": "A mano: 3+1,5=4,5 L en 3 h; 3/90=3,3333 %"
+    },
+    {
+     "entrada": {
+      "peso_antes": 75,
+      "peso_despues": 73.5,
+      "liquido": 0.75,
+      "orina": 0.25,
+      "duracion": 45
+     },
+     "esperado": 2.6667,
+     "esperado_detalle": {
+      "tasa": 2.6667,
+      "sudor": 2,
+      "perdida_pct": 2,
+      "supera": 0
+     },
+     "origen": "A mano: 1,5+0,75−0,25=2 L en 0,75 h; 1,5/75=2 %"
+    }
+   ],
+   "referencias": [
+    "McDermott BP, Anderson SA, Armstrong LE, Casa DJ, Cheuvront SN, Cooper L, Kenney WL, O'Connor FG, Roberts WO (2017). National Athletic Trainers' Association Position Statement: Fluid Replacement for the Physically Active. Journal of Athletic Training 52(9). https://doi.org/10.4085/1062-6050-52.9.02 (texto abierto en PMC5634236 el 22/12/2026: pérdida de sudor = masa antes − masa después + líquido − orina, dividida entre la duración; no perder más del 2 % de la masa corporal)"
+   ],
+   "calculadora": "tasa_sudoracion",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "tasa_sudoracion__en-us",
+   "modulo": "tasa_sudoracion",
+   "descripcion": "Sweat rate and percent body mass lost from weight before and after exercise, fluid and urine, in pounds and fluid ounces.",
+   "fuente": "Publicación científica (no organismo oficial): McDermott BP et al. (2017), National Athletic Trainers' Association Position Statement: Fluid Replacement for the Physically Active, J Athl Train 52(9)",
+   "url_fuente": "https://doi.org/10.4085/1062-6050-52.9.02",
+   "tipo_fuente": "publicacion_cientifica",
+   "formula": "Sweat loss = weight before − after + fluid − urine; rate = loss / hours; % = (before − after) / before · 100",
+   "verificado_el": "2026-12-22",
+   "avisos_obligatorios": [
+    "does not replace a health professional"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso_antes": 70,
+      "peso_despues": 69,
+      "liquido": 0.5,
+      "orina": 0,
+      "duracion": 60
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "tasa": 1.5,
+      "sudor": 1.5,
+      "perdida_pct": 1.4286,
+      "supera": 0
+     },
+     "origen": "A mano con la fórmula de la publicación: 70−69+0,5=1,5 L en 1 h; 1/70=1,4286 %"
+    },
+    {
+     "entrada": {
+      "peso_antes": 80,
+      "peso_despues": 78,
+      "liquido": 1,
+      "orina": 0.2,
+      "duracion": 90
+     },
+     "esperado": 1.8667,
+     "esperado_detalle": {
+      "tasa": 1.8667,
+      "sudor": 2.8,
+      "perdida_pct": 2.5,
+      "supera": 1
+     },
+     "origen": "A mano: 2+1−0,2=2,8 L; 2,8/1,5=1,8667; 2/80=2,5 %"
+    },
+    {
+     "entrada": {
+      "peso_antes": 60,
+      "peso_despues": 60,
+      "liquido": 0.6,
+      "orina": 0,
+      "duracion": 60
+     },
+     "esperado": 0.6,
+     "esperado_detalle": {
+      "tasa": 0.6,
+      "sudor": 0.6,
+      "perdida_pct": 0,
+      "supera": 0
+     },
+     "origen": "Límite a mano: sin cambio de peso, el sudor es lo bebido"
+    },
+    {
+     "entrada": {
+      "peso_antes": 70,
+      "peso_despues": 70.3,
+      "liquido": 1.2,
+      "orina": 0,
+      "duracion": 120
+     },
+     "esperado": 0.45,
+     "esperado_detalle": {
+      "tasa": 0.45,
+      "sudor": 0.9,
+      "perdida_pct": -0.4286,
+      "supera": 0
+     },
+     "origen": "Límite a mano: gana 0,3 kg; sudor 1,2−0,3=0,9 L en 2 h"
+    },
+    {
+     "entrada": {
+      "peso_antes": 100,
+      "peso_despues": 98,
+      "liquido": 0,
+      "orina": 0,
+      "duracion": 30
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "tasa": 4,
+      "sudor": 2,
+      "perdida_pct": 2,
+      "supera": 0
+     },
+     "origen": "Límite a mano: exactamente 2 %, no lo supera; 2 L en 0,5 h"
+    },
+    {
+     "entrada": {
+      "peso_antes": 90,
+      "peso_despues": 87,
+      "liquido": 1.5,
+      "orina": 0,
+      "duracion": 180
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "tasa": 1.5,
+      "sudor": 4.5,
+      "perdida_pct": 3.3333,
+      "supera": 1
+     },
+     "origen": "A mano: 3+1,5=4,5 L en 3 h; 3/90=3,3333 %"
+    },
+    {
+     "entrada": {
+      "peso_antes": 75,
+      "peso_despues": 73.5,
+      "liquido": 0.75,
+      "orina": 0.25,
+      "duracion": 45
+     },
+     "esperado": 2.6667,
+     "esperado_detalle": {
+      "tasa": 2.6667,
+      "sudor": 2,
+      "perdida_pct": 2,
+      "supera": 0
+     },
+     "origen": "A mano: 1,5+0,75−0,25=2 L en 0,75 h; 1,5/75=2 %"
+    }
+   ],
+   "referencias": [
+    "McDermott BP, Anderson SA, Armstrong LE, Casa DJ, Cheuvront SN, Cooper L, Kenney WL, O'Connor FG, Roberts WO (2017). National Athletic Trainers' Association Position Statement: Fluid Replacement for the Physically Active. Journal of Athletic Training 52(9). https://doi.org/10.4085/1062-6050-52.9.02 (texto abierto en PMC5634236 el 22/12/2026: pérdida de sudor = masa antes − masa después + líquido − orina, dividida entre la duración; no perder más del 2 % de la masa corporal)",
+    "NIST SP 811, apéndice B.9 (abierto el 22/12/2026): 1 lb = 0,45359237 kg; 1 fl oz (EE. UU.) = 29,5735 mL. https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9"
+   ],
+   "calculadora": "tasa_sudoracion",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "tasa_sudoracion__fr",
+   "modulo": "tasa_sudoracion",
+   "descripcion": "Taux de sudation en L/h et pourcentage de masse corporelle perdue à partir du poids avant et après l’exercice, de la boisson et de l’urine.",
+   "fuente": "Publicación científica (no organismo oficial): McDermott BP et al. (2017), National Athletic Trainers' Association Position Statement: Fluid Replacement for the Physically Active, J Athl Train 52(9)",
+   "url_fuente": "https://doi.org/10.4085/1062-6050-52.9.02",
+   "tipo_fuente": "publicacion_cientifica",
+   "formula": "Perte = poids avant − après + boisson − urine ; taux = perte / heures ; % = (avant − après) / avant · 100",
+   "verificado_el": "2026-12-22",
+   "avisos_obligatorios": [
+    "ne remplace pas un professionnel de santé"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso_antes": 70,
+      "peso_despues": 69,
+      "liquido": 0.5,
+      "orina": 0,
+      "duracion": 60
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "tasa": 1.5,
+      "sudor": 1.5,
+      "perdida_pct": 1.4286,
+      "supera": 0
+     },
+     "origen": "A mano con la fórmula de la publicación: 70−69+0,5=1,5 L en 1 h; 1/70=1,4286 %"
+    },
+    {
+     "entrada": {
+      "peso_antes": 80,
+      "peso_despues": 78,
+      "liquido": 1,
+      "orina": 0.2,
+      "duracion": 90
+     },
+     "esperado": 1.8667,
+     "esperado_detalle": {
+      "tasa": 1.8667,
+      "sudor": 2.8,
+      "perdida_pct": 2.5,
+      "supera": 1
+     },
+     "origen": "A mano: 2+1−0,2=2,8 L; 2,8/1,5=1,8667; 2/80=2,5 %"
+    },
+    {
+     "entrada": {
+      "peso_antes": 60,
+      "peso_despues": 60,
+      "liquido": 0.6,
+      "orina": 0,
+      "duracion": 60
+     },
+     "esperado": 0.6,
+     "esperado_detalle": {
+      "tasa": 0.6,
+      "sudor": 0.6,
+      "perdida_pct": 0,
+      "supera": 0
+     },
+     "origen": "Límite a mano: sin cambio de peso, el sudor es lo bebido"
+    },
+    {
+     "entrada": {
+      "peso_antes": 70,
+      "peso_despues": 70.3,
+      "liquido": 1.2,
+      "orina": 0,
+      "duracion": 120
+     },
+     "esperado": 0.45,
+     "esperado_detalle": {
+      "tasa": 0.45,
+      "sudor": 0.9,
+      "perdida_pct": -0.4286,
+      "supera": 0
+     },
+     "origen": "Límite a mano: gana 0,3 kg; sudor 1,2−0,3=0,9 L en 2 h"
+    },
+    {
+     "entrada": {
+      "peso_antes": 100,
+      "peso_despues": 98,
+      "liquido": 0,
+      "orina": 0,
+      "duracion": 30
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "tasa": 4,
+      "sudor": 2,
+      "perdida_pct": 2,
+      "supera": 0
+     },
+     "origen": "Límite a mano: exactamente 2 %, no lo supera; 2 L en 0,5 h"
+    },
+    {
+     "entrada": {
+      "peso_antes": 90,
+      "peso_despues": 87,
+      "liquido": 1.5,
+      "orina": 0,
+      "duracion": 180
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "tasa": 1.5,
+      "sudor": 4.5,
+      "perdida_pct": 3.3333,
+      "supera": 1
+     },
+     "origen": "A mano: 3+1,5=4,5 L en 3 h; 3/90=3,3333 %"
+    },
+    {
+     "entrada": {
+      "peso_antes": 75,
+      "peso_despues": 73.5,
+      "liquido": 0.75,
+      "orina": 0.25,
+      "duracion": 45
+     },
+     "esperado": 2.6667,
+     "esperado_detalle": {
+      "tasa": 2.6667,
+      "sudor": 2,
+      "perdida_pct": 2,
+      "supera": 0
+     },
+     "origen": "A mano: 1,5+0,75−0,25=2 L en 0,75 h; 1,5/75=2 %"
+    }
+   ],
+   "referencias": [
+    "McDermott BP, Anderson SA, Armstrong LE, Casa DJ, Cheuvront SN, Cooper L, Kenney WL, O'Connor FG, Roberts WO (2017). National Athletic Trainers' Association Position Statement: Fluid Replacement for the Physically Active. Journal of Athletic Training 52(9). https://doi.org/10.4085/1062-6050-52.9.02 (texto abierto en PMC5634236 el 22/12/2026: pérdida de sudor = masa antes − masa después + líquido − orina, dividida entre la duración; no perder más del 2 % de la masa corporal)"
+   ],
+   "calculadora": "tasa_sudoracion",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "tasa_sudoracion__it",
+   "modulo": "tasa_sudoracion",
+   "descripcion": "Tasso di sudorazione in L/h e percentuale di massa corporea persa da peso prima e dopo l’esercizio, liquidi e urina.",
+   "fuente": "Publicación científica (no organismo oficial): McDermott BP et al. (2017), National Athletic Trainers' Association Position Statement: Fluid Replacement for the Physically Active, J Athl Train 52(9)",
+   "url_fuente": "https://doi.org/10.4085/1062-6050-52.9.02",
+   "tipo_fuente": "publicacion_cientifica",
+   "formula": "Sudore = peso prima − dopo + liquidi − urina; tasso = sudore / ore; % = (prima − dopo) / prima · 100",
+   "verificado_el": "2026-12-22",
+   "avisos_obligatorios": [
+    "non sostituisce un professionista sanitario"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "peso_antes": 70,
+      "peso_despues": 69,
+      "liquido": 0.5,
+      "orina": 0,
+      "duracion": 60
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "tasa": 1.5,
+      "sudor": 1.5,
+      "perdida_pct": 1.4286,
+      "supera": 0
+     },
+     "origen": "A mano con la fórmula de la publicación: 70−69+0,5=1,5 L en 1 h; 1/70=1,4286 %"
+    },
+    {
+     "entrada": {
+      "peso_antes": 80,
+      "peso_despues": 78,
+      "liquido": 1,
+      "orina": 0.2,
+      "duracion": 90
+     },
+     "esperado": 1.8667,
+     "esperado_detalle": {
+      "tasa": 1.8667,
+      "sudor": 2.8,
+      "perdida_pct": 2.5,
+      "supera": 1
+     },
+     "origen": "A mano: 2+1−0,2=2,8 L; 2,8/1,5=1,8667; 2/80=2,5 %"
+    },
+    {
+     "entrada": {
+      "peso_antes": 60,
+      "peso_despues": 60,
+      "liquido": 0.6,
+      "orina": 0,
+      "duracion": 60
+     },
+     "esperado": 0.6,
+     "esperado_detalle": {
+      "tasa": 0.6,
+      "sudor": 0.6,
+      "perdida_pct": 0,
+      "supera": 0
+     },
+     "origen": "Límite a mano: sin cambio de peso, el sudor es lo bebido"
+    },
+    {
+     "entrada": {
+      "peso_antes": 70,
+      "peso_despues": 70.3,
+      "liquido": 1.2,
+      "orina": 0,
+      "duracion": 120
+     },
+     "esperado": 0.45,
+     "esperado_detalle": {
+      "tasa": 0.45,
+      "sudor": 0.9,
+      "perdida_pct": -0.4286,
+      "supera": 0
+     },
+     "origen": "Límite a mano: gana 0,3 kg; sudor 1,2−0,3=0,9 L en 2 h"
+    },
+    {
+     "entrada": {
+      "peso_antes": 100,
+      "peso_despues": 98,
+      "liquido": 0,
+      "orina": 0,
+      "duracion": 30
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "tasa": 4,
+      "sudor": 2,
+      "perdida_pct": 2,
+      "supera": 0
+     },
+     "origen": "Límite a mano: exactamente 2 %, no lo supera; 2 L en 0,5 h"
+    },
+    {
+     "entrada": {
+      "peso_antes": 90,
+      "peso_despues": 87,
+      "liquido": 1.5,
+      "orina": 0,
+      "duracion": 180
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "tasa": 1.5,
+      "sudor": 4.5,
+      "perdida_pct": 3.3333,
+      "supera": 1
+     },
+     "origen": "A mano: 3+1,5=4,5 L en 3 h; 3/90=3,3333 %"
+    },
+    {
+     "entrada": {
+      "peso_antes": 75,
+      "peso_despues": 73.5,
+      "liquido": 0.75,
+      "orina": 0.25,
+      "duracion": 45
+     },
+     "esperado": 2.6667,
+     "esperado_detalle": {
+      "tasa": 2.6667,
+      "sudor": 2,
+      "perdida_pct": 2,
+      "supera": 0
+     },
+     "origen": "A mano: 1,5+0,75−0,25=2 L en 0,75 h; 1,5/75=2 %"
+    }
+   ],
+   "referencias": [
+    "McDermott BP, Anderson SA, Armstrong LE, Casa DJ, Cheuvront SN, Cooper L, Kenney WL, O'Connor FG, Roberts WO (2017). National Athletic Trainers' Association Position Statement: Fluid Replacement for the Physically Active. Journal of Athletic Training 52(9). https://doi.org/10.4085/1062-6050-52.9.02 (texto abierto en PMC5634236 el 22/12/2026: pérdida de sudor = masa antes − masa después + líquido − orina, dividida entre la duración; no perder más del 2 % de la masa corporal)"
+   ],
+   "calculadora": "tasa_sudoracion",
    "idioma": "it",
    "pais": "IT"
   }

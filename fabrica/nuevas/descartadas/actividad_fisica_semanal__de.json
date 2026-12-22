@@ -1,0 +1,175 @@
+{
+ "formula": {
+  "id": "actividad_fisica_semanal__de",
+  "modulo": "actividad_fisica_semanal",
+  "descripcion": "Gleichwertige Bewegungsminuten pro Woche (moderat + 2 × intensiv) im Vergleich zur Empfehlung für Erwachsene, plus Krafttage.",
+  "fuente": "Bundesministerium für Gesundheit, «Bewegungsförderung bei Erwachsenen (18-64 Jahre) in Deutschland», Bestandsaufnahme (Kurzversion)",
+  "url_fuente": "https://bundesgesundheitsministerium.de/fileadmin/Dateien/5_Publikationen/Praevention/Kurzberichte/Kurzversion_-_Erwachsene.pdf",
+  "tipo_fuente": "oficial",
+  "formula": "Gleichwertige Minuten = moderat + 2 × intensiv; Richtwert ≥ 150 (150-300), Kraft ≥ 2 Tage",
+  "verificado_el": "2026-12-22",
+  "avisos_obligatorios": [
+   "Ersetzt keine medizinische Fachperson"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "moderado": 90,
+     "vigoroso": 20,
+     "fuerza": 1
+    },
+    "esperado": 130,
+    "esperado_detalle": {
+     "equivalentes": 130,
+     "porcentaje": 86.6667,
+     "faltan": 20,
+     "categoria": 0,
+     "cumple_fuerza": 0
+    },
+    "origen": "A mano: 90+2·20=130; 130/150=86,6667 %; faltan 20; 1 día < 2"
+   },
+   {
+    "entrada": {
+     "moderado": 150,
+     "vigoroso": 0,
+     "fuerza": 2
+    },
+    "esperado": 150,
+    "esperado_detalle": {
+     "equivalentes": 150,
+     "porcentaje": 100,
+     "faltan": 0,
+     "categoria": 1,
+     "cumple_fuerza": 1
+    },
+    "origen": "Límite a mano: exactamente el mínimo de 150 y 2 días"
+   },
+   {
+    "entrada": {
+     "moderado": 0,
+     "vigoroso": 75,
+     "fuerza": 2
+    },
+    "esperado": 150,
+    "esperado_detalle": {
+     "equivalentes": 150,
+     "porcentaje": 100,
+     "faltan": 0,
+     "categoria": 1,
+     "cumple_fuerza": 1
+    },
+    "origen": "Equivalencia citada por la fuente: 75 vigorosos = 150 moderados"
+   },
+   {
+    "entrada": {
+     "moderado": 0,
+     "vigoroso": 0,
+     "fuerza": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "equivalentes": 0,
+     "porcentaje": 0,
+     "faltan": 150,
+     "categoria": 0,
+     "cumple_fuerza": 0
+    },
+    "origen": "Límite a mano: sin actividad"
+   },
+   {
+    "entrada": {
+     "moderado": 149,
+     "vigoroso": 0,
+     "fuerza": 7
+    },
+    "esperado": 149,
+    "esperado_detalle": {
+     "equivalentes": 149,
+     "porcentaje": 99.3333,
+     "faltan": 1,
+     "categoria": 0,
+     "cumple_fuerza": 1
+    },
+    "origen": "Límite a mano: un minuto por debajo del mínimo"
+   },
+   {
+    "entrada": {
+     "moderado": 300,
+     "vigoroso": 0,
+     "fuerza": 3
+    },
+    "esperado": 300,
+    "esperado_detalle": {
+     "equivalentes": 300,
+     "porcentaje": 200,
+     "faltan": 0,
+     "categoria": 1,
+     "cumple_fuerza": 1
+    },
+    "origen": "Límite a mano: 300 sigue en el rango 150-300"
+   },
+   {
+    "entrada": {
+     "moderado": 200,
+     "vigoroso": 60,
+     "fuerza": 4
+    },
+    "esperado": 320,
+    "esperado_detalle": {
+     "equivalentes": 320,
+     "porcentaje": 213.3333,
+     "faltan": 0,
+     "categoria": 2,
+     "cumple_fuerza": 1
+    },
+    "origen": "A mano: 200+120=320, más de 300"
+   },
+   {
+    "entrada": {
+     "moderado": 0,
+     "vigoroso": 151,
+     "fuerza": 0
+    },
+    "esperado": 302,
+    "esperado_detalle": {
+     "equivalentes": 302,
+     "porcentaje": 201.3333,
+     "faltan": 0,
+     "categoria": 2,
+     "cumple_fuerza": 0
+    },
+    "origen": "A mano: 2·151=302; 302/150=201,3333 %"
+   }
+  ],
+  "referencias": [
+   "Bundesministerium für Gesundheit, «Bewegungsförderung bei Erwachsenen (18-64 Jahre) in Deutschland», Bestandsaufnahme (Kurzversion). https://bundesgesundheitsministerium.de/fileadmin/Dateien/5_Publikationen/Praevention/Kurzberichte/Kurzversion_-_Erwachsene.pdf (abierto el 22/12/2026: 150-300 Minuten moderat oder 75-150 Minuten höher pro Woche; Muskelkräftigung an mindestens zwei Tagen)",
+   "WHO, «Physical activity», recomendaciones para adultos de 18 a 64 años. https://www.who.int/initiatives/behealthy/physical-activity (abierta el 22/12/2026: 150 min moderados o 75 vigorosos o combinación equivalente; 300 para más beneficios; fuerza 2 días o más)"
+  ],
+  "calculadora": "actividad_fisica_semanal",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-actividad-fisica-semanal-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "actividad_fisica_semanal__de",
+  "slug": "rechner-bewegung-pro-woche",
+  "titulo_provisional": "Bewegungsrechner: Erreichst du 150 Minuten pro Woche?",
+  "palabras_clave": [
+   "wie viel sport pro woche",
+   "150 minuten bewegung pro woche",
+   "bewegungsempfehlungen erwachsene",
+   "moderate und intensive bewegung rechner",
+   "sport pro woche rechner",
+   "krafttraining wie oft pro woche",
+   "who bewegungsempfehlung"
+  ],
+  "grupo": "actividad_fisica_semanal",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": [
+  "bundesgesundheitsministerium.de"
+ ]
+}
