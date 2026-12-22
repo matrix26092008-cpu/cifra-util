@@ -1,0 +1,204 @@
+{
+ "calculadora": {
+  "id": "tasa_sudoracion__en-us",
+  "modulo": "tasa_sudoracion",
+  "descripcion": "Sweat rate and percent body mass lost from weight before and after exercise, fluid and urine, in pounds and fluid ounces.",
+  "fuente": "Publicación científica (no organismo oficial): McDermott BP et al. (2017), National Athletic Trainers' Association Position Statement: Fluid Replacement for the Physically Active, J Athl Train 52(9)",
+  "url_fuente": "https://doi.org/10.4085/1062-6050-52.9.02",
+  "tipo_fuente": "publicacion_cientifica",
+  "formula": "Sweat loss = weight before − after + fluid − urine; rate = loss / hours; % = (before − after) / before · 100",
+  "verificado_el": "2026-12-22",
+  "avisos_obligatorios": [
+   "does not replace a health professional"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "peso_antes": 70,
+     "peso_despues": 69,
+     "liquido": 0.5,
+     "orina": 0,
+     "duracion": 60
+    },
+    "esperado": 1.5,
+    "esperado_detalle": {
+     "tasa": 1.5,
+     "sudor": 1.5,
+     "perdida_pct": 1.4286,
+     "supera": 0
+    },
+    "origen": "A mano con la fórmula de la publicación: 70−69+0,5=1,5 L en 1 h; 1/70=1,4286 %"
+   },
+   {
+    "entrada": {
+     "peso_antes": 80,
+     "peso_despues": 78,
+     "liquido": 1,
+     "orina": 0.2,
+     "duracion": 90
+    },
+    "esperado": 1.8667,
+    "esperado_detalle": {
+     "tasa": 1.8667,
+     "sudor": 2.8,
+     "perdida_pct": 2.5,
+     "supera": 1
+    },
+    "origen": "A mano: 2+1−0,2=2,8 L; 2,8/1,5=1,8667; 2/80=2,5 %"
+   },
+   {
+    "entrada": {
+     "peso_antes": 60,
+     "peso_despues": 60,
+     "liquido": 0.6,
+     "orina": 0,
+     "duracion": 60
+    },
+    "esperado": 0.6,
+    "esperado_detalle": {
+     "tasa": 0.6,
+     "sudor": 0.6,
+     "perdida_pct": 0,
+     "supera": 0
+    },
+    "origen": "Límite a mano: sin cambio de peso, el sudor es lo bebido"
+   },
+   {
+    "entrada": {
+     "peso_antes": 70,
+     "peso_despues": 70.3,
+     "liquido": 1.2,
+     "orina": 0,
+     "duracion": 120
+    },
+    "esperado": 0.45,
+    "esperado_detalle": {
+     "tasa": 0.45,
+     "sudor": 0.9,
+     "perdida_pct": -0.4286,
+     "supera": 0
+    },
+    "origen": "Límite a mano: gana 0,3 kg; sudor 1,2−0,3=0,9 L en 2 h"
+   },
+   {
+    "entrada": {
+     "peso_antes": 100,
+     "peso_despues": 98,
+     "liquido": 0,
+     "orina": 0,
+     "duracion": 30
+    },
+    "esperado": 4,
+    "esperado_detalle": {
+     "tasa": 4,
+     "sudor": 2,
+     "perdida_pct": 2,
+     "supera": 0
+    },
+    "origen": "Límite a mano: exactamente 2 %, no lo supera; 2 L en 0,5 h"
+   },
+   {
+    "entrada": {
+     "peso_antes": 90,
+     "peso_despues": 87,
+     "liquido": 1.5,
+     "orina": 0,
+     "duracion": 180
+    },
+    "esperado": 1.5,
+    "esperado_detalle": {
+     "tasa": 1.5,
+     "sudor": 4.5,
+     "perdida_pct": 3.3333,
+     "supera": 1
+    },
+    "origen": "A mano: 3+1,5=4,5 L en 3 h; 3/90=3,3333 %"
+   },
+   {
+    "entrada": {
+     "peso_antes": 75,
+     "peso_despues": 73.5,
+     "liquido": 0.75,
+     "orina": 0.25,
+     "duracion": 45
+    },
+    "esperado": 2.6667,
+    "esperado_detalle": {
+     "tasa": 2.6667,
+     "sudor": 2,
+     "perdida_pct": 2,
+     "supera": 0
+    },
+    "origen": "A mano: 1,5+0,75−0,25=2 L en 0,75 h; 1,5/75=2 %"
+   }
+  ],
+  "referencias": [
+   "McDermott BP, Anderson SA, Armstrong LE, Casa DJ, Cheuvront SN, Cooper L, Kenney WL, O'Connor FG, Roberts WO (2017). National Athletic Trainers' Association Position Statement: Fluid Replacement for the Physically Active. Journal of Athletic Training 52(9). https://doi.org/10.4085/1062-6050-52.9.02 (texto abierto en PMC5634236 el 22/12/2026: pérdida de sudor = masa antes − masa después + líquido − orina, dividida entre la duración; no perder más del 2 % de la masa corporal)",
+   "NIST SP 811, apéndice B.9 (abierto el 22/12/2026): 1 lb = 0,45359237 kg; 1 fl oz (EE. UU.) = 29,5735 mL. https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9"
+  ],
+  "calculadora": "tasa_sudoracion",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "cifras_citables": [
+  -0.4286,
+  -0.428571429,
+  0.0,
+  0.2,
+  0.25,
+  0.428571429,
+  0.4286,
+  0.45,
+  0.45359237,
+  0.5,
+  0.6,
+  0.75,
+  0.9,
+  1.0,
+  1.2,
+  1.428571429,
+  1.4286,
+  1.5,
+  1.8666666666666665,
+  1.8667,
+  2.0,
+  2.5,
+  2.6666666666666665,
+  2.6667,
+  2.8,
+  3.3333,
+  3.333333333,
+  4.0,
+  4.5,
+  9.0,
+  10.0,
+  12.0,
+  22.0,
+  29.5735,
+  30.0,
+  45.0,
+  52.0,
+  60.0,
+  69.0,
+  70.0,
+  70.3,
+  73.5,
+  75.0,
+  78.0,
+  80.0,
+  87.0,
+  90.0,
+  98.0,
+  100.0,
+  120.0,
+  180.0,
+  811.0,
+  1062.0,
+  2017.0,
+  2026.0,
+  6050.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-22"
+}
