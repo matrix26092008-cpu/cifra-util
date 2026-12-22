@@ -1,0 +1,204 @@
+{
+ "formula": {
+  "id": "matrices__de",
+  "descripcion": "2×2- und 3×3-Matrizen: Determinante und inverse Matrix.",
+  "fuente": "Kultusministerkonferenz, Bildungsstandards im Fach Mathematik für die Allgemeine Hochschulreife (2012), Alternative A1: „mathematische Prozesse durch Matrizen unter Nutzung von Matrizenmultiplikation und inversen Matrizen beschreiben“",
+  "url_fuente": "https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2012/2012_10_18-Bildungsstandards-Mathe-Abi.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Kultusministerkonferenz, Bildungsstandards im Fach Mathematik für die Allgemeine Hochschulreife (2012), Alternative A1: „mathematische Prozesse durch Matrizen unter Nutzung von Matrizenmultiplikation und inversen Matrizen beschreiben“. https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2012/2012_10_18-Bildungsstandards-Mathe-Abi.pdf (leído el 22/12/2026)."
+  ],
+  "formula": "det 2×2 = a11·a22 − a12·a21; 3×3 por adjuntos; A⁻¹ = adj(A)ᵀ / det(A) si det(A) ≠ 0.",
+  "verificado_el": "2026-12-22",
+  "modulo": "matrices",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "n": 2,
+     "a11": 4,
+     "a12": 7,
+     "a21": 2,
+     "a22": 6
+    },
+    "esperado": 10,
+    "origen": "A mano: 4·6 − 7·2 = 10; inversa (6, −7; −2, 4)/10",
+    "esperado_detalle": {
+     "det": 10,
+     "invertible": 1,
+     "i11": 0.6,
+     "i12": -0.7,
+     "i21": -0.2,
+     "i22": 0.4
+    }
+   },
+   {
+    "entrada": {
+     "n": 2,
+     "a11": 1,
+     "a12": 2,
+     "a21": 3,
+     "a22": 4
+    },
+    "esperado": -2,
+    "origen": "A mano: 1·4 − 2·3 = −2; inversa (4, −2; −3, 1)/(−2)",
+    "esperado_detalle": {
+     "det": -2,
+     "invertible": 1,
+     "i11": -2,
+     "i12": 1,
+     "i21": 1.5,
+     "i22": -0.5
+    }
+   },
+   {
+    "entrada": {
+     "n": 2,
+     "a11": 2,
+     "a12": 4,
+     "a21": 1,
+     "a22": 2
+    },
+    "esperado": 0,
+    "origen": "Caso límite singular: 2·2 − 4·1 = 0 (filas proporcionales)",
+    "esperado_detalle": {
+     "det": 0,
+     "invertible": 0
+    }
+   },
+   {
+    "entrada": {
+     "n": 3,
+     "a11": 1,
+     "a12": 2,
+     "a13": 3,
+     "a21": 0,
+     "a22": 1,
+     "a23": 4,
+     "a31": 5,
+     "a32": 6,
+     "a33": 0
+    },
+    "esperado": 1,
+    "origen": "A mano: 1·(−24) − 2·(−20) + 3·(−5) = 1; inversa = adjunta traspuesta; A·A⁻¹ = I",
+    "esperado_detalle": {
+     "det": 1,
+     "invertible": 1,
+     "i11": -24,
+     "i12": 18,
+     "i13": 5,
+     "i21": 20,
+     "i22": -15,
+     "i23": -4,
+     "i31": -5,
+     "i32": 4,
+     "i33": 1
+    }
+   },
+   {
+    "entrada": {
+     "n": 3,
+     "a11": 2,
+     "a12": 0,
+     "a13": 0,
+     "a21": 0,
+     "a22": 4,
+     "a23": 0,
+     "a31": 0,
+     "a32": 0,
+     "a33": 5
+    },
+    "esperado": 40,
+    "origen": "Matriz diagonal: det = 2·4·5 e inversa con los recíprocos",
+    "esperado_detalle": {
+     "det": 40,
+     "invertible": 1,
+     "i11": 0.5,
+     "i12": 0,
+     "i13": 0,
+     "i21": 0,
+     "i22": 0.25,
+     "i23": 0,
+     "i31": 0,
+     "i32": 0,
+     "i33": 0.2
+    }
+   },
+   {
+    "entrada": {
+     "n": 3,
+     "a11": 1,
+     "a12": 2,
+     "a13": 3,
+     "a21": 4,
+     "a22": 5,
+     "a23": 6,
+     "a31": 7,
+     "a32": 8,
+     "a33": 9
+    },
+    "esperado": 0,
+    "origen": "Caso límite singular: la fila 3 es 2·fila 2 − fila 1",
+    "esperado_detalle": {
+     "det": 0,
+     "invertible": 0
+    }
+   },
+   {
+    "entrada": {
+     "n": 3,
+     "a11": 2,
+     "a12": 1,
+     "a13": 1,
+     "a21": 1,
+     "a22": 3,
+     "a23": 2,
+     "a31": 1,
+     "a32": 0,
+     "a33": 0
+    },
+    "esperado": -1,
+    "origen": "A mano por la fila 3: 1·(1·2 − 1·3) = −1; comprobado A·A⁻¹ = I",
+    "esperado_detalle": {
+     "det": -1,
+     "invertible": 1,
+     "i11": 0,
+     "i12": 0,
+     "i13": 1,
+     "i21": -2,
+     "i22": 1,
+     "i23": 3,
+     "i31": 3,
+     "i32": -1,
+     "i33": -5
+    }
+   }
+  ],
+  "calculadora": "matrices",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-matrices-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "matrices__de",
+  "slug": "matrizen-rechner-determinante-inverse",
+  "titulo_provisional": "Matrizenrechner: Determinante und Inverse (2x2, 3x3)",
+  "palabras_clave": [
+   "matrizenrechner",
+   "determinante berechnen 3x3",
+   "inverse matrix rechner",
+   "inverse matrix berechnen",
+   "determinante 2x2",
+   "regel von sarrus rechner",
+   "singuläre matrix"
+  ],
+  "grupo": "matrices",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": []
+}

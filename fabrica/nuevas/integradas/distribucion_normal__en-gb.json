@@ -1,0 +1,160 @@
+{
+ "formula": {
+  "id": "distribucion_normal__en-gb",
+  "descripcion": "Normal distribution: P(X ≤ x), P(a ≤ X ≤ b) and standardised value.",
+  "fuente": "Department for Education, GCE AS and A level mathematics subject content, N2: «Understand and use the Normal distribution as a model; find probabilities using the Normal distribution»",
+  "url_fuente": "https://www.gov.uk/government/publications/gce-as-and-a-level-mathematics",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Department for Education, GCE AS and A level mathematics subject content, N2: «Understand and use the Normal distribution as a model; find probabilities using the Normal distribution». https://www.gov.uk/government/publications/gce-as-and-a-level-mathematics (leído el 22/12/2026).",
+   "Texto completo (PDF): https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf"
+  ],
+  "formula": "z = (x − μ)/σ; P(X ≤ x) = Φ(z); P(a ≤ X ≤ b) = Φ((b − μ)/σ) − Φ((a − μ)/σ).",
+  "verificado_el": "2026-12-22",
+  "modulo": "distribucion_normal",
+  "avisos_obligatorios": [
+   "Your own circumstances may differ"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "mu": 0,
+     "sigma": 1,
+     "x": 1,
+     "a": -1,
+     "b": 1
+    },
+    "esperado": 0.841345,
+    "origen": "Tabla de la normal estándar: Φ(1) = 0,841345; intervalo 2·Φ(1) − 1",
+    "esperado_detalle": {
+     "entre": 0.682689,
+     "z": 1,
+     "mayor": 0.158655
+    }
+   },
+   {
+    "entrada": {
+     "mu": 100,
+     "sigma": 15,
+     "x": 130,
+     "a": 85,
+     "b": 115
+    },
+    "esperado": 0.97725,
+    "origen": "z = (130 − 100)/15 = 2; tabla: Φ(2) = 0,977250; de 85 a 115 es ±1σ",
+    "esperado_detalle": {
+     "entre": 0.682689,
+     "z": 2,
+     "za": -1,
+     "zb": 1
+    }
+   },
+   {
+    "entrada": {
+     "mu": 0,
+     "sigma": 1,
+     "x": 1.96,
+     "a": -1.96,
+     "b": 1.96
+    },
+    "esperado": 0.975002,
+    "origen": "Tabla: Φ(1,96) = 0,975002",
+    "esperado_detalle": {
+     "entre": 0.950004,
+     "z": 1.96,
+     "mayor": 0.024998
+    }
+   },
+   {
+    "entrada": {
+     "mu": 10,
+     "sigma": 2,
+     "x": 10,
+     "a": 8,
+     "b": 14
+    },
+    "esperado": 0.5,
+    "origen": "Simetría en la media; Φ(2) − Φ(−1) = 0,977250 − 0,158655",
+    "esperado_detalle": {
+     "entre": 0.818595,
+     "z": 0,
+     "za": -1,
+     "zb": 2
+    }
+   },
+   {
+    "entrada": {
+     "mu": 170,
+     "sigma": 10,
+     "x": 165,
+     "a": 175,
+     "b": 185
+    },
+    "esperado": 0.308538,
+    "origen": "Φ(−0,5) = 0,308538; Φ(1,5) − Φ(0,5) = 0,933193 − 0,691462",
+    "esperado_detalle": {
+     "entre": 0.241731,
+     "z": -0.5,
+     "za": 0.5,
+     "zb": 1.5
+    }
+   },
+   {
+    "entrada": {
+     "mu": 5,
+     "sigma": 1,
+     "x": 8,
+     "a": 5,
+     "b": 5
+    },
+    "esperado": 0.99865,
+    "origen": "Caso límite a = b: probabilidad 0; Φ(3) = 0,998650",
+    "esperado_detalle": {
+     "entre": 0,
+     "z": 3,
+     "mayor": 0.00135
+    }
+   },
+   {
+    "entrada": {
+     "mu": 0,
+     "sigma": 1,
+     "x": -10,
+     "a": -10,
+     "b": 10
+    },
+    "esperado": 0,
+    "origen": "Caso límite de colas: Φ(−10) es del orden de 1e−23",
+    "esperado_detalle": {
+     "entre": 1,
+     "z": -10,
+     "mayor": 1
+    }
+   }
+  ],
+  "calculadora": "distribucion_normal",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "tema": {
+  "id": "calc-distribucion-normal-uk",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "distribucion_normal__en-gb",
+  "slug": "normal-distribution-calculator-uk",
+  "titulo_provisional": "A level Normal distribution calculator: probabilities",
+  "palabras_clave": [
+   "normal distribution calculator a level",
+   "normal probability calculator uk",
+   "standardise normal distribution",
+   "find probabilities normal distribution",
+   "a level maths statistics normal",
+   "normal distribution mean and standard deviation",
+   "z value calculator a level"
+  ],
+  "grupo": "distribucion_normal",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "dominios_nuevos": []
+}
