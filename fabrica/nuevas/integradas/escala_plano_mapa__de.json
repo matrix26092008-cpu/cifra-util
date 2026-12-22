@@ -1,0 +1,164 @@
+{
+ "formula": {
+  "id": "escala_plano_mapa__de",
+  "descripcion": "Rechnet Längen aus Plan oder Karte in Wirklichkeit um und umgekehrt und bestimmt den Maßstab 1:N.",
+  "fuente": "Kultusministerkonferenz (KMK), Bildungsstandards für das Fach Mathematik ESA/MSA (2022): «nutzen Maßstäbe beim Lesen und Anfertigen von Zeichnungen situationsgerecht»",
+  "url_fuente": "https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bista-ESA-MSA-Mathe.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Kultusministerkonferenz (KMK), Bildungsstandards für das Fach Mathematik ESA/MSA (2022): «nutzen Maßstäbe beim Lesen und Anfertigen von Zeichnungen situationsgerecht». https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bista-ESA-MSA-Mathe.pdf (leído el 22/12/2026)."
+  ],
+  "formula": "Wirklichkeit = Zeichnung × N / f (f = 100 bei cm und m, 12 bei Zoll und Fuß).",
+  "verificado_el": "2026-12-22",
+  "modulo": "escala_plano_mapa",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "real",
+     "sistema": "metrico",
+     "plano": 4,
+     "escala": 25000
+    },
+    "esperado": 1000,
+    "esperado_detalle": {
+     "plano": 4,
+     "escala": 25000,
+     "real": 1000
+    },
+    "origen": "A mano: 4 cm × 25000 = 100000 cm = 1000 m"
+   },
+   {
+    "entrada": {
+     "modo": "plano",
+     "sistema": "metrico",
+     "escala": 50,
+     "real": 5
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "plano": 10,
+     "escala": 50,
+     "real": 5
+    },
+    "origen": "A mano: 5 m = 500 cm; 500/50 = 10 cm"
+   },
+   {
+    "entrada": {
+     "modo": "escala",
+     "sistema": "metrico",
+     "plano": 2,
+     "real": 1
+    },
+    "esperado": 50,
+    "esperado_detalle": {
+     "plano": 2,
+     "escala": 50,
+     "real": 1
+    },
+    "origen": "A mano: 1 m = 100 cm; 100/2 = 50, escala 1:50"
+   },
+   {
+    "entrada": {
+     "modo": "real",
+     "sistema": "metrico",
+     "plano": 3.5,
+     "escala": 100
+    },
+    "esperado": 3.5,
+    "esperado_detalle": {
+     "plano": 3.5,
+     "escala": 100,
+     "real": 3.5
+    },
+    "origen": "A mano: a 1:100 cada cm es 1 m"
+   },
+   {
+    "entrada": {
+     "modo": "real",
+     "sistema": "imperial",
+     "plano": 2,
+     "escala": 48
+    },
+    "esperado": 8,
+    "esperado_detalle": {
+     "plano": 2,
+     "escala": 48,
+     "real": 8
+    },
+    "origen": "A mano: 2 in × 48 = 96 in = 8 ft (NIST HB 44: 1 ft = 12 in)"
+   },
+   {
+    "entrada": {
+     "modo": "plano",
+     "sistema": "imperial",
+     "escala": 12,
+     "real": 10
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "plano": 10,
+     "escala": 12,
+     "real": 10
+    },
+    "origen": "A mano: a 1:12 cada pulgada es 1 pie; 10 ft son 10 in"
+   },
+   {
+    "entrada": {
+     "modo": "escala",
+     "sistema": "imperial",
+     "plano": 1,
+     "real": 100
+    },
+    "esperado": 1200,
+    "esperado_detalle": {
+     "plano": 1,
+     "escala": 1200,
+     "real": 100
+    },
+    "origen": "A mano: 100 ft = 1200 in; 1200/1 = 1200"
+   },
+   {
+    "entrada": {
+     "modo": "real",
+     "sistema": "metrico",
+     "plano": 10,
+     "escala": 0.5
+    },
+    "esperado": 0.05,
+    "esperado_detalle": {
+     "plano": 10,
+     "escala": 0.5,
+     "real": 0.05
+    },
+    "origen": "Ampliación 2:1 (N = 0,5): 10 cm de dibujo = 5 cm reales = 0,05 m"
+   }
+  ],
+  "calculadora": "escala_plano_mapa",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-escala-plano-mapa-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "escala_plano_mapa__de",
+  "slug": "massstab-rechner",
+  "titulo_provisional": "Maßstab-Rechner für Pläne, Karten und Modelle (1:N)",
+  "palabras_clave": [
+   "maßstab rechner",
+   "maßstab berechnen",
+   "maßstab umrechnen",
+   "maßstab 1:50 in meter",
+   "karte maßstab berechnen",
+   "maßstab zeichnung wirklichkeit",
+   "modell maßstab rechner"
+  ],
+  "grupo": "escala_plano_mapa",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": []
+}

@@ -1,0 +1,41 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <div class="cx-campo"><label for="c-modo">{{T_modo}}</label>
+          <select id="c-modo"><option value="real">{{T_m_real}}</option><option value="plano">{{T_m_plano}}</option><option value="escala">{{T_m_escala}}</option></select></div>
+        <div class="cx-campo"><label for="c-sistema">{{T_sistema}}</label>
+          <select id="c-sistema"><option value="metrico">{{T_s_metrico}}</option><option value="imperial">{{T_s_imperial}}</option></select></div>
+        <div class="cx-campo" id="f-plano"><label for="c-plano">{{T_plano}}</label>
+          <div class="cx-entrada"><input id="c-plano" type="number" inputmode="decimal" step="any"><span class="cx-uni" id="u-plano"></span></div>
+          <input class="cx-rango" id="s-plano" type="range" aria-label="{{T_plano}}"></div>
+        <div class="cx-campo" id="f-escala"><label for="c-escala">{{T_escala}}</label>
+          <div class="cx-entrada"><span class="cx-uni" style="margin:0 .4rem 0 0">1 :</span><input id="c-escala" type="number" inputmode="decimal" step="any"></div></div>
+        <div class="cx-campo" id="f-real"><label for="c-real">{{T_real}}</label>
+          <div class="cx-entrada"><input id="c-real" type="number" inputmode="decimal" step="any"><span class="cx-uni" id="u-real"></span></div></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res" id="r-etq">—</p>
+        <div class="cx-cifra num" id="r-principal" style="overflow-wrap:anywhere">—</div>
+        <p class="cx-nota-cifra" id="r-nota" style="overflow-wrap:anywhere"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_escala}}</span><b id="r-escala">—</b></li>
+          <li><span>{{T_res_plano}}</span><b id="r-plano">—</b></li>
+          <li><span>{{T_res_real}}</span><b id="r-real">—</b></li>
+          <li><span>{{T_res_grande}}</span><b id="r-grande">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_tabla_titulo}}</h3>
+          <div id="g-tabla"></div>
+        </div>
+        <p class="cx-ayuda">{{T_formula}}</p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>
