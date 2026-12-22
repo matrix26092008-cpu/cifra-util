@@ -1,0 +1,166 @@
+{
+ "calculadora": {
+  "id": "distribucion_binomial__de",
+  "descripcion": "Binomialverteilung: exakte und kumulierte Wahrscheinlichkeit, Erwartungswert und Standardabweichung.",
+  "fuente": "Kultusministerkonferenz, Bildungsstandards im Fach Mathematik für die Allgemeine Hochschulreife (2012): „die Binomialverteilung und ihre Kenngrößen nutzen“",
+  "url_fuente": "https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2012/2012_10_18-Bildungsstandards-Mathe-Abi.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Kultusministerkonferenz, Bildungsstandards im Fach Mathematik für die Allgemeine Hochschulreife (2012): „die Binomialverteilung und ihre Kenngrößen nutzen“. https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2012/2012_10_18-Bildungsstandards-Mathe-Abi.pdf (leído el 22/12/2026)."
+  ],
+  "formula": "P(X = k) = C(n, k)·p^k·(1 − p)^(n − k); E(X) = n·p; V(X) = n·p·(1 − p).",
+  "verificado_el": "2026-12-22",
+  "modulo": "distribucion_binomial",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "n": 10,
+     "p": 0.5,
+     "k": 5
+    },
+    "esperado": 0.246094,
+    "origen": "C(10,5)=252; 252/1024; acumulada (1+10+45+120+210+252)/1024 = 638/1024",
+    "esperado_detalle": {
+     "como_mucho": 0.623047,
+     "al_menos": 0.623047,
+     "media": 5,
+     "varianza": 2.5
+    }
+   },
+   {
+    "entrada": {
+     "n": 4,
+     "p": 0.25,
+     "k": 1
+    },
+    "esperado": 0.421875,
+    "origen": "A mano: 4·0,25·0,75^3 = 108/256; P(0) = 81/256",
+    "esperado_detalle": {
+     "como_mucho": 0.738281,
+     "al_menos": 0.683594,
+     "media": 1
+    }
+   },
+   {
+    "entrada": {
+     "n": 3,
+     "p": 0.5,
+     "k": 0
+    },
+    "esperado": 0.125,
+    "origen": "A mano: (1/2)^3",
+    "esperado_detalle": {
+     "al_menos": 1,
+     "como_mucho": 0.125
+    }
+   },
+   {
+    "entrada": {
+     "n": 5,
+     "p": 0,
+     "k": 0
+    },
+    "esperado": 1,
+    "origen": "Caso límite p = 0: siempre 0 éxitos",
+    "esperado_detalle": {
+     "media": 0,
+     "varianza": 0
+    }
+   },
+   {
+    "entrada": {
+     "n": 5,
+     "p": 1,
+     "k": 3
+    },
+    "esperado": 0,
+    "origen": "Caso límite p = 1: siempre 5 éxitos",
+    "esperado_detalle": {
+     "como_mucho": 0,
+     "al_menos": 1,
+     "media": 5
+    }
+   },
+   {
+    "entrada": {
+     "n": 20,
+     "p": 0.1,
+     "k": 0
+    },
+    "esperado": 0.121577,
+    "origen": "0,9^20 = 0,1215766546 (potencias sucesivas)",
+    "esperado_detalle": {
+     "media": 2,
+     "varianza": 1.8
+    }
+   },
+   {
+    "entrada": {
+     "n": 2,
+     "p": 0.3,
+     "k": 2
+    },
+    "esperado": 0.09,
+    "origen": "A mano: 0,3^2; varianza 2·0,3·0,7",
+    "esperado_detalle": {
+     "media": 0.6,
+     "varianza": 0.42
+    }
+   }
+  ],
+  "calculadora": "distribucion_binomial",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "cifras_citables": [
+  0.0,
+  0.08999999999999998,
+  0.09,
+  0.1,
+  0.12157665459056931,
+  0.121577,
+  0.125,
+  0.12500000000000003,
+  0.24609375000000025,
+  0.246094,
+  0.25,
+  0.3,
+  0.42,
+  0.421875,
+  0.42187500000000006,
+  0.5,
+  0.6,
+  0.6230468750000007,
+  0.623047,
+  0.648074069840786,
+  0.6835937500000001,
+  0.683594,
+  0.738281,
+  0.7382812500000001,
+  0.75,
+  0.8660254037844386,
+  0.9999999999999999,
+  1.0,
+  1.3416407864998738,
+  1.5,
+  1.5811388300841898,
+  1.8,
+  2.0,
+  2.5,
+  3.0,
+  4.0,
+  5.0,
+  10.0,
+  12.0,
+  20.0,
+  22.0,
+  2012.0,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-22"
+}
