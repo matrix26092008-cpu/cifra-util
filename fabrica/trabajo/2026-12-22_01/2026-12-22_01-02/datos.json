@@ -1,0 +1,244 @@
+{
+ "calculadora": {
+  "id": "resolver_triangulo",
+  "descripcion": "Resuelve triángulos rectángulos (seno, coseno, tangente) y cualesquiera (teoremas del seno y del coseno): lados, ángulos, perímetro y área.",
+  "fuente": "Real Decreto 243/2022 (Bachillerato): «uso de la trigonometría»; Real Decreto 217/2022 (ESO): razones trigonométricas",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Real Decreto 243/2022 (BOE-A-2022-5521), Matemáticas, sentido de la medida: «Cálculo de longitudes y medidas angulares: uso de la trigonometría». https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521 (leído el 21/12/2026).",
+   "Real Decreto 217/2022 (BOE-A-2022-4975), Matemáticas: «Razones trigonométricas de un ángulo agudo y sus relaciones: aplicación a la resolución de problemas». https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975 (leído el 21/12/2026). Los teoremas del seno y del coseno son el método trigonométrico estándar para triángulos no rectángulos; el BOE los engloba en «uso de la trigonometría» sin nombrarlos."
+  ],
+  "formula": "a/sin A = b/sin B = c/sin C ; c² = a² + b² − 2ab·cos C ; área = ½·a·b·sin C.",
+  "verificado_el": "2026-12-21",
+  "modulo": "resolver_triangulo",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "lados",
+     "a": 3,
+     "b": 4,
+     "c": 5
+    },
+    "esperado": 6,
+    "esperado_detalle": {
+     "A": 36.8699,
+     "B": 53.1301,
+     "C": 90,
+     "perimetro": 12,
+     "n_soluciones": 1
+    },
+    "origen": "Terna 3-4-5: rectángulo, área 3·4/2 = 6; A = arctan(3/4) = 36,8699°"
+   },
+   {
+    "entrada": {
+     "modo": "lados",
+     "a": 2,
+     "b": 3,
+     "c": 4
+    },
+    "esperado": 2.9047375,
+    "esperado_detalle": {
+     "C": 104.4775,
+     "perimetro": 9
+    },
+    "origen": "A mano: cos C = (4+9−16)/12 = −1/4; Herón: √(4,5·2,5·1,5·0,5) = 2,9047375"
+   },
+   {
+    "entrada": {
+     "modo": "lal",
+     "a": 5,
+     "b": 8,
+     "C": 60
+    },
+    "esperado": 17.3205081,
+    "esperado_detalle": {
+     "c": 7,
+     "perimetro": 20
+    },
+    "origen": "A mano: c² = 25+64−40 = 49; área = ½·5·8·√3/2 = 10√3"
+   },
+   {
+    "entrada": {
+     "modo": "ala",
+     "a": 1,
+     "A": 30,
+     "B": 90
+    },
+    "esperado": 0.8660254,
+    "esperado_detalle": {
+     "b": 2,
+     "c": 1.7320508,
+     "C": 60
+    },
+    "origen": "Triángulo 30-60-90 de lados 1, √3, 2; área √3/2"
+   },
+   {
+    "entrada": {
+     "modo": "lla",
+     "a": 6,
+     "b": 8,
+     "A": 30
+    },
+    "esperado": 22.800678,
+    "esperado_detalle": {
+     "n_soluciones": 2,
+     "c": 11.400339,
+     "c2": 2.456067,
+     "area2": 4.912134,
+     "B2": 138.189685
+    },
+    "origen": "Ecuación c² − 2·8·cos30°·c + 28 = 0: c = 4√3 ± 2√5; área = ½·8·c·sin30° = 2c"
+   },
+   {
+    "entrada": {
+     "modo": "lla",
+     "a": 10,
+     "b": 5,
+     "A": 30
+    },
+    "esperado": 17.515731,
+    "esperado_detalle": {
+     "n_soluciones": 1,
+     "B": 14.477512,
+     "c": 14.012585
+    },
+    "origen": "sin B = 0,25; c = 5cos30° + √(100 − 6,25) = 14,012585; área = 1,25·c"
+   },
+   {
+    "entrada": {
+     "modo": "rect_hip",
+     "c": 10,
+     "A": 30
+    },
+    "esperado": 21.6506351,
+    "esperado_detalle": {
+     "a": 5,
+     "b": 8.660254,
+     "B": 60,
+     "C": 90
+    },
+    "origen": "30-60-90: a = c/2 = 5, b = 5√3; área 25√3/2"
+   },
+   {
+    "entrada": {
+     "modo": "rect_cat",
+     "a": 5,
+     "A": 45
+    },
+    "esperado": 12.5,
+    "esperado_detalle": {
+     "b": 5,
+     "c": 7.0710678,
+     "B": 45
+    },
+    "origen": "Triángulo rectángulo isósceles: b = a, c = 5√2"
+   },
+   {
+    "entrada": {
+     "modo": "rect_catetos",
+     "a": 1,
+     "b": 1
+    },
+    "esperado": 0.5,
+    "esperado_detalle": {
+     "c": 1.4142136,
+     "A": 45,
+     "B": 45
+    },
+    "origen": "Caso límite isósceles: c = √2, ángulos de 45°"
+   }
+  ]
+ },
+ "cifras_citables": [
+  0.5,
+  0.8660254,
+  0.8660254037844388,
+  1.0,
+  1.4142135623730951,
+  1.4142136,
+  1.7320508,
+  1.7320508075688774,
+  2.0,
+  2.0000000000000004,
+  2.456067,
+  2.4560672752759283,
+  2.9047375,
+  2.9047375096555625,
+  3.0,
+  3.414213562373095,
+  4.0,
+  4.732050807568878,
+  4.912134,
+  4.912134550551856,
+  4.999999999999999,
+  5.0,
+  5.000000000000001,
+  6.0,
+  6.999999999999999,
+  7.0,
+  7.0710678,
+  7.0710678118654755,
+  8.0,
+  8.660254,
+  8.660254037844387,
+  9.0,
+  10.0,
+  11.400339,
+  11.40033918527509,
+  11.810314895778589,
+  12.0,
+  12.5,
+  12.500000000000002,
+  14.012585,
+  14.012585384440738,
+  14.477512,
+  14.477512185929921,
+  16.456067275275927,
+  17.071067811865476,
+  17.32050807568877,
+  17.3205081,
+  17.515731,
+  17.51573173055092,
+  20.0,
+  21.0,
+  21.650635094610966,
+  21.6506351,
+  22.800678,
+  22.800678370550177,
+  23.660254037844386,
+  25.40033918527509,
+  28.95502437185985,
+  29.01258538444074,
+  30.0,
+  36.86989764584401,
+  36.8699,
+  38.21321070173819,
+  41.810314895778596,
+  45.0,
+  46.56746344221023,
+  53.1301,
+  53.13010235415599,
+  60.0,
+  81.78678929826182,
+  90.0,
+  104.4775,
+  104.47751218592994,
+  108.18968510422141,
+  135.52248781407008,
+  138.189685,
+  138.1896851042214,
+  217.0,
+  243.0,
+  2022.0,
+  2026.0,
+  4975.0,
+  5521.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}
