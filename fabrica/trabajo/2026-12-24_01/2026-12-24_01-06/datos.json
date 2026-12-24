@@ -1,0 +1,199 @@
+{
+ "calculadora": {
+  "id": "distribucion_normal__it",
+  "descripcion": "Distribuzione normale: P(X ≤ x), P(a ≤ X ≤ b) e standardizzazione.",
+  "fuente": "Indicazioni nazionali per i licei (DM 211/2010), Liceo scientifico, Matematica, Dati e previsioni: «alcune distribuzioni discrete e continue di probabilità (come la distribuzione binomiale, la distribuzione normale, la distribuzione di Poisson)»",
+  "url_fuente": "https://www.indire.it/lucabas/lkmw_file/licei2010/indicazioni_nuovo_impaginato/_decreto_indicazioni_nazionali.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Indicazioni nazionali per i licei (DM 211/2010), Liceo scientifico, Matematica, Dati e previsioni: «alcune distribuzioni discrete e continue di probabilità (come la distribuzione binomiale, la distribuzione normale, la distribuzione di Poisson)». https://www.indire.it/lucabas/lkmw_file/licei2010/indicazioni_nuovo_impaginato/_decreto_indicazioni_nazionali.pdf (leído el 22/12/2026)."
+  ],
+  "formula": "z = (x − μ)/σ; P(X ≤ x) = Φ(z); P(a ≤ X ≤ b) = Φ((b − μ)/σ) − Φ((a − μ)/σ).",
+  "verificado_el": "2026-12-22",
+  "modulo": "distribucion_normal",
+  "avisos_obligatorios": [
+   "Il tuo caso concreto può essere diverso"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "mu": 0,
+     "sigma": 1,
+     "x": 1,
+     "a": -1,
+     "b": 1
+    },
+    "esperado": 0.841345,
+    "origen": "Tabla de la normal estándar: Φ(1) = 0,841345; intervalo 2·Φ(1) − 1",
+    "esperado_detalle": {
+     "entre": 0.682689,
+     "z": 1,
+     "mayor": 0.158655
+    }
+   },
+   {
+    "entrada": {
+     "mu": 100,
+     "sigma": 15,
+     "x": 130,
+     "a": 85,
+     "b": 115
+    },
+    "esperado": 0.97725,
+    "origen": "z = (130 − 100)/15 = 2; tabla: Φ(2) = 0,977250; de 85 a 115 es ±1σ",
+    "esperado_detalle": {
+     "entre": 0.682689,
+     "z": 2,
+     "za": -1,
+     "zb": 1
+    }
+   },
+   {
+    "entrada": {
+     "mu": 0,
+     "sigma": 1,
+     "x": 1.96,
+     "a": -1.96,
+     "b": 1.96
+    },
+    "esperado": 0.975002,
+    "origen": "Tabla: Φ(1,96) = 0,975002",
+    "esperado_detalle": {
+     "entre": 0.950004,
+     "z": 1.96,
+     "mayor": 0.024998
+    }
+   },
+   {
+    "entrada": {
+     "mu": 10,
+     "sigma": 2,
+     "x": 10,
+     "a": 8,
+     "b": 14
+    },
+    "esperado": 0.5,
+    "origen": "Simetría en la media; Φ(2) − Φ(−1) = 0,977250 − 0,158655",
+    "esperado_detalle": {
+     "entre": 0.818595,
+     "z": 0,
+     "za": -1,
+     "zb": 2
+    }
+   },
+   {
+    "entrada": {
+     "mu": 170,
+     "sigma": 10,
+     "x": 165,
+     "a": 175,
+     "b": 185
+    },
+    "esperado": 0.308538,
+    "origen": "Φ(−0,5) = 0,308538; Φ(1,5) − Φ(0,5) = 0,933193 − 0,691462",
+    "esperado_detalle": {
+     "entre": 0.241731,
+     "z": -0.5,
+     "za": 0.5,
+     "zb": 1.5
+    }
+   },
+   {
+    "entrada": {
+     "mu": 5,
+     "sigma": 1,
+     "x": 8,
+     "a": 5,
+     "b": 5
+    },
+    "esperado": 0.99865,
+    "origen": "Caso límite a = b: probabilidad 0; Φ(3) = 0,998650",
+    "esperado_detalle": {
+     "entre": 0,
+     "z": 3,
+     "mayor": 0.00135
+    }
+   },
+   {
+    "entrada": {
+     "mu": 0,
+     "sigma": 1,
+     "x": -10,
+     "a": -10,
+     "b": 10
+    },
+    "esperado": 0,
+    "origen": "Caso límite de colas: Φ(−10) es del orden de 1e−23",
+    "esperado_detalle": {
+     "entre": 1,
+     "z": -10,
+     "mayor": 1
+    }
+   }
+  ],
+  "calculadora": "distribucion_normal",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "cifras_citables": [
+  -10.0,
+  -1.96,
+  -1.0,
+  -0.5,
+  0.0,
+  7.619853024160593e-24,
+  0.0013498980316300957,
+  0.00135,
+  0.02275013194817922,
+  0.024997895148220435,
+  0.024998,
+  0.158655,
+  0.15865525393145707,
+  0.2417303374571288,
+  0.241731,
+  0.3085375387259869,
+  0.308538,
+  0.5,
+  0.682689,
+  0.6826894921370859,
+  0.6914624612740131,
+  0.8185946141203637,
+  0.818595,
+  0.8413447460685429,
+  0.841345,
+  0.950004,
+  0.950004209703559,
+  0.975002,
+  0.9750021048517795,
+  0.9772498680518208,
+  0.97725,
+  0.99865,
+  0.9986501019683699,
+  1.0,
+  1.5,
+  1.96,
+  2.0,
+  3.0,
+  5.0,
+  8.0,
+  10.0,
+  12.0,
+  14.0,
+  15.0,
+  22.0,
+  85.0,
+  100.0,
+  115.0,
+  130.0,
+  165.0,
+  170.0,
+  175.0,
+  185.0,
+  211.0,
+  2010.0,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-22"
+}
