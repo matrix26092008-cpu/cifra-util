@@ -94,6 +94,9 @@ def _cerca(a, b, tol=TOLERANCIA) -> bool:
         return a == b
     if a is None or b is None:
         return a is b
+    if isinstance(a, (list, tuple)) or isinstance(b, (list, tuple)):  # resultados en lista (pasos, soluciones…)
+        return isinstance(a, (list, tuple)) and isinstance(b, (list, tuple)) and len(a) == len(b) and all(
+            _cerca(x, y, tol) for x, y in zip(a, b))
     return abs(a - b) <= tol
 
 
