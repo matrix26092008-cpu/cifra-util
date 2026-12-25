@@ -1,0 +1,175 @@
+{
+ "calculadora": {
+  "id": "crecimiento_exponencial__en-us",
+  "descripcion": "Exponential growth and decay with doubling time or half-life.",
+  "fuente": "California Common Core State Standards: Mathematics, HSF-LE.A.1.c: «Recognize situations in which a quantity grows or decays by a constant percent rate per unit interval relative to another»",
+  "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "California Common Core State Standards: Mathematics, HSF-LE.A.1.c: «Recognize situations in which a quantity grows or decays by a constant percent rate per unit interval relative to another». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf (leído el 25/12/2026).",
+   "Same document, HSF-IF.C.8.b: «classify them as representing exponential growth or decay». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf (leído el 25/12/2026)."
+  ],
+  "formula": "N = N0·(1 ± r)^t; tiempo de duplicación = ln 2 / ln(1 + r); semivida = ln 2 / (−ln(1 − r)).",
+  "verificado_el": "2026-12-25",
+  "modulo": "crecimiento_exponencial",
+  "avisos_obligatorios": [
+   "Your own situation may differ"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "n0": 1000,
+     "r": 10,
+     "t": 3,
+     "tipo": "crece"
+    },
+    "esperado": 1331,
+    "origen": "A mano: 1000·1,1·1,1·1,1; duplicación 0,693147/0,095310",
+    "esperado_detalle": {
+     "cambio": 331,
+     "factor": 1.1,
+     "tiempo": 7.272541
+    }
+   },
+   {
+    "entrada": {
+     "n0": 800,
+     "r": 50,
+     "t": 3,
+     "tipo": "decrece"
+    },
+    "esperado": 100,
+    "origen": "A mano: 800, 400, 200, 100",
+    "esperado_detalle": {
+     "cambio": -700,
+     "tiempo": 1
+    }
+   },
+   {
+    "entrada": {
+     "n0": 500,
+     "r": 100,
+     "t": 4,
+     "tipo": "crece"
+    },
+    "esperado": 8000,
+    "origen": "A mano: 500·2^4",
+    "esperado_detalle": {
+     "multiplicador": 16,
+     "tiempo": 1
+    }
+   },
+   {
+    "entrada": {
+     "n0": 200,
+     "r": 20,
+     "t": 2,
+     "tipo": "decrece"
+    },
+    "esperado": 128,
+    "origen": "A mano: 200·0,8·0,8; semivida 0,693147/0,223144",
+    "esperado_detalle": {
+     "cambio": -72,
+     "tiempo": 3.106284
+    }
+   },
+   {
+    "entrada": {
+     "n0": 100,
+     "r": 21,
+     "t": 0.5,
+     "tipo": "crece"
+    },
+    "esperado": 110,
+    "origen": "A mano: 100·raíz de 1,21 = 100·1,1"
+   },
+   {
+    "entrada": {
+     "n0": 50,
+     "r": 0,
+     "t": 10,
+     "tipo": "crece"
+    },
+    "esperado": 50,
+    "origen": "Caso límite r = 0: no cambia",
+    "esperado_detalle": {
+     "cambio": 0,
+     "factor": 1
+    }
+   },
+   {
+    "entrada": {
+     "n0": 100,
+     "r": 5,
+     "t": 0,
+     "tipo": "crece"
+    },
+    "esperado": 100,
+    "origen": "Caso límite t = 0; duplicación 0,693147/0,048790",
+    "esperado_detalle": {
+     "multiplicador": 1,
+     "tiempo": 14.206699
+    }
+   }
+  ],
+  "calculadora": "crecimiento_exponencial",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "cifras_citables": [
+  -700.0,
+  -72.0,
+  -71.99999999999997,
+  0.0,
+  0.125,
+  0.5,
+  0.6400000000000001,
+  0.8,
+  1.0,
+  1.05,
+  1.1,
+  1.21,
+  1.3310000000000004,
+  2.0,
+  3.0,
+  3.10628371950539,
+  3.106284,
+  3.6362704486708597,
+  4.0,
+  5.0,
+  7.2725408973417185,
+  7.272541,
+  10.0,
+  10.000000000000014,
+  12.0,
+  14.206699,
+  14.206699082890472,
+  16.0,
+  20.0,
+  21.0,
+  25.0,
+  50.0,
+  71.99999999999997,
+  72.0,
+  100.0,
+  110.0,
+  110.00000000000001,
+  128.0,
+  128.00000000000003,
+  200.0,
+  331.0,
+  331.00000000000045,
+  500.0,
+  700.0,
+  800.0,
+  1000.0,
+  1331.0,
+  1331.0000000000005,
+  2026.0,
+  7500.0,
+  8000.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}

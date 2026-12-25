@@ -1,0 +1,214 @@
+{
+ "calculadora": {
+  "id": "numeros_complejos__de",
+  "descripcion": "Rechnen mit komplexen Zahlen, Betrag, Argument und Polarform.",
+  "fuente": "LehrplanPLUS Bayern, Gymnasium, Mathematik 12 (Vertiefungskurs), Modul „Komplexe Zahlen“: „stellen komplexe Zahlen in der Polarform z = |z| · (cos(φ) + i · sin(φ)) dar, wechseln sicher zwischen dieser und der algebraischen Form“",
+  "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/mathematik/vertieft",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "LehrplanPLUS Bayern, Gymnasium, Mathematik 12 (Vertiefungskurs), Modul „Komplexe Zahlen“: „stellen komplexe Zahlen in der Polarform z = |z| · (cos(φ) + i · sin(φ)) dar, wechseln sicher zwischen dieser und der algebraischen Form“. https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/mathematik/vertieft (leído el 25/12/2026)."
+  ],
+  "formula": "|z| = √(a² + b²); arg z = atan2(b, a) en (−180°, 180°]; (a+bi)(c+di) = (ac−bd) + (ad+bc)i; (a+bi)/(c+di) = ((ac+bd) + (bc−ad)i)/(c²+d²).",
+  "verificado_el": "2026-12-25",
+  "modulo": "numeros_complejos",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "a": 3,
+     "b": 4,
+     "op": "forma"
+    },
+    "esperado": 5,
+    "origen": "A mano: √(9 + 16) = 5; arctan(4/3) = 53,130102° (tabla)",
+    "esperado_detalle": {
+     "re": 3,
+     "im": 4,
+     "arg_grados": 53.130102,
+     "arg_rad": 0.927295
+    }
+   },
+   {
+    "entrada": {
+     "a": -1,
+     "b": 1.7320508075688772,
+     "op": "forma"
+    },
+    "esperado": 2,
+    "origen": "Ejemplo de la norma N-CN.5 de California: −1 + √3 i tiene módulo 2 y argumento 120°",
+    "esperado_detalle": {
+     "arg_grados": 120,
+     "arg_rad": 2.094395
+    }
+   },
+   {
+    "entrada": {
+     "a": 3,
+     "b": 2,
+     "op": "suma",
+     "c": 1,
+     "d": -4
+    },
+    "esperado": 4.472136,
+    "origen": "A mano: (3+2i)+(1−4i) = 4−2i; √20 = 4,472136; argumento −arctan(1/2) = −26,565051°",
+    "esperado_detalle": {
+     "re": 4,
+     "im": -2,
+     "arg_grados": -26.565051
+    }
+   },
+   {
+    "entrada": {
+     "a": 5,
+     "b": 1,
+     "op": "resta",
+     "c": 2,
+     "d": 5
+    },
+    "esperado": 5,
+    "origen": "A mano: (5+i)−(2+5i) = 3−4i; módulo 5; argumento −53,130102°",
+    "esperado_detalle": {
+     "re": 3,
+     "im": -4,
+     "arg_grados": -53.130102
+    }
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": 1,
+     "op": "producto",
+     "c": 1,
+     "d": 1
+    },
+    "esperado": 2,
+    "origen": "A mano: (1+i)² = 2i",
+    "esperado_detalle": {
+     "re": 0,
+     "im": 2,
+     "arg_grados": 90
+    }
+   },
+   {
+    "entrada": {
+     "a": 3,
+     "b": 4,
+     "op": "cociente",
+     "c": 1,
+     "d": 2
+    },
+    "esperado": 2.236068,
+    "origen": "A mano: (3+4i)(1−2i)/5 = (11−2i)/5 = 2,2−0,4i; módulo √5; argumento −arctan(2/11) = −10,304846°",
+    "esperado_detalle": {
+     "re": 2.2,
+     "im": -0.4,
+     "arg_grados": -10.304846
+    }
+   },
+   {
+    "entrada": {
+     "a": -4,
+     "b": 0,
+     "op": "forma"
+    },
+    "esperado": 4,
+    "origen": "Caso límite: real negativo, argumento 180°",
+    "esperado_detalle": {
+     "arg_grados": 180,
+     "arg_rad": 3.141593
+    }
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": 0,
+     "op": "cociente",
+     "c": 0,
+     "d": 1
+    },
+    "esperado": 1,
+    "origen": "A mano: 1/i = −i",
+    "esperado_detalle": {
+     "re": 0,
+     "im": -1,
+     "arg_grados": -90
+    }
+   },
+   {
+    "entrada": {
+     "a": 2,
+     "b": 3,
+     "op": "resta",
+     "c": 2,
+     "d": 3
+    },
+    "esperado": 0,
+    "origen": "Caso límite: z − z = 0, módulo 0 y sin argumento",
+    "esperado_detalle": {
+     "re": 0,
+     "im": 0
+    }
+   }
+  ],
+  "calculadora": "numeros_complejos",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "cifras_citables": [
+  -90.0,
+  -53.13010235415598,
+  -53.130102,
+  -26.56505117707799,
+  -26.565051,
+  -10.304846468766033,
+  -10.304846,
+  -4.0,
+  -2.0,
+  -1.5707963267948966,
+  -1.0,
+  -0.9272952180016122,
+  -0.4636476090008061,
+  -0.4,
+  -0.17985349979247828,
+  0.0,
+  0.17985349979247828,
+  0.4,
+  0.4636476090008061,
+  0.927295,
+  0.9272952180016122,
+  1.0,
+  1.5707963267948966,
+  1.7320508075688772,
+  2.0,
+  2.094395,
+  2.0943951023931957,
+  2.2,
+  2.23606797749979,
+  2.236068,
+  3.0,
+  3.141592653589793,
+  3.141593,
+  4.0,
+  4.47213595499958,
+  4.472136,
+  5.0,
+  10.304846,
+  10.304846468766033,
+  12.0,
+  25.0,
+  26.565051,
+  26.56505117707799,
+  53.130102,
+  53.13010235415598,
+  90.0,
+  120.0,
+  120.00000000000001,
+  180.0,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}
