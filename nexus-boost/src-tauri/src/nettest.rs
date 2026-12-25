@@ -271,8 +271,16 @@ fn throughput(up: bool, secs: u64, during: impl FnOnce() -> Vec<f64>) -> R<(f64,
         }
         (mbps, lat)
     });
+    // Si una conexión falla, el total quedaría por debajo de la velocidad real: no se da una cifra.
+    if let Some(e) = last_err {
+        return Err(if e.contains("429") {
+            "el servidor de prueba limita las peticiones desde tu red. Espera unos minutos y repite.".into()
+        } else {
+            format!("no se pudo medir ({e})")
+        });
+    }
     if mbps < 0.01 {
-        return Err(format!("No se pudo medir: {}", last_err.unwrap_or_else(|| "sin tráfico".into())));
+        return Err("no ha circulado tráfico".into());
     }
     Ok((mbps, lat))
 }

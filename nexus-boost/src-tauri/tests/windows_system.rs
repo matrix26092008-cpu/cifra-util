@@ -164,3 +164,69 @@ fn present_for(d: std::time::Duration) -> u32 {
         n
     }
 }
+
+#[test]
+fn pantalla_inicio_y_procesos() {
+    if !enabled() {
+        return;
+    }
+    let c = start();
+    let d = c.plat.displays().items.into_iter().next().expect("monitor");
+    let other = *d.modes.iter().find(|m| **m != d.current).expect("otro modo");
+    let t = Target::Display { device: d.device.clone() };
+    let set = |keep: bool| {
+        call(&c, "setDisplay", json!({ "device": d.device, "mode": other }));
+        assert_eq!(c.plat.read(&t).unwrap(), Val::Mode(other));
+        call(&c, "confirmDisplay", json!({ "keep": keep }));
+    };
+    set(false);
+    assert_eq!(c.plat.read(&t).unwrap(), Val::Mode(d.current));
+    set(true);
+    assert_eq!(c.plat.read(&t).unwrap(), Val::Mode(other));
+    println!("PANTALLA {:?} -> {other:?}", d.current);
+    call(&c, "restoreDefaults", json!({}));
+    assert_eq!(c.plat.read(&t).unwrap(), Val::Mode(d.current));
+    let bad = json!({ "device": d.device, "mode": { "w": d.current.w, "h": d.current.h, "hz": 999 } });
+    assert!(c.dispatch("setDisplay", bad).is_err());
+
+    let item = c.plat.startup().into_iter().find(|i| i.enabled).expect("app de inicio");
+    let on = || c.plat.startup().into_iter().find(|i| i.id == item.id).unwrap().enabled;
+    call(&c, "setStartup", json!({ "id": item.id, "enabled": false }));
+    assert!(!on());
+    call(&c, "setStartup", json!({ "id": item.id, "enabled": true }));
+    assert!(on());
+
+    let exe = std::env::temp_dir().join("nexus-victima.exe");
+    std::fs::copy(r"C:\Windows\System32\ping.exe", &exe).unwrap();
+    let mut child = std::process::Command::new(&exe).args(["-n", "60", "127.0.0.1"]).spawn().unwrap();
+    let kill = |name: &str| c.dispatch("closeProcess", json!({ "pid": child.id(), "name": name, "force": true }));
+    assert!(kill("otro.exe").is_err());
+    kill("nexus-victima.exe").unwrap();
+    child.wait().unwrap();
+    let lsass = c.plat.processes().into_iter().find(|p| p.name == "lsass.exe").unwrap();
+    let e = c.dispatch("closeProcess", json!({ "pid": lsass.pid, "name": "lsass.exe", "force": true })).unwrap_err();
+    println!("LSASS {e}");
+    c.shutdown();
+}
+
+/// El proceso elevado escribe lo permitido y rechaza el lote entero si algo no lo está.
+#[test]
+fn proceso_auxiliar_elevado() {
+    if !enabled() {
+        return;
+    }
+    let p = nexus_boost_lib::platform::Native::new();
+    let run = |b: &[(Target, Val)]| {
+        let hex = hex_encode(&serde_json::to_vec(b).unwrap());
+        std::process::Command::new(env!("CARGO_BIN_EXE_nexus-boost")).args(["--nexus-elevated", &hex]).status().unwrap().code()
+    };
+    let ok = reg(Hive::Hklm, TCPIP_QOS, "Do not use NLA");
+    let evil = reg(Hive::Hklm, r"SOFTWARE\Microsoft\Windows\CurrentVersion\Run", "x");
+    let before = p.read(&ok).unwrap();
+    assert_eq!(run(&[(ok.clone(), Val::Str("1".into())), (evil, Val::Str("calc.exe".into()))]), Some(3));
+    assert_eq!(p.read(&ok).unwrap(), before);
+    assert_eq!(run(&[(ok.clone(), Val::Str("1".into()))]), Some(0));
+    assert_eq!(p.read(&ok).unwrap(), Val::Str("1".into()));
+    assert_eq!(run(&[(ok.clone(), before.clone())]), Some(0));
+    assert_eq!(p.read(&ok).unwrap(), before);
+}

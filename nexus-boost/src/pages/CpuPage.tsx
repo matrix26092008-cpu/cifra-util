@@ -16,7 +16,7 @@ export function CpuPage() {
     <Page title="CPU Boost" intro={cleanCpu(hw.cpu.model)}>
       <div className="cols">
         <Panel><Chart title="Uso" unit="%" max={100} ts={ts} series={[{ name: "CPU", color: "var(--s1)", values: live.map((m) => m.cpu.usage) }]} /></Panel>
-        <Panel><Chart title="Temperatura" unit="°C" max={110} limit={settings.cpuLimit} ts={ts} series={[{ name: "CPU", color: "var(--s1)", values: live.map((m) => m.cpu.temp) }]} empty="Windows no expone el sensor de esta CPU sin un controlador adicional" /></Panel>
+        <Panel><Chart title="Temperatura" unit="°C" max={110} limit={settings.cpuLimit} ts={ts} series={[{ name: "CPU", color: "var(--s1)", values: live.map((m) => m.cpu.temp) }]} empty="El sensor de esta CPU no es accesible. Más abajo se explica cómo leerlo" /></Panel>
       </div>
       <Panel title="Procesador">
         <Specs items={[

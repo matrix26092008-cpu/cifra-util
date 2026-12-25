@@ -116,6 +116,10 @@ pub struct Core {
     fps_error: Mutex<Option<String>>,
     /// Serializa todo lo que modifica el sistema.
     writing: Mutex<()>,
+    /// Serializa la activación y desactivación de perfiles.
+    switching: Mutex<()>,
+    /// Partida en la que el usuario desactivó el perfil: no se reactiva solo.
+    dismissed: AtomicU32,
     counter: AtomicU64,
     capturing: AtomicU32,
     pub hidden: AtomicBool,
@@ -180,6 +184,8 @@ impl Core {
             fps: Default::default(),
             fps_error: Default::default(),
             writing: Default::default(),
+            switching: Default::default(),
+            dismissed: AtomicU32::new(0),
             counter: AtomicU64::new(now() as u64),
             capturing: AtomicU32::new(0),
             hidden: AtomicBool::new(false),
@@ -317,10 +323,12 @@ impl Core {
             if let Ok(ip) = target.parse() {
                 let tcp = p.method();
                 let r = p.ping(&self.plat, ip);
-                if tcp != p.method() {
+                if tcp == p.method() {
+                    w.push(r);
+                } else {
+                    // La red bloquea ICMP: los fallos anteriores no eran pérdida de paquetes.
                     w = Window::default();
                 }
-                w.push(r);
                 let rtts = w.rtts();
                 *lock(&self.net) = NetMetrics { target: target.clone(), method: p.method().into(), ping: r, jitter: stats::jitter(&rtts), loss: w.loss() };
             }
@@ -381,14 +389,17 @@ impl Core {
         let auto = self.settings().auto_profile;
         let cur = lock(&self.session).clone();
         match cur {
-            None if auto != "off" => {
+            None if auto != "off" && self.dismissed.load(Ordering::Relaxed) != g.pid => {
                 if let Err(e) = self.start_session(&auto, true) {
                     self.db.log("error", "session", &e);
                 }
             }
             // Un perfil iniciado a mano queda ligado al primer juego que se abra.
             Some(s) if s.game.is_none() => {
-                let _w = lock(&self.writing);
+                let _s = lock(&self.switching);
+                if lock(&self.session).as_ref().map(|x| &x.id) != Some(&s.id) {
+                    return; // Se desactivó mientras tanto.
+                }
                 let eco = if catalog::profile_eco(&s.profile) { self.eco(Some(g)) } else { vec![] };
                 let mut l = lock(&self.session);
                 if let Some(s) = l.as_mut() {
@@ -586,7 +597,11 @@ impl Core {
         if !self.hw.can_optimize {
             return Err("Los perfiles solo están disponibles en Windows".into());
         }
-        self.stop_session()?;
+        let _s = lock(&self.switching);
+        if self.stop.load(Ordering::Relaxed) {
+            return Err("La aplicación se está cerrando".into());
+        }
+        self.end_session()?;
         let f = self.facts();
         let opts = self.optimizations()?;
         let mut notes = vec![];
@@ -636,6 +651,11 @@ impl Core {
     }
 
     fn stop_session(&self) -> R<()> {
+        let _s = lock(&self.switching);
+        self.end_session()
+    }
+
+    fn end_session(&self) -> R<()> {
         let Some(s) = lock(&self.session).take() else { return Ok(()) };
         let r = self.undo_session(&s);
         self.db.log("info", "session", &format!("Perfil {} desactivado y ajustes restaurados", s.profile.to_uppercase()));
@@ -732,12 +752,13 @@ impl Core {
         let hw = &self.hw;
         self.step("os", hw.os.clone());
         self.step("cpu", format!("{} · {} núcleos / {} hilos", hw.cpu.model, hw.cpu.cores, hw.cpu.threads));
-        self.step("gpu", hw.gpus.iter().map(|g| g.model.clone()).collect::<Vec<_>>().join(" + "));
+        let or = |s: String| if s.is_empty() { "No se ha detectado".to_string() } else { s };
+        self.step("gpu", or(hw.gpus.iter().map(|g| g.model.clone()).collect::<Vec<_>>().join(" + ")));
         self.step("ram", format!("{:.0} GB", hw.ram.total_bytes as f64 / 1073741824.0));
         let net = self.plat.network();
         self.step("net", if net.connected { net.adapter.clone() } else { "Sin conexión".into() });
         let d = self.plat.displays();
-        self.step("display", d.items.iter().map(|d| format!("{} a {} Hz", d.name, d.current.hz)).collect::<Vec<_>>().join(" · "));
+        self.step("display", or(d.items.iter().map(|d| format!("{} a {} Hz", d.name, d.current.hz)).collect::<Vec<_>>().join(" · ")));
         let ps = self.processes();
         self.step("procs", format!("{} procesos", ps.len()));
         let base = self.capture("Auto Boost · antes", 8)?;
@@ -875,7 +896,10 @@ impl Core {
             }
             "qos" => js(self.db.journal(true)?.iter().filter_map(|e| e.opt_id.strip_prefix("qos:").map(String::from)).collect::<std::collections::BTreeSet<_>>()),
             "startProfile" => js(self.start_session(&arg::<String>(&a, "profile")?, false)?),
-            "stopProfile" => js(self.stop_session()?),
+            "stopProfile" => {
+                self.dismissed.store(lock(&self.running).as_ref().map_or(0, |g| g.pid), Ordering::Relaxed);
+                js(self.stop_session()?)
+            }
             "fpsStatus" => Ok(json!({ "elevated": self.hw.elevated, "active": lock(&self.fps).is_some(), "error": *lock(&self.fps_error) })),
             "overclock" => js(overclock::assess(&self.hw)),
             "tools" => js(self.plat.tools()),

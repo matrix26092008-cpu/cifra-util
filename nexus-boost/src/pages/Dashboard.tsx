@@ -75,7 +75,7 @@ export function Dashboard({ go }: { go: Go }) {
           <p className="muted">{phase === "idle" ? "Auto Boost analiza el hardware, propone ajustes compatibles y solo aplica los que autorices." : phase === "analyzing" ? "Incluye 8 segundos de medición para poder comparar después." : phase === "ready" ? "Revisa la selección antes de aplicarla." : phase === "applying" ? "Se guardan los valores originales antes de cada cambio." : "Puedes deshacer cualquier cambio en todo momento."}</p>
         </div>
         <div className="hero-actions">
-          <button className={`boost ${running ? "busy" : ""}`} disabled={running || !hw.canOptimize && phase !== "idle"} onClick={analyze}><Zap size={20} />{running ? "TRABAJANDO" : phase === "idle" ? "AUTO BOOST" : "VOLVER A ANALIZAR"}</button>
+          <button className={`boost ${running ? "busy" : ""}`} disabled={running} onClick={analyze}><Zap size={20} />{running ? "TRABAJANDO" : phase === "idle" ? "AUTO BOOST" : "VOLVER A ANALIZAR"}</button>
           <button className="quiet" disabled={running} onClick={restore}><RotateCcw size={14} /> RESTORE DEFAULTS</button>
         </div>
         {phase === "analyzing" && <div className="progress"><i style={{ transform: `scaleX(${done / STEPS.length})` }} /></div>}
