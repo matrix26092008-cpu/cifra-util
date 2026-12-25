@@ -1,0 +1,145 @@
+{
+ "calculadora": {
+  "id": "nivel_sonoro_decibelios",
+  "descripcion": "Nivel de intensidad sonora en decibelios e intensidad (L = 10·log10(I/I0)).",
+  "fuente": "Comunidad de Madrid, Decreto 64/2022 (currículo de Bachillerato, BOCM 26/07/2022), Física: «Cualidades del sonido. Intensidad sonora. Escala decibélica»",
+  "url_fuente": "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-1.PDF",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Comunidad de Madrid, Decreto 64/2022 (currículo de Bachillerato, BOCM 26/07/2022), Física: «Cualidades del sonido. Intensidad sonora. Escala decibélica». https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-1.PDF (leído el 25/12/2026).",
+   "Comisión de materia de Física de la Comunitat Valenciana, Documento de orientación PAU 2026-27: «Identifica la relación logarítmica entre el nivel de intensidad sonora en decibelios y la intensidad del sonido, aplicándola a casos sencillos»; L = 10 log(I/I₀), intensidad umbral 10⁻¹² W/m². https://www.uv.es/gradofis/doc_orientacio_PAUFisica_2026_27 (leído el 25/12/2026)."
+  ],
+  "formula": "L = 10·log10(I/I0), I0 = 1e-12 W/m²",
+  "verificado_el": "2026-12-25",
+  "modulo": "nivel_sonoro_decibelios",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "n",
+     "i": 1e-05
+    },
+    "esperado": 70,
+    "esperado_detalle": {
+     "razon": 10000000.0,
+     "l10": 80
+    },
+    "origen": "A mano: 10⁻⁵/10⁻¹² = 10⁷; 10·7 = 70 dB"
+   },
+   {
+    "entrada": {
+     "modo": "n",
+     "i": 1e-12
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "razon": 1
+    },
+    "origen": "Límite: I = I₀, 10·log 1 = 0 dB"
+   },
+   {
+    "entrada": {
+     "modo": "n",
+     "i": 1
+    },
+    "esperado": 120,
+    "esperado_detalle": {},
+    "origen": "A mano: 1/10⁻¹² = 10¹²; 120 dB"
+   },
+   {
+    "entrada": {
+     "modo": "n",
+     "i": 2e-06
+    },
+    "esperado": 63.01029995664,
+    "esperado_detalle": {
+     "l2": 66.02059991328
+    },
+    "origen": "A mano: 10·(6 + log 2), con log 2 = 0,30103"
+   },
+   {
+    "entrada": {
+     "modo": "n",
+     "i": 3.5e-08
+    },
+    "esperado": 45.4406804435,
+    "esperado_detalle": {},
+    "origen": "A mano: 10·(4 + log 3,5), con log 3,5 = 0,544068"
+   },
+   {
+    "entrada": {
+     "modo": "i",
+     "l": 130
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "razon": 10000000000000.0
+    },
+    "origen": "A mano: 10⁻¹²·10¹³ = 10 W/m²"
+   },
+   {
+    "entrada": {
+     "modo": "i",
+     "l": 50
+    },
+    "esperado": 1e-07,
+    "esperado_detalle": {
+     "razon": 100000.0,
+     "l10": 60
+    },
+    "origen": "A mano: 10⁻¹²·10⁵ = 10⁻⁷ W/m²"
+   }
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  1e-12,
+  3.5e-08,
+  1e-07,
+  2e-06,
+  1e-05,
+  1.0,
+  3.010299956639812,
+  7.0,
+  10.0,
+  12.0,
+  25.0,
+  26.0,
+  27.0,
+  45.4406804435,
+  45.44068044350276,
+  48.45098040014257,
+  50.0,
+  53.01029995663981,
+  55.44068044350276,
+  60.0,
+  63.01029995663981,
+  63.01029995664,
+  64.0,
+  66.02059991327963,
+  66.02059991328,
+  70.0,
+  73.01029995663981,
+  80.0,
+  120.0,
+  123.01029995663981,
+  130.0,
+  133.0102999566398,
+  140.0,
+  2022.0,
+  2026.0,
+  35000.0,
+  100000.0,
+  2000000.0,
+  10000000.0,
+  10000000.000000002,
+  20220726.0,
+  1000000000000.0,
+  10000000000000.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}

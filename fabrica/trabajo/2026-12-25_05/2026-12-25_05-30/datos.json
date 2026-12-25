@@ -1,0 +1,156 @@
+{
+ "calculadora": {
+  "id": "error_absoluto_relativo",
+  "descripcion": "Error absoluto, relativo y porcentual de una medida o aproximación.",
+  "fuente": "Comunidad de Madrid, Decreto 65/2022 (currículo de la ESO), Matemáticas, 3.º de ESO, Números y operaciones: «Introducción al concepto de error asociado al redondeo de un número decimal: concepto de cifras significativas y cálculo de los errores absoluto y relativo»",
+  "url_fuente": "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Comunidad de Madrid, Decreto 65/2022 (currículo de la ESO), Matemáticas, 3.º de ESO, Números y operaciones: «Introducción al concepto de error asociado al redondeo de un número decimal: concepto de cifras significativas y cálculo de los errores absoluto y relativo». https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF (leído el 25/12/2026)."
+  ],
+  "formula": "error absoluto = |aproximado − real|; error relativo = error absoluto / |real|; porcentual = relativo · 100. Con incertidumbre: relativo = incertidumbre / |medida|.",
+  "verificado_el": "2026-12-25",
+  "modulo": "error_absoluto_relativo",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "valor",
+     "real": 100,
+     "aproximado": 98
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "absoluto": 2,
+     "relativo": 0.02,
+     "diferencia": -2
+    },
+    "origen": "A mano: |98 − 100| = 2; 2/100"
+   },
+   {
+    "entrada": {
+     "modo": "valor",
+     "real": 10,
+     "aproximado": 9
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "absoluto": 1,
+     "relativo": 0.1
+    },
+    "origen": "A mano: estimación 9 frente a 10 real"
+   },
+   {
+    "entrada": {
+     "modo": "valor",
+     "real": 3.14159265,
+     "aproximado": 3.14
+    },
+    "esperado": 0.0507,
+    "esperado_detalle": {
+     "absoluto": 0.0016,
+     "relativo": 0.0005
+    },
+    "origen": "A mano: 0,00159265/3,14159265 = 0,000506957"
+   },
+   {
+    "entrada": {
+     "modo": "valor",
+     "real": -5,
+     "aproximado": -4.5
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "absoluto": 0.5,
+     "diferencia": 0.5
+    },
+    "origen": "Límite: valor real negativo; se divide entre |−5|"
+   },
+   {
+    "entrada": {
+     "modo": "valor",
+     "real": 7,
+     "aproximado": 7
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "absoluto": 0,
+     "relativo": 0
+    },
+    "origen": "Límite: aproximación exacta"
+   },
+   {
+    "entrada": {
+     "modo": "incertidumbre",
+     "medida": 25,
+     "incertidumbre": 0.5
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "relativo": 0.02,
+     "minimo": 24.5,
+     "maximo": 25.5
+    },
+    "origen": "A mano: 0,5/25 = 0,02"
+   },
+   {
+    "entrada": {
+     "modo": "incertidumbre",
+     "medida": -8,
+     "incertidumbre": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "minimo": -8,
+     "maximo": -8
+    },
+    "origen": "Límite: incertidumbre nula y medida negativa"
+   }
+  ]
+ },
+ "cifras_citables": [
+  -8.0,
+  -5.0,
+  -4.5,
+  -2.0,
+  -1.0,
+  -0.0015926500000000843,
+  0.0,
+  0.0005,
+  0.000506956240809923,
+  0.0015926500000000843,
+  0.0016,
+  0.02,
+  0.050695624080992305,
+  0.0507,
+  0.1,
+  0.5,
+  1.0,
+  2.0,
+  3.0,
+  3.14,
+  3.14159265,
+  4.5,
+  5.0,
+  7.0,
+  8.0,
+  9.0,
+  10.0,
+  12.0,
+  24.5,
+  25.0,
+  25.5,
+  26.0,
+  65.0,
+  98.0,
+  100.0,
+  2022.0,
+  2026.0,
+  20220726.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}
