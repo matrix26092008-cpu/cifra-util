@@ -1,0 +1,44 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <fieldset class="cx-modo"><legend>{{T_modo}}</legend>
+        <div class="cx-seg"><label><input type="radio" name="modo" value="rend" checked><span>{{T_m_rend}}</span></label><label><input type="radio" name="modo" value="real"><span>{{T_m_real}}</span></label><label><input type="radio" name="modo" value="teorico"><span>{{T_m_teorico}}</span></label></div>
+      </fieldset>
+      <div class="cx-campos">
+        <div class="cx-campo" id="f-real"><label for="c-real">{{T_real}}</label>
+          <div class="cx-entrada"><input id="c-real" type="number" inputmode="decimal" step="any"></div>
+          <input class="cx-rango" id="s-real" type="range" aria-label="{{T_real}}"></div>
+        <div class="cx-campo" id="f-teorico"><label for="c-teorico">{{T_teorico}}</label>
+          <div class="cx-entrada"><input id="c-teorico" type="number" inputmode="decimal" step="any"></div>
+          <input class="cx-rango" id="s-teorico" type="range" aria-label="{{T_teorico}}"></div>
+        <div class="cx-campo" id="f-rend"><label for="c-rend">{{T_rend}}</label>
+          <div class="cx-entrada"><input id="c-rend" type="number" inputmode="decimal" step="any"></div>
+          <input class="cx-rango" id="s-rend" type="range" aria-label="{{T_rend}}"></div>
+        <div class="cx-campo"><label for="c-um">{{T_um}}</label>
+          <select id="c-um"><option value="mg">mg</option><option value="g" selected>g</option><option value="kg">kg</option><option value="mol">mol</option></select></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res" id="r-etq">{{T_res}}</p>
+        <div class="cx-cifra num" id="r-principal" style="overflow-wrap:anywhere;font-size:clamp(1.8rem,1.2rem + 3vw,2.8rem)">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_r_rend}}</span><b id="r-rend">—</b></li>
+          <li><span>{{T_r_real}}</span><b id="r-real">—</b></li>
+          <li><span>{{T_r_teorico}}</span><b id="r-teorico">—</b></li>
+          <li><span>{{T_r_diferencia}}</span><b id="r-diferencia">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-rend"></div>
+        </div>
+        <p class="cx-ayuda">{{T_formula}}</p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,282 @@
+{
+ "formula": {
+  "id": "inecuacion_segundo_grado__de",
+  "descripcion": "Lösungsmenge linearer und quadratischer Ungleichungen.",
+  "fuente": "Kultusministerium Baden-Württemberg, Bildungsplan 2016 Gymnasium, Mathematik vom 23. März 2016 in der Fassung vom 29. Februar 2024 (V2), Klassen 7/8, Leitidee Zahl – Variable – Operation: «einfache lineare und quadratische Ungleichungen geometrisch interpretieren und mithilfe funktionaler Überlegungen lösen»",
+  "url_fuente": "https://www.bildungsplaene-bw.de/,Lde/BP2016BW_ALLG_GYM_M.V2_IK_7-8_01",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Kultusministerium Baden-Württemberg, Bildungsplan 2016 Gymnasium, Mathematik vom 23. März 2016 in der Fassung vom 29. Februar 2024 (V2), Klassen 7/8, Leitidee Zahl – Variable – Operation: «einfache lineare und quadratische Ungleichungen geometrisch interpretieren und mithilfe funktionaler Überlegungen lösen». https://www.bildungsplaene-bw.de/,Lde/BP2016BW_ALLG_GYM_M.V2_IK_7-8_01 (gelesen am 25.12.2026)."
+  ],
+  "formula": "Raíces de ax² + bx + c = 0 (o x = −c/b si a = 0) y signo de la expresión: un trinomio tiene el signo de a fuera de las raíces y el contrario entre ellas.",
+  "verificado_el": "2026-12-25",
+  "modulo": "inecuacion_segundo_grado",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "a": 1,
+     "b": -5,
+     "c": 6,
+     "signo": "le"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "forma": "segmento",
+     "intervalos": [
+      [
+       2,
+       3,
+       true,
+       true
+      ]
+     ]
+    },
+    "origen": "A mano: x² − 5x + 6 = (x − 2)(x − 3) ≤ 0 entre las raíces: [2, 3]"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": -1,
+     "c": -6,
+     "signo": "gt"
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "forma": "dos_semirrectas",
+     "x1": -2,
+     "x2": 3,
+     "discriminante": 25,
+     "intervalos": [
+      [
+       null,
+       -2,
+       false,
+       false
+      ],
+      [
+       3,
+       null,
+       false,
+       false
+      ]
+     ]
+    },
+    "origen": "A mano: (x + 2)(x − 3) > 0 fuera de las raíces"
+   },
+   {
+    "entrada": {
+     "a": 0,
+     "b": 2,
+     "c": -4,
+     "signo": "gt"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "grado": 1,
+     "discriminante": null,
+     "intervalos": [
+      [
+       2,
+       null,
+       false,
+       false
+      ]
+     ]
+    },
+    "origen": "A mano: 2x − 4 > 0 ⇔ x > 2"
+   },
+   {
+    "entrada": {
+     "a": 0,
+     "b": -3,
+     "c": 6,
+     "signo": "ge"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "intervalos": [
+      [
+       null,
+       2,
+       false,
+       true
+      ]
+     ]
+    },
+    "origen": "A mano: −3x + 6 ≥ 0 ⇔ x ≤ 2 (al dividir entre −3 cambia el sentido)"
+   },
+   {
+    "entrada": {
+     "a": -1,
+     "b": 0,
+     "c": 4,
+     "signo": "lt"
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "intervalos": [
+      [
+       null,
+       -2,
+       false,
+       false
+      ],
+      [
+       2,
+       null,
+       false,
+       false
+      ]
+     ]
+    },
+    "origen": "A mano: 4 − x² < 0 ⇔ x² > 4 ⇔ x < −2 o x > 2"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": 0,
+     "c": 1,
+     "signo": "le"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "forma": "vacio",
+     "discriminante": -4,
+     "intervalos": []
+    },
+    "origen": "Límite: x² + 1 ≥ 1 > 0, ningún x cumple ≤ 0"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": 1,
+     "c": 1,
+     "signo": "gt"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "forma": "reales",
+     "intervalos": [
+      [
+       null,
+       null,
+       false,
+       false
+      ]
+     ]
+    },
+    "origen": "Límite: D = −3 < 0 y a > 0, siempre positivo"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": -4,
+     "c": 4,
+     "signo": "le"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "forma": "punto",
+     "intervalos": [
+      [
+       2,
+       2,
+       true,
+       true
+      ]
+     ]
+    },
+    "origen": "Límite: (x − 2)² ≤ 0 solo en x = 2"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": -4,
+     "c": 4,
+     "signo": "gt"
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "forma": "menos_punto",
+     "intervalos": [
+      [
+       null,
+       2,
+       false,
+       false
+      ],
+      [
+       2,
+       null,
+       false,
+       false
+      ]
+     ]
+    },
+    "origen": "Límite: (x − 2)² > 0 para todo x ≠ 2"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": -2,
+     "c": -1,
+     "signo": "lt"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "intervalos": [
+      [
+       -0.4142,
+       2.4142,
+       false,
+       false
+      ]
+     ]
+    },
+    "origen": "A mano: raíces 1 ± √2 = −0,4142 y 2,4142"
+   },
+   {
+    "entrada": {
+     "a": 0.1,
+     "b": 0.2,
+     "c": 0.1,
+     "signo": "ge"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "forma": "reales"
+    },
+    "origen": "Límite con decimales: 0,1·(x + 1)² ≥ 0 siempre"
+   }
+  ],
+  "calculadora": "inecuacion_segundo_grado",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-inecuaciones-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "inecuacion_segundo_grado__de",
+  "slug": "quadratische-ungleichungen-rechner",
+  "titulo_provisional": "Rechner für lineare und quadratische Ungleichungen",
+  "palabras_clave": [
+   "ungleichungen rechner",
+   "quadratische ungleichung lösen",
+   "lineare ungleichung rechner",
+   "ungleichung lösungsmenge",
+   "ungleichungen mit intervallen",
+   "quadratische ungleichungen rechner",
+   "ungleichung zahlengerade"
+  ],
+  "grupo": "inecuacion_segundo_grado",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": [
+  "www.bildungsplaene-bw.de"
+ ]
+}

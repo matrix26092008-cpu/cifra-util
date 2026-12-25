@@ -1,0 +1,149 @@
+{
+ "formula": {
+  "id": "tiro_parabolico__de",
+  "descripcion": "Waagrechter und schräger Wurf ohne Luftwiderstand.",
+  "fuente": "LehrplanPLUS Bayern, Gymnasium Physik, Jahrgangsstufe 10: „Beschreibung des waagrechten Wurfs in der Koordinatenschreibweise“; Jahrgangsstufe 11 nennt als Anwendung den „schräger Wurf mit Luftwiderstand“ (https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/11/physik); dieser Rechner lässt den Luftwiderstand weg",
+  "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/10/physik",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "LehrplanPLUS Bayern, Gymnasium Physik, Jahrgangsstufe 10: „Beschreibung des waagrechten Wurfs in der Koordinatenschreibweise“. https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/10/physik (gelesen am 25.12.2026).",
+   "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Physik, Jahrgangsstufe 11 (Leistungskurs): „waagerechter Wurf, Superposition“. https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso (gelesen am 25.12.2026).",
+   "Normfallbeschleunigung 9,80665 m/s²: NIST (CODATA), https://physics.nist.gov/cgi-bin/cuu/Value?gn (gelesen am 25.12.2026)."
+  ],
+  "formula": "x = v0·cos θ·t; y = h + v0·sin θ·t − ½·g·t²",
+  "verificado_el": "2026-12-25",
+  "modulo": "tiro_parabolico",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "v0": 20,
+     "ang": 0,
+     "h": 20,
+     "g": 10
+    },
+    "esperado": 40,
+    "origen": "A mano: horizontal: 20 = 5·t² → t = 2; R = 20·2 = 40",
+    "esperado_detalle": {
+     "t": 2,
+     "H": 20,
+     "ts": 0
+    }
+   },
+   {
+    "entrada": {
+     "v0": 20,
+     "ang": 30,
+     "h": 0,
+     "g": 10
+    },
+    "esperado": 34.641016,
+    "origen": "A mano: vy = 10, vx = 10·√3; t = 2; R = 20·√3; H = 100/20 = 5",
+    "esperado_detalle": {
+     "t": 2,
+     "H": 5,
+     "ts": 1,
+     "vf": 20
+    }
+   },
+   {
+    "entrada": {
+     "v0": 50,
+     "ang": 53.13010235415598,
+     "h": 0,
+     "g": 10
+    },
+    "esperado": 240,
+    "origen": "A mano: triángulo 3-4-5: vx = 30, vy = 40; t = 8; R = 240; H = 1600/20",
+    "esperado_detalle": {
+     "t": 8,
+     "H": 80,
+     "ts": 4
+    }
+   },
+   {
+    "entrada": {
+     "v0": 25,
+     "ang": 36.86989764584402,
+     "h": 50,
+     "g": 10
+    },
+    "esperado": 100,
+    "origen": "A mano: vx = 20, vy = 15; t² − 3t − 10 = 0 → t = 5; H = 50 + 225/20; vf = √(400 + 225 + 1000) = √1625",
+    "esperado_detalle": {
+     "t": 5,
+     "H": 61.25,
+     "vf": 40.311289
+    }
+   },
+   {
+    "entrada": {
+     "v0": 20,
+     "ang": -30,
+     "h": 15,
+     "g": 10
+    },
+    "esperado": 17.320508,
+    "origen": "A mano: vy = −10; 5t² + 10t − 15 = 0 → t = 1; R = 10·√3",
+    "esperado_detalle": {
+     "t": 1,
+     "H": 15,
+     "ts": 0
+    }
+   },
+   {
+    "entrada": {
+     "v0": 20,
+     "ang": 90,
+     "h": 0,
+     "g": 10
+    },
+    "esperado": 0,
+    "origen": "A mano: límite vertical: t = 2·20/10 = 4; H = 400/20",
+    "esperado_detalle": {
+     "t": 4,
+     "H": 20
+    }
+   },
+   {
+    "entrada": {
+     "v0": 0,
+     "ang": 0,
+     "h": 5,
+     "g": 10
+    },
+    "esperado": 0,
+    "origen": "A mano: límite v0 = 0, caída libre: 5 = 5·t² → t = 1; vf = 10",
+    "esperado_detalle": {
+     "t": 1,
+     "H": 5,
+     "vf": 10
+    }
+   }
+  ],
+  "calculadora": "tiro_parabolico",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-tiro-parabolico-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "tiro_parabolico__de",
+  "slug": "waagrechter-und-schraeger-wurf-rechner",
+  "titulo_provisional": "Waagrechter und schräger Wurf: Wurfweite berechnen",
+  "palabras_clave": [
+   "waagrechter wurf rechner",
+   "schräger wurf rechner",
+   "wurfweite berechnen",
+   "flugzeit berechnen",
+   "wurfhöhe berechnen",
+   "schiefer wurf mit anfangshöhe"
+  ],
+  "grupo": "tiro_parabolico",
+  "idioma": "de",
+  "pais": "DE"
+ }
+}

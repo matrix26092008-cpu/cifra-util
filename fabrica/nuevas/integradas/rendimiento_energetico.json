@@ -1,0 +1,120 @@
+{
+ "formula": {
+  "id": "rendimiento_energetico",
+  "descripcion": "Rendimiento de una transformación de energía y energía disipada.",
+  "fuente": "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), Física y Química: «Conceptos de trabajo y potencia: elaboración de hipótesis sobre el consumo energético de sistemas mecánicos o eléctricos del entorno cotidiano y su rendimiento»",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), Física y Química: «Conceptos de trabajo y potencia: elaboración de hipótesis sobre el consumo energético de sistemas mecánicos o eléctricos del entorno cotidiano y su rendimiento». https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521 (leído el 25/12/2026)."
+  ],
+  "formula": "η = E_útil / E_total · 100; E_disipada = E_total − E_útil",
+  "verificado_el": "2026-12-25",
+  "modulo": "rendimiento_energetico",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "total": 500,
+     "util": 400
+    },
+    "esperado": 80,
+    "esperado_detalle": {
+     "perdida": 100
+    },
+    "origen": "A mano: 400/500 = 0,8; 500-400 = 100"
+   },
+   {
+    "entrada": {
+     "total": 100,
+     "util": 5
+    },
+    "esperado": 5,
+    "esperado_detalle": {
+     "perdida": 95
+    },
+    "origen": "A mano: 5/100 = 5 %; 95 disipada"
+   },
+   {
+    "entrada": {
+     "total": 3,
+     "util": 1
+    },
+    "esperado": 33.333333,
+    "esperado_detalle": {
+     "perdida": 2
+    },
+    "origen": "A mano: 1/3 = 33,333333 %"
+   },
+   {
+    "entrada": {
+     "total": 2000,
+     "r": 35,
+     "modo": "util"
+    },
+    "esperado": 700,
+    "esperado_detalle": {
+     "perdida": 1300
+    },
+    "origen": "A mano: 2000·0,35 = 700; 2000-700 = 1300"
+   },
+   {
+    "entrada": {
+     "util": 450,
+     "r": 90,
+     "modo": "total"
+    },
+    "esperado": 500,
+    "esperado_detalle": {
+     "perdida": 50
+    },
+    "origen": "A mano: 450/0,9 = 500; 500-450 = 50"
+   },
+   {
+    "entrada": {
+     "total": 250,
+     "util": 250
+    },
+    "esperado": 100,
+    "esperado_detalle": {
+     "perdida": 0
+    },
+    "origen": "Caso límite ideal: toda la energía es útil"
+   },
+   {
+    "entrada": {
+     "total": 250,
+     "util": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "perdida": 250
+    },
+    "origen": "Caso límite: ninguna energía útil"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-rendimiento-energetico",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "rendimiento_energetico",
+  "slug": "calculadora-de-rendimiento-energetico",
+  "titulo_provisional": "Calculadora de rendimiento energético y energía disipada",
+  "palabras_clave": [
+   "calculadora de rendimiento energetico",
+   "calcular rendimiento energia util",
+   "formula rendimiento fisica",
+   "energia disipada calculadora",
+   "eficiencia energetica formula",
+   "rendimiento de una maquina",
+   "energia util entre energia total"
+  ],
+  "grupo": "rendimiento_energetico",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

@@ -1,0 +1,43 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <fieldset class="cx-modo"><legend>{{T_modo}}</legend>
+        <div class="cx-seg"><label><input type="radio" name="modo" value="rendimiento" checked><span>{{T_modo_rendimiento}}</span></label><label><input type="radio" name="modo" value="util"><span>{{T_modo_util}}</span></label><label><input type="radio" name="modo" value="total"><span>{{T_modo_total}}</span></label></div>
+      </fieldset>
+      <div class="cx-campos">
+        <div class="cx-campo" id="f-total"><label for="c-total">{{T_total}}</label>
+          <div class="cx-entrada"><input id="c-total" type="number" inputmode="decimal" step="any"></div>
+          <input class="cx-rango" id="s-total" type="range" aria-label="{{T_total}}"></div>
+        <div class="cx-campo" id="f-util"><label for="c-util">{{T_util}}</label>
+          <div class="cx-entrada"><input id="c-util" type="number" inputmode="decimal" step="any"></div>
+          <input class="cx-rango" id="s-util" type="range" aria-label="{{T_util}}"></div>
+        <div class="cx-campo" id="f-r"><label for="c-r">{{T_r}}</label>
+          <div class="cx-entrada"><input id="c-r" type="number" inputmode="decimal" step="any"><span class="cx-uni">%</span></div>
+          <input class="cx-rango" id="s-r" type="range" aria-label="{{T_r}}"></div>
+      </div>
+      <p class="cx-ayuda">{{T_unidades}}</p>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res" id="r-etq">{{T_res_rendimiento}}</p>
+        <div class="cx-cifra num" id="r-principal" style="overflow-wrap:anywhere;font-size:clamp(1.8rem,1.2rem + 3vw,2.8rem)">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_r_r}}</span><b id="r-r">—</b></li>
+          <li><span>{{T_r_util}}</span><b id="r-util">—</b></li>
+          <li><span>{{T_r_perdida}}</span><b id="r-perdida">—</b></li>
+          <li><span>{{T_r_total}}</span><b id="r-total">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-re"></div>
+        </div>
+        <p class="cx-ayuda">{{T_formula}}</p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

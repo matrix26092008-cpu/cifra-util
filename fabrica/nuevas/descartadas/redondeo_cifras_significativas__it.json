@@ -1,0 +1,177 @@
+{
+ "formula": {
+  "id": "redondeo_cifras_significativas__it",
+  "descripcion": "Arrotondamento a decimali o cifre significative, con l'errore.",
+  "fuente": "Ministero dell’istruzione, Indicazioni nazionali per il curricolo del primo ciclo (DM 254/2012), Matematica, Numeri, classe terza della scuola secondaria di primo grado: «Esprimere misure utilizzando anche le potenze del 10 e le cifre significative»",
+  "url_fuente": "https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Ministero dell’istruzione, Indicazioni nazionali per il curricolo del primo ciclo (DM 254/2012), Matematica, Numeri, classe terza della scuola secondaria di primo grado: «Esprimere misure utilizzando anche le potenze del 10 e le cifre significative». https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf (letto il 25/12/2026).",
+   "La stessa frase compare nelle Indicazioni nazionali del DM 9 dicembre 2025, n. 221 (copia del testo pubblicata da Loescher), applicate dall’a.s. 2026/2027 a partire dalle classi prime. https://laricerca.loescher.it/wp-content/uploads/2025/12/DECRETO-9-dicembre-2025-n.-221.pdf (letto il 25/12/2026)."
+  ],
+  "formula": "Redondeo a la posición 10^q (5 o más sube en valor absoluto); Ea = |redondeado − original|; Er = Ea/|original|; cota = 0,5·10^q.",
+  "verificado_el": "2026-12-25",
+  "modulo": "redondeo_cifras_significativas",
+  "avisos_obligatorios": [
+   "Il tuo caso concreto può essere diverso."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "numero": "3.14159",
+     "modo": "decimales",
+     "cifras": 2
+    },
+    "esperado": 3.14,
+    "esperado_detalle": {
+     "texto": "3.14",
+     "error_absoluto": 0.00159,
+     "error_relativo": 0.000506,
+     "sentido": -1
+    },
+    "origen": "A mano: la cifra que se quita es 1; error 3,14159 − 3,14 = 0,00159; relativo 0,00159/3,14159 = 0,000506"
+   },
+   {
+    "entrada": {
+     "numero": "2,675",
+     "modo": "decimales",
+     "cifras": 2
+    },
+    "esperado": 2.68,
+    "esperado_detalle": {
+     "texto": "2.68",
+     "error_absoluto": 0.005,
+     "sentido": 1
+    },
+    "origen": "A mano: la cifra que se quita es 5, sube; error 0,005 (con coma flotante binaria saldría 2,67)"
+   },
+   {
+    "entrada": {
+     "numero": "0.0045678",
+     "modo": "significativas",
+     "cifras": 3
+    },
+    "esperado": 0.00457,
+    "esperado_detalle": {
+     "texto": "0.00457",
+     "error_absoluto": 2.2e-06,
+     "mantisa": "4.57",
+     "exponente": -3
+    },
+    "origen": "A mano: cifras 4, 5, 6 y sigue 7, sube a 457; error 0,00457 − 0,0045678 = 0,0000022"
+   },
+   {
+    "entrada": {
+     "numero": "12345",
+     "modo": "significativas",
+     "cifras": 2
+    },
+    "esperado": 12000,
+    "esperado_detalle": {
+     "texto": "12000",
+     "error_absoluto": 345,
+     "error_relativo": 0.02795,
+     "cota": 500,
+     "mantisa": "1.2",
+     "exponente": 4
+    },
+    "origen": "A mano: 12|345, sigue 3, queda 12000; error 345; 345/12345 = 0,02795"
+   },
+   {
+    "entrada": {
+     "numero": "9.996",
+     "modo": "significativas",
+     "cifras": 3
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "texto": "10.0",
+     "error_absoluto": 0.004,
+     "mantisa": "1.00",
+     "exponente": 1
+    },
+    "origen": "A mano: 9,99|6 sube a 10,0 (tres cifras); error 0,004"
+   },
+   {
+    "entrada": {
+     "numero": "-2.5",
+     "modo": "decimales",
+     "cifras": 0
+    },
+    "esperado": -3,
+    "esperado_detalle": {
+     "texto": "-3",
+     "error_absoluto": 0.5,
+     "sentido": -1
+    },
+    "origen": "A mano: el 5 sube en valor absoluto; error 0,5"
+   },
+   {
+    "entrada": {
+     "numero": "0",
+     "modo": "significativas",
+     "cifras": 3
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "texto": "0",
+     "error_absoluto": 0,
+     "error_relativo": null,
+     "sentido": 0
+    },
+    "origen": "Límite: el 0 no tiene error relativo"
+   },
+   {
+    "entrada": {
+     "numero": "1499.999",
+     "modo": "significativas",
+     "cifras": 1
+    },
+    "esperado": 1000,
+    "esperado_detalle": {
+     "texto": "1000",
+     "error_absoluto": 499.999
+    },
+    "origen": "A mano: la cifra que se quita es 4; error 499,999"
+   },
+   {
+    "entrada": {
+     "numero": "5,0300",
+     "modo": "significativas",
+     "cifras": 4
+    },
+    "esperado": 5.03,
+    "esperado_detalle": {
+     "texto": "5.030",
+     "error_absoluto": 0,
+     "sentido": 0
+    },
+    "origen": "A mano: cuatro cifras 5,030; no cambia el valor"
+   }
+  ],
+  "calculadora": "redondeo_cifras_significativas",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "tema": {
+  "id": "calc-redondeo-it",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "redondeo_cifras_significativas__it",
+  "slug": "calcolatore-arrotondamento-cifre-significative",
+  "titulo_provisional": "Calcolatore di arrotondamento e cifre significative",
+  "palabras_clave": [
+   "cifre significative calcolatore",
+   "arrotondare un numero",
+   "arrotondamento ai decimali",
+   "arrotondare a cifre significative",
+   "errore di arrotondamento",
+   "calcolatore arrotondamento",
+   "quante cifre significative"
+  ],
+  "grupo": "redondeo_cifras_significativas",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "dominios_nuevos": []
+}

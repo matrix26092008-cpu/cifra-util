@@ -1,0 +1,134 @@
+{
+ "formula": {
+  "id": "rendimiento_reaccion__fr",
+  "descripcion": "Calcule le rendement d’une synthèse chimique et retrouve la quantité obtenue ou la quantité maximale.",
+  "fuente": "Ministère de l’Éducation nationale, programme de physique-chimie de première générale (spécialité) : « Déterminer, à partir d’un protocole et de données expérimentales, le rendement d’une synthèse »",
+  "url_fuente": "https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/43/2/spe635_annexe_1063432.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Ministère de l’Éducation nationale, programme de physique-chimie de première générale (spécialité) (ouvert et lu le 25/12/2026) : « Rendement d’une synthèse » et « Déterminer, à partir d’un protocole et de données expérimentales, le rendement d’une synthèse ». https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/43/2/spe635_annexe_1063432.pdf"
+  ],
+  "formula": "rendement (%) = obtenue / maximale · 100 ; obtenue = maximale · rendement / 100 ; maximale = obtenue · 100 / rendement",
+  "verificado_el": "2026-12-25",
+  "modulo": "rendimiento_reaccion",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "rend",
+     "real": 4.5,
+     "teorico": 6,
+     "um": "g"
+    },
+    "esperado": 75,
+    "esperado_detalle": {
+     "diferencia": 1.5
+    },
+    "origen": "4,5 / 6 = 3/4 → 75 %; 6 − 4,5 = 1,5"
+   },
+   {
+    "entrada": {
+     "modo": "real",
+     "teorico": 12.5,
+     "rend": 80,
+     "um": "g"
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "diferencia": 2.5
+    },
+    "origen": "12,5 · 0,8 = 10; 12,5 − 10 = 2,5"
+   },
+   {
+    "entrada": {
+     "modo": "teorico",
+     "real": 18,
+     "rend": 72,
+     "um": "kg"
+    },
+    "esperado": 25,
+    "esperado_detalle": {
+     "diferencia": 7
+    },
+    "origen": "18 / 0,72 = 25 (25 · 0,72 = 18); 25 − 18 = 7"
+   },
+   {
+    "entrada": {
+     "modo": "rend",
+     "real": 2.346,
+     "teorico": 3.128,
+     "um": "mol"
+    },
+    "esperado": 75,
+    "esperado_detalle": {
+     "diferencia": 0.782
+    },
+    "origen": "3,128 · 3 / 4 = 2,346, luego 75 %; 3,128 − 2,346 = 0,782"
+   },
+   {
+    "entrada": {
+     "modo": "rend",
+     "real": 0,
+     "teorico": 5,
+     "um": "g"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "diferencia": 5
+    },
+    "origen": "caso límite: sin producto, 0 %"
+   },
+   {
+    "entrada": {
+     "modo": "rend",
+     "real": 5.2,
+     "teorico": 5,
+     "um": "g"
+    },
+    "esperado": 104,
+    "esperado_detalle": {
+     "diferencia": -0.2
+    },
+    "origen": "caso límite: 5,2 / 5 = 1,04 → 104 % (más que el teórico, la página avisa)"
+   },
+   {
+    "entrada": {
+     "modo": "real",
+     "teorico": 200,
+     "rend": 100,
+     "um": "mg"
+    },
+    "esperado": 200,
+    "esperado_detalle": {
+     "diferencia": 0
+    },
+    "origen": "caso límite: con 100 % se obtiene toda la cantidad teórica"
+   }
+  ],
+  "calculadora": "rendimiento_reaccion",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "tema": {
+  "id": "calc-rendimiento-reaccion-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "rendimiento_reaccion__fr",
+  "slug": "calcul-rendement-synthese-chimique",
+  "titulo_provisional": "Rendement d’une synthèse chimique",
+  "palabras_clave": [
+   "calcul rendement synthèse",
+   "rendement d’une réaction chimique",
+   "formule du rendement chimie",
+   "calculer un rendement en chimie",
+   "rendement synthèse première",
+   "quantité maximale de produit"
+  ],
+  "grupo": "rendimiento_reaccion",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "dominios_nuevos": []
+}

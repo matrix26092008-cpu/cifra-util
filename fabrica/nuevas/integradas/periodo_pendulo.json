@@ -1,0 +1,126 @@
+{
+ "formula": {
+  "id": "periodo_pendulo",
+  "descripcion": "Periodo, longitud o gravedad de un péndulo simple (T = 2π·√(L/g)).",
+  "fuente": "Junta de Castilla y León, Decreto 39/2022, currículo de la ESO (BOCYL de 30/09/2022), materia Laboratorio de Ciencias: «Predicción y comprobación, utilizando la experimentación, de la aceleración de la gravedad con un péndulo simple»",
+  "url_fuente": "https://bocyl.jcyl.es/boletines/2022/09/30/pdf/BOCYL-D-30092022-3.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Junta de Castilla y León, Decreto 39/2022, currículo de la ESO (BOCYL de 30/09/2022), materia Laboratorio de Ciencias: «Predicción y comprobación, utilizando la experimentación, de la aceleración de la gravedad con un péndulo simple». https://bocyl.jcyl.es/boletines/2022/09/30/pdf/BOCYL-D-30092022-3.pdf (leído el 25/12/2026).",
+   "Fórmula T = 2π·√(l/g) del periodo del péndulo: Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Physik, Klassenstufe 10. https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso (leído el 25/12/2026).",
+   "Gravedad normal g = 9,80665 m/s²: NIST (CODATA), https://physics.nist.gov/cgi-bin/cuu/Value?gn (leído el 25/12/2026)."
+  ],
+  "formula": "T = 2π·√(L/g)",
+  "verificado_el": "2026-12-25",
+  "modulo": "periodo_pendulo",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "T",
+     "L": 1,
+     "g": 9.869604401089358
+    },
+    "esperado": 2,
+    "origen": "A mano: con g = π², T = 2π·√(1/π²) = 2; f = 1/2",
+    "esperado_detalle": {
+     "f": 0.5
+    }
+   },
+   {
+    "entrada": {
+     "modo": "T",
+     "L": 4,
+     "g": 9.869604401089358
+    },
+    "esperado": 4,
+    "origen": "A mano: con g = π², T = 2·√4 = 4 (cuadruplicar L duplica T)",
+    "esperado_detalle": {
+     "f": 0.25
+    }
+   },
+   {
+    "entrada": {
+     "modo": "T",
+     "L": 9.80665,
+     "g": 9.80665
+    },
+    "esperado": 6.283185307,
+    "origen": "A mano: L/g = 1, así que T = 2π"
+   },
+   {
+    "entrada": {
+     "modo": "T",
+     "L": 1,
+     "g": 9.80665
+    },
+    "esperado": 2.006409,
+    "origen": "bc -l aparte: 2·π/√9,80665 = 2,0064093"
+   },
+   {
+    "entrada": {
+     "modo": "L",
+     "T": 2,
+     "g": 9.869604401089358
+    },
+    "esperado": 1,
+    "origen": "A mano: L = π²·(2/2π)² = 1",
+    "esperado_detalle": {
+     "f": 0.5
+    }
+   },
+   {
+    "entrada": {
+     "modo": "L",
+     "T": 2,
+     "g": 9.80665
+    },
+    "esperado": 0.993621,
+    "origen": "A mano: L = g·T²/(4π²) = 9,80665/9,8696044 = 0,993621"
+   },
+   {
+    "entrada": {
+     "modo": "g",
+     "L": 1,
+     "T": 2
+    },
+    "esperado": 9.869604,
+    "origen": "A mano: g = 4π²·1/4 = π²"
+   },
+   {
+    "entrada": {
+     "modo": "g",
+     "L": 0.25,
+     "T": 1
+    },
+    "esperado": 9.869604,
+    "origen": "A mano: g = 4π²·0,25 = π²",
+    "esperado_detalle": {
+     "f": 1
+    }
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-periodo-pendulo",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "periodo_pendulo",
+  "slug": "calculadora-periodo-pendulo-simple",
+  "titulo_provisional": "Calculadora del periodo de un péndulo simple",
+  "palabras_clave": [
+   "calculadora péndulo simple",
+   "periodo de un péndulo",
+   "fórmula péndulo simple",
+   "calcular longitud de un péndulo",
+   "calcular gravedad con un péndulo",
+   "frecuencia de un péndulo",
+   "péndulo simple periodo calculadora"
+  ],
+  "grupo": "periodo_pendulo",
+  "idioma": "es",
+  "pais": "ES"
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "formula": {
+  "id": "aceleracion_conversion",
+  "descripcion": "Convierte una aceleración entre m/s², km/h/s, ft/s², g y gal con factores exactos.",
+  "fuente": "NIST SP 811, apéndice B.8 (gn, ft/s², gal, km/h); m/s² como unidad legal según el Real Decreto 2032/2009 (BOE); gal y valor convencional de g según el BIPM",
+  "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "NIST SP 811, Appendix B.8 (abierto y leído el 25/12/2026): «acceleration of free fall, standard (gn) → meter per second squared (m/s2): 9.806 65 E+00», «foot per second squared (ft/s2) → meter per second squared (m/s2): 3.048 E−01», «gal (Gal) → meter per second squared (m/s2): 1.0 E−02», «kilometer per hour (km/h) → meter per second (m/s): 2.777 778 E−01». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "BIPM, SI Brochure, 9th edition (abierto y leído el 25/12/2026): «gal — Gal — 1 Gal = 1 cm/s2 = 10−2 m/s2»; 3rd CGPM (1901): «standard acceleration due to gravity is 980.665 cm/s2». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+   "BOE-A-2010-927, Real Decreto 2032/2009 (abierto y leído el 25/12/2026): «aceleración … metro por segundo cuadrado». https://www.boe.es/buscar/act.php?id=BOE-A-2010-927"
+  ],
+  "formula": "Todo pasa por el m/s²: 1 km/h/s = 1/3,6 m/s²; 1 ft/s² = 0,3048 m/s²; 1 g = 9,80665 m/s²; 1 Gal = 0,01 m/s². Valor en destino = valor · factor(origen) / factor(destino)",
+  "verificado_el": "2026-12-25",
+  "modulo": "aceleracion_conversion",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "g",
+     "a": "m_s2"
+    },
+    "esperado": 9.80665,
+    "esperado_detalle": {
+     "km_h_s": 35.30394,
+     "ft_s2": 32.174049,
+     "Gal": 980.665
+    },
+    "origen": "9,80665 · 3,6 = 35,30394; 9,80665 / 0,3048 = 32,174049; 9,80665 · 100 = 980,665"
+   },
+   {
+    "entrada": {
+     "valor": 36,
+     "de": "km_h_s",
+     "a": "m_s2"
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "g": 1.019716,
+     "ft_s2": 32.808399,
+     "Gal": 1000
+    },
+    "origen": "36 / 3,6 = 10 m/s²; 10 / 9,80665 = 1,019716; 10 / 0,3048 = 32,808399"
+   },
+   {
+    "entrada": {
+     "valor": 10,
+     "de": "ft_s2",
+     "a": "m_s2"
+    },
+    "esperado": 3.048,
+    "esperado_detalle": {
+     "km_h_s": 10.9728,
+     "g": 0.31081,
+     "Gal": 304.8
+    },
+    "origen": "10 · 0,3048 = 3,048; 3,048 · 3,6 = 10,9728; 3,048 / 9,80665 = 0,310810"
+   },
+   {
+    "entrada": {
+     "valor": 100,
+     "de": "Gal",
+     "a": "km_h_s"
+    },
+    "esperado": 3.6,
+    "esperado_detalle": {
+     "m_s2": 1,
+     "ft_s2": 3.28084,
+     "g": 0.101972
+    },
+    "origen": "100 cm/s² = 1 m/s² = 3,6 km/h/s; 1/0,3048 = 3,280840; 1/9,80665 = 0,101972"
+   },
+   {
+    "entrada": {
+     "valor": -5,
+     "de": "m_s2",
+     "a": "km_h_s"
+    },
+    "esperado": -18,
+    "esperado_detalle": {
+     "g": -0.509858,
+     "ft_s2": -16.404199,
+     "Gal": -500
+    },
+    "origen": "frenada: −5 · 3,6 = −18; −5/9,80665 = −0,509858; −5/0,3048 = −16,404199"
+   },
+   {
+    "entrada": {
+     "valor": 0,
+     "de": "m_s2",
+     "a": "g"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "Gal": 0
+    },
+    "origen": "caso límite: cero en todas las unidades"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-conversor-aceleracion",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "aceleracion_conversion",
+  "slug": "calculadora-conversor-de-aceleracion-m-s2-g",
+  "titulo_provisional": "Conversor de aceleración: m/s², km/h/s, ft/s², g y gal",
+  "palabras_clave": [
+   "conversor de aceleración",
+   "m/s2 a g",
+   "g a m/s2",
+   "km/h/s a m/s2",
+   "gal a m/s2",
+   "ft/s2 a m/s2",
+   "fuerzas g a metros por segundo cuadrado",
+   "unidades de aceleración"
+  ],
+  "grupo": "aceleracion_conversion",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

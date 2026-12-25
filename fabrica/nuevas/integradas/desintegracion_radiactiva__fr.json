@@ -1,0 +1,137 @@
+{
+ "formula": {
+  "id": "desintegracion_radiactiva__fr",
+  "descripcion": "Décroissance radioactive : quantité restante, durée et constante radioactive.",
+  "fuente": "Programme de physique-chimie de terminale générale (spécialité) : « loi de décroissance radioactive ; temps de demi-vie ; activité » et « Exploiter la loi et une courbe de décroissance radioactive »",
+  "url_fuente": "https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/92/9/spe249_annexe_1158929.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Programme de physique-chimie de terminale générale (spécialité) : « loi de décroissance radioactive ; temps de demi-vie ; activité » et « Exploiter la loi et une courbe de décroissance radioactive ». https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/92/9/spe249_annexe_1158929.pdf (lu le 25/12/2026)."
+  ],
+  "formula": "N = N0·(1/2)^(t/T); λ = ln 2 / T",
+  "verificado_el": "2026-12-25",
+  "modulo": "desintegracion_radiactiva",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "n0": 800,
+     "semivida": 8,
+     "t": 24
+    },
+    "esperado": 100,
+    "esperado_detalle": {
+     "des": 700,
+     "pct": 12.5,
+     "vidas": 3
+    },
+    "origen": "A mano: 24/8 = 3 semividas; 800/2/2/2 = 100; 800-100 = 700"
+   },
+   {
+    "entrada": {
+     "n0": 1000,
+     "semivida": 5730,
+     "t": 5730
+    },
+    "esperado": 500,
+    "esperado_detalle": {
+     "pct": 50,
+     "lambda": 0.000121
+    },
+    "origen": "A mano: una semivida deja la mitad; ln2/5730 = 0,693147/5730 = 0,000121"
+   },
+   {
+    "entrada": {
+     "n0": 100,
+     "semivida": 10,
+     "t": 5
+    },
+    "esperado": 70.710678,
+    "esperado_detalle": {
+     "des": 29.289322
+    },
+    "origen": "A mano: 100/raíz(2) = 70,710678"
+   },
+   {
+    "entrada": {
+     "n0": 640,
+     "semivida": 6,
+     "n": 40,
+     "modo": "tiempo"
+    },
+    "esperado": 24,
+    "esperado_detalle": {
+     "vidas": 4,
+     "lambda": 0.115525
+    },
+    "origen": "A mano: 640/40 = 16 = 2^4; 4·6 = 24; 0,693147/6 = 0,115525"
+   },
+   {
+    "entrada": {
+     "n0": 100,
+     "semivida": 2,
+     "n": 10,
+     "modo": "tiempo"
+    },
+    "esperado": 6.643856,
+    "esperado_detalle": {
+     "des": 90,
+     "pct": 10
+    },
+    "origen": "A mano: log2(10) = 3,321928; por 2 = 6,643856"
+   },
+   {
+    "entrada": {
+     "n0": 50,
+     "semivida": 3,
+     "t": 0
+    },
+    "esperado": 50,
+    "esperado_detalle": {
+     "des": 0,
+     "pct": 100
+    },
+    "origen": "Caso límite: en t = 0 no se ha desintegrado nada"
+   },
+   {
+    "entrada": {
+     "n0": 75,
+     "semivida": 4,
+     "n": 75,
+     "modo": "tiempo"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "vidas": 0
+    },
+    "origen": "Caso límite: N = N0, no ha pasado tiempo"
+   }
+  ],
+  "calculadora": "desintegracion_radiactiva",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "tema": {
+  "id": "calc-decroissance-radioactive",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "desintegracion_radiactiva__fr",
+  "slug": "calculateur-decroissance-radioactive-demi-vie",
+  "titulo_provisional": "Calculateur de décroissance radioactive et demi-vie",
+  "palabras_clave": [
+   "calculateur demi-vie",
+   "décroissance radioactive calcul",
+   "loi de décroissance radioactive",
+   "constante radioactive calcul",
+   "activité radioactive restante",
+   "temps de demi-vie formule",
+   "datation radioactive calcul"
+  ],
+  "grupo": "desintegracion_radiactiva",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "dominios_nuevos": []
+}
