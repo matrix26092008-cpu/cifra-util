@@ -1,0 +1,62 @@
+name: NEXUS BOOST (Windows)
+on:
+  push:
+    paths: ["nexus-boost/**", ".github/workflows/nexus-boost.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nexus-boost-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: nexus-boost
+    shell: pwsh
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            nexus-boost/src-tauri/target
+          key: test-${{ runner.os }}-${{ hashFiles('nexus-boost/src-tauri/Cargo.lock') }}
+      - run: mkdir -Force dist | Out-Null; '<html></html>' > dist/index.html
+      - name: Tests unitarios
+        run: cargo test --manifest-path src-tauri/Cargo.toml --lib
+      # Aplica y restaura ajustes reales: solo en esta máquina desechable.
+      - name: Tests de sistema en Windows real
+        env:
+          NEXUS_SYSTEM_TESTS: "1"
+        run: cargo test --manifest-path src-tauri/Cargo.toml --test windows_system -- --nocapture --test-threads=1
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: nexus-boost/package-lock.json
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            nexus-boost/src-tauri/target
+          key: build-${{ runner.os }}-${{ hashFiles('nexus-boost/src-tauri/Cargo.lock') }}
+      - run: npm ci
+      - run: npm test
+      - run: npx tauri build
+      - name: Abrir la aplicación y capturar la ventana
+        run: ./scripts/smoke.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nexus-boost-windows
+          path: |
+            nexus-boost/src-tauri/target/release/bundle/nsis/*.exe
+            nexus-boost/captura*.png
