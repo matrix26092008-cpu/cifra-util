@@ -41,7 +41,12 @@ def main() -> int:
     ap.add_argument("--encargos", required=True)
     ap.add_argument("textos", nargs="+")
     a = ap.parse_args()
-    todos = {p.stem: texto_plano(leer_redaccion(p)[1]) for p in (FAB / "redaccion").glob("*.md")}
+    todos = {}
+    for p in (FAB / "redaccion").glob("*.md"):
+        try:
+            todos[p.stem] = texto_plano(leer_redaccion(p)[1])
+        except ValueError as e:  # un texto antiguo con la cabecera rota no debe impedir revisar los demás
+            print(f"AVISO {p.name}: no se compara ({e})", file=sys.stderr)
     malos = 0
     for ruta in map(Path, a.textos):
         fallos = []
