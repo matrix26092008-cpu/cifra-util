@@ -1,0 +1,172 @@
+{
+ "calculadora": {
+  "id": "tamano_muestra__en-us",
+  "descripcion": "Sample size for a proportion or a mean, with finite population correction.",
+  "fuente": "California Common Core State Standards: Mathematics, AP Probability and Statistics 17.0: «determine confidence intervals for a simple random sample from a normal distribution of data and determine the sample size required for a desired margin of error»",
+  "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "California Common Core State Standards: Mathematics, AP Probability and Statistics 17.0: «determine confidence intervals for a simple random sample from a normal distribution of data and determine the sample size required for a desired margin of error». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf (read on 12/25/2026).",
+   "NIST/SEMATECH e-Handbook of Statistical Methods, 3.3.3.3 «Selecting Sample Sizes», «Sample size determination»: n = z²(pq/δ²) for proportions; n ≈ z²(σ²/δ²) for a mean. https://www.itl.nist.gov/div898/handbook/ppc/section3/ppc333.htm (read on 12/25/2026).",
+   "INE (España), J. Mirás, Elementos de muestreo para poblaciones finitas, p. 58: «el tamaño n para muestreo sin reposición es» n = n′/(1 + (n′ − 1)/N). https://www.ine.es/ine/oposiciones/temario_2021/muestreo_poblaciones_finitas.pdf (read on 12/25/2026)."
+  ],
+  "formula": "n0 = z²·p(1−p)/e² o z²·σ²/e²; n = n0/(1 + (n0 − 1)/N)",
+  "verificado_el": "2026-12-25",
+  "modulo": "tamano_muestra",
+  "avisos_obligatorios": [
+   "Your own situation may differ."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "confianza": 68.2689492137,
+     "p": 66.6666666667,
+     "ep": 4,
+     "N": 10000
+    },
+    "esperado": 137,
+    "esperado_detalle": {
+     "n_infinita": 139
+    },
+    "origen": "Ejemplo oficial del INE (Sánchez-Crespo y Parada, Ejercicios y problemas resueltos de muestreo, 2.4): N = 10.000, P = 2/3, error de muestreo (1σ, confianza 68,27 %) 0,04; n = 139 con reposición y 137 sin reposición. https://www.ine.es/ine/oposiciones/temario_2021/ejercicios_muestreo_completo.pdf"
+   },
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "confianza": 95.4499736104,
+     "p": 50,
+     "ep": 10,
+     "N": 1000
+    },
+    "esperado": 91,
+    "esperado_detalle": {},
+    "origen": "Ejemplo oficial del INE (mismo libro, 2.6): 1.000 viviendas, P = 1/2, margen 0,10 = 2σ (95,45 %); n = 91"
+   },
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "confianza": 95,
+     "p": 65,
+     "ep": 10
+    },
+    "esperado": 88,
+    "esperado_detalle": {
+     "n_infinita": 88
+    },
+    "origen": "Ejemplo NIST 3.3.3.3 (p = 0,65, δ = 0,10; el manual usa z = 2 y da 91) rehecho a mano con z = 1,959964: 3,841459·0,2275/0,01 = 87,39"
+   },
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "confianza": 95,
+     "p": 50,
+     "ep": 5,
+     "N": 1000
+    },
+    "esperado": 278,
+    "esperado_detalle": {
+     "n_infinita": 385
+    },
+    "origen": "A mano: 3,841459·0,25/0,0025 = 384,15; 384,15/(1 + 383,15/1000) = 277,74"
+   },
+   {
+    "entrada": {
+     "tipo": "media",
+     "confianza": 95,
+     "sigma": 20,
+     "em": 10
+    },
+    "esperado": 16,
+    "esperado_detalle": {
+     "n_infinita": 16
+    },
+    "origen": "Ejemplo NIST 3.3.3.3 (σ = 20, δ = 10, 95 %): n = 16. A mano: 3,841459·4 = 15,37"
+   },
+   {
+    "entrada": {
+     "tipo": "media",
+     "confianza": 99,
+     "sigma": 15,
+     "em": 2,
+     "N": 2000
+    },
+    "esperado": 315,
+    "esperado_detalle": {
+     "n_infinita": 374
+    },
+    "origen": "A mano: z = 2,575829; 6,634897·225/4 = 373,21; 373,21/(1 + 372,21/2000) = 314,65"
+   },
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "confianza": 95,
+     "p": 50,
+     "ep": 5,
+     "N": 10
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "n_infinita": 385
+    },
+    "origen": "Población muy pequeña, a mano: 384,15/(1 + 383,15/10) = 9,77, es decir los 10"
+   }
+  ],
+  "calculadora": "tamano_muestra",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "cifras_citables": [
+  0.9999999999998224,
+  1.0,
+  1.9599639845400536,
+  2.0,
+  2.0000000000033187,
+  2.5758293035489,
+  3.0,
+  4.0,
+  5.0,
+  9.771077342776008,
+  10.0,
+  12.0,
+  15.0,
+  15.365835282776494,
+  16.0,
+  17.0,
+  20.0,
+  25.0,
+  50.0,
+  58.0,
+  65.0,
+  66.6666666667,
+  68.2689492137,
+  87.39318817079129,
+  88.0,
+  90.99181073730814,
+  91.0,
+  95.0,
+  95.4499736104,
+  99.0,
+  100.0,
+  100.00000000033185,
+  136.99981368013783,
+  137.0,
+  138.8888888887701,
+  139.0,
+  277.7334531731875,
+  278.0,
+  314.65382258786514,
+  315.0,
+  373.2129338074431,
+  374.0,
+  384.14588206941227,
+  385.0,
+  1000.0,
+  2000.0,
+  2026.0,
+  10000.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}

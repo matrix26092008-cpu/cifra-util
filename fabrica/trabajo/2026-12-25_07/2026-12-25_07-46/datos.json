@@ -1,0 +1,189 @@
+{
+ "calculadora": {
+  "id": "transformador_electrico__en-us",
+  "descripcion": "Ideal transformer: voltages, turns and currents from the turns ratio.",
+  "fuente": "Texas Education Agency, 19 TAC §127.392 (AC/DC Electronics), (d)(6)(E): «identify voltage and current values relative to a turns ratio in a transformer»",
+  "url_fuente": "https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Texas Education Agency, 19 TAC §127.392 (AC/DC Electronics), (d)(6)(E): «identify voltage and current values relative to a turns ratio in a transformer». https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf (read on December 25, 2026)."
+  ],
+  "formula": "Vp / Vs = Np / Ns; Vp · Ip = Vs · Is (transformador ideal)",
+  "verificado_el": "2026-12-25",
+  "modulo": "transformador_electrico",
+  "avisos_obligatorios": [
+   "Your own situation may differ"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "vs",
+     "vp": 230,
+     "np": 1000,
+     "ns": 50,
+     "isec": 2
+    },
+    "esperado": 11.5,
+    "esperado_detalle": {
+     "ip": 0.1,
+     "p": 23,
+     "relacion": 20
+    },
+    "origen": "A mano: 230·50/1000 = 11,5 V; Ip = 2·50/1000 = 0,1 A; P = 11,5·2 = 23 W = 230·0,1"
+   },
+   {
+    "entrada": {
+     "modo": "vs",
+     "vp": 12,
+     "np": 100,
+     "ns": 2000,
+     "isec": 0.5
+    },
+    "esperado": 240,
+    "esperado_detalle": {
+     "ip": 10,
+     "p": 120,
+     "m": 20,
+     "tipo": 1
+    },
+    "origen": "A mano: elevador 1:20, 12·20 = 240 V; Ip = 0,5·20 = 10 A; P = 120 W"
+   },
+   {
+    "entrada": {
+     "modo": "ns",
+     "vp": 230,
+     "np": 920,
+     "vs": 12,
+     "isec": 3
+    },
+    "esperado": 48,
+    "esperado_detalle": {
+     "ip": 0.156521739,
+     "p": 36,
+     "tipo": -1
+    },
+    "origen": "A mano: Ns = 920·12/230 = 4·12 = 48; Ip = 3·48/920 = 0,1565217 A; P = 12·3 = 36 W"
+   },
+   {
+    "entrada": {
+     "modo": "vs",
+     "vp": 400,
+     "np": 800,
+     "ns": 200,
+     "isec": 0
+    },
+    "esperado": 100,
+    "esperado_detalle": {
+     "ip": 0,
+     "p": 0,
+     "relacion": 4
+    },
+    "origen": "Caso límite, secundario en vacío: 400/4 = 100 V y ninguna corriente"
+   },
+   {
+    "entrada": {
+     "modo": "vs",
+     "vp": 230,
+     "np": 500,
+     "ns": 500,
+     "isec": 1.5
+    },
+    "esperado": 230,
+    "esperado_detalle": {
+     "ip": 1.5,
+     "p": 345,
+     "tipo": 0
+    },
+    "origen": "Caso límite 1:1: tensiones y corrientes iguales; 230·1,5 = 345 W"
+   },
+   {
+    "entrada": {
+     "modo": "ns",
+     "vp": 230,
+     "np": 1000,
+     "vs": 9,
+     "isec": 1
+    },
+    "esperado": 39.130434783,
+    "esperado_detalle": {
+     "ip": 0.039130435,
+     "p": 9
+    },
+    "origen": "A mano: 9000/230 = 900/23 = 39,1304348 espiras (no entero); Ip = 9/230 A"
+   },
+   {
+    "entrada": {
+     "modo": "vs",
+     "vp": 20000,
+     "np": 5000,
+     "ns": 100,
+     "isec": 100
+    },
+    "esperado": 400,
+    "esperado_detalle": {
+     "ip": 2,
+     "p": 40000
+    },
+    "origen": "A mano: 20000/50 = 400 V; Ip = 100/50 = 2 A; P = 40 000 W"
+   }
+  ],
+  "calculadora": "transformador_electrico",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "cifras_citables": [
+  -1.0,
+  0.0,
+  0.02,
+  0.0391304347826087,
+  0.039130435,
+  0.05,
+  0.05217391304347826,
+  0.1,
+  0.156521739,
+  0.1565217391304348,
+  0.25,
+  0.5,
+  1.0,
+  1.5,
+  2.0,
+  3.0,
+  4.0,
+  6.0,
+  9.0,
+  10.0,
+  11.5,
+  12.0,
+  19.0,
+  19.166666666666668,
+  20.0,
+  23.0,
+  25.0,
+  25.555555555555557,
+  36.0,
+  39.130434782608695,
+  39.130434783,
+  48.0,
+  50.0,
+  100.0,
+  120.0,
+  200.0,
+  230.0,
+  240.0,
+  345.0,
+  400.0,
+  500.0,
+  800.0,
+  920.0,
+  1000.0,
+  2000.0,
+  2026.0,
+  5000.0,
+  20000.0,
+  40000.0,
+  127392.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}

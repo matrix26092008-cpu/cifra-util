@@ -1,0 +1,195 @@
+{
+ "calculadora": {
+  "id": "tiempo_conversion",
+  "descripcion": "Convierte un tiempo entre segundos, minutos, horas, días, semanas y años de 365 días.",
+  "fuente": "BIPM, SI Brochure, tabla 8 (minuto, hora, día) y NIST SP 811, apéndice B.8 (año de 365 días); semana de 7 días según 29 CFR 778.105 (EE. UU.)",
+  "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "BIPM, SI Brochure, 9th edition, Table 8 (abierto y leído el 25/12/2026): «1 min = 60 s», «1 h = 60 min = 3600 s», «1 d = 24 h = 86 400 s». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+   "NIST SP 811, Appendix B.8 (abierto y leído el 25/12/2026): «minute (min) → second (s) 6.0 E+01», «hour (h) → 3.6 E+03», «day (d) → 8.64 E+04», «year (365 days) → second (s) 3.1536 E+07»; «year (tropical)», «year (sidereal)». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "NIST SP 811 (2008), §5.1.1 (abierto y leído el 25/12/2026): «using intervals of time be expressed in weeks, months, or years». https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+   "U.S. Code of Federal Regulations, 29 CFR 778.105 (abierto y leído el 25/12/2026): «a fixed and regularly recurring period of 168 hours—seven consecutive 24-hour periods». https://www.ecfr.gov/current/title-29/section-778.105",
+   "BOE-A-2010-927, Real Decreto 2032/2009 (abierto y leído el 25/12/2026): «1 h = 60 min = 3600 s». https://www.boe.es/buscar/act.php?id=BOE-A-2010-927"
+  ],
+  "formula": "Todo pasa por el segundo: 1 min = 60 s; 1 h = 3600 s; 1 d = 86 400 s; 1 semana = 7 d; 1 año = 365 d. Valor en destino = valor · factor(origen) / factor(destino)",
+  "verificado_el": "2026-12-25",
+  "modulo": "tiempo_conversion",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "d",
+     "a": "h"
+    },
+    "esperado": 24,
+    "esperado_detalle": {
+     "min": 1440,
+     "s": 86400,
+     "sem": 0.142857,
+     "a": 0.00274
+    },
+    "origen": "1 d = 24 h = 1440 min = 86 400 s (BIPM); 1/7 = 0,142857; 1/365 = 0,002740"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "a",
+     "a": "d"
+    },
+    "esperado": 365,
+    "esperado_detalle": {
+     "h": 8760,
+     "min": 525600,
+     "s": 31536000,
+     "sem": 52.142857
+    },
+    "origen": "365 · 24 = 8760; · 60 = 525 600; · 60 = 31 536 000 (NIST B.8); 365/7 = 52,142857"
+   },
+   {
+    "entrada": {
+     "valor": 90,
+     "de": "min",
+     "a": "h"
+    },
+    "esperado": 1.5,
+    "esperado_detalle": {
+     "s": 5400,
+     "d": 0.0625
+    },
+    "origen": "90/60 = 1,5; 90 · 60 = 5400; 1,5/24 = 0,0625"
+   },
+   {
+    "entrada": {
+     "valor": 3,
+     "de": "sem",
+     "a": "d"
+    },
+    "esperado": 21,
+    "esperado_detalle": {
+     "h": 504,
+     "min": 30240,
+     "s": 1814400
+    },
+    "origen": "3 · 7 = 21; · 24 = 504; · 60 = 30 240; · 60 = 1 814 400"
+   },
+   {
+    "entrada": {
+     "valor": 100000,
+     "de": "s",
+     "a": "h"
+    },
+    "esperado": 27.777778,
+    "esperado_detalle": {
+     "min": 1666.666667,
+     "d": 1.157407
+    },
+    "origen": "100000/3600 = 27,777778; /60 = 1666,666667; /86400 = 1,157407"
+   },
+   {
+    "entrada": {
+     "valor": 0,
+     "de": "h",
+     "a": "s"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "a": 0
+    },
+    "origen": "Cero horas son cero segundos"
+   },
+   {
+    "entrada": {
+     "valor": -2,
+     "de": "h",
+     "a": "min"
+    },
+    "esperado": -120,
+    "esperado_detalle": {
+     "s": -7200
+    },
+    "origen": "-2 · 60 = -120; · 60 = -7200"
+   }
+  ]
+ },
+ "cifras_citables": [
+  -7200.0,
+  -120.0,
+  -2.0,
+  -0.08333333333333333,
+  -0.011904761904761904,
+  -0.00022831050228310502,
+  0.0,
+  0.00017123287671232877,
+  0.00022831050228310502,
+  0.0027397260273972603,
+  0.00274,
+  0.0031709791983764585,
+  0.008928571428571428,
+  0.011904761904761904,
+  0.057534246575342465,
+  0.0625,
+  0.08333333333333333,
+  0.142857,
+  0.14285714285714285,
+  0.16534391534391535,
+  1.0,
+  1.157407,
+  1.1574074074074074,
+  1.5,
+  2.0,
+  3.0,
+  4.0,
+  5.0,
+  6.0,
+  7.0,
+  8.0,
+  9.0,
+  12.0,
+  21.0,
+  24.0,
+  25.0,
+  27.77777777777778,
+  27.777778,
+  29.0,
+  52.142857,
+  52.142857142857146,
+  60.0,
+  86.0,
+  90.0,
+  120.0,
+  168.0,
+  365.0,
+  400.0,
+  504.0,
+  811.0,
+  927.0,
+  1440.0,
+  1666.6666666666667,
+  1666.666667,
+  2008.0,
+  2009.0,
+  2010.0,
+  2026.0,
+  2032.0,
+  3600.0,
+  5400.0,
+  7200.0,
+  8760.0,
+  20126.0,
+  30240.0,
+  86400.0,
+  100000.0,
+  525600.0,
+  778105.0,
+  1814400.0,
+  31536000.0,
+  41483022.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}
