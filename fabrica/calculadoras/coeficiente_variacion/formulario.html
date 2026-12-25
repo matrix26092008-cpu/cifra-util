@@ -1,0 +1,41 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <fieldset class="cx-modo"><legend>{{T_tipo}}</legend>
+          <div class="cx-seg"><label><input type="radio" name="tipo" value="poblacional" checked><span>{{T_poblacional}}</span></label><label><input type="radio" name="tipo" value="muestral"><span>{{T_muestral}}</span></label></div>
+        </fieldset>
+        <div class="cx-campo"><label for="c-datos_a">{{T_datos_a}}</label>
+          <div class="cx-entrada"><textarea id="c-datos_a" rows="3" spellcheck="false" style="flex:1;min-width:0;border:0;background:transparent;color:inherit;font:inherit;resize:vertical;outline:0;padding:.55rem 0"></textarea></div></div>
+        <div class="cx-campo"><label for="c-datos_b">{{T_datos_b}}</label>
+          <div class="cx-entrada"><textarea id="c-datos_b" rows="3" spellcheck="false" style="flex:1;min-width:0;border:0;background:transparent;color:inherit;font:inherit;resize:vertical;outline:0;padding:.55rem 0"></textarea></div>
+          <p class="cx-ayuda">{{T_ayuda_datos}}</p></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res_principal}}</p>
+        <div class="cx-cifra num" id="r-principal" style="overflow-wrap:anywhere;font-size:clamp(1.5rem,1.1rem + 2vw,2.3rem)">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <div class="cx-graf">
+          <h3>{{T_tabla_titulo}}</h3>
+          <div class="num" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:right">
+            <thead><tr><th scope="col"></th><th scope="col">A</th><th scope="col">B</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" style="text-align:left">{{T_res_n}}</th><td id="r-n_a"></td><td id="r-n_b"></td></tr>
+              <tr><th scope="row" style="text-align:left">{{T_res_media}}</th><td id="r-media_a"></td><td id="r-media_b"></td></tr>
+              <tr><th scope="row" style="text-align:left">{{T_res_desv}}</th><td id="r-desviacion_a"></td><td id="r-desviacion_b"></td></tr>
+              <tr><th scope="row" style="text-align:left">{{T_res_cv}}</th><td id="r-cv_a"></td><td id="r-cv_b"></td></tr>
+            </tbody></table></div>
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-barras"></div>
+        </div>
+        <p class="cx-ayuda">{{T_formula}}</p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

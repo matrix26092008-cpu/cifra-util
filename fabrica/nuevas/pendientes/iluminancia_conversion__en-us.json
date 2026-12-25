@@ -1,0 +1,136 @@
+{
+ "formula": {
+  "id": "iluminancia_conversion__en-us",
+  "descripcion": "Converts illuminance between lux, kilolux, foot-candles and phot.",
+  "fuente": "NIST SP 811, appendix B.8 (footcandle, lumen per square foot, phot) and the BIPM SI Brochure (lux)",
+  "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "NIST SP 811, Appendix B.8 (opened and read on December 25, 2026): «footcandle → lux (lx): 1.076 391 E+01», «lumen per square foot (lm/ft2) → lux (lx): 1.076 391 E+01», «phot (ph) → lux (lx): 1.0 E+04», «foot (ft) → meter (m): 3.048 E−01». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "NIST SP 811 (2008), Table 10 (opened and read on December 25, 2026): «1 ph = 10⁴ lx». https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+   "BIPM, SI Brochure, 9th edition, Table 4 (opened and read on December 25, 2026): «illuminance — lux — lx — cd sr m−2 — lm/m2». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+  ],
+  "formula": "1 klx = 1000 lx; 1 fc = 1/0.3048² lx; 1 ph = 10^4 lx. Result = value · factor(source) / factor(target)",
+  "verificado_el": "2026-12-25",
+  "modulo": "iluminancia_conversion",
+  "avisos_obligatorios": [
+   "Your own situation may differ."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "fc",
+     "a": "lx"
+    },
+    "esperado": 10.76391,
+    "esperado_detalle": {
+     "klx": 0.010764,
+     "ph": 0.001076
+    },
+    "origen": "1/(0,3048·0,3048) = 1/0,09290304 = 10,7639104"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "ph",
+     "a": "lx"
+    },
+    "esperado": 10000,
+    "esperado_detalle": {
+     "klx": 10,
+     "fc": 929.0304
+    },
+    "origen": "1 ph = 10^4 lx; 10000 · 0,09290304 = 929,0304"
+   },
+   {
+    "entrada": {
+     "valor": 500,
+     "de": "lx",
+     "a": "fc"
+    },
+    "esperado": 46.45152,
+    "esperado_detalle": {
+     "klx": 0.5,
+     "ph": 0.05
+    },
+    "origen": "500 · 0,09290304 = 46,45152; 500/10000 = 0,05"
+   },
+   {
+    "entrada": {
+     "valor": 10,
+     "de": "klx",
+     "a": "ph"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "lx": 10000,
+     "fc": 929.0304
+    },
+    "origen": "10 klx = 10 000 lx = 1 ph"
+   },
+   {
+    "entrada": {
+     "valor": 92.90304,
+     "de": "fc",
+     "a": "lx"
+    },
+    "esperado": 1000,
+    "esperado_detalle": {
+     "klx": 1,
+     "ph": 0.1
+    },
+    "origen": "92,90304 / 0,09290304 = 1000"
+   },
+   {
+    "entrada": {
+     "valor": 100000,
+     "de": "lx",
+     "a": "ph"
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "klx": 100,
+     "fc": 9290.304
+    },
+    "origen": "100000/10000 = 10; 100000 · 0,09290304 = 9290,304"
+   },
+   {
+    "entrada": {
+     "valor": 0,
+     "de": "lx",
+     "a": "fc"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "ph": 0
+    },
+    "origen": "Límite: cero"
+   }
+  ],
+  "calculadora": "iluminancia_conversion",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "tema": {
+  "id": "calc-conversor-iluminancia-en-us",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "iluminancia_conversion__en-us",
+  "slug": "foot-candles-to-lux-converter",
+  "titulo_provisional": "Lux, foot-candle and phot converter",
+  "palabras_clave": [
+   "foot candles to lux",
+   "lux to foot candles",
+   "fc to lux converter",
+   "illuminance converter",
+   "lux to lumens per square foot",
+   "phot to lux",
+   "footcandle conversion"
+  ],
+  "grupo": "iluminancia_conversion",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "dominios_nuevos": []
+}
