@@ -1,0 +1,148 @@
+{
+ "calculadora": {
+  "id": "rendimiento_reaccion__en-us",
+  "descripcion": "Calculates the percent yield of a chemical reaction and solves for actual or theoretical yield.",
+  "fuente": "Texas Education Agency, 19 TAC §112.43 (Chemistry), (c)(9)(C): «perform stoichiometric calculations, including determination of mass relationships, gas volume relationships, and percent yield»",
+  "url_fuente": "https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Texas Education Agency, 19 TAC §112.43 (Chemistry), (c)(9)(C) (opened and read on December 25, 2026): «perform stoichiometric calculations, including determination of mass relationships, gas volume relationships, and percent yield». https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf"
+  ],
+  "formula": "percent yield = actual / theoretical · 100; actual = theoretical · percent yield / 100; theoretical = actual · 100 / percent yield",
+  "verificado_el": "2026-12-25",
+  "modulo": "rendimiento_reaccion",
+  "avisos_obligatorios": [
+   "Your own situation may differ"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "rend",
+     "real": 4.5,
+     "teorico": 6,
+     "um": "g"
+    },
+    "esperado": 75,
+    "esperado_detalle": {
+     "diferencia": 1.5
+    },
+    "origen": "4,5 / 6 = 3/4 → 75 %; 6 − 4,5 = 1,5"
+   },
+   {
+    "entrada": {
+     "modo": "real",
+     "teorico": 12.5,
+     "rend": 80,
+     "um": "g"
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "diferencia": 2.5
+    },
+    "origen": "12,5 · 0,8 = 10; 12,5 − 10 = 2,5"
+   },
+   {
+    "entrada": {
+     "modo": "teorico",
+     "real": 18,
+     "rend": 72,
+     "um": "kg"
+    },
+    "esperado": 25,
+    "esperado_detalle": {
+     "diferencia": 7
+    },
+    "origen": "18 / 0,72 = 25 (25 · 0,72 = 18); 25 − 18 = 7"
+   },
+   {
+    "entrada": {
+     "modo": "rend",
+     "real": 2.346,
+     "teorico": 3.128,
+     "um": "mol"
+    },
+    "esperado": 75,
+    "esperado_detalle": {
+     "diferencia": 0.782
+    },
+    "origen": "3,128 · 3 / 4 = 2,346, luego 75 %; 3,128 − 2,346 = 0,782"
+   },
+   {
+    "entrada": {
+     "modo": "rend",
+     "real": 0,
+     "teorico": 5,
+     "um": "g"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "diferencia": 5
+    },
+    "origen": "caso límite: sin producto, 0 %"
+   },
+   {
+    "entrada": {
+     "modo": "rend",
+     "real": 5.2,
+     "teorico": 5,
+     "um": "g"
+    },
+    "esperado": 104,
+    "esperado_detalle": {
+     "diferencia": -0.2
+    },
+    "origen": "caso límite: 5,2 / 5 = 1,04 → 104 % (más que el teórico, la página avisa)"
+   },
+   {
+    "entrada": {
+     "modo": "real",
+     "teorico": 200,
+     "rend": 100,
+     "um": "mg"
+    },
+    "esperado": 200,
+    "esperado_detalle": {
+     "diferencia": 0
+    },
+    "origen": "caso límite: con 100 % se obtiene toda la cantidad teórica"
+   }
+  ],
+  "calculadora": "rendimiento_reaccion",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "cifras_citables": [
+  -0.20000000000000018,
+  -0.2,
+  0.0,
+  0.2,
+  0.20000000000000018,
+  0.782,
+  1.5,
+  2.346,
+  2.5,
+  3.128,
+  4.5,
+  5.0,
+  5.2,
+  6.0,
+  7.0,
+  9.0,
+  10.0,
+  12.5,
+  18.0,
+  19.0,
+  25.0,
+  72.0,
+  75.0,
+  80.0,
+  100.0,
+  104.0,
+  112.0,
+  200.0,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}

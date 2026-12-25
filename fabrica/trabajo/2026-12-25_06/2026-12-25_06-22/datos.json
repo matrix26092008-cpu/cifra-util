@@ -1,0 +1,160 @@
+{
+ "calculadora": {
+  "id": "lente_delgada",
+  "descripcion": "Lente delgada (convenio DIN): imagen, distancia focal u objeto y aumento.",
+  "fuente": "Real Decreto 243/2022 (Bachillerato), Física: «Sistemas ópticos: lentes delgadas, espejos planos y curvos y sus aplicaciones»",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), Física: «Formación de imágenes en medios y objetos con distinto índice de refracción. Sistemas ópticos: lentes delgadas, espejos planos y curvos y sus aplicaciones». https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521 (leído el 25/12/2026).",
+   "Comunidad de Madrid, Decreto 64/2022 (Bachillerato), Física: «Sistemas ópticos: lentes delgadas, espejos planos y curvos». https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-1.PDF (leído el 25/12/2026)."
+  ],
+  "formula": "1/s' − 1/s = 1/f'; A = s'/s",
+  "verificado_el": "2026-12-25",
+  "modulo": "lente_delgada",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "i",
+     "conv": "dc",
+     "f": 10,
+     "o": -30
+    },
+    "esperado": 15,
+    "origen": "Convenio DIN/cartesiano (objeto en s = −do). A mano: 1/15 = 1/10 − 1/30; aumento −15/30 = −0,5; potencia 100/10 = 10 D",
+    "esperado_detalle": {
+     "imagen": 15,
+     "objeto": -30,
+     "aumento": -0.5,
+     "potencia": 10,
+     "real": 1
+    }
+   },
+   {
+    "entrada": {
+     "modo": "i",
+     "conv": "dc",
+     "f": 10,
+     "o": -5
+    },
+    "esperado": -10,
+    "origen": "Convenio DIN/cartesiano (objeto en s = −do). A mano: 1/di = 1/10 − 1/5 = −1/10: imagen virtual; aumento 10/5 = 2",
+    "esperado_detalle": {
+     "imagen": -10,
+     "objeto": -5,
+     "aumento": 2,
+     "potencia": 10,
+     "real": 0
+    }
+   },
+   {
+    "entrada": {
+     "modo": "i",
+     "conv": "dc",
+     "f": -20,
+     "o": -20
+    },
+    "esperado": -10,
+    "origen": "Convenio DIN/cartesiano (objeto en s = −do). A mano: Divergente: 1/di = −1/20 − 1/20 = −1/10; aumento 10/20 = 0,5; potencia 100/(−20) = −5 D",
+    "esperado_detalle": {
+     "imagen": -10,
+     "objeto": -20,
+     "aumento": 0.5,
+     "potencia": -5,
+     "real": 0
+    }
+   },
+   {
+    "entrada": {
+     "modo": "f",
+     "conv": "dc",
+     "o": -30,
+     "i": 15
+    },
+    "esperado": 10,
+    "origen": "Convenio DIN/cartesiano (objeto en s = −do). A mano: 1/f = 1/30 + 1/15 = 3/30: f = 10 cm",
+    "esperado_detalle": {
+     "imagen": 15,
+     "objeto": -30,
+     "aumento": -0.5,
+     "potencia": 10,
+     "real": 1
+    }
+   },
+   {
+    "entrada": {
+     "modo": "o",
+     "conv": "dc",
+     "f": 10,
+     "i": 15
+    },
+    "esperado": -30,
+    "origen": "Convenio DIN/cartesiano (objeto en s = −do). A mano: 1/do = 1/10 − 1/15 = 1/30: objeto a 30 cm",
+    "esperado_detalle": {
+     "imagen": 15,
+     "objeto": -30,
+     "aumento": -0.5,
+     "potencia": 10,
+     "real": 1
+    }
+   },
+   {
+    "entrada": {
+     "modo": "i",
+     "conv": "dc",
+     "f": 10,
+     "o": -20
+    },
+    "esperado": 20,
+    "origen": "Convenio DIN/cartesiano (objeto en s = −do). A mano: Caso límite do = 2f: imagen a 2f, del mismo tamaño e invertida",
+    "esperado_detalle": {
+     "imagen": 20,
+     "objeto": -20,
+     "aumento": -1,
+     "potencia": 10,
+     "real": 1
+    }
+   }
+  ]
+ },
+ "cifras_citables": [
+  -30.0,
+  -29.999999999999993,
+  -20.0,
+  -10.0,
+  -5.0,
+  -1.0,
+  -0.5000000000000001,
+  -0.5,
+  -0.4999999999999999,
+  0.0,
+  0.4999999999999999,
+  0.5,
+  0.5000000000000001,
+  1.0,
+  2.0,
+  5.0,
+  7.0,
+  10.0,
+  12.0,
+  14.999999999999996,
+  15.0,
+  20.0,
+  25.0,
+  26.0,
+  29.999999999999993,
+  30.0,
+  64.0,
+  243.0,
+  2022.0,
+  2026.0,
+  5521.0,
+  20220726.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}
