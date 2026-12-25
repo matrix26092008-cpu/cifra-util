@@ -1,0 +1,252 @@
+{
+ "calculadora": {
+  "id": "grasa_corporal_perimetros",
+  "descripcion": "Porcentaje de grasa corporal de adultos estimado por perímetros y altura (Hodgdon y Beckett, Marina de EE. UU.).",
+  "fuente": "Hodgdon JA, Beckett MB (1984). Naval Health Research Center, Report No. 84-11 (DTIC ADA143890) & Report No. 84-29 (DTIC ADA146456), U.S. Navy",
+  "url_fuente": "https://apps.dtic.mil/sti/pdfs/ADA143890.pdf",
+  "tipo_fuente": "oficial",
+  "formula": "Densidad = -0,19077·log10(abdomen - cuello) + 0,15456·log10(altura) + 1,0324 (hombres); -0,35004·log10(cintura + cadera - cuello) + 0,22100·log10(altura) + 1,29579 (mujeres), en cm. % grasa = 100·(4,95/densidad - 4,50)",
+  "verificado_el": "2026-12-25",
+  "modulo": "grasa_corporal_perimetros",
+  "avisos_obligatorios": [
+   "No sustituye a un profesional sanitario"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "sexo": "hombre",
+     "altura": 162.56,
+     "cuello": 38.1,
+     "abdomen": 83.82,
+     "edad": 30
+    },
+    "esperado": 18.11351983,
+    "esperado_detalle": {
+     "grasa": 18.11351983,
+     "densidad": 1.05743581,
+     "resto": 81.88648017
+    },
+    "origen": "Informe NHRC, apéndice A (tabla en pulgadas): altura 64 in, valor de perímetros 18 in: 18 % (entero). El decimal, con la ecuación del informe calculada aparte."
+   },
+   {
+    "entrada": {
+     "sexo": "hombre",
+     "altura": 152.4,
+     "cuello": 38.1,
+     "abdomen": 88.9,
+     "edad": 45
+    },
+    "esperado": 23.96789455,
+    "esperado_detalle": {
+     "grasa": 23.96789455,
+     "densidad": 1.04437454,
+     "resto": 76.03210545
+    },
+    "origen": "Informe NHRC, apéndice A (tabla en pulgadas): altura 60 in, valor de perímetros 20 in: 24 % (entero). El decimal, con la ecuación del informe calculada aparte."
+   },
+   {
+    "entrada": {
+     "sexo": "hombre",
+     "altura": 157.48,
+     "cuello": 38.1,
+     "abdomen": 104.14,
+     "edad": 56
+    },
+    "esperado": 33.00290102,
+    "esperado_detalle": {
+     "grasa": 33.00290102,
+     "densidad": 1.02483857,
+     "resto": 66.99709898
+    },
+    "origen": "Informe NHRC, apéndice A (tabla en pulgadas): altura 62 in, valor de perímetros 26 in: 33 % (entero). El decimal, con la ecuación del informe calculada aparte."
+   },
+   {
+    "entrada": {
+     "sexo": "mujer",
+     "altura": 152.4,
+     "cuello": 33.02,
+     "abdomen": 81.28,
+     "edad": 25,
+     "cadera": 104.14
+    },
+    "esperado": 38.11868829,
+    "esperado_detalle": {
+     "grasa": 38.11868829,
+     "densidad": 1.01409762,
+     "resto": 61.88131171
+    },
+    "origen": "Informe NHRC, apéndice A (tabla en pulgadas): altura 60 in, valor de perímetros 60 in: 38 % (entero). El decimal, con la ecuación del informe calculada aparte."
+   },
+   {
+    "entrada": {
+     "sexo": "mujer",
+     "altura": 158.75,
+     "cuello": 33.02,
+     "abdomen": 83.82,
+     "edad": 44,
+     "cadera": 111.76
+    },
+    "esperado": 40.97182025,
+    "esperado_detalle": {
+     "grasa": 40.97182025,
+     "densidad": 1.0082045,
+     "resto": 59.02817975
+    },
+    "origen": "Informe NHRC, apéndice A (tabla en pulgadas): altura 62.5 in, valor de perímetros 64 in: 41 % (entero). El decimal, con la ecuación del informe calculada aparte."
+   },
+   {
+    "entrada": {
+     "sexo": "mujer",
+     "altura": 147.32,
+     "cuello": 33.02,
+     "abdomen": 78.74,
+     "edad": 18,
+     "cadera": 104.14
+    },
+    "esperado": 38.45528261,
+    "esperado_detalle": {
+     "grasa": 38.45528261,
+     "densidad": 1.01339881,
+     "resto": 61.54471739
+    },
+    "origen": "Informe NHRC, apéndice A (tabla en pulgadas): altura 58 in, valor de perímetros 59 in: 38 % (entero). El decimal, con la ecuación del informe calculada aparte."
+   },
+   {
+    "entrada": {
+     "sexo": "hombre",
+     "altura": 180,
+     "cuello": 38,
+     "abdomen": 85,
+     "edad": 35
+    },
+    "esperado": 16.10660614,
+    "esperado_detalle": {
+     "grasa": 16.10660614,
+     "densidad": 1.06198881,
+     "resto": 83.89339386
+    },
+    "origen": "Calculado aparte con la ecuación del informe (ln/ln 10)."
+   },
+   {
+    "entrada": {
+     "sexo": "mujer",
+     "altura": 165,
+     "cuello": 32,
+     "abdomen": 70,
+     "edad": 40,
+     "cadera": 95
+    },
+    "esperado": 24.85616314,
+    "esperado_detalle": {
+     "grasa": 24.85616314,
+     "densidad": 1.04242092,
+     "resto": 75.14383686
+    },
+    "origen": "Calculado aparte con la ecuación del informe (ln/ln 10)."
+   }
+  ],
+  "referencias": [
+   "Hodgdon JA, Beckett MB (1984). «Prediction of percent body fat for U.S. Navy men from body circumferences and height». Naval Health Research Center, Report No. 84-11 (DTIC ADA143890). https://apps.dtic.mil/sti/pdfs/ADA143890.pdf (texto leído el 25/12/2026 en la copia de Internet Archive del documento de DTIC, https://archive.org/details/DTIC_ADA143890: «It is recommended that this new equation be adopted for the determination of %BF for male Navy personnel»; -0.19077·log10(abdomen II - neck) + 0.15456·log10(height) + 1.0324, cm; %BF = 100[(4.95/BD) - 4.50]).",
+   "Hodgdon JA, Beckett MB (1984). «Prediction of percent body fat for U.S. Navy women from body circumferences and height». Naval Health Research Center, Report No. 84-29 (DTIC ADA146456). https://apps.dtic.mil/sti/pdfs/ADA146456.pdf (texto leído el 25/12/2026 en la copia de Internet Archive del documento de DTIC, https://archive.org/details/DTIC_ADA146456: «It is recommended that this new equation be adopted for the determination of %BF for female Navy personnel»; -0.35004·log10(abdomen I + hip - neck) + 0.22100·log10(height) + 1.29579, cm). Son informes de la Marina de EE. UU.; no se abrió una fuente oficial española."
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  0.15456,
+  0.19077,
+  0.221,
+  0.35004,
+  1.0,
+  1.0082045,
+  1.008204502947084,
+  1.0133988056295562,
+  1.01339881,
+  1.0140976198578577,
+  1.01409762,
+  1.0248385650576493,
+  1.02483857,
+  1.0324,
+  1.04242092,
+  1.0424209232671546,
+  1.0443745361076702,
+  1.04437454,
+  1.05743581,
+  1.0574358121015839,
+  1.06198881,
+  1.0619888100303703,
+  1.29579,
+  4.0,
+  4.5,
+  4.95,
+  11.0,
+  12.0,
+  16.106606138198565,
+  16.10660614,
+  18.0,
+  18.11351983,
+  18.11351983267917,
+  23.967894549439528,
+  23.96789455,
+  24.85616314,
+  24.856163140482135,
+  25.0,
+  29.0,
+  30.0,
+  32.0,
+  33.00290101998185,
+  33.00290102,
+  33.02,
+  35.0,
+  38.0,
+  38.1,
+  38.11868828701357,
+  38.11868829,
+  38.45528260958426,
+  38.45528261,
+  40.0,
+  40.97182025,
+  40.97182025379258,
+  44.0,
+  45.0,
+  56.0,
+  59.02817974620742,
+  59.02817975,
+  61.54471739,
+  61.54471739041574,
+  61.88131171,
+  61.88131171298643,
+  66.99709898,
+  66.99709898001815,
+  70.0,
+  75.14383685951786,
+  75.14383686,
+  76.03210545,
+  76.03210545056046,
+  78.74,
+  81.28,
+  81.88648016732083,
+  81.88648017,
+  83.82,
+  83.89339386,
+  83.89339386180143,
+  84.0,
+  85.0,
+  88.9,
+  95.0,
+  100.0,
+  104.14,
+  111.76,
+  147.32,
+  152.4,
+  157.48,
+  158.75,
+  162.56,
+  165.0,
+  180.0,
+  1984.0,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}
