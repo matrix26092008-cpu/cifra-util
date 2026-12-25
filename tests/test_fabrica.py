@@ -100,6 +100,10 @@ class Calidad(unittest.TestCase):
         self.assertEqual(len(E6.c_cifras("Ha subido un 15,2 % y vale 3400 €", cit, CFG)), 2)
         self.assertEqual(len(E6.c_cifras("Hay 25.000 habitantes", cit, CFG)), 1)
 
+    def test_citables_enormes_no_revientan(self):
+        self.assertEqual(E6.c_cifras("Pesa 18,015 g", [18.015, 6.02214076e26], CFG), [])
+        self.assertEqual(len(E6.c_cifras("Pesa 18,016 g", [18.015, 6.02214076e26], CFG)), 1)
+
     def test_plantilla_con_nombre_cambiado_rechaza(self):
         madrid = (FAB / "redaccion" / "precio-vivienda-municipio-madrid.md").read_text(encoding="utf-8")
         clon = madrid.replace("Madrid", "Granada").replace("madrileños", "granadinos")

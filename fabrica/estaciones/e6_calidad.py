@@ -167,8 +167,9 @@ def c_aviso(html, cfg, loc="es"):
 
 def redondeo(x, dec):
     """Redondeo «mitad hacia arriba» (el de uso común), no el bancario de round()."""
-    from decimal import ROUND_HALF_UP, Decimal
-    return float(Decimal(repr(x)).quantize(Decimal(1).scaleb(-dec), rounding=ROUND_HALF_UP))
+    from decimal import ROUND_HALF_UP, Context, Decimal
+    # precisión amplia: con la de serie (28 cifras) un valor enorme (p. ej. 6,022·10^26 partículas) da InvalidOperation
+    return float(Decimal(repr(x)).quantize(Decimal(1).scaleb(-dec), rounding=ROUND_HALF_UP, context=Context(prec=700)))
 
 
 def c_cifras(texto, citables, cfg, loc="es"):
