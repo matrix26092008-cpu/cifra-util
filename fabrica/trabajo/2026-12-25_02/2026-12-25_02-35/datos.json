@@ -1,0 +1,162 @@
+{
+ "calculadora": {
+  "id": "division_polinomios",
+  "descripcion": "Cociente y resto de la división de dos polinomios y valor en un punto.",
+  "fuente": "Comunidad de Madrid, Decreto 65/2022 (currículo de la ESO), Matemáticas, bloque Álgebra: «División de polinomios. Regla de Ruffini. Teorema del Resto»",
+  "url_fuente": "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Comunidad de Madrid, Decreto 65/2022 (currículo de la ESO), Matemáticas, bloque Álgebra: «División de polinomios. Regla de Ruffini. Teorema del Resto». https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF (leído el 25/12/2026)."
+  ],
+  "formula": "P(x) = D(x)·Q(x) + R(x), con grado de R menor que el de D (división larga de polinomios).",
+  "verificado_el": "2026-12-25",
+  "modulo": "division_polinomios",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "p": "1 -6 11 -6",
+     "d": "1 -1",
+     "x": 2
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "q2": 1,
+     "q1": -5,
+     "q0": 6,
+     "r0": 0
+    },
+    "origen": "A mano: (x−1)(x−2)(x−3); P(2) = 8−24+22−6 = 0"
+   },
+   {
+    "entrada": {
+     "p": "2 3 -4 5",
+     "d": "1 0 1",
+     "x": 1
+    },
+    "esperado": 6,
+    "esperado_detalle": {
+     "q1": 2,
+     "q0": 3,
+     "r1": -6,
+     "r0": 2
+    },
+    "origen": "A mano: (2x+3)(x²+1) = 2x³+3x²+2x+3; restado de P queda −6x+2"
+   },
+   {
+    "entrada": {
+     "p": "1 0 0 0 0 0 -64",
+     "d": "1 -2",
+     "x": 3
+    },
+    "esperado": 665,
+    "esperado_detalle": {
+     "q5": 1,
+     "q4": 2,
+     "q3": 4,
+     "q2": 8,
+     "q1": 16,
+     "q0": 32,
+     "r0": 0
+    },
+    "origen": "Identidad x^6 − 2^6 = (x−2)(x^5+2x^4+…+32); 3^6 − 64 = 665"
+   },
+   {
+    "entrada": {
+     "p": "3 2",
+     "d": "1 0 4",
+     "x": 5
+    },
+    "esperado": 17,
+    "esperado_detalle": {
+     "q0": 0,
+     "r1": 3,
+     "r0": 2
+    },
+    "origen": "Caso límite grado de P menor que el de D: Q = 0, R = P"
+   },
+   {
+    "entrada": {
+     "p": "4 -2 6",
+     "d": "2",
+     "x": -1
+    },
+    "esperado": 12,
+    "esperado_detalle": {
+     "q2": 2,
+     "q1": -1,
+     "q0": 3,
+     "r0": 0
+    },
+    "origen": "A mano: divisor constante, cada coeficiente entre 2"
+   },
+   {
+    "entrada": {
+     "p": "1 2 3",
+     "d": "1 1",
+     "x": -1
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "q1": 1,
+     "q0": 1,
+     "r0": 2
+    },
+    "origen": "Teorema del resto: P(−1) = 1−2+3 = 2; (x+1)(x+1)+2"
+   },
+   {
+    "entrada": {
+     "p": "0,5 1",
+     "d": "2 1",
+     "x": 2
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "q0": 0.25,
+     "r0": 0.75
+    },
+    "origen": "A mano: 0,5x+1 = 0,25·(2x+1) + 0,75"
+   }
+  ]
+ },
+ "cifras_citables": [
+  -64.0,
+  -6.0,
+  -5.0,
+  -4.0,
+  -2.0,
+  -1.0,
+  -0.5,
+  0.0,
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  2.0,
+  3.0,
+  4.0,
+  5.0,
+  6.0,
+  7.0,
+  8.0,
+  11.0,
+  12.0,
+  16.0,
+  17.0,
+  25.0,
+  26.0,
+  29.0,
+  32.0,
+  64.0,
+  65.0,
+  665.0,
+  2022.0,
+  2026.0,
+  20220726.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}

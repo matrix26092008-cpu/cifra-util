@@ -1,0 +1,201 @@
+{
+ "calculadora": {
+  "id": "intervalo_confianza__en-us",
+  "descripcion": "Confidence interval for a mean with known sigma and for a proportion.",
+  "fuente": "California Common Core State Standards: Mathematics, Advanced Placement Probability and Statistics 17.0 (confidence intervals) and HSS-IC.B.4",
+  "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "California CCSS Mathematics, AP Probability and Statistics 17.0: «Students determine confidence intervals for a simple random sample from a normal distribution of data»; HSS-IC.B.4: «estimate a population mean or proportion; develop a margin of error». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf (read on 12/25/2026).",
+   "NIST/SEMATECH e-Handbook, 7.1.4: Ȳ ± z·σ/√N. https://www.itl.nist.gov/div898/handbook/prc/section1/prc14.htm (read on 12/25/2026).",
+   "NIST/SEMATECH e-Handbook, 7.2.4.1 (Wilson; p̂ ± z·√(p̂(1 − p̂)/n)). https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm (read on 12/25/2026)."
+  ],
+  "formula": "Media: x̄ ± z·σ/√n; proporción: p̂ ± z·√(p̂(1 − p̂)/n) (Wald) o intervalo de Wilson",
+  "verificado_el": "2026-12-25",
+  "modulo": "intervalo_confianza",
+  "avisos_obligatorios": [
+   "Your own circumstances may differ"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "tipo": "media",
+     "media": 50,
+     "sigma": 10,
+     "n": 100,
+     "confianza": 95
+    },
+    "esperado": 1.959964,
+    "esperado_detalle": {
+     "inferior": 48.040036,
+     "superior": 51.959964
+    },
+    "origen": "A mano: z = 1,959964 (tabla normal); 10/√100 = 1"
+   },
+   {
+    "entrada": {
+     "tipo": "media",
+     "media": 100,
+     "sigma": 15,
+     "n": 36,
+     "confianza": 90
+    },
+    "esperado": 4.112135,
+    "esperado_detalle": {
+     "inferior": 95.887865,
+     "superior": 104.112135
+    },
+    "origen": "A mano: z = 1,644854; 15/6 = 2,5"
+   },
+   {
+    "entrada": {
+     "tipo": "media",
+     "media": -3,
+     "sigma": 2,
+     "n": 4,
+     "confianza": 99
+    },
+    "esperado": 2.575829,
+    "esperado_detalle": {
+     "inferior": -5.575829,
+     "superior": -0.424171
+    },
+    "origen": "A mano: z = 2,575829; 2/2 = 1"
+   },
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "exitos": 540,
+     "n": 1000,
+     "confianza": 95,
+     "metodo": "wald"
+    },
+    "esperado": 0.03089,
+    "esperado_detalle": {
+     "inferior": 0.50911,
+     "superior": 0.57089
+    },
+    "origen": "Con bc: 1,959964·√(0,54·0,46/1000)"
+   },
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "exitos": 50,
+     "n": 100,
+     "confianza": 95,
+     "metodo": "wilson"
+    },
+    "esperado": 0.096168,
+    "esperado_detalle": {
+     "inferior": 0.403832,
+     "superior": 0.596168
+    },
+    "origen": "Con bc: fórmula de Wilson (NIST 7.2.4.1) con p = 0,5 y n = 100"
+   },
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "exitos": 0,
+     "n": 10,
+     "confianza": 95,
+     "metodo": "wilson"
+    },
+    "esperado": 0.138766,
+    "esperado_detalle": {
+     "inferior": 0,
+     "superior": 0.277533
+    },
+    "origen": "Caso límite, con bc: con 0 éxitos el límite superior es (z²/n)/(1 + z²/n)"
+   },
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "exitos": 0,
+     "n": 10,
+     "confianza": 95,
+     "metodo": "wald"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "inferior": 0,
+     "superior": 0
+    },
+    "origen": "Caso límite: con p = 0 el intervalo de Wald tiene anchura 0"
+   }
+  ],
+  "calculadora": "intervalo_confianza",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "cifras_citables": [
+  -5.5758293035489,
+  -5.575829,
+  -3.0,
+  -0.424171,
+  -0.42417069645110006,
+  0.0,
+  2.7755575615628914e-17,
+  0.015760710643876435,
+  0.03089,
+  0.03089042523275489,
+  0.05,
+  0.096168,
+  0.09616846963400434,
+  0.138766,
+  0.13876639993144455,
+  0.27753279986288915,
+  0.277533,
+  0.4038315303659957,
+  0.403832,
+  0.42417069645110006,
+  0.424171,
+  0.5,
+  0.5091095747672452,
+  0.50911,
+  0.54,
+  0.57089,
+  0.5708904252327549,
+  0.596168,
+  0.5961684696340044,
+  1.0,
+  1.6448536269514715,
+  1.9599639845400536,
+  1.959964,
+  2.0,
+  2.5,
+  2.575829,
+  2.5758293035489,
+  3.0,
+  4.0,
+  4.112134067378679,
+  4.112135,
+  5.575829,
+  5.5758293035489,
+  7.0,
+  10.0,
+  12.0,
+  15.0,
+  17.0,
+  25.0,
+  36.0,
+  48.040036,
+  48.04003601545995,
+  50.0,
+  51.95996398454005,
+  51.959964,
+  90.0,
+  95.0,
+  95.887865,
+  95.88786593262132,
+  99.0,
+  100.0,
+  104.11213406737868,
+  104.112135,
+  540.0,
+  1000.0,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}

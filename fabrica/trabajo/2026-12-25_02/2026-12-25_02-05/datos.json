@@ -1,0 +1,221 @@
+{
+ "calculadora": {
+  "id": "almacenamiento_datos_conversion__en-gb",
+  "descripcion": "Converts amounts of data between bits, bytes, kB, MB, GB, TB (decimal) and KiB, MiB, GiB, TiB (binary).",
+  "fuente": "NIST: Definitions of the SI units, The binary prefixes (1 B = 8 bit, MB and MiB, GB and GiB)",
+  "url_fuente": "https://physics.nist.gov/cuu/Units/binary.html",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "NIST, Definitions of the SI units: The binary prefixes (opened and read on 25 December 2026): «one byte 1 B = 2^3 bit = 8 bit», «one mebibyte 1 MiB = 2^20 B = 1 048 576 B», «one megabyte 1 MB = 10^6 B», «one gibibyte 1 GiB = 2^30 B = 1 073 741 824 B», «one gigabyte 1 GB = 10^9 B»; kibi (2^10), mebi (2^20), gibi (2^30), tebi (2^40). https://physics.nist.gov/cuu/Units/binary.html",
+   "NIST SP 811 (2008) (opened and read on 25 December 2026): «one kibibyte would be written: 1 KiB = 2^10 B = 1024 B, where B denotes a byte». https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+   "BIPM, The International System of Units (SI), 9th edition (V4.01), chapter 3 (opened and read on 25 December 2026): «The SI prefixes refer strictly to powers of 10. They should not be used to indicate powers of 2 (for example, one kilobit represents 1000 bits and not 1024 bits)»; kibi (Ki) 2^10, mebi (Mi) 2^20, gibi (Gi) 2^30, tebi (Ti) 2^40. https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+  ],
+  "formula": "Everything goes through the byte: 1 B = 8 bit; 1 kB = 10^3 B, 1 MB = 10^6 B, 1 GB = 10^9 B, 1 TB = 10^12 B; 1 KiB = 2^10 B, 1 MiB = 2^20 B, 1 GiB = 2^30 B, 1 TiB = 2^40 B. Result = value · (B of the source unit) / (B of the target unit)",
+  "verificado_el": "2026-12-25",
+  "modulo": "almacenamiento_datos_conversion",
+  "avisos_obligatorios": [
+   "Your own circumstances may differ"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "TB",
+     "a": "GiB"
+    },
+    "esperado": 931.322575,
+    "esperado_detalle": {
+     "GB": 1000,
+     "TiB": 0.909495
+    },
+    "origen": "10^12 / 1 073 741 824 = 931,322575; 10^12 / 1 099 511 627 776 = 0,909495"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "GiB",
+     "a": "MB"
+    },
+    "esperado": 1073.741824,
+    "esperado_detalle": {
+     "MiB": 1024,
+     "KiB": 1048576
+    },
+    "origen": "2^30 = 1 073 741 824 B; / 10^6 = 1073,741824 MB"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "MiB",
+     "a": "bit"
+    },
+    "esperado": 8388608,
+    "esperado_detalle": {
+     "B": 1048576,
+     "kB": 1048.576
+    },
+    "origen": "2^20 · 8 = 8 388 608 bit (NIST: 1 B = 8 bit)"
+   },
+   {
+    "entrada": {
+     "valor": 500,
+     "de": "GB",
+     "a": "GiB"
+    },
+    "esperado": 465.661287,
+    "esperado_detalle": {
+     "TB": 0.5
+    },
+    "origen": "500 · 10^9 / 1 073 741 824 = 465,661287"
+   },
+   {
+    "entrada": {
+     "valor": 1536,
+     "de": "KiB",
+     "a": "MiB"
+    },
+    "esperado": 1.5,
+    "esperado_detalle": {
+     "B": 1572864,
+     "MB": 1.572864
+    },
+    "origen": "1536 / 1024 = 1,5; 1536 · 1024 = 1 572 864 B"
+   },
+   {
+    "entrada": {
+     "valor": 4,
+     "de": "TiB",
+     "a": "TB"
+    },
+    "esperado": 4.398047,
+    "esperado_detalle": {
+     "GiB": 4096
+    },
+    "origen": "4 · 1 099 511 627 776 = 4 398 046 511 104 B; / 10^12 = 4,398047"
+   },
+   {
+    "entrada": {
+     "valor": 100,
+     "de": "bit",
+     "a": "B"
+    },
+    "esperado": 12.5,
+    "esperado_detalle": {
+     "kB": 0.0125
+    },
+    "origen": "100 / 8 = 12,5 B"
+   },
+   {
+    "entrada": {
+     "valor": 0,
+     "de": "MB",
+     "a": "MiB"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "bit": 0
+    },
+    "origen": "Caso límite: cero datos"
+   }
+  ],
+  "calculadora": "almacenamiento_datos_conversion",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "cifras_citables": [
+  0.0,
+  1.1368683772161603e-11,
+  1.25e-11,
+  1.1641532182693481e-08,
+  1.25e-08,
+  9.5367431640625e-07,
+  1.048576e-06,
+  1.430511474609375e-06,
+  1.572864e-06,
+  1.1920928955078125e-05,
+  1.25e-05,
+  0.0009765625,
+  0.001048576,
+  0.001073741824,
+  0.00146484375,
+  0.001572864,
+  0.01220703125,
+  0.0125,
+  0.4547473508864641,
+  0.5,
+  0.9094947017729282,
+  0.909495,
+  1.0,
+  1.048576,
+  1.073741824,
+  1.5,
+  1.572864,
+  2.0,
+  3.0,
+  4.0,
+  4.398046511104,
+  4.398047,
+  6.0,
+  8.0,
+  9.0,
+  10.0,
+  12.0,
+  12.5,
+  20.0,
+  25.0,
+  30.0,
+  40.0,
+  48.0,
+  73.0,
+  100.0,
+  465.661287,
+  465.66128730773926,
+  500.0,
+  576.0,
+  741.0,
+  811.0,
+  824.0,
+  931.3225746154785,
+  931.322575,
+  1000.0,
+  1024.0,
+  1048.576,
+  1073.741824,
+  1536.0,
+  1572.864,
+  2008.0,
+  2026.0,
+  4096.0,
+  4398.046511104,
+  20126.0,
+  476837.158203125,
+  500000.0,
+  953674.31640625,
+  1000000.0,
+  1048576.0,
+  1073741.824,
+  1572864.0,
+  4194304.0,
+  4398046.511104,
+  8388608.0,
+  12582912.0,
+  41483022.0,
+  488281250.0,
+  500000000.0,
+  976562500.0,
+  1000000000.0,
+  1073741824.0,
+  4294967296.0,
+  4398046511.104,
+  8589934592.0,
+  500000000000.0,
+  1000000000000.0,
+  4000000000000.0,
+  4398046511104.0,
+  8000000000000.0,
+  35184372088832.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}

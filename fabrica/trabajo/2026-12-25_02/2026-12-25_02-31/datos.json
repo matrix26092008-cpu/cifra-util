@@ -1,0 +1,233 @@
+{
+ "calculadora": {
+  "id": "cuartiles_rango_intercuartilico",
+  "descripcion": "Cuartiles Q1, mediana, Q3 y rango intercuartílico de una lista de datos, con diagrama de caja.",
+  "fuente": "Orden EFP/754/2022 (currículo de ESO, ámbito del Ministerio de Educación, BOE-A-2022-13172): «Medidas de localización (media, mediana, moda, cuartiles y percentiles) interpretación y cálculo»; INE, Manual básico de Estadística, cap. 8 (cuartiles e intervalo intercuartílico)",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13172",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Orden EFP/754/2022 (BOE-A-2022-13172), Matemáticas, 3.º de ESO, sentido estocástico: «Medidas de localización (media, mediana, moda, cuartiles y percentiles) interpretación y cálculo con apoyo tecnológico en situaciones reales». https://www.boe.es/buscar/act.php?id=BOE-A-2022-13172 (leído el 25/12/2026).",
+   "INE, Julio Casado, «Manual básico de Estadística», cap. 8: «El cuartil 1/4 sería el valor de la variable que deja por debajo al 25% de las unidades […] A la diferencia cuartil 3/4 cuartil 1/4 se le denomina intervalo intercuartílico». https://www.ine.es/ine/oposiciones/temario_2021/manual_basico_estadistica.pdf (leído el 25/12/2026).",
+   "E. Langford, «Quartiles in Elementary Statistics», Journal of Statistics Education 14(3), 2006, doi:10.1080/10691898.2006.11910589: «CDF Method», «Inclusive/Exclusive», (n+1)p. https://jse.amstat.org/v14n3/langford.html (leído el 25/12/2026).",
+   "NIST/SEMATECH e-Handbook, 7.2.6.2 Percentiles. https://www.itl.nist.gov/div898/handbook/prc/section2/prc262.htm (leído el 25/12/2026)."
+  ],
+  "formula": "Q1 y Q3 según el método elegido (mitades, (n+1)·p o n·p); rango intercuartílico = Q3 − Q1",
+  "verificado_el": "2026-12-25",
+  "modulo": "cuartiles_rango_intercuartilico",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "datos": [
+      1,
+      3,
+      6,
+      7,
+      10,
+      12,
+      14,
+      15,
+      22,
+      120
+     ],
+     "metodo": "mitades"
+    },
+    "esperado": 9,
+    "esperado_detalle": {
+     "q1": 6,
+     "mediana": 11,
+     "q3": 15
+    },
+    "origen": "Ejemplo del glosario de los California Common Core State Standards: Q1 = 6, Q3 = 15, rango intercuartílico 9"
+   },
+   {
+    "entrada": {
+     "datos": [
+      1,
+      3,
+      6,
+      7,
+      10,
+      12,
+      14,
+      15,
+      22,
+      120
+     ],
+     "metodo": "nmas1"
+    },
+    "esperado": 11.5,
+    "esperado_detalle": {
+     "q1": 5.25,
+     "mediana": 11,
+     "q3": 16.75
+    },
+    "origen": "A mano, NIST 7.2.6.2: posiciones 2,75 y 8,25: 3 + 0,75·3 = 5,25; 15 + 0,25·7 = 16,75"
+   },
+   {
+    "entrada": {
+     "datos": [
+      1,
+      3,
+      6,
+      7,
+      10,
+      12,
+      14,
+      15,
+      22,
+      120
+     ],
+     "metodo": "cdf"
+    },
+    "esperado": 9,
+    "esperado_detalle": {
+     "q1": 6,
+     "mediana": 11,
+     "q3": 15
+    },
+    "origen": "A mano: n·p = 2,5 y 7,5, se redondea arriba: valores 3.º y 8.º"
+   },
+   {
+    "entrada": {
+     "datos": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "metodo": "cdf"
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "q1": 2,
+     "mediana": 3,
+     "q3": 4
+    },
+    "origen": "Ejemplo de Langford (2006), método 4: para (1,2,3,4,5) Q1 = 2"
+   },
+   {
+    "entrada": {
+     "datos": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "metodo": "mitades"
+    },
+    "esperado": 3.0,
+    "esperado_detalle": {
+     "q1": 1.5,
+     "mediana": 3,
+     "q3": 4.5
+    },
+    "origen": "A mano: mitades (1,2) y (4,5)"
+   },
+   {
+    "entrada": {
+     "datos": [
+      8,
+      1,
+      7,
+      2,
+      6,
+      3,
+      5,
+      4
+     ],
+     "metodo": "cdf"
+    },
+    "esperado": 4.0,
+    "esperado_detalle": {
+     "q1": 2.5,
+     "mediana": 4.5,
+     "q3": 6.5
+    },
+    "origen": "A mano: n·p = 2 y 6 enteros: medias de 2.º-3.º y 6.º-7.º"
+   },
+   {
+    "entrada": {
+     "datos": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "metodo": "nmas1"
+    },
+    "esperado": 4.5,
+    "esperado_detalle": {
+     "q1": 2.25,
+     "mediana": 4.5,
+     "q3": 6.75
+    },
+    "origen": "A mano: posiciones 2,25 y 6,75"
+   },
+   {
+    "entrada": {
+     "datos": [
+      7,
+      7,
+      7,
+      7
+     ],
+     "metodo": "mitades"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "q1": 7,
+     "mediana": 7,
+     "q3": 7
+    },
+    "origen": "Caso límite: datos iguales, rango 0"
+   }
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  1.0,
+  1.5,
+  2.0,
+  2.25,
+  2.5,
+  3.0,
+  4.0,
+  4.5,
+  5.0,
+  5.25,
+  6.0,
+  6.5,
+  6.75,
+  7.0,
+  8.0,
+  9.0,
+  10.0,
+  11.0,
+  11.5,
+  12.0,
+  14.0,
+  15.0,
+  16.75,
+  22.0,
+  25.0,
+  120.0,
+  754.0,
+  2006.0,
+  2022.0,
+  2026.0,
+  13172.0,
+  10691898.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}

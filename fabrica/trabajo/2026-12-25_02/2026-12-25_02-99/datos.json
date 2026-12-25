@@ -1,0 +1,163 @@
+{
+ "calculadora": {
+  "id": "probabilidad_condicionada_bayes__it",
+  "descripcion": "Probabilità condizionata, probabilità totale e formula di Bayes con due eventi.",
+  "fuente": "Indicazioni nazionali per i licei (DM 211/2010), Matematica, Dati e previsioni: «Studierà la probabilità condizionata e composta, la formula di Bayes e le sue applicazioni»",
+  "url_fuente": "https://www.indire.it/lucabas/lkmw_file/licei2010/indicazioni_nuovo_impaginato/_decreto_indicazioni_nazionali.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Indicazioni nazionali per i licei (DM 211/2010), Matematica, Dati e previsioni: «Studierà la probabilità condizionata e composta, la formula di Bayes e le sue applicazioni». https://www.indire.it/lucabas/lkmw_file/licei2010/indicazioni_nuovo_impaginato/_decreto_indicazioni_nazionali.pdf (leído el 25/12/2026)."
+  ],
+  "formula": "P(B) = P(B|A)·P(A) + P(B|no A)·(1 − P(A)); P(A|B) = P(B|A)·P(A) / P(B).",
+  "verificado_el": "2026-12-25",
+  "modulo": "probabilidad_condicionada_bayes",
+  "avisos_obligatorios": [
+   "Il tuo caso concreto può essere diverso"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "pa": 0.01,
+     "pba": 0.99,
+     "pbna": 0.05
+    },
+    "esperado": 0.166667,
+    "origen": "A mano: P(B)=0,0099+0,0495=0,0594; 99/594=1/6",
+    "esperado_detalle": {
+     "p_b": 0.0594,
+     "p_a_y_b": 0.0099,
+     "p_a_dado_no_b": 0.000106
+    }
+   },
+   {
+    "entrada": {
+     "pa": 0.5,
+     "pba": 0.8,
+     "pbna": 0.2
+    },
+    "esperado": 0.8,
+    "origen": "A mano: P(B)=0,4+0,1=0,5; 0,4/0,5",
+    "esperado_detalle": {
+     "p_b": 0.5,
+     "p_no_a_dado_b": 0.2,
+     "p_a_dado_no_b": 0.2
+    }
+   },
+   {
+    "entrada": {
+     "pa": 0.6,
+     "pba": 0.02,
+     "pbna": 0.03
+    },
+    "esperado": 0.5,
+    "origen": "A mano: 0,6·0,02=0,012 y 0,4·0,03=0,012",
+    "esperado_detalle": {
+     "p_b": 0.024,
+     "p_no_a_dado_b": 0.5
+    }
+   },
+   {
+    "entrada": {
+     "pa": 0.3,
+     "pba": 0.5,
+     "pbna": 0.5
+    },
+    "esperado": 0.3,
+    "origen": "Caso límite de sucesos independientes: P(A|B)=P(A)",
+    "esperado_detalle": {
+     "p_b": 0.5,
+     "p_a_y_b": 0.15,
+     "p_a_dado_no_b": 0.3
+    }
+   },
+   {
+    "entrada": {
+     "pa": 0,
+     "pba": 0.7,
+     "pbna": 0.2
+    },
+    "esperado": 0,
+    "origen": "Caso límite P(A)=0",
+    "esperado_detalle": {
+     "p_b": 0.2,
+     "p_no_a_dado_b": 1
+    }
+   },
+   {
+    "entrada": {
+     "pa": 1,
+     "pba": 0.6,
+     "pbna": 0.1
+    },
+    "esperado": 1,
+    "origen": "Caso límite P(A)=1: P(B)=P(B|A)",
+    "esperado_detalle": {
+     "p_b": 0.6,
+     "p_a_dado_no_b": 1
+    }
+   },
+   {
+    "entrada": {
+     "pa": 0.4,
+     "pba": 1,
+     "pbna": 1
+    },
+    "esperado": 0.4,
+    "origen": "Caso límite P(B)=1: P(A|no B) no existe",
+    "esperado_detalle": {
+     "p_b": 1,
+     "p_a_y_b": 0.4
+    }
+   }
+  ],
+  "calculadora": "probabilidad_condicionada_bayes",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "cifras_citables": [
+  0.0,
+  0.00010000000000000009,
+  0.000106,
+  0.00010631511800978108,
+  0.0099,
+  0.01,
+  0.012,
+  0.02,
+  0.024,
+  0.03,
+  0.0495,
+  0.05,
+  0.0594,
+  0.09999999999999998,
+  0.1,
+  0.15,
+  0.16666666666666669,
+  0.166667,
+  0.19999999999999996,
+  0.2,
+  0.3,
+  0.35,
+  0.388,
+  0.4,
+  0.5,
+  0.588,
+  0.6,
+  0.6024590163934426,
+  0.7,
+  0.8,
+  0.8333333333333334,
+  0.9405,
+  0.9406,
+  0.976,
+  0.99,
+  1.0,
+  12.0,
+  25.0,
+  211.0,
+  2010.0,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}

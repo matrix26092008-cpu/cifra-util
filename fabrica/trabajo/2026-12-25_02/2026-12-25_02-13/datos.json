@@ -1,0 +1,213 @@
+{
+ "calculadora": {
+  "id": "angulo_conversion__fr",
+  "descripcion": "Conversion d’angles entre degrés, radians, grades et degrés-minutes-secondes.",
+  "fuente": "Programme de spécialité de mathématiques de première générale (arrêté du 26 février 2026, applicable à la rentrée 2026), Trigonométrie : « Cercle trigonométrique. Longueur d’arc. Radian. » (copie publiée par l’académie de Bordeaux)",
+  "url_fuente": "https://ent2d.ac-bordeaux.fr/disciplines/mathematiques/wp-content/uploads/sites/3/2026/06/3-Programme-denseignement-de-specialite-de-mathematiques-de-la-classe-de-premiere-de-la-voie-generale.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Programme de spécialité de mathématiques de première générale (arrêté du 26 février 2026, applicable à la rentrée 2026), Trigonométrie : « Cercle trigonométrique. Longueur d’arc. Radian. » (copie publiée par l’académie de Bordeaux). https://ent2d.ac-bordeaux.fr/disciplines/mathematiques/wp-content/uploads/sites/3/2026/06/3-Programme-denseignement-de-specialite-de-mathematiques-de-la-classe-de-premiere-de-la-voie-generale.pdf (leído el 25/12/2026).",
+   "BIPM, The International System of Units (SI), 9.ª edición, tabla 8: 1° = (π/180) rad, 1′ = (1/60)°, 1″ = (1/60)′. https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf (leído el 25/12/2026)."
+  ],
+  "formula": "1° = (π/180) rad; 1 gon = (π/200) rad = 0,9°; grados = g + m/60 + s/3600.",
+  "verificado_el": "2026-12-25",
+  "modulo": "angulo_conversion",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "de": "grados",
+     "valor": 180
+    },
+    "esperado": 180,
+    "origen": "Definición: 180° = π rad = 200 gon",
+    "esperado_detalle": {
+     "rad": 3.141593,
+     "gon": 200,
+     "pirad": 1
+    }
+   },
+   {
+    "entrada": {
+     "de": "rad",
+     "valor": 1
+    },
+    "esperado": 57.29578,
+    "origen": "180/π = 180/3,14159265 = 57,29578°; en g m s 57° 17′ 44,8062″",
+    "esperado_detalle": {
+     "gms_g": 57,
+     "gms_m": 17,
+     "gms_s": 44.8062
+    }
+   },
+   {
+    "entrada": {
+     "de": "pirad",
+     "valor": 0.25
+    },
+    "esperado": 45,
+    "origen": "A mano: π/4 rad = 45° = 50 gon",
+    "esperado_detalle": {
+     "gon": 50,
+     "rad": 0.785398
+    }
+   },
+   {
+    "entrada": {
+     "de": "gon",
+     "valor": 100
+    },
+    "esperado": 90,
+    "origen": "Definición del gon: 100 gon = ángulo recto",
+    "esperado_detalle": {
+     "rad": 1.570796
+    }
+   },
+   {
+    "entrada": {
+     "de": "gms",
+     "g": 30,
+     "m": 15,
+     "s": 36,
+     "signo": "+"
+    },
+    "esperado": 30.26,
+    "origen": "A mano: 30 + 15/60 + 36/3600 = 30 + 0,25 + 0,01",
+    "esperado_detalle": {
+     "gms_g": 30,
+     "gms_m": 15,
+     "gms_s": 36
+    }
+   },
+   {
+    "entrada": {
+     "de": "gms",
+     "g": 0,
+     "m": 30,
+     "s": 0,
+     "signo": "-"
+    },
+    "esperado": -0.5,
+    "origen": "A mano: −0° 30′ = −0,5°",
+    "esperado_detalle": {
+     "negativo": 1,
+     "gms_m": 30,
+     "en_vuelta": 359.5
+    }
+   },
+   {
+    "entrada": {
+     "de": "grados",
+     "valor": -90
+    },
+    "esperado": -90,
+    "origen": "A mano: −90° = −π/2 rad, equivale a 270°",
+    "esperado_detalle": {
+     "rad": -1.570796,
+     "en_vuelta": 270,
+     "gon": -100
+    }
+   },
+   {
+    "entrada": {
+     "de": "grados",
+     "valor": 12.5125
+    },
+    "esperado": 12.5125,
+    "origen": "A mano: 0,5125° = 30,75′ = 30′ 45″",
+    "esperado_detalle": {
+     "gms_g": 12,
+     "gms_m": 30,
+     "gms_s": 45
+    }
+   },
+   {
+    "entrada": {
+     "de": "grados",
+     "valor": 29.999999999
+    },
+    "esperado": 30,
+    "origen": "Caso límite del acarreo: se redondea a 30° 0′ 0″",
+    "esperado_detalle": {
+     "gms_g": 30,
+     "gms_m": 0,
+     "gms_s": 0
+    }
+   }
+  ],
+  "calculadora": "angulo_conversion",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "cifras_citables": [
+  -100.0,
+  -90.0,
+  -1.5707963267948966,
+  -1.570796,
+  -0.5555555555555556,
+  -0.5,
+  -0.008726646259971648,
+  -0.002777777777777778,
+  0.0,
+  0.002777777777777778,
+  0.008726646259971648,
+  0.06951388888888889,
+  0.1666666666611111,
+  0.16811111111111113,
+  0.21838432265579047,
+  0.25,
+  0.3183098861837907,
+  0.5,
+  0.5235987755808456,
+  0.5281366316534841,
+  0.5555555555555556,
+  0.785398,
+  0.7853981633974483,
+  0.9,
+  1.0,
+  1.570796,
+  1.5707963267948966,
+  3.0,
+  3.141592653589793,
+  3.141593,
+  6.0,
+  8.0,
+  9.0,
+  12.0,
+  12.5125,
+  13.902777777777779,
+  15.0,
+  17.0,
+  25.0,
+  26.0,
+  29.999999999,
+  30.0,
+  30.26,
+  33.333333332222224,
+  33.62222222222223,
+  36.0,
+  44.8062,
+  45.0,
+  50.0,
+  57.0,
+  57.29577951308232,
+  57.29578,
+  60.0,
+  63.66197723675813,
+  90.0,
+  100.0,
+  180.0,
+  200.0,
+  270.0,
+  359.5,
+  2026.0,
+  3600.0,
+  20126.0,
+  41483022.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}

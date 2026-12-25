@@ -34,4 +34,4 @@ Use this line to estimate y from x, where x is the explanatory variable. Swappin
 
 ### When the answer is missing
 
-If all the x values are equal there is no gradient to find. If all the y values match, as with (1, 5), (2, 5) and (3, 5), the line is flat and the correlation is undefined. The tool does not carry out hypothesis tests on r, draw a scatter diagram or flag outliers, so inspect your data yourself. Coded data must also be decoded by hand before you quote a final equation.
+If all the x values are equal there is no gradient to find. If all the y values match, as with (1, 5), (2, 5) and (3, 5), the line is flat and the correlation has no defined value. The tool does not carry out hypothesis tests on r, draw a scatter diagram or flag outliers, so inspect your data yourself. Coded data must also be decoded by hand before you quote a final equation.
