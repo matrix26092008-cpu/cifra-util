@@ -1,0 +1,124 @@
+{
+ "formula": {
+  "id": "equivalencia_masa_energia__de",
+  "descripcion": "Masse-Energie-Äquivalenz E = m·c² in J, eV und kWh sowie Energie aus dem Massendefekt.",
+  "fuente": "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Physik: „Äquivalenz von Energie und Masse“ (Jahrgangsstufe 12, Grundkurs) und „Äquivalenz von Masse und Energie, E = m · c²“ (Jahrgangsstufe 11, Leistungskurs, Wahlbereich)",
+  "url_fuente": "https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Physik: „Äquivalenz von Energie und Masse“ (Jahrgangsstufe 12, Grundkurs) und „Äquivalenz von Masse und Energie, E = m · c²“ (Jahrgangsstufe 11, Leistungskurs, Wahlbereich). https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso (gelesen am 25.12.2026).",
+   "NIST, CODATA, Vakuumlichtgeschwindigkeit c = 299 792 458 m/s (exakt). https://physics.nist.gov/cgi-bin/cuu/Value?c (gelesen am 25.12.2026).",
+   "NIST, CODATA, Elementarladung e = 1,602 176 634 × 10⁻¹⁹ C (exakt), sie legt das Elektronvolt fest. https://physics.nist.gov/cgi-bin/cuu/Value?e (gelesen am 25.12.2026).",
+   "NIST, CODATA 2022, atomare Masseneinheit u = 1,660 539 068 92 × 10⁻²⁷ kg. https://physics.nist.gov/cgi-bin/cuu/Value?ukg (gelesen am 25.12.2026)."
+  ],
+  "formula": "E = m·c²",
+  "verificado_el": "2026-12-25",
+  "modulo": "equivalencia_masa_energia",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "E",
+     "m": 1
+    },
+    "esperado": 8.987551787368176e+16,
+    "esperado_detalle": {
+     "kg": 1.0
+    },
+    "origen": "A mano: E = 1 kg × 299 792 458² = 89 875 517 873 681 764 J"
+   },
+   {
+    "entrada": {
+     "modo": "E",
+     "m": 1,
+     "um": "g"
+    },
+    "esperado": 89875517873681.77,
+    "esperado_detalle": {
+     "kwh": 24965421.63157827
+    },
+    "origen": "Aritmética decimal aparte: 0,001 kg × c² = 89 875 517 873 681,764 J; /3,6·10⁶ = 24 965 421,63 kWh"
+   },
+   {
+    "entrada": {
+     "modo": "m",
+     "E": 89875517873681764
+    },
+    "esperado": 1.0,
+    "esperado_detalle": {},
+    "origen": "Inverso del primer caso: E/c² = 1 kg"
+   },
+   {
+    "entrada": {
+     "modo": "m",
+     "E": 25000000000,
+     "uE": "kWh"
+    },
+    "esperado": 1.0013850504,
+    "esperado_detalle": {},
+    "origen": "Aritmética decimal aparte: 25·10⁹ kWh × 3,6·10⁶ / c² = 1,001385 kg"
+   },
+   {
+    "entrada": {
+     "modo": "m",
+     "E": 931.4941037187,
+     "uE": "MeV"
+    },
+    "esperado": 1.66053906892e-27,
+    "esperado_detalle": {
+     "u": 1.0
+    },
+    "origen": "u·c²/e = 931,49410372 MeV (aritmética decimal aparte): da 1 u"
+   },
+   {
+    "entrada": {
+     "modo": "d",
+     "m1": 5.030151056,
+     "m2": 5.01126817,
+     "um": "u"
+    },
+    "esperado": 17.5892969702,
+    "esperado_detalle": {
+     "u": 0.018882886
+    },
+    "origen": "Aritmética decimal aparte: Δm = 0,018882886 u; × 931,49410372 MeV/u = 17,589297 MeV"
+   },
+   {
+    "entrada": {
+     "modo": "d",
+     "m1": 1.000001,
+     "m2": 1,
+     "um": "u"
+    },
+    "esperado": 0.0009314941,
+    "esperado_detalle": {},
+    "origen": "Aritmética aparte: Δm = 10⁻⁶ u → 931,49410372·10⁻⁶ = 0,00093149 MeV"
+   }
+  ],
+  "calculadora": "equivalencia_masa_energia",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-equivalencia-masa-energia-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "equivalencia_masa_energia__de",
+  "slug": "masse-energie-aequivalenz-rechner",
+  "titulo_provisional": "E = m·c² Rechner: Masse-Energie-Äquivalenz",
+  "palabras_clave": [
+   "e=mc2 rechner",
+   "masse energie äquivalenz rechner",
+   "massendefekt energie berechnen",
+   "masse in energie umrechnen",
+   "energie aus masse in joule",
+   "masse in kwh umrechnen"
+  ],
+  "grupo": "equivalencia_masa_energia",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": []
+}

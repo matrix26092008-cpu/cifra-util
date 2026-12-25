@@ -1,0 +1,125 @@
+{
+ "formula": {
+  "id": "equivalencia_masa_energia__fr",
+  "descripcion": "Équivalence masse-énergie E = m·c² en J, eV et kWh, et énergie libérée par un défaut de masse.",
+  "fuente": "Ministère de l’Éducation nationale, programme de physique-chimie et mathématiques de terminale STI2D : « Défaut de masse et énergie libérée », « Calculer l’énergie libérée lors d’une réaction nucléaire, le défaut de masse étant connu »",
+  "url_fuente": "https://eduscol.education.fr/document/24922/download",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Ministère de l’Éducation nationale, programme de physique-chimie et mathématiques de terminale STI2D : « Défaut de masse et énergie libérée », « Calculer l’énergie libérée lors d’une réaction nucléaire, le défaut de masse étant connu ». https://eduscol.education.fr/document/24922/download (lu le 25/12/2026).",
+   "NIST, CODATA, vitesse de la lumière dans le vide c = 299 792 458 m/s (exacte). https://physics.nist.gov/cgi-bin/cuu/Value?c (lu le 25/12/2026).",
+   "NIST, CODATA, charge élémentaire e = 1,602 176 634 × 10⁻¹⁹ C (exacte), qui définit l’électronvolt. https://physics.nist.gov/cgi-bin/cuu/Value?e (lu le 25/12/2026).",
+   "NIST, CODATA 2022, unité de masse atomique u = 1,660 539 068 92 × 10⁻²⁷ kg. https://physics.nist.gov/cgi-bin/cuu/Value?ukg (lu le 25/12/2026).",
+   "Programme d’enseignement scientifique de première générale (BO n° 25 du 22 juin 2023) : « Du fait de l’équivalence masse-énergie (relation d’Einstein) ». https://www.education.gouv.fr/sites/default/files/ensel806_annexe.pdf (lu le 25/12/2026)."
+  ],
+  "formula": "E = m·c²",
+  "verificado_el": "2026-12-25",
+  "modulo": "equivalencia_masa_energia",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "E",
+     "m": 1
+    },
+    "esperado": 8.987551787368176e+16,
+    "esperado_detalle": {
+     "kg": 1.0
+    },
+    "origen": "A mano: E = 1 kg × 299 792 458² = 89 875 517 873 681 764 J"
+   },
+   {
+    "entrada": {
+     "modo": "E",
+     "m": 1,
+     "um": "g"
+    },
+    "esperado": 89875517873681.77,
+    "esperado_detalle": {
+     "kwh": 24965421.63157827
+    },
+    "origen": "Aritmética decimal aparte: 0,001 kg × c² = 89 875 517 873 681,764 J; /3,6·10⁶ = 24 965 421,63 kWh"
+   },
+   {
+    "entrada": {
+     "modo": "m",
+     "E": 89875517873681764
+    },
+    "esperado": 1.0,
+    "esperado_detalle": {},
+    "origen": "Inverso del primer caso: E/c² = 1 kg"
+   },
+   {
+    "entrada": {
+     "modo": "m",
+     "E": 25000000000,
+     "uE": "kWh"
+    },
+    "esperado": 1.0013850504,
+    "esperado_detalle": {},
+    "origen": "Aritmética decimal aparte: 25·10⁹ kWh × 3,6·10⁶ / c² = 1,001385 kg"
+   },
+   {
+    "entrada": {
+     "modo": "m",
+     "E": 931.4941037187,
+     "uE": "MeV"
+    },
+    "esperado": 1.66053906892e-27,
+    "esperado_detalle": {
+     "u": 1.0
+    },
+    "origen": "u·c²/e = 931,49410372 MeV (aritmética decimal aparte): da 1 u"
+   },
+   {
+    "entrada": {
+     "modo": "d",
+     "m1": 5.030151056,
+     "m2": 5.01126817,
+     "um": "u"
+    },
+    "esperado": 17.5892969702,
+    "esperado_detalle": {
+     "u": 0.018882886
+    },
+    "origen": "Aritmética decimal aparte: Δm = 0,018882886 u; × 931,49410372 MeV/u = 17,589297 MeV"
+   },
+   {
+    "entrada": {
+     "modo": "d",
+     "m1": 1.000001,
+     "m2": 1,
+     "um": "u"
+    },
+    "esperado": 0.0009314941,
+    "esperado_detalle": {},
+    "origen": "Aritmética aparte: Δm = 10⁻⁶ u → 931,49410372·10⁻⁶ = 0,00093149 MeV"
+   }
+  ],
+  "calculadora": "equivalencia_masa_energia",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "tema": {
+  "id": "calc-equivalencia-masa-energia-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "equivalencia_masa_energia__fr",
+  "slug": "calculateur-equivalence-masse-energie",
+  "titulo_provisional": "Calculateur E = mc² : équivalence masse-énergie",
+  "palabras_clave": [
+   "calculateur e=mc2",
+   "équivalence masse énergie calcul",
+   "défaut de masse calcul énergie",
+   "convertir masse en énergie",
+   "énergie libérée réaction nucléaire calcul",
+   "masse en joules"
+  ],
+  "grupo": "equivalencia_masa_energia",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "dominios_nuevos": []
+}

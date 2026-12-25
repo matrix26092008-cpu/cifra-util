@@ -1,0 +1,59 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <fieldset class="cx-modo"><legend>{{T_modo}}</legend>
+        <div class="cx-seg"><label id="m-cv"><input type="radio" name="modo" value="cv" checked><span>{{T_m_cv}}</span></label><label id="m-qv"><input type="radio" name="modo" value="qv"><span>{{T_m_qv}}</span></label><label id="m-qc"><input type="radio" name="modo" value="qc"><span>{{T_m_qc}}</span></label><label id="m-serie"><input type="radio" name="modo" value="serie"><span>{{T_m_serie}}</span></label><label id="m-paralelo"><input type="radio" name="modo" value="paralelo"><span>{{T_m_paralelo}}</span></label></div>
+      </fieldset>
+      <div class="cx-campos">
+        <div class="cx-campo" id="f-n"><label for="c-n">{{T_n}}</label>
+          <div class="cx-entrada"><select id="c-n" style="width:100%;border:0;background:transparent;color:inherit;font:inherit"><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></div></div>
+        <div class="cx-campo" id="f-uk"><label for="c-uk">{{T_uk}}</label>
+          <div class="cx-entrada"><select id="c-uk" style="width:100%;border:0;background:transparent;color:inherit;font:inherit"><option value="f">F</option><option value="mf">mF</option><option value="uf" selected>µF</option><option value="nf">nF</option><option value="pf">pF</option></select></div></div>
+        <div class="cx-campo" id="f-c"><label for="c-c">{{T_c}}</label>
+          <div class="cx-entrada"><input id="c-c" type="number" inputmode="decimal" step="any"><select id="c-uc" aria-label="{{T_unidad}}: {{T_c}}" style="width:auto;border:0;background:transparent;color:var(--cx-gris);font:inherit;font-weight:600"><option value="f">F</option><option value="mf">mF</option><option value="uf" selected>µF</option><option value="nf">nF</option><option value="pf">pF</option></select></div>
+          <input class="cx-rango" id="s-c" type="range" aria-label="{{T_c}}"></div>
+        <div class="cx-campo" id="f-q"><label for="c-q">{{T_q}}</label>
+          <div class="cx-entrada"><input id="c-q" type="number" inputmode="decimal" step="any"><select id="c-uq" aria-label="{{T_unidad}}: {{T_q}}" style="width:auto;border:0;background:transparent;color:var(--cx-gris);font:inherit;font-weight:600"><option value="c">C</option><option value="mc">mC</option><option value="uc" selected>µC</option><option value="nc">nC</option><option value="pc">pC</option></select></div>
+          <input class="cx-rango" id="s-q" type="range" aria-label="{{T_q}}"></div>
+        <div class="cx-campo" id="f-c1"><label for="c-c1">{{T_c1}}</label>
+          <div class="cx-entrada"><input id="c-c1" type="number" inputmode="decimal" step="any"></div>
+          <input class="cx-rango" id="s-c1" type="range" aria-label="{{T_c1}}"></div>
+        <div class="cx-campo" id="f-c2"><label for="c-c2">{{T_c2}}</label>
+          <div class="cx-entrada"><input id="c-c2" type="number" inputmode="decimal" step="any"></div>
+          <input class="cx-rango" id="s-c2" type="range" aria-label="{{T_c2}}"></div>
+        <div class="cx-campo" id="f-c3"><label for="c-c3">{{T_c3}}</label>
+          <div class="cx-entrada"><input id="c-c3" type="number" inputmode="decimal" step="any"></div>
+          <input class="cx-rango" id="s-c3" type="range" aria-label="{{T_c3}}"></div>
+        <div class="cx-campo" id="f-c4"><label for="c-c4">{{T_c4}}</label>
+          <div class="cx-entrada"><input id="c-c4" type="number" inputmode="decimal" step="any"></div>
+          <input class="cx-rango" id="s-c4" type="range" aria-label="{{T_c4}}"></div>
+        <div class="cx-campo" id="f-v"><label for="c-v">{{T_v}}</label>
+          <div class="cx-entrada"><input id="c-v" type="number" inputmode="decimal" step="any"><span class="cx-uni">V</span></div>
+          <input class="cx-rango" id="s-v" type="range" aria-label="{{T_v}}"></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res" id="r-etq">{{T_res_q}}</p>
+        <div class="cx-cifra num" id="r-principal" style="overflow-wrap:anywhere;font-size:clamp(1.8rem,1.2rem + 3vw,2.8rem)">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span id="l-c">{{T_res_c}}</span><b id="r-c">—</b></li>
+          <li><span>{{T_res_q}}</span><b id="r-q">—</b></li>
+          <li><span>{{T_res_v}}</span><b id="r-v">—</b></li>
+          <li><span>{{T_res_e}}</span><b id="r-e">—</b></li>
+        </ul>
+        <ul class="cx-desglose" id="r-lista"></ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-cond"></div>
+        </div>
+        <p class="cx-ayuda" id="r-formula">{{T_formula}}</p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

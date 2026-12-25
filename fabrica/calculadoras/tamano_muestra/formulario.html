@@ -1,0 +1,45 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <fieldset class="cx-modo"><legend>{{T_tipo}}</legend>
+          <div class="cx-seg"><label><input type="radio" name="tipo" value="proporcion" checked><span>{{T_t_prop}}</span></label><label><input type="radio" name="tipo" value="media"><span>{{T_t_media}}</span></label></div>
+        </fieldset>
+        <div class="cx-campo"><label for="c-confianza">{{T_confianza}}</label>
+          <div class="cx-entrada"><input id="c-confianza" type="number" inputmode="decimal" step="any"></div></div>
+        <div class="cx-campo" id="f-p"><label for="c-p">{{T_p}}</label>
+          <div class="cx-entrada"><input id="c-p" type="number" inputmode="decimal" step="any"></div></div>
+        <div class="cx-campo" id="f-ep"><label for="c-ep">{{T_ep}}</label>
+          <div class="cx-entrada"><input id="c-ep" type="number" inputmode="decimal" step="any"></div>
+          <input class="cx-rango" id="s-ep" type="range" aria-label="{{T_ep}}"></div>
+        <div class="cx-campo" id="f-sigma"><label for="c-sigma">{{T_sigma}}</label>
+          <div class="cx-entrada"><input id="c-sigma" type="number" inputmode="decimal" step="any"></div></div>
+        <div class="cx-campo" id="f-em"><label for="c-em">{{T_em}}</label>
+          <div class="cx-entrada"><input id="c-em" type="number" inputmode="decimal" step="any"></div></div>
+        <div class="cx-campo"><label for="c-N">{{T_pob}}</label>
+          <div class="cx-entrada"><input id="c-N" type="number" inputmode="numeric" step="any"></div></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res}}</p>
+        <div class="cx-cifra num" id="r-principal" style="overflow-wrap:anywhere;font-size:clamp(1.8rem,1.2rem + 3vw,2.8rem)">—</div>
+        <p class="cx-nota-cifra" id="r-nota" style="overflow-wrap:anywhere"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_inf}}</span><b id="r-inf">—</b></li>
+          <li><span>{{T_res_exacto}}</span><b id="r-exacto">—</b></li>
+          <li><span>{{T_res_z}}</span><b id="r-z">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-tm"></div>
+        </div>
+        <p class="cx-ayuda">{{T_formula}}</p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

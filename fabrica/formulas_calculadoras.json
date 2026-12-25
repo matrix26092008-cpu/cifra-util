@@ -71,6 +71,7 @@
   "www.insee.fr",
   "www.investor.gov",
   "www.iqb.hu-berlin.de",
+  "www.isb.bayern.de",
   "www.istat.it",
   "www.itl.nist.gov",
   "www.juntadeandalucia.es",
@@ -97,6 +98,7 @@
   "www.schulportal.sachsen.de",
   "www.seg-social.es",
   "www.sqa.org.uk",
+  "www.uclm.es",
   "www.umweltbundesamt.de",
   "www.uscourts.gov",
   "www.uv.es",
@@ -108797,6 +108799,6083 @@
    "calculadora": "tiro_parabolico",
    "idioma": "fr",
    "pais": "FR"
+  },
+  {
+   "id": "condensador_carga",
+   "descripcion": "Condensador: capacidad, carga, energía almacenada y asociación en serie y paralelo.",
+   "fuente": "Real Decreto 177/2008 (BOE-A-2008-3957, texto consolidado), título de Técnico en Instalaciones Eléctricas y Automáticas, módulo 0234 Electrotecnia: «Capacidad. Asociación de condensadores» y «Se han simplificado agrupaciones serie-paralelo de condensadores»",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-3957",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 177/2008 (BOE-A-2008-3957, texto consolidado), título de Técnico en Instalaciones Eléctricas y Automáticas, módulo 0234 Electrotecnia: «Capacidad. Asociación de condensadores» y «Se han simplificado agrupaciones serie-paralelo de condensadores». https://www.boe.es/buscar/act.php?id=BOE-A-2008-3957 (leído el 25/12/2026)."
+   ],
+   "formula": "C = Q/V; E = ½·Q·V; paralelo C = ΣCi; serie 1/C = Σ1/Ci",
+   "verificado_el": "2026-12-25",
+   "modulo": "condensador_carga",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "cv",
+      "c": 100,
+      "v": 12
+     },
+     "esperado": 1200,
+     "esperado_detalle": {
+      "c_uf": 100,
+      "e_mj": 7.2
+     },
+     "origen": "A mano: Q = 100 µF·12 V = 1200 µC; E = ½·10^-4·144 = 0,0072 J = 7,2 mJ"
+    },
+    {
+     "entrada": {
+      "modo": "qv",
+      "q": 4.7,
+      "uq": "mc",
+      "v": 10
+     },
+     "esperado": 470,
+     "esperado_detalle": {
+      "q_uc": 4700,
+      "e_mj": 23.5
+     },
+     "origen": "A mano: C = 0,0047/10 = 470 µF; E = ½·0,0047·10 = 0,0235 J"
+    },
+    {
+     "entrada": {
+      "modo": "qc",
+      "q": 660,
+      "c": 220
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "e_mj": 0.99
+     },
+     "origen": "A mano: V = 660/220 = 3 V; E = ½·660 µC·3 V = 0,99 mJ"
+    },
+    {
+     "entrada": {
+      "modo": "cv",
+      "c": 1,
+      "uc": "mf",
+      "v": 400
+     },
+     "esperado": 400000,
+     "esperado_detalle": {
+      "c_uf": 1000,
+      "e_mj": 80000
+     },
+     "origen": "A mano: 1 mF·400 V = 0,4 C; E = ½·0,001·160000 = 80 J"
+    },
+    {
+     "entrada": {
+      "modo": "cv",
+      "c": 470,
+      "uc": "nf",
+      "v": 5
+     },
+     "esperado": 2.35,
+     "esperado_detalle": {
+      "c_uf": 0.47,
+      "e_mj": 0.005875
+     },
+     "origen": "A mano: 470 nF·5 V = 2350 nC = 2,35 µC; E = ½·2,35 µC·5 V = 5,875 µJ"
+    },
+    {
+     "entrada": {
+      "modo": "qc",
+      "q": 3,
+      "uq": "mc",
+      "c": 1,
+      "uc": "mf"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "e_mj": 4.5
+     },
+     "origen": "A mano: V = 3 mC/1 mF = 3 V; E = ½·3 mC·3 V = 4,5 mJ"
+    },
+    {
+     "entrada": {
+      "modo": "serie",
+      "n": 2,
+      "c1": 6,
+      "c2": 3,
+      "v": 12
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "q_uc": 24,
+      "u1": 4,
+      "u2": 8,
+      "e_mj": 0.144
+     },
+     "origen": "A mano: 1/(1/6+1/3) = 2 µF; Q = 24 µC; 24/6 = 4 V y 24/3 = 8 V; E = ½·24·12 = 144 µJ"
+    },
+    {
+     "entrada": {
+      "modo": "paralelo",
+      "n": 3,
+      "c1": 10,
+      "c2": 22,
+      "c3": 68,
+      "v": 5
+     },
+     "esperado": 100,
+     "esperado_detalle": {
+      "q_uc": 500,
+      "q1_uc": 50,
+      "q2_uc": 110,
+      "q3_uc": 340,
+      "e_mj": 1.25
+     },
+     "origen": "A mano: 10+22+68 = 100 µF; cargas 50, 110 y 340 µC; E = ½·500·5 = 1250 µJ"
+    },
+    {
+     "entrada": {
+      "modo": "serie",
+      "n": 3,
+      "c1": 100,
+      "c2": 100,
+      "c3": 100,
+      "v": 30
+     },
+     "esperado": 33.333333333,
+     "esperado_detalle": {
+      "q_uc": 1000,
+      "u1": 10,
+      "u2": 10,
+      "u3": 10,
+      "e_mj": 15
+     },
+     "origen": "Tres iguales en serie: C/3; Q = 1000 µC; 10 V en cada uno; E = 15 mJ"
+    }
+   ]
+  },
+  {
+   "id": "condensador_carga__de",
+   "descripcion": "Kondensator: Kapazität, Ladung, Spannung und gespeicherte Energie.",
+   "fuente": "Hessisches Kultusministerium, Kerncurriculum gymnasiale Oberstufe Physik, Ausgabe 2024 (Stand 01.08.2025): „Kondensator als Energiespeicher: elektrisches Feld, Kapazität, elektrische Energie“",
+   "url_fuente": "https://www.fortbildung.kultus.hessen.de/sites/kultus.hessen.de/files/2025-10/kernkurriculum_gymnasiale_oberstufe-physik.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Hessisches Kultusministerium, Kerncurriculum gymnasiale Oberstufe Physik, Ausgabe 2024 (Stand 01.08.2025): „Kondensator als Energiespeicher: elektrisches Feld, Kapazität, elektrische Energie“. https://www.fortbildung.kultus.hessen.de/sites/kultus.hessen.de/files/2025-10/kernkurriculum_gymnasiale_oberstufe-physik.pdf (gelesen am 25.12.2026)."
+   ],
+   "formula": "C = Q/V; E = ½·Q·V; paralelo C = ΣCi; serie 1/C = Σ1/Ci",
+   "verificado_el": "2026-12-25",
+   "modulo": "condensador_carga",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "cv",
+      "c": 100,
+      "v": 12
+     },
+     "esperado": 1200,
+     "esperado_detalle": {
+      "c_uf": 100,
+      "e_mj": 7.2
+     },
+     "origen": "A mano: Q = 100 µF·12 V = 1200 µC; E = ½·10^-4·144 = 0,0072 J = 7,2 mJ"
+    },
+    {
+     "entrada": {
+      "modo": "qv",
+      "q": 4.7,
+      "uq": "mc",
+      "v": 10
+     },
+     "esperado": 470,
+     "esperado_detalle": {
+      "q_uc": 4700,
+      "e_mj": 23.5
+     },
+     "origen": "A mano: C = 0,0047/10 = 470 µF; E = ½·0,0047·10 = 0,0235 J"
+    },
+    {
+     "entrada": {
+      "modo": "qc",
+      "q": 660,
+      "c": 220
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "e_mj": 0.99
+     },
+     "origen": "A mano: V = 660/220 = 3 V; E = ½·660 µC·3 V = 0,99 mJ"
+    },
+    {
+     "entrada": {
+      "modo": "cv",
+      "c": 1,
+      "uc": "mf",
+      "v": 400
+     },
+     "esperado": 400000,
+     "esperado_detalle": {
+      "c_uf": 1000,
+      "e_mj": 80000
+     },
+     "origen": "A mano: 1 mF·400 V = 0,4 C; E = ½·0,001·160000 = 80 J"
+    },
+    {
+     "entrada": {
+      "modo": "cv",
+      "c": 470,
+      "uc": "nf",
+      "v": 5
+     },
+     "esperado": 2.35,
+     "esperado_detalle": {
+      "c_uf": 0.47,
+      "e_mj": 0.005875
+     },
+     "origen": "A mano: 470 nF·5 V = 2350 nC = 2,35 µC; E = ½·2,35 µC·5 V = 5,875 µJ"
+    },
+    {
+     "entrada": {
+      "modo": "qc",
+      "q": 3,
+      "uq": "mc",
+      "c": 1,
+      "uc": "mf"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "e_mj": 4.5
+     },
+     "origen": "A mano: V = 3 mC/1 mF = 3 V; E = ½·3 mC·3 V = 4,5 mJ"
+    }
+   ],
+   "calculadora": "condensador_carga",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "condensador_carga__en-gb",
+   "descripcion": "Capacitor: capacitance, charge, potential difference and energy stored.",
+   "fuente": "Department for Education, «GCE AS and A level subject content for biology, chemistry, physics and psychology», physics: «capacitance: definition; energy of a capacitor»",
+   "url_fuente": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, «GCE AS and A level subject content for biology, chemistry, physics and psychology», physics: «capacitance: definition; energy of a capacitor». https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf (read on 25 December 2026)."
+   ],
+   "formula": "C = Q/V; E = ½·Q·V; paralelo C = ΣCi; serie 1/C = Σ1/Ci",
+   "verificado_el": "2026-12-25",
+   "modulo": "condensador_carga",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "cv",
+      "c": 100,
+      "v": 12
+     },
+     "esperado": 1200,
+     "esperado_detalle": {
+      "c_uf": 100,
+      "e_mj": 7.2
+     },
+     "origen": "A mano: Q = 100 µF·12 V = 1200 µC; E = ½·10^-4·144 = 0,0072 J = 7,2 mJ"
+    },
+    {
+     "entrada": {
+      "modo": "qv",
+      "q": 4.7,
+      "uq": "mc",
+      "v": 10
+     },
+     "esperado": 470,
+     "esperado_detalle": {
+      "q_uc": 4700,
+      "e_mj": 23.5
+     },
+     "origen": "A mano: C = 0,0047/10 = 470 µF; E = ½·0,0047·10 = 0,0235 J"
+    },
+    {
+     "entrada": {
+      "modo": "qc",
+      "q": 660,
+      "c": 220
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "e_mj": 0.99
+     },
+     "origen": "A mano: V = 660/220 = 3 V; E = ½·660 µC·3 V = 0,99 mJ"
+    },
+    {
+     "entrada": {
+      "modo": "cv",
+      "c": 1,
+      "uc": "mf",
+      "v": 400
+     },
+     "esperado": 400000,
+     "esperado_detalle": {
+      "c_uf": 1000,
+      "e_mj": 80000
+     },
+     "origen": "A mano: 1 mF·400 V = 0,4 C; E = ½·0,001·160000 = 80 J"
+    },
+    {
+     "entrada": {
+      "modo": "cv",
+      "c": 470,
+      "uc": "nf",
+      "v": 5
+     },
+     "esperado": 2.35,
+     "esperado_detalle": {
+      "c_uf": 0.47,
+      "e_mj": 0.005875
+     },
+     "origen": "A mano: 470 nF·5 V = 2350 nC = 2,35 µC; E = ½·2,35 µC·5 V = 5,875 µJ"
+    },
+    {
+     "entrada": {
+      "modo": "qc",
+      "q": 3,
+      "uq": "mc",
+      "c": 1,
+      "uc": "mf"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "e_mj": 4.5
+     },
+     "origen": "A mano: V = 3 mC/1 mF = 3 V; E = ½·3 mC·3 V = 4,5 mJ"
+    }
+   ],
+   "calculadora": "condensador_carga",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "condensador_carga__en-us",
+   "descripcion": "Capacitor: capacitance, charge, voltage and stored energy.",
+   "fuente": "Texas Education Agency, 19 TAC §127.392 (AC/DC Electronics), (d)(6)(F): «describe and calculate capacitance and capacitive reactance»",
+   "url_fuente": "https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Texas Education Agency, 19 TAC §127.392 (AC/DC Electronics), (d)(6)(F): «describe and calculate capacitance and capacitive reactance». https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf (read on December 25, 2026)."
+   ],
+   "formula": "C = Q/V; E = ½·Q·V; paralelo C = ΣCi; serie 1/C = Σ1/Ci",
+   "verificado_el": "2026-12-25",
+   "modulo": "condensador_carga",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "cv",
+      "c": 100,
+      "v": 12
+     },
+     "esperado": 1200,
+     "esperado_detalle": {
+      "c_uf": 100,
+      "e_mj": 7.2
+     },
+     "origen": "A mano: Q = 100 µF·12 V = 1200 µC; E = ½·10^-4·144 = 0,0072 J = 7,2 mJ"
+    },
+    {
+     "entrada": {
+      "modo": "qv",
+      "q": 4.7,
+      "uq": "mc",
+      "v": 10
+     },
+     "esperado": 470,
+     "esperado_detalle": {
+      "q_uc": 4700,
+      "e_mj": 23.5
+     },
+     "origen": "A mano: C = 0,0047/10 = 470 µF; E = ½·0,0047·10 = 0,0235 J"
+    },
+    {
+     "entrada": {
+      "modo": "qc",
+      "q": 660,
+      "c": 220
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "e_mj": 0.99
+     },
+     "origen": "A mano: V = 660/220 = 3 V; E = ½·660 µC·3 V = 0,99 mJ"
+    },
+    {
+     "entrada": {
+      "modo": "cv",
+      "c": 1,
+      "uc": "mf",
+      "v": 400
+     },
+     "esperado": 400000,
+     "esperado_detalle": {
+      "c_uf": 1000,
+      "e_mj": 80000
+     },
+     "origen": "A mano: 1 mF·400 V = 0,4 C; E = ½·0,001·160000 = 80 J"
+    },
+    {
+     "entrada": {
+      "modo": "cv",
+      "c": 470,
+      "uc": "nf",
+      "v": 5
+     },
+     "esperado": 2.35,
+     "esperado_detalle": {
+      "c_uf": 0.47,
+      "e_mj": 0.005875
+     },
+     "origen": "A mano: 470 nF·5 V = 2350 nC = 2,35 µC; E = ½·2,35 µC·5 V = 5,875 µJ"
+    },
+    {
+     "entrada": {
+      "modo": "qc",
+      "q": 3,
+      "uq": "mc",
+      "c": 1,
+      "uc": "mf"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "e_mj": 4.5
+     },
+     "origen": "A mano: V = 3 mC/1 mF = 3 V; E = ½·3 mC·3 V = 4,5 mJ"
+    }
+   ],
+   "calculadora": "condensador_carga",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "condensador_carga__fr",
+   "descripcion": "Condensateur : capacité, charge, tension et énergie stockée.",
+   "fuente": "Ministère de l'Éducation nationale, programme de physique-chimie de terminale générale (spécialité) : « Modèle du condensateur. Relation entre charge et tension ; capacité d'un condensateur »",
+   "url_fuente": "https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/92/9/spe249_annexe_1158929.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministère de l'Éducation nationale, programme de physique-chimie de terminale générale (spécialité) : « Modèle du condensateur. Relation entre charge et tension ; capacité d'un condensateur ». https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/92/9/spe249_annexe_1158929.pdf (lu le 25/12/2026)."
+   ],
+   "formula": "C = Q/V; E = ½·Q·V; paralelo C = ΣCi; serie 1/C = Σ1/Ci",
+   "verificado_el": "2026-12-25",
+   "modulo": "condensador_carga",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "cv",
+      "c": 100,
+      "v": 12
+     },
+     "esperado": 1200,
+     "esperado_detalle": {
+      "c_uf": 100,
+      "e_mj": 7.2
+     },
+     "origen": "A mano: Q = 100 µF·12 V = 1200 µC; E = ½·10^-4·144 = 0,0072 J = 7,2 mJ"
+    },
+    {
+     "entrada": {
+      "modo": "qv",
+      "q": 4.7,
+      "uq": "mc",
+      "v": 10
+     },
+     "esperado": 470,
+     "esperado_detalle": {
+      "q_uc": 4700,
+      "e_mj": 23.5
+     },
+     "origen": "A mano: C = 0,0047/10 = 470 µF; E = ½·0,0047·10 = 0,0235 J"
+    },
+    {
+     "entrada": {
+      "modo": "qc",
+      "q": 660,
+      "c": 220
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "e_mj": 0.99
+     },
+     "origen": "A mano: V = 660/220 = 3 V; E = ½·660 µC·3 V = 0,99 mJ"
+    },
+    {
+     "entrada": {
+      "modo": "cv",
+      "c": 1,
+      "uc": "mf",
+      "v": 400
+     },
+     "esperado": 400000,
+     "esperado_detalle": {
+      "c_uf": 1000,
+      "e_mj": 80000
+     },
+     "origen": "A mano: 1 mF·400 V = 0,4 C; E = ½·0,001·160000 = 80 J"
+    },
+    {
+     "entrada": {
+      "modo": "cv",
+      "c": 470,
+      "uc": "nf",
+      "v": 5
+     },
+     "esperado": 2.35,
+     "esperado_detalle": {
+      "c_uf": 0.47,
+      "e_mj": 0.005875
+     },
+     "origen": "A mano: 470 nF·5 V = 2350 nC = 2,35 µC; E = ½·2,35 µC·5 V = 5,875 µJ"
+    },
+    {
+     "entrada": {
+      "modo": "qc",
+      "q": 3,
+      "uq": "mc",
+      "c": 1,
+      "uc": "mf"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "e_mj": 4.5
+     },
+     "origen": "A mano: V = 3 mC/1 mF = 3 V; E = ½·3 mC·3 V = 4,5 mJ"
+    }
+   ],
+   "calculadora": "condensador_carga",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "distribucion_poisson",
+   "descripcion": "Distribución de Poisson: P(X = k), acumuladas, media y varianza.",
+   "fuente": "INE, Manual básico de estadística: la distribución de Poisson «tiene la particularidad de que la media y la varianza son iguales»",
+   "url_fuente": "https://www.ine.es/ine/oposiciones/temario_2021/manual_basico_estadistica.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "INE, Manual básico de estadística: la distribución de Poisson «tiene la particularidad de que la media y la varianza son iguales». https://www.ine.es/ine/oposiciones/temario_2021/manual_basico_estadistica.pdf (leído el 25/12/2026).",
+    "NIST/SEMATECH e-Handbook of Statistical Methods, 1.3.6.6.19 «Poisson Distribution»: «The Poisson distribution is used to model the number of events occurring within a given time interval»; p(x;λ) = e^(−λ)·λ^x/x!. https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm (leído el 25/12/2026)."
+   ],
+   "formula": "P(X = k) = e^(−λ)·λ^k/k!; E(X) = V(X) = λ",
+   "verificado_el": "2026-12-25",
+   "modulo": "distribucion_poisson",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "lam": 2,
+      "k": 0
+     },
+     "esperado": 0.1353352832,
+     "esperado_detalle": {
+      "como_mucho": 0.1353352832,
+      "al_menos": 1,
+      "media": 2,
+      "varianza": 2
+     },
+     "origen": "A mano: e^-2 = 0,1353352832"
+    },
+    {
+     "entrada": {
+      "lam": 2,
+      "k": 3
+     },
+     "esperado": 0.1804470443,
+     "esperado_detalle": {
+      "como_mucho": 0.8571234605,
+      "al_menos": 0.3233235838,
+      "desviacion": 1.4142135624
+     },
+     "origen": "A mano: e^-2·8/6; acumulada e^-2·19/3; P(X≥3) = 1 − 5·e^-2"
+    },
+    {
+     "entrada": {
+      "lam": 5,
+      "k": 5
+     },
+     "esperado": 0.1754673698,
+     "esperado_detalle": {
+      "como_mucho": 0.6159606548
+     },
+     "origen": "A mano: e^-5·3125/120; acumulada e^-5·(1+5+12,5+125/6+625/24+625/24)"
+    },
+    {
+     "entrada": {
+      "lam": 0.5,
+      "k": 2
+     },
+     "esperado": 0.0758163325,
+     "esperado_detalle": {
+      "como_mucho": 0.985612322,
+      "al_menos": 0.0902040104
+     },
+     "origen": "A mano: e^-0,5·0,125; acumulada e^-0,5·1,625; P(X≥2) = 1 − 1,5·e^-0,5"
+    },
+    {
+     "entrada": {
+      "lam": 1,
+      "k": 1
+     },
+     "esperado": 0.3678794412,
+     "esperado_detalle": {
+      "como_mucho": 0.7357588823,
+      "al_menos": 0.6321205588,
+      "mas_de": 0.2642411177
+     },
+     "origen": "A mano: e^-1; acumulada 2·e^-1; P(X>1) = 1 − 2·e^-1"
+    },
+    {
+     "entrada": {
+      "lam": 100,
+      "k": 100
+     },
+     "esperado": 0.0398609968,
+     "esperado_detalle": {
+      "media": 100,
+      "varianza": 100,
+      "desviacion": 10
+     },
+     "origen": "Aproximación de Stirling calculada aparte: (1 − 1/1200)/√(200·π) = 0,03986"
+    },
+    {
+     "entrada": {
+      "lam": 4,
+      "k": 0
+     },
+     "esperado": 0.0183156389,
+     "esperado_detalle": {
+      "como_mucho": 0.0183156389,
+      "al_menos": 1,
+      "mas_de": 0.9816843611
+     },
+     "origen": "Límite k = 0: e^-4"
+    }
+   ]
+  },
+  {
+   "id": "distribucion_poisson__en-gb",
+   "descripcion": "Poisson model: exact and cumulative probabilities, mean and variance.",
+   "fuente": "Department for Education, Statistics GCE AS and A level content (March 2016), A2.8: «evaluate probabilities for Poisson and exponential distributions and know the corresponding mean and variance»",
+   "url_fuente": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/593857/Statistics_AS_and_A_level_content_formatted.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, Statistics GCE AS and A level content (March 2016), A2.8: «evaluate probabilities for Poisson and exponential distributions and know the corresponding mean and variance». https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/593857/Statistics_AS_and_A_level_content_formatted.pdf (read on 25/12/2026).",
+    "NIST/SEMATECH e-Handbook of Statistical Methods, 1.3.6.6.19 «Poisson Distribution»: «The Poisson distribution is used to model the number of events occurring within a given time interval»; p(x;λ) = e^(−λ)·λ^x/x!. https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm (read on 25/12/2026)."
+   ],
+   "formula": "P(X = k) = e^(−λ)·λ^k/k!; E(X) = V(X) = λ",
+   "verificado_el": "2026-12-25",
+   "modulo": "distribucion_poisson",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "lam": 2,
+      "k": 0
+     },
+     "esperado": 0.1353352832,
+     "esperado_detalle": {
+      "como_mucho": 0.1353352832,
+      "al_menos": 1,
+      "media": 2,
+      "varianza": 2
+     },
+     "origen": "A mano: e^-2 = 0,1353352832"
+    },
+    {
+     "entrada": {
+      "lam": 2,
+      "k": 3
+     },
+     "esperado": 0.1804470443,
+     "esperado_detalle": {
+      "como_mucho": 0.8571234605,
+      "al_menos": 0.3233235838,
+      "desviacion": 1.4142135624
+     },
+     "origen": "A mano: e^-2·8/6; acumulada e^-2·19/3; P(X≥3) = 1 − 5·e^-2"
+    },
+    {
+     "entrada": {
+      "lam": 5,
+      "k": 5
+     },
+     "esperado": 0.1754673698,
+     "esperado_detalle": {
+      "como_mucho": 0.6159606548
+     },
+     "origen": "A mano: e^-5·3125/120; acumulada e^-5·(1+5+12,5+125/6+625/24+625/24)"
+    },
+    {
+     "entrada": {
+      "lam": 0.5,
+      "k": 2
+     },
+     "esperado": 0.0758163325,
+     "esperado_detalle": {
+      "como_mucho": 0.985612322,
+      "al_menos": 0.0902040104
+     },
+     "origen": "A mano: e^-0,5·0,125; acumulada e^-0,5·1,625; P(X≥2) = 1 − 1,5·e^-0,5"
+    },
+    {
+     "entrada": {
+      "lam": 1,
+      "k": 1
+     },
+     "esperado": 0.3678794412,
+     "esperado_detalle": {
+      "como_mucho": 0.7357588823,
+      "al_menos": 0.6321205588,
+      "mas_de": 0.2642411177
+     },
+     "origen": "A mano: e^-1; acumulada 2·e^-1; P(X>1) = 1 − 2·e^-1"
+    },
+    {
+     "entrada": {
+      "lam": 100,
+      "k": 100
+     },
+     "esperado": 0.0398609968,
+     "esperado_detalle": {
+      "media": 100,
+      "varianza": 100,
+      "desviacion": 10
+     },
+     "origen": "Aproximación de Stirling calculada aparte: (1 − 1/1200)/√(200·π) = 0,03986"
+    },
+    {
+     "entrada": {
+      "lam": 4,
+      "k": 0
+     },
+     "esperado": 0.0183156389,
+     "esperado_detalle": {
+      "como_mucho": 0.0183156389,
+      "al_menos": 1,
+      "mas_de": 0.9816843611
+     },
+     "origen": "Límite k = 0: e^-4"
+    }
+   ],
+   "calculadora": "distribucion_poisson",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "distribucion_poisson__en-us",
+   "descripcion": "Poisson distribution: exact and cumulative probabilities, mean and variance.",
+   "fuente": "NIST/SEMATECH e-Handbook of Statistical Methods, 1.3.6.6.19: «The Poisson distribution is used to model the number of events occurring within a given time interval»",
+   "url_fuente": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST/SEMATECH e-Handbook of Statistical Methods, 1.3.6.6.19 «Poisson Distribution»: «The Poisson distribution is used to model the number of events occurring within a given time interval»; p(x;λ) = e^(−λ)·λ^x/x!. https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm (read on 12/25/2026)."
+   ],
+   "formula": "P(X = k) = e^(−λ)·λ^k/k!; E(X) = V(X) = λ",
+   "verificado_el": "2026-12-25",
+   "modulo": "distribucion_poisson",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "lam": 2,
+      "k": 0
+     },
+     "esperado": 0.1353352832,
+     "esperado_detalle": {
+      "como_mucho": 0.1353352832,
+      "al_menos": 1,
+      "media": 2,
+      "varianza": 2
+     },
+     "origen": "A mano: e^-2 = 0,1353352832"
+    },
+    {
+     "entrada": {
+      "lam": 2,
+      "k": 3
+     },
+     "esperado": 0.1804470443,
+     "esperado_detalle": {
+      "como_mucho": 0.8571234605,
+      "al_menos": 0.3233235838,
+      "desviacion": 1.4142135624
+     },
+     "origen": "A mano: e^-2·8/6; acumulada e^-2·19/3; P(X≥3) = 1 − 5·e^-2"
+    },
+    {
+     "entrada": {
+      "lam": 5,
+      "k": 5
+     },
+     "esperado": 0.1754673698,
+     "esperado_detalle": {
+      "como_mucho": 0.6159606548
+     },
+     "origen": "A mano: e^-5·3125/120; acumulada e^-5·(1+5+12,5+125/6+625/24+625/24)"
+    },
+    {
+     "entrada": {
+      "lam": 0.5,
+      "k": 2
+     },
+     "esperado": 0.0758163325,
+     "esperado_detalle": {
+      "como_mucho": 0.985612322,
+      "al_menos": 0.0902040104
+     },
+     "origen": "A mano: e^-0,5·0,125; acumulada e^-0,5·1,625; P(X≥2) = 1 − 1,5·e^-0,5"
+    },
+    {
+     "entrada": {
+      "lam": 1,
+      "k": 1
+     },
+     "esperado": 0.3678794412,
+     "esperado_detalle": {
+      "como_mucho": 0.7357588823,
+      "al_menos": 0.6321205588,
+      "mas_de": 0.2642411177
+     },
+     "origen": "A mano: e^-1; acumulada 2·e^-1; P(X>1) = 1 − 2·e^-1"
+    },
+    {
+     "entrada": {
+      "lam": 100,
+      "k": 100
+     },
+     "esperado": 0.0398609968,
+     "esperado_detalle": {
+      "media": 100,
+      "varianza": 100,
+      "desviacion": 10
+     },
+     "origen": "Aproximación de Stirling calculada aparte: (1 − 1/1200)/√(200·π) = 0,03986"
+    },
+    {
+     "entrada": {
+      "lam": 4,
+      "k": 0
+     },
+     "esperado": 0.0183156389,
+     "esperado_detalle": {
+      "como_mucho": 0.0183156389,
+      "al_menos": 1,
+      "mas_de": 0.9816843611
+     },
+     "origen": "Límite k = 0: e^-4"
+    }
+   ],
+   "calculadora": "distribucion_poisson",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "distribucion_poisson__fr",
+   "descripcion": "Loi de Poisson : P(X = k), probabilités cumulées, espérance et variance.",
+   "fuente": "Ministère de l’Éducation nationale, programme de mathématiques des BTS (arrêté du 4 juin 2013, BO n° 27 du 4 juillet 2013), module Probabilités 2 : « Calculer une probabilité dans le cadre de la loi de Poisson à l’aide de la calculatrice ou d’un logiciel »",
+   "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/BO_MEN_4_7_2013_260259.pdf-233727.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministère de l’Éducation nationale, programme de mathématiques des BTS (arrêté du 4 juin 2013, BO n° 27 du 4 juillet 2013), module Probabilités 2 : « Calculer une probabilité dans le cadre de la loi de Poisson à l’aide de la calculatrice ou d’un logiciel ». https://www.education.gouv.fr/sites/default/files/document/BO_MEN_4_7_2013_260259.pdf-233727.pdf (consulté le 25/12/2026).",
+    "NIST/SEMATECH e-Handbook of Statistical Methods, 1.3.6.6.19 «Poisson Distribution»: «The Poisson distribution is used to model the number of events occurring within a given time interval»; p(x;λ) = e^(−λ)·λ^x/x!. https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm (consulté le 25/12/2026)."
+   ],
+   "formula": "P(X = k) = e^(−λ)·λ^k/k!; E(X) = V(X) = λ",
+   "verificado_el": "2026-12-25",
+   "modulo": "distribucion_poisson",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "lam": 2,
+      "k": 0
+     },
+     "esperado": 0.1353352832,
+     "esperado_detalle": {
+      "como_mucho": 0.1353352832,
+      "al_menos": 1,
+      "media": 2,
+      "varianza": 2
+     },
+     "origen": "A mano: e^-2 = 0,1353352832"
+    },
+    {
+     "entrada": {
+      "lam": 2,
+      "k": 3
+     },
+     "esperado": 0.1804470443,
+     "esperado_detalle": {
+      "como_mucho": 0.8571234605,
+      "al_menos": 0.3233235838,
+      "desviacion": 1.4142135624
+     },
+     "origen": "A mano: e^-2·8/6; acumulada e^-2·19/3; P(X≥3) = 1 − 5·e^-2"
+    },
+    {
+     "entrada": {
+      "lam": 5,
+      "k": 5
+     },
+     "esperado": 0.1754673698,
+     "esperado_detalle": {
+      "como_mucho": 0.6159606548
+     },
+     "origen": "A mano: e^-5·3125/120; acumulada e^-5·(1+5+12,5+125/6+625/24+625/24)"
+    },
+    {
+     "entrada": {
+      "lam": 0.5,
+      "k": 2
+     },
+     "esperado": 0.0758163325,
+     "esperado_detalle": {
+      "como_mucho": 0.985612322,
+      "al_menos": 0.0902040104
+     },
+     "origen": "A mano: e^-0,5·0,125; acumulada e^-0,5·1,625; P(X≥2) = 1 − 1,5·e^-0,5"
+    },
+    {
+     "entrada": {
+      "lam": 1,
+      "k": 1
+     },
+     "esperado": 0.3678794412,
+     "esperado_detalle": {
+      "como_mucho": 0.7357588823,
+      "al_menos": 0.6321205588,
+      "mas_de": 0.2642411177
+     },
+     "origen": "A mano: e^-1; acumulada 2·e^-1; P(X>1) = 1 − 2·e^-1"
+    },
+    {
+     "entrada": {
+      "lam": 100,
+      "k": 100
+     },
+     "esperado": 0.0398609968,
+     "esperado_detalle": {
+      "media": 100,
+      "varianza": 100,
+      "desviacion": 10
+     },
+     "origen": "Aproximación de Stirling calculada aparte: (1 − 1/1200)/√(200·π) = 0,03986"
+    },
+    {
+     "entrada": {
+      "lam": 4,
+      "k": 0
+     },
+     "esperado": 0.0183156389,
+     "esperado_detalle": {
+      "como_mucho": 0.0183156389,
+      "al_menos": 1,
+      "mas_de": 0.9816843611
+     },
+     "origen": "Límite k = 0: e^-4"
+    }
+   ],
+   "calculadora": "distribucion_poisson",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "distribucion_poisson__it",
+   "descripcion": "Distribuzione di Poisson: P(X = k), probabilità cumulate, media e varianza.",
+   "fuente": "Indicazioni nazionali per i licei (DM 211/2010), Liceo scientifico, Matematica, Dati e previsioni: «alcune distribuzioni discrete e continue di probabilità (come la distribuzione binomiale, la distribuzione normale, la distribuzione di Poisson)»",
+   "url_fuente": "https://www.indire.it/lucabas/lkmw_file/licei2010/indicazioni_nuovo_impaginato/_decreto_indicazioni_nazionali.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Indicazioni nazionali per i licei (DM 211/2010), Liceo scientifico, Matematica, Dati e previsioni: «alcune distribuzioni discrete e continue di probabilità (come la distribuzione binomiale, la distribuzione normale, la distribuzione di Poisson)». https://www.indire.it/lucabas/lkmw_file/licei2010/indicazioni_nuovo_impaginato/_decreto_indicazioni_nazionali.pdf (letto il 25/12/2026).",
+    "NIST/SEMATECH e-Handbook of Statistical Methods, 1.3.6.6.19 «Poisson Distribution»: «The Poisson distribution is used to model the number of events occurring within a given time interval»; p(x;λ) = e^(−λ)·λ^x/x!. https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm (letto il 25/12/2026)."
+   ],
+   "formula": "P(X = k) = e^(−λ)·λ^k/k!; E(X) = V(X) = λ",
+   "verificado_el": "2026-12-25",
+   "modulo": "distribucion_poisson",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "lam": 2,
+      "k": 0
+     },
+     "esperado": 0.1353352832,
+     "esperado_detalle": {
+      "como_mucho": 0.1353352832,
+      "al_menos": 1,
+      "media": 2,
+      "varianza": 2
+     },
+     "origen": "A mano: e^-2 = 0,1353352832"
+    },
+    {
+     "entrada": {
+      "lam": 2,
+      "k": 3
+     },
+     "esperado": 0.1804470443,
+     "esperado_detalle": {
+      "como_mucho": 0.8571234605,
+      "al_menos": 0.3233235838,
+      "desviacion": 1.4142135624
+     },
+     "origen": "A mano: e^-2·8/6; acumulada e^-2·19/3; P(X≥3) = 1 − 5·e^-2"
+    },
+    {
+     "entrada": {
+      "lam": 5,
+      "k": 5
+     },
+     "esperado": 0.1754673698,
+     "esperado_detalle": {
+      "como_mucho": 0.6159606548
+     },
+     "origen": "A mano: e^-5·3125/120; acumulada e^-5·(1+5+12,5+125/6+625/24+625/24)"
+    },
+    {
+     "entrada": {
+      "lam": 0.5,
+      "k": 2
+     },
+     "esperado": 0.0758163325,
+     "esperado_detalle": {
+      "como_mucho": 0.985612322,
+      "al_menos": 0.0902040104
+     },
+     "origen": "A mano: e^-0,5·0,125; acumulada e^-0,5·1,625; P(X≥2) = 1 − 1,5·e^-0,5"
+    },
+    {
+     "entrada": {
+      "lam": 1,
+      "k": 1
+     },
+     "esperado": 0.3678794412,
+     "esperado_detalle": {
+      "como_mucho": 0.7357588823,
+      "al_menos": 0.6321205588,
+      "mas_de": 0.2642411177
+     },
+     "origen": "A mano: e^-1; acumulada 2·e^-1; P(X>1) = 1 − 2·e^-1"
+    },
+    {
+     "entrada": {
+      "lam": 100,
+      "k": 100
+     },
+     "esperado": 0.0398609968,
+     "esperado_detalle": {
+      "media": 100,
+      "varianza": 100,
+      "desviacion": 10
+     },
+     "origen": "Aproximación de Stirling calculada aparte: (1 − 1/1200)/√(200·π) = 0,03986"
+    },
+    {
+     "entrada": {
+      "lam": 4,
+      "k": 0
+     },
+     "esperado": 0.0183156389,
+     "esperado_detalle": {
+      "como_mucho": 0.0183156389,
+      "al_menos": 1,
+      "mas_de": 0.9816843611
+     },
+     "origen": "Límite k = 0: e^-4"
+    }
+   ],
+   "calculadora": "distribucion_poisson",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "equivalencia_masa_energia",
+   "descripcion": "Equivalencia masa-energía E = m·c², en J, eV y kWh, y energía del defecto de masa.",
+   "fuente": "Directrices y orientaciones generales para las pruebas de acceso y admisión a la universidad (Andalucía), Física, curso 2026-27: «Podrán plantearse cuestiones y/o problemas relativos a energía de enlace nuclear y defecto de masa y a la equivalencia masa-energía»",
+   "url_fuente": "https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_fisica.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Directrices y orientaciones generales para las pruebas de acceso y admisión a la universidad (Andalucía), Física, curso 2026-27: «Podrán plantearse cuestiones y/o problemas relativos a energía de enlace nuclear y defecto de masa y a la equivalencia masa-energía». https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_fisica.pdf (leído el 25/12/2026).",
+    "NIST, CODATA, velocidad de la luz en el vacío c = 299 792 458 m/s (exacta). https://physics.nist.gov/cgi-bin/cuu/Value?c (leído el 25/12/2026).",
+    "NIST, CODATA, carga elemental e = 1,602 176 634 × 10⁻¹⁹ C (exacta), que define el electronvoltio. https://physics.nist.gov/cgi-bin/cuu/Value?e (leído el 25/12/2026).",
+    "NIST, CODATA 2022, unidad de masa atómica u = 1,660 539 068 92 × 10⁻²⁷ kg. https://physics.nist.gov/cgi-bin/cuu/Value?ukg (leído el 25/12/2026)."
+   ],
+   "formula": "E = m·c²",
+   "verificado_el": "2026-12-25",
+   "modulo": "equivalencia_masa_energia",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "E",
+      "m": 1
+     },
+     "esperado": 8.987551787368176e+16,
+     "esperado_detalle": {
+      "kg": 1.0
+     },
+     "origen": "A mano: E = 1 kg × 299 792 458² = 89 875 517 873 681 764 J"
+    },
+    {
+     "entrada": {
+      "modo": "E",
+      "m": 1,
+      "um": "g"
+     },
+     "esperado": 89875517873681.77,
+     "esperado_detalle": {
+      "kwh": 24965421.63157827
+     },
+     "origen": "Aritmética decimal aparte: 0,001 kg × c² = 89 875 517 873 681,764 J; /3,6·10⁶ = 24 965 421,63 kWh"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "E": 89875517873681764
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {},
+     "origen": "Inverso del primer caso: E/c² = 1 kg"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "E": 25000000000,
+      "uE": "kWh"
+     },
+     "esperado": 1.0013850504,
+     "esperado_detalle": {},
+     "origen": "Aritmética decimal aparte: 25·10⁹ kWh × 3,6·10⁶ / c² = 1,001385 kg"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "E": 931.4941037187,
+      "uE": "MeV"
+     },
+     "esperado": 1.66053906892e-27,
+     "esperado_detalle": {
+      "u": 1.0
+     },
+     "origen": "u·c²/e = 931,49410372 MeV (aritmética decimal aparte): da 1 u"
+    },
+    {
+     "entrada": {
+      "modo": "d",
+      "m1": 5.030151056,
+      "m2": 5.01126817,
+      "um": "u"
+     },
+     "esperado": 17.5892969702,
+     "esperado_detalle": {
+      "u": 0.018882886
+     },
+     "origen": "Aritmética decimal aparte: Δm = 0,018882886 u; × 931,49410372 MeV/u = 17,589297 MeV"
+    },
+    {
+     "entrada": {
+      "modo": "d",
+      "m1": 1.000001,
+      "m2": 1,
+      "um": "u"
+     },
+     "esperado": 0.0009314941,
+     "esperado_detalle": {},
+     "origen": "Aritmética aparte: Δm = 10⁻⁶ u → 931,49410372·10⁻⁶ = 0,00093149 MeV"
+    }
+   ]
+  },
+  {
+   "id": "equivalencia_masa_energia__de",
+   "descripcion": "Masse-Energie-Äquivalenz E = m·c² in J, eV und kWh sowie Energie aus dem Massendefekt.",
+   "fuente": "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Physik: „Äquivalenz von Energie und Masse“ (Jahrgangsstufe 12, Grundkurs) und „Äquivalenz von Masse und Energie, E = m · c²“ (Jahrgangsstufe 11, Leistungskurs, Wahlbereich)",
+   "url_fuente": "https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Physik: „Äquivalenz von Energie und Masse“ (Jahrgangsstufe 12, Grundkurs) und „Äquivalenz von Masse und Energie, E = m · c²“ (Jahrgangsstufe 11, Leistungskurs, Wahlbereich). https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso (gelesen am 25.12.2026).",
+    "NIST, CODATA, Vakuumlichtgeschwindigkeit c = 299 792 458 m/s (exakt). https://physics.nist.gov/cgi-bin/cuu/Value?c (gelesen am 25.12.2026).",
+    "NIST, CODATA, Elementarladung e = 1,602 176 634 × 10⁻¹⁹ C (exakt), sie legt das Elektronvolt fest. https://physics.nist.gov/cgi-bin/cuu/Value?e (gelesen am 25.12.2026).",
+    "NIST, CODATA 2022, atomare Masseneinheit u = 1,660 539 068 92 × 10⁻²⁷ kg. https://physics.nist.gov/cgi-bin/cuu/Value?ukg (gelesen am 25.12.2026)."
+   ],
+   "formula": "E = m·c²",
+   "verificado_el": "2026-12-25",
+   "modulo": "equivalencia_masa_energia",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "E",
+      "m": 1
+     },
+     "esperado": 8.987551787368176e+16,
+     "esperado_detalle": {
+      "kg": 1.0
+     },
+     "origen": "A mano: E = 1 kg × 299 792 458² = 89 875 517 873 681 764 J"
+    },
+    {
+     "entrada": {
+      "modo": "E",
+      "m": 1,
+      "um": "g"
+     },
+     "esperado": 89875517873681.77,
+     "esperado_detalle": {
+      "kwh": 24965421.63157827
+     },
+     "origen": "Aritmética decimal aparte: 0,001 kg × c² = 89 875 517 873 681,764 J; /3,6·10⁶ = 24 965 421,63 kWh"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "E": 89875517873681764
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {},
+     "origen": "Inverso del primer caso: E/c² = 1 kg"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "E": 25000000000,
+      "uE": "kWh"
+     },
+     "esperado": 1.0013850504,
+     "esperado_detalle": {},
+     "origen": "Aritmética decimal aparte: 25·10⁹ kWh × 3,6·10⁶ / c² = 1,001385 kg"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "E": 931.4941037187,
+      "uE": "MeV"
+     },
+     "esperado": 1.66053906892e-27,
+     "esperado_detalle": {
+      "u": 1.0
+     },
+     "origen": "u·c²/e = 931,49410372 MeV (aritmética decimal aparte): da 1 u"
+    },
+    {
+     "entrada": {
+      "modo": "d",
+      "m1": 5.030151056,
+      "m2": 5.01126817,
+      "um": "u"
+     },
+     "esperado": 17.5892969702,
+     "esperado_detalle": {
+      "u": 0.018882886
+     },
+     "origen": "Aritmética decimal aparte: Δm = 0,018882886 u; × 931,49410372 MeV/u = 17,589297 MeV"
+    },
+    {
+     "entrada": {
+      "modo": "d",
+      "m1": 1.000001,
+      "m2": 1,
+      "um": "u"
+     },
+     "esperado": 0.0009314941,
+     "esperado_detalle": {},
+     "origen": "Aritmética aparte: Δm = 10⁻⁶ u → 931,49410372·10⁻⁶ = 0,00093149 MeV"
+    }
+   ],
+   "calculadora": "equivalencia_masa_energia",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "equivalencia_masa_energia__en-gb",
+   "descripcion": "Mass-energy equivalence E = mc² in J, eV and kWh, and energy released by a mass loss.",
+   "fuente": "Qualifications Scotland (SQA), «Higher Physics Course Specification»: «solve problems involving the mass loss and the energy released by a nuclear reaction», «E = mc²»",
+   "url_fuente": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-physics.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Qualifications Scotland (SQA), «Higher Physics Course Specification»: «solve problems involving the mass loss and the energy released by a nuclear reaction», «E = mc²». https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-physics.pdf (read on 25 December 2026).",
+    "NIST, CODATA, speed of light in vacuum c = 299 792 458 m/s (exact). https://physics.nist.gov/cgi-bin/cuu/Value?c (read on 25 December 2026).",
+    "NIST, CODATA, elementary charge e = 1.602 176 634 × 10⁻¹⁹ C (exact), which defines the electronvolt. https://physics.nist.gov/cgi-bin/cuu/Value?e (read on 25 December 2026).",
+    "NIST, CODATA 2022, unified atomic mass unit u = 1.660 539 068 92 × 10⁻²⁷ kg. https://physics.nist.gov/cgi-bin/cuu/Value?ukg (read on 25 December 2026)."
+   ],
+   "formula": "E = m·c²",
+   "verificado_el": "2026-12-25",
+   "modulo": "equivalencia_masa_energia",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "E",
+      "m": 1
+     },
+     "esperado": 8.987551787368176e+16,
+     "esperado_detalle": {
+      "kg": 1.0
+     },
+     "origen": "A mano: E = 1 kg × 299 792 458² = 89 875 517 873 681 764 J"
+    },
+    {
+     "entrada": {
+      "modo": "E",
+      "m": 1,
+      "um": "g"
+     },
+     "esperado": 89875517873681.77,
+     "esperado_detalle": {
+      "kwh": 24965421.63157827
+     },
+     "origen": "Aritmética decimal aparte: 0,001 kg × c² = 89 875 517 873 681,764 J; /3,6·10⁶ = 24 965 421,63 kWh"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "E": 89875517873681764
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {},
+     "origen": "Inverso del primer caso: E/c² = 1 kg"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "E": 25000000000,
+      "uE": "kWh"
+     },
+     "esperado": 1.0013850504,
+     "esperado_detalle": {},
+     "origen": "Aritmética decimal aparte: 25·10⁹ kWh × 3,6·10⁶ / c² = 1,001385 kg"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "E": 931.4941037187,
+      "uE": "MeV"
+     },
+     "esperado": 1.66053906892e-27,
+     "esperado_detalle": {
+      "u": 1.0
+     },
+     "origen": "u·c²/e = 931,49410372 MeV (aritmética decimal aparte): da 1 u"
+    },
+    {
+     "entrada": {
+      "modo": "d",
+      "m1": 5.030151056,
+      "m2": 5.01126817,
+      "um": "u"
+     },
+     "esperado": 17.5892969702,
+     "esperado_detalle": {
+      "u": 0.018882886
+     },
+     "origen": "Aritmética decimal aparte: Δm = 0,018882886 u; × 931,49410372 MeV/u = 17,589297 MeV"
+    },
+    {
+     "entrada": {
+      "modo": "d",
+      "m1": 1.000001,
+      "m2": 1,
+      "um": "u"
+     },
+     "esperado": 0.0009314941,
+     "esperado_detalle": {},
+     "origen": "Aritmética aparte: Δm = 10⁻⁶ u → 931,49410372·10⁻⁶ = 0,00093149 MeV"
+    }
+   ],
+   "calculadora": "equivalencia_masa_energia",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "equivalencia_masa_energia__fr",
+   "descripcion": "Équivalence masse-énergie E = m·c² en J, eV et kWh, et énergie libérée par un défaut de masse.",
+   "fuente": "Ministère de l’Éducation nationale, programme de physique-chimie et mathématiques de terminale STI2D : « Défaut de masse et énergie libérée », « Calculer l’énergie libérée lors d’une réaction nucléaire, le défaut de masse étant connu »",
+   "url_fuente": "https://eduscol.education.fr/document/24922/download",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministère de l’Éducation nationale, programme de physique-chimie et mathématiques de terminale STI2D : « Défaut de masse et énergie libérée », « Calculer l’énergie libérée lors d’une réaction nucléaire, le défaut de masse étant connu ». https://eduscol.education.fr/document/24922/download (lu le 25/12/2026).",
+    "NIST, CODATA, vitesse de la lumière dans le vide c = 299 792 458 m/s (exacte). https://physics.nist.gov/cgi-bin/cuu/Value?c (lu le 25/12/2026).",
+    "NIST, CODATA, charge élémentaire e = 1,602 176 634 × 10⁻¹⁹ C (exacte), qui définit l’électronvolt. https://physics.nist.gov/cgi-bin/cuu/Value?e (lu le 25/12/2026).",
+    "NIST, CODATA 2022, unité de masse atomique u = 1,660 539 068 92 × 10⁻²⁷ kg. https://physics.nist.gov/cgi-bin/cuu/Value?ukg (lu le 25/12/2026).",
+    "Programme d’enseignement scientifique de première générale (BO n° 25 du 22 juin 2023) : « Du fait de l’équivalence masse-énergie (relation d’Einstein) ». https://www.education.gouv.fr/sites/default/files/ensel806_annexe.pdf (lu le 25/12/2026)."
+   ],
+   "formula": "E = m·c²",
+   "verificado_el": "2026-12-25",
+   "modulo": "equivalencia_masa_energia",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "E",
+      "m": 1
+     },
+     "esperado": 8.987551787368176e+16,
+     "esperado_detalle": {
+      "kg": 1.0
+     },
+     "origen": "A mano: E = 1 kg × 299 792 458² = 89 875 517 873 681 764 J"
+    },
+    {
+     "entrada": {
+      "modo": "E",
+      "m": 1,
+      "um": "g"
+     },
+     "esperado": 89875517873681.77,
+     "esperado_detalle": {
+      "kwh": 24965421.63157827
+     },
+     "origen": "Aritmética decimal aparte: 0,001 kg × c² = 89 875 517 873 681,764 J; /3,6·10⁶ = 24 965 421,63 kWh"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "E": 89875517873681764
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {},
+     "origen": "Inverso del primer caso: E/c² = 1 kg"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "E": 25000000000,
+      "uE": "kWh"
+     },
+     "esperado": 1.0013850504,
+     "esperado_detalle": {},
+     "origen": "Aritmética decimal aparte: 25·10⁹ kWh × 3,6·10⁶ / c² = 1,001385 kg"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "E": 931.4941037187,
+      "uE": "MeV"
+     },
+     "esperado": 1.66053906892e-27,
+     "esperado_detalle": {
+      "u": 1.0
+     },
+     "origen": "u·c²/e = 931,49410372 MeV (aritmética decimal aparte): da 1 u"
+    },
+    {
+     "entrada": {
+      "modo": "d",
+      "m1": 5.030151056,
+      "m2": 5.01126817,
+      "um": "u"
+     },
+     "esperado": 17.5892969702,
+     "esperado_detalle": {
+      "u": 0.018882886
+     },
+     "origen": "Aritmética decimal aparte: Δm = 0,018882886 u; × 931,49410372 MeV/u = 17,589297 MeV"
+    },
+    {
+     "entrada": {
+      "modo": "d",
+      "m1": 1.000001,
+      "m2": 1,
+      "um": "u"
+     },
+     "esperado": 0.0009314941,
+     "esperado_detalle": {},
+     "origen": "Aritmética aparte: Δm = 10⁻⁶ u → 931,49410372·10⁻⁶ = 0,00093149 MeV"
+    }
+   ],
+   "calculadora": "equivalencia_masa_energia",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "equivalencia_masa_energia__it",
+   "descripcion": "Equivalenza massa-energia E = m·c² in J, eV e kWh, ed energia del difetto di massa.",
+   "fuente": "Indicazioni nazionali per i licei (DM 211/2010), Liceo scientifico, Fisica, quinto anno: «l’aver affrontato l’equivalenza massa-energia gli permetterà di sviluppare un’interpretazione energetica dei fenomeni nucleari»",
+   "url_fuente": "https://www.indire.it/lucabas/lkmw_file/licei2010/indicazioni_nuovo_impaginato/_decreto_indicazioni_nazionali.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Indicazioni nazionali per i licei (DM 211/2010), Liceo scientifico, Fisica, quinto anno: «l’aver affrontato l’equivalenza massa-energia gli permetterà di sviluppare un’interpretazione energetica dei fenomeni nucleari». https://www.indire.it/lucabas/lkmw_file/licei2010/indicazioni_nuovo_impaginato/_decreto_indicazioni_nazionali.pdf (letto il 25/12/2026).",
+    "NIST, CODATA, velocità della luce nel vuoto c = 299 792 458 m/s (esatta). https://physics.nist.gov/cgi-bin/cuu/Value?c (letto il 25/12/2026).",
+    "NIST, CODATA, carica elementare e = 1,602 176 634 × 10⁻¹⁹ C (esatta), che definisce l’elettronvolt. https://physics.nist.gov/cgi-bin/cuu/Value?e (letto il 25/12/2026).",
+    "NIST, CODATA 2022, unità di massa atomica u = 1,660 539 068 92 × 10⁻²⁷ kg. https://physics.nist.gov/cgi-bin/cuu/Value?ukg (letto il 25/12/2026)."
+   ],
+   "formula": "E = m·c²",
+   "verificado_el": "2026-12-25",
+   "modulo": "equivalencia_masa_energia",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "E",
+      "m": 1
+     },
+     "esperado": 8.987551787368176e+16,
+     "esperado_detalle": {
+      "kg": 1.0
+     },
+     "origen": "A mano: E = 1 kg × 299 792 458² = 89 875 517 873 681 764 J"
+    },
+    {
+     "entrada": {
+      "modo": "E",
+      "m": 1,
+      "um": "g"
+     },
+     "esperado": 89875517873681.77,
+     "esperado_detalle": {
+      "kwh": 24965421.63157827
+     },
+     "origen": "Aritmética decimal aparte: 0,001 kg × c² = 89 875 517 873 681,764 J; /3,6·10⁶ = 24 965 421,63 kWh"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "E": 89875517873681764
+     },
+     "esperado": 1.0,
+     "esperado_detalle": {},
+     "origen": "Inverso del primer caso: E/c² = 1 kg"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "E": 25000000000,
+      "uE": "kWh"
+     },
+     "esperado": 1.0013850504,
+     "esperado_detalle": {},
+     "origen": "Aritmética decimal aparte: 25·10⁹ kWh × 3,6·10⁶ / c² = 1,001385 kg"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "E": 931.4941037187,
+      "uE": "MeV"
+     },
+     "esperado": 1.66053906892e-27,
+     "esperado_detalle": {
+      "u": 1.0
+     },
+     "origen": "u·c²/e = 931,49410372 MeV (aritmética decimal aparte): da 1 u"
+    },
+    {
+     "entrada": {
+      "modo": "d",
+      "m1": 5.030151056,
+      "m2": 5.01126817,
+      "um": "u"
+     },
+     "esperado": 17.5892969702,
+     "esperado_detalle": {
+      "u": 0.018882886
+     },
+     "origen": "Aritmética decimal aparte: Δm = 0,018882886 u; × 931,49410372 MeV/u = 17,589297 MeV"
+    },
+    {
+     "entrada": {
+      "modo": "d",
+      "m1": 1.000001,
+      "m2": 1,
+      "um": "u"
+     },
+     "esperado": 0.0009314941,
+     "esperado_detalle": {},
+     "origen": "Aritmética aparte: Δm = 10⁻⁶ u → 931,49410372·10⁻⁶ = 0,00093149 MeV"
+    }
+   ],
+   "calculadora": "equivalencia_masa_energia",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "formula_empirica",
+   "descripcion": "Calcula la fórmula empírica y la molecular a partir de los porcentajes o masas de cada elemento.",
+   "fuente": "Universidad de Castilla-La Mancha, pruebas de acceso para mayores de 25 años, Química, curso 2025/2026, Tema 1: «Cálculo de fórmulas empíricas y moleculares»",
+   "url_fuente": "https://www.uclm.es/-/media/Files/A04-Gestion-Academica/PDFEstudiantes/PDFAccesoM254540/Temarios/2025-2026/CRITERIOS-QUIMICA.ashx?la=es",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Universidad de Castilla-La Mancha, pruebas de acceso para mayores de 25 años, Química, curso 2025/2026, Tema 1: «Cálculo de fórmulas empíricas y moleculares». https://www.uclm.es/-/media/Files/A04-Gestion-Academica/PDFEstudiantes/PDFAccesoM254540/Temarios/2025-2026/CRITERIOS-QUIMICA.ashx?la=es (leído el 25/12/2026).",
+    "CIAAW (IUPAC Commission on Isotopic Abundances and Atomic Weights), «Abridged Standard Atomic Weights 2024». https://ciaaw.org/abridged-atomic-weights.htm (leído el 25/12/2026)."
+   ],
+   "formula": "mol = cantidad / peso atómico; razón = mol / mínimo; subíndice = entero(razón · k); n = M / masa empírica",
+   "verificado_el": "2026-12-25",
+   "modulo": "formula_empirica",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "um": "pct",
+      "el1": "C",
+      "v1": 40,
+      "el2": "H",
+      "v2": 6.71,
+      "el3": "O",
+      "v3": 53.29,
+      "M": 180.16
+     },
+     "esperado": 30.026,
+     "origen": "Glucosa a mano: C 40/12,011=3,330; H 6,71/1,008=6,657; O 53,29/15,999=3,331 → 1:2:1 = CH2O (12,011+2,016+15,999=30,026); 180,16/30,026=6,00 → C6H12O6",
+     "esperado_detalle": {
+      "sub_C": 1,
+      "sub_H": 2,
+      "sub_O": 1,
+      "n": 6,
+      "k": 1
+     }
+    },
+    {
+     "entrada": {
+      "um": "g",
+      "el1": "Fe",
+      "v1": 111.69,
+      "el2": "O",
+      "v2": 47.997
+     },
+     "esperado": 159.687,
+     "origen": "Masas exactas de Fe2O3: 2·55,845=111,69 y 3·15,999=47,997; razón 1:1,5 → k=2; suma 159,687",
+     "esperado_detalle": {
+      "sub_Fe": 2,
+      "sub_O": 3,
+      "k": 2,
+      "n": 0
+     }
+    },
+    {
+     "entrada": {
+      "um": "pct",
+      "el1": "P",
+      "v1": 43.64,
+      "el2": "O",
+      "v2": 56.36,
+      "M": 283.89
+     },
+     "esperado": 141.943,
+     "origen": "P 43,64/30,974=1,4089; O 56,36/15,999=3,5227; razón 1:2,500 → P2O5 = 61,948+79,995=141,943; 283,89/141,943=2,00 → P4O10",
+     "esperado_detalle": {
+      "sub_P": 2,
+      "sub_O": 5,
+      "k": 2,
+      "n": 2
+     }
+    },
+    {
+     "entrada": {
+      "um": "pct",
+      "el1": "C",
+      "v1": 81.71,
+      "el2": "H",
+      "v2": 18.29
+     },
+     "esperado": 44.097,
+     "origen": "C 81,71/12,011=6,803; H 18,29/1,008=18,145; razón 1:2,667 → k=3 → C3H8 = 36,033+8,064=44,097",
+     "esperado_detalle": {
+      "sub_C": 3,
+      "sub_H": 8,
+      "k": 3
+     }
+    },
+    {
+     "entrada": {
+      "um": "pct",
+      "el1": "C",
+      "v1": 49.48,
+      "el2": "H",
+      "v2": 5.19,
+      "el3": "N",
+      "v3": 28.85,
+      "el4": "O",
+      "v4": 16.48,
+      "M": 194.19
+     },
+     "esperado": 97.097,
+     "origen": "Cafeína a mano: moles 4,120; 5,149; 2,060; 1,030 → 4:5:2:1 = C4H5N2O (48,044+5,040+28,014+15,999=97,097); 194,19/97,097=2,00",
+     "esperado_detalle": {
+      "sub_C": 4,
+      "sub_H": 5,
+      "sub_N": 2,
+      "sub_O": 1,
+      "n": 2
+     }
+    },
+    {
+     "entrada": {
+      "um": "g",
+      "el1": "Na",
+      "v1": 22.99,
+      "el2": "Cl",
+      "v2": 35.45
+     },
+     "esperado": 58.44,
+     "origen": "caso límite: un mol de cada uno, 1:1; 22,990+35,45=58,44",
+     "esperado_detalle": {
+      "sub_Na": 1,
+      "sub_Cl": 1,
+      "k": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "formula_empirica__de",
+   "descripcion": "Berechnet Verhältnisformel und Summenformel aus Massenanteilen oder Massen.",
+   "fuente": "ISB Bayern, Lehrplan für die Berufsfachschule für Chemisch-technische Assistenten (November 2018), Analytik: «Ermittlung von Verhältnisformeln», Inhalte «Elementaranalyse»",
+   "url_fuente": "https://www.isb.bayern.de/fileadmin/user_upload/Berufliche_Schulen/Berufsfachschule/Lehrplan/bfs_lp_chemisch_technische_assistenten.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Bayerisches Staatsministerium für Unterricht und Kultus / ISB, Lehrplan für die Berufsfachschule für Chemisch-technische Assistenten (November 2018), Analytik, 2. Schuljahr: „Anhand einfacher Beispiele erarbeiten sie sich das Vorgehen bei der Ermittlung von Verhältnisformeln und bei der Spektreninterpretation“, Inhalte: „Elementaranalyse“. https://www.isb.bayern.de/fileadmin/user_upload/Berufliche_Schulen/Berufsfachschule/Lehrplan/bfs_lp_chemisch_technische_assistenten.pdf (gelesen am 25.12.2026).",
+    "CIAAW (IUPAC Commission on Isotopic Abundances and Atomic Weights), «Abridged Standard Atomic Weights 2024». https://ciaaw.org/abridged-atomic-weights.htm (gelesen am 25.12.2026)."
+   ],
+   "formula": "n = Anteil / Atomgewicht; Verhältnis = n / n_min; Index = ganzzahlig(Verhältnis · k); Faktor = M / M_Verhältnisformel",
+   "verificado_el": "2026-12-25",
+   "modulo": "formula_empirica",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "um": "pct",
+      "el1": "C",
+      "v1": 40,
+      "el2": "H",
+      "v2": 6.71,
+      "el3": "O",
+      "v3": 53.29,
+      "M": 180.16
+     },
+     "esperado": 30.026,
+     "origen": "Glucosa a mano: C 40/12,011=3,330; H 6,71/1,008=6,657; O 53,29/15,999=3,331 → 1:2:1 = CH2O (12,011+2,016+15,999=30,026); 180,16/30,026=6,00 → C6H12O6",
+     "esperado_detalle": {
+      "sub_C": 1,
+      "sub_H": 2,
+      "sub_O": 1,
+      "n": 6,
+      "k": 1
+     }
+    },
+    {
+     "entrada": {
+      "um": "g",
+      "el1": "Fe",
+      "v1": 111.69,
+      "el2": "O",
+      "v2": 47.997
+     },
+     "esperado": 159.687,
+     "origen": "Masas exactas de Fe2O3: 2·55,845=111,69 y 3·15,999=47,997; razón 1:1,5 → k=2; suma 159,687",
+     "esperado_detalle": {
+      "sub_Fe": 2,
+      "sub_O": 3,
+      "k": 2,
+      "n": 0
+     }
+    },
+    {
+     "entrada": {
+      "um": "pct",
+      "el1": "P",
+      "v1": 43.64,
+      "el2": "O",
+      "v2": 56.36,
+      "M": 283.89
+     },
+     "esperado": 141.943,
+     "origen": "P 43,64/30,974=1,4089; O 56,36/15,999=3,5227; razón 1:2,500 → P2O5 = 61,948+79,995=141,943; 283,89/141,943=2,00 → P4O10",
+     "esperado_detalle": {
+      "sub_P": 2,
+      "sub_O": 5,
+      "k": 2,
+      "n": 2
+     }
+    },
+    {
+     "entrada": {
+      "um": "pct",
+      "el1": "C",
+      "v1": 81.71,
+      "el2": "H",
+      "v2": 18.29
+     },
+     "esperado": 44.097,
+     "origen": "C 81,71/12,011=6,803; H 18,29/1,008=18,145; razón 1:2,667 → k=3 → C3H8 = 36,033+8,064=44,097",
+     "esperado_detalle": {
+      "sub_C": 3,
+      "sub_H": 8,
+      "k": 3
+     }
+    },
+    {
+     "entrada": {
+      "um": "pct",
+      "el1": "C",
+      "v1": 49.48,
+      "el2": "H",
+      "v2": 5.19,
+      "el3": "N",
+      "v3": 28.85,
+      "el4": "O",
+      "v4": 16.48,
+      "M": 194.19
+     },
+     "esperado": 97.097,
+     "origen": "Cafeína a mano: moles 4,120; 5,149; 2,060; 1,030 → 4:5:2:1 = C4H5N2O (48,044+5,040+28,014+15,999=97,097); 194,19/97,097=2,00",
+     "esperado_detalle": {
+      "sub_C": 4,
+      "sub_H": 5,
+      "sub_N": 2,
+      "sub_O": 1,
+      "n": 2
+     }
+    },
+    {
+     "entrada": {
+      "um": "g",
+      "el1": "Na",
+      "v1": 22.99,
+      "el2": "Cl",
+      "v2": 35.45
+     },
+     "esperado": 58.44,
+     "origen": "caso límite: un mol de cada uno, 1:1; 22,990+35,45=58,44",
+     "esperado_detalle": {
+      "sub_Na": 1,
+      "sub_Cl": 1,
+      "k": 1
+     }
+    }
+   ],
+   "calculadora": "formula_empirica",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "formula_empirica__en-gb",
+   "descripcion": "Works out empirical and molecular formulae from percentage composition or masses.",
+   "fuente": "Department for Education, GCSE single science subject content (chemistry): «arithmetic computation and ratio when determining empirical formulae»",
+   "url_fuente": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, «GCSE single science: subject content», chemistry, use of mathematics: «arithmetic computation and ratio when determining empirical formulae, balancing equations». https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf (read on 25 December 2026).",
+    "Department for Education, «GCE AS and A level subject content for biology, chemistry, physics and psychology», chemistry: «empirical and molecular formulae». https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf (read on 25 December 2026).",
+    "CIAAW (IUPAC Commission on Isotopic Abundances and Atomic Weights), «Abridged Standard Atomic Weights 2024». https://ciaaw.org/abridged-atomic-weights.htm (read on 25 December 2026)."
+   ],
+   "formula": "moles = amount / atomic weight; ratio = moles / smallest; subscript = whole number(ratio · k); n = M / empirical mass",
+   "verificado_el": "2026-12-25",
+   "modulo": "formula_empirica",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "um": "pct",
+      "el1": "C",
+      "v1": 40,
+      "el2": "H",
+      "v2": 6.71,
+      "el3": "O",
+      "v3": 53.29,
+      "M": 180.16
+     },
+     "esperado": 30.026,
+     "origen": "Glucosa a mano: C 40/12,011=3,330; H 6,71/1,008=6,657; O 53,29/15,999=3,331 → 1:2:1 = CH2O (12,011+2,016+15,999=30,026); 180,16/30,026=6,00 → C6H12O6",
+     "esperado_detalle": {
+      "sub_C": 1,
+      "sub_H": 2,
+      "sub_O": 1,
+      "n": 6,
+      "k": 1
+     }
+    },
+    {
+     "entrada": {
+      "um": "g",
+      "el1": "Fe",
+      "v1": 111.69,
+      "el2": "O",
+      "v2": 47.997
+     },
+     "esperado": 159.687,
+     "origen": "Masas exactas de Fe2O3: 2·55,845=111,69 y 3·15,999=47,997; razón 1:1,5 → k=2; suma 159,687",
+     "esperado_detalle": {
+      "sub_Fe": 2,
+      "sub_O": 3,
+      "k": 2,
+      "n": 0
+     }
+    },
+    {
+     "entrada": {
+      "um": "pct",
+      "el1": "P",
+      "v1": 43.64,
+      "el2": "O",
+      "v2": 56.36,
+      "M": 283.89
+     },
+     "esperado": 141.943,
+     "origen": "P 43,64/30,974=1,4089; O 56,36/15,999=3,5227; razón 1:2,500 → P2O5 = 61,948+79,995=141,943; 283,89/141,943=2,00 → P4O10",
+     "esperado_detalle": {
+      "sub_P": 2,
+      "sub_O": 5,
+      "k": 2,
+      "n": 2
+     }
+    },
+    {
+     "entrada": {
+      "um": "pct",
+      "el1": "C",
+      "v1": 81.71,
+      "el2": "H",
+      "v2": 18.29
+     },
+     "esperado": 44.097,
+     "origen": "C 81,71/12,011=6,803; H 18,29/1,008=18,145; razón 1:2,667 → k=3 → C3H8 = 36,033+8,064=44,097",
+     "esperado_detalle": {
+      "sub_C": 3,
+      "sub_H": 8,
+      "k": 3
+     }
+    },
+    {
+     "entrada": {
+      "um": "pct",
+      "el1": "C",
+      "v1": 49.48,
+      "el2": "H",
+      "v2": 5.19,
+      "el3": "N",
+      "v3": 28.85,
+      "el4": "O",
+      "v4": 16.48,
+      "M": 194.19
+     },
+     "esperado": 97.097,
+     "origen": "Cafeína a mano: moles 4,120; 5,149; 2,060; 1,030 → 4:5:2:1 = C4H5N2O (48,044+5,040+28,014+15,999=97,097); 194,19/97,097=2,00",
+     "esperado_detalle": {
+      "sub_C": 4,
+      "sub_H": 5,
+      "sub_N": 2,
+      "sub_O": 1,
+      "n": 2
+     }
+    },
+    {
+     "entrada": {
+      "um": "g",
+      "el1": "Na",
+      "v1": 22.99,
+      "el2": "Cl",
+      "v2": 35.45
+     },
+     "esperado": 58.44,
+     "origen": "caso límite: un mol de cada uno, 1:1; 22,990+35,45=58,44",
+     "esperado_detalle": {
+      "sub_Na": 1,
+      "sub_Cl": 1,
+      "k": 1
+     }
+    }
+   ],
+   "calculadora": "formula_empirica",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "muelle_oscilador",
+   "descripcion": "Periodo de un oscilador masa-muelle (T = 2π·√(m/k)), frecuencia y despejes de m o k.",
+   "fuente": "Directrices y orientaciones generales para las pruebas de acceso y admisión a la universidad (Andalucía), Física, curso 2026-27: «Movimiento armónico simple: características cinemáticas y energéticas. Péndulos y muelles»",
+   "url_fuente": "https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_fisica.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Directrices y orientaciones generales para las pruebas de acceso y admisión a la universidad (Andalucía), Física, curso 2026-27: «Movimiento armónico simple: características cinemáticas y energéticas. Péndulos y muelles». https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_fisica.pdf (leído el 25/12/2026)."
+   ],
+   "formula": "T = 2π·√(m/k)",
+   "verificado_el": "2026-12-25",
+   "modulo": "muelle_oscilador",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "T",
+      "m": 0.5,
+      "k": 200
+     },
+     "esperado": 0.3141592654,
+     "esperado_detalle": {
+      "f": 3.1830988618,
+      "w": 20.0
+     },
+     "origen": "A mano: √(0,5/200) = 0,05; T = 0,1π = 0,314159 s; f = 1/T = 3,183099 Hz; ω = √(200/0,5) = 20 rad/s"
+    },
+    {
+     "entrada": {
+      "modo": "T",
+      "m": 2,
+      "k": 50
+     },
+     "esperado": 1.2566370614,
+     "esperado_detalle": {},
+     "origen": "A mano: √(2/50) = 0,2; T = 0,4π = 1,256637 s"
+    },
+    {
+     "entrada": {
+      "modo": "T",
+      "m": 1,
+      "k": 100
+     },
+     "esperado": 0.6283185307,
+     "esperado_detalle": {},
+     "origen": "A mano: √(1/100) = 0,1; T = 0,2π = 0,628319 s"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "T": 2,
+      "k": 10
+     },
+     "esperado": 1.0132118364,
+     "esperado_detalle": {
+      "f": 0.5
+     },
+     "origen": "A mano: m = k·(T/2π)² = 10/π² = 1,013212 kg"
+    },
+    {
+     "entrada": {
+      "modo": "k",
+      "m": 0.25,
+      "T": 0.5
+     },
+     "esperado": 39.4784176044,
+     "esperado_detalle": {
+      "f": 2.0
+     },
+     "origen": "A mano: k = 0,25·(2π/0,5)² = 4π² = 39,478418 N/m"
+    },
+    {
+     "entrada": {
+      "modo": "k",
+      "m": 4,
+      "T": 6.283185307179586
+     },
+     "esperado": 4.0,
+     "esperado_detalle": {
+      "w": 1.0
+     },
+     "origen": "Límite sencillo: T = 2π s da ω = 1 rad/s y k = m·ω² = 4 N/m"
+    }
+   ]
+  },
+  {
+   "id": "muelle_oscilador__de",
+   "descripcion": "Periodendauer eines Federpendels (T = 2π·√(m/D)), Frequenz sowie Masse oder Federkonstante.",
+   "fuente": "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Physik, Jahrgangsstufe 12 (Grundkurs), Lernbereich 1: „Federpendel“, „lineares Kraftgesetz, F = D·y“, „T = 2π·√(m/D)“",
+   "url_fuente": "https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Physik, Jahrgangsstufe 12 (Grundkurs), Lernbereich 1: „Federpendel“, „lineares Kraftgesetz, F = D·y“, „T = 2π·√(m/D)“. https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso (gelesen am 25.12.2026)."
+   ],
+   "formula": "T = 2π·√(m/k)",
+   "verificado_el": "2026-12-25",
+   "modulo": "muelle_oscilador",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "T",
+      "m": 0.5,
+      "k": 200
+     },
+     "esperado": 0.3141592654,
+     "esperado_detalle": {
+      "f": 3.1830988618,
+      "w": 20.0
+     },
+     "origen": "A mano: √(0,5/200) = 0,05; T = 0,1π = 0,314159 s; f = 1/T = 3,183099 Hz; ω = √(200/0,5) = 20 rad/s"
+    },
+    {
+     "entrada": {
+      "modo": "T",
+      "m": 2,
+      "k": 50
+     },
+     "esperado": 1.2566370614,
+     "esperado_detalle": {},
+     "origen": "A mano: √(2/50) = 0,2; T = 0,4π = 1,256637 s"
+    },
+    {
+     "entrada": {
+      "modo": "T",
+      "m": 1,
+      "k": 100
+     },
+     "esperado": 0.6283185307,
+     "esperado_detalle": {},
+     "origen": "A mano: √(1/100) = 0,1; T = 0,2π = 0,628319 s"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "T": 2,
+      "k": 10
+     },
+     "esperado": 1.0132118364,
+     "esperado_detalle": {
+      "f": 0.5
+     },
+     "origen": "A mano: m = k·(T/2π)² = 10/π² = 1,013212 kg"
+    },
+    {
+     "entrada": {
+      "modo": "k",
+      "m": 0.25,
+      "T": 0.5
+     },
+     "esperado": 39.4784176044,
+     "esperado_detalle": {
+      "f": 2.0
+     },
+     "origen": "A mano: k = 0,25·(2π/0,5)² = 4π² = 39,478418 N/m"
+    },
+    {
+     "entrada": {
+      "modo": "k",
+      "m": 4,
+      "T": 6.283185307179586
+     },
+     "esperado": 4.0,
+     "esperado_detalle": {
+      "w": 1.0
+     },
+     "origen": "Límite sencillo: T = 2π s da ω = 1 rad/s y k = m·ω² = 4 N/m"
+    }
+   ],
+   "calculadora": "muelle_oscilador",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "muelle_oscilador__en-gb",
+   "descripcion": "Period of a mass on a spring (T = 2π·√(m/k)), frequency, and solving for m or k.",
+   "fuente": "Qualifications Scotland (SQA), «Advanced Higher Physics Course Specification»: «force, mass, spring constant k, angular frequency, period, and energy of an object executing SHM», «mass on a spring»",
+   "url_fuente": "https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-physics.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Qualifications Scotland (SQA), «Advanced Higher Physics Course Specification»: «force, mass, spring constant k, angular frequency, period, and energy of an object executing SHM», «mass on a spring». https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-physics.pdf (read on 25 December 2026)."
+   ],
+   "formula": "T = 2π·√(m/k)",
+   "verificado_el": "2026-12-25",
+   "modulo": "muelle_oscilador",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "T",
+      "m": 0.5,
+      "k": 200
+     },
+     "esperado": 0.3141592654,
+     "esperado_detalle": {
+      "f": 3.1830988618,
+      "w": 20.0
+     },
+     "origen": "A mano: √(0,5/200) = 0,05; T = 0,1π = 0,314159 s; f = 1/T = 3,183099 Hz; ω = √(200/0,5) = 20 rad/s"
+    },
+    {
+     "entrada": {
+      "modo": "T",
+      "m": 2,
+      "k": 50
+     },
+     "esperado": 1.2566370614,
+     "esperado_detalle": {},
+     "origen": "A mano: √(2/50) = 0,2; T = 0,4π = 1,256637 s"
+    },
+    {
+     "entrada": {
+      "modo": "T",
+      "m": 1,
+      "k": 100
+     },
+     "esperado": 0.6283185307,
+     "esperado_detalle": {},
+     "origen": "A mano: √(1/100) = 0,1; T = 0,2π = 0,628319 s"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "T": 2,
+      "k": 10
+     },
+     "esperado": 1.0132118364,
+     "esperado_detalle": {
+      "f": 0.5
+     },
+     "origen": "A mano: m = k·(T/2π)² = 10/π² = 1,013212 kg"
+    },
+    {
+     "entrada": {
+      "modo": "k",
+      "m": 0.25,
+      "T": 0.5
+     },
+     "esperado": 39.4784176044,
+     "esperado_detalle": {
+      "f": 2.0
+     },
+     "origen": "A mano: k = 0,25·(2π/0,5)² = 4π² = 39,478418 N/m"
+    },
+    {
+     "entrada": {
+      "modo": "k",
+      "m": 4,
+      "T": 6.283185307179586
+     },
+     "esperado": 4.0,
+     "esperado_detalle": {
+      "w": 1.0
+     },
+     "origen": "Límite sencillo: T = 2π s da ω = 1 rad/s y k = m·ω² = 4 N/m"
+    }
+   ],
+   "calculadora": "muelle_oscilador",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "poligono_regular",
+   "descripcion": "Calcula ángulo interior, exterior y central, suma de ángulos, perímetro, apotema, radio y área de un polígono regular a partir del número de lados y del lado.",
+   "fuente": "Decreto 65/2022 de la Comunidad de Madrid (currículo de la ESO), Matemáticas: «Ángulos exteriores e interiores de un polígono. Medida y cálculo de ángulos en figuras planas» y «Diagonales, apotema y simetrías en polígonos regulares»",
+   "url_fuente": "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF",
+   "tipo_fuente": "oficial",
+   "formula": "α = (n − 2)·180°/n; β = γ = 360°/n; S = (n − 2)·180°; P = n·l; a = l/(2·tan(π/n)); R = l/(2·sen(π/n)); A = P·a/2",
+   "verificado_el": "2026-12-25",
+   "modulo": "poligono_regular",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "n": 3,
+      "lado": 2
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "exterior": 120,
+      "central": 120,
+      "suma": 180,
+      "perimetro": 6,
+      "apotema": 0.57735,
+      "radio": 1.154701,
+      "area": 1.732051
+     },
+     "origen": "A mano: triángulo equilátero de lado 2; apotema = 1/√3, radio = 2/√3, área = √3"
+    },
+    {
+     "entrada": {
+      "n": 4,
+      "lado": 5
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "exterior": 90,
+      "central": 90,
+      "suma": 360,
+      "perimetro": 20,
+      "apotema": 2.5,
+      "radio": 3.535534,
+      "area": 25
+     },
+     "origen": "A mano: cuadrado de lado 5; apotema 2,5, radio = 5√2/2, área 25"
+    },
+    {
+     "entrada": {
+      "n": 5,
+      "lado": 1
+     },
+     "esperado": 108,
+     "esperado_detalle": {
+      "exterior": 72,
+      "central": 72,
+      "suma": 540,
+      "perimetro": 5,
+      "apotema": 0.688191,
+      "radio": 0.850651,
+      "area": 1.720477
+     },
+     "origen": "A mano con radicales del pentágono: área = √(25+10√5)/4, apotema = √(25+10√5)/10, radio = √(50+10√5)/10"
+    },
+    {
+     "entrada": {
+      "n": 6,
+      "lado": 10
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "exterior": 60,
+      "central": 60,
+      "suma": 720,
+      "perimetro": 60,
+      "apotema": 8.660254,
+      "radio": 10,
+      "area": 259.807621
+     },
+     "origen": "A mano: hexágono = seis triángulos equiláteros; apotema = 5√3, radio = 10, área = 150√3"
+    },
+    {
+     "entrada": {
+      "n": 8,
+      "lado": 1
+     },
+     "esperado": 135,
+     "esperado_detalle": {
+      "exterior": 45,
+      "central": 45,
+      "suma": 1080,
+      "perimetro": 8,
+      "apotema": 1.207107,
+      "radio": 1.306563,
+      "area": 4.828427
+     },
+     "origen": "A mano: octógono; apotema = (1+√2)/2, radio = √(4+2√2)/2, área = 2(1+√2)"
+    },
+    {
+     "entrada": {
+      "n": 12,
+      "lado": 1
+     },
+     "esperado": 150,
+     "esperado_detalle": {
+      "exterior": 30,
+      "central": 30,
+      "suma": 1800,
+      "perimetro": 12,
+      "apotema": 1.866025,
+      "radio": 1.931852,
+      "area": 11.196152
+     },
+     "origen": "A mano: dodecágono; apotema = (2+√3)/2, radio = (√6+√2)/2, área = 3(2+√3)"
+    }
+   ],
+   "referencias": [
+    "Decreto 65/2022 de la Comunidad de Madrid (currículo de la ESO), Matemáticas: «Ángulos exteriores e interiores de un polígono. Medida y cálculo de ángulos en figuras planas» y «Diagonales, apotema y simetrías en polígonos regulares». https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF (leído el 25/12/2026)."
+   ]
+  },
+  {
+   "id": "poligono_regular__de",
+   "descripcion": "Berechnet Innen-, Außen- und Mittelpunktswinkel, Winkelsumme, Umfang, Inkreis- und Umkreisradius und Flächeninhalt eines regelmäßigen Vielecks.",
+   "fuente": "LehrplanPLUS Bayern, Mittelschule, Mathematik 9 (Mittlere-Reife-Klasse), Lernbereich Flächeninhalt – Vielecke: „berechnen Mittelpunktswinkel und Umfänge von regelmäßigen Vielecken sowie die Basiswinkel der jeweiligen Bestimmungsdreiecke“; „begründen die Flächeninhaltsberechnung von regelmäßigen Vielecken anschaulich“",
+   "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/mittelschule/9/mathematik/mittlere-reife-klasse",
+   "tipo_fuente": "oficial",
+   "formula": "α = (n − 2)·180°/n; β = γ = 360°/n; S = (n − 2)·180°; P = n·l; a = l/(2·tan(π/n)); R = l/(2·sen(π/n)); A = P·a/2",
+   "verificado_el": "2026-12-25",
+   "modulo": "poligono_regular",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "n": 3,
+      "lado": 2
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "exterior": 120,
+      "central": 120,
+      "suma": 180,
+      "perimetro": 6,
+      "apotema": 0.57735,
+      "radio": 1.154701,
+      "area": 1.732051
+     },
+     "origen": "A mano: triángulo equilátero de lado 2; apotema = 1/√3, radio = 2/√3, área = √3"
+    },
+    {
+     "entrada": {
+      "n": 4,
+      "lado": 5
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "exterior": 90,
+      "central": 90,
+      "suma": 360,
+      "perimetro": 20,
+      "apotema": 2.5,
+      "radio": 3.535534,
+      "area": 25
+     },
+     "origen": "A mano: cuadrado de lado 5; apotema 2,5, radio = 5√2/2, área 25"
+    },
+    {
+     "entrada": {
+      "n": 5,
+      "lado": 1
+     },
+     "esperado": 108,
+     "esperado_detalle": {
+      "exterior": 72,
+      "central": 72,
+      "suma": 540,
+      "perimetro": 5,
+      "apotema": 0.688191,
+      "radio": 0.850651,
+      "area": 1.720477
+     },
+     "origen": "A mano con radicales del pentágono: área = √(25+10√5)/4, apotema = √(25+10√5)/10, radio = √(50+10√5)/10"
+    },
+    {
+     "entrada": {
+      "n": 6,
+      "lado": 10
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "exterior": 60,
+      "central": 60,
+      "suma": 720,
+      "perimetro": 60,
+      "apotema": 8.660254,
+      "radio": 10,
+      "area": 259.807621
+     },
+     "origen": "A mano: hexágono = seis triángulos equiláteros; apotema = 5√3, radio = 10, área = 150√3"
+    },
+    {
+     "entrada": {
+      "n": 8,
+      "lado": 1
+     },
+     "esperado": 135,
+     "esperado_detalle": {
+      "exterior": 45,
+      "central": 45,
+      "suma": 1080,
+      "perimetro": 8,
+      "apotema": 1.207107,
+      "radio": 1.306563,
+      "area": 4.828427
+     },
+     "origen": "A mano: octógono; apotema = (1+√2)/2, radio = √(4+2√2)/2, área = 2(1+√2)"
+    },
+    {
+     "entrada": {
+      "n": 12,
+      "lado": 1
+     },
+     "esperado": 150,
+     "esperado_detalle": {
+      "exterior": 30,
+      "central": 30,
+      "suma": 1800,
+      "perimetro": 12,
+      "apotema": 1.866025,
+      "radio": 1.931852,
+      "area": 11.196152
+     },
+     "origen": "A mano: dodecágono; apotema = (2+√3)/2, radio = (√6+√2)/2, área = 3(2+√3)"
+    }
+   ],
+   "referencias": [
+    "LehrplanPLUS Bayern, Mittelschule, Mathematik 9 (Mittlere-Reife-Klasse), Lernbereich Flächeninhalt – Vielecke: „berechnen Mittelpunktswinkel und Umfänge von regelmäßigen Vielecken sowie die Basiswinkel der jeweiligen Bestimmungsdreiecke“; „begründen die Flächeninhaltsberechnung von regelmäßigen Vielecken anschaulich“. https://www.lehrplanplus.bayern.de/fachlehrplan/mittelschule/9/mathematik/mittlere-reife-klasse (gelesen am 25.12.2026)."
+   ],
+   "calculadora": "poligono_regular",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "poligono_regular__en-gb",
+   "descripcion": "Calculates the angle sum and the interior, exterior and central angles of a regular polygon, with its perimeter, apothem and area.",
+   "fuente": "Department for Education, National curriculum in England: mathematics programmes of study, key stage 3, geometry and measures: «derive and use the sum of angles in a triangle and use it to deduce the angle sum in any polygon, and to derive properties of regular polygons»",
+   "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+   "tipo_fuente": "oficial",
+   "formula": "α = (n − 2)·180°/n; β = γ = 360°/n; S = (n − 2)·180°; P = n·l; a = l/(2·tan(π/n)); R = l/(2·sen(π/n)); A = P·a/2",
+   "verificado_el": "2026-12-25",
+   "modulo": "poligono_regular",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "n": 3,
+      "lado": 2
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "exterior": 120,
+      "central": 120,
+      "suma": 180,
+      "perimetro": 6,
+      "apotema": 0.57735,
+      "radio": 1.154701,
+      "area": 1.732051
+     },
+     "origen": "A mano: triángulo equilátero de lado 2; apotema = 1/√3, radio = 2/√3, área = √3"
+    },
+    {
+     "entrada": {
+      "n": 4,
+      "lado": 5
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "exterior": 90,
+      "central": 90,
+      "suma": 360,
+      "perimetro": 20,
+      "apotema": 2.5,
+      "radio": 3.535534,
+      "area": 25
+     },
+     "origen": "A mano: cuadrado de lado 5; apotema 2,5, radio = 5√2/2, área 25"
+    },
+    {
+     "entrada": {
+      "n": 5,
+      "lado": 1
+     },
+     "esperado": 108,
+     "esperado_detalle": {
+      "exterior": 72,
+      "central": 72,
+      "suma": 540,
+      "perimetro": 5,
+      "apotema": 0.688191,
+      "radio": 0.850651,
+      "area": 1.720477
+     },
+     "origen": "A mano con radicales del pentágono: área = √(25+10√5)/4, apotema = √(25+10√5)/10, radio = √(50+10√5)/10"
+    },
+    {
+     "entrada": {
+      "n": 6,
+      "lado": 10
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "exterior": 60,
+      "central": 60,
+      "suma": 720,
+      "perimetro": 60,
+      "apotema": 8.660254,
+      "radio": 10,
+      "area": 259.807621
+     },
+     "origen": "A mano: hexágono = seis triángulos equiláteros; apotema = 5√3, radio = 10, área = 150√3"
+    },
+    {
+     "entrada": {
+      "n": 8,
+      "lado": 1
+     },
+     "esperado": 135,
+     "esperado_detalle": {
+      "exterior": 45,
+      "central": 45,
+      "suma": 1080,
+      "perimetro": 8,
+      "apotema": 1.207107,
+      "radio": 1.306563,
+      "area": 4.828427
+     },
+     "origen": "A mano: octógono; apotema = (1+√2)/2, radio = √(4+2√2)/2, área = 2(1+√2)"
+    },
+    {
+     "entrada": {
+      "n": 12,
+      "lado": 1
+     },
+     "esperado": 150,
+     "esperado_detalle": {
+      "exterior": 30,
+      "central": 30,
+      "suma": 1800,
+      "perimetro": 12,
+      "apotema": 1.866025,
+      "radio": 1.931852,
+      "area": 11.196152
+     },
+     "origen": "A mano: dodecágono; apotema = (2+√3)/2, radio = (√6+√2)/2, área = 3(2+√3)"
+    }
+   ],
+   "referencias": [
+    "Department for Education, National curriculum in England: mathematics programmes of study, key stage 3, geometry and measures: «derive and use the sum of angles in a triangle and use it to deduce the angle sum in any polygon, and to derive properties of regular polygons». https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study (read on 25/12/2026)."
+   ],
+   "calculadora": "poligono_regular",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "poligono_regular__en-us",
+   "descripcion": "Calculates interior, exterior and central angles, angle sum, perimeter, apothem, circumradius and area of a regular polygon.",
+   "fuente": "Texas Essential Knowledge and Skills for Mathematics, 19 TAC §111.41 (Geometry): (5)(A) «interior and exterior angles of polygons»; (11)(A) «apply the formula for the area of regular polygons to solve problems using appropriate units of measure»",
+   "url_fuente": "https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111c.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "α = (n − 2)·180°/n; β = γ = 360°/n; S = (n − 2)·180°; P = n·l; a = l/(2·tan(π/n)); R = l/(2·sen(π/n)); A = P·a/2",
+   "verificado_el": "2026-12-25",
+   "modulo": "poligono_regular",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "n": 3,
+      "lado": 2
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "exterior": 120,
+      "central": 120,
+      "suma": 180,
+      "perimetro": 6,
+      "apotema": 0.57735,
+      "radio": 1.154701,
+      "area": 1.732051
+     },
+     "origen": "A mano: triángulo equilátero de lado 2; apotema = 1/√3, radio = 2/√3, área = √3"
+    },
+    {
+     "entrada": {
+      "n": 4,
+      "lado": 5
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "exterior": 90,
+      "central": 90,
+      "suma": 360,
+      "perimetro": 20,
+      "apotema": 2.5,
+      "radio": 3.535534,
+      "area": 25
+     },
+     "origen": "A mano: cuadrado de lado 5; apotema 2,5, radio = 5√2/2, área 25"
+    },
+    {
+     "entrada": {
+      "n": 5,
+      "lado": 1
+     },
+     "esperado": 108,
+     "esperado_detalle": {
+      "exterior": 72,
+      "central": 72,
+      "suma": 540,
+      "perimetro": 5,
+      "apotema": 0.688191,
+      "radio": 0.850651,
+      "area": 1.720477
+     },
+     "origen": "A mano con radicales del pentágono: área = √(25+10√5)/4, apotema = √(25+10√5)/10, radio = √(50+10√5)/10"
+    },
+    {
+     "entrada": {
+      "n": 6,
+      "lado": 10
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "exterior": 60,
+      "central": 60,
+      "suma": 720,
+      "perimetro": 60,
+      "apotema": 8.660254,
+      "radio": 10,
+      "area": 259.807621
+     },
+     "origen": "A mano: hexágono = seis triángulos equiláteros; apotema = 5√3, radio = 10, área = 150√3"
+    },
+    {
+     "entrada": {
+      "n": 8,
+      "lado": 1
+     },
+     "esperado": 135,
+     "esperado_detalle": {
+      "exterior": 45,
+      "central": 45,
+      "suma": 1080,
+      "perimetro": 8,
+      "apotema": 1.207107,
+      "radio": 1.306563,
+      "area": 4.828427
+     },
+     "origen": "A mano: octógono; apotema = (1+√2)/2, radio = √(4+2√2)/2, área = 2(1+√2)"
+    },
+    {
+     "entrada": {
+      "n": 12,
+      "lado": 1
+     },
+     "esperado": 150,
+     "esperado_detalle": {
+      "exterior": 30,
+      "central": 30,
+      "suma": 1800,
+      "perimetro": 12,
+      "apotema": 1.866025,
+      "radio": 1.931852,
+      "area": 11.196152
+     },
+     "origen": "A mano: dodecágono; apotema = (2+√3)/2, radio = (√6+√2)/2, área = 3(2+√3)"
+    }
+   ],
+   "referencias": [
+    "Texas Essential Knowledge and Skills for Mathematics, 19 TAC §111.41 (Geometry): (5)(A) «interior and exterior angles of polygons»; (11)(A) «apply the formula for the area of regular polygons to solve problems using appropriate units of measure». https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111c.pdf (read on 12/25/2026)."
+   ],
+   "calculadora": "poligono_regular",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "poligono_regular__it",
+   "descripcion": "Calcola angolo interno, esterno e al centro, somma degli angoli, perimetro, apotema, raggio e area di un poligono regolare.",
+   "fuente": "Ministero dell’istruzione e del merito, Indicazioni nazionali per il curricolo della scuola dell’infanzia e del primo ciclo d’istruzione (DM 221 del 9 dicembre 2025), Matematica, scuola secondaria di primo grado: «definizioni e proprietà (angoli, assi di simmetria, diagonali, …) delle principali figure piane (triangoli, quadrilateri, poligoni regolari, cerchio)»; «area e perimetro di semplici figure regolari»",
+   "url_fuente": "https://www.mim.gov.it/documents/20182/10554370/curricolo_web.pdf/f91c31a0-5ed4-65f3-bfea-fb49adaba55f",
+   "tipo_fuente": "oficial",
+   "formula": "α = (n − 2)·180°/n; β = γ = 360°/n; S = (n − 2)·180°; P = n·l; a = l/(2·tan(π/n)); R = l/(2·sen(π/n)); A = P·a/2",
+   "verificado_el": "2026-12-25",
+   "modulo": "poligono_regular",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "n": 3,
+      "lado": 2
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "exterior": 120,
+      "central": 120,
+      "suma": 180,
+      "perimetro": 6,
+      "apotema": 0.57735,
+      "radio": 1.154701,
+      "area": 1.732051
+     },
+     "origen": "A mano: triángulo equilátero de lado 2; apotema = 1/√3, radio = 2/√3, área = √3"
+    },
+    {
+     "entrada": {
+      "n": 4,
+      "lado": 5
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "exterior": 90,
+      "central": 90,
+      "suma": 360,
+      "perimetro": 20,
+      "apotema": 2.5,
+      "radio": 3.535534,
+      "area": 25
+     },
+     "origen": "A mano: cuadrado de lado 5; apotema 2,5, radio = 5√2/2, área 25"
+    },
+    {
+     "entrada": {
+      "n": 5,
+      "lado": 1
+     },
+     "esperado": 108,
+     "esperado_detalle": {
+      "exterior": 72,
+      "central": 72,
+      "suma": 540,
+      "perimetro": 5,
+      "apotema": 0.688191,
+      "radio": 0.850651,
+      "area": 1.720477
+     },
+     "origen": "A mano con radicales del pentágono: área = √(25+10√5)/4, apotema = √(25+10√5)/10, radio = √(50+10√5)/10"
+    },
+    {
+     "entrada": {
+      "n": 6,
+      "lado": 10
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "exterior": 60,
+      "central": 60,
+      "suma": 720,
+      "perimetro": 60,
+      "apotema": 8.660254,
+      "radio": 10,
+      "area": 259.807621
+     },
+     "origen": "A mano: hexágono = seis triángulos equiláteros; apotema = 5√3, radio = 10, área = 150√3"
+    },
+    {
+     "entrada": {
+      "n": 8,
+      "lado": 1
+     },
+     "esperado": 135,
+     "esperado_detalle": {
+      "exterior": 45,
+      "central": 45,
+      "suma": 1080,
+      "perimetro": 8,
+      "apotema": 1.207107,
+      "radio": 1.306563,
+      "area": 4.828427
+     },
+     "origen": "A mano: octógono; apotema = (1+√2)/2, radio = √(4+2√2)/2, área = 2(1+√2)"
+    },
+    {
+     "entrada": {
+      "n": 12,
+      "lado": 1
+     },
+     "esperado": 150,
+     "esperado_detalle": {
+      "exterior": 30,
+      "central": 30,
+      "suma": 1800,
+      "perimetro": 12,
+      "apotema": 1.866025,
+      "radio": 1.931852,
+      "area": 11.196152
+     },
+     "origen": "A mano: dodecágono; apotema = (2+√3)/2, radio = (√6+√2)/2, área = 3(2+√3)"
+    }
+   ],
+   "referencias": [
+    "Ministero dell’istruzione e del merito, Indicazioni nazionali per il curricolo della scuola dell’infanzia e del primo ciclo d’istruzione (DM 221 del 9 dicembre 2025), Matematica, scuola secondaria di primo grado: «definizioni e proprietà (angoli, assi di simmetria, diagonali, …) delle principali figure piane (triangoli, quadrilateri, poligoni regolari, cerchio)»; «area e perimetro di semplici figure regolari». https://www.mim.gov.it/documents/20182/10554370/curricolo_web.pdf/f91c31a0-5ed4-65f3-bfea-fb49adaba55f (letto il 25/12/2026).",
+    "Indicazioni nazionali DM 254/2012 (ancora applicate alle classi seconde e terze nel 2026/2027): «Conoscere definizioni e proprietà (angoli, assi di simmetria, diagonali, …) delle principali figure piane (triangoli, quadrilateri, poligoni regolari, cerchio)». https://www.mim.gov.it/documents/20182/51310/DM+254_2012.pdf (letto il 25/12/2026)."
+   ],
+   "calculadora": "poligono_regular",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "proporcionalidad_inversa_repartos",
+   "descripcion": "Reparte una cantidad entre 2 y 6 partes de forma directa o inversamente proporcional y da la constante de reparto.",
+   "fuente": "Decreto 65/2022 de la Comunidad de Madrid (currículo de la ESO), Matemáticas: «situaciones de proporcionalidad directa, inversa o compuesta en diferentes contextos (repartos proporcionales e inversamente proporcionales, …)»",
+   "url_fuente": "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF",
+   "tipo_fuente": "oficial",
+   "formula": "Directo: parte_i = T·v_i/Σv (k = T/Σv). Inverso: parte_i = T·(1/v_i)/Σ(1/v) (k = T/Σ(1/v)). Todas las cantidades > 0",
+   "verificado_el": "2026-12-25",
+   "modulo": "proporcionalidad_inversa_repartos",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "total": 1200,
+      "valores": [
+       2,
+       3,
+       5
+      ],
+      "modo": "directo"
+     },
+     "esperado": 240,
+     "esperado_detalle": {
+      "constante": 120,
+      "suma": 10,
+      "parte1": 240,
+      "parte2": 360,
+      "parte3": 600
+     },
+     "origen": "A mano: 2+3+5 = 10; k = 1200/10 = 120; 240, 360 y 600"
+    },
+    {
+     "entrada": {
+      "total": 1300,
+      "valores": [
+       2,
+       3,
+       4
+      ],
+      "modo": "inverso"
+     },
+     "esperado": 600,
+     "esperado_detalle": {
+      "constante": 1200,
+      "suma": 1.083333,
+      "parte1": 600,
+      "parte2": 400,
+      "parte3": 300
+     },
+     "origen": "A mano: 1/2+1/3+1/4 = 13/12; k = 1300·12/13 = 1200; 600, 400 y 300"
+    },
+    {
+     "entrada": {
+      "total": 70,
+      "valores": [
+       1,
+       2,
+       4
+      ],
+      "modo": "inverso"
+     },
+     "esperado": 40,
+     "esperado_detalle": {
+      "constante": 40,
+      "suma": 1.75,
+      "parte1": 40,
+      "parte2": 20,
+      "parte3": 10
+     },
+     "origen": "A mano: 1+1/2+1/4 = 7/4; k = 40; 40, 20 y 10"
+    },
+    {
+     "entrada": {
+      "total": 100,
+      "valores": [
+       1,
+       1,
+       1
+      ],
+      "modo": "directo"
+     },
+     "esperado": 33.333333,
+     "esperado_detalle": {
+      "constante": 33.333333,
+      "suma": 3,
+      "parte1": 33.333333,
+      "parte2": 33.333333,
+      "parte3": 33.333333
+     },
+     "origen": "A mano: límite de partes iguales, 100/3"
+    },
+    {
+     "entrada": {
+      "total": 500,
+      "valores": [
+       2,
+       8
+      ],
+      "modo": "inverso"
+     },
+     "esperado": 400,
+     "esperado_detalle": {
+      "constante": 800,
+      "suma": 0.625,
+      "parte1": 400,
+      "parte2": 100
+     },
+     "origen": "A mano: 1/2+1/8 = 5/8; k = 500·8/5 = 800; 400 y 100"
+    },
+    {
+     "entrada": {
+      "total": 90,
+      "valores": [
+       4,
+       5
+      ],
+      "modo": "directo"
+     },
+     "esperado": 40,
+     "esperado_detalle": {
+      "constante": 10,
+      "suma": 9,
+      "parte1": 40,
+      "parte2": 50
+     },
+     "origen": "A mano: k = 90/9 = 10; 40 y 50"
+    }
+   ],
+   "referencias": [
+    "Decreto 65/2022 de la Comunidad de Madrid (currículo de la ESO), Matemáticas: «situaciones de proporcionalidad directa, inversa o compuesta en diferentes contextos (repartos proporcionales e inversamente proporcionales, …)». https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF (leído el 25/12/2026)."
+   ]
+  },
+  {
+   "id": "proporcionalidad_inversa_repartos__en-gb",
+   "descripcion": "Shares an amount into 2 to 6 parts in direct or inverse proportion and gives the constant of proportionality.",
+   "fuente": "Department for Education, National curriculum in England: mathematics programmes of study, key stage 3, ratio, proportion and rates of change: «divide a given quantity into 2 parts in a given part:part or part:whole ratio»; «solve problems involving direct and inverse proportion, including graphical and algebraic representations»",
+   "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+   "tipo_fuente": "oficial",
+   "formula": "Directo: parte_i = T·v_i/Σv (k = T/Σv). Inverso: parte_i = T·(1/v_i)/Σ(1/v) (k = T/Σ(1/v)). Todas las cantidades > 0",
+   "verificado_el": "2026-12-25",
+   "modulo": "proporcionalidad_inversa_repartos",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "total": 1200,
+      "valores": [
+       2,
+       3,
+       5
+      ],
+      "modo": "directo"
+     },
+     "esperado": 240,
+     "esperado_detalle": {
+      "constante": 120,
+      "suma": 10,
+      "parte1": 240,
+      "parte2": 360,
+      "parte3": 600
+     },
+     "origen": "A mano: 2+3+5 = 10; k = 1200/10 = 120; 240, 360 y 600"
+    },
+    {
+     "entrada": {
+      "total": 1300,
+      "valores": [
+       2,
+       3,
+       4
+      ],
+      "modo": "inverso"
+     },
+     "esperado": 600,
+     "esperado_detalle": {
+      "constante": 1200,
+      "suma": 1.083333,
+      "parte1": 600,
+      "parte2": 400,
+      "parte3": 300
+     },
+     "origen": "A mano: 1/2+1/3+1/4 = 13/12; k = 1300·12/13 = 1200; 600, 400 y 300"
+    },
+    {
+     "entrada": {
+      "total": 70,
+      "valores": [
+       1,
+       2,
+       4
+      ],
+      "modo": "inverso"
+     },
+     "esperado": 40,
+     "esperado_detalle": {
+      "constante": 40,
+      "suma": 1.75,
+      "parte1": 40,
+      "parte2": 20,
+      "parte3": 10
+     },
+     "origen": "A mano: 1+1/2+1/4 = 7/4; k = 40; 40, 20 y 10"
+    },
+    {
+     "entrada": {
+      "total": 100,
+      "valores": [
+       1,
+       1,
+       1
+      ],
+      "modo": "directo"
+     },
+     "esperado": 33.333333,
+     "esperado_detalle": {
+      "constante": 33.333333,
+      "suma": 3,
+      "parte1": 33.333333,
+      "parte2": 33.333333,
+      "parte3": 33.333333
+     },
+     "origen": "A mano: límite de partes iguales, 100/3"
+    },
+    {
+     "entrada": {
+      "total": 500,
+      "valores": [
+       2,
+       8
+      ],
+      "modo": "inverso"
+     },
+     "esperado": 400,
+     "esperado_detalle": {
+      "constante": 800,
+      "suma": 0.625,
+      "parte1": 400,
+      "parte2": 100
+     },
+     "origen": "A mano: 1/2+1/8 = 5/8; k = 500·8/5 = 800; 400 y 100"
+    },
+    {
+     "entrada": {
+      "total": 90,
+      "valores": [
+       4,
+       5
+      ],
+      "modo": "directo"
+     },
+     "esperado": 40,
+     "esperado_detalle": {
+      "constante": 10,
+      "suma": 9,
+      "parte1": 40,
+      "parte2": 50
+     },
+     "origen": "A mano: k = 90/9 = 10; 40 y 50"
+    }
+   ],
+   "referencias": [
+    "Department for Education, National curriculum in England: mathematics programmes of study, key stage 3, ratio, proportion and rates of change: «divide a given quantity into 2 parts in a given part:part or part:whole ratio»; «solve problems involving direct and inverse proportion, including graphical and algebraic representations». https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study (read on 25/12/2026)."
+   ],
+   "calculadora": "proporcionalidad_inversa_repartos",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "reactivo_limitante",
+   "descripcion": "Determina el reactivo limitante, lo que sobra y la masa de producto.",
+   "fuente": "Real Decreto 290/2023 (BOE-A-2023-10396), Técnico en Planta Química, módulo 0111: «Se ha determinado el reactivo limitante y el rendimiento de una reacción»",
+   "url_fuente": "https://www.boe.es/boe/dias/2023/05/01/pdfs/BOE-A-2023-10396.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BOE-A-2023-10396, Real Decreto 290/2023, módulo 0111: «Se ha determinado el reactivo limitante y el rendimiento de una reacción» y contenidos «Reacciones químicas: reactivo limitante. Rendimiento». https://www.boe.es/boe/dias/2023/05/01/pdfs/BOE-A-2023-10396.pdf (leído el 25/12/2026)."
+   ],
+   "formula": "avance = min(masa / (M · coeficiente)); producto = avance · p · Mp; sobrante = masa − avance · coeficiente · M",
+   "verificado_el": "2026-12-25",
+   "modulo": "reactivo_limitante",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "ca": 2,
+      "cb": 1,
+      "cp": 2,
+      "ga": 10,
+      "gb": 64,
+      "Ma": 2.016,
+      "Mb": 31.998,
+      "Mp": 18.015
+     },
+     "esperado": 72.0645,
+     "origen": "H2/O2 a mano: 64/31,998=2,000125 mol O2 (avance); agua = 2,000125·2·18,015=72,0645 g; H2 sobrante = 10 − 4,00025·2,016=1,9355 g",
+     "esperado_detalle": {
+      "limitante": 2,
+      "sobra_a": 1.9355,
+      "sobra_b": 0
+     }
+    },
+    {
+     "entrada": {
+      "ca": 1,
+      "cb": 3,
+      "cp": 2,
+      "ga": 28.014,
+      "gb": 10,
+      "Ma": 28.014,
+      "Mb": 2.016,
+      "Mp": 17.031
+     },
+     "esperado": 34.062,
+     "origen": "N2 + 3 H2: 1 mol N2 pide 6,048 g de H2 y hay 10; NH3 = 2·17,031=34,062 g; sobra 3,952 g",
+     "esperado_detalle": {
+      "limitante": 1,
+      "sobra_b": 3.952,
+      "usa_b": 6.048
+     }
+    },
+    {
+     "entrada": {
+      "ca": 2,
+      "cb": 1,
+      "cp": 2,
+      "ga": 4.032,
+      "gb": 31.998,
+      "Ma": 2.016,
+      "Mb": 31.998,
+      "Mp": 18.015
+     },
+     "esperado": 36.03,
+     "origen": "caso límite: proporción estequiométrica exacta (2 mol H2, 1 mol O2); agua 36,03 g",
+     "esperado_detalle": {
+      "limitante": 0,
+      "sobra": 0
+     }
+    },
+    {
+     "entrada": {
+      "ca": 2,
+      "cb": 1,
+      "cp": 2,
+      "ga": 4.598,
+      "gb": 14.18,
+      "Ma": 22.99,
+      "Mb": 70.9,
+      "Mp": 58.44
+     },
+     "esperado": 11.688,
+     "origen": "Na 0,2 mol; Cl2 0,2 mol; 2 Na + Cl2: limita Na; NaCl 0,2·58,44=11,688 g; sobra Cl2 0,1·70,90=7,09 g",
+     "esperado_detalle": {
+      "limitante": 1,
+      "sobra_b": 7.09
+     }
+    },
+    {
+     "entrada": {
+      "ca": 1,
+      "cb": 2,
+      "cp": 1,
+      "ga": 16.043,
+      "gb": 31.998,
+      "Ma": 16.043,
+      "Mb": 31.998,
+      "Mp": 44.009
+     },
+     "esperado": 22.0045,
+     "origen": "CH4 + 2 O2 → CO2: 1 mol CH4 y 1 mol O2; limita O2; CO2 0,5·44,009=22,0045 g; sobra CH4 8,0215 g",
+     "esperado_detalle": {
+      "limitante": 2,
+      "sobra_a": 8.0215
+     }
+    },
+    {
+     "entrada": {
+      "ca": 1,
+      "cb": 1,
+      "cp": 1,
+      "ga": 10,
+      "gb": 10,
+      "Ma": 55.845,
+      "Mb": 32.06,
+      "Mp": 87.905
+     },
+     "esperado": 15.7409,
+     "origen": "Fe + S → FeS: 10/55,845=0,179067 mol Fe (limita); FeS 0,179067·87,905=15,741 g; S sobrante 10 − 0,179067·32,06=4,259 g",
+     "esperado_detalle": {
+      "limitante": 1,
+      "sobra_b": 4.2591
+     }
+    }
+   ]
+  },
+  {
+   "id": "reactivo_limitante__en-gb",
+   "descripcion": "Shows which reactant is limiting, the excess and the mass of product formed.",
+   "fuente": "Department for Education, GCSE single science subject content (chemistry): «explain the effect of a limiting quantity of a reactant»",
+   "url_fuente": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, «GCSE single science: subject content», chemistry: «deduce the stoichiometry of an equation from the masses of reactants and products and explain the effect of a limiting quantity of a reactant» and «use a balanced equation to calculate masses of reactants or products». https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf (read on 25 December 2026)."
+   ],
+   "formula": "extent = min(mass / (M · balancing number)); product = extent · p · Mp; excess = mass − extent · balancing number · M",
+   "verificado_el": "2026-12-25",
+   "modulo": "reactivo_limitante",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "ca": 2,
+      "cb": 1,
+      "cp": 2,
+      "ga": 10,
+      "gb": 64,
+      "Ma": 2.016,
+      "Mb": 31.998,
+      "Mp": 18.015
+     },
+     "esperado": 72.0645,
+     "origen": "H2/O2 a mano: 64/31,998=2,000125 mol O2 (avance); agua = 2,000125·2·18,015=72,0645 g; H2 sobrante = 10 − 4,00025·2,016=1,9355 g",
+     "esperado_detalle": {
+      "limitante": 2,
+      "sobra_a": 1.9355,
+      "sobra_b": 0
+     }
+    },
+    {
+     "entrada": {
+      "ca": 1,
+      "cb": 3,
+      "cp": 2,
+      "ga": 28.014,
+      "gb": 10,
+      "Ma": 28.014,
+      "Mb": 2.016,
+      "Mp": 17.031
+     },
+     "esperado": 34.062,
+     "origen": "N2 + 3 H2: 1 mol N2 pide 6,048 g de H2 y hay 10; NH3 = 2·17,031=34,062 g; sobra 3,952 g",
+     "esperado_detalle": {
+      "limitante": 1,
+      "sobra_b": 3.952,
+      "usa_b": 6.048
+     }
+    },
+    {
+     "entrada": {
+      "ca": 2,
+      "cb": 1,
+      "cp": 2,
+      "ga": 4.032,
+      "gb": 31.998,
+      "Ma": 2.016,
+      "Mb": 31.998,
+      "Mp": 18.015
+     },
+     "esperado": 36.03,
+     "origen": "caso límite: proporción estequiométrica exacta (2 mol H2, 1 mol O2); agua 36,03 g",
+     "esperado_detalle": {
+      "limitante": 0,
+      "sobra": 0
+     }
+    },
+    {
+     "entrada": {
+      "ca": 2,
+      "cb": 1,
+      "cp": 2,
+      "ga": 4.598,
+      "gb": 14.18,
+      "Ma": 22.99,
+      "Mb": 70.9,
+      "Mp": 58.44
+     },
+     "esperado": 11.688,
+     "origen": "Na 0,2 mol; Cl2 0,2 mol; 2 Na + Cl2: limita Na; NaCl 0,2·58,44=11,688 g; sobra Cl2 0,1·70,90=7,09 g",
+     "esperado_detalle": {
+      "limitante": 1,
+      "sobra_b": 7.09
+     }
+    },
+    {
+     "entrada": {
+      "ca": 1,
+      "cb": 2,
+      "cp": 1,
+      "ga": 16.043,
+      "gb": 31.998,
+      "Ma": 16.043,
+      "Mb": 31.998,
+      "Mp": 44.009
+     },
+     "esperado": 22.0045,
+     "origen": "CH4 + 2 O2 → CO2: 1 mol CH4 y 1 mol O2; limita O2; CO2 0,5·44,009=22,0045 g; sobra CH4 8,0215 g",
+     "esperado_detalle": {
+      "limitante": 2,
+      "sobra_a": 8.0215
+     }
+    },
+    {
+     "entrada": {
+      "ca": 1,
+      "cb": 1,
+      "cp": 1,
+      "ga": 10,
+      "gb": 10,
+      "Ma": 55.845,
+      "Mb": 32.06,
+      "Mp": 87.905
+     },
+     "esperado": 15.7409,
+     "origen": "Fe + S → FeS: 10/55,845=0,179067 mol Fe (limita); FeS 0,179067·87,905=15,741 g; S sobrante 10 − 0,179067·32,06=4,259 g",
+     "esperado_detalle": {
+      "limitante": 1,
+      "sobra_b": 4.2591
+     }
+    }
+   ],
+   "calculadora": "reactivo_limitante",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "reactivo_limitante__en-us",
+   "descripcion": "Finds the limiting reactant, the excess left over and the mass of product.",
+   "fuente": "Texas Education Agency, 19 TAC §112.43 (Chemistry), (c)(9)(C)-(D): «describe the concept of limiting reactants in a balanced chemical equation»",
+   "url_fuente": "https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Texas Education Agency, 19 TAC §112.43 (Chemistry), (c)(9)(C)-(D): «perform stoichiometric calculations, including determination of mass relationships, gas volume relationships, and percent yield» and «describe the concept of limiting reactants in a balanced chemical equation». https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf (read on December 25, 2026)."
+   ],
+   "formula": "extent = min(mass / (M · coefficient)); product = extent · p · Mp; excess = mass − extent · coefficient · M",
+   "verificado_el": "2026-12-25",
+   "modulo": "reactivo_limitante",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "ca": 2,
+      "cb": 1,
+      "cp": 2,
+      "ga": 10,
+      "gb": 64,
+      "Ma": 2.016,
+      "Mb": 31.998,
+      "Mp": 18.015
+     },
+     "esperado": 72.0645,
+     "origen": "H2/O2 a mano: 64/31,998=2,000125 mol O2 (avance); agua = 2,000125·2·18,015=72,0645 g; H2 sobrante = 10 − 4,00025·2,016=1,9355 g",
+     "esperado_detalle": {
+      "limitante": 2,
+      "sobra_a": 1.9355,
+      "sobra_b": 0
+     }
+    },
+    {
+     "entrada": {
+      "ca": 1,
+      "cb": 3,
+      "cp": 2,
+      "ga": 28.014,
+      "gb": 10,
+      "Ma": 28.014,
+      "Mb": 2.016,
+      "Mp": 17.031
+     },
+     "esperado": 34.062,
+     "origen": "N2 + 3 H2: 1 mol N2 pide 6,048 g de H2 y hay 10; NH3 = 2·17,031=34,062 g; sobra 3,952 g",
+     "esperado_detalle": {
+      "limitante": 1,
+      "sobra_b": 3.952,
+      "usa_b": 6.048
+     }
+    },
+    {
+     "entrada": {
+      "ca": 2,
+      "cb": 1,
+      "cp": 2,
+      "ga": 4.032,
+      "gb": 31.998,
+      "Ma": 2.016,
+      "Mb": 31.998,
+      "Mp": 18.015
+     },
+     "esperado": 36.03,
+     "origen": "caso límite: proporción estequiométrica exacta (2 mol H2, 1 mol O2); agua 36,03 g",
+     "esperado_detalle": {
+      "limitante": 0,
+      "sobra": 0
+     }
+    },
+    {
+     "entrada": {
+      "ca": 2,
+      "cb": 1,
+      "cp": 2,
+      "ga": 4.598,
+      "gb": 14.18,
+      "Ma": 22.99,
+      "Mb": 70.9,
+      "Mp": 58.44
+     },
+     "esperado": 11.688,
+     "origen": "Na 0,2 mol; Cl2 0,2 mol; 2 Na + Cl2: limita Na; NaCl 0,2·58,44=11,688 g; sobra Cl2 0,1·70,90=7,09 g",
+     "esperado_detalle": {
+      "limitante": 1,
+      "sobra_b": 7.09
+     }
+    },
+    {
+     "entrada": {
+      "ca": 1,
+      "cb": 2,
+      "cp": 1,
+      "ga": 16.043,
+      "gb": 31.998,
+      "Ma": 16.043,
+      "Mb": 31.998,
+      "Mp": 44.009
+     },
+     "esperado": 22.0045,
+     "origen": "CH4 + 2 O2 → CO2: 1 mol CH4 y 1 mol O2; limita O2; CO2 0,5·44,009=22,0045 g; sobra CH4 8,0215 g",
+     "esperado_detalle": {
+      "limitante": 2,
+      "sobra_a": 8.0215
+     }
+    },
+    {
+     "entrada": {
+      "ca": 1,
+      "cb": 1,
+      "cp": 1,
+      "ga": 10,
+      "gb": 10,
+      "Ma": 55.845,
+      "Mb": 32.06,
+      "Mp": 87.905
+     },
+     "esperado": 15.7409,
+     "origen": "Fe + S → FeS: 10/55,845=0,179067 mol Fe (limita); FeS 0,179067·87,905=15,741 g; S sobrante 10 − 0,179067·32,06=4,259 g",
+     "esperado_detalle": {
+      "limitante": 1,
+      "sobra_b": 4.2591
+     }
+    }
+   ],
+   "calculadora": "reactivo_limitante",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "reactivo_limitante__fr",
+   "descripcion": "Détermine le réactif limitant, l’excès et la masse de produit formé.",
+   "fuente": "Ministère de l’Éducation nationale, programme de physique-chimie de première (spécialité) : «notion de réactif limitant»",
+   "url_fuente": "https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/43/2/spe635_annexe_1063432.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministère de l’Éducation nationale, programme de physique-chimie de première générale (spécialité) : « notion de réactif limitant » (notions de seconde reprises) et « Déterminer la composition du système dans l’état final en fonction de sa composition initiale pour une transformation considérée comme totale ». https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/43/2/spe635_annexe_1063432.pdf (lu le 25/12/2026)."
+   ],
+   "formula": "x_max = min(m / (M · coefficient)) ; produit = x_max · p · Mp ; restant = m − x_max · coefficient · M",
+   "verificado_el": "2026-12-25",
+   "modulo": "reactivo_limitante",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "ca": 2,
+      "cb": 1,
+      "cp": 2,
+      "ga": 10,
+      "gb": 64,
+      "Ma": 2.016,
+      "Mb": 31.998,
+      "Mp": 18.015
+     },
+     "esperado": 72.0645,
+     "origen": "H2/O2 a mano: 64/31,998=2,000125 mol O2 (avance); agua = 2,000125·2·18,015=72,0645 g; H2 sobrante = 10 − 4,00025·2,016=1,9355 g",
+     "esperado_detalle": {
+      "limitante": 2,
+      "sobra_a": 1.9355,
+      "sobra_b": 0
+     }
+    },
+    {
+     "entrada": {
+      "ca": 1,
+      "cb": 3,
+      "cp": 2,
+      "ga": 28.014,
+      "gb": 10,
+      "Ma": 28.014,
+      "Mb": 2.016,
+      "Mp": 17.031
+     },
+     "esperado": 34.062,
+     "origen": "N2 + 3 H2: 1 mol N2 pide 6,048 g de H2 y hay 10; NH3 = 2·17,031=34,062 g; sobra 3,952 g",
+     "esperado_detalle": {
+      "limitante": 1,
+      "sobra_b": 3.952,
+      "usa_b": 6.048
+     }
+    },
+    {
+     "entrada": {
+      "ca": 2,
+      "cb": 1,
+      "cp": 2,
+      "ga": 4.032,
+      "gb": 31.998,
+      "Ma": 2.016,
+      "Mb": 31.998,
+      "Mp": 18.015
+     },
+     "esperado": 36.03,
+     "origen": "caso límite: proporción estequiométrica exacta (2 mol H2, 1 mol O2); agua 36,03 g",
+     "esperado_detalle": {
+      "limitante": 0,
+      "sobra": 0
+     }
+    },
+    {
+     "entrada": {
+      "ca": 2,
+      "cb": 1,
+      "cp": 2,
+      "ga": 4.598,
+      "gb": 14.18,
+      "Ma": 22.99,
+      "Mb": 70.9,
+      "Mp": 58.44
+     },
+     "esperado": 11.688,
+     "origen": "Na 0,2 mol; Cl2 0,2 mol; 2 Na + Cl2: limita Na; NaCl 0,2·58,44=11,688 g; sobra Cl2 0,1·70,90=7,09 g",
+     "esperado_detalle": {
+      "limitante": 1,
+      "sobra_b": 7.09
+     }
+    },
+    {
+     "entrada": {
+      "ca": 1,
+      "cb": 2,
+      "cp": 1,
+      "ga": 16.043,
+      "gb": 31.998,
+      "Ma": 16.043,
+      "Mb": 31.998,
+      "Mp": 44.009
+     },
+     "esperado": 22.0045,
+     "origen": "CH4 + 2 O2 → CO2: 1 mol CH4 y 1 mol O2; limita O2; CO2 0,5·44,009=22,0045 g; sobra CH4 8,0215 g",
+     "esperado_detalle": {
+      "limitante": 2,
+      "sobra_a": 8.0215
+     }
+    },
+    {
+     "entrada": {
+      "ca": 1,
+      "cb": 1,
+      "cp": 1,
+      "ga": 10,
+      "gb": 10,
+      "Ma": 55.845,
+      "Mb": 32.06,
+      "Mp": 87.905
+     },
+     "esperado": 15.7409,
+     "origen": "Fe + S → FeS: 10/55,845=0,179067 mol Fe (limita); FeS 0,179067·87,905=15,741 g; S sobrante 10 − 0,179067·32,06=4,259 g",
+     "esperado_detalle": {
+      "limitante": 1,
+      "sobra_b": 4.2591
+     }
+    }
+   ],
+   "calculadora": "reactivo_limitante",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "tamano_muestra",
+   "descripcion": "Tamaño de muestra para una proporción o una media, con corrección por población finita.",
+   "fuente": "INE (España), J. Mirás, Elementos de muestreo para poblaciones finitas, apartado del tamaño de la muestra, p. 58: «la forma práctica de actuar consiste en determinar el tamaño de muestra que correspondería al muestreo con reposición»",
+   "url_fuente": "https://www.ine.es/ine/oposiciones/temario_2021/muestreo_poblaciones_finitas.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "INE (España), J. Mirás, Elementos de muestreo para poblaciones finitas, p. 58: «el tamaño n para muestreo sin reposición es» n = n′/(1 + (n′ − 1)/N). https://www.ine.es/ine/oposiciones/temario_2021/muestreo_poblaciones_finitas.pdf (leído el 25/12/2026).",
+    "NIST/SEMATECH e-Handbook of Statistical Methods, 3.3.3.3 «Selecting Sample Sizes», «Sample size determination»: n = z²(pq/δ²) for proportions; n ≈ z²(σ²/δ²) for a mean. https://www.itl.nist.gov/div898/handbook/ppc/section3/ppc333.htm (leído el 25/12/2026).",
+    "INE, J. L. Sánchez-Crespo y J. de Parada, Ejercicios y problemas resueltos de muestreo en poblaciones finitas, ejercicios 2.4 y 2.6. https://www.ine.es/ine/oposiciones/temario_2021/ejercicios_muestreo_completo.pdf (leído el 25/12/2026)."
+   ],
+   "formula": "n0 = z²·p(1−p)/e² o z²·σ²/e²; n = n0/(1 + (n0 − 1)/N)",
+   "verificado_el": "2026-12-25",
+   "modulo": "tamano_muestra",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "confianza": 68.2689492137,
+      "p": 66.6666666667,
+      "ep": 4,
+      "N": 10000
+     },
+     "esperado": 137,
+     "esperado_detalle": {
+      "n_infinita": 139
+     },
+     "origen": "Ejemplo oficial del INE (Sánchez-Crespo y Parada, Ejercicios y problemas resueltos de muestreo, 2.4): N = 10.000, P = 2/3, error de muestreo (1σ, confianza 68,27 %) 0,04; n = 139 con reposición y 137 sin reposición. https://www.ine.es/ine/oposiciones/temario_2021/ejercicios_muestreo_completo.pdf"
+    },
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "confianza": 95.4499736104,
+      "p": 50,
+      "ep": 10,
+      "N": 1000
+     },
+     "esperado": 91,
+     "esperado_detalle": {},
+     "origen": "Ejemplo oficial del INE (mismo libro, 2.6): 1.000 viviendas, P = 1/2, margen 0,10 = 2σ (95,45 %); n = 91"
+    },
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "confianza": 95,
+      "p": 65,
+      "ep": 10
+     },
+     "esperado": 88,
+     "esperado_detalle": {
+      "n_infinita": 88
+     },
+     "origen": "Ejemplo NIST 3.3.3.3 (p = 0,65, δ = 0,10; el manual usa z = 2 y da 91) rehecho a mano con z = 1,959964: 3,841459·0,2275/0,01 = 87,39"
+    },
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "confianza": 95,
+      "p": 50,
+      "ep": 5,
+      "N": 1000
+     },
+     "esperado": 278,
+     "esperado_detalle": {
+      "n_infinita": 385
+     },
+     "origen": "A mano: 3,841459·0,25/0,0025 = 384,15; 384,15/(1 + 383,15/1000) = 277,74"
+    },
+    {
+     "entrada": {
+      "tipo": "media",
+      "confianza": 95,
+      "sigma": 20,
+      "em": 10
+     },
+     "esperado": 16,
+     "esperado_detalle": {
+      "n_infinita": 16
+     },
+     "origen": "Ejemplo NIST 3.3.3.3 (σ = 20, δ = 10, 95 %): n = 16. A mano: 3,841459·4 = 15,37"
+    },
+    {
+     "entrada": {
+      "tipo": "media",
+      "confianza": 99,
+      "sigma": 15,
+      "em": 2,
+      "N": 2000
+     },
+     "esperado": 315,
+     "esperado_detalle": {
+      "n_infinita": 374
+     },
+     "origen": "A mano: z = 2,575829; 6,634897·225/4 = 373,21; 373,21/(1 + 372,21/2000) = 314,65"
+    },
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "confianza": 95,
+      "p": 50,
+      "ep": 5,
+      "N": 10
+     },
+     "esperado": 10,
+     "esperado_detalle": {
+      "n_infinita": 385
+     },
+     "origen": "Población muy pequeña, a mano: 384,15/(1 + 383,15/10) = 9,77, es decir los 10"
+    }
+   ]
+  },
+  {
+   "id": "tamano_muestra__en-us",
+   "descripcion": "Sample size for a proportion or a mean, with finite population correction.",
+   "fuente": "California Common Core State Standards: Mathematics, AP Probability and Statistics 17.0: «determine confidence intervals for a simple random sample from a normal distribution of data and determine the sample size required for a desired margin of error»",
+   "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "California Common Core State Standards: Mathematics, AP Probability and Statistics 17.0: «determine confidence intervals for a simple random sample from a normal distribution of data and determine the sample size required for a desired margin of error». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf (read on 12/25/2026).",
+    "NIST/SEMATECH e-Handbook of Statistical Methods, 3.3.3.3 «Selecting Sample Sizes», «Sample size determination»: n = z²(pq/δ²) for proportions; n ≈ z²(σ²/δ²) for a mean. https://www.itl.nist.gov/div898/handbook/ppc/section3/ppc333.htm (read on 12/25/2026).",
+    "INE (España), J. Mirás, Elementos de muestreo para poblaciones finitas, p. 58: «el tamaño n para muestreo sin reposición es» n = n′/(1 + (n′ − 1)/N). https://www.ine.es/ine/oposiciones/temario_2021/muestreo_poblaciones_finitas.pdf (read on 12/25/2026)."
+   ],
+   "formula": "n0 = z²·p(1−p)/e² o z²·σ²/e²; n = n0/(1 + (n0 − 1)/N)",
+   "verificado_el": "2026-12-25",
+   "modulo": "tamano_muestra",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "confianza": 68.2689492137,
+      "p": 66.6666666667,
+      "ep": 4,
+      "N": 10000
+     },
+     "esperado": 137,
+     "esperado_detalle": {
+      "n_infinita": 139
+     },
+     "origen": "Ejemplo oficial del INE (Sánchez-Crespo y Parada, Ejercicios y problemas resueltos de muestreo, 2.4): N = 10.000, P = 2/3, error de muestreo (1σ, confianza 68,27 %) 0,04; n = 139 con reposición y 137 sin reposición. https://www.ine.es/ine/oposiciones/temario_2021/ejercicios_muestreo_completo.pdf"
+    },
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "confianza": 95.4499736104,
+      "p": 50,
+      "ep": 10,
+      "N": 1000
+     },
+     "esperado": 91,
+     "esperado_detalle": {},
+     "origen": "Ejemplo oficial del INE (mismo libro, 2.6): 1.000 viviendas, P = 1/2, margen 0,10 = 2σ (95,45 %); n = 91"
+    },
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "confianza": 95,
+      "p": 65,
+      "ep": 10
+     },
+     "esperado": 88,
+     "esperado_detalle": {
+      "n_infinita": 88
+     },
+     "origen": "Ejemplo NIST 3.3.3.3 (p = 0,65, δ = 0,10; el manual usa z = 2 y da 91) rehecho a mano con z = 1,959964: 3,841459·0,2275/0,01 = 87,39"
+    },
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "confianza": 95,
+      "p": 50,
+      "ep": 5,
+      "N": 1000
+     },
+     "esperado": 278,
+     "esperado_detalle": {
+      "n_infinita": 385
+     },
+     "origen": "A mano: 3,841459·0,25/0,0025 = 384,15; 384,15/(1 + 383,15/1000) = 277,74"
+    },
+    {
+     "entrada": {
+      "tipo": "media",
+      "confianza": 95,
+      "sigma": 20,
+      "em": 10
+     },
+     "esperado": 16,
+     "esperado_detalle": {
+      "n_infinita": 16
+     },
+     "origen": "Ejemplo NIST 3.3.3.3 (σ = 20, δ = 10, 95 %): n = 16. A mano: 3,841459·4 = 15,37"
+    },
+    {
+     "entrada": {
+      "tipo": "media",
+      "confianza": 99,
+      "sigma": 15,
+      "em": 2,
+      "N": 2000
+     },
+     "esperado": 315,
+     "esperado_detalle": {
+      "n_infinita": 374
+     },
+     "origen": "A mano: z = 2,575829; 6,634897·225/4 = 373,21; 373,21/(1 + 372,21/2000) = 314,65"
+    },
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "confianza": 95,
+      "p": 50,
+      "ep": 5,
+      "N": 10
+     },
+     "esperado": 10,
+     "esperado_detalle": {
+      "n_infinita": 385
+     },
+     "origen": "Población muy pequeña, a mano: 384,15/(1 + 383,15/10) = 9,77, es decir los 10"
+    }
+   ],
+   "calculadora": "tamano_muestra",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "tamano_muestra__fr",
+   "descripcion": "Taille d’échantillon pour une proportion ou une moyenne, avec correction de population finie.",
+   "fuente": "Ministère de l’Éducation nationale, programme de mathématiques des BTS (arrêté du 4 juin 2013, BO n° 27 du 4 juillet 2013), module Statistique inférentielle : « Déterminer la taille nécessaire d’un échantillon pour estimer une proportion ou une moyenne avec une précision donnée »",
+   "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/BO_MEN_4_7_2013_260259.pdf-233727.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministère de l’Éducation nationale, programme de mathématiques des BTS (arrêté du 4 juin 2013, BO n° 27 du 4 juillet 2013), module Statistique inférentielle : « Déterminer la taille nécessaire d’un échantillon pour estimer une proportion ou une moyenne avec une précision donnée ». https://www.education.gouv.fr/sites/default/files/document/BO_MEN_4_7_2013_260259.pdf-233727.pdf (consulté le 25/12/2026).",
+    "NIST/SEMATECH e-Handbook of Statistical Methods, 3.3.3.3 «Selecting Sample Sizes», «Sample size determination»: n = z²(pq/δ²) for proportions; n ≈ z²(σ²/δ²) for a mean. https://www.itl.nist.gov/div898/handbook/ppc/section3/ppc333.htm (consulté le 25/12/2026).",
+    "INE (España), J. Mirás, Elementos de muestreo para poblaciones finitas, p. 58: «el tamaño n para muestreo sin reposición es» n = n′/(1 + (n′ − 1)/N). https://www.ine.es/ine/oposiciones/temario_2021/muestreo_poblaciones_finitas.pdf (consulté le 25/12/2026)."
+   ],
+   "formula": "n0 = z²·p(1−p)/e² o z²·σ²/e²; n = n0/(1 + (n0 − 1)/N)",
+   "verificado_el": "2026-12-25",
+   "modulo": "tamano_muestra",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "confianza": 68.2689492137,
+      "p": 66.6666666667,
+      "ep": 4,
+      "N": 10000
+     },
+     "esperado": 137,
+     "esperado_detalle": {
+      "n_infinita": 139
+     },
+     "origen": "Ejemplo oficial del INE (Sánchez-Crespo y Parada, Ejercicios y problemas resueltos de muestreo, 2.4): N = 10.000, P = 2/3, error de muestreo (1σ, confianza 68,27 %) 0,04; n = 139 con reposición y 137 sin reposición. https://www.ine.es/ine/oposiciones/temario_2021/ejercicios_muestreo_completo.pdf"
+    },
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "confianza": 95.4499736104,
+      "p": 50,
+      "ep": 10,
+      "N": 1000
+     },
+     "esperado": 91,
+     "esperado_detalle": {},
+     "origen": "Ejemplo oficial del INE (mismo libro, 2.6): 1.000 viviendas, P = 1/2, margen 0,10 = 2σ (95,45 %); n = 91"
+    },
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "confianza": 95,
+      "p": 65,
+      "ep": 10
+     },
+     "esperado": 88,
+     "esperado_detalle": {
+      "n_infinita": 88
+     },
+     "origen": "Ejemplo NIST 3.3.3.3 (p = 0,65, δ = 0,10; el manual usa z = 2 y da 91) rehecho a mano con z = 1,959964: 3,841459·0,2275/0,01 = 87,39"
+    },
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "confianza": 95,
+      "p": 50,
+      "ep": 5,
+      "N": 1000
+     },
+     "esperado": 278,
+     "esperado_detalle": {
+      "n_infinita": 385
+     },
+     "origen": "A mano: 3,841459·0,25/0,0025 = 384,15; 384,15/(1 + 383,15/1000) = 277,74"
+    },
+    {
+     "entrada": {
+      "tipo": "media",
+      "confianza": 95,
+      "sigma": 20,
+      "em": 10
+     },
+     "esperado": 16,
+     "esperado_detalle": {
+      "n_infinita": 16
+     },
+     "origen": "Ejemplo NIST 3.3.3.3 (σ = 20, δ = 10, 95 %): n = 16. A mano: 3,841459·4 = 15,37"
+    },
+    {
+     "entrada": {
+      "tipo": "media",
+      "confianza": 99,
+      "sigma": 15,
+      "em": 2,
+      "N": 2000
+     },
+     "esperado": 315,
+     "esperado_detalle": {
+      "n_infinita": 374
+     },
+     "origen": "A mano: z = 2,575829; 6,634897·225/4 = 373,21; 373,21/(1 + 372,21/2000) = 314,65"
+    },
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "confianza": 95,
+      "p": 50,
+      "ep": 5,
+      "N": 10
+     },
+     "esperado": 10,
+     "esperado_detalle": {
+      "n_infinita": 385
+     },
+     "origen": "Población muy pequeña, a mano: 384,15/(1 + 383,15/10) = 9,77, es decir los 10"
+    }
+   ],
+   "calculadora": "tamano_muestra",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "tiempo_conversion",
+   "descripcion": "Convierte un tiempo entre segundos, minutos, horas, días, semanas y años de 365 días.",
+   "fuente": "BIPM, SI Brochure, tabla 8 (minuto, hora, día) y NIST SP 811, apéndice B.8 (año de 365 días); semana de 7 días según 29 CFR 778.105 (EE. UU.)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BIPM, SI Brochure, 9th edition, Table 8 (abierto y leído el 25/12/2026): «1 min = 60 s», «1 h = 60 min = 3600 s», «1 d = 24 h = 86 400 s». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+    "NIST SP 811, Appendix B.8 (abierto y leído el 25/12/2026): «minute (min) → second (s) 6.0 E+01», «hour (h) → 3.6 E+03», «day (d) → 8.64 E+04», «year (365 days) → second (s) 3.1536 E+07»; «year (tropical)», «year (sidereal)». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "NIST SP 811 (2008), §5.1.1 (abierto y leído el 25/12/2026): «using intervals of time be expressed in weeks, months, or years». https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+    "U.S. Code of Federal Regulations, 29 CFR 778.105 (abierto y leído el 25/12/2026): «a fixed and regularly recurring period of 168 hours—seven consecutive 24-hour periods». https://www.ecfr.gov/current/title-29/section-778.105",
+    "BOE-A-2010-927, Real Decreto 2032/2009 (abierto y leído el 25/12/2026): «1 h = 60 min = 3600 s». https://www.boe.es/buscar/act.php?id=BOE-A-2010-927"
+   ],
+   "formula": "Todo pasa por el segundo: 1 min = 60 s; 1 h = 3600 s; 1 d = 86 400 s; 1 semana = 7 d; 1 año = 365 d. Valor en destino = valor · factor(origen) / factor(destino)",
+   "verificado_el": "2026-12-25",
+   "modulo": "tiempo_conversion",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "d",
+      "a": "h"
+     },
+     "esperado": 24,
+     "esperado_detalle": {
+      "min": 1440,
+      "s": 86400,
+      "sem": 0.142857,
+      "a": 0.00274
+     },
+     "origen": "1 d = 24 h = 1440 min = 86 400 s (BIPM); 1/7 = 0,142857; 1/365 = 0,002740"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "a",
+      "a": "d"
+     },
+     "esperado": 365,
+     "esperado_detalle": {
+      "h": 8760,
+      "min": 525600,
+      "s": 31536000,
+      "sem": 52.142857
+     },
+     "origen": "365 · 24 = 8760; · 60 = 525 600; · 60 = 31 536 000 (NIST B.8); 365/7 = 52,142857"
+    },
+    {
+     "entrada": {
+      "valor": 90,
+      "de": "min",
+      "a": "h"
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "s": 5400,
+      "d": 0.0625
+     },
+     "origen": "90/60 = 1,5; 90 · 60 = 5400; 1,5/24 = 0,0625"
+    },
+    {
+     "entrada": {
+      "valor": 3,
+      "de": "sem",
+      "a": "d"
+     },
+     "esperado": 21,
+     "esperado_detalle": {
+      "h": 504,
+      "min": 30240,
+      "s": 1814400
+     },
+     "origen": "3 · 7 = 21; · 24 = 504; · 60 = 30 240; · 60 = 1 814 400"
+    },
+    {
+     "entrada": {
+      "valor": 100000,
+      "de": "s",
+      "a": "h"
+     },
+     "esperado": 27.777778,
+     "esperado_detalle": {
+      "min": 1666.666667,
+      "d": 1.157407
+     },
+     "origen": "100000/3600 = 27,777778; /60 = 1666,666667; /86400 = 1,157407"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "h",
+      "a": "s"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "a": 0
+     },
+     "origen": "Cero horas son cero segundos"
+    },
+    {
+     "entrada": {
+      "valor": -2,
+      "de": "h",
+      "a": "min"
+     },
+     "esperado": -120,
+     "esperado_detalle": {
+      "s": -7200
+     },
+     "origen": "-2 · 60 = -120; · 60 = -7200"
+    }
+   ]
+  },
+  {
+   "id": "tiempo_conversion__de",
+   "descripcion": "Rechnet eine Zeitdauer zwischen Sekunden, Minuten, Stunden, Tagen, Wochen und Jahren zu 365 Tagen um.",
+   "fuente": "BIPM, SI-Broschüre, Tabelle 8 (Minute, Stunde, Tag), und NIST SP 811, Anhang B.8 (Jahr mit 365 Tagen); Woche zu 7 Tagen nach 29 CFR 778.105 (USA)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BIPM, SI Brochure, 9th edition, Table 8 (am 25.12.2026 geöffnet und gelesen, englisch): «1 min = 60 s», «1 h = 60 min = 3600 s», «1 d = 24 h = 86 400 s». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+    "NIST SP 811, Appendix B.8 (am 25.12.2026 geöffnet und gelesen, englisch): «minute (min) → second (s) 6.0 E+01», «hour (h) → 3.6 E+03», «day (d) → 8.64 E+04», «year (365 days) → second (s) 3.1536 E+07»; «year (tropical)», «year (sidereal)». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "NIST SP 811 (2008), §5.1.1 (am 25.12.2026 geöffnet und gelesen, englisch): «using intervals of time be expressed in weeks, months, or years». https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+    "U.S. Code of Federal Regulations, 29 CFR 778.105 (am 25.12.2026 geöffnet und gelesen, englisch): «a fixed and regularly recurring period of 168 hours—seven consecutive 24-hour periods». https://www.ecfr.gov/current/title-29/section-778.105"
+   ],
+   "formula": "Alles läuft über die Sekunde: 1 min = 60 s; 1 h = 3600 s; 1 d = 86 400 s; 1 Woche = 7 d; 1 Jahr = 365 d. Ergebnis = Wert · Faktor(von) / Faktor(nach)",
+   "verificado_el": "2026-12-25",
+   "modulo": "tiempo_conversion",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "d",
+      "a": "h"
+     },
+     "esperado": 24,
+     "esperado_detalle": {
+      "min": 1440,
+      "s": 86400,
+      "sem": 0.142857,
+      "a": 0.00274
+     },
+     "origen": "1 d = 24 h = 1440 min = 86 400 s (BIPM); 1/7 = 0,142857; 1/365 = 0,002740"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "a",
+      "a": "d"
+     },
+     "esperado": 365,
+     "esperado_detalle": {
+      "h": 8760,
+      "min": 525600,
+      "s": 31536000,
+      "sem": 52.142857
+     },
+     "origen": "365 · 24 = 8760; · 60 = 525 600; · 60 = 31 536 000 (NIST B.8); 365/7 = 52,142857"
+    },
+    {
+     "entrada": {
+      "valor": 90,
+      "de": "min",
+      "a": "h"
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "s": 5400,
+      "d": 0.0625
+     },
+     "origen": "90/60 = 1,5; 90 · 60 = 5400; 1,5/24 = 0,0625"
+    },
+    {
+     "entrada": {
+      "valor": 3,
+      "de": "sem",
+      "a": "d"
+     },
+     "esperado": 21,
+     "esperado_detalle": {
+      "h": 504,
+      "min": 30240,
+      "s": 1814400
+     },
+     "origen": "3 · 7 = 21; · 24 = 504; · 60 = 30 240; · 60 = 1 814 400"
+    },
+    {
+     "entrada": {
+      "valor": 100000,
+      "de": "s",
+      "a": "h"
+     },
+     "esperado": 27.777778,
+     "esperado_detalle": {
+      "min": 1666.666667,
+      "d": 1.157407
+     },
+     "origen": "100000/3600 = 27,777778; /60 = 1666,666667; /86400 = 1,157407"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "h",
+      "a": "s"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "a": 0
+     },
+     "origen": "Cero horas son cero segundos"
+    },
+    {
+     "entrada": {
+      "valor": -2,
+      "de": "h",
+      "a": "min"
+     },
+     "esperado": -120,
+     "esperado_detalle": {
+      "s": -7200
+     },
+     "origen": "-2 · 60 = -120; · 60 = -7200"
+    }
+   ],
+   "calculadora": "tiempo_conversion",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "tiempo_conversion__en-gb",
+   "descripcion": "Converts a duration between seconds, minutes, hours, days, weeks and years of 365 days.",
+   "fuente": "BIPM SI Brochure, table 8 (minute, hour, day) and NIST SP 811, appendix B.8 (year of 365 days); seven-day week as in US 29 CFR 778.105",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BIPM, SI Brochure, 9th edition, Table 8 (opened and read on 25/12/2026): «1 min = 60 s», «1 h = 60 min = 3600 s», «1 d = 24 h = 86 400 s». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+    "NIST SP 811, Appendix B.8 (opened and read on 25/12/2026): «minute (min) → second (s) 6.0 E+01», «hour (h) → 3.6 E+03», «day (d) → 8.64 E+04», «year (365 days) → second (s) 3.1536 E+07»; «year (tropical)», «year (sidereal)». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "NIST SP 811 (2008), §5.1.1 (opened and read on 25/12/2026): «using intervals of time be expressed in weeks, months, or years». https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+    "U.S. Code of Federal Regulations, 29 CFR 778.105 (opened and read on 25/12/2026): «a fixed and regularly recurring period of 168 hours—seven consecutive 24-hour periods». https://www.ecfr.gov/current/title-29/section-778.105"
+   ],
+   "formula": "Everything goes through the second: 1 min = 60 s; 1 h = 3600 s; 1 d = 86,400 s; 1 week = 7 d; 1 year = 365 d. Result = value · factor(from) / factor(to)",
+   "verificado_el": "2026-12-25",
+   "modulo": "tiempo_conversion",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "d",
+      "a": "h"
+     },
+     "esperado": 24,
+     "esperado_detalle": {
+      "min": 1440,
+      "s": 86400,
+      "sem": 0.142857,
+      "a": 0.00274
+     },
+     "origen": "1 d = 24 h = 1440 min = 86 400 s (BIPM); 1/7 = 0,142857; 1/365 = 0,002740"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "a",
+      "a": "d"
+     },
+     "esperado": 365,
+     "esperado_detalle": {
+      "h": 8760,
+      "min": 525600,
+      "s": 31536000,
+      "sem": 52.142857
+     },
+     "origen": "365 · 24 = 8760; · 60 = 525 600; · 60 = 31 536 000 (NIST B.8); 365/7 = 52,142857"
+    },
+    {
+     "entrada": {
+      "valor": 90,
+      "de": "min",
+      "a": "h"
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "s": 5400,
+      "d": 0.0625
+     },
+     "origen": "90/60 = 1,5; 90 · 60 = 5400; 1,5/24 = 0,0625"
+    },
+    {
+     "entrada": {
+      "valor": 3,
+      "de": "sem",
+      "a": "d"
+     },
+     "esperado": 21,
+     "esperado_detalle": {
+      "h": 504,
+      "min": 30240,
+      "s": 1814400
+     },
+     "origen": "3 · 7 = 21; · 24 = 504; · 60 = 30 240; · 60 = 1 814 400"
+    },
+    {
+     "entrada": {
+      "valor": 100000,
+      "de": "s",
+      "a": "h"
+     },
+     "esperado": 27.777778,
+     "esperado_detalle": {
+      "min": 1666.666667,
+      "d": 1.157407
+     },
+     "origen": "100000/3600 = 27,777778; /60 = 1666,666667; /86400 = 1,157407"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "h",
+      "a": "s"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "a": 0
+     },
+     "origen": "Cero horas son cero segundos"
+    },
+    {
+     "entrada": {
+      "valor": -2,
+      "de": "h",
+      "a": "min"
+     },
+     "esperado": -120,
+     "esperado_detalle": {
+      "s": -7200
+     },
+     "origen": "-2 · 60 = -120; · 60 = -7200"
+    }
+   ],
+   "calculadora": "tiempo_conversion",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "tiempo_conversion__en-us",
+   "descripcion": "Converts a length of time between seconds, minutes, hours, days, weeks and 365-day years.",
+   "fuente": "NIST SP 811, appendix B.8 (minute, hour, day, year of 365 days); BIPM SI Brochure, table 8; 29 CFR 778.105 for the seven-day week",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BIPM, SI Brochure, 9th edition, Table 8 (opened and read on 25/12/2026): «1 min = 60 s», «1 h = 60 min = 3600 s», «1 d = 24 h = 86 400 s». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+    "NIST SP 811, Appendix B.8 (opened and read on 25/12/2026): «minute (min) → second (s) 6.0 E+01», «hour (h) → 3.6 E+03», «day (d) → 8.64 E+04», «year (365 days) → second (s) 3.1536 E+07»; «year (tropical)», «year (sidereal)». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "NIST SP 811 (2008), §5.1.1 (opened and read on 25/12/2026): «using intervals of time be expressed in weeks, months, or years». https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+    "U.S. Code of Federal Regulations, 29 CFR 778.105 (opened and read on 25/12/2026): «a fixed and regularly recurring period of 168 hours—seven consecutive 24-hour periods». https://www.ecfr.gov/current/title-29/section-778.105"
+   ],
+   "formula": "Everything goes through the second: 1 min = 60 s; 1 h = 3600 s; 1 d = 86,400 s; 1 week = 7 d; 1 year = 365 d. Result = value · factor(from) / factor(to)",
+   "verificado_el": "2026-12-25",
+   "modulo": "tiempo_conversion",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "d",
+      "a": "h"
+     },
+     "esperado": 24,
+     "esperado_detalle": {
+      "min": 1440,
+      "s": 86400,
+      "sem": 0.142857,
+      "a": 0.00274
+     },
+     "origen": "1 d = 24 h = 1440 min = 86 400 s (BIPM); 1/7 = 0,142857; 1/365 = 0,002740"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "a",
+      "a": "d"
+     },
+     "esperado": 365,
+     "esperado_detalle": {
+      "h": 8760,
+      "min": 525600,
+      "s": 31536000,
+      "sem": 52.142857
+     },
+     "origen": "365 · 24 = 8760; · 60 = 525 600; · 60 = 31 536 000 (NIST B.8); 365/7 = 52,142857"
+    },
+    {
+     "entrada": {
+      "valor": 90,
+      "de": "min",
+      "a": "h"
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "s": 5400,
+      "d": 0.0625
+     },
+     "origen": "90/60 = 1,5; 90 · 60 = 5400; 1,5/24 = 0,0625"
+    },
+    {
+     "entrada": {
+      "valor": 3,
+      "de": "sem",
+      "a": "d"
+     },
+     "esperado": 21,
+     "esperado_detalle": {
+      "h": 504,
+      "min": 30240,
+      "s": 1814400
+     },
+     "origen": "3 · 7 = 21; · 24 = 504; · 60 = 30 240; · 60 = 1 814 400"
+    },
+    {
+     "entrada": {
+      "valor": 100000,
+      "de": "s",
+      "a": "h"
+     },
+     "esperado": 27.777778,
+     "esperado_detalle": {
+      "min": 1666.666667,
+      "d": 1.157407
+     },
+     "origen": "100000/3600 = 27,777778; /60 = 1666,666667; /86400 = 1,157407"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "h",
+      "a": "s"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "a": 0
+     },
+     "origen": "Cero horas son cero segundos"
+    },
+    {
+     "entrada": {
+      "valor": -2,
+      "de": "h",
+      "a": "min"
+     },
+     "esperado": -120,
+     "esperado_detalle": {
+      "s": -7200
+     },
+     "origen": "-2 · 60 = -120; · 60 = -7200"
+    }
+   ],
+   "calculadora": "tiempo_conversion",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "tiempo_conversion__fr",
+   "descripcion": "Convertit une durée entre secondes, minutes, heures, jours, semaines et années de 365 jours.",
+   "fuente": "BIPM, brochure sur le SI, tableau 8 (minute, heure, jour) et NIST SP 811, annexe B.8 (année de 365 jours) ; semaine de 7 jours selon 29 CFR 778.105 (États-Unis)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BIPM, SI Brochure, 9th edition, Table 8 (ouvert et lu le 25/12/2026, en anglais): «1 min = 60 s», «1 h = 60 min = 3600 s», «1 d = 24 h = 86 400 s». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+    "NIST SP 811, Appendix B.8 (ouvert et lu le 25/12/2026, en anglais): «minute (min) → second (s) 6.0 E+01», «hour (h) → 3.6 E+03», «day (d) → 8.64 E+04», «year (365 days) → second (s) 3.1536 E+07»; «year (tropical)», «year (sidereal)». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "NIST SP 811 (2008), §5.1.1 (ouvert et lu le 25/12/2026, en anglais): «using intervals of time be expressed in weeks, months, or years». https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+    "U.S. Code of Federal Regulations, 29 CFR 778.105 (ouvert et lu le 25/12/2026, en anglais): «a fixed and regularly recurring period of 168 hours—seven consecutive 24-hour periods». https://www.ecfr.gov/current/title-29/section-778.105"
+   ],
+   "formula": "Tout passe par la seconde : 1 min = 60 s ; 1 h = 3600 s ; 1 j = 86 400 s ; 1 semaine = 7 j ; 1 an = 365 j. Résultat = valeur · facteur(départ) / facteur(arrivée)",
+   "verificado_el": "2026-12-25",
+   "modulo": "tiempo_conversion",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "d",
+      "a": "h"
+     },
+     "esperado": 24,
+     "esperado_detalle": {
+      "min": 1440,
+      "s": 86400,
+      "sem": 0.142857,
+      "a": 0.00274
+     },
+     "origen": "1 d = 24 h = 1440 min = 86 400 s (BIPM); 1/7 = 0,142857; 1/365 = 0,002740"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "a",
+      "a": "d"
+     },
+     "esperado": 365,
+     "esperado_detalle": {
+      "h": 8760,
+      "min": 525600,
+      "s": 31536000,
+      "sem": 52.142857
+     },
+     "origen": "365 · 24 = 8760; · 60 = 525 600; · 60 = 31 536 000 (NIST B.8); 365/7 = 52,142857"
+    },
+    {
+     "entrada": {
+      "valor": 90,
+      "de": "min",
+      "a": "h"
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "s": 5400,
+      "d": 0.0625
+     },
+     "origen": "90/60 = 1,5; 90 · 60 = 5400; 1,5/24 = 0,0625"
+    },
+    {
+     "entrada": {
+      "valor": 3,
+      "de": "sem",
+      "a": "d"
+     },
+     "esperado": 21,
+     "esperado_detalle": {
+      "h": 504,
+      "min": 30240,
+      "s": 1814400
+     },
+     "origen": "3 · 7 = 21; · 24 = 504; · 60 = 30 240; · 60 = 1 814 400"
+    },
+    {
+     "entrada": {
+      "valor": 100000,
+      "de": "s",
+      "a": "h"
+     },
+     "esperado": 27.777778,
+     "esperado_detalle": {
+      "min": 1666.666667,
+      "d": 1.157407
+     },
+     "origen": "100000/3600 = 27,777778; /60 = 1666,666667; /86400 = 1,157407"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "h",
+      "a": "s"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "a": 0
+     },
+     "origen": "Cero horas son cero segundos"
+    },
+    {
+     "entrada": {
+      "valor": -2,
+      "de": "h",
+      "a": "min"
+     },
+     "esperado": -120,
+     "esperado_detalle": {
+      "s": -7200
+     },
+     "origen": "-2 · 60 = -120; · 60 = -7200"
+    }
+   ],
+   "calculadora": "tiempo_conversion",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "tiempo_conversion__it",
+   "descripcion": "Converte una durata tra secondi, minuti, ore, giorni, settimane e anni di 365 giorni.",
+   "fuente": "BIPM, opuscolo SI, tabella 8 (minuto, ora, giorno) e NIST SP 811, appendice B.8 (anno di 365 giorni); settimana di 7 giorni secondo 29 CFR 778.105 (Stati Uniti)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BIPM, SI Brochure, 9th edition, Table 8 (aperto e letto il 25/12/2026, in inglese): «1 min = 60 s», «1 h = 60 min = 3600 s», «1 d = 24 h = 86 400 s». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+    "NIST SP 811, Appendix B.8 (aperto e letto il 25/12/2026, in inglese): «minute (min) → second (s) 6.0 E+01», «hour (h) → 3.6 E+03», «day (d) → 8.64 E+04», «year (365 days) → second (s) 3.1536 E+07»; «year (tropical)», «year (sidereal)». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "NIST SP 811 (2008), §5.1.1 (aperto e letto il 25/12/2026, in inglese): «using intervals of time be expressed in weeks, months, or years». https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+    "U.S. Code of Federal Regulations, 29 CFR 778.105 (aperto e letto il 25/12/2026, in inglese): «a fixed and regularly recurring period of 168 hours—seven consecutive 24-hour periods». https://www.ecfr.gov/current/title-29/section-778.105"
+   ],
+   "formula": "Tutto passa per il secondo: 1 min = 60 s; 1 h = 3600 s; 1 d = 86 400 s; 1 settimana = 7 d; 1 anno = 365 d. Risultato = valore · fattore(partenza) / fattore(arrivo)",
+   "verificado_el": "2026-12-25",
+   "modulo": "tiempo_conversion",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "d",
+      "a": "h"
+     },
+     "esperado": 24,
+     "esperado_detalle": {
+      "min": 1440,
+      "s": 86400,
+      "sem": 0.142857,
+      "a": 0.00274
+     },
+     "origen": "1 d = 24 h = 1440 min = 86 400 s (BIPM); 1/7 = 0,142857; 1/365 = 0,002740"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "a",
+      "a": "d"
+     },
+     "esperado": 365,
+     "esperado_detalle": {
+      "h": 8760,
+      "min": 525600,
+      "s": 31536000,
+      "sem": 52.142857
+     },
+     "origen": "365 · 24 = 8760; · 60 = 525 600; · 60 = 31 536 000 (NIST B.8); 365/7 = 52,142857"
+    },
+    {
+     "entrada": {
+      "valor": 90,
+      "de": "min",
+      "a": "h"
+     },
+     "esperado": 1.5,
+     "esperado_detalle": {
+      "s": 5400,
+      "d": 0.0625
+     },
+     "origen": "90/60 = 1,5; 90 · 60 = 5400; 1,5/24 = 0,0625"
+    },
+    {
+     "entrada": {
+      "valor": 3,
+      "de": "sem",
+      "a": "d"
+     },
+     "esperado": 21,
+     "esperado_detalle": {
+      "h": 504,
+      "min": 30240,
+      "s": 1814400
+     },
+     "origen": "3 · 7 = 21; · 24 = 504; · 60 = 30 240; · 60 = 1 814 400"
+    },
+    {
+     "entrada": {
+      "valor": 100000,
+      "de": "s",
+      "a": "h"
+     },
+     "esperado": 27.777778,
+     "esperado_detalle": {
+      "min": 1666.666667,
+      "d": 1.157407
+     },
+     "origen": "100000/3600 = 27,777778; /60 = 1666,666667; /86400 = 1,157407"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "h",
+      "a": "s"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "a": 0
+     },
+     "origen": "Cero horas son cero segundos"
+    },
+    {
+     "entrada": {
+      "valor": -2,
+      "de": "h",
+      "a": "min"
+     },
+     "esperado": -120,
+     "esperado_detalle": {
+      "s": -7200
+     },
+     "origen": "-2 · 60 = -120; · 60 = -7200"
+    }
+   ],
+   "calculadora": "tiempo_conversion",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "transformador_electrico",
+   "descripcion": "Transformador ideal: tensiones, espiras y corrientes (Vp/Vs = Np/Ns).",
+   "fuente": "Real Decreto 177/2008 (BOE-A-2008-3957, texto consolidado), título de Técnico en Instalaciones Eléctricas y Automáticas, módulo 0234 Electrotecnia: «Reconoce las características de los transformadores realizando ensayos y cálculos» y «la relación de transformación»",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-3957",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 177/2008 (BOE-A-2008-3957, texto consolidado), título de Técnico en Instalaciones Eléctricas y Automáticas, módulo 0234 Electrotecnia: «Reconoce las características de los transformadores realizando ensayos y cálculos» y «la relación de transformación». https://www.boe.es/buscar/act.php?id=BOE-A-2008-3957 (leído el 25/12/2026)."
+   ],
+   "formula": "Vp / Vs = Np / Ns; Vp · Ip = Vs · Is (transformador ideal)",
+   "verificado_el": "2026-12-25",
+   "modulo": "transformador_electrico",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 230,
+      "np": 1000,
+      "ns": 50,
+      "isec": 2
+     },
+     "esperado": 11.5,
+     "esperado_detalle": {
+      "ip": 0.1,
+      "p": 23,
+      "relacion": 20
+     },
+     "origen": "A mano: 230·50/1000 = 11,5 V; Ip = 2·50/1000 = 0,1 A; P = 11,5·2 = 23 W = 230·0,1"
+    },
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 12,
+      "np": 100,
+      "ns": 2000,
+      "isec": 0.5
+     },
+     "esperado": 240,
+     "esperado_detalle": {
+      "ip": 10,
+      "p": 120,
+      "m": 20,
+      "tipo": 1
+     },
+     "origen": "A mano: elevador 1:20, 12·20 = 240 V; Ip = 0,5·20 = 10 A; P = 120 W"
+    },
+    {
+     "entrada": {
+      "modo": "ns",
+      "vp": 230,
+      "np": 920,
+      "vs": 12,
+      "isec": 3
+     },
+     "esperado": 48,
+     "esperado_detalle": {
+      "ip": 0.156521739,
+      "p": 36,
+      "tipo": -1
+     },
+     "origen": "A mano: Ns = 920·12/230 = 4·12 = 48; Ip = 3·48/920 = 0,1565217 A; P = 12·3 = 36 W"
+    },
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 400,
+      "np": 800,
+      "ns": 200,
+      "isec": 0
+     },
+     "esperado": 100,
+     "esperado_detalle": {
+      "ip": 0,
+      "p": 0,
+      "relacion": 4
+     },
+     "origen": "Caso límite, secundario en vacío: 400/4 = 100 V y ninguna corriente"
+    },
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 230,
+      "np": 500,
+      "ns": 500,
+      "isec": 1.5
+     },
+     "esperado": 230,
+     "esperado_detalle": {
+      "ip": 1.5,
+      "p": 345,
+      "tipo": 0
+     },
+     "origen": "Caso límite 1:1: tensiones y corrientes iguales; 230·1,5 = 345 W"
+    },
+    {
+     "entrada": {
+      "modo": "ns",
+      "vp": 230,
+      "np": 1000,
+      "vs": 9,
+      "isec": 1
+     },
+     "esperado": 39.130434783,
+     "esperado_detalle": {
+      "ip": 0.039130435,
+      "p": 9
+     },
+     "origen": "A mano: 9000/230 = 900/23 = 39,1304348 espiras (no entero); Ip = 9/230 A"
+    },
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 20000,
+      "np": 5000,
+      "ns": 100,
+      "isec": 100
+     },
+     "esperado": 400,
+     "esperado_detalle": {
+      "ip": 2,
+      "p": 40000
+     },
+     "origen": "A mano: 20000/50 = 400 V; Ip = 100/50 = 2 A; P = 40 000 W"
+    }
+   ]
+  },
+  {
+   "id": "transformador_electrico__de",
+   "descripcion": "Idealer Transformator: Spannungen, Windungszahlen und Stromstärken.",
+   "fuente": "LehrplanPLUS Bayern, Gymnasium Physik, Jahrgangsstufe 10: „Sie führen Berechnungen zum idealen Transformator durch“; „Spannungs- und Stromstärkeübersetzung beim idealen Transformator“",
+   "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/10/physik",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "LehrplanPLUS Bayern, Gymnasium Physik, Jahrgangsstufe 10: „Sie führen Berechnungen zum idealen Transformator durch“; „Spannungs- und Stromstärkeübersetzung beim idealen Transformator“. https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/10/physik (gelesen am 25.12.2026)."
+   ],
+   "formula": "Vp / Vs = Np / Ns; Vp · Ip = Vs · Is (transformador ideal)",
+   "verificado_el": "2026-12-25",
+   "modulo": "transformador_electrico",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 230,
+      "np": 1000,
+      "ns": 50,
+      "isec": 2
+     },
+     "esperado": 11.5,
+     "esperado_detalle": {
+      "ip": 0.1,
+      "p": 23,
+      "relacion": 20
+     },
+     "origen": "A mano: 230·50/1000 = 11,5 V; Ip = 2·50/1000 = 0,1 A; P = 11,5·2 = 23 W = 230·0,1"
+    },
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 12,
+      "np": 100,
+      "ns": 2000,
+      "isec": 0.5
+     },
+     "esperado": 240,
+     "esperado_detalle": {
+      "ip": 10,
+      "p": 120,
+      "m": 20,
+      "tipo": 1
+     },
+     "origen": "A mano: elevador 1:20, 12·20 = 240 V; Ip = 0,5·20 = 10 A; P = 120 W"
+    },
+    {
+     "entrada": {
+      "modo": "ns",
+      "vp": 230,
+      "np": 920,
+      "vs": 12,
+      "isec": 3
+     },
+     "esperado": 48,
+     "esperado_detalle": {
+      "ip": 0.156521739,
+      "p": 36,
+      "tipo": -1
+     },
+     "origen": "A mano: Ns = 920·12/230 = 4·12 = 48; Ip = 3·48/920 = 0,1565217 A; P = 12·3 = 36 W"
+    },
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 400,
+      "np": 800,
+      "ns": 200,
+      "isec": 0
+     },
+     "esperado": 100,
+     "esperado_detalle": {
+      "ip": 0,
+      "p": 0,
+      "relacion": 4
+     },
+     "origen": "Caso límite, secundario en vacío: 400/4 = 100 V y ninguna corriente"
+    },
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 230,
+      "np": 500,
+      "ns": 500,
+      "isec": 1.5
+     },
+     "esperado": 230,
+     "esperado_detalle": {
+      "ip": 1.5,
+      "p": 345,
+      "tipo": 0
+     },
+     "origen": "Caso límite 1:1: tensiones y corrientes iguales; 230·1,5 = 345 W"
+    },
+    {
+     "entrada": {
+      "modo": "ns",
+      "vp": 230,
+      "np": 1000,
+      "vs": 9,
+      "isec": 1
+     },
+     "esperado": 39.130434783,
+     "esperado_detalle": {
+      "ip": 0.039130435,
+      "p": 9
+     },
+     "origen": "A mano: 9000/230 = 900/23 = 39,1304348 espiras (no entero); Ip = 9/230 A"
+    },
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 20000,
+      "np": 5000,
+      "ns": 100,
+      "isec": 100
+     },
+     "esperado": 400,
+     "esperado_detalle": {
+      "ip": 2,
+      "p": 40000
+     },
+     "origen": "A mano: 20000/50 = 400 V; Ip = 100/50 = 2 A; P = 40 000 W"
+    }
+   ],
+   "calculadora": "transformador_electrico",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "transformador_electrico__en-gb",
+   "descripcion": "Ideal transformer: potential differences, turns, currents and power.",
+   "fuente": "Department for Education, «Biology, Chemistry and Physics GCSE subject content» (physics equations): «potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil»",
+   "url_fuente": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, «Biology, Chemistry and Physics GCSE subject content» (physics equations): «potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil». https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf (read on 25 December 2026)."
+   ],
+   "formula": "Vp / Vs = Np / Ns; Vp · Ip = Vs · Is (transformador ideal)",
+   "verificado_el": "2026-12-25",
+   "modulo": "transformador_electrico",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 230,
+      "np": 1000,
+      "ns": 50,
+      "isec": 2
+     },
+     "esperado": 11.5,
+     "esperado_detalle": {
+      "ip": 0.1,
+      "p": 23,
+      "relacion": 20
+     },
+     "origen": "A mano: 230·50/1000 = 11,5 V; Ip = 2·50/1000 = 0,1 A; P = 11,5·2 = 23 W = 230·0,1"
+    },
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 12,
+      "np": 100,
+      "ns": 2000,
+      "isec": 0.5
+     },
+     "esperado": 240,
+     "esperado_detalle": {
+      "ip": 10,
+      "p": 120,
+      "m": 20,
+      "tipo": 1
+     },
+     "origen": "A mano: elevador 1:20, 12·20 = 240 V; Ip = 0,5·20 = 10 A; P = 120 W"
+    },
+    {
+     "entrada": {
+      "modo": "ns",
+      "vp": 230,
+      "np": 920,
+      "vs": 12,
+      "isec": 3
+     },
+     "esperado": 48,
+     "esperado_detalle": {
+      "ip": 0.156521739,
+      "p": 36,
+      "tipo": -1
+     },
+     "origen": "A mano: Ns = 920·12/230 = 4·12 = 48; Ip = 3·48/920 = 0,1565217 A; P = 12·3 = 36 W"
+    },
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 400,
+      "np": 800,
+      "ns": 200,
+      "isec": 0
+     },
+     "esperado": 100,
+     "esperado_detalle": {
+      "ip": 0,
+      "p": 0,
+      "relacion": 4
+     },
+     "origen": "Caso límite, secundario en vacío: 400/4 = 100 V y ninguna corriente"
+    },
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 230,
+      "np": 500,
+      "ns": 500,
+      "isec": 1.5
+     },
+     "esperado": 230,
+     "esperado_detalle": {
+      "ip": 1.5,
+      "p": 345,
+      "tipo": 0
+     },
+     "origen": "Caso límite 1:1: tensiones y corrientes iguales; 230·1,5 = 345 W"
+    },
+    {
+     "entrada": {
+      "modo": "ns",
+      "vp": 230,
+      "np": 1000,
+      "vs": 9,
+      "isec": 1
+     },
+     "esperado": 39.130434783,
+     "esperado_detalle": {
+      "ip": 0.039130435,
+      "p": 9
+     },
+     "origen": "A mano: 9000/230 = 900/23 = 39,1304348 espiras (no entero); Ip = 9/230 A"
+    },
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 20000,
+      "np": 5000,
+      "ns": 100,
+      "isec": 100
+     },
+     "esperado": 400,
+     "esperado_detalle": {
+      "ip": 2,
+      "p": 40000
+     },
+     "origen": "A mano: 20000/50 = 400 V; Ip = 100/50 = 2 A; P = 40 000 W"
+    }
+   ],
+   "calculadora": "transformador_electrico",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "transformador_electrico__en-us",
+   "descripcion": "Ideal transformer: voltages, turns and currents from the turns ratio.",
+   "fuente": "Texas Education Agency, 19 TAC §127.392 (AC/DC Electronics), (d)(6)(E): «identify voltage and current values relative to a turns ratio in a transformer»",
+   "url_fuente": "https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Texas Education Agency, 19 TAC §127.392 (AC/DC Electronics), (d)(6)(E): «identify voltage and current values relative to a turns ratio in a transformer». https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf (read on December 25, 2026)."
+   ],
+   "formula": "Vp / Vs = Np / Ns; Vp · Ip = Vs · Is (transformador ideal)",
+   "verificado_el": "2026-12-25",
+   "modulo": "transformador_electrico",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 230,
+      "np": 1000,
+      "ns": 50,
+      "isec": 2
+     },
+     "esperado": 11.5,
+     "esperado_detalle": {
+      "ip": 0.1,
+      "p": 23,
+      "relacion": 20
+     },
+     "origen": "A mano: 230·50/1000 = 11,5 V; Ip = 2·50/1000 = 0,1 A; P = 11,5·2 = 23 W = 230·0,1"
+    },
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 12,
+      "np": 100,
+      "ns": 2000,
+      "isec": 0.5
+     },
+     "esperado": 240,
+     "esperado_detalle": {
+      "ip": 10,
+      "p": 120,
+      "m": 20,
+      "tipo": 1
+     },
+     "origen": "A mano: elevador 1:20, 12·20 = 240 V; Ip = 0,5·20 = 10 A; P = 120 W"
+    },
+    {
+     "entrada": {
+      "modo": "ns",
+      "vp": 230,
+      "np": 920,
+      "vs": 12,
+      "isec": 3
+     },
+     "esperado": 48,
+     "esperado_detalle": {
+      "ip": 0.156521739,
+      "p": 36,
+      "tipo": -1
+     },
+     "origen": "A mano: Ns = 920·12/230 = 4·12 = 48; Ip = 3·48/920 = 0,1565217 A; P = 12·3 = 36 W"
+    },
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 400,
+      "np": 800,
+      "ns": 200,
+      "isec": 0
+     },
+     "esperado": 100,
+     "esperado_detalle": {
+      "ip": 0,
+      "p": 0,
+      "relacion": 4
+     },
+     "origen": "Caso límite, secundario en vacío: 400/4 = 100 V y ninguna corriente"
+    },
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 230,
+      "np": 500,
+      "ns": 500,
+      "isec": 1.5
+     },
+     "esperado": 230,
+     "esperado_detalle": {
+      "ip": 1.5,
+      "p": 345,
+      "tipo": 0
+     },
+     "origen": "Caso límite 1:1: tensiones y corrientes iguales; 230·1,5 = 345 W"
+    },
+    {
+     "entrada": {
+      "modo": "ns",
+      "vp": 230,
+      "np": 1000,
+      "vs": 9,
+      "isec": 1
+     },
+     "esperado": 39.130434783,
+     "esperado_detalle": {
+      "ip": 0.039130435,
+      "p": 9
+     },
+     "origen": "A mano: 9000/230 = 900/23 = 39,1304348 espiras (no entero); Ip = 9/230 A"
+    },
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 20000,
+      "np": 5000,
+      "ns": 100,
+      "isec": 100
+     },
+     "esperado": 400,
+     "esperado_detalle": {
+      "ip": 2,
+      "p": 40000
+     },
+     "origen": "A mano: 20000/50 = 400 V; Ip = 100/50 = 2 A; P = 40 000 W"
+    }
+   ],
+   "calculadora": "transformador_electrico",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "transformador_electrico__fr",
+   "descripcion": "Transformateur idéal : tensions, nombres de spires et courants.",
+   "fuente": "Ministère de l'Éducation nationale, programme de physique-chimie et mathématiques de terminale STI2D : « Mesurer le rendement et le rapport de transformation d'un transformateur monophasé »",
+   "url_fuente": "https://eduscol.education.fr/document/24922/download",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministère de l'Éducation nationale, programme de physique-chimie et mathématiques de terminale STI2D : « Mesurer le rendement et le rapport de transformation d'un transformateur monophasé ». https://eduscol.education.fr/document/24922/download (lu le 25/12/2026)."
+   ],
+   "formula": "Vp / Vs = Np / Ns; Vp · Ip = Vs · Is (transformador ideal)",
+   "verificado_el": "2026-12-25",
+   "modulo": "transformador_electrico",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 230,
+      "np": 1000,
+      "ns": 50,
+      "isec": 2
+     },
+     "esperado": 11.5,
+     "esperado_detalle": {
+      "ip": 0.1,
+      "p": 23,
+      "relacion": 20
+     },
+     "origen": "A mano: 230·50/1000 = 11,5 V; Ip = 2·50/1000 = 0,1 A; P = 11,5·2 = 23 W = 230·0,1"
+    },
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 12,
+      "np": 100,
+      "ns": 2000,
+      "isec": 0.5
+     },
+     "esperado": 240,
+     "esperado_detalle": {
+      "ip": 10,
+      "p": 120,
+      "m": 20,
+      "tipo": 1
+     },
+     "origen": "A mano: elevador 1:20, 12·20 = 240 V; Ip = 0,5·20 = 10 A; P = 120 W"
+    },
+    {
+     "entrada": {
+      "modo": "ns",
+      "vp": 230,
+      "np": 920,
+      "vs": 12,
+      "isec": 3
+     },
+     "esperado": 48,
+     "esperado_detalle": {
+      "ip": 0.156521739,
+      "p": 36,
+      "tipo": -1
+     },
+     "origen": "A mano: Ns = 920·12/230 = 4·12 = 48; Ip = 3·48/920 = 0,1565217 A; P = 12·3 = 36 W"
+    },
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 400,
+      "np": 800,
+      "ns": 200,
+      "isec": 0
+     },
+     "esperado": 100,
+     "esperado_detalle": {
+      "ip": 0,
+      "p": 0,
+      "relacion": 4
+     },
+     "origen": "Caso límite, secundario en vacío: 400/4 = 100 V y ninguna corriente"
+    },
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 230,
+      "np": 500,
+      "ns": 500,
+      "isec": 1.5
+     },
+     "esperado": 230,
+     "esperado_detalle": {
+      "ip": 1.5,
+      "p": 345,
+      "tipo": 0
+     },
+     "origen": "Caso límite 1:1: tensiones y corrientes iguales; 230·1,5 = 345 W"
+    },
+    {
+     "entrada": {
+      "modo": "ns",
+      "vp": 230,
+      "np": 1000,
+      "vs": 9,
+      "isec": 1
+     },
+     "esperado": 39.130434783,
+     "esperado_detalle": {
+      "ip": 0.039130435,
+      "p": 9
+     },
+     "origen": "A mano: 9000/230 = 900/23 = 39,1304348 espiras (no entero); Ip = 9/230 A"
+    },
+    {
+     "entrada": {
+      "modo": "vs",
+      "vp": 20000,
+      "np": 5000,
+      "ns": 100,
+      "isec": 100
+     },
+     "esperado": 400,
+     "esperado_detalle": {
+      "ip": 2,
+      "p": 40000
+     },
+     "origen": "A mano: 20000/50 = 400 V; Ip = 100/50 = 2 A; P = 40 000 W"
+    }
+   ],
+   "calculadora": "transformador_electrico",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "velocidad_angular_conversion",
+   "descripcion": "Convierte una velocidad de giro entre rpm, rad/s, grados por segundo y revoluciones por segundo (Hz).",
+   "fuente": "NIST SP 811, apéndice B.8 y §8.1 (rpm, revolución); BIPM, SI Brochure (rad/s, hercio, grado)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, Appendix B.8 (abierto y leído el 25/12/2026): «revolution (r) → radian (rad) 6.283 185 E+00», «revolution per minute (rpm) (r/min) → radian per second (rad/s) 1.047 198 E−01». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "NIST SP 811 (2008), §8.1 Time and rotational frequency (abierto y leído el 25/12/2026): «the designations “revolutions per second” (r/s) and “revolutions per minute” (r/min) are widely used as units for rotational frequency». https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+    "BIPM, SI Brochure, 9th edition (abierto y leído el 25/12/2026): «the SI unit of angular velocity and angular frequency is radian per second»; «their numerical values differ by a factor of 2π»; «1° = (π/180) rad». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+    "BOE-A-2010-927, Real Decreto 2032/2009 (abierto y leído el 25/12/2026): «debe multiplicarse por 2π el valor numérico de la frecuencia en hercio para obtener el valor numérico de la velocidad angular». https://www.boe.es/buscar/act.php?id=BOE-A-2010-927"
+   ],
+   "formula": "Todo pasa por las revoluciones por segundo: rpm = 60 · rev/s; rad/s = 2π · rev/s; °/s = 360 · rev/s; Hz = rev/s",
+   "verificado_el": "2026-12-25",
+   "modulo": "velocidad_angular_conversion",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 60,
+      "de": "rpm",
+      "a": "hz"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "rad_s": 6.283185,
+      "deg_s": 360
+     },
+     "origen": "60 rev/min = 1 rev/s = 2π rad/s = 360 °/s"
+    },
+    {
+     "entrada": {
+      "valor": 3000,
+      "de": "rpm",
+      "a": "rad_s"
+     },
+     "esperado": 314.159265,
+     "esperado_detalle": {
+      "deg_s": 18000,
+      "hz": 50
+     },
+     "origen": "3000/60 = 50 rev/s; 50 · 2π = 314,159265 (contraste NIST: 3000 · 0,1047198 = 314,159); 50 · 360 = 18000"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "rad_s",
+      "a": "rpm"
+     },
+     "esperado": 9.549297,
+     "esperado_detalle": {
+      "deg_s": 57.29578,
+      "hz": 0.159155
+     },
+     "origen": "60/(2π) = 9,549297; 180/π = 57,295780; 1/(2π) = 0,159155"
+    },
+    {
+     "entrada": {
+      "valor": 90,
+      "de": "deg_s",
+      "a": "rpm"
+     },
+     "esperado": 15,
+     "esperado_detalle": {
+      "rad_s": 1.570796,
+      "hz": 0.25
+     },
+     "origen": "90/360 = 0,25 rev/s; · 60 = 15; π/2 = 1,570796"
+    },
+    {
+     "entrada": {
+      "valor": 50,
+      "de": "hz",
+      "a": "rpm"
+     },
+     "esperado": 3000,
+     "esperado_detalle": {
+      "deg_s": 18000,
+      "rad_s": 314.159265
+     },
+     "origen": "50 · 60 = 3000; 50 · 360 = 18000; 100π = 314,159265"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "rpm",
+      "a": "rad_s"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "hz": 0
+     },
+     "origen": "Cero"
+    },
+    {
+     "entrada": {
+      "valor": -45,
+      "de": "rpm",
+      "a": "deg_s"
+     },
+     "esperado": -270,
+     "esperado_detalle": {
+      "rad_s": -4.712389,
+      "hz": -0.75
+     },
+     "origen": "-45/60 = -0,75 rev/s; · 360 = -270; -1,5π = -4,712389"
+    }
+   ]
+  },
+  {
+   "id": "velocidad_angular_conversion__de",
+   "descripcion": "Rechnet eine Drehgeschwindigkeit zwischen Umdrehungen pro Minute, rad/s, °/s und Hz (Umdrehungen pro Sekunde) um.",
+   "fuente": "NIST SP 811, Anhang B.8 und §8.1 (rpm, Umdrehung); BIPM, SI-Broschüre (rad/s, Hertz, Grad)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, Appendix B.8 (am 25.12.2026 geöffnet und gelesen, englisch): «revolution (r) → radian (rad) 6.283 185 E+00», «revolution per minute (rpm) (r/min) → radian per second (rad/s) 1.047 198 E−01». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "NIST SP 811 (2008), §8.1 Time and rotational frequency (am 25.12.2026 geöffnet und gelesen, englisch): «the designations “revolutions per second” (r/s) and “revolutions per minute” (r/min) are widely used as units for rotational frequency». https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+    "BIPM, SI Brochure, 9th edition (am 25.12.2026 geöffnet und gelesen, englisch): «the SI unit of angular velocity and angular frequency is radian per second»; «their numerical values differ by a factor of 2π»; «1° = (π/180) rad». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+   ],
+   "formula": "Alles läuft über Umdrehungen pro Sekunde: 1/min = 60 · U/s; rad/s = 2π · U/s; °/s = 360 · U/s; Hz = U/s",
+   "verificado_el": "2026-12-25",
+   "modulo": "velocidad_angular_conversion",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 60,
+      "de": "rpm",
+      "a": "hz"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "rad_s": 6.283185,
+      "deg_s": 360
+     },
+     "origen": "60 rev/min = 1 rev/s = 2π rad/s = 360 °/s"
+    },
+    {
+     "entrada": {
+      "valor": 3000,
+      "de": "rpm",
+      "a": "rad_s"
+     },
+     "esperado": 314.159265,
+     "esperado_detalle": {
+      "deg_s": 18000,
+      "hz": 50
+     },
+     "origen": "3000/60 = 50 rev/s; 50 · 2π = 314,159265 (contraste NIST: 3000 · 0,1047198 = 314,159); 50 · 360 = 18000"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "rad_s",
+      "a": "rpm"
+     },
+     "esperado": 9.549297,
+     "esperado_detalle": {
+      "deg_s": 57.29578,
+      "hz": 0.159155
+     },
+     "origen": "60/(2π) = 9,549297; 180/π = 57,295780; 1/(2π) = 0,159155"
+    },
+    {
+     "entrada": {
+      "valor": 90,
+      "de": "deg_s",
+      "a": "rpm"
+     },
+     "esperado": 15,
+     "esperado_detalle": {
+      "rad_s": 1.570796,
+      "hz": 0.25
+     },
+     "origen": "90/360 = 0,25 rev/s; · 60 = 15; π/2 = 1,570796"
+    },
+    {
+     "entrada": {
+      "valor": 50,
+      "de": "hz",
+      "a": "rpm"
+     },
+     "esperado": 3000,
+     "esperado_detalle": {
+      "deg_s": 18000,
+      "rad_s": 314.159265
+     },
+     "origen": "50 · 60 = 3000; 50 · 360 = 18000; 100π = 314,159265"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "rpm",
+      "a": "rad_s"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "hz": 0
+     },
+     "origen": "Cero"
+    },
+    {
+     "entrada": {
+      "valor": -45,
+      "de": "rpm",
+      "a": "deg_s"
+     },
+     "esperado": -270,
+     "esperado_detalle": {
+      "rad_s": -4.712389,
+      "hz": -0.75
+     },
+     "origen": "-45/60 = -0,75 rev/s; · 360 = -270; -1,5π = -4,712389"
+    }
+   ],
+   "calculadora": "velocidad_angular_conversion",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "velocidad_angular_conversion__en-gb",
+   "descripcion": "Converts a speed of rotation between revs per minute, rad/s, degrees per second and Hz.",
+   "fuente": "NIST SP 811, appendix B.8 and §8.1 (rpm, revolution); BIPM SI Brochure (rad/s, hertz, degree)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, Appendix B.8 (opened and read on 25/12/2026): «revolution (r) → radian (rad) 6.283 185 E+00», «revolution per minute (rpm) (r/min) → radian per second (rad/s) 1.047 198 E−01». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "NIST SP 811 (2008), §8.1 Time and rotational frequency (opened and read on 25/12/2026): «the designations “revolutions per second” (r/s) and “revolutions per minute” (r/min) are widely used as units for rotational frequency». https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+    "BIPM, SI Brochure, 9th edition (opened and read on 25/12/2026): «the SI unit of angular velocity and angular frequency is radian per second»; «their numerical values differ by a factor of 2π»; «1° = (π/180) rad». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+   ],
+   "formula": "Everything goes through revolutions per second: rpm = 60 · rev/s; rad/s = 2π · rev/s; °/s = 360 · rev/s; Hz = rev/s",
+   "verificado_el": "2026-12-25",
+   "modulo": "velocidad_angular_conversion",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 60,
+      "de": "rpm",
+      "a": "hz"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "rad_s": 6.283185,
+      "deg_s": 360
+     },
+     "origen": "60 rev/min = 1 rev/s = 2π rad/s = 360 °/s"
+    },
+    {
+     "entrada": {
+      "valor": 3000,
+      "de": "rpm",
+      "a": "rad_s"
+     },
+     "esperado": 314.159265,
+     "esperado_detalle": {
+      "deg_s": 18000,
+      "hz": 50
+     },
+     "origen": "3000/60 = 50 rev/s; 50 · 2π = 314,159265 (contraste NIST: 3000 · 0,1047198 = 314,159); 50 · 360 = 18000"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "rad_s",
+      "a": "rpm"
+     },
+     "esperado": 9.549297,
+     "esperado_detalle": {
+      "deg_s": 57.29578,
+      "hz": 0.159155
+     },
+     "origen": "60/(2π) = 9,549297; 180/π = 57,295780; 1/(2π) = 0,159155"
+    },
+    {
+     "entrada": {
+      "valor": 90,
+      "de": "deg_s",
+      "a": "rpm"
+     },
+     "esperado": 15,
+     "esperado_detalle": {
+      "rad_s": 1.570796,
+      "hz": 0.25
+     },
+     "origen": "90/360 = 0,25 rev/s; · 60 = 15; π/2 = 1,570796"
+    },
+    {
+     "entrada": {
+      "valor": 50,
+      "de": "hz",
+      "a": "rpm"
+     },
+     "esperado": 3000,
+     "esperado_detalle": {
+      "deg_s": 18000,
+      "rad_s": 314.159265
+     },
+     "origen": "50 · 60 = 3000; 50 · 360 = 18000; 100π = 314,159265"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "rpm",
+      "a": "rad_s"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "hz": 0
+     },
+     "origen": "Cero"
+    },
+    {
+     "entrada": {
+      "valor": -45,
+      "de": "rpm",
+      "a": "deg_s"
+     },
+     "esperado": -270,
+     "esperado_detalle": {
+      "rad_s": -4.712389,
+      "hz": -0.75
+     },
+     "origen": "-45/60 = -0,75 rev/s; · 360 = -270; -1,5π = -4,712389"
+    }
+   ],
+   "calculadora": "velocidad_angular_conversion",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "velocidad_angular_conversion__en-us",
+   "descripcion": "Converts a rotation speed between rpm, rad/s, degrees per second and revolutions per second (Hz).",
+   "fuente": "NIST SP 811, appendix B.8 and §8.1 (rpm, revolution); BIPM SI Brochure (rad/s, hertz, degree)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, Appendix B.8 (opened and read on 25/12/2026): «revolution (r) → radian (rad) 6.283 185 E+00», «revolution per minute (rpm) (r/min) → radian per second (rad/s) 1.047 198 E−01». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "NIST SP 811 (2008), §8.1 Time and rotational frequency (opened and read on 25/12/2026): «the designations “revolutions per second” (r/s) and “revolutions per minute” (r/min) are widely used as units for rotational frequency». https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+    "BIPM, SI Brochure, 9th edition (opened and read on 25/12/2026): «the SI unit of angular velocity and angular frequency is radian per second»; «their numerical values differ by a factor of 2π»; «1° = (π/180) rad». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+   ],
+   "formula": "Everything goes through revolutions per second: rpm = 60 · rev/s; rad/s = 2π · rev/s; °/s = 360 · rev/s; Hz = rev/s",
+   "verificado_el": "2026-12-25",
+   "modulo": "velocidad_angular_conversion",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 60,
+      "de": "rpm",
+      "a": "hz"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "rad_s": 6.283185,
+      "deg_s": 360
+     },
+     "origen": "60 rev/min = 1 rev/s = 2π rad/s = 360 °/s"
+    },
+    {
+     "entrada": {
+      "valor": 3000,
+      "de": "rpm",
+      "a": "rad_s"
+     },
+     "esperado": 314.159265,
+     "esperado_detalle": {
+      "deg_s": 18000,
+      "hz": 50
+     },
+     "origen": "3000/60 = 50 rev/s; 50 · 2π = 314,159265 (contraste NIST: 3000 · 0,1047198 = 314,159); 50 · 360 = 18000"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "rad_s",
+      "a": "rpm"
+     },
+     "esperado": 9.549297,
+     "esperado_detalle": {
+      "deg_s": 57.29578,
+      "hz": 0.159155
+     },
+     "origen": "60/(2π) = 9,549297; 180/π = 57,295780; 1/(2π) = 0,159155"
+    },
+    {
+     "entrada": {
+      "valor": 90,
+      "de": "deg_s",
+      "a": "rpm"
+     },
+     "esperado": 15,
+     "esperado_detalle": {
+      "rad_s": 1.570796,
+      "hz": 0.25
+     },
+     "origen": "90/360 = 0,25 rev/s; · 60 = 15; π/2 = 1,570796"
+    },
+    {
+     "entrada": {
+      "valor": 50,
+      "de": "hz",
+      "a": "rpm"
+     },
+     "esperado": 3000,
+     "esperado_detalle": {
+      "deg_s": 18000,
+      "rad_s": 314.159265
+     },
+     "origen": "50 · 60 = 3000; 50 · 360 = 18000; 100π = 314,159265"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "rpm",
+      "a": "rad_s"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "hz": 0
+     },
+     "origen": "Cero"
+    },
+    {
+     "entrada": {
+      "valor": -45,
+      "de": "rpm",
+      "a": "deg_s"
+     },
+     "esperado": -270,
+     "esperado_detalle": {
+      "rad_s": -4.712389,
+      "hz": -0.75
+     },
+     "origen": "-45/60 = -0,75 rev/s; · 360 = -270; -1,5π = -4,712389"
+    }
+   ],
+   "calculadora": "velocidad_angular_conversion",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "velocidad_angular_conversion__fr",
+   "descripcion": "Convertit une vitesse de rotation entre tr/min, rad/s, degrés par seconde et tours par seconde (Hz).",
+   "fuente": "NIST SP 811, annexe B.8 et §8.1 (tr/min, tour) ; BIPM, brochure sur le SI (rad/s, hertz, degré)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, Appendix B.8 (ouvert et lu le 25/12/2026, en anglais): «revolution (r) → radian (rad) 6.283 185 E+00», «revolution per minute (rpm) (r/min) → radian per second (rad/s) 1.047 198 E−01». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "NIST SP 811 (2008), §8.1 Time and rotational frequency (ouvert et lu le 25/12/2026, en anglais): «the designations “revolutions per second” (r/s) and “revolutions per minute” (r/min) are widely used as units for rotational frequency». https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+    "BIPM, SI Brochure, 9th edition (ouvert et lu le 25/12/2026, en anglais): «the SI unit of angular velocity and angular frequency is radian per second»; «their numerical values differ by a factor of 2π»; «1° = (π/180) rad». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+   ],
+   "formula": "Tout passe par les tours par seconde : tr/min = 60 · tr/s ; rad/s = 2π · tr/s ; °/s = 360 · tr/s ; Hz = tr/s",
+   "verificado_el": "2026-12-25",
+   "modulo": "velocidad_angular_conversion",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 60,
+      "de": "rpm",
+      "a": "hz"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "rad_s": 6.283185,
+      "deg_s": 360
+     },
+     "origen": "60 rev/min = 1 rev/s = 2π rad/s = 360 °/s"
+    },
+    {
+     "entrada": {
+      "valor": 3000,
+      "de": "rpm",
+      "a": "rad_s"
+     },
+     "esperado": 314.159265,
+     "esperado_detalle": {
+      "deg_s": 18000,
+      "hz": 50
+     },
+     "origen": "3000/60 = 50 rev/s; 50 · 2π = 314,159265 (contraste NIST: 3000 · 0,1047198 = 314,159); 50 · 360 = 18000"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "rad_s",
+      "a": "rpm"
+     },
+     "esperado": 9.549297,
+     "esperado_detalle": {
+      "deg_s": 57.29578,
+      "hz": 0.159155
+     },
+     "origen": "60/(2π) = 9,549297; 180/π = 57,295780; 1/(2π) = 0,159155"
+    },
+    {
+     "entrada": {
+      "valor": 90,
+      "de": "deg_s",
+      "a": "rpm"
+     },
+     "esperado": 15,
+     "esperado_detalle": {
+      "rad_s": 1.570796,
+      "hz": 0.25
+     },
+     "origen": "90/360 = 0,25 rev/s; · 60 = 15; π/2 = 1,570796"
+    },
+    {
+     "entrada": {
+      "valor": 50,
+      "de": "hz",
+      "a": "rpm"
+     },
+     "esperado": 3000,
+     "esperado_detalle": {
+      "deg_s": 18000,
+      "rad_s": 314.159265
+     },
+     "origen": "50 · 60 = 3000; 50 · 360 = 18000; 100π = 314,159265"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "rpm",
+      "a": "rad_s"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "hz": 0
+     },
+     "origen": "Cero"
+    },
+    {
+     "entrada": {
+      "valor": -45,
+      "de": "rpm",
+      "a": "deg_s"
+     },
+     "esperado": -270,
+     "esperado_detalle": {
+      "rad_s": -4.712389,
+      "hz": -0.75
+     },
+     "origen": "-45/60 = -0,75 rev/s; · 360 = -270; -1,5π = -4,712389"
+    }
+   ],
+   "calculadora": "velocidad_angular_conversion",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "velocidad_angular_conversion__it",
+   "descripcion": "Converte una velocità di rotazione tra giri al minuto, rad/s, gradi al secondo e giri al secondo (Hz).",
+   "fuente": "NIST SP 811, appendice B.8 e §8.1 (rpm, giro); BIPM, opuscolo SI (rad/s, hertz, grado)",
+   "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "NIST SP 811, Appendix B.8 (aperto e letto il 25/12/2026, in inglese): «revolution (r) → radian (rad) 6.283 185 E+00», «revolution per minute (rpm) (r/min) → radian per second (rad/s) 1.047 198 E−01». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "NIST SP 811 (2008), §8.1 Time and rotational frequency (aperto e letto il 25/12/2026, in inglese): «the designations “revolutions per second” (r/s) and “revolutions per minute” (r/min) are widely used as units for rotational frequency». https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+    "BIPM, SI Brochure, 9th edition (aperto e letto il 25/12/2026, in inglese): «the SI unit of angular velocity and angular frequency is radian per second»; «their numerical values differ by a factor of 2π»; «1° = (π/180) rad». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+   ],
+   "formula": "Tutto passa per i giri al secondo: giri/min = 60 · giri/s; rad/s = 2π · giri/s; °/s = 360 · giri/s; Hz = giri/s",
+   "verificado_el": "2026-12-25",
+   "modulo": "velocidad_angular_conversion",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "valor": 60,
+      "de": "rpm",
+      "a": "hz"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "rad_s": 6.283185,
+      "deg_s": 360
+     },
+     "origen": "60 rev/min = 1 rev/s = 2π rad/s = 360 °/s"
+    },
+    {
+     "entrada": {
+      "valor": 3000,
+      "de": "rpm",
+      "a": "rad_s"
+     },
+     "esperado": 314.159265,
+     "esperado_detalle": {
+      "deg_s": 18000,
+      "hz": 50
+     },
+     "origen": "3000/60 = 50 rev/s; 50 · 2π = 314,159265 (contraste NIST: 3000 · 0,1047198 = 314,159); 50 · 360 = 18000"
+    },
+    {
+     "entrada": {
+      "valor": 1,
+      "de": "rad_s",
+      "a": "rpm"
+     },
+     "esperado": 9.549297,
+     "esperado_detalle": {
+      "deg_s": 57.29578,
+      "hz": 0.159155
+     },
+     "origen": "60/(2π) = 9,549297; 180/π = 57,295780; 1/(2π) = 0,159155"
+    },
+    {
+     "entrada": {
+      "valor": 90,
+      "de": "deg_s",
+      "a": "rpm"
+     },
+     "esperado": 15,
+     "esperado_detalle": {
+      "rad_s": 1.570796,
+      "hz": 0.25
+     },
+     "origen": "90/360 = 0,25 rev/s; · 60 = 15; π/2 = 1,570796"
+    },
+    {
+     "entrada": {
+      "valor": 50,
+      "de": "hz",
+      "a": "rpm"
+     },
+     "esperado": 3000,
+     "esperado_detalle": {
+      "deg_s": 18000,
+      "rad_s": 314.159265
+     },
+     "origen": "50 · 60 = 3000; 50 · 360 = 18000; 100π = 314,159265"
+    },
+    {
+     "entrada": {
+      "valor": 0,
+      "de": "rpm",
+      "a": "rad_s"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "hz": 0
+     },
+     "origen": "Cero"
+    },
+    {
+     "entrada": {
+      "valor": -45,
+      "de": "rpm",
+      "a": "deg_s"
+     },
+     "esperado": -270,
+     "esperado_detalle": {
+      "rad_s": -4.712389,
+      "hz": -0.75
+     },
+     "origen": "-45/60 = -0,75 rev/s; · 360 = -270; -1,5π = -4,712389"
+    }
+   ],
+   "calculadora": "velocidad_angular_conversion",
+   "idioma": "it",
+   "pais": "IT"
   }
  ]
 }

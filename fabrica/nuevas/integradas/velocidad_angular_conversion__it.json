@@ -1,0 +1,136 @@
+{
+ "formula": {
+  "id": "velocidad_angular_conversion__it",
+  "descripcion": "Converte una velocità di rotazione tra giri al minuto, rad/s, gradi al secondo e giri al secondo (Hz).",
+  "fuente": "NIST SP 811, appendice B.8 e §8.1 (rpm, giro); BIPM, opuscolo SI (rad/s, hertz, grado)",
+  "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "NIST SP 811, Appendix B.8 (aperto e letto il 25/12/2026, in inglese): «revolution (r) → radian (rad) 6.283 185 E+00», «revolution per minute (rpm) (r/min) → radian per second (rad/s) 1.047 198 E−01». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "NIST SP 811 (2008), §8.1 Time and rotational frequency (aperto e letto il 25/12/2026, in inglese): «the designations “revolutions per second” (r/s) and “revolutions per minute” (r/min) are widely used as units for rotational frequency». https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+   "BIPM, SI Brochure, 9th edition (aperto e letto il 25/12/2026, in inglese): «the SI unit of angular velocity and angular frequency is radian per second»; «their numerical values differ by a factor of 2π»; «1° = (π/180) rad». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+  ],
+  "formula": "Tutto passa per i giri al secondo: giri/min = 60 · giri/s; rad/s = 2π · giri/s; °/s = 360 · giri/s; Hz = giri/s",
+  "verificado_el": "2026-12-25",
+  "modulo": "velocidad_angular_conversion",
+  "avisos_obligatorios": [
+   "Il tuo caso concreto può essere diverso."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "valor": 60,
+     "de": "rpm",
+     "a": "hz"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "rad_s": 6.283185,
+     "deg_s": 360
+    },
+    "origen": "60 rev/min = 1 rev/s = 2π rad/s = 360 °/s"
+   },
+   {
+    "entrada": {
+     "valor": 3000,
+     "de": "rpm",
+     "a": "rad_s"
+    },
+    "esperado": 314.159265,
+    "esperado_detalle": {
+     "deg_s": 18000,
+     "hz": 50
+    },
+    "origen": "3000/60 = 50 rev/s; 50 · 2π = 314,159265 (contraste NIST: 3000 · 0,1047198 = 314,159); 50 · 360 = 18000"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "rad_s",
+     "a": "rpm"
+    },
+    "esperado": 9.549297,
+    "esperado_detalle": {
+     "deg_s": 57.29578,
+     "hz": 0.159155
+    },
+    "origen": "60/(2π) = 9,549297; 180/π = 57,295780; 1/(2π) = 0,159155"
+   },
+   {
+    "entrada": {
+     "valor": 90,
+     "de": "deg_s",
+     "a": "rpm"
+    },
+    "esperado": 15,
+    "esperado_detalle": {
+     "rad_s": 1.570796,
+     "hz": 0.25
+    },
+    "origen": "90/360 = 0,25 rev/s; · 60 = 15; π/2 = 1,570796"
+   },
+   {
+    "entrada": {
+     "valor": 50,
+     "de": "hz",
+     "a": "rpm"
+    },
+    "esperado": 3000,
+    "esperado_detalle": {
+     "deg_s": 18000,
+     "rad_s": 314.159265
+    },
+    "origen": "50 · 60 = 3000; 50 · 360 = 18000; 100π = 314,159265"
+   },
+   {
+    "entrada": {
+     "valor": 0,
+     "de": "rpm",
+     "a": "rad_s"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "hz": 0
+    },
+    "origen": "Cero"
+   },
+   {
+    "entrada": {
+     "valor": -45,
+     "de": "rpm",
+     "a": "deg_s"
+    },
+    "esperado": -270,
+    "esperado_detalle": {
+     "rad_s": -4.712389,
+     "hz": -0.75
+    },
+    "origen": "-45/60 = -0,75 rev/s; · 360 = -270; -1,5π = -4,712389"
+   }
+  ],
+  "calculadora": "velocidad_angular_conversion",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "tema": {
+  "id": "calc-conversor-velocidad-angular-it",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "velocidad_angular_conversion__it",
+  "slug": "convertitore-di-velocita-angolare-giri-rad-s",
+  "titulo_provisional": "Convertitore di velocità angolare: giri/min, rad/s, °/s e Hz",
+  "palabras_clave": [
+   "convertitore velocità angolare",
+   "giri al minuto in rad/s",
+   "rad/s in giri al minuto",
+   "rpm in hz",
+   "gradi al secondo in rpm",
+   "hz in rad/s",
+   "rpm in rad/s"
+  ],
+  "grupo": "velocidad_angular_conversion",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "dominios_nuevos": []
+}

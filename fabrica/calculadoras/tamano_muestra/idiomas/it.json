@@ -1,0 +1,79 @@
+{
+ "meta": {
+  "nombre_corto": "Numerosità del campione",
+  "app_categoria": "EducationalApplication",
+  "aviso_titulo": "Vale per il campionamento casuale semplice.",
+  "aviso_texto": "La formula usa l’approssimazione normale e non considera le mancate risposte. Con campioni molto piccoli o proporzioni vicine a 0 o a 100% è poco affidabile.",
+  "nota_metodo": "Il calcolo segue la determinazione della numerosità del manuale NIST/SEMATECH e la correzione per popolazione finita di un testo di campionamento dell’istituto di statistica spagnolo (INE). Il tuo caso concreto può essere diverso.",
+  "formula_html": "n₀ = z²·p(1 − p)/e² (media: z²·σ²/e²); n = n₀ / (1 + (n₀ − 1)/N)."
+ },
+ "t": {
+  "titulo": "Calcola quanto deve essere grande il campione",
+  "ejemplo": "Valori di esempio: sostituiscili con i tuoi.",
+  "tipo": "Che cosa vuoi stimare?",
+  "t_prop": "Proporzione",
+  "t_media": "Media",
+  "confianza": "Livello di confidenza (%)",
+  "p": "Proporzione attesa (%); se non la conosci, 50",
+  "ep": "Margine di errore (punti percentuali)",
+  "sigma": "Deviazione standard attesa della popolazione",
+  "em": "Margine di errore (nell’unità della variabile)",
+  "pob": "Dimensione della popolazione (facoltativa)",
+  "res": "Numerosità campionaria necessaria",
+  "res_inf": "Senza correzione per popolazione finita",
+  "res_exacto": "Valore prima dell’arrotondamento",
+  "res_z": "Valore z",
+  "graf_titulo": "Campione necessario secondo il margine di errore",
+  "formula": "Il risultato è sempre arrotondato per eccesso.",
+  "nota_inf": "Confidenza {c}% e margine ±{m}, popolazione molto grande.",
+  "nota_fin": "Confidenza {c}% e margine ±{m}, popolazione di {N}."
+ },
+ "err": {
+  "confianza": "Il livello di confidenza deve essere tra 50 e 99,99%.",
+  "p": "La proporzione deve essere compresa tra 0 e 100%, estremi esclusi.",
+  "ep": "Il margine di errore deve essere maggiore di 0 e minore di 100.",
+  "sigma": "La deviazione standard deve essere maggiore di 0.",
+  "em": "Il margine di errore deve essere maggiore di 0 e non così piccolo.",
+  "N": "La popolazione deve essere un intero almeno pari a 1, o restare vuota.",
+  "tipo": "Scegli proporzione o media."
+ },
+ "cfg": {
+  "campos": {
+   "confianza": {
+    "min": 50,
+    "max": 99.99,
+    "valor": 95,
+    "step": "any"
+   },
+   "p": {
+    "min": 0,
+    "max": 100,
+    "valor": 50,
+    "step": "any"
+   },
+   "ep": {
+    "min": 0.1,
+    "max": 99,
+    "valor": 5,
+    "step": "any",
+    "rmin": 1,
+    "rmax": 15,
+    "paso_rango": 0.5
+   },
+   "sigma": {
+    "min": 0,
+    "valor": 20,
+    "step": "any"
+   },
+   "em": {
+    "min": 0,
+    "valor": 5,
+    "step": "any"
+   },
+   "N": {
+    "min": 1,
+    "step": 1
+   }
+  }
+ }
+}

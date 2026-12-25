@@ -1,0 +1,79 @@
+{
+ "meta": {
+  "nombre_corto": "Stichprobengröße-Rechner",
+  "app_categoria": "EducationalApplication",
+  "aviso_titulo": "Gilt für einfache Zufallsstichproben.",
+  "aviso_texto": "Die Formel nutzt die Normalapproximation und berücksichtigt keine Antwortausfälle. Bei sehr kleinen Stichproben oder Anteilen nahe 0 oder 100 % ist sie unzuverlässig.",
+  "nota_metodo": "Die Rechnung folgt der Bestimmung des Stichprobenumfangs im NIST/SEMATECH e-Handbook und der Endlichkeitskorrektur aus einem Stichprobenlehrbuch des spanischen Statistikamts INE. Ihr konkreter Fall kann abweichen.",
+  "formula_html": "n₀ = z²·p(1 − p)/e² (media: z²·σ²/e²); n = n₀ / (1 + (n₀ − 1)/N)."
+ },
+ "t": {
+  "titulo": "Nötigen Stichprobenumfang berechnen",
+  "ejemplo": "Beispielwerte: ersetzen Sie sie durch Ihre eigenen.",
+  "tipo": "Was soll geschätzt werden?",
+  "t_prop": "Anteil",
+  "t_media": "Mittelwert",
+  "confianza": "Konfidenzniveau (%)",
+  "p": "Erwarteter Anteil (%); unbekannt: 50",
+  "ep": "Fehlermarge (Prozentpunkte)",
+  "sigma": "Erwartete Standardabweichung der Grundgesamtheit",
+  "em": "Fehlermarge (in der Einheit der Messgröße)",
+  "pob": "Umfang der Grundgesamtheit (optional)",
+  "res": "Benötigter Stichprobenumfang",
+  "res_inf": "Ohne Endlichkeitskorrektur",
+  "res_exacto": "Wert vor dem Runden",
+  "res_z": "z-Wert",
+  "graf_titulo": "Stichprobenumfang je nach Fehlermarge",
+  "formula": "Es wird immer aufgerundet.",
+  "nota_inf": "Konfidenz {c} % und Fehlermarge ±{m}, sehr große Grundgesamtheit.",
+  "nota_fin": "Konfidenz {c} % und Fehlermarge ±{m}, Grundgesamtheit von {N}."
+ },
+ "err": {
+  "confianza": "Das Konfidenzniveau muss zwischen 50 und 99,99 % liegen.",
+  "p": "Der Anteil muss zwischen 0 und 100 % liegen, ohne die Randwerte.",
+  "ep": "Die Fehlermarge muss größer als 0 und kleiner als 100 sein.",
+  "sigma": "Die Standardabweichung muss größer als 0 sein.",
+  "em": "Die Fehlermarge muss größer als 0 und darf nicht so klein sein.",
+  "N": "Die Grundgesamtheit muss eine ganze Zahl ab 1 sein oder leer bleiben.",
+  "tipo": "Wählen Sie Anteil oder Mittelwert."
+ },
+ "cfg": {
+  "campos": {
+   "confianza": {
+    "min": 50,
+    "max": 99.99,
+    "valor": 95,
+    "step": "any"
+   },
+   "p": {
+    "min": 0,
+    "max": 100,
+    "valor": 50,
+    "step": "any"
+   },
+   "ep": {
+    "min": 0.1,
+    "max": 99,
+    "valor": 5,
+    "step": "any",
+    "rmin": 1,
+    "rmax": 15,
+    "paso_rango": 0.5
+   },
+   "sigma": {
+    "min": 0,
+    "valor": 20,
+    "step": "any"
+   },
+   "em": {
+    "min": 0,
+    "valor": 5,
+    "step": "any"
+   },
+   "N": {
+    "min": 1,
+    "step": 1
+   }
+  }
+ }
+}

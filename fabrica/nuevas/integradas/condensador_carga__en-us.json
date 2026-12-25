@@ -1,0 +1,125 @@
+{
+ "formula": {
+  "id": "condensador_carga__en-us",
+  "descripcion": "Capacitor: capacitance, charge, voltage and stored energy.",
+  "fuente": "Texas Education Agency, 19 TAC §127.392 (AC/DC Electronics), (d)(6)(F): «describe and calculate capacitance and capacitive reactance»",
+  "url_fuente": "https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Texas Education Agency, 19 TAC §127.392 (AC/DC Electronics), (d)(6)(F): «describe and calculate capacitance and capacitive reactance». https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf (read on December 25, 2026)."
+  ],
+  "formula": "C = Q/V; E = ½·Q·V; paralelo C = ΣCi; serie 1/C = Σ1/Ci",
+  "verificado_el": "2026-12-25",
+  "modulo": "condensador_carga",
+  "avisos_obligatorios": [
+   "Your own situation may differ"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "cv",
+     "c": 100,
+     "v": 12
+    },
+    "esperado": 1200,
+    "esperado_detalle": {
+     "c_uf": 100,
+     "e_mj": 7.2
+    },
+    "origen": "A mano: Q = 100 µF·12 V = 1200 µC; E = ½·10^-4·144 = 0,0072 J = 7,2 mJ"
+   },
+   {
+    "entrada": {
+     "modo": "qv",
+     "q": 4.7,
+     "uq": "mc",
+     "v": 10
+    },
+    "esperado": 470,
+    "esperado_detalle": {
+     "q_uc": 4700,
+     "e_mj": 23.5
+    },
+    "origen": "A mano: C = 0,0047/10 = 470 µF; E = ½·0,0047·10 = 0,0235 J"
+   },
+   {
+    "entrada": {
+     "modo": "qc",
+     "q": 660,
+     "c": 220
+    },
+    "esperado": 3,
+    "esperado_detalle": {
+     "e_mj": 0.99
+    },
+    "origen": "A mano: V = 660/220 = 3 V; E = ½·660 µC·3 V = 0,99 mJ"
+   },
+   {
+    "entrada": {
+     "modo": "cv",
+     "c": 1,
+     "uc": "mf",
+     "v": 400
+    },
+    "esperado": 400000,
+    "esperado_detalle": {
+     "c_uf": 1000,
+     "e_mj": 80000
+    },
+    "origen": "A mano: 1 mF·400 V = 0,4 C; E = ½·0,001·160000 = 80 J"
+   },
+   {
+    "entrada": {
+     "modo": "cv",
+     "c": 470,
+     "uc": "nf",
+     "v": 5
+    },
+    "esperado": 2.35,
+    "esperado_detalle": {
+     "c_uf": 0.47,
+     "e_mj": 0.005875
+    },
+    "origen": "A mano: 470 nF·5 V = 2350 nC = 2,35 µC; E = ½·2,35 µC·5 V = 5,875 µJ"
+   },
+   {
+    "entrada": {
+     "modo": "qc",
+     "q": 3,
+     "uq": "mc",
+     "c": 1,
+     "uc": "mf"
+    },
+    "esperado": 3,
+    "esperado_detalle": {
+     "e_mj": 4.5
+    },
+    "origen": "A mano: V = 3 mC/1 mF = 3 V; E = ½·3 mC·3 V = 4,5 mJ"
+   }
+  ],
+  "calculadora": "condensador_carga",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "tema": {
+  "id": "calc-capacitance-us",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "condensador_carga__en-us",
+  "slug": "capacitance-calculator",
+  "titulo_provisional": "Capacitance calculator: charge, voltage and energy",
+  "palabras_clave": [
+   "capacitance calculator",
+   "capacitor charge calculator",
+   "q = cv calculator",
+   "capacitor energy calculator",
+   "capacitance formula",
+   "voltage across a capacitor",
+   "electronics capacitance practice"
+  ],
+  "grupo": "condensador_carga",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "dominios_nuevos": []
+}

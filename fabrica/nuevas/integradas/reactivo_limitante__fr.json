@@ -1,0 +1,153 @@
+{
+ "formula": {
+  "id": "reactivo_limitante__fr",
+  "descripcion": "Détermine le réactif limitant, l’excès et la masse de produit formé.",
+  "fuente": "Ministère de l’Éducation nationale, programme de physique-chimie de première (spécialité) : «notion de réactif limitant»",
+  "url_fuente": "https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/43/2/spe635_annexe_1063432.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Ministère de l’Éducation nationale, programme de physique-chimie de première générale (spécialité) : « notion de réactif limitant » (notions de seconde reprises) et « Déterminer la composition du système dans l’état final en fonction de sa composition initiale pour une transformation considérée comme totale ». https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/43/2/spe635_annexe_1063432.pdf (lu le 25/12/2026)."
+  ],
+  "formula": "x_max = min(m / (M · coefficient)) ; produit = x_max · p · Mp ; restant = m − x_max · coefficient · M",
+  "verificado_el": "2026-12-25",
+  "modulo": "reactivo_limitante",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "ca": 2,
+     "cb": 1,
+     "cp": 2,
+     "ga": 10,
+     "gb": 64,
+     "Ma": 2.016,
+     "Mb": 31.998,
+     "Mp": 18.015
+    },
+    "esperado": 72.0645,
+    "origen": "H2/O2 a mano: 64/31,998=2,000125 mol O2 (avance); agua = 2,000125·2·18,015=72,0645 g; H2 sobrante = 10 − 4,00025·2,016=1,9355 g",
+    "esperado_detalle": {
+     "limitante": 2,
+     "sobra_a": 1.9355,
+     "sobra_b": 0
+    }
+   },
+   {
+    "entrada": {
+     "ca": 1,
+     "cb": 3,
+     "cp": 2,
+     "ga": 28.014,
+     "gb": 10,
+     "Ma": 28.014,
+     "Mb": 2.016,
+     "Mp": 17.031
+    },
+    "esperado": 34.062,
+    "origen": "N2 + 3 H2: 1 mol N2 pide 6,048 g de H2 y hay 10; NH3 = 2·17,031=34,062 g; sobra 3,952 g",
+    "esperado_detalle": {
+     "limitante": 1,
+     "sobra_b": 3.952,
+     "usa_b": 6.048
+    }
+   },
+   {
+    "entrada": {
+     "ca": 2,
+     "cb": 1,
+     "cp": 2,
+     "ga": 4.032,
+     "gb": 31.998,
+     "Ma": 2.016,
+     "Mb": 31.998,
+     "Mp": 18.015
+    },
+    "esperado": 36.03,
+    "origen": "caso límite: proporción estequiométrica exacta (2 mol H2, 1 mol O2); agua 36,03 g",
+    "esperado_detalle": {
+     "limitante": 0,
+     "sobra": 0
+    }
+   },
+   {
+    "entrada": {
+     "ca": 2,
+     "cb": 1,
+     "cp": 2,
+     "ga": 4.598,
+     "gb": 14.18,
+     "Ma": 22.99,
+     "Mb": 70.9,
+     "Mp": 58.44
+    },
+    "esperado": 11.688,
+    "origen": "Na 0,2 mol; Cl2 0,2 mol; 2 Na + Cl2: limita Na; NaCl 0,2·58,44=11,688 g; sobra Cl2 0,1·70,90=7,09 g",
+    "esperado_detalle": {
+     "limitante": 1,
+     "sobra_b": 7.09
+    }
+   },
+   {
+    "entrada": {
+     "ca": 1,
+     "cb": 2,
+     "cp": 1,
+     "ga": 16.043,
+     "gb": 31.998,
+     "Ma": 16.043,
+     "Mb": 31.998,
+     "Mp": 44.009
+    },
+    "esperado": 22.0045,
+    "origen": "CH4 + 2 O2 → CO2: 1 mol CH4 y 1 mol O2; limita O2; CO2 0,5·44,009=22,0045 g; sobra CH4 8,0215 g",
+    "esperado_detalle": {
+     "limitante": 2,
+     "sobra_a": 8.0215
+    }
+   },
+   {
+    "entrada": {
+     "ca": 1,
+     "cb": 1,
+     "cp": 1,
+     "ga": 10,
+     "gb": 10,
+     "Ma": 55.845,
+     "Mb": 32.06,
+     "Mp": 87.905
+    },
+    "esperado": 15.7409,
+    "origen": "Fe + S → FeS: 10/55,845=0,179067 mol Fe (limita); FeS 0,179067·87,905=15,741 g; S sobrante 10 − 0,179067·32,06=4,259 g",
+    "esperado_detalle": {
+     "limitante": 1,
+     "sobra_b": 4.2591
+    }
+   }
+  ],
+  "calculadora": "reactivo_limitante",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "tema": {
+  "id": "calc-reactivo-limitante-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "reactivo_limitante__fr",
+  "slug": "calculateur-reactif-limitant",
+  "titulo_provisional": "Réactif limitant : calculateur",
+  "palabras_clave": [
+   "réactif limitant",
+   "calculer le réactif limitant",
+   "réactif en excès",
+   "avancement maximal",
+   "masse de produit formé",
+   "tableau d’avancement réactif limitant"
+  ],
+  "grupo": "reactivo_limitante",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "dominios_nuevos": []
+}
