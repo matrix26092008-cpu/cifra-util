@@ -1,0 +1,205 @@
+{
+ "formula": {
+  "id": "energia_conversion",
+  "descripcion": "Convierte energía entre julios, kilojulios, vatios hora, kilovatios hora, calorías, kilocalorías, BTU y therm (europeo y de EE. UU.). Para kcal y kJ de alimentos existe un conversor aparte.",
+  "fuente": "BOE: Real Decreto 2032/2009 (el julio, unidad legal de energía); factores de Wh, caloría, BTU y therm según NIST SP 811, apéndice B.8, y Directiva 80/181/CEE",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "BOE-A-2010-927, Real Decreto 2032/2009 (abierto y leído el 25/12/2026): unidades SI derivadas, «energía, trabajo, cantidad de calor — julio — J — N m». https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+   "NIST SP 811, Appendix B.8 (abierto y leído el 25/12/2026): «calorie th (cal th) → joule: 4.184 E+00», «British thermal unit IT (Btu IT) → joule: 1.055 056 E+03», «therm (EC) → joule: 1.055 06 E+08», «therm (U.S.) → joule: 1.054 804 E+08», «watt hour → joule: 3.6 E+03». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "NIST SP 811, footnotes (abierto y leído el 25/12/2026): «the exact conversion factor for the International Table Btu is 1.055 055 852 62 kJ»; «cal th = 4.184 J exactly»; «The therm (U.S.) is legally defined in the Federal Register of July 27, 1968». https://www.nist.gov/pml/special-publication-811/nist-guide-si-footnotes",
+   "Council Directive 80/181/EEC, consolidated text of 13 June 2020 (abierto y leído el 25/12/2026): «therm 1 therm = 105·506 × 10^6 J». http://publications.europa.eu/resource/celex/01980L0181-20200613"
+  ],
+  "formula": "Todo pasa por el julio: 1 kJ = 1000 J; 1 Wh = 3600 J; 1 kWh = 3 600 000 J; 1 cal (termoquímica) = 4,184 J; 1 kcal = 4184 J; 1 BTU (Tabla Internacional) = 1055,05585262 J; 1 therm (CE) = 105 506 000 J; 1 therm (EE. UU.) = 105 480 400 J. Valor en destino = valor · J(origen) / J(destino)",
+  "verificado_el": "2026-12-25",
+  "modulo": "energia_conversion",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "kWh",
+     "a": "BTU"
+    },
+    "esperado": 3412.141633,
+    "esperado_detalle": {
+     "J": 3600000.0,
+     "kJ": 3600.0,
+     "Wh": 1000.0,
+     "kWh": 1.0,
+     "cal": 860420.650096,
+     "kcal": 860.42065,
+     "BTU": 3412.141633,
+     "therm": 0.034121,
+     "therm_us": 0.03413
+    },
+    "origen": "1 kWh = 3 600 000 J (NIST B.8: 3.6 E+06) y 1 BTU IT = 1055,05585262 J (nota 9 de NIST): 3 600 000 / 1055,05585262 = 3412,141633"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "BTU",
+     "a": "J"
+    },
+    "esperado": 1055.055853,
+    "esperado_detalle": {
+     "J": 1055.055853,
+     "kJ": 1.055056,
+     "Wh": 0.293071,
+     "kWh": 0.000293,
+     "cal": 252.164401,
+     "kcal": 0.252164,
+     "BTU": 1.0,
+     "therm": 1e-05,
+     "therm_us": 1e-05
+    },
+    "origen": "NIST B.8: «British thermal unit IT → joule: 1.055 056 E+03»; valor exacto 4,1868 · 453,59237 / 1,8 = 1055,05585262 J"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "therm",
+     "a": "kWh"
+    },
+    "esperado": 29.307222,
+    "esperado_detalle": {
+     "J": 105506000.0,
+     "kJ": 105506.0,
+     "Wh": 29307.222222,
+     "kWh": 29.307222,
+     "cal": 25216539.196941,
+     "kcal": 25216.539197,
+     "BTU": 100000.393096,
+     "therm": 1.0,
+     "therm_us": 1.000243
+    },
+    "origen": "Directiva 80/181/CEE: 1 therm = 105,506 · 10⁶ J; 105 506 000 / 3 600 000 = 29,307222 kWh"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "therm_us",
+     "a": "kWh"
+    },
+    "esperado": 29.300111,
+    "esperado_detalle": {
+     "J": 105480400.0,
+     "kJ": 105480.4,
+     "Wh": 29300.111111,
+     "kWh": 29.300111,
+     "cal": 25210420.650096,
+     "kcal": 25210.42065,
+     "BTU": 99976.128977,
+     "therm": 0.999757,
+     "therm_us": 1.0
+    },
+    "origen": "NIST B.8: therm (U.S.) = 1.054 804 E+08 J; 105 480 400 / 3 600 000 = 29,300111 kWh"
+   },
+   {
+    "entrada": {
+     "valor": 100,
+     "de": "kcal",
+     "a": "kJ"
+    },
+    "esperado": 418.4,
+    "esperado_detalle": {
+     "J": 418400.0,
+     "kJ": 418.4,
+     "Wh": 116.222222,
+     "kWh": 0.116222,
+     "cal": 100000.0,
+     "kcal": 100.0,
+     "BTU": 396.566683,
+     "therm": 0.003966,
+     "therm_us": 0.003967
+    },
+    "origen": "NIST B.8: kilocaloría termoquímica = 4.184 E+03 J; 100 · 4,184 = 418,4 kJ"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "Wh",
+     "a": "J"
+    },
+    "esperado": 3600.0,
+    "esperado_detalle": {
+     "J": 3600.0,
+     "kJ": 3.6,
+     "Wh": 1.0,
+     "kWh": 0.001,
+     "cal": 860.42065,
+     "kcal": 0.860421,
+     "BTU": 3.412142,
+     "therm": 3.4e-05,
+     "therm_us": 3.4e-05
+    },
+    "origen": "NIST B.8: watt hour = 3.6 E+03 J"
+   },
+   {
+    "entrada": {
+     "valor": 1000000,
+     "de": "J",
+     "a": "cal"
+    },
+    "esperado": 239005.736138,
+    "esperado_detalle": {
+     "J": 1000000.0,
+     "kJ": 1000.0,
+     "Wh": 277.777778,
+     "kWh": 0.277778,
+     "cal": 239005.736138,
+     "kcal": 239.005736,
+     "BTU": 947.81712,
+     "therm": 0.009478,
+     "therm_us": 0.00948
+    },
+    "origen": "Caloría termoquímica = 4,184 J: 1 000 000 / 4,184 = 239 005,736138 cal"
+   },
+   {
+    "entrada": {
+     "valor": 0,
+     "de": "J",
+     "a": "BTU"
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "J": 0.0,
+     "kJ": 0.0,
+     "Wh": 0.0,
+     "kWh": 0.0,
+     "cal": 0.0,
+     "kcal": 0.0,
+     "BTU": 0.0,
+     "therm": 0.0,
+     "therm_us": 0.0
+    },
+    "origen": "Límite: energía 0; 0 en todas las unidades"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-conversor-energia",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "energia_conversion",
+  "slug": "calculadora-conversor-julios-kwh-btu",
+  "titulo_provisional": "Conversor de energía: julios, kWh, BTU y therm",
+  "palabras_clave": [
+   "conversor de energia",
+   "julios a kwh",
+   "kwh a julios",
+   "btu a kwh",
+   "kwh a btu",
+   "therm a kwh",
+   "vatios hora a julios",
+   "julios a calorias"
+  ],
+  "grupo": "energia_conversion",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

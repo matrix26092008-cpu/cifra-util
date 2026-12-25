@@ -1,0 +1,180 @@
+{
+ "formula": {
+  "id": "grasa_corporal_perimetros__en-gb",
+  "descripcion": "Adult body fat percentage estimated from circumferences and height (Hodgdon and Beckett, U.S. Navy).",
+  "fuente": "Hodgdon JA, Beckett MB (1984). Naval Health Research Center, Report No. 84-11 (DTIC ADA143890) & Report No. 84-29 (DTIC ADA146456), U.S. Navy",
+  "url_fuente": "https://apps.dtic.mil/sti/pdfs/ADA143890.pdf",
+  "tipo_fuente": "oficial",
+  "formula": "Density = -0.19077·log10(abdomen - neck) + 0.15456·log10(height) + 1.0324 (men); -0.35004·log10(waist + hip - neck) + 0.22100·log10(height) + 1.29579 (women), in cm. Body fat % = 100·(4.95/density - 4.50)",
+  "verificado_el": "2026-12-25",
+  "modulo": "grasa_corporal_perimetros",
+  "avisos_obligatorios": [
+   "does not replace a health professional"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "sexo": "hombre",
+     "altura": 162.56,
+     "cuello": 38.1,
+     "abdomen": 83.82,
+     "edad": 30
+    },
+    "esperado": 18.11351983,
+    "esperado_detalle": {
+     "grasa": 18.11351983,
+     "densidad": 1.05743581,
+     "resto": 81.88648017
+    },
+    "origen": "NHRC report, Appendix A (table in inches): height 64 in, circumference value 18 in: 18% (whole number). Decimals from the report equation computed separately."
+   },
+   {
+    "entrada": {
+     "sexo": "hombre",
+     "altura": 152.4,
+     "cuello": 38.1,
+     "abdomen": 88.9,
+     "edad": 45
+    },
+    "esperado": 23.96789455,
+    "esperado_detalle": {
+     "grasa": 23.96789455,
+     "densidad": 1.04437454,
+     "resto": 76.03210545
+    },
+    "origen": "NHRC report, Appendix A (table in inches): height 60 in, circumference value 20 in: 24% (whole number). Decimals from the report equation computed separately."
+   },
+   {
+    "entrada": {
+     "sexo": "hombre",
+     "altura": 157.48,
+     "cuello": 38.1,
+     "abdomen": 104.14,
+     "edad": 56
+    },
+    "esperado": 33.00290102,
+    "esperado_detalle": {
+     "grasa": 33.00290102,
+     "densidad": 1.02483857,
+     "resto": 66.99709898
+    },
+    "origen": "NHRC report, Appendix A (table in inches): height 62 in, circumference value 26 in: 33% (whole number). Decimals from the report equation computed separately."
+   },
+   {
+    "entrada": {
+     "sexo": "mujer",
+     "altura": 152.4,
+     "cuello": 33.02,
+     "abdomen": 81.28,
+     "edad": 25,
+     "cadera": 104.14
+    },
+    "esperado": 38.11868829,
+    "esperado_detalle": {
+     "grasa": 38.11868829,
+     "densidad": 1.01409762,
+     "resto": 61.88131171
+    },
+    "origen": "NHRC report, Appendix A (table in inches): height 60 in, circumference value 60 in: 38% (whole number). Decimals from the report equation computed separately."
+   },
+   {
+    "entrada": {
+     "sexo": "mujer",
+     "altura": 158.75,
+     "cuello": 33.02,
+     "abdomen": 83.82,
+     "edad": 44,
+     "cadera": 111.76
+    },
+    "esperado": 40.97182025,
+    "esperado_detalle": {
+     "grasa": 40.97182025,
+     "densidad": 1.0082045,
+     "resto": 59.02817975
+    },
+    "origen": "NHRC report, Appendix A (table in inches): height 62.5 in, circumference value 64 in: 41% (whole number). Decimals from the report equation computed separately."
+   },
+   {
+    "entrada": {
+     "sexo": "mujer",
+     "altura": 147.32,
+     "cuello": 33.02,
+     "abdomen": 78.74,
+     "edad": 18,
+     "cadera": 104.14
+    },
+    "esperado": 38.45528261,
+    "esperado_detalle": {
+     "grasa": 38.45528261,
+     "densidad": 1.01339881,
+     "resto": 61.54471739
+    },
+    "origen": "NHRC report, Appendix A (table in inches): height 58 in, circumference value 59 in: 38% (whole number). Decimals from the report equation computed separately."
+   },
+   {
+    "entrada": {
+     "sexo": "hombre",
+     "altura": 180,
+     "cuello": 38,
+     "abdomen": 85,
+     "edad": 35
+    },
+    "esperado": 16.10660614,
+    "esperado_detalle": {
+     "grasa": 16.10660614,
+     "densidad": 1.06198881,
+     "resto": 83.89339386
+    },
+    "origen": "Computed separately from the report equation (ln/ln 10)."
+   },
+   {
+    "entrada": {
+     "sexo": "mujer",
+     "altura": 165,
+     "cuello": 32,
+     "abdomen": 70,
+     "edad": 40,
+     "cadera": 95
+    },
+    "esperado": 24.85616314,
+    "esperado_detalle": {
+     "grasa": 24.85616314,
+     "densidad": 1.04242092,
+     "resto": 75.14383686
+    },
+    "origen": "Computed separately from the report equation (ln/ln 10)."
+   }
+  ],
+  "referencias": [
+   "Hodgdon JA, Beckett MB (1984). «Prediction of percent body fat for U.S. Navy men from body circumferences and height». Naval Health Research Center, Report No. 84-11 (DTIC ADA143890). https://apps.dtic.mil/sti/pdfs/ADA143890.pdf (text read on 25/12/2026 in the Internet Archive copy of the DTIC document, https://archive.org/details/DTIC_ADA143890: «It is recommended that this new equation be adopted for the determination of %BF for male Navy personnel»; -0.19077·log10(abdomen II - neck) + 0.15456·log10(height) + 1.0324, cm; %BF = 100[(4.95/BD) - 4.50]).",
+   "Hodgdon JA, Beckett MB (1984). «Prediction of percent body fat for U.S. Navy women from body circumferences and height». Naval Health Research Center, Report No. 84-29 (DTIC ADA146456). https://apps.dtic.mil/sti/pdfs/ADA146456.pdf (text read on 25/12/2026 in the Internet Archive copy of the DTIC document, https://archive.org/details/DTIC_ADA146456: «It is recommended that this new equation be adopted for the determination of %BF for female Navy personnel»; -0.35004·log10(abdomen I + hip - neck) + 0.22100·log10(height) + 1.29579, cm). These are US Navy reports, used as an international reference; no UK official source was opened."
+  ],
+  "calculadora": "grasa_corporal_perimetros",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "tema": {
+  "id": "calc-grasa-perimetros-uk",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "grasa_corporal_perimetros__en-gb",
+  "slug": "body-fat-calculator-navy-method-uk",
+  "titulo_provisional": "Body fat calculator with a tape measure (U.S. Navy method)",
+  "palabras_clave": [
+   "body fat calculator uk",
+   "body fat percentage calculator uk",
+   "navy method body fat calculator",
+   "body fat calculator tape measure cm",
+   "how to measure body fat at home",
+   "body fat calculator neck waist hip",
+   "hodgdon beckett equation",
+   "work out body fat percentage"
+  ],
+  "grupo": "grasa_corporal_perimetros",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "dominios_nuevos": [
+  "apps.dtic.mil"
+ ]
+}

@@ -1,0 +1,244 @@
+{
+ "formula": {
+  "id": "regresion_lineal_correlacion__en-us",
+  "descripcion": "Least-squares regression line, correlation coefficient, and prediction from (x, y) pairs.",
+  "fuente": "California Common Core State Standards: Mathematics, S-ID.6c «Fit a linear function for a scatter plot that suggests a linear association» and S-ID.8 «Compute (using technology) and interpret the correlation coefficient of a linear fit»",
+  "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "California Common Core State Standards: Mathematics, S-ID.6c «Fit a linear function for a scatter plot that suggests a linear association» and S-ID.8 «Compute (using technology) and interpret the correlation coefficient of a linear fit». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf (read 12/25/2026)."
+  ],
+  "formula": "b = Sxy/Sxx; a = ȳ − b·x̄; y = a + b·x; r = Sxy/√(Sxx·Syy).",
+  "verificado_el": "2026-12-25",
+  "modulo": "regresion_lineal_correlacion",
+  "avisos_obligatorios": [
+   "Your own situation may differ"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "datos": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       5
+      ]
+     ],
+     "x0": 6
+    },
+    "esperado": 0.6,
+    "esperado_detalle": {
+     "pendiente": 0.6,
+     "ordenada": 2.2,
+     "r": 0.774597,
+     "r2": 0.6,
+     "prediccion": 5.8
+    },
+    "origen": "A mano: x̄=3, ȳ=4, Sxy=6, Sxx=10, Syy=6; b=0,6; a=4−1,8=2,2; r=6/√60; en x=6, 2,2+3,6=5,8"
+   },
+   {
+    "entrada": {
+     "datos": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       5
+      ]
+     ]
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "pendiente": 2,
+     "ordenada": 1,
+     "r": 1,
+     "r2": 1
+    },
+    "origen": "A mano: puntos exactos sobre y=2x+1"
+   },
+   {
+    "entrada": {
+     "datos": [
+      [
+       1,
+       10
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       4,
+       4
+      ]
+     ]
+    },
+    "esperado": -2,
+    "esperado_detalle": {
+     "pendiente": -2,
+     "ordenada": 12,
+     "r": -1,
+     "r2": 1
+    },
+    "origen": "A mano: puntos exactos sobre y=12−2x"
+   },
+   {
+    "entrada": {
+     "datos": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       2
+      ]
+     ]
+    },
+    "esperado": 0.5,
+    "esperado_detalle": {
+     "pendiente": 0.5,
+     "ordenada": 1,
+     "r": 0.5,
+     "r2": 0.25
+    },
+    "origen": "A mano: x̄=ȳ=2, Sxy=1, Sxx=2, Syy=2"
+   },
+   {
+    "entrada": {
+     "datos": [
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       5
+      ]
+     ]
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "pendiente": 0,
+     "ordenada": 5
+    },
+    "origen": "Caso límite: y constante, recta y=5 y r sin definir"
+   },
+   {
+    "entrada": {
+     "datos": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       9
+      ],
+      [
+       4,
+       16
+      ]
+     ],
+     "x0": 5
+    },
+    "esperado": 5,
+    "esperado_detalle": {
+     "pendiente": 5,
+     "ordenada": -5,
+     "r": 0.984374,
+     "r2": 0.968992,
+     "prediccion": 20
+    },
+    "origen": "A mano: x̄=2,5, ȳ=7,5, Sxy=25, Sxx=5, Syy=129; r=25/√645; r²=625/645"
+   },
+   {
+    "entrada": {
+     "datos": [
+      [
+       -1,
+       1
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "pendiente": 0,
+     "ordenada": 0.666667,
+     "r": 0,
+     "r2": 0
+    },
+    "origen": "A mano: x̄=0, Sxy=0; a=ȳ=2/3"
+   }
+  ],
+  "calculadora": "regresion_lineal_correlacion",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "tema": {
+  "id": "calc-regresion-lineal-us",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "regresion_lineal_correlacion__en-us",
+  "slug": "linear-regression-calculator",
+  "titulo_provisional": "Linear regression calculator with correlation coefficient",
+  "palabras_clave": [
+   "linear regression calculator",
+   "correlation coefficient calculator",
+   "line of best fit calculator",
+   "least squares regression line",
+   "r squared calculator",
+   "pearson r calculator",
+   "regression equation from data"
+  ],
+  "grupo": "regresion_lineal_correlacion",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "dominios_nuevos": []
+}

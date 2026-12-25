@@ -90,7 +90,7 @@ def main() -> int:
     existentes = [f for f in FICHEROS_FABRICA if (RAIZ / f).exists()]
     subprocess.run(["git", "add", "-A", "--", *existentes], cwd=RAIZ, capture_output=True)
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=RAIZ).returncode:
-        subprocess.run(["git", "commit", "-qm", "Turno automático\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015tKWxA2tNPwa5Nc4NWE6rg"], cwd=RAIZ, capture_output=True)
+        subprocess.run(["git", "commit", "-qm", "Turno automático\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015tKWxA2tNPwa5Nc4NWE6rg"], cwd=RAIZ, capture_output=True)
         for _ in range(4):
             if subprocess.run(["git", "push", "-q", "origin", "main"], cwd=RAIZ, capture_output=True).returncode == 0:
                 break

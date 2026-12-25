@@ -1,0 +1,151 @@
+{
+ "formula": {
+  "id": "par_apriete_conversion__it",
+  "descripcion": "Converte una coppia di serraggio tra newton metro, chilogrammo-forza metro, libbra-forza piede e libbra-forza pollice con fattori esatti.",
+  "fuente": "BIPM, Il Sistema internazionale di unità (SI), 9a edizione, tabella 4 (momento di una forza in newton metro); kgf·m, lbf·ft e lbf·in secondo NIST SP 811, appendice B.8",
+  "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "BIPM, The International System of Units (SI), 9th edition (V4.01, June 2026), Table 4 (aperto e letto il 25/12/2026): «moment of force, torque — newton metre — N m». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+   "NIST SP 811, Appendix B.8 (aperto e letto il 25/12/2026): «kilogram-force meter (kgf · m) → newton meter: 9.806 65 E+00», «pound-force foot (lbf · ft) → newton meter: 1.355 818 E+00», «pound-force inch (lbf · in) → newton meter: 1.129 848 E-01». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+  ],
+  "formula": "Tutto passa per il N·m: 1 kgf·m = 9,80665 N·m; 1 lbf·ft = 0,45359237 · 9,80665 · 0,3048 N·m = 1,3558179483314004 N·m; 1 lbf·in = 1 lbf·ft / 12 = 0,1129848290276167 N·m. Risultato = valore · N·m(partenza) / N·m(arrivo)",
+  "verificado_el": "2026-12-25",
+  "modulo": "par_apriete_conversion",
+  "avisos_obligatorios": [
+   "Il tuo caso concreto può essere diverso"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "valor": 100,
+     "de": "Nm",
+     "a": "lbfft"
+    },
+    "esperado": 73.756215,
+    "esperado_detalle": {
+     "Nm": 100.0,
+     "kgfm": 10.197162,
+     "lbfft": 73.756215,
+     "lbfin": 885.074579
+    },
+    "origen": "1 lbf·ft = 0,45359237 kg · 9,80665 m/s² · 0,3048 m = 1,3558179483 N·m (NIST B.8: 1.355 818); 100 / 1,3558179483 = 73,756215"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "kgfm",
+     "a": "Nm"
+    },
+    "esperado": 9.80665,
+    "esperado_detalle": {
+     "Nm": 9.80665,
+     "kgfm": 1.0,
+     "lbfft": 7.233014,
+     "lbfin": 86.796166
+    },
+    "origen": "NIST B.8: kilogram-force meter = 9.806 65 E+00 N·m"
+   },
+   {
+    "entrada": {
+     "valor": 90,
+     "de": "lbfft",
+     "a": "Nm"
+    },
+    "esperado": 122.023615,
+    "esperado_detalle": {
+     "Nm": 122.023615,
+     "kgfm": 12.442946,
+     "lbfft": 90.0,
+     "lbfin": 1080.0
+    },
+    "origen": "90 · 1,3558179483314 = 122,023615 N·m"
+   },
+   {
+    "entrada": {
+     "valor": 120,
+     "de": "lbfin",
+     "a": "Nm"
+    },
+    "esperado": 13.558179,
+    "esperado_detalle": {
+     "Nm": 13.558179,
+     "kgfm": 1.38255,
+     "lbfft": 10.0,
+     "lbfin": 120.0
+    },
+    "origen": "120 lbf·in = 10 lbf·ft (12 in = 1 ft) = 13,558179 N·m; NIST B.8: pound-force inch = 1.129 848 E-01 N·m"
+   },
+   {
+    "entrada": {
+     "valor": 12,
+     "de": "lbfft",
+     "a": "lbfin"
+    },
+    "esperado": 144.0,
+    "esperado_detalle": {
+     "Nm": 16.269815,
+     "kgfm": 1.659059,
+     "lbfft": 12.0,
+     "lbfin": 144.0
+    },
+    "origen": "12 ft·12 in/ft: 12 lbf·ft = 144 lbf·in"
+   },
+   {
+    "entrada": {
+     "valor": 110,
+     "de": "Nm",
+     "a": "kgfm"
+    },
+    "esperado": 11.216878,
+    "esperado_detalle": {
+     "Nm": 110.0,
+     "kgfm": 11.216878,
+     "lbfft": 81.131836,
+     "lbfin": 973.582037
+    },
+    "origen": "110 / 9,80665 = 11,216878 kgf·m"
+   },
+   {
+    "entrada": {
+     "valor": 0,
+     "de": "Nm",
+     "a": "lbfin"
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "Nm": 0.0,
+     "kgfm": 0.0,
+     "lbfft": 0.0,
+     "lbfin": 0.0
+    },
+    "origen": "Límite: par 0; 0 en todas las unidades"
+   }
+  ],
+  "calculadora": "par_apriete_conversion",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "tema": {
+  "id": "calc-conversor-par-apriete-it",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "par_apriete_conversion__it",
+  "slug": "convertitore-coppia-di-serraggio-nm",
+  "titulo_provisional": "Convertitore di coppia di serraggio: Nm, kgf·m e lbf·ft",
+  "palabras_clave": [
+   "convertitore di coppia",
+   "nm in kgm",
+   "kgm in nm",
+   "nm in lb ft",
+   "lb ft in nm",
+   "lb in in nm",
+   "coppia di serraggio conversione",
+   "newton metro in chilogrammo metro"
+  ],
+  "grupo": "par_apriete_conversion",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "dominios_nuevos": []
+}

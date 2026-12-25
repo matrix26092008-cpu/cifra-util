@@ -181,6 +181,9 @@ def cola_y_tanda(esp, reg: list[dict]):
             cand.append({"tema": t["tema"], "categoria": t["categoria"], "devuelto": False})
             vistos.add(t["tema"])
     cand = [c for c in cand if c["tema"] not in ocupados and not bloqueo(temas[c["tema"]])]
+    solo = esp.config.get("solo_categorias")
+    if solo:  # decisión del titular (19/12/2026): el panel muestra solo calculadoras
+        cand = [c for c in cand if c["categoria"] in solo]
     titulo_dev = {c["tema"]: c.get("titulo") for c in devueltos}
     cola = [{"tema": c["tema"], "categoria": c["categoria"],
              "titulo": (titulo_dev.get(c["tema"]) if c["devuelto"] else None) or titulo_tema(temas[c["tema"]])} for c in cand]
@@ -811,7 +814,7 @@ def ultima_publicacion(pubs: list[dict], hora_iso: str | None = None, titulos: d
 def actividad(esp, reg: list[dict], pubs: list[dict], esperan_ok: int) -> dict:
     manifiesto = leer_json(RAIZ / "data" / "raw" / "manifest.json", {}) or {}
     aprob = (leer_json(esp.aprobaciones_p, {}) or {}).get("decisiones") or []
-    nuevas = sorted((FABRICA / "nuevas").glob("*.json")) if (FABRICA / "nuevas").exists() else []
+    nuevas = sorted([*(FABRICA / "nuevas").glob("*.json"), *(FABRICA / "nuevas" / "pendientes").glob("*.json")])
     sin_texto = 0
     if esp.encargos.exists():
         sin_texto = sum(1 for e in esp.encargos.glob("*.md") if not (esp.redaccion / e.name).exists())

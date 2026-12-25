@@ -1,0 +1,171 @@
+{
+ "formula": {
+  "id": "vectores__de",
+  "descripcion": "Summe, Betrag, Skalarprodukt und Winkel zweier Vektoren in 2D oder 3D.",
+  "fuente": "Kultusministerkonferenz, Bildungsstandards im Fach Mathematik für die Allgemeine Hochschulreife (2012): „elementare Operationen mit geometrischen Vektoren ausführen“, „das Skalarprodukt geometrisch deuten“ und „Streckenlängen und Winkelgrößen im Raum auch mithilfe des Skalarprodukts bestimmen“",
+  "url_fuente": "https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2012/2012_10_18-Bildungsstandards-Mathe-Abi.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Kultusministerkonferenz, Bildungsstandards im Fach Mathematik für die Allgemeine Hochschulreife (2012): „elementare Operationen mit geometrischen Vektoren ausführen“, „das Skalarprodukt geometrisch deuten“ und „Streckenlängen und Winkelgrößen im Raum auch mithilfe des Skalarprodukts bestimmen“. https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2012/2012_10_18-Bildungsstandards-Mathe-Abi.pdf (leído el 25/12/2026)."
+  ],
+  "formula": "a·b = Σaᵢbᵢ; |a| = √Σaᵢ²; cos θ = a·b/(|a|·|b|); (a+b)ᵢ = aᵢ+bᵢ.",
+  "verificado_el": "2026-12-25",
+  "modulo": "vectores",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "dim": 2,
+     "a1": 3,
+     "a2": 4,
+     "b1": 4,
+     "b2": 3
+    },
+    "esperado": 24,
+    "esperado_detalle": {
+     "s1": 7,
+     "s2": 7,
+     "modulo_a": 5,
+     "modulo_b": 5,
+     "modulo_suma": 9.899495,
+     "angulo": 16.260205
+    },
+    "origen": "A mano: 12+12=24; |a|=|b|=5; |a+b|=7√2; θ=arccos(24/25)"
+   },
+   {
+    "entrada": {
+     "dim": 2,
+     "a1": 1,
+     "a2": 0,
+     "b1": 0,
+     "b2": 1
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "modulo_suma": 1.414214,
+     "angulo": 90
+    },
+    "origen": "A mano: vectores unitarios perpendiculares"
+   },
+   {
+    "entrada": {
+     "dim": 3,
+     "a1": 1,
+     "a2": 2,
+     "a3": 3,
+     "b1": 4,
+     "b2": 5,
+     "b3": 6
+    },
+    "esperado": 32,
+    "esperado_detalle": {
+     "s1": 5,
+     "s2": 7,
+     "s3": 9,
+     "modulo_a": 3.741657,
+     "modulo_b": 8.774964,
+     "modulo_suma": 12.4499,
+     "angulo": 12.933154
+    },
+    "origen": "A mano: 4+10+18=32; √14, √77, √155; θ=arccos(32/√1078)"
+   },
+   {
+    "entrada": {
+     "dim": 3,
+     "a1": 1,
+     "a2": 0,
+     "a3": 0,
+     "b1": 1,
+     "b2": 1,
+     "b3": 0
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "modulo_b": 1.414214,
+     "angulo": 45
+    },
+    "origen": "A mano: cos θ=1/√2"
+   },
+   {
+    "entrada": {
+     "dim": 2,
+     "a1": 2,
+     "a2": 0,
+     "b1": -5,
+     "b2": 0
+    },
+    "esperado": -10,
+    "esperado_detalle": {
+     "s1": -3,
+     "s2": 0,
+     "modulo_suma": 3,
+     "angulo": 180
+    },
+    "origen": "Caso límite: vectores de sentido opuesto"
+   },
+   {
+    "entrada": {
+     "dim": 2,
+     "a1": 0,
+     "a2": 0,
+     "b1": 1,
+     "b2": 2
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "modulo_a": 0,
+     "modulo_b": 2.236068
+    },
+    "origen": "Caso límite: vector nulo, ángulo sin definir; |b|=√5"
+   },
+   {
+    "entrada": {
+     "dim": 3,
+     "a1": 2,
+     "a2": -2,
+     "a3": 1,
+     "b1": 1,
+     "b2": 2,
+     "b3": 2
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "s1": 3,
+     "s2": 0,
+     "s3": 3,
+     "modulo_a": 3,
+     "modulo_b": 3,
+     "modulo_suma": 4.242641,
+     "angulo": 90
+    },
+    "origen": "A mano: 2−4+2=0; |a|=|b|=3; |a+b|=3√2"
+   }
+  ],
+  "calculadora": "vectores",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-vectores-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "vectores__de",
+  "slug": "vektorrechner-skalarprodukt-winkel",
+  "titulo_provisional": "Vektorrechner: Skalarprodukt, Betrag und Winkel",
+  "palabras_clave": [
+   "vektorrechner",
+   "skalarprodukt berechnen",
+   "betrag eines vektors",
+   "winkel zwischen zwei vektoren",
+   "vektoren addieren rechner",
+   "vektorrechner 3d",
+   "länge eines vektors berechnen"
+  ],
+  "grupo": "vectores",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": []
+}
