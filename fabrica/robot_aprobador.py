@@ -176,6 +176,17 @@ def tope_de_hoy(cfg: dict, por_dia: dict[str, int], hoy: str) -> int:
     return min(techo, max(base, int(anterior * crec)))
 
 
+def en_reconstruccion(registro: list[dict]) -> set[tuple[str, str]]:
+    """(tema, slug) de páginas publicadas que rehacer.py devolvió a la cola: su nueva versión SÍ puede sustituir a la vieja."""
+    ultimo = {}
+    for r in registro:
+        for h in r.get("historial") or []:
+            if h.get("evento") in ("rehacer", "publicada"):
+                clave = (r["tema"], r["slug"])
+                ultimo[clave] = max(ultimo.get(clave, ("", "")), (str(h.get("fecha", "")), h["evento"]))
+    return {k for k, (_, evento) in ultimo.items() if evento == "rehacer"}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--simular", action="store_true", help="revisa y escribe el informe, pero no aprueba nada")
@@ -201,6 +212,7 @@ def main() -> int:
             if p.get("estado") == "aprobada" and p.get("semaforo") in ("verde", "ambar")]
     candidatas, informe, titulos = [], [], {}
     serie = textos_en_serie()
+    rehacer = en_reconstruccion(esp.registro())
     solo = esp.config.get("solo_categorias")
     for p in pend:
         if solo and p.get("categoria") not in solo:
@@ -231,7 +243,7 @@ def main() -> int:
             motivos.append(f"el informe de calidad dice {cal.get('semaforo')}")
         if fallos:
             motivos.append("comprobaciones de calidad con avisos: " + ", ".join(fallos[:4]))
-        if p["slug"] in publicadas:
+        if p["slug"] in publicadas and (p["tema"], p["slug"]) not in rehacer:
             motivos.append("ya hay una página publicada con ese slug")
         t = (p.get("titulo") or "").strip().lower()
         if t and t in titulos:

@@ -33,6 +33,13 @@ class Navegador(unittest.TestCase):
         self.assertFalse(R.a_incinerar(["tope diario de 300 aprobaciones automáticas: espera a mañana"]))
         self.assertFalse(R.a_incinerar([]))
 
+    def test_solo_lo_devuelto_por_rehacer_puede_sustituir_a_lo_publicado(self):
+        def r(tema, *ev):
+            return {"tema": tema, "slug": "s-" + tema, "historial": [{"evento": e, "fecha": f} for e, f in ev]}
+        reg = [r("a", ("publicada", "2026-12-20")), r("b", ("publicada", "2026-12-20"), ("rehacer", "2026-12-21")), r("b", ("robot", "2026-12-22")),
+               r("c", ("rehacer", "2026-12-21")), r("c", ("publicada", "2026-12-22")), {"tema": "d", "slug": "s-d"}]
+        self.assertEqual(R.en_reconstruccion(reg), {("b", "s-b")})
+
     def test_pensiones_e_impuestos_solo_con_formula_verificada(self):
         # Decisión del titular (19/12/2026): el robot decide también pensiones e IRPF, pero el selector
         # no las produce si su fórmula no está verificada contra BOE/AEAT.
