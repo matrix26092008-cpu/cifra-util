@@ -1,0 +1,201 @@
+{
+ "calculadora": {
+  "id": "intervalo_confianza__de",
+  "descripcion": "Konfidenzintervall für einen Mittelwert bei bekanntem σ und für einen Anteil.",
+  "fuente": "Kultusministerkonferenz, Bildungsstandards Mathematik für die Allgemeine Hochschulreife (2012), Leitidee Daten und Zufall (B1); IQB, Mathematisch-naturwissenschaftliche Formelsammlung: «Konfidenzintervall»",
+  "url_fuente": "https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2012/2012_10_18-Bildungsstandards-Mathe-Abi.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "KMK, Bildungsstandards AHR (2012), erhöhtes Anforderungsniveau: „für binomialverteilte Zufallsgrößen Aussagen über die unbekannte Wahrscheinlichkeit sowie die Unsicherheit und Genauigkeit dieser Aussagen begründen (B1)“. https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2012/2012_10_18-Bildungsstandards-Mathe-Abi.pdf (gelesen am 25.12.2026).",
+   "IQB, Gemeinsame Abituraufgabenpools der Länder, Mathematisch-naturwissenschaftliche Formelsammlung (Stand 14.02.2024), „Prognoseintervall und Konfidenzintervall“: die Gleichung für h − p liefert „die beiden Grenzen eines Konfidenzintervalls für den Wert von p“. https://www.iqb.hu-berlin.de/media/documents/N_Mathematisch-naturwissenschaftliche_Formelsammlung.pdf (gelesen am 25.12.2026).",
+   "NIST/SEMATECH e-Handbook, 7.1.4: Ȳ ± z·σ/√N. https://www.itl.nist.gov/div898/handbook/prc/section1/prc14.htm (gelesen am 25.12.2026).",
+   "NIST/SEMATECH e-Handbook, 7.2.4.1 (Wilson; p̂ ± z·√(p̂(1 − p̂)/n)). https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm (gelesen am 25.12.2026)."
+  ],
+  "formula": "Media: x̄ ± z·σ/√n; proporción: p̂ ± z·√(p̂(1 − p̂)/n) (Wald) o intervalo de Wilson",
+  "verificado_el": "2026-12-25",
+  "modulo": "intervalo_confianza",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "tipo": "media",
+     "media": 50,
+     "sigma": 10,
+     "n": 100,
+     "confianza": 95
+    },
+    "esperado": 1.959964,
+    "esperado_detalle": {
+     "inferior": 48.040036,
+     "superior": 51.959964
+    },
+    "origen": "A mano: z = 1,959964 (tabla normal); 10/√100 = 1"
+   },
+   {
+    "entrada": {
+     "tipo": "media",
+     "media": 100,
+     "sigma": 15,
+     "n": 36,
+     "confianza": 90
+    },
+    "esperado": 4.112135,
+    "esperado_detalle": {
+     "inferior": 95.887865,
+     "superior": 104.112135
+    },
+    "origen": "A mano: z = 1,644854; 15/6 = 2,5"
+   },
+   {
+    "entrada": {
+     "tipo": "media",
+     "media": -3,
+     "sigma": 2,
+     "n": 4,
+     "confianza": 99
+    },
+    "esperado": 2.575829,
+    "esperado_detalle": {
+     "inferior": -5.575829,
+     "superior": -0.424171
+    },
+    "origen": "A mano: z = 2,575829; 2/2 = 1"
+   },
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "exitos": 540,
+     "n": 1000,
+     "confianza": 95,
+     "metodo": "wald"
+    },
+    "esperado": 0.03089,
+    "esperado_detalle": {
+     "inferior": 0.50911,
+     "superior": 0.57089
+    },
+    "origen": "Con bc: 1,959964·√(0,54·0,46/1000)"
+   },
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "exitos": 50,
+     "n": 100,
+     "confianza": 95,
+     "metodo": "wilson"
+    },
+    "esperado": 0.096168,
+    "esperado_detalle": {
+     "inferior": 0.403832,
+     "superior": 0.596168
+    },
+    "origen": "Con bc: fórmula de Wilson (NIST 7.2.4.1) con p = 0,5 y n = 100"
+   },
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "exitos": 0,
+     "n": 10,
+     "confianza": 95,
+     "metodo": "wilson"
+    },
+    "esperado": 0.138766,
+    "esperado_detalle": {
+     "inferior": 0,
+     "superior": 0.277533
+    },
+    "origen": "Caso límite, con bc: con 0 éxitos el límite superior es (z²/n)/(1 + z²/n)"
+   },
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "exitos": 0,
+     "n": 10,
+     "confianza": 95,
+     "metodo": "wald"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "inferior": 0,
+     "superior": 0
+    },
+    "origen": "Caso límite: con p = 0 el intervalo de Wald tiene anchura 0"
+   }
+  ],
+  "calculadora": "intervalo_confianza",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "cifras_citables": [
+  -5.5758293035489,
+  -5.575829,
+  -3.0,
+  -0.424171,
+  -0.42417069645110006,
+  0.0,
+  2.7755575615628914e-17,
+  0.015760710643876435,
+  0.03089,
+  0.03089042523275489,
+  0.05,
+  0.096168,
+  0.09616846963400434,
+  0.138766,
+  0.13876639993144455,
+  0.27753279986288915,
+  0.277533,
+  0.4038315303659957,
+  0.403832,
+  0.42417069645110006,
+  0.424171,
+  0.5,
+  0.5091095747672452,
+  0.50911,
+  0.54,
+  0.57089,
+  0.5708904252327549,
+  0.596168,
+  0.5961684696340044,
+  1.0,
+  1.6448536269514715,
+  1.9599639845400536,
+  1.959964,
+  2.0,
+  2.5,
+  2.575829,
+  2.5758293035489,
+  3.0,
+  4.0,
+  4.112134067378679,
+  4.112135,
+  5.575829,
+  5.5758293035489,
+  7.0,
+  10.0,
+  14.0,
+  15.0,
+  25.0,
+  36.0,
+  48.040036,
+  48.04003601545995,
+  50.0,
+  51.95996398454005,
+  51.959964,
+  90.0,
+  95.0,
+  95.887865,
+  95.88786593262132,
+  99.0,
+  100.0,
+  104.11213406737868,
+  104.112135,
+  540.0,
+  1000.0,
+  2012.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}

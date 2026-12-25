@@ -1,0 +1,147 @@
+{
+ "calculadora": {
+  "id": "ph_concentracion",
+  "descripcion": "pH a partir de la concentración de H3O+ y a la inversa, con pOH.",
+  "fuente": "BOE, Real Decreto 243/2022 (Bachillerato), materia Química, saberes básicos, «Reacciones ácido-base»: «pH de disoluciones ácidas y básicas»",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "BOE, Real Decreto 243/2022 (Bachillerato), materia Química, saberes básicos, «Reacciones ácido-base»: «pH de disoluciones ácidas y básicas». https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521 (leído el 25/12/2026).",
+   "IAPWS R11-24, «Revised Release on the Ionization Constant of H2O» (junio de 2024): pKw = 13,99 a 25 °C (tabla 3). https://iapws.org/technical-guidance/release/Ionization.download (leído el 25/12/2026)."
+  ],
+  "formula": "pH = −log10([H3O+]/c°); [H3O+] = 10^(−pH) mol/L; pOH = pKw − pH",
+  "verificado_el": "2026-12-25",
+  "modulo": "ph_concentracion",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "h",
+     "h": 0.001
+    },
+    "esperado": 3,
+    "esperado_detalle": {
+     "poh": 11
+    },
+    "origen": "A mano: −log10(10^-3) = 3; 14 − 3 = 11"
+   },
+   {
+    "entrada": {
+     "modo": "h",
+     "h": 2e-05
+    },
+    "esperado": 4.69897,
+    "esperado_detalle": {
+     "poh": 9.30103
+    },
+    "origen": "A mano: 5 − log10(2) = 5 − 0,30103"
+   },
+   {
+    "entrada": {
+     "modo": "h",
+     "h": 0.5
+    },
+    "esperado": 0.30103,
+    "esperado_detalle": {
+     "poh": 13.69897
+    },
+    "origen": "A mano: −log10(0,5) = log10(2) = 0,30103"
+   },
+   {
+    "entrada": {
+     "modo": "ph",
+     "ph": 0
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "poh": 14,
+     "h": 1
+    },
+    "origen": "Caso límite: 10^0 = 1 mol/L; 14 − 0 = 14"
+   },
+   {
+    "entrada": {
+     "modo": "ph",
+     "ph": -1
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "poh": 15
+    },
+    "origen": "Caso límite (pH negativo): 10^1 = 10 mol/L; 14 − (−1) = 15"
+   },
+   {
+    "entrada": {
+     "modo": "ph",
+     "ph": 2
+    },
+    "esperado": 0.01,
+    "esperado_detalle": {
+     "poh": 12
+    },
+    "origen": "A mano: 10^-2 = 0,01 mol/L; 14 − 2 = 12"
+   },
+   {
+    "entrada": {
+     "modo": "h",
+     "h": 0.25,
+     "pkw": 13.99
+    },
+    "esperado": 0.60206,
+    "esperado_detalle": {
+     "poh": 13.38794
+    },
+    "origen": "A mano: 2·log10(2) = 0,60206; con pKw 13,99: 13,99 − 0,60206 = 13,38794"
+   }
+  ]
+ },
+ "cifras_citables": [
+  -1.0,
+  0.0,
+  1e-15,
+  1e-14,
+  2.0000000000000003e-14,
+  4.0931719691230156e-14,
+  1e-12,
+  1e-11,
+  4.999999999999999e-10,
+  2e-05,
+  0.001,
+  0.01,
+  0.25,
+  0.3010299956639812,
+  0.30103,
+  0.5,
+  0.6020599913279624,
+  0.60206,
+  1.0,
+  2.0,
+  3.0,
+  4.69897,
+  4.698970004336019,
+  9.301029995663981,
+  9.30103,
+  10.0,
+  11.0,
+  12.0,
+  13.38794,
+  13.387940008672038,
+  13.69897,
+  13.698970004336019,
+  13.99,
+  14.0,
+  15.0,
+  24.0,
+  25.0,
+  243.0,
+  2022.0,
+  2024.0,
+  2026.0,
+  5521.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}

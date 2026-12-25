@@ -1,0 +1,176 @@
+{
+ "calculadora": {
+  "id": "fuerza_conversion__de",
+  "descripcion": "Rechnet eine Kraft zwischen Newton, Kilonewton, Kilopond, Pound-force und Dyn mit exakten Faktoren um.",
+  "fuente": "Einheitenverordnung (EinhV), Anlage 1 (Newton als Einheit der Kraft); Kilopond, Pound-force und Dyn nach NIST SP 811, Anhang B.8",
+  "url_fuente": "https://www.gesetze-im-internet.de/einhv/BJNR022720985.html",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Einheitenverordnung (EinhV), Anlage 1 (geöffnet und gelesen am 25.12.2026): «Newton N Kraft»; Kilopond, Pound-force und Dyn nennt die Anlage nicht. https://www.gesetze-im-internet.de/einhv/BJNR022720985.html",
+   "NIST SP 811, Appendix B.8 (geöffnet und gelesen am 25.12.2026): «dyne (dyn) → newton (N): 1.0 E−05», «kilogram-force (kgf) → newton (N): 9.806 65 E+00», «pound-force (lbf) → newton (N): 4.448 222 E+00». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "NIST SP 811 (2008), footnote 23 & Table 10 (geöffnet und gelesen am 25.12.2026): «The exact conversion factor is 4.448 221 615 260 5 E+00», «1 kgf = 9.806 65 E+00 N exactly», «dyne — dyn — 1 dyn = 10−5 N». https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+   "BIPM, The International System of Units (SI), 9th edition (V4.01), Table 4 (geöffnet und gelesen am 25.12.2026): «force — newton — N — kg m s−2». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+  ],
+  "formula": "Alles läuft über das Newton: 1 kN = 1000 N; 1 kp = 9,80665 N; 1 lbf = 0,45359237 · 9,80665 N = 4,4482216152605 N; 1 dyn = 10^-5 N. Ergebnis = Wert · N(Ausgang) / N(Ziel)",
+  "verificado_el": "2026-12-25",
+  "modulo": "fuerza_conversion",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "valor": 10,
+     "de": "kgf",
+     "a": "N"
+    },
+    "esperado": 98.0665,
+    "esperado_detalle": {
+     "kN": 0.098067,
+     "lbf": 22.046226,
+     "dyn": 9806650
+    },
+    "origen": "10 · 9,80665 = 98,0665 N; en lbf, 10/0,45359237 = 22,046226 (la g se cancela); 1 N = 10^5 dyn"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "lbf",
+     "a": "N"
+    },
+    "esperado": 4.448222,
+    "esperado_detalle": {
+     "kgf": 0.453592
+    },
+    "origen": "0,45359237 · 9,80665 = 4,4482216152605 N (NIST SP 811, nota 23); en kgf, 0,45359237"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "kN",
+     "a": "lbf"
+    },
+    "esperado": 224.808943,
+    "esperado_detalle": {
+     "N": 1000,
+     "kgf": 101.971621,
+     "dyn": 100000000
+    },
+    "origen": "1000 / 4,4482216152605 = 224,808943; 1000 / 9,80665 = 101,971621; 1000 · 10^5 = 10^8 dyn"
+   },
+   {
+    "entrada": {
+     "valor": 500000,
+     "de": "dyn",
+     "a": "N"
+    },
+    "esperado": 5,
+    "esperado_detalle": {
+     "kN": 0.005
+    },
+    "origen": "500 000 · 10^-5 = 5 N (NIST SP 811: 1 dyn = 10^-5 N)"
+   },
+   {
+    "entrada": {
+     "valor": 100,
+     "de": "N",
+     "a": "kgf"
+    },
+    "esperado": 10.197162,
+    "esperado_detalle": {
+     "lbf": 22.480894
+    },
+    "origen": "100 / 9,80665 = 10,197162; 100 / 4,4482216152605 = 22,480894"
+   },
+   {
+    "entrada": {
+     "valor": 5,
+     "de": "lbf",
+     "a": "dyn"
+    },
+    "esperado": 2224110.80763,
+    "esperado_detalle": {
+     "N": 22.241108
+    },
+    "origen": "5 · 4,4482216152605 = 22,2411080763 N; · 10^5 = 2 224 110,80763 dyn"
+   },
+   {
+    "entrada": {
+     "valor": 0,
+     "de": "kgf",
+     "a": "N"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "lbf": 0,
+     "dyn": 0
+    },
+    "origen": "Caso límite: fuerza cero"
+   }
+  ],
+  "calculadora": "fuerza_conversion",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "cifras_citables": [
+  0.0,
+  0.0044482216152605,
+  0.005,
+  0.0222411080763025,
+  0.0980665,
+  0.098067,
+  0.1,
+  0.453592,
+  0.45359237,
+  0.5098581064889641,
+  1.0,
+  1.1240447154985524,
+  2.0,
+  2.26796185,
+  4.0,
+  4.4482216152605,
+  4.448222,
+  5.0,
+  9.0,
+  9.80665,
+  10.0,
+  10.197162,
+  10.197162129779283,
+  22.046226,
+  22.046226218487757,
+  22.241108,
+  22.2411080763025,
+  22.480894,
+  22.48089430997105,
+  23.0,
+  25.0,
+  65.0,
+  98.0665,
+  100.0,
+  101.971621,
+  101.97162129779282,
+  221.0,
+  222.0,
+  224.808943,
+  224.8089430997105,
+  260.0,
+  615.0,
+  811.0,
+  1000.0,
+  2008.0,
+  4448.0,
+  9806.0,
+  20126.0,
+  444822.16152605,
+  500000.0,
+  2224110.80763,
+  2224110.80763025,
+  9806650.0,
+  10000000.0,
+  41483022.0,
+  100000000.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}

@@ -1,0 +1,222 @@
+{
+ "calculadora": {
+  "id": "gasto_metabolico_caminar_correr",
+  "descripcion": "Gasto energético al caminar o correr según la velocidad, la pendiente, el peso y el tiempo (ecuaciones metabólicas del ACSM).",
+  "fuente": "Publicación científica (no organismo oficial): ecuaciones metabólicas del ACSM recogidas en Peterman et al. (2022); conversión de MET del Compendium (Herrmann et al., 2024)",
+  "url_fuente": "https://doi.org/10.1016/j.ijcrp.2022.200154",
+  "tipo_fuente": "publicacion_cientifica",
+  "referencias": [
+   "Peterman JE, Rouleau CR, Arena R, Aggarwal S, Wilton SB, Hauer T, MacDonald MK, Kaminsky LA (2022). Cardiorespiratory fitness estimations and their ability to predict all-cause mortality in patients with cardiovascular disease. International Journal of Cardiology. Cardiovascular Risk and Prevention 15:200154. https://doi.org/10.1016/j.ijcrp.2022.200154 (ecuaciones ACSM de caminar y correr, intervalos de velocidad y estado estable; texto abierto en Europe PMC el 25/12/2026)",
+   "Herrmann SD, Willis EA, Ainsworth BE et al. (2024). 2024 Adult Compendium of Physical Activities. Journal of Sport and Health Science 13(1):6-12. https://doi.org/10.1016/j.jshs.2023.10.010 (1 MET = 1 kcal/kg/h, conversión ya usada en la calculadora de calorías por actividad)"
+  ],
+  "formula": "Caminar: VO2 = 0,1·v + 1,8·v·p + 3,5; correr: VO2 = 0,2·v + 0,9·v·p + 3,5 (v en m/min, p = pendiente/100); kcal = VO2/3,5 × kg × horas",
+  "verificado_el": "2026-12-25",
+  "modulo": "gasto_metabolico_caminar_correr",
+  "avisos_obligatorios": [
+   "No sustituye a un profesional sanitario"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "caminar",
+     "velocidad": 4.8,
+     "pendiente": 0,
+     "peso": 70,
+     "minutos": 60,
+     "sistema": "metrico"
+    },
+    "esperado": 230.0,
+    "esperado_detalle": {
+     "vo2": 11.5,
+     "met": 3.2857,
+     "kcal_hora": 230.0
+    },
+    "origen": "A mano: 4,8 km/h = 80 m/min; VO2 = 0,1·80 + 3,5 = 11,5; MET = 11,5/3,5; kcal = 11,5/3,5 · 70 · 1 = 230"
+   },
+   {
+    "entrada": {
+     "modo": "caminar",
+     "velocidad": 4.8,
+     "pendiente": 10,
+     "peso": 70,
+     "minutos": 30,
+     "sistema": "metrico"
+    },
+    "esperado": 259.0,
+    "esperado_detalle": {
+     "vo2": 25.9,
+     "met": 7.4
+    },
+    "origen": "A mano: 8 + 1,8·80·0,10 + 3,5 = 25,9; MET 7,4; 7,4 · 70 · 0,5 = 259"
+   },
+   {
+    "entrada": {
+     "modo": "correr",
+     "velocidad": 12,
+     "pendiente": 0,
+     "peso": 70,
+     "minutos": 30,
+     "sistema": "metrico"
+    },
+    "esperado": 435.0,
+    "esperado_detalle": {
+     "vo2": 43.5,
+     "met": 12.4286
+    },
+    "origen": "A mano: 200 m/min; 0,2·200 + 3,5 = 43,5; 43,5/3,5 · 70 · 0,5 = 435"
+   },
+   {
+    "entrada": {
+     "modo": "correr",
+     "velocidad": 12,
+     "pendiente": 5,
+     "peso": 80,
+     "minutos": 45,
+     "sistema": "metrico"
+    },
+    "esperado": 900.0,
+    "esperado_detalle": {
+     "vo2": 52.5,
+     "met": 15.0
+    },
+    "origen": "A mano: 40 + 0,9·200·0,05 + 3,5 = 52,5; MET 15; 15 · 80 · 0,75 = 900"
+   },
+   {
+    "entrada": {
+     "modo": "caminar",
+     "velocidad": 1,
+     "pendiente": 0,
+     "peso": 20,
+     "minutos": 60,
+     "sistema": "metrico"
+    },
+    "esperado": 29.5238,
+    "esperado_detalle": {
+     "vo2": 5.1667
+    },
+    "origen": "Límite inferior, a mano: 16,6667 m/min; 1,6667 + 3,5 = 5,1667; 5,1667/3,5 · 20 = 29,5238"
+   },
+   {
+    "entrada": {
+     "modo": "correr",
+     "velocidad": 20,
+     "pendiente": 15,
+     "peso": 100,
+     "minutos": 60,
+     "sistema": "metrico"
+    },
+    "esperado": 3290.4762,
+    "esperado_detalle": {
+     "vo2": 115.1667
+    },
+    "origen": "Límites superiores, a mano: 333,333 m/min; 66,667 + 45 + 3,5 = 115,167; 115,167/3,5 · 100 = 3290,48"
+   },
+   {
+    "entrada": {
+     "modo": "caminar",
+     "velocidad": 3,
+     "pendiente": 0,
+     "peso": 154,
+     "minutos": 30,
+     "sistema": "imperial"
+    },
+    "esperado": 115.2251,
+    "esperado_detalle": {
+     "vo2": 11.5467
+    },
+    "origen": "A mano: 3 mph = 4,828032 km/h = 80,4672 m/min; VO2 = 11,54672; 154 lb = 69,8532 kg; 11,54672/3,5 · 69,8532 · 0,5 = 115,23"
+   },
+   {
+    "entrada": {
+     "modo": "correr",
+     "velocidad": 6,
+     "pendiente": 2,
+     "peso": 180,
+     "minutos": 20,
+     "sistema": "imperial"
+    },
+    "esperado": 300.0218,
+    "esperado_detalle": {
+     "vo2": 38.5837
+    },
+    "origen": "A mano: 160,9344 m/min; 32,1869 + 2,8968 + 3,5 = 38,5837; 180 lb = 81,6466 kg; 38,5837/3,5 · 81,6466 / 3 = 300,02"
+   }
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  0.1,
+  0.2,
+  0.9,
+  1.0,
+  1.4761904761904763,
+  1.8,
+  2.0,
+  3.0,
+  3.2857,
+  3.2857142857142856,
+  3.2990628571428573,
+  3.5,
+  4.8,
+  4.828032,
+  5.0,
+  5.166666666666667,
+  5.1667,
+  6.0,
+  7.3999999999999995,
+  7.4,
+  9.656064,
+  10.0,
+  11.023914057142859,
+  11.5,
+  11.5467,
+  11.54672,
+  12.0,
+  12.428571428571429,
+  12.4286,
+  13.0,
+  15.0,
+  20.0,
+  25.0,
+  25.9,
+  29.5238,
+  29.523809523809526,
+  30.0,
+  32.904761904761905,
+  38.583699200000005,
+  38.5837,
+  43.5,
+  45.0,
+  52.5,
+  60.0,
+  70.0,
+  80.0,
+  100.0,
+  115.16666666666667,
+  115.1667,
+  115.22508999158082,
+  115.2251,
+  154.0,
+  180.0,
+  230.0,
+  230.45017998316163,
+  259.0,
+  300.0217982313447,
+  300.0218,
+  435.0,
+  518.0,
+  870.0,
+  900.0,
+  900.0653946940341,
+  1200.0,
+  2022.0,
+  2024.0,
+  2026.0,
+  3290.4761904761904,
+  3290.4762,
+  200154.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}
