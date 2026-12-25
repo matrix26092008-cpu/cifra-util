@@ -22,7 +22,6 @@ The check lands on the table, someone says "let's just split it," and suddenly t
 
 The page also shows how each share breaks down between food and tip, which helps if one person wants to round up.
 
-### A worked check
 
 
 ### Other tables, other numbers

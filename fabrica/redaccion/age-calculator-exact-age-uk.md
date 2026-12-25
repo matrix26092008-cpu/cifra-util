@@ -1,7 +1,7 @@
 ---
 tema: calc-edad-exacta-gb
 titulo: Working out an exact age in years, months and days
-h1: Age Calculator: Exact Age in Years, Months and Days
+h1: Exact age calculator: years, months and days
 titulo_seo: Age Calculator: Exact Age in Years, Months and Days
 descripcion: Enter a date of birth and a reference date to see exact age in years, months and days, the total days lived and the days left until the next birthday.
 entradilla: Give a date of birth and the date you want to measure to, and the calculator returns the age broken down into years, months and days, plus the total number of days.

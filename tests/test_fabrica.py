@@ -100,6 +100,11 @@ class Calidad(unittest.TestCase):
         self.assertEqual(len(E6.c_cifras("Ha subido un 15,2 % y vale 3400 €", cit, CFG)), 2)
         self.assertEqual(len(E6.c_cifras("Hay 25.000 habitantes", cit, CFG)), 1)
 
+    def test_el_texto_pegado_a_un_subtitulo_no_se_pierde(self):
+        E5 = cargar_estacion("e5_construccion")
+        self.assertEqual(E5.md_a_html("### Uno\nTexto **a**\nsigue.\n- p1\n- p2\n### Dos\n\nFin."),
+                         "<h3>Uno</h3>\n<p>Texto <strong>a</strong> sigue.</p>\n<ul><li>p1</li><li>p2</li></ul>\n<h3>Dos</h3>\n<p>Fin.</p>")
+
     def test_citables_enormes_no_revientan(self):
         self.assertEqual(E6.c_cifras("Pesa 18,015 g", [18.015, 6.02214076e26], CFG), [])
         self.assertEqual(len(E6.c_cifras("Pesa 18,016 g", [18.015, 6.02214076e26], CFG)), 1)

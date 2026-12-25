@@ -56,17 +56,33 @@ def leer_redaccion(ruta: Path):
 
 
 def md_a_html(md: str) -> str:
-    out, lista = [], False
+    """Subtítulos, listas y párrafos. El texto o la lista pegados a un subtítulo (sin línea en blanco) no se pierden."""
+    out = []
     for bloque in re.split(r"\n\s*\n", md.strip()):
-        lineas = bloque.strip().splitlines()
-        if all(l.strip().startswith("- ") for l in lineas):
-            out.append("<ul>" + "".join(f"<li>{inline(l.strip()[2:])}</li>" for l in lineas) + "</ul>")
-        elif lineas[0].startswith("### "):
-            out.append(f"<h3>{inline(lineas[0][4:])}</h3>")
-        elif lineas[0].startswith("## "):
-            out.append(f"<h3>{inline(lineas[0][3:])}</h3>")
-        else:
-            out.append(f"<p>{inline(' '.join(l.strip() for l in lineas))}</p>")
+        parrafo, puntos = [], []
+
+        def cerrar():
+            if parrafo:
+                out.append(f"<p>{inline(' '.join(parrafo))}</p>")
+            if puntos:
+                out.append("<ul>" + "".join(f"<li>{inline(x)}</li>" for x in puntos) + "</ul>")
+            parrafo.clear()
+            puntos.clear()
+
+        for linea in (x.strip() for x in bloque.strip().splitlines()):
+            sub = re.match(r"#{2,4} +(.+)", linea)
+            if sub:
+                cerrar()
+                out.append(f"<h3>{inline(sub.group(1))}</h3>")
+            elif linea.startswith("- "):
+                if parrafo:
+                    cerrar()
+                puntos.append(linea[2:])
+            elif linea:
+                if puntos:
+                    cerrar()
+                parrafo.append(linea)
+        cerrar()
     return "\n".join(out)
 
 

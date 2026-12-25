@@ -22,7 +22,6 @@ Es ist reine Prozentrechnung, wie sie in den Bildungsstandards für den Mittlere
 
 Zusätzlich zeigt die Seite, wie sich der Anteil jeder Person aus dem Essen und aus dem Trinkgeld zusammensetzt. So sehen Sie auf einen Blick, wie viel jeder für die Mahlzeit und wie viel er für den Service beisteuert.
 
-### Ein durchgerechnetes Beispiel
 
 
 ### Weitere Fälle

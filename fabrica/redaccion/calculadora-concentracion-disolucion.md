@@ -19,7 +19,7 @@ Tres números: la masa de soluto en gramos, su masa molar en g/mol y el volumen 
 
 **Glucosa.** Con 9 g (M = 180) en 250 mL resultan 0,20 mol/L y 36 g/L, a partir de 0,05 moles.
 
-**Suero diluido.** Poco más de medio gramo de cloruro de sodio (M = 58,5) repartido en 1000 mL se queda en 0,01 mol/L, es decir, 0,58 g/L.
+**Suero diluido.** Poco más de medio gramo de cloruro de sodio (M = 58,5) repartido en 1000 mL se queda en 0,01 mol/L.
 
 Fíjate en que los gramos por litro de la glucosa son mayores que los de otras disoluciones con la misma molaridad: su molécula pesa más.
 

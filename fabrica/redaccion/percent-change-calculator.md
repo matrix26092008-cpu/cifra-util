@@ -37,7 +37,7 @@ Likewise, a change of "5 percentage points" is not the same as a "5 percent" cha
 
 ### Limits
 
-- Percent change is undefined when the starting value is zero, because it would require dividing by zero.
+- Percent change has no defined value when the starting value is zero, because it would require dividing by zero.
 - The tool works with any numbers, but it does not know what they represent, so it cannot tell you whether a result is reasonable.
 - Chains of several percent changes must be calculated one after another, or by multiplying their factors.
 - Results are rounded for display, so a calculation redone by hand may differ in the last decimal.

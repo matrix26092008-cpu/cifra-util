@@ -1,7 +1,7 @@
 ---
 tema: calc-angulo-conversion-us
 titulo: Switching between degrees, radians, gradians and DMS
-h1: Degrees to radians calculator with gradians and DMS
+h1: Degree and radian converter, plus gradians and DMS
 titulo_seo: Degrees to Radians Calculator, With Gradians and DMS
 descripcion: Convert degrees to radians and back, plus gradians and degrees-minutes-seconds. Includes the conversion factor, negative angles and solved examples.
 entradilla: Enter an angle in whatever form your problem gives it and read it back in every other common unit.
