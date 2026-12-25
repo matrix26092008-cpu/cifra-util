@@ -198,11 +198,15 @@ fn pantalla_inicio_y_procesos() {
 
     let exe = std::env::temp_dir().join("nexus-victima.exe");
     std::fs::copy(r"C:\Windows\System32\ping.exe", &exe).unwrap();
-    let mut child = std::process::Command::new(&exe).args(["-n", "60", "127.0.0.1"]).spawn().unwrap();
-    let kill = |name: &str| c.dispatch("closeProcess", json!({ "pid": child.id(), "name": name, "force": true }));
+    // Se lanza a través de cmd: los hijos directos de NEXUS BOOST están protegidos.
+    std::process::Command::new("cmd").args(["/c", "start", "/b", "", exe.to_str().unwrap(), "-n", "60", "127.0.0.1"]).stdout(std::process::Stdio::null()).status().unwrap();
+    let find = || c.plat.processes().into_iter().find(|p| p.name == "nexus-victima.exe").map(|p| p.pid);
+    let pid = find().expect("proceso de prueba");
+    let kill = |name: &str| c.dispatch("closeProcess", json!({ "pid": pid, "name": name, "force": true }));
     assert!(kill("otro.exe").is_err());
     kill("nexus-victima.exe").unwrap();
-    child.wait().unwrap();
+    std::thread::sleep(std::time::Duration::from_millis(500));
+    assert_eq!(find(), None);
     let lsass = c.plat.processes().into_iter().find(|p| p.name == "lsass.exe").unwrap();
     let e = c.dispatch("closeProcess", json!({ "pid": lsass.pid, "name": "lsass.exe", "force": true })).unwrap_err();
     println!("LSASS {e}");
