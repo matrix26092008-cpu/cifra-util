@@ -35,6 +35,7 @@ import json
 from html import escape, unescape
 import importlib.util
 import re
+import functools
 import subprocess
 import sys
 from pathlib import Path
@@ -186,15 +187,18 @@ def c_cifras(texto, citables, cfg, loc="es"):
     return fallos
 
 
+@functools.lru_cache(maxsize=20000)
 def shingles(texto, n):
+    """Grupos de n palabras seguidas. Con memoria: cada texto se compara con todos y sería la misma cuenta miles de veces."""
     w = normaliza(texto).split()
-    return {" ".join(w[i:i + n]) for i in range(max(0, len(w) - n + 1))}
+    return frozenset(" ".join(w[i:i + n]) for i in range(max(0, len(w) - n + 1)))
 
 
 def similitud(a, b):
     if not a or not b:
         return 0.0
-    return len(a & b) / len(a | b)
+    comunes = len(a & b)
+    return comunes / (len(a) + len(b) - comunes)
 
 
 def c_texto_unico(texto, otros, cfg):
