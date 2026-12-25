@@ -1,7 +1,7 @@
 import { RefreshCw, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { api, type Process } from "./api";
-import { num, size } from "./format";
+import { num, size, plural } from "./format";
 import { useLoad, useStore } from "./store";
 import { Button, Panel } from "./ui";
 
@@ -32,7 +32,7 @@ export function Processes({ title, sort }: { title: string; sort: "cpu" | "mem" 
     const force = windowed.length === 0;
     if (!(await confirm({
       title: `¿Cerrar ${g.name}?`,
-      body: force ? <p>No tiene ninguna ventana abierta, así que se forzará el cierre de sus {g.items.length} proceso(s). Se perderá lo que no hayas guardado en esa aplicación.</p> : <p>Se pedirá a la aplicación que se cierre, igual que al pulsar la X. Si tiene cambios sin guardar, te preguntará.</p>,
+      body: force ? <p>No tiene ninguna ventana abierta, así que se forzará el cierre de sus {plural(g.items.length, "proceso", "procesos")}. Se perderá lo que no hayas guardado en esa aplicación.</p> : <p>Se pedirá a la aplicación que se cierre, igual que al pulsar la X. Si tiene cambios sin guardar, te preguntará.</p>,
       action: force ? "Forzar cierre" : "Cerrar", danger: force,
     }))) return;
     setBusy(true);

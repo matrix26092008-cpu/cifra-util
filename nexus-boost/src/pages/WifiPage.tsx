@@ -3,7 +3,7 @@ import { RotateCcw } from "lucide-react";
 import { useEffect, useState } from "react";
 import { api, type DnsResult, type NetworkTest } from "../api";
 import { Chart } from "../Chart";
-import { dateTime, ms, num, speed } from "../format";
+import { dateTime, ms, num, speed, plural } from "../format";
 import { useLoad, useStore } from "../store";
 import { Button, Findings, Optimizations, Page, Panel, Specs } from "../ui";
 
@@ -27,7 +27,7 @@ export function WifiPage() {
   };
   const restore = async () => {
     if (!(await confirm({ title: "¿Restaurar los ajustes de red?", body: <p>Vuelven a su valor original el DNS, la energía del adaptador WiFi, los parámetros del adaptador y las prioridades de tráfico.</p>, action: "Restaurar red" }))) return;
-    await run(api("restoreNetwork"), (r) => (r.restored ? `${r.restored} valor(es) de red restaurados` : "No había cambios de red que restaurar"));
+    await run(api("restoreNetwork"), (r) => (r.restored ? plural(r.restored, "valor de red restaurado", "valores de red restaurados") : "No había cambios de red que restaurar"));
     await reloadNet();
     setKey((k) => k + 1);
   };

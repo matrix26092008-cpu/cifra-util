@@ -32,3 +32,5 @@ export function segments(v: (number | null)[]): [number, number][][] {
   if (cur.length) out.push(cur);
   return out;
 }
+
+export const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;

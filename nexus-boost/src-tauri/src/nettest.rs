@@ -7,7 +7,7 @@ use std::collections::VecDeque;
 use std::io::Read;
 use std::net::{IpAddr, Ipv4Addr, SocketAddr, TcpStream, UdpSocket};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 const TIMEOUT: Duration = Duration::from_millis(1000);
@@ -202,6 +202,7 @@ fn agent() -> ureq::Agent {
         .timeout_connect(Some(Duration::from_secs(5)))
         .timeout_global(Some(Duration::from_secs(20)))
         .user_agent("nexus-boost")
+        .http_status_as_error(false) // para leer Retry-After
         .tls_config(ureq::tls::TlsConfig::builder().provider(ureq::tls::TlsProvider::NativeTls).root_certs(ureq::tls::RootCerts::PlatformVerifier).build())
         .build()
         .into()
@@ -227,57 +228,97 @@ impl Read for Upload {
 
 /// Mbps medidos con 4 conexiones durante `secs`, descartando el arranque de TCP.
 /// Ejecuta `during` a la vez para medir la latencia con la línea cargada.
-fn throughput(up: bool, secs: u64, during: impl FnOnce() -> Vec<f64>) -> R<(f64, Vec<f64>)> {
+///
+/// El servidor tiene una cuota por IP y hora, así que en líneas muy rápidas puede rechazar una petición
+/// a mitad de prueba. Para gastar menos, se para al pasar de `ENOUGH` bytes. La medida se cierra en ese instante (hasta entonces las 4 conexiones iban
+/// completas) y solo vale si ya cubre `MIN_WINDOW`.
+const DOWN_CHUNK: u64 = 90_000_000;
+const MIN_WINDOW: f64 = 2.0;
+const ENOUGH: u64 = 300_000_000;
+const SPEED_HOST: &str = "https://speed.cloudflare.com";
+
+fn check(r: &ureq::http::Response<ureq::Body>) -> R<()> {
+    if r.status().is_success() {
+        return Ok(());
+    }
+    if r.status().as_u16() != 429 {
+        return Err(format!("el servidor de prueba respondió {}", r.status().as_u16()));
+    }
+    let wait = r.headers().get("retry-after").and_then(|v| v.to_str().ok()?.parse::<u64>().ok());
+    Err(match wait {
+        Some(s) => format!("el servidor de prueba ha limitado las peticiones desde tu red. Podrás repetirla en unos {} min.", s.div_ceil(60).max(1)),
+        None => "el servidor de prueba ha limitado las peticiones desde tu red. Repítela más tarde.".into(),
+    })
+}
+
+fn throughput(host: &str, up: bool, secs: u64, during: impl FnOnce() -> Vec<f64>) -> R<(f64, Vec<f64>)> {
     let bytes = Arc::new(AtomicU64::new(0));
     let stop = Arc::new(AtomicBool::new(false));
-    let mut last_err = None;
-    let (mbps, lat) = std::thread::scope(|s| {
+    // Primer fallo: cuándo, bytes hasta entonces y motivo.
+    let failed: Arc<Mutex<Option<(Instant, u64, String)>>> = Default::default();
+    let (mbps, window, lat) = std::thread::scope(|s| {
         let hs: Vec<_> = (0..4)
             .map(|_| {
-                let (bytes, stop) = (bytes.clone(), stop.clone());
-                s.spawn(move || -> Result<(), ureq::Error> {
+                let (bytes, stop, failed) = (bytes.clone(), stop.clone(), failed.clone());
+                let run = move |bytes: &Arc<AtomicU64>, stop: &Arc<AtomicBool>| -> R<()> {
                     let ag = agent();
                     while !stop.load(Ordering::Relaxed) {
                         if up {
                             let mut body = Upload { left: 25_000_000, sent: bytes.clone(), stop: stop.clone() };
-                            ag.post("https://speed.cloudflare.com/__up").send(ureq::SendBody::from_reader(&mut body))?;
+                            let r = ag.post(format!("{host}/__up")).send(ureq::SendBody::from_reader(&mut body)).map_err(|e| e.to_string())?;
+                            check(&r)?;
                         } else {
-                            let mut r = ag.get("https://speed.cloudflare.com/__down?bytes=25000000").call()?;
+                            let mut r = ag.get(format!("{host}/__down?bytes={DOWN_CHUNK}")).call().map_err(|e| e.to_string())?;
+                            check(&r)?;
                             let mut rd = r.body_mut().as_reader();
                             let mut b = [0u8; 65536];
                             while !stop.load(Ordering::Relaxed) {
                                 match rd.read(&mut b) {
                                     Ok(0) => break,
                                     Ok(n) => bytes.fetch_add(n as u64, Ordering::Relaxed),
-                                    Err(_) => return Ok(()),
+                                    Err(e) => return Err(e.to_string()),
                                 };
                             }
                         }
                     }
                     Ok(())
+                };
+                s.spawn(move || {
+                    if let Err(e) = run(&bytes, &stop) {
+                        if !stop.load(Ordering::Relaxed) {
+                            let mut f = failed.lock().unwrap();
+                            if f.is_none() {
+                                *f = Some((Instant::now(), bytes.load(Ordering::Relaxed), e));
+                            }
+                        }
+                    }
                 })
             })
             .collect();
         std::thread::sleep(Duration::from_millis(1500));
         let (t, b0) = (Instant::now(), bytes.load(Ordering::Relaxed));
-        let lat = during();
-        std::thread::sleep(Duration::from_secs(secs).saturating_sub(t.elapsed()));
-        let mbps = (bytes.load(Ordering::Relaxed) - b0) as f64 * 8.0 / 1e6 / t.elapsed().as_secs_f64();
+        let mut lat = during();
+        let lat_end = Instant::now();
+        while t.elapsed().as_secs() < secs && failed.lock().unwrap().is_none() {
+            if t.elapsed().as_secs_f64() >= MIN_WINDOW && bytes.load(Ordering::Relaxed) >= ENOUGH {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(50));
+        }
+        let (end, b1) = failed.lock().unwrap().as_ref().map(|f| (f.0, f.1)).unwrap_or_else(|| (Instant::now(), bytes.load(Ordering::Relaxed)));
         stop.store(true, Ordering::Relaxed);
         for h in hs {
-            if let Ok(Err(e)) = h.join() {
-                last_err = Some(e.to_string());
-            }
+            let _ = h.join();
         }
-        (mbps, lat)
+        if end < lat_end {
+            lat.clear(); // parte de las muestras se tomó ya sin carga
+        }
+        let window = end.saturating_duration_since(t).as_secs_f64();
+        (b1.saturating_sub(b0) as f64 * 8.0 / 1e6 / window.max(1e-3), window, lat)
     });
-    // Si una conexión falla, el total quedaría por debajo de la velocidad real: no se da una cifra.
-    if let Some(e) = last_err {
-        return Err(if e.contains("429") {
-            "el servidor de prueba limita las peticiones desde tu red. Espera unos minutos y repite.".into()
-        } else {
-            format!("no se pudo medir ({e})")
-        });
+    let err = failed.lock().unwrap().take().map(|f| f.2);
+    if let Some(e) = err.filter(|_| window < MIN_WINDOW) {
+        return Err(e);
     }
     if mbps < 0.01 {
         return Err("no ha circulado tráfico".into());
@@ -320,7 +361,7 @@ pub fn full(p: &dyn Platform, target: Ipv4Addr, gateway: Option<Ipv4Addr>, speed
     t.internet = latency(p, target, 40);
     if speed {
         step("Velocidad de descarga");
-        match throughput(false, 7, || series(p, target, 25, 100).0.into_iter().flatten().collect()) {
+        match throughput(SPEED_HOST, false, 7, || series(p, target, 25, 100).0.into_iter().flatten().collect()) {
             Ok((m, l)) => {
                 t.down_mbps = Some(m);
                 t.loaded_ping = stats::median(&l);
@@ -328,7 +369,7 @@ pub fn full(p: &dyn Platform, target: Ipv4Addr, gateway: Option<Ipv4Addr>, speed
             Err(e) => t.errors.push(format!("Descarga: {e}")),
         }
         step("Velocidad de subida");
-        match throughput(true, 6, Vec::new) {
+        match throughput(SPEED_HOST, true, 6, Vec::new) {
             Ok((m, _)) => t.up_mbps = Some(m),
             Err(e) => t.errors.push(format!("Subida: {e}")),
         }
@@ -385,5 +426,63 @@ mod tests {
         assert!(advice(&t)[0].contains("bufferbloat"));
         let t = NetworkTest { internet: l(20.0, 0.0), gateway: Some(l(2.0, 10.0)), ..Default::default() };
         assert!(advice(&t)[0].contains("red local"));
+    }
+
+    /// Servidor local que envía 25 Mb/s por conexión y rechaza las peticiones pasado `cut`.
+    fn server(cut: Duration) -> String {
+        use std::io::{BufRead, BufReader, Write};
+        let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let host = format!("http://{}", l.local_addr().unwrap());
+        let start = Instant::now();
+        std::thread::spawn(move || {
+            for c in l.incoming().flatten() {
+                std::thread::spawn(move || -> std::io::Result<()> {
+                    let mut rd = BufReader::new(c.try_clone()?);
+                    let mut c = c;
+                    loop {
+                        let mut line = String::new();
+                        while line != "\r\n" {
+                            line.clear();
+                            if rd.read_line(&mut line)? == 0 {
+                                return Ok(());
+                            }
+                        }
+                        if start.elapsed() > cut {
+                            c.write_all(b"HTTP/1.1 429 Too Many Requests\r\nRetry-After: 3494\r\nContent-Length: 0\r\n\r\n")?;
+                            continue;
+                        }
+                        // 0,5 s por respuesta: 50 bloques de 31 250 bytes, uno cada 10 ms.
+                        c.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 1562500\r\n\r\n")?;
+                        let t = Instant::now();
+                        for i in 1..=50u64 {
+                            c.write_all(&[0u8; 31_250])?;
+                            std::thread::sleep(Duration::from_millis(10 * i).saturating_sub(t.elapsed()));
+                        }
+                    }
+                });
+            }
+        });
+        host
+    }
+    #[test]
+    fn descarga_mide_la_velocidad_real() {
+        let (m, l) = throughput(&server(Duration::from_secs(60)), false, 4, || vec![1.0]).unwrap();
+        assert!((m - 100.0).abs() < 8.0, "{m}");
+        assert_eq!(l, [1.0]);
+    }
+    #[test]
+    fn corte_tardio_no_rebaja_la_cifra() {
+        let slow = || {
+            std::thread::sleep(Duration::from_secs(5));
+            vec![1.0]
+        };
+        let (m, l) = throughput(&server(Duration::from_millis(4200)), false, 6, slow).unwrap();
+        assert!((m - 100.0).abs() < 8.0, "{m}");
+        assert!(l.is_empty(), "latencia tomada en parte sin carga");
+    }
+    #[test]
+    fn corte_temprano_no_da_cifra() {
+        let e = throughput(&server(Duration::from_millis(800)), false, 4, Vec::new).unwrap_err();
+        assert!(e.contains("59 min"), "{e}");
     }
 }

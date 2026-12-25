@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { api, type Boost, type Finding, type Optimization, type Status } from "../api";
 import type { Go } from "../App";
 import { Spark } from "../Chart";
-import { cleanCpu, gb, ms, num } from "../format";
+import { cleanCpu, gb, ms, num, plural } from "../format";
 import { useLoad, useStore } from "../store";
 import { Button, ChangeSummary, ComparisonTable, Findings, OptRow, Panel, Specs, STATUS } from "../ui";
 
@@ -15,7 +15,7 @@ export function useRestore(after?: () => void) {
   const { confirm, run } = useStore();
   return async () => {
     if (!(await confirm({ title: "¿Restaurar los valores originales?", body: <p>Se desactivará el perfil activo y se desharán todos los cambios hechos por NEXUS BOOST: energía, Windows, red, pantalla e inicio automático.</p>, action: "Restaurar todo", danger: true }))) return;
-    await run(api("restoreDefaults"), (r) => (r.restored ? `${r.restored} valor(es) restaurados` : "No había cambios que restaurar"));
+    await run(api("restoreDefaults"), (r) => (r.restored ? plural(r.restored, "valor restaurado", "valores restaurados") : "No había cambios que restaurar"));
     after?.();
   };
 }
@@ -47,7 +47,7 @@ export function Dashboard({ go }: { go: Go }) {
   };
   const apply = async () => {
     const items = result!.optimizations.filter((o) => picked.has(o.id));
-    if (!(await confirm({ title: `¿Aplicar ${items.length} optimización(es)?`, body: <ChangeSummary items={items} />, action: "Autorizar y aplicar" }))) return;
+    if (!(await confirm({ title: `¿Aplicar ${plural(items.length, "optimización", "optimizaciones")}?`, body: <ChangeSummary items={items} />, action: "Autorizar y aplicar" }))) return;
     setPhase("applying");
     const b = await run(api("boost", { ids: items.map((o) => o.id), baseline: result!.baseline }));
     if (!b) return setPhase("ready");
@@ -62,7 +62,7 @@ export function Dashboard({ go }: { go: Go }) {
   const ram = now ? (now.ramUsed / now.ramTotal) * 100 : null;
   const critical = health?.filter((f) => f.level === "critical").length ?? 0;
   const warnings = health?.filter((f) => f.level === "warning").length ?? 0;
-  const [tone, state] = !health ? ["", "Comprobando el equipo"] : critical ? ["critical", `${critical} problema(s) importante(s)`] : warnings ? ["warning", `${warnings} aviso(s) que revisar`] : ["good", "Todo en orden"];
+  const [tone, state] = !health ? ["", "Comprobando el equipo"] : critical ? ["critical", plural(critical, "problema importante", "problemas importantes")] : warnings ? ["warning", plural(warnings, "aviso que revisar", "avisos que revisar")] : ["good", "Todo en orden"];
   const running = phase === "analyzing" || phase === "applying";
   const done = STEPS.filter(([id]) => id in steps).length;
 
@@ -90,7 +90,7 @@ export function Dashboard({ go }: { go: Go }) {
       {boost && (
         <Panel title="Resultado" note={boost.restart ? "Algunos cambios necesitan reiniciar Windows: vuelve a medir después." : undefined}>
           {boost.outcomes.filter((o) => o.error).map((o) => <p key={o.id} className="error">{o.label}: {o.error}</p>)}
-          <p>{boost.outcomes.filter((o) => !o.error && o.changed).length} ajuste(s) aplicados y verificados.</p>
+          <p>{plural(boost.outcomes.filter((o) => !o.error && o.changed).length, "ajuste aplicado y verificado", "ajustes aplicados y verificados")}.</p>
           {boost.comparison && <>
             <ComparisonTable rows={boost.comparison} />
             <p className="muted">Medición en reposo de 8 segundos. {boost.comparison.some((c) => c.verdict === "improved") ? "Solo se marca como mejora lo que supera el ruido de la medida." : "No se ha medido una mejora clara en reposo."} Para comprobar el efecto en un juego, compara dos mediciones en Monitorización.</p>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { listen } from "@tauri-apps/api/event";
 import { api, type Display, type Mode } from "../api";
-import { num } from "../format";
+import { num, plural } from "../format";
 import { useLoad, useStore } from "../store";
 import { Optimizations, Page, Panel, Specs } from "../ui";
 
@@ -21,7 +21,7 @@ export function DisplayPage() {
     await reload();
   };
   return (
-    <Page title="Display Boost" intro={d ? `${d.items.length} pantalla(s) conectada(s)` : "Leyendo los monitores"} actions={hw.canOptimize && <button onClick={() => run(api("openLink", { id: "win-display" }))}>Pantalla avanzada de Windows</button>}>
+    <Page title="Display Boost" intro={d ? plural(d.items.length, "pantalla conectada", "pantallas conectadas") : "Leyendo los monitores"} actions={hw.canOptimize && <button onClick={() => run(api("openLink", { id: "win-display" }))}>Pantalla avanzada de Windows</button>}>
       {err && <p className="error">{err}</p>}
       {d?.items.length === 0 && <Panel><p className="empty">No se ha detectado ningún monitor en este sistema.</p></Panel>}
       {d?.items.map((x) => <Screen key={x.device} x={x} change={change} />)}

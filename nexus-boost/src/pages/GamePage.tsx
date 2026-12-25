@@ -1,7 +1,7 @@
 import { Trash2 } from "lucide-react";
 import { useState } from "react";
 import { api } from "../api";
-import { num } from "../format";
+import { num, plural } from "../format";
 import { useLoad, useStore } from "../store";
 import { Button, Page, Panel } from "../ui";
 
@@ -25,7 +25,7 @@ export function GamePage() {
     <Page title="Game Mode" intro="Perfiles temporales: se aplican al jugar y se restauran al cerrar el juego.">
       <Panel>
         <p className="game-now">{game ? <><i className="live" /><b>{game.game.name}</b> en ejecución{now?.fps ? ` · ${num(now.fps.fps)} FPS` : ""}</> : "Ningún juego en ejecución"}</p>
-        {session && <p className="muted">{PROFILE[session.profile]} activo{session.game ? ` hasta que cierres ${session.game}` : ". Se ligará al primer juego que abras"}. {session.eco.length > 0 && `${session.eco.length} proceso(s) en modo eficiencia.`}</p>}
+        {session && <p className="muted">{PROFILE[session.profile]} activo{session.game ? ` hasta que cierres ${session.game}` : ". Se ligará al primer juego que abras"}. {session.eco.length > 0 && `${plural(session.eco.length, "proceso", "procesos")} en modo eficiencia.`}</p>}
         {session?.notes.map((n) => <p key={n} className="muted">{n}</p>)}
       </Panel>
       <div className="profiles">{PROFILES.map(([id, text, items]) => (
