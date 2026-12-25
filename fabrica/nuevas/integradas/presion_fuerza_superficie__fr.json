@@ -1,0 +1,134 @@
+{
+ "formula": {
+  "id": "presion_fuerza_superficie__fr",
+  "descripcion": "Pression exercée par une force sur une surface et différence de pression dans un liquide au repos.",
+  "fuente": "Ministère de l’Éducation nationale, programme de physique-chimie de première générale (spécialité) : « Exploiter la relation F = P.S » et « loi fondamentale de la statique des fluides : P2-P1 = ρg(z1-z2) »",
+  "url_fuente": "https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/43/2/spe635_annexe_1063432.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Programme de physique-chimie de première générale (spécialité) : « Exploiter la relation F = P.S pour déterminer la force pressante exercée par un fluide sur une surface plane S soumise à la pression P » et « loi fondamentale de la statique des fluides : P2-P1 = ρg(z1-z2) ». https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/43/2/spe635_annexe_1063432.pdf (lu le 25/12/2026)."
+  ],
+  "formula": "p = F/S ; Δp = ρ·g·h",
+  "verificado_el": "2026-12-25",
+  "modulo": "presion_fuerza_superficie",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "sup",
+     "f": 600,
+     "s": 0.03
+    },
+    "esperado": 20000,
+    "esperado_detalle": {
+     "kpa": 20,
+     "bar": 0.2
+    },
+    "origen": "A mano: 600/0,03 = 20 000 Pa"
+   },
+   {
+    "entrada": {
+     "modo": "sup",
+     "f": 600,
+     "s": 300,
+     "uni": "cm2"
+    },
+    "esperado": 20000,
+    "esperado_detalle": {
+     "kpa": 20
+    },
+    "origen": "A mano: 300 cm² = 0,03 m²; 600/0,03 = 20 000 Pa"
+   },
+   {
+    "entrada": {
+     "modo": "sup",
+     "f": 10,
+     "s": 1,
+     "uni": "cm2"
+    },
+    "esperado": 100000,
+    "esperado_detalle": {
+     "bar": 1
+    },
+    "origen": "A mano: 10 N sobre 0,0001 m² = 100 000 Pa = 1 bar"
+   },
+   {
+    "entrada": {
+     "modo": "sup",
+     "f": 500,
+     "s": 2
+    },
+    "esperado": 250,
+    "esperado_detalle": {
+     "kpa": 0.25
+    },
+    "origen": "A mano: 500/2 = 250 Pa"
+   },
+   {
+    "entrada": {
+     "modo": "hid",
+     "rho": 1000,
+     "h": 10,
+     "g": 9.81
+    },
+    "esperado": 98100,
+    "esperado_detalle": {
+     "kpa": 98.1
+    },
+    "origen": "A mano: 1000·9,81·10 = 98 100 Pa"
+   },
+   {
+    "entrada": {
+     "modo": "hid",
+     "rho": 1025,
+     "h": 30,
+     "g": 9.8
+    },
+    "esperado": 301350,
+    "esperado_detalle": {
+     "bar": 3.0135
+    },
+    "origen": "A mano: 1025·9,8 = 10 045; ·30 = 301 350 Pa"
+   },
+   {
+    "entrada": {
+     "modo": "hid",
+     "rho": 13600,
+     "h": 0.76,
+     "g": 9.81
+    },
+    "esperado": 101396.16,
+    "esperado_detalle": {
+     "kpa": 101.39616
+    },
+    "origen": "Columna de mercurio de 760 mm, a mano: 13 600·9,81 = 133 416; ·0,76 = 101 396,16 Pa"
+   }
+  ],
+  "calculadora": "presion_fuerza_superficie",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "tema": {
+  "id": "calc-pression-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "presion_fuerza_superficie__fr",
+  "slug": "calculateur-pression-force-surface",
+  "titulo_provisional": "Calculateur de pression : F = P·S et statique des fluides",
+  "palabras_clave": [
+   "calcul pression force surface",
+   "formule pression f = p x s",
+   "calcul pression hydrostatique",
+   "loi fondamentale de la statique des fluides",
+   "calculateur de pression en pascal",
+   "force pressante calcul",
+   "pression dans un liquide profondeur"
+  ],
+  "grupo": "presion_fuerza_superficie",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "dominios_nuevos": []
+}

@@ -1,0 +1,147 @@
+{
+ "formula": {
+  "id": "almacenamiento_datos_conversion__de",
+  "descripcion": "Rechnet Datenmengen zwischen Bit, Byte, kB, MB, GB, TB (dezimal) und KiB, MiB, GiB, TiB (binär) um.",
+  "fuente": "BIPM: The International System of Units (SI), 9. Ausgabe, Kapitel 3 (SI-Vorsätze und binäre Vorsätze); 1 Byte = 8 bit nach NIST",
+  "url_fuente": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "BIPM, The International System of Units (SI), 9th edition (V4.01), chapter 3 (geöffnet und gelesen am 25.12.2026): «The SI prefixes refer strictly to powers of 10. They should not be used to indicate powers of 2 (for example, one kilobit represents 1000 bits and not 1024 bits)»; kibi (Ki) 2^10, mebi (Mi) 2^20, gibi (Gi) 2^30, tebi (Ti) 2^40. https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+   "NIST, Definitions of the SI units: The binary prefixes (geöffnet und gelesen am 25.12.2026): «one byte 1 B = 2^3 bit = 8 bit», «one mebibyte 1 MiB = 2^20 B = 1 048 576 B», «one megabyte 1 MB = 10^6 B», «one gibibyte 1 GiB = 2^30 B = 1 073 741 824 B», «one gigabyte 1 GB = 10^9 B»; kibi (2^10), mebi (2^20), gibi (2^30), tebi (2^40). https://physics.nist.gov/cuu/Units/binary.html",
+   "NIST SP 811 (2008) (geöffnet und gelesen am 25.12.2026): «one kibibyte would be written: 1 KiB = 2^10 B = 1024 B, where B denotes a byte». https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf"
+  ],
+  "formula": "Alles läuft über das Byte: 1 B = 8 bit; 1 kB = 10^3 B, 1 MB = 10^6 B, 1 GB = 10^9 B, 1 TB = 10^12 B; 1 KiB = 2^10 B, 1 MiB = 2^20 B, 1 GiB = 2^30 B, 1 TiB = 2^40 B. Ergebnis = Wert · B(Ausgang) / B(Ziel)",
+  "verificado_el": "2026-12-25",
+  "modulo": "almacenamiento_datos_conversion",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "TB",
+     "a": "GiB"
+    },
+    "esperado": 931.322575,
+    "esperado_detalle": {
+     "GB": 1000,
+     "TiB": 0.909495
+    },
+    "origen": "10^12 / 1 073 741 824 = 931,322575; 10^12 / 1 099 511 627 776 = 0,909495"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "GiB",
+     "a": "MB"
+    },
+    "esperado": 1073.741824,
+    "esperado_detalle": {
+     "MiB": 1024,
+     "KiB": 1048576
+    },
+    "origen": "2^30 = 1 073 741 824 B; / 10^6 = 1073,741824 MB"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "MiB",
+     "a": "bit"
+    },
+    "esperado": 8388608,
+    "esperado_detalle": {
+     "B": 1048576,
+     "kB": 1048.576
+    },
+    "origen": "2^20 · 8 = 8 388 608 bit (NIST: 1 B = 8 bit)"
+   },
+   {
+    "entrada": {
+     "valor": 500,
+     "de": "GB",
+     "a": "GiB"
+    },
+    "esperado": 465.661287,
+    "esperado_detalle": {
+     "TB": 0.5
+    },
+    "origen": "500 · 10^9 / 1 073 741 824 = 465,661287"
+   },
+   {
+    "entrada": {
+     "valor": 1536,
+     "de": "KiB",
+     "a": "MiB"
+    },
+    "esperado": 1.5,
+    "esperado_detalle": {
+     "B": 1572864,
+     "MB": 1.572864
+    },
+    "origen": "1536 / 1024 = 1,5; 1536 · 1024 = 1 572 864 B"
+   },
+   {
+    "entrada": {
+     "valor": 4,
+     "de": "TiB",
+     "a": "TB"
+    },
+    "esperado": 4.398047,
+    "esperado_detalle": {
+     "GiB": 4096
+    },
+    "origen": "4 · 1 099 511 627 776 = 4 398 046 511 104 B; / 10^12 = 4,398047"
+   },
+   {
+    "entrada": {
+     "valor": 100,
+     "de": "bit",
+     "a": "B"
+    },
+    "esperado": 12.5,
+    "esperado_detalle": {
+     "kB": 0.0125
+    },
+    "origen": "100 / 8 = 12,5 B"
+   },
+   {
+    "entrada": {
+     "valor": 0,
+     "de": "MB",
+     "a": "MiB"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "bit": 0
+    },
+    "origen": "Caso límite: cero datos"
+   }
+  ],
+  "calculadora": "almacenamiento_datos_conversion",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-conversor-almacenamiento-datos-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "almacenamiento_datos_conversion__de",
+  "slug": "datenmengen-umrechnen-mb-mib-gb-gib",
+  "titulo_provisional": "Datenmengen umrechnen: MB, MiB, GB und GiB",
+  "palabras_clave": [
+   "datenmengen umrechnen",
+   "byte umrechner",
+   "gb in gib",
+   "tb in gib",
+   "mb in mib",
+   "gib in gb",
+   "bit in byte",
+   "speichergrößen umrechnen"
+  ],
+  "grupo": "almacenamiento_datos_conversion",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": []
+}

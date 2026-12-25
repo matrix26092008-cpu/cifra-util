@@ -1,0 +1,150 @@
+{
+ "formula": {
+  "id": "intervalo_confianza__fr",
+  "descripcion": "Intervalle de confiance d’une moyenne (σ connu) et d’une proportion.",
+  "fuente": "Ministère de l’Enseignement supérieur, programme de mathématiques du BTS (arrêté du 4 juin 2013, BO n° 27 du 4 juillet 2013) : « Intervalle de confiance d’une proportion et d’une moyenne »",
+  "url_fuente": "https://cache.media.education.gouv.fr/file/27/64/1/bts-mathematique_259641.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Programme de mathématiques du BTS, BO n° 27 du 4 juillet 2013 : « Intervalle de confiance d’une proportion et d’une moyenne » ; moyenne « dans le cas d’une loi normale quand l’écart type de la population est connu ou dans le cas de grands échantillons ». https://cache.media.education.gouv.fr/file/27/64/1/bts-mathematique_259641.pdf (lu le 25/12/2026).",
+   "NIST/SEMATECH e-Handbook, 7.1.4: Ȳ ± z·σ/√N. https://www.itl.nist.gov/div898/handbook/prc/section1/prc14.htm (lu le 25/12/2026).",
+   "NIST/SEMATECH e-Handbook, 7.2.4.1 (Wilson; p̂ ± z·√(p̂(1 − p̂)/n)). https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm (lu le 25/12/2026)."
+  ],
+  "formula": "Media: x̄ ± z·σ/√n; proporción: p̂ ± z·√(p̂(1 − p̂)/n) (Wald) o intervalo de Wilson",
+  "verificado_el": "2026-12-25",
+  "modulo": "intervalo_confianza",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "tipo": "media",
+     "media": 50,
+     "sigma": 10,
+     "n": 100,
+     "confianza": 95
+    },
+    "esperado": 1.959964,
+    "esperado_detalle": {
+     "inferior": 48.040036,
+     "superior": 51.959964
+    },
+    "origen": "A mano: z = 1,959964 (tabla normal); 10/√100 = 1"
+   },
+   {
+    "entrada": {
+     "tipo": "media",
+     "media": 100,
+     "sigma": 15,
+     "n": 36,
+     "confianza": 90
+    },
+    "esperado": 4.112135,
+    "esperado_detalle": {
+     "inferior": 95.887865,
+     "superior": 104.112135
+    },
+    "origen": "A mano: z = 1,644854; 15/6 = 2,5"
+   },
+   {
+    "entrada": {
+     "tipo": "media",
+     "media": -3,
+     "sigma": 2,
+     "n": 4,
+     "confianza": 99
+    },
+    "esperado": 2.575829,
+    "esperado_detalle": {
+     "inferior": -5.575829,
+     "superior": -0.424171
+    },
+    "origen": "A mano: z = 2,575829; 2/2 = 1"
+   },
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "exitos": 540,
+     "n": 1000,
+     "confianza": 95,
+     "metodo": "wald"
+    },
+    "esperado": 0.03089,
+    "esperado_detalle": {
+     "inferior": 0.50911,
+     "superior": 0.57089
+    },
+    "origen": "Con bc: 1,959964·√(0,54·0,46/1000)"
+   },
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "exitos": 50,
+     "n": 100,
+     "confianza": 95,
+     "metodo": "wilson"
+    },
+    "esperado": 0.096168,
+    "esperado_detalle": {
+     "inferior": 0.403832,
+     "superior": 0.596168
+    },
+    "origen": "Con bc: fórmula de Wilson (NIST 7.2.4.1) con p = 0,5 y n = 100"
+   },
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "exitos": 0,
+     "n": 10,
+     "confianza": 95,
+     "metodo": "wilson"
+    },
+    "esperado": 0.138766,
+    "esperado_detalle": {
+     "inferior": 0,
+     "superior": 0.277533
+    },
+    "origen": "Caso límite, con bc: con 0 éxitos el límite superior es (z²/n)/(1 + z²/n)"
+   },
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "exitos": 0,
+     "n": 10,
+     "confianza": 95,
+     "metodo": "wald"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "inferior": 0,
+     "superior": 0
+    },
+    "origen": "Caso límite: con p = 0 el intervalo de Wald tiene anchura 0"
+   }
+  ],
+  "calculadora": "intervalo_confianza",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "tema": {
+  "id": "calc-intervalo-confianza-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "intervalo_confianza__fr",
+  "slug": "calculateur-intervalle-de-confiance",
+  "titulo_provisional": "Calculateur d’intervalle de confiance : moyenne et proportion",
+  "palabras_clave": [
+   "calcul intervalle de confiance",
+   "intervalle de confiance proportion",
+   "intervalle de confiance moyenne",
+   "intervalle de confiance 95",
+   "marge d’erreur échantillon",
+   "statistique inférentielle bts"
+  ],
+  "grupo": "intervalo_confianza",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "dominios_nuevos": []
+}

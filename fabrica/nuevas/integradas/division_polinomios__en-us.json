@@ -1,0 +1,149 @@
+{
+ "formula": {
+  "id": "division_polinomios__en-us",
+  "descripcion": "Quotient and remainder of a polynomial division and value at a point.",
+  "fuente": "California Common Core State Standards: Mathematics, A-APR.6: «write a(x)/b(x) in the form q(x) + r(x)/b(x), where a(x), b(x), q(x), and r(x) are polynomials with the degree of r(x) less than the degree of b(x), using inspection, long division, or, for the more complicated examples, a computer algebra system»",
+  "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "California Common Core State Standards: Mathematics, A-APR.6: «write a(x)/b(x) in the form q(x) + r(x)/b(x), where a(x), b(x), q(x), and r(x) are polynomials with the degree of r(x) less than the degree of b(x), using inspection, long division, or, for the more complicated examples, a computer algebra system». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf (leído el 25/12/2026).",
+   "California Common Core State Standards: Mathematics, A-APR.2: «Know and apply the Remainder Theorem: For a polynomial p(x) and a number a, the remainder on division by x – a is p(a)». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf (leído el 25/12/2026)."
+  ],
+  "formula": "P(x) = D(x)·Q(x) + R(x), con grado de R menor que el de D (división larga de polinomios).",
+  "verificado_el": "2026-12-25",
+  "modulo": "division_polinomios",
+  "avisos_obligatorios": [
+   "Your own situation may differ"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "p": "1 -6 11 -6",
+     "d": "1 -1",
+     "x": 2
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "q2": 1,
+     "q1": -5,
+     "q0": 6,
+     "r0": 0
+    },
+    "origen": "A mano: (x−1)(x−2)(x−3); P(2) = 8−24+22−6 = 0"
+   },
+   {
+    "entrada": {
+     "p": "2 3 -4 5",
+     "d": "1 0 1",
+     "x": 1
+    },
+    "esperado": 6,
+    "esperado_detalle": {
+     "q1": 2,
+     "q0": 3,
+     "r1": -6,
+     "r0": 2
+    },
+    "origen": "A mano: (2x+3)(x²+1) = 2x³+3x²+2x+3; restado de P queda −6x+2"
+   },
+   {
+    "entrada": {
+     "p": "1 0 0 0 0 0 -64",
+     "d": "1 -2",
+     "x": 3
+    },
+    "esperado": 665,
+    "esperado_detalle": {
+     "q5": 1,
+     "q4": 2,
+     "q3": 4,
+     "q2": 8,
+     "q1": 16,
+     "q0": 32,
+     "r0": 0
+    },
+    "origen": "Identidad x^6 − 2^6 = (x−2)(x^5+2x^4+…+32); 3^6 − 64 = 665"
+   },
+   {
+    "entrada": {
+     "p": "3 2",
+     "d": "1 0 4",
+     "x": 5
+    },
+    "esperado": 17,
+    "esperado_detalle": {
+     "q0": 0,
+     "r1": 3,
+     "r0": 2
+    },
+    "origen": "Caso límite grado de P menor que el de D: Q = 0, R = P"
+   },
+   {
+    "entrada": {
+     "p": "4 -2 6",
+     "d": "2",
+     "x": -1
+    },
+    "esperado": 12,
+    "esperado_detalle": {
+     "q2": 2,
+     "q1": -1,
+     "q0": 3,
+     "r0": 0
+    },
+    "origen": "A mano: divisor constante, cada coeficiente entre 2"
+   },
+   {
+    "entrada": {
+     "p": "1 2 3",
+     "d": "1 1",
+     "x": -1
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "q1": 1,
+     "q0": 1,
+     "r0": 2
+    },
+    "origen": "Teorema del resto: P(−1) = 1−2+3 = 2; (x+1)(x+1)+2"
+   },
+   {
+    "entrada": {
+     "p": "0,5 1",
+     "d": "2 1",
+     "x": 2
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "q0": 0.25,
+     "r0": 0.75
+    },
+    "origen": "A mano: 0,5x+1 = 0,25·(2x+1) + 0,75"
+   }
+  ],
+  "calculadora": "division_polinomios",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "tema": {
+  "id": "calc-division-polinomios-us",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "division_polinomios__en-us",
+  "slug": "polynomial-long-division-calculator",
+  "titulo_provisional": "Polynomial long division calculator",
+  "palabras_clave": [
+   "polynomial long division calculator",
+   "dividing polynomials calculator",
+   "quotient and remainder calculator",
+   "remainder theorem calculator",
+   "polynomial division",
+   "evaluate polynomial calculator",
+   "synthetic division check"
+  ],
+  "grupo": "division_polinomios",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "dominios_nuevos": []
+}

@@ -1,0 +1,78 @@
+{
+ "meta": {
+  "nombre_corto": "Konfidenzintervall-Rechner",
+  "app_categoria": "EducationalApplication",
+  "aviso_titulo": "Rechnung mit Normalverteilung.",
+  "aviso_texto": "Beim Mittelwert wird eine bekannte Standardabweichung der Grundgesamtheit und normalverteilte Daten oder eine große Stichprobe vorausgesetzt, beim Anteil eine Zufallsstichprobe. Bei kleinem n oder Anteilen nahe 0 oder 1 versagt die Wald-Näherung. Das Vertrauensniveau beschreibt das Verfahren, nicht das einzelne Intervall.",
+  "nota_metodo": "Die Bildungsstandards Mathematik für die Allgemeine Hochschulreife (KMK, 2012) verlangen auf erhöhtem Niveau, für binomialverteilte Zufallsgrößen Aussagen über die unbekannte Wahrscheinlichkeit samt Unsicherheit zu begründen (Alternative B1); die Formelsammlung der gemeinsamen Abituraufgabenpools (IQB) gibt dafür die Gleichung des Konfidenzintervalls an, deren Lösungen dem Wilson-Verfahren entsprechen. Das Intervall für den Mittelwert bei bekanntem σ folgt dem NIST/SEMATECH e-Handbook (7.1.4). Ihr konkreter Fall kann abweichen.",
+  "formula_html": "Mittelwert: x̄ ± z·σ/√n. Anteil (Wald): h ± z·√(h(1 − h)/n). Wilson: Lösungen p von |h − p| = z·√(p(1 − p)/n)."
+ },
+ "t": {
+  "titulo": "Konfidenzintervall berechnen",
+  "ejemplo": "Die Werte sind ein Beispiel; ersetzen Sie sie durch Ihre eigenen.",
+  "tipo": "Was soll geschätzt werden?",
+  "t_media": "Mittelwert",
+  "t_prop": "Anteil",
+  "media": "Stichprobenmittelwert (x̄)",
+  "sigma": "Standardabweichung der Grundgesamtheit (σ)",
+  "exitos": "Anzahl der Treffer",
+  "n": "Stichprobenumfang (n)",
+  "confianza": "Vertrauensniveau (%)",
+  "metodo": "Verfahren für den Anteil",
+  "wald": "Wald (Näherung)",
+  "res_media": "{c}-%-Konfidenzintervall für den Mittelwert",
+  "res_prop": "{c}-%-Konfidenzintervall für den Anteil",
+  "rango": "{a} bis {b}",
+  "nota_media": "{e} ± {m} (z = {z})",
+  "nota_wald": "h = {e}; Abweichung ± {m} (z = {z})",
+  "nota_wilson": "Wilson: h = {e}; halbe Breite {m} (z = {z}); das Intervall liegt nicht symmetrisch um h.",
+  "aviso_wald": "Die Wald-Näherung ist hier unbrauchbar (Breite null oder Grenzen außerhalb von 0 bis 100 %): Wählen Sie Wilson.",
+  "res_est": "Punktschätzung",
+  "res_z": "Kritischer Wert z",
+  "res_ee": "Standardfehler",
+  "res_margen": "Halbe Intervallbreite",
+  "graf_titulo": "Schätzwert und Intervall",
+  "aria_graf": "Balken des Intervalls mit markiertem Schätzwert",
+  "formula": "z lässt an jedem Rand die Hälfte der Restwahrscheinlichkeit."
+ },
+ "err": {
+  "tipo": "Wählen Sie Mittelwert oder Anteil.",
+  "media": "Geben Sie einen gültigen Mittelwert ein.",
+  "sigma": "Die Standardabweichung muss größer als 0 sein.",
+  "exitos": "Die Trefferzahl muss eine ganze Zahl von 0 bis n sein.",
+  "n": "n muss eine ganze Zahl ab 1 sein.",
+  "confianza": "Das Vertrauensniveau muss zwischen 50 und 99,99 % liegen.",
+  "metodo": "Wählen Sie ein Verfahren."
+ },
+ "cfg": {
+  "campos": {
+   "media": {
+    "valor": 50
+   },
+   "sigma": {
+    "valor": 10
+   },
+   "exitos": {
+    "min": 0,
+    "step": 1,
+    "valor": 54
+   },
+   "n": {
+    "min": 1,
+    "step": 1,
+    "valor": 100
+   },
+   "confianza": {
+    "min": 50,
+    "max": 99.99,
+    "valor": 95
+   },
+   "tipo": {
+    "valor": "proporcion"
+   },
+   "metodo": {
+    "valor": "wilson"
+   }
+  }
+ }
+}

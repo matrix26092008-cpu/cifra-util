@@ -1,0 +1,148 @@
+{
+ "formula": {
+  "id": "intervalo_confianza",
+  "descripcion": "Intervalo de confianza para una media con σ conocida y para una proporción.",
+  "fuente": "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), Matemáticas aplicadas a las Ciencias Sociales II: «Intervalos de confianza basados en la distribución normal»",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Real Decreto 243/2022, Matemáticas aplicadas a las Ciencias Sociales II, inferencia: «Estimación de la media, la proporción y la desviación típica. Aproximación de la distribución de la media y de la proporción muestrales por la normal» e «Intervalos de confianza basados en la distribución normal: construcción, análisis y toma de decisiones». https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521 (leído el 25/12/2026).",
+   "NIST/SEMATECH e-Handbook, 7.1.4: Ȳ ± z·σ/√N. https://www.itl.nist.gov/div898/handbook/prc/section1/prc14.htm (leído el 25/12/2026).",
+   "NIST/SEMATECH e-Handbook, 7.2.4.1 (Wilson; p̂ ± z·√(p̂(1 − p̂)/n)). https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm (leído el 25/12/2026)."
+  ],
+  "formula": "Media: x̄ ± z·σ/√n; proporción: p̂ ± z·√(p̂(1 − p̂)/n) (Wald) o intervalo de Wilson",
+  "verificado_el": "2026-12-25",
+  "modulo": "intervalo_confianza",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "tipo": "media",
+     "media": 50,
+     "sigma": 10,
+     "n": 100,
+     "confianza": 95
+    },
+    "esperado": 1.959964,
+    "esperado_detalle": {
+     "inferior": 48.040036,
+     "superior": 51.959964
+    },
+    "origen": "A mano: z = 1,959964 (tabla normal); 10/√100 = 1"
+   },
+   {
+    "entrada": {
+     "tipo": "media",
+     "media": 100,
+     "sigma": 15,
+     "n": 36,
+     "confianza": 90
+    },
+    "esperado": 4.112135,
+    "esperado_detalle": {
+     "inferior": 95.887865,
+     "superior": 104.112135
+    },
+    "origen": "A mano: z = 1,644854; 15/6 = 2,5"
+   },
+   {
+    "entrada": {
+     "tipo": "media",
+     "media": -3,
+     "sigma": 2,
+     "n": 4,
+     "confianza": 99
+    },
+    "esperado": 2.575829,
+    "esperado_detalle": {
+     "inferior": -5.575829,
+     "superior": -0.424171
+    },
+    "origen": "A mano: z = 2,575829; 2/2 = 1"
+   },
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "exitos": 540,
+     "n": 1000,
+     "confianza": 95,
+     "metodo": "wald"
+    },
+    "esperado": 0.03089,
+    "esperado_detalle": {
+     "inferior": 0.50911,
+     "superior": 0.57089
+    },
+    "origen": "Con bc: 1,959964·√(0,54·0,46/1000)"
+   },
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "exitos": 50,
+     "n": 100,
+     "confianza": 95,
+     "metodo": "wilson"
+    },
+    "esperado": 0.096168,
+    "esperado_detalle": {
+     "inferior": 0.403832,
+     "superior": 0.596168
+    },
+    "origen": "Con bc: fórmula de Wilson (NIST 7.2.4.1) con p = 0,5 y n = 100"
+   },
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "exitos": 0,
+     "n": 10,
+     "confianza": 95,
+     "metodo": "wilson"
+    },
+    "esperado": 0.138766,
+    "esperado_detalle": {
+     "inferior": 0,
+     "superior": 0.277533
+    },
+    "origen": "Caso límite, con bc: con 0 éxitos el límite superior es (z²/n)/(1 + z²/n)"
+   },
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "exitos": 0,
+     "n": 10,
+     "confianza": 95,
+     "metodo": "wald"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "inferior": 0,
+     "superior": 0
+    },
+    "origen": "Caso límite: con p = 0 el intervalo de Wald tiene anchura 0"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-intervalo-confianza",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "intervalo_confianza",
+  "slug": "calculadora-intervalo-de-confianza",
+  "titulo_provisional": "Calculadora de intervalo de confianza para media y proporción",
+  "palabras_clave": [
+   "calculadora intervalo de confianza",
+   "intervalo de confianza para la media",
+   "intervalo de confianza para una proporción",
+   "margen de error muestra",
+   "cómo calcular intervalo de confianza",
+   "intervalo de confianza 95",
+   "estadística bachillerato"
+  ],
+  "grupo": "intervalo_confianza",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

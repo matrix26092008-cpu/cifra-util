@@ -1,0 +1,142 @@
+{
+ "formula": {
+  "id": "refraccion_snell",
+  "descripcion": "Ángulo de refracción y ángulo límite (ley de Snell).",
+  "fuente": "Comunidad de Madrid, Decreto 64/2022 (currículo de Bachillerato, BOCM 26/07/2022), Física: «Fenómenos luminosos: Reflexión y refracción de la luz y sus leyes»",
+  "url_fuente": "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-1.PDF",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Comunidad de Madrid, Decreto 64/2022 (currículo de Bachillerato, BOCM 26/07/2022), Física: «Fenómenos luminosos: Reflexión y refracción de la luz y sus leyes». https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-1.PDF (leído el 25/12/2026)."
+  ],
+  "formula": "n1·sen θ1 = n2·sen θ2; θc = arcsen(n2/n1) si n1 > n2",
+  "verificado_el": "2026-12-25",
+  "modulo": "refraccion_snell",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "n1": 1,
+     "n2": 1.5,
+     "ang": 30
+    },
+    "esperado": 19.47122063449,
+    "esperado_detalle": {
+     "total": 0
+    },
+    "origen": "sen θ2 = 0,5/1,5 = 1/3; arcsen(1/3) = 19,4712° (tabla de arcsen)"
+   },
+   {
+    "entrada": {
+     "n1": 1.5,
+     "n2": 1,
+     "ang": 30
+    },
+    "esperado": 48.59037789073,
+    "esperado_detalle": {
+     "total": 0,
+     "critico": 41.81031489578
+    },
+    "origen": "sen θ2 = 0,75; arcsen(0,75) = 48,5904°; límite arcsen(2/3) = 41,8103°"
+   },
+   {
+    "entrada": {
+     "n1": 1.5,
+     "n2": 1,
+     "ang": 45
+    },
+    "esperado": 45,
+    "esperado_detalle": {
+     "total": 1,
+     "critico": 41.81031489578
+    },
+    "origen": "45° supera el límite de 41,81°: reflexión total, el rayo sale reflejado a 45°"
+   },
+   {
+    "entrada": {
+     "n1": 1,
+     "n2": 1.7320508075688772,
+     "ang": 60
+    },
+    "esperado": 30,
+    "esperado_detalle": {
+     "total": 0,
+     "desviacion": -30
+    },
+    "origen": "sen θ2 = (√3/2)/√3 = 1/2: θ2 = 30° exactos"
+   },
+   {
+    "entrada": {
+     "n1": 2,
+     "n2": 1,
+     "ang": 30
+    },
+    "esperado": 90,
+    "esperado_detalle": {
+     "total": 0,
+     "critico": 30
+    },
+    "origen": "Límite: θ1 igual al ángulo límite arcsen(1/2) = 30°, el rayo sale a 90°"
+   },
+   {
+    "entrada": {
+     "n1": 1,
+     "n2": 2,
+     "ang": 90
+    },
+    "esperado": 30,
+    "esperado_detalle": {
+     "total": 0
+    },
+    "origen": "Incidencia rasante: sen θ2 = 1/2, θ2 = 30°"
+   },
+   {
+    "entrada": {
+     "n1": 1.4,
+     "n2": 1.4,
+     "ang": 50
+    },
+    "esperado": 50,
+    "esperado_detalle": {
+     "total": 0,
+     "desviacion": 0
+    },
+    "origen": "Mismo índice: el rayo no se desvía"
+   },
+   {
+    "entrada": {
+     "n1": 1.33,
+     "n2": 1.5,
+     "ang": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "total": 0
+    },
+    "origen": "Incidencia normal: θ2 = 0°"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-ley-snell",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "refraccion_snell",
+  "slug": "calculadora-ley-de-snell",
+  "titulo_provisional": "Calculadora de la ley de Snell y del ángulo límite",
+  "palabras_clave": [
+   "calculadora ley de snell",
+   "calcular angulo de refraccion",
+   "angulo limite calculadora",
+   "reflexion total interna",
+   "indice de refraccion calculadora",
+   "formula ley de snell",
+   "ejercicios refraccion de la luz"
+  ],
+  "grupo": "refraccion_snell",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

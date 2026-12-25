@@ -1,0 +1,163 @@
+{
+ "formula": {
+  "id": "angulo_conversion",
+  "descripcion": "Conversión de ángulos entre grados, radianes, gradianes y grados-minutos-segundos.",
+  "fuente": "Real Decreto 2032/2009, unidades legales de medida (BOE-A-2010-927), capítulos II a IV: radián; «1º = (π/180) rad»; «El gon (o grado centesimal […]) es una unidad de ángulo plano alternativa al grado, definida como (π/200) rad»",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Real Decreto 2032/2009, unidades legales de medida (BOE-A-2010-927), capítulos II a IV: radián; «1º = (π/180) rad»; «El gon (o grado centesimal […]) es una unidad de ángulo plano alternativa al grado, definida como (π/200) rad». https://www.boe.es/buscar/act.php?id=BOE-A-2010-927 (leído el 25/12/2026).",
+   "Decreto 64/2022 de la Comunidad de Madrid, Matemáticas I: «Razones trigonométricas de un ángulo cualquiera medido en grados o en radianes». https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-1.PDF (leído el 25/12/2026).",
+   "BIPM, The International System of Units (SI), 9.ª edición, tabla 8: 1° = (π/180) rad, 1′ = (1/60)°, 1″ = (1/60)′. https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf (leído el 25/12/2026)."
+  ],
+  "formula": "1° = (π/180) rad; 1 gon = (π/200) rad = 0,9°; grados = g + m/60 + s/3600.",
+  "verificado_el": "2026-12-25",
+  "modulo": "angulo_conversion",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "de": "grados",
+     "valor": 180
+    },
+    "esperado": 180,
+    "origen": "Definición: 180° = π rad = 200 gon",
+    "esperado_detalle": {
+     "rad": 3.141593,
+     "gon": 200,
+     "pirad": 1
+    }
+   },
+   {
+    "entrada": {
+     "de": "rad",
+     "valor": 1
+    },
+    "esperado": 57.29578,
+    "origen": "180/π = 180/3,14159265 = 57,29578°; en g m s 57° 17′ 44,8062″",
+    "esperado_detalle": {
+     "gms_g": 57,
+     "gms_m": 17,
+     "gms_s": 44.8062
+    }
+   },
+   {
+    "entrada": {
+     "de": "pirad",
+     "valor": 0.25
+    },
+    "esperado": 45,
+    "origen": "A mano: π/4 rad = 45° = 50 gon",
+    "esperado_detalle": {
+     "gon": 50,
+     "rad": 0.785398
+    }
+   },
+   {
+    "entrada": {
+     "de": "gon",
+     "valor": 100
+    },
+    "esperado": 90,
+    "origen": "Definición del gon: 100 gon = ángulo recto",
+    "esperado_detalle": {
+     "rad": 1.570796
+    }
+   },
+   {
+    "entrada": {
+     "de": "gms",
+     "g": 30,
+     "m": 15,
+     "s": 36,
+     "signo": "+"
+    },
+    "esperado": 30.26,
+    "origen": "A mano: 30 + 15/60 + 36/3600 = 30 + 0,25 + 0,01",
+    "esperado_detalle": {
+     "gms_g": 30,
+     "gms_m": 15,
+     "gms_s": 36
+    }
+   },
+   {
+    "entrada": {
+     "de": "gms",
+     "g": 0,
+     "m": 30,
+     "s": 0,
+     "signo": "-"
+    },
+    "esperado": -0.5,
+    "origen": "A mano: −0° 30′ = −0,5°",
+    "esperado_detalle": {
+     "negativo": 1,
+     "gms_m": 30,
+     "en_vuelta": 359.5
+    }
+   },
+   {
+    "entrada": {
+     "de": "grados",
+     "valor": -90
+    },
+    "esperado": -90,
+    "origen": "A mano: −90° = −π/2 rad, equivale a 270°",
+    "esperado_detalle": {
+     "rad": -1.570796,
+     "en_vuelta": 270,
+     "gon": -100
+    }
+   },
+   {
+    "entrada": {
+     "de": "grados",
+     "valor": 12.5125
+    },
+    "esperado": 12.5125,
+    "origen": "A mano: 0,5125° = 30,75′ = 30′ 45″",
+    "esperado_detalle": {
+     "gms_g": 12,
+     "gms_m": 30,
+     "gms_s": 45
+    }
+   },
+   {
+    "entrada": {
+     "de": "grados",
+     "valor": 29.999999999
+    },
+    "esperado": 30,
+    "origen": "Caso límite del acarreo: se redondea a 30° 0′ 0″",
+    "esperado_detalle": {
+     "gms_g": 30,
+     "gms_m": 0,
+     "gms_s": 0
+    }
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-angulo-conversion",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "angulo_conversion",
+  "slug": "calculadora-grados-a-radianes",
+  "titulo_provisional": "Conversor de grados a radianes, gradianes y grados-minutos-segundos",
+  "palabras_clave": [
+   "grados a radianes",
+   "radianes a grados",
+   "conversor de ángulos",
+   "grados decimales a grados minutos segundos",
+   "grados a gradianes",
+   "pasar minutos y segundos a grados",
+   "calculadora de ángulos en radianes"
+  ],
+  "grupo": "angulo_conversion",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

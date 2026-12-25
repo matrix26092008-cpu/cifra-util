@@ -1,0 +1,136 @@
+{
+ "formula": {
+  "id": "crecimiento_exponencial",
+  "descripcion": "Crecimiento y decrecimiento exponencial con tiempo de duplicación o semivida.",
+  "fuente": "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), Matemáticas Generales, sentido algebraico: «Funciones lineales, cuadráticas, racionales sencillas, exponenciales, logarítmicas, a trozos y periódicas: modelización de situaciones del mundo real con herramientas digitales»",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), Matemáticas Generales, sentido algebraico: «Funciones lineales, cuadráticas, racionales sencillas, exponenciales, logarítmicas, a trozos y periódicas: modelización de situaciones del mundo real con herramientas digitales». https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521 (leído el 25/12/2026)."
+  ],
+  "formula": "N = N0·(1 ± r)^t; tiempo de duplicación = ln 2 / ln(1 + r); semivida = ln 2 / (−ln(1 − r)).",
+  "verificado_el": "2026-12-25",
+  "modulo": "crecimiento_exponencial",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "n0": 1000,
+     "r": 10,
+     "t": 3,
+     "tipo": "crece"
+    },
+    "esperado": 1331,
+    "origen": "A mano: 1000·1,1·1,1·1,1; duplicación 0,693147/0,095310",
+    "esperado_detalle": {
+     "cambio": 331,
+     "factor": 1.1,
+     "tiempo": 7.272541
+    }
+   },
+   {
+    "entrada": {
+     "n0": 800,
+     "r": 50,
+     "t": 3,
+     "tipo": "decrece"
+    },
+    "esperado": 100,
+    "origen": "A mano: 800, 400, 200, 100",
+    "esperado_detalle": {
+     "cambio": -700,
+     "tiempo": 1
+    }
+   },
+   {
+    "entrada": {
+     "n0": 500,
+     "r": 100,
+     "t": 4,
+     "tipo": "crece"
+    },
+    "esperado": 8000,
+    "origen": "A mano: 500·2^4",
+    "esperado_detalle": {
+     "multiplicador": 16,
+     "tiempo": 1
+    }
+   },
+   {
+    "entrada": {
+     "n0": 200,
+     "r": 20,
+     "t": 2,
+     "tipo": "decrece"
+    },
+    "esperado": 128,
+    "origen": "A mano: 200·0,8·0,8; semivida 0,693147/0,223144",
+    "esperado_detalle": {
+     "cambio": -72,
+     "tiempo": 3.106284
+    }
+   },
+   {
+    "entrada": {
+     "n0": 100,
+     "r": 21,
+     "t": 0.5,
+     "tipo": "crece"
+    },
+    "esperado": 110,
+    "origen": "A mano: 100·raíz de 1,21 = 100·1,1"
+   },
+   {
+    "entrada": {
+     "n0": 50,
+     "r": 0,
+     "t": 10,
+     "tipo": "crece"
+    },
+    "esperado": 50,
+    "origen": "Caso límite r = 0: no cambia",
+    "esperado_detalle": {
+     "cambio": 0,
+     "factor": 1
+    }
+   },
+   {
+    "entrada": {
+     "n0": 100,
+     "r": 5,
+     "t": 0,
+     "tipo": "crece"
+    },
+    "esperado": 100,
+    "origen": "Caso límite t = 0; duplicación 0,693147/0,048790",
+    "esperado_detalle": {
+     "multiplicador": 1,
+     "tiempo": 14.206699
+    }
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-crecimiento-exponencial",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "crecimiento_exponencial",
+  "slug": "calculadora-crecimiento-exponencial",
+  "titulo_provisional": "Calculadora de crecimiento y decrecimiento exponencial",
+  "palabras_clave": [
+   "calculadora crecimiento exponencial",
+   "decrecimiento exponencial calculadora",
+   "calcular semivida",
+   "tiempo de duplicación",
+   "fórmula crecimiento exponencial",
+   "crecimiento de una población cálculo",
+   "función exponencial ejercicios"
+  ],
+  "grupo": "crecimiento_exponencial",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

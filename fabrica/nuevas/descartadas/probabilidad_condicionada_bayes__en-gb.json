@@ -1,0 +1,138 @@
+{
+ "formula": {
+  "id": "probabilidad_condicionada_bayes__en-gb",
+  "descripcion": "Conditional probability, total probability and Bayes' theorem with two events.",
+  "fuente": "Department for Education, GCE AS and A level mathematics subject content, M2: «Understand and use conditional probability, including the use of tree diagrams, Venn diagrams, two-way tables. Understand and use the conditional probability formula»",
+  "url_fuente": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Department for Education, GCE AS and A level mathematics subject content, M2: «Understand and use conditional probability, including the use of tree diagrams, Venn diagrams, two-way tables. Understand and use the conditional probability formula». https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf (leído el 25/12/2026)."
+  ],
+  "formula": "P(B) = P(B|A)·P(A) + P(B|no A)·(1 − P(A)); P(A|B) = P(B|A)·P(A) / P(B).",
+  "verificado_el": "2026-12-25",
+  "modulo": "probabilidad_condicionada_bayes",
+  "avisos_obligatorios": [
+   "Your own circumstances may differ"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "pa": 0.01,
+     "pba": 0.99,
+     "pbna": 0.05
+    },
+    "esperado": 0.166667,
+    "origen": "A mano: P(B)=0,0099+0,0495=0,0594; 99/594=1/6",
+    "esperado_detalle": {
+     "p_b": 0.0594,
+     "p_a_y_b": 0.0099,
+     "p_a_dado_no_b": 0.000106
+    }
+   },
+   {
+    "entrada": {
+     "pa": 0.5,
+     "pba": 0.8,
+     "pbna": 0.2
+    },
+    "esperado": 0.8,
+    "origen": "A mano: P(B)=0,4+0,1=0,5; 0,4/0,5",
+    "esperado_detalle": {
+     "p_b": 0.5,
+     "p_no_a_dado_b": 0.2,
+     "p_a_dado_no_b": 0.2
+    }
+   },
+   {
+    "entrada": {
+     "pa": 0.6,
+     "pba": 0.02,
+     "pbna": 0.03
+    },
+    "esperado": 0.5,
+    "origen": "A mano: 0,6·0,02=0,012 y 0,4·0,03=0,012",
+    "esperado_detalle": {
+     "p_b": 0.024,
+     "p_no_a_dado_b": 0.5
+    }
+   },
+   {
+    "entrada": {
+     "pa": 0.3,
+     "pba": 0.5,
+     "pbna": 0.5
+    },
+    "esperado": 0.3,
+    "origen": "Caso límite de sucesos independientes: P(A|B)=P(A)",
+    "esperado_detalle": {
+     "p_b": 0.5,
+     "p_a_y_b": 0.15,
+     "p_a_dado_no_b": 0.3
+    }
+   },
+   {
+    "entrada": {
+     "pa": 0,
+     "pba": 0.7,
+     "pbna": 0.2
+    },
+    "esperado": 0,
+    "origen": "Caso límite P(A)=0",
+    "esperado_detalle": {
+     "p_b": 0.2,
+     "p_no_a_dado_b": 1
+    }
+   },
+   {
+    "entrada": {
+     "pa": 1,
+     "pba": 0.6,
+     "pbna": 0.1
+    },
+    "esperado": 1,
+    "origen": "Caso límite P(A)=1: P(B)=P(B|A)",
+    "esperado_detalle": {
+     "p_b": 0.6,
+     "p_a_dado_no_b": 1
+    }
+   },
+   {
+    "entrada": {
+     "pa": 0.4,
+     "pba": 1,
+     "pbna": 1
+    },
+    "esperado": 0.4,
+    "origen": "Caso límite P(B)=1: P(A|no B) no existe",
+    "esperado_detalle": {
+     "p_b": 1,
+     "p_a_y_b": 0.4
+    }
+   }
+  ],
+  "calculadora": "probabilidad_condicionada_bayes",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "tema": {
+  "id": "calc-bayes-gb",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "probabilidad_condicionada_bayes__en-gb",
+  "slug": "conditional-probability-calculator-uk",
+  "titulo_provisional": "Conditional probability calculator for A level maths",
+  "palabras_clave": [
+   "conditional probability calculator",
+   "a level conditional probability",
+   "bayes theorem calculator uk",
+   "probability of a given b",
+   "tree diagram calculator",
+   "total probability a level",
+   "p a given b formula"
+  ],
+  "grupo": "probabilidad_condicionada_bayes",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "dominios_nuevos": []
+}

@@ -1,0 +1,47 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <fieldset class="cx-modo"><legend>{{T_de}}</legend>
+          <div class="cx-seg" style="flex-wrap:wrap"><label><input type="radio" name="de" value="grados" checked><span>{{T_u_grados}}</span></label><label><input type="radio" name="de" value="rad"><span>rad</span></label><label><input type="radio" name="de" value="pirad"><span>π rad</span></label><label><input type="radio" name="de" value="gon"><span>gon</span></label><label><input type="radio" name="de" value="gms"><span>° ′ ″</span></label></div>
+        </fieldset>
+        <div class="cx-campo" id="bl-valor"><label for="c-valor">{{T_valor}}</label>
+          <div class="cx-entrada"><input id="c-valor" type="number" inputmode="decimal" step="any"></div></div>
+        <div class="cx-oculto" id="bl-gms">
+          <fieldset class="cx-modo"><legend>{{T_signo}}</legend>
+            <div class="cx-seg"><label><input type="radio" name="signo" value="+" checked><span>+</span></label><label><input type="radio" name="signo" value="-"><span>−</span></label></div>
+          </fieldset>
+          <div class="cx-campo"><label for="c-g">{{T_g}}</label>
+            <div class="cx-entrada"><input id="c-g" type="number" inputmode="numeric" step="1"></div></div>
+          <div class="cx-campo"><label for="c-m">{{T_m}}</label>
+            <div class="cx-entrada"><input id="c-m" type="number" inputmode="numeric" step="1"></div></div>
+          <div class="cx-campo"><label for="c-s">{{T_s}}</label>
+            <div class="cx-entrada"><input id="c-s" type="number" inputmode="decimal" step="any"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res" id="r-etq"></p>
+        <div class="cx-cifra num" id="r-principal" style="overflow-wrap:anywhere;font-size:clamp(1.6rem,1.1rem + 2.5vw,2.4rem)">—</div>
+        <p class="cx-nota-cifra" id="r-nota" style="overflow-wrap:anywhere"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_grados}}</span><b id="r-grados">—</b></li>
+          <li><span>{{T_res_gms}}</span><b id="r-gms">—</b></li>
+          <li><span>{{T_res_rad}}</span><b id="r-rad">—</b></li>
+          <li><span>{{T_res_gon}}</span><b id="r-gon">—</b></li>
+          <li><span>{{T_res_vuelta}}</span><b id="r-vuelta">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-ang"></div>
+        </div>
+        <p class="cx-ayuda">{{T_formula}}</p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

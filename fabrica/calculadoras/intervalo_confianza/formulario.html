@@ -1,0 +1,47 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <fieldset class="cx-modo"><legend>{{T_tipo}}</legend>
+          <div class="cx-seg"><label><input type="radio" name="tipo" value="media" checked><span>{{T_t_media}}</span></label><label><input type="radio" name="tipo" value="proporcion"><span>{{T_t_prop}}</span></label></div>
+        </fieldset>
+        <div class="cx-campo" id="f-media"><label for="c-media">{{T_media}}</label>
+          <div class="cx-entrada"><input id="c-media" type="number" inputmode="decimal" step="any"></div></div>
+        <div class="cx-campo" id="f-sigma"><label for="c-sigma">{{T_sigma}}</label>
+          <div class="cx-entrada"><input id="c-sigma" type="number" inputmode="decimal" step="any"></div></div>
+        <div class="cx-campo" id="f-exitos"><label for="c-exitos">{{T_exitos}}</label>
+          <div class="cx-entrada"><input id="c-exitos" type="number" inputmode="decimal" step="any"></div></div>
+        <div class="cx-campo" id="f-n"><label for="c-n">{{T_n}}</label>
+          <div class="cx-entrada"><input id="c-n" type="number" inputmode="decimal" step="any"></div></div>
+        <div class="cx-campo" id="f-confianza"><label for="c-confianza">{{T_confianza}}</label>
+          <div class="cx-entrada"><input id="c-confianza" type="number" inputmode="decimal" step="any"></div></div>
+        <fieldset class="cx-modo" id="f-metodo"><legend>{{T_metodo}}</legend>
+          <div class="cx-seg"><label><input type="radio" name="metodo" value="wald" checked><span>{{T_wald}}</span></label><label><input type="radio" name="metodo" value="wilson"><span>Wilson</span></label></div>
+        </fieldset>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res" id="r-etq">—</p>
+        <div class="cx-cifra num" id="r-principal" style="overflow-wrap:anywhere;font-size:clamp(1.5rem,1rem + 2.4vw,2.4rem)">—</div>
+        <p class="cx-nota-cifra" id="r-nota" style="overflow-wrap:anywhere"></p>
+        <p class="cx-ayuda" id="r-aviso" role="status"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_est}}</span><b id="r-est">—</b></li>
+          <li><span>{{T_res_z}}</span><b id="r-z">—</b></li>
+          <li><span>{{T_res_ee}}</span><b id="r-ee">—</b></li>
+          <li><span>{{T_res_margen}}</span><b id="r-margen">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-ic"></div>
+        </div>
+        <p class="cx-ayuda">{{T_formula}}</p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

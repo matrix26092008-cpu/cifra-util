@@ -1,0 +1,78 @@
+{
+ "meta": {
+  "nombre_corto": "Intervalo de confianza",
+  "app_categoria": "EducationalApplication",
+  "aviso_titulo": "Cálculo con la aproximación normal.",
+  "aviso_texto": "La media supone desviación típica poblacional conocida y datos normales o muestra grande. La proporción usa una muestra aleatoria; con n pequeño o proporciones cercanas a 0 o 1 el método de Wald falla. El nivel de confianza se refiere al procedimiento, no a este intervalo concreto.",
+  "nota_metodo": "El currículo de Matemáticas aplicadas a las Ciencias Sociales II (Real Decreto 243/2022, BOE) incluye la estimación de la media y la proporción y los intervalos de confianza basados en la distribución normal. Las fórmulas son las del NIST/SEMATECH e-Handbook (7.1.4 y 7.2.4.1). Tu caso concreto puede variar.",
+  "formula_html": "Media: x̄ ± z·σ/√n. Proporción (Wald): p̂ ± z·√(p̂(1 − p̂)/n). Wilson: valores de p con |p̂ − p| = z·√(p(1 − p)/n)."
+ },
+ "t": {
+  "titulo": "Calcula un intervalo de confianza",
+  "ejemplo": "Los valores son un ejemplo; cámbialos por los tuyos.",
+  "tipo": "Qué quieres estimar",
+  "t_media": "Media",
+  "t_prop": "Proporción",
+  "media": "Media de la muestra (x̄)",
+  "sigma": "Desviación típica poblacional (σ)",
+  "exitos": "Casos favorables",
+  "n": "Tamaño de la muestra (n)",
+  "confianza": "Nivel de confianza (%)",
+  "metodo": "Método para la proporción",
+  "wald": "Wald (normal)",
+  "res_media": "Intervalo de confianza del {c} % para la media",
+  "res_prop": "Intervalo de confianza del {c} % para la proporción",
+  "rango": "de {a} a {b}",
+  "nota_media": "{e} ± {m} (z = {z})",
+  "nota_wald": "p̂ = {e}; margen ± {m} (z = {z})",
+  "nota_wilson": "Wilson: p̂ = {e}; semiamplitud {m} (z = {z}); el intervalo no está centrado en p̂.",
+  "aviso_wald": "Aquí el método de Wald no es fiable (anchura nula o límites fuera de 0 a 100 %): usa Wilson.",
+  "res_est": "Estimación puntual",
+  "res_z": "Valor crítico z",
+  "res_ee": "Error estándar",
+  "res_margen": "Margen de error (semiamplitud)",
+  "graf_titulo": "Estimación e intervalo",
+  "aria_graf": "Segmento del intervalo con la estimación marcada",
+  "formula": "z deja en cada cola la mitad de lo que falta hasta el 100 %."
+ },
+ "err": {
+  "tipo": "Elige media o proporción.",
+  "media": "Escribe una media válida.",
+  "sigma": "La desviación típica debe ser mayor que 0.",
+  "exitos": "Los casos favorables deben ser un entero entre 0 y n.",
+  "n": "n debe ser un entero mayor o igual que 1.",
+  "confianza": "El nivel de confianza debe estar entre 50 y 99,99 %.",
+  "metodo": "Elige un método."
+ },
+ "cfg": {
+  "campos": {
+   "media": {
+    "valor": 50
+   },
+   "sigma": {
+    "valor": 10
+   },
+   "exitos": {
+    "min": 0,
+    "step": 1,
+    "valor": 54
+   },
+   "n": {
+    "min": 1,
+    "step": 1,
+    "valor": 100
+   },
+   "confianza": {
+    "min": 50,
+    "max": 99.99,
+    "valor": 95
+   },
+   "tipo": {
+    "valor": "media"
+   },
+   "metodo": {
+    "valor": "wald"
+   }
+  }
+ }
+}

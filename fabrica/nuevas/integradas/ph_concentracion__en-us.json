@@ -1,0 +1,123 @@
+{
+ "formula": {
+  "id": "ph_concentracion__en-us",
+  "descripcion": "pH from hydrogen ion concentration and back, with pOH.",
+  "fuente": "Texas Education Agency, 19 TAC §112.43 (Chemistry), (c)(12)(E): “define pH and calculate the pH of a solution using the hydrogen ion concentration”",
+  "url_fuente": "https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Texas Education Agency, 19 TAC §112.43 (Chemistry), (c)(12)(E): “define pH and calculate the pH of a solution using the hydrogen ion concentration”. https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf (read on December 25, 2026).",
+   "IAPWS R11-24, “Revised Release on the Ionization Constant of H2O” (June 2024): pKw = 13.99 at 25 °C (Table 3). https://iapws.org/technical-guidance/release/Ionization.download (read on December 25, 2026)."
+  ],
+  "formula": "pH = −log10([H3O+]/c°); [H3O+] = 10^(−pH) mol/L; pOH = pKw − pH",
+  "verificado_el": "2026-12-25",
+  "modulo": "ph_concentracion",
+  "avisos_obligatorios": [
+   "Your own situation may differ"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "h",
+     "h": 0.001
+    },
+    "esperado": 3,
+    "esperado_detalle": {
+     "poh": 11
+    },
+    "origen": "A mano: −log10(10^-3) = 3; 14 − 3 = 11"
+   },
+   {
+    "entrada": {
+     "modo": "h",
+     "h": 2e-05
+    },
+    "esperado": 4.69897,
+    "esperado_detalle": {
+     "poh": 9.30103
+    },
+    "origen": "A mano: 5 − log10(2) = 5 − 0,30103"
+   },
+   {
+    "entrada": {
+     "modo": "h",
+     "h": 0.5
+    },
+    "esperado": 0.30103,
+    "esperado_detalle": {
+     "poh": 13.69897
+    },
+    "origen": "A mano: −log10(0,5) = log10(2) = 0,30103"
+   },
+   {
+    "entrada": {
+     "modo": "ph",
+     "ph": 0
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "poh": 14,
+     "h": 1
+    },
+    "origen": "Caso límite: 10^0 = 1 mol/L; 14 − 0 = 14"
+   },
+   {
+    "entrada": {
+     "modo": "ph",
+     "ph": -1
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "poh": 15
+    },
+    "origen": "Caso límite (pH negativo): 10^1 = 10 mol/L; 14 − (−1) = 15"
+   },
+   {
+    "entrada": {
+     "modo": "ph",
+     "ph": 2
+    },
+    "esperado": 0.01,
+    "esperado_detalle": {
+     "poh": 12
+    },
+    "origen": "A mano: 10^-2 = 0,01 mol/L; 14 − 2 = 12"
+   },
+   {
+    "entrada": {
+     "modo": "h",
+     "h": 0.25,
+     "pkw": 13.99
+    },
+    "esperado": 0.60206,
+    "esperado_detalle": {
+     "poh": 13.38794
+    },
+    "origen": "A mano: 2·log10(2) = 0,60206; con pKw 13,99: 13,99 − 0,60206 = 13,38794"
+   }
+  ],
+  "calculadora": "ph_concentracion",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "tema": {
+  "id": "calc-ph-us",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "ph_concentracion__en-us",
+  "slug": "ph-calculator",
+  "titulo_provisional": "pH calculator from hydrogen ion concentration",
+  "palabras_clave": [
+   "ph calculator",
+   "calculate ph from concentration",
+   "hydrogen ion concentration from ph",
+   "poh calculator",
+   "h3o+ to ph",
+   "ph formula chemistry"
+  ],
+  "grupo": "ph_concentracion",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "dominios_nuevos": []
+}

@@ -1,0 +1,78 @@
+{
+ "meta": {
+  "nombre_corto": "Confidence interval calculator",
+  "app_categoria": "EducationalApplication",
+  "aviso_titulo": "Normal-based calculation.",
+  "aviso_texto": "The mean interval assumes a known population standard deviation and normal data or a large sample. The proportion interval assumes a random sample; the Wald method fails with small n or proportions near 0 or 1. The confidence level describes the procedure, not this one interval.",
+  "nota_metodo": "The Department for Education GCE AS and A level statistics subject content asks students to use confidence intervals for the mean using z or t as appropriate, and describes other confidence intervals as estimate ± t or z value × standard error. The formulas are those of the NIST/SEMATECH e-Handbook (7.1.4 and 7.2.4.1). Your own circumstances may differ.",
+  "formula_html": "Mean: x̄ ± z·σ/√n. Proportion (Wald): p̂ ± z·√(p̂(1 − p̂)/n). Wilson: values of p with |p̂ − p| = z·√(p(1 − p)/n)."
+ },
+ "t": {
+  "titulo": "Calculate a confidence interval",
+  "ejemplo": "The values are an example; replace them with yours.",
+  "tipo": "What do you want to estimate?",
+  "t_media": "Mean",
+  "t_prop": "Proportion",
+  "media": "Sample mean (x̄)",
+  "sigma": "Population standard deviation (σ)",
+  "exitos": "Number of successes",
+  "n": "Sample size (n)",
+  "confianza": "Confidence level (%)",
+  "metodo": "Method for the proportion",
+  "wald": "Wald (normal)",
+  "res_media": "{c}% confidence interval for the mean",
+  "res_prop": "{c}% confidence interval for the proportion",
+  "rango": "{a} to {b}",
+  "nota_media": "{e} ± {m} (z = {z})",
+  "nota_wald": "p̂ = {e}; margin ± {m} (z = {z})",
+  "nota_wilson": "Wilson: p̂ = {e}; half-width {m} (z = {z}); the interval is not centred on p̂.",
+  "aviso_wald": "The Wald method is not reliable here (zero width or limits outside 0% to 100%): use Wilson.",
+  "res_est": "Point estimate",
+  "res_z": "Critical value z",
+  "res_ee": "Standard error",
+  "res_margen": "Margin of error (half-width)",
+  "graf_titulo": "Estimate and interval",
+  "aria_graf": "Interval bar with the estimate marked",
+  "formula": "z leaves half of the remaining probability in each tail."
+ },
+ "err": {
+  "tipo": "Choose mean or proportion.",
+  "media": "Enter a valid mean.",
+  "sigma": "The standard deviation must be greater than 0.",
+  "exitos": "Successes must be a whole number from 0 to n.",
+  "n": "n must be a whole number of at least 1.",
+  "confianza": "The confidence level must be between 50 and 99.99%.",
+  "metodo": "Choose a method."
+ },
+ "cfg": {
+  "campos": {
+   "media": {
+    "valor": 50
+   },
+   "sigma": {
+    "valor": 10
+   },
+   "exitos": {
+    "min": 0,
+    "step": 1,
+    "valor": 54
+   },
+   "n": {
+    "min": 1,
+    "step": 1,
+    "valor": 100
+   },
+   "confianza": {
+    "min": 50,
+    "max": 99.99,
+    "valor": 95
+   },
+   "tipo": {
+    "valor": "media"
+   },
+   "metodo": {
+    "valor": "wald"
+   }
+  }
+ }
+}

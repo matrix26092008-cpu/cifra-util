@@ -1,0 +1,78 @@
+{
+ "meta": {
+  "nombre_corto": "Intervalle de confiance",
+  "app_categoria": "EducationalApplication",
+  "aviso_titulo": "Calcul fondé sur la loi normale.",
+  "aviso_texto": "Pour la moyenne, l’écart type de la population est supposé connu et la loi normale (ou l’échantillon grand). Pour la proportion, l’échantillon est aléatoire ; avec n petit ou une proportion proche de 0 ou 1, la méthode de Wald échoue. Le niveau de confiance décrit la procédure, pas cet intervalle particulier.",
+  "nota_metodo": "Le programme de mathématiques du BTS (arrêté du 4 juin 2013, Bulletin officiel n° 27 du 4 juillet 2013) prévoit l’intervalle de confiance d’une proportion et d’une moyenne, cette dernière avec écart type de la population connu ou grands échantillons. Les formules sont celles du NIST/SEMATECH e-Handbook (7.1.4 et 7.2.4.1). Votre situation personnelle peut différer.",
+  "formula_html": "Moyenne : x̄ ± z·σ/√n. Proportion (Wald) : f ± z·√(f(1 − f)/n). Wilson : valeurs de p telles que |f − p| = z·√(p(1 − p)/n)."
+ },
+ "t": {
+  "titulo": "Calculez un intervalle de confiance",
+  "ejemplo": "Les valeurs sont un exemple ; remplacez-les par les vôtres.",
+  "tipo": "Que voulez-vous estimer ?",
+  "t_media": "Moyenne",
+  "t_prop": "Proportion",
+  "media": "Moyenne de l’échantillon (x̄)",
+  "sigma": "Écart type de la population (σ)",
+  "exitos": "Nombre de cas favorables",
+  "n": "Taille de l’échantillon (n)",
+  "confianza": "Niveau de confiance (%)",
+  "metodo": "Méthode pour la proportion",
+  "wald": "Wald (normale)",
+  "res_media": "Intervalle de confiance à {c} % pour la moyenne",
+  "res_prop": "Intervalle de confiance à {c} % pour la proportion",
+  "rango": "de {a} à {b}",
+  "nota_media": "{e} ± {m} (z = {z})",
+  "nota_wald": "f = {e} ; marge ± {m} (z = {z})",
+  "nota_wilson": "Wilson : f = {e} ; demi-largeur {m} (z = {z}) ; l’intervalle n’est pas centré sur f.",
+  "aviso_wald": "La méthode de Wald n’est pas fiable ici (largeur nulle ou bornes hors de 0 à 100 %) : utilisez Wilson.",
+  "res_est": "Estimation ponctuelle",
+  "res_z": "Valeur critique z",
+  "res_ee": "Erreur type",
+  "res_margen": "Marge d’erreur (demi-largeur)",
+  "graf_titulo": "Estimation et intervalle",
+  "aria_graf": "Segment de l’intervalle avec l’estimation marquée",
+  "formula": "z laisse dans chaque queue la moitié de la probabilité restante."
+ },
+ "err": {
+  "tipo": "Choisissez moyenne ou proportion.",
+  "media": "Saisissez une moyenne valide.",
+  "sigma": "L’écart type doit être supérieur à 0.",
+  "exitos": "Le nombre de cas favorables doit être un entier de 0 à n.",
+  "n": "n doit être un entier au moins égal à 1.",
+  "confianza": "Le niveau de confiance doit être compris entre 50 et 99,99 %.",
+  "metodo": "Choisissez une méthode."
+ },
+ "cfg": {
+  "campos": {
+   "media": {
+    "valor": 50
+   },
+   "sigma": {
+    "valor": 10
+   },
+   "exitos": {
+    "min": 0,
+    "step": 1,
+    "valor": 54
+   },
+   "n": {
+    "min": 1,
+    "step": 1,
+    "valor": 100
+   },
+   "confianza": {
+    "min": 50,
+    "max": 99.99,
+    "valor": 95
+   },
+   "tipo": {
+    "valor": "media"
+   },
+   "metodo": {
+    "valor": "wald"
+   }
+  }
+ }
+}

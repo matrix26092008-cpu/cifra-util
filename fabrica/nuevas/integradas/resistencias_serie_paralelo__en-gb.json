@@ -1,0 +1,143 @@
+{
+ "formula": {
+  "id": "resistencias_serie_paralelo__en-gb",
+  "descripcion": "Equivalent resistance of 2 to 6 resistors in series and in parallel.",
+  "fuente": "Department for Education, «Combined science: GCSE subject content»: «solve problems for circuits which include resistors in series, using the concept of equivalent resistance»",
+  "url_fuente": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Department for Education, «Combined science: GCSE subject content»: «solve problems for circuits which include resistors in series, using the concept of equivalent resistance». https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf (read on 25 December 2026).",
+   "Department for Education, «GCE AS and A level subject content for biology, chemistry, physics and psychology», physics: «relationships between currents, voltages and resistances in series and parallel circuits». https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf (read on 25 December 2026)."
+  ],
+  "formula": "Serie: R = R1 + R2 + … + Rn; paralelo: 1/R = 1/R1 + 1/R2 + … + 1/Rn",
+  "verificado_el": "2026-12-25",
+  "modulo": "resistencias_serie_paralelo",
+  "avisos_obligatorios": [
+   "Your own circumstances may differ"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "conexion": "serie",
+     "n": 3,
+     "r1": 100,
+     "r2": 220,
+     "r3": 330
+    },
+    "esperado": 650,
+    "esperado_detalle": {
+     "paralelo": 56.896551724
+    },
+    "origen": "A mano: 100+220+330 = 650 Ω; 1/100+1/220+1/330 = (33+15+10)/3300 = 58/3300, inversa 3300/58 = 56,8965517 Ω"
+   },
+   {
+    "entrada": {
+     "conexion": "paralelo",
+     "n": 2,
+     "r1": 6,
+     "r2": 3
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "serie": 9
+    },
+    "origen": "A mano: 1/6+1/3 = 1/2, Req = 2 Ω; en serie 9 Ω"
+   },
+   {
+    "entrada": {
+     "conexion": "paralelo",
+     "n": 4,
+     "r1": 10,
+     "r2": 10,
+     "r3": 10,
+     "r4": 10
+    },
+    "esperado": 2.5,
+    "esperado_detalle": {
+     "serie": 40
+    },
+    "origen": "Cuatro iguales: en paralelo R/4 = 2,5 Ω; en serie 4R = 40 Ω"
+   },
+   {
+    "entrada": {
+     "conexion": "serie",
+     "n": 2,
+     "r1": 4.7,
+     "r2": 1000
+    },
+    "esperado": 1004.7,
+    "esperado_detalle": {
+     "paralelo": 4.678013
+    },
+    "origen": "A mano: 4,7+1000 = 1004,7 Ω; producto/suma = 4700/1004,7 = 4,678013 Ω"
+   },
+   {
+    "entrada": {
+     "conexion": "paralelo",
+     "n": 6,
+     "r1": 1,
+     "r2": 2,
+     "r3": 3,
+     "r4": 4,
+     "r5": 5,
+     "r6": 6
+    },
+    "esperado": 0.40816327,
+    "esperado_detalle": {
+     "serie": 21
+    },
+    "origen": "A mano: 1+1/2+1/3+1/4+1/5+1/6 = 147/60, Req = 60/147 = 0,408163 Ω; serie 21 Ω"
+   },
+   {
+    "entrada": {
+     "conexion": "paralelo",
+     "n": 3,
+     "r1": 12,
+     "r2": 4,
+     "r3": 6
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "serie": 22
+    },
+    "origen": "A mano: 1/12+1/4+1/6 = (1+3+2)/12 = 1/2, Req = 2 Ω"
+   },
+   {
+    "entrada": {
+     "conexion": "serie",
+     "n": 2,
+     "r1": 1000000000,
+     "r2": 1
+    },
+    "esperado": 1000000001,
+    "esperado_detalle": {
+     "paralelo": 1
+    },
+    "origen": "Caso límite de valores muy distintos: la serie es la suma; el paralelo tiende a la menor (1 Ω)"
+   }
+  ],
+  "calculadora": "resistencias_serie_paralelo",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "tema": {
+  "id": "calc-resistencias-serie-paralelo-gb",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "resistencias_serie_paralelo__en-gb",
+  "slug": "series-parallel-resistor-calculator-uk",
+  "titulo_provisional": "Resistors in Series and Parallel Calculator",
+  "palabras_clave": [
+   "resistors in series and parallel calculator",
+   "parallel resistance calculator uk",
+   "equivalent resistance calculator gcse",
+   "total resistance calculator",
+   "a level physics resistors in parallel",
+   "how to calculate total resistance"
+  ],
+  "grupo": "resistencias_serie_paralelo",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "dominios_nuevos": []
+}

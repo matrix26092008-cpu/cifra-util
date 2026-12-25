@@ -1,0 +1,132 @@
+{
+ "formula": {
+  "id": "presion_fuerza_superficie",
+  "descripcion": "Presión de una fuerza sobre una superficie y presión hidrostática.",
+  "fuente": "Comunidad de Madrid, Decreto 65/2022, currículo de la ESO (BOCM de 26/07/2022), Física y Química: «Concepto de Presión. Presión hidrostática. Presión atmosférica»",
+  "url_fuente": "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Comunidad de Madrid, Decreto 65/2022 (BOCM de 26/07/2022), Física y Química: «Fuerzas y presión en los fluidos» y «Concepto de Presión. Presión hidrostática. Presión atmosférica». https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF (leído el 25/12/2026).",
+   "Real Decreto 217/2022 (ESO), Física y Química: «Fuerzas y presión en los fluidos: efectos de las fuerzas y la presión sobre los líquidos y los gases, estudiando los principios fundamentales que las describen». https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975 (leído el 25/12/2026)."
+  ],
+  "formula": "p = F/S; p = ρ·g·h",
+  "verificado_el": "2026-12-25",
+  "modulo": "presion_fuerza_superficie",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "sup",
+     "f": 600,
+     "s": 0.03
+    },
+    "esperado": 20000,
+    "esperado_detalle": {
+     "kpa": 20,
+     "bar": 0.2
+    },
+    "origen": "A mano: 600/0,03 = 20 000 Pa"
+   },
+   {
+    "entrada": {
+     "modo": "sup",
+     "f": 600,
+     "s": 300,
+     "uni": "cm2"
+    },
+    "esperado": 20000,
+    "esperado_detalle": {
+     "kpa": 20
+    },
+    "origen": "A mano: 300 cm² = 0,03 m²; 600/0,03 = 20 000 Pa"
+   },
+   {
+    "entrada": {
+     "modo": "sup",
+     "f": 10,
+     "s": 1,
+     "uni": "cm2"
+    },
+    "esperado": 100000,
+    "esperado_detalle": {
+     "bar": 1
+    },
+    "origen": "A mano: 10 N sobre 0,0001 m² = 100 000 Pa = 1 bar"
+   },
+   {
+    "entrada": {
+     "modo": "sup",
+     "f": 500,
+     "s": 2
+    },
+    "esperado": 250,
+    "esperado_detalle": {
+     "kpa": 0.25
+    },
+    "origen": "A mano: 500/2 = 250 Pa"
+   },
+   {
+    "entrada": {
+     "modo": "hid",
+     "rho": 1000,
+     "h": 10,
+     "g": 9.81
+    },
+    "esperado": 98100,
+    "esperado_detalle": {
+     "kpa": 98.1
+    },
+    "origen": "A mano: 1000·9,81·10 = 98 100 Pa"
+   },
+   {
+    "entrada": {
+     "modo": "hid",
+     "rho": 1025,
+     "h": 30,
+     "g": 9.8
+    },
+    "esperado": 301350,
+    "esperado_detalle": {
+     "bar": 3.0135
+    },
+    "origen": "A mano: 1025·9,8 = 10 045; ·30 = 301 350 Pa"
+   },
+   {
+    "entrada": {
+     "modo": "hid",
+     "rho": 13600,
+     "h": 0.76,
+     "g": 9.81
+    },
+    "esperado": 101396.16,
+    "esperado_detalle": {
+     "kpa": 101.39616
+    },
+    "origen": "Columna de mercurio de 760 mm, a mano: 13 600·9,81 = 133 416; ·0,76 = 101 396,16 Pa"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-presion",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "presion_fuerza_superficie",
+  "slug": "calculadora-de-presion-fuerza-superficie",
+  "titulo_provisional": "Calculadora de presión: p = F/S y presión hidrostática",
+  "palabras_clave": [
+   "calculadora de presion",
+   "presion fuerza entre superficie",
+   "calcular presion hidrostatica",
+   "formula presion hidrostatica",
+   "p = f / s",
+   "presion en pascales calculadora",
+   "presion en un liquido segun la profundidad"
+  ],
+  "grupo": "presion_fuerza_superficie",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

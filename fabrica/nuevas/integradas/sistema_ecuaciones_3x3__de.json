@@ -1,0 +1,267 @@
+{
+ "formula": {
+  "id": "sistema_ecuaciones_3x3__de",
+  "descripcion": "Löst ein lineares 3x3-Gleichungssystem und unterscheidet eine, keine und unendlich viele Lösungen.",
+  "fuente": "LehrplanPLUS Bayern, Gymnasium, Mathematik 9: lineare Gleichungssysteme mit drei Unbekannten",
+  "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/9/mathematik",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "LehrplanPLUS Bayern, Gymnasium, Mathematik 9 (gelesen am 25.12.2026): „stellen lineare Gleichungssysteme mit drei Unbekannten auf, lösen diese systematisch und erläutern den algorithmischen Charakter des angewandten Verfahrens“. https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/9/mathematik"
+  ],
+  "formula": "Gauss-Jordan: rg(A) = rg(A|b) = 3 → solución única; rg(A) < rg(A|b) → ninguna; rg(A) = rg(A|b) < 3 → infinitas.",
+  "verificado_el": "2026-12-25",
+  "modulo": "sistema_ecuaciones_3x3",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "a1": 1,
+     "b1": 1,
+     "c1": 1,
+     "d1": 6,
+     "a2": 2,
+     "b2": -1,
+     "c2": 1,
+     "d2": 3,
+     "a3": 1,
+     "b3": 2,
+     "c3": -1,
+     "d3": 2
+    },
+    "esperado": 7,
+    "esperado_detalle": {
+     "tipo": "unica",
+     "x": 1,
+     "y": 2,
+     "z": 3
+    },
+    "origen": "Sustituyendo (1,2,3): 6, 3, 2. Determinante por Sarrus: 1·(1−2) − 1·(−2−1) + 1·(4+1) = 7"
+   },
+   {
+    "entrada": {
+     "a1": 2,
+     "b1": 1,
+     "c1": -1,
+     "d1": 8,
+     "a2": -3,
+     "b2": -1,
+     "c2": 2,
+     "d2": -11,
+     "a3": -2,
+     "b3": 1,
+     "c3": 2,
+     "d3": -3
+    },
+    "esperado": -1,
+    "esperado_detalle": {
+     "tipo": "unica",
+     "x": 2,
+     "y": 3,
+     "z": -1
+    },
+    "origen": "Sustituyendo (2,3,−1): 8, −11, −3. Determinante a mano: 2·(−4) − 1·(−2) + (−1)·(−5) = −1"
+   },
+   {
+    "entrada": {
+     "a1": 1,
+     "b1": 1,
+     "c1": 1,
+     "d1": 1,
+     "a2": 1,
+     "b2": 1,
+     "c2": 1,
+     "d2": 2,
+     "a3": 1,
+     "b3": -1,
+     "c3": 0,
+     "d3": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "tipo": "sin_solucion",
+     "rango": 2,
+     "rango_ampliado": 3
+    },
+    "origen": "x+y+z no puede valer 1 y 2 a la vez"
+   },
+   {
+    "entrada": {
+     "a1": 1,
+     "b1": 1,
+     "c1": 1,
+     "d1": 3,
+     "a2": 1,
+     "b2": -1,
+     "c2": 1,
+     "d2": 1,
+     "a3": 2,
+     "b3": 0,
+     "c3": 2,
+     "d3": 4
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "tipo": "infinitas",
+     "rango": 2,
+     "libres": 1,
+     "param": [
+      [
+       2,
+       [
+        -1
+       ]
+      ],
+      [
+       1,
+       [
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        1
+       ]
+      ]
+     ]
+    },
+    "origen": "Restando las dos primeras y = 1; queda x + z = 2: (2−t, 1, t)"
+   },
+   {
+    "entrada": {
+     "a1": 1,
+     "b1": 1,
+     "c1": 1,
+     "d1": 1,
+     "a2": 2,
+     "b2": 2,
+     "c2": 2,
+     "d2": 2,
+     "a3": 3,
+     "b3": 3,
+     "c3": 3,
+     "d3": 3
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "tipo": "infinitas",
+     "rango": 1,
+     "libres": 2,
+     "param": [
+      [
+       1,
+       [
+        -1,
+        -1
+       ]
+      ],
+      [
+       0,
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    "origen": "Una sola ecuación independiente: x = 1 − y − z"
+   },
+   {
+    "entrada": {
+     "a1": 0.1,
+     "b1": 0.2,
+     "c1": 0.3,
+     "d1": 0.6,
+     "a2": 0.4,
+     "b2": 0.5,
+     "c2": 0.6,
+     "d2": 1.5,
+     "a3": 0.7,
+     "b3": 0.8,
+     "c3": 0.9,
+     "d3": 2.4
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "tipo": "infinitas",
+     "rango": 2,
+     "libres": 1,
+     "param": [
+      [
+       0,
+       [
+        1
+       ]
+      ],
+      [
+       3,
+       [
+        -2
+       ]
+      ],
+      [
+       0,
+       [
+        1
+       ]
+      ]
+     ]
+    },
+    "origen": "F3 = 2·F2 − F1 (0,7=0,8−0,1; 2,4=3−0,6). De 10·F1 y 10·F2: x = z, y = 3 − 2z"
+   },
+   {
+    "entrada": {
+     "a1": 0,
+     "b1": 0,
+     "c1": 0,
+     "d1": 1,
+     "a2": 0,
+     "b2": 1,
+     "c2": 0,
+     "d2": 0,
+     "a3": 0,
+     "b3": 0,
+     "c3": 1,
+     "d3": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "tipo": "sin_solucion"
+    },
+    "origen": "La primera ecuación es 0 = 1"
+   }
+  ],
+  "calculadora": "sistema_ecuaciones_3x3",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-sistema-ecuaciones-3x3-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "sistema_ecuaciones_3x3__de",
+  "slug": "lineares-gleichungssystem-3-unbekannte-rechner",
+  "titulo_provisional": "Gleichungssystem-Rechner mit 3 Unbekannten",
+  "palabras_clave": [
+   "gleichungssystem 3 unbekannte rechner",
+   "lineares gleichungssystem 3x3 lösen",
+   "gauß verfahren rechner",
+   "drei gleichungen drei unbekannte",
+   "lgs rechner 3x3",
+   "lgs keine lösung unendlich viele lösungen"
+  ],
+  "grupo": "sistema_ecuaciones_3x3",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": []
+}

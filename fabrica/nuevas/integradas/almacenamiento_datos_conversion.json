@@ -1,0 +1,143 @@
+{
+ "formula": {
+  "id": "almacenamiento_datos_conversion",
+  "descripcion": "Convierte cantidades de datos entre bit, byte, kB, MB, GB, TB (decimales) y KiB, MiB, GiB, TiB (binarios).",
+  "fuente": "BOE: Real Decreto 2032/2009 (prefijos SI como potencias de 10 y prefijos binarios, 1 KiB = 1024 B); 1 byte = 8 bit según el NIST",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "BOE-A-2010-927, Real Decreto 2032/2009 (abierto y leído el 25/12/2026): «Los prefijos SI representan estrictamente potencias de 10. No deben utilizarse para expresar potencias de 2 (por ejemplo, un kilobit representa 1000 bits y no 1024 bits)» y «un kibibyte se escribe: 1 KiB = 2^10 B = 1024 B». https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+   "NIST, Definitions of the SI units: The binary prefixes (abierto y leído el 25/12/2026): «one byte 1 B = 2^3 bit = 8 bit», «one mebibyte 1 MiB = 2^20 B = 1 048 576 B», «one megabyte 1 MB = 10^6 B», «one gibibyte 1 GiB = 2^30 B = 1 073 741 824 B», «one gigabyte 1 GB = 10^9 B»; kibi (2^10), mebi (2^20), gibi (2^30), tebi (2^40). https://physics.nist.gov/cuu/Units/binary.html"
+  ],
+  "formula": "Todo pasa por el byte: 1 B = 8 bit; 1 kB = 10^3 B, 1 MB = 10^6 B, 1 GB = 10^9 B, 1 TB = 10^12 B; 1 KiB = 2^10 B, 1 MiB = 2^20 B, 1 GiB = 2^30 B, 1 TiB = 2^40 B. Valor en destino = valor · B(origen) / B(destino)",
+  "verificado_el": "2026-12-25",
+  "modulo": "almacenamiento_datos_conversion",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "TB",
+     "a": "GiB"
+    },
+    "esperado": 931.322575,
+    "esperado_detalle": {
+     "GB": 1000,
+     "TiB": 0.909495
+    },
+    "origen": "10^12 / 1 073 741 824 = 931,322575; 10^12 / 1 099 511 627 776 = 0,909495"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "GiB",
+     "a": "MB"
+    },
+    "esperado": 1073.741824,
+    "esperado_detalle": {
+     "MiB": 1024,
+     "KiB": 1048576
+    },
+    "origen": "2^30 = 1 073 741 824 B; / 10^6 = 1073,741824 MB"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "MiB",
+     "a": "bit"
+    },
+    "esperado": 8388608,
+    "esperado_detalle": {
+     "B": 1048576,
+     "kB": 1048.576
+    },
+    "origen": "2^20 · 8 = 8 388 608 bit (NIST: 1 B = 8 bit)"
+   },
+   {
+    "entrada": {
+     "valor": 500,
+     "de": "GB",
+     "a": "GiB"
+    },
+    "esperado": 465.661287,
+    "esperado_detalle": {
+     "TB": 0.5
+    },
+    "origen": "500 · 10^9 / 1 073 741 824 = 465,661287"
+   },
+   {
+    "entrada": {
+     "valor": 1536,
+     "de": "KiB",
+     "a": "MiB"
+    },
+    "esperado": 1.5,
+    "esperado_detalle": {
+     "B": 1572864,
+     "MB": 1.572864
+    },
+    "origen": "1536 / 1024 = 1,5; 1536 · 1024 = 1 572 864 B"
+   },
+   {
+    "entrada": {
+     "valor": 4,
+     "de": "TiB",
+     "a": "TB"
+    },
+    "esperado": 4.398047,
+    "esperado_detalle": {
+     "GiB": 4096
+    },
+    "origen": "4 · 1 099 511 627 776 = 4 398 046 511 104 B; / 10^12 = 4,398047"
+   },
+   {
+    "entrada": {
+     "valor": 100,
+     "de": "bit",
+     "a": "B"
+    },
+    "esperado": 12.5,
+    "esperado_detalle": {
+     "kB": 0.0125
+    },
+    "origen": "100 / 8 = 12,5 B"
+   },
+   {
+    "entrada": {
+     "valor": 0,
+     "de": "MB",
+     "a": "MiB"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "bit": 0
+    },
+    "origen": "Caso límite: cero datos"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-conversor-almacenamiento-datos",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "almacenamiento_datos_conversion",
+  "slug": "calculadora-conversor-de-bytes-mb-gb-mib-gib",
+  "titulo_provisional": "Conversor de bits, bytes, MB, MiB, GB y GiB",
+  "palabras_clave": [
+   "conversor de bytes",
+   "mb a gb",
+   "gb a mib",
+   "tb a gib",
+   "gib a gb",
+   "bits a bytes",
+   "kib a kb",
+   "conversor de almacenamiento de datos"
+  ],
+  "grupo": "almacenamiento_datos_conversion",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

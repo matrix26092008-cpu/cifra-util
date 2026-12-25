@@ -1,0 +1,170 @@
+{
+ "formula": {
+  "id": "gasto_metabolico_caminar_correr__de",
+  "descripcion": "Energieverbrauch beim Gehen oder Laufen aus Tempo, Steigung, Körpergewicht und Dauer (metabolische Gleichungen des ACSM).",
+  "fuente": "Publicación científica (no organismo oficial): ecuaciones metabólicas del ACSM recogidas en Peterman et al. (2022); conversión de MET del Compendium (Herrmann et al., 2024)",
+  "url_fuente": "https://doi.org/10.1016/j.ijcrp.2022.200154",
+  "tipo_fuente": "publicacion_cientifica",
+  "referencias": [
+   "Peterman JE, Rouleau CR, Arena R, Aggarwal S, Wilton SB, Hauer T, MacDonald MK, Kaminsky LA (2022). Cardiorespiratory fitness estimations and their ability to predict all-cause mortality in patients with cardiovascular disease. International Journal of Cardiology. Cardiovascular Risk and Prevention 15:200154. https://doi.org/10.1016/j.ijcrp.2022.200154 (ecuaciones ACSM de caminar y correr, intervalos de velocidad y estado estable; texto abierto en Europe PMC el 25/12/2026)",
+   "Herrmann SD, Willis EA, Ainsworth BE et al. (2024). 2024 Adult Compendium of Physical Activities. Journal of Sport and Health Science 13(1):6-12. https://doi.org/10.1016/j.jshs.2023.10.010 (1 MET = 1 kcal/kg/h, conversión ya usada en la calculadora de calorías por actividad)"
+  ],
+  "formula": "Gehen: VO2 = 0,1·v + 1,8·v·s + 3,5; Laufen: VO2 = 0,2·v + 0,9·v·s + 3,5 (v in m/min, s = Steigung/100); kcal = VO2/3,5 × kg × Stunden",
+  "verificado_el": "2026-12-25",
+  "modulo": "gasto_metabolico_caminar_correr",
+  "avisos_obligatorios": [
+   "Das ist eine Schätzung. Sie ersetzt keine Fachperson im Gesundheitswesen."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "caminar",
+     "velocidad": 4.8,
+     "pendiente": 0,
+     "peso": 70,
+     "minutos": 60,
+     "sistema": "metrico"
+    },
+    "esperado": 230.0,
+    "esperado_detalle": {
+     "vo2": 11.5,
+     "met": 3.2857,
+     "kcal_hora": 230.0
+    },
+    "origen": "A mano: 4,8 km/h = 80 m/min; VO2 = 0,1·80 + 3,5 = 11,5; MET = 11,5/3,5; kcal = 11,5/3,5 · 70 · 1 = 230"
+   },
+   {
+    "entrada": {
+     "modo": "caminar",
+     "velocidad": 4.8,
+     "pendiente": 10,
+     "peso": 70,
+     "minutos": 30,
+     "sistema": "metrico"
+    },
+    "esperado": 259.0,
+    "esperado_detalle": {
+     "vo2": 25.9,
+     "met": 7.4
+    },
+    "origen": "A mano: 8 + 1,8·80·0,10 + 3,5 = 25,9; MET 7,4; 7,4 · 70 · 0,5 = 259"
+   },
+   {
+    "entrada": {
+     "modo": "correr",
+     "velocidad": 12,
+     "pendiente": 0,
+     "peso": 70,
+     "minutos": 30,
+     "sistema": "metrico"
+    },
+    "esperado": 435.0,
+    "esperado_detalle": {
+     "vo2": 43.5,
+     "met": 12.4286
+    },
+    "origen": "A mano: 200 m/min; 0,2·200 + 3,5 = 43,5; 43,5/3,5 · 70 · 0,5 = 435"
+   },
+   {
+    "entrada": {
+     "modo": "correr",
+     "velocidad": 12,
+     "pendiente": 5,
+     "peso": 80,
+     "minutos": 45,
+     "sistema": "metrico"
+    },
+    "esperado": 900.0,
+    "esperado_detalle": {
+     "vo2": 52.5,
+     "met": 15.0
+    },
+    "origen": "A mano: 40 + 0,9·200·0,05 + 3,5 = 52,5; MET 15; 15 · 80 · 0,75 = 900"
+   },
+   {
+    "entrada": {
+     "modo": "caminar",
+     "velocidad": 1,
+     "pendiente": 0,
+     "peso": 20,
+     "minutos": 60,
+     "sistema": "metrico"
+    },
+    "esperado": 29.5238,
+    "esperado_detalle": {
+     "vo2": 5.1667
+    },
+    "origen": "Límite inferior, a mano: 16,6667 m/min; 1,6667 + 3,5 = 5,1667; 5,1667/3,5 · 20 = 29,5238"
+   },
+   {
+    "entrada": {
+     "modo": "correr",
+     "velocidad": 20,
+     "pendiente": 15,
+     "peso": 100,
+     "minutos": 60,
+     "sistema": "metrico"
+    },
+    "esperado": 3290.4762,
+    "esperado_detalle": {
+     "vo2": 115.1667
+    },
+    "origen": "Límites superiores, a mano: 333,333 m/min; 66,667 + 45 + 3,5 = 115,167; 115,167/3,5 · 100 = 3290,48"
+   },
+   {
+    "entrada": {
+     "modo": "caminar",
+     "velocidad": 3,
+     "pendiente": 0,
+     "peso": 154,
+     "minutos": 30,
+     "sistema": "imperial"
+    },
+    "esperado": 115.2251,
+    "esperado_detalle": {
+     "vo2": 11.5467
+    },
+    "origen": "A mano: 3 mph = 4,828032 km/h = 80,4672 m/min; VO2 = 11,54672; 154 lb = 69,8532 kg; 11,54672/3,5 · 69,8532 · 0,5 = 115,23"
+   },
+   {
+    "entrada": {
+     "modo": "correr",
+     "velocidad": 6,
+     "pendiente": 2,
+     "peso": 180,
+     "minutos": 20,
+     "sistema": "imperial"
+    },
+    "esperado": 300.0218,
+    "esperado_detalle": {
+     "vo2": 38.5837
+    },
+    "origen": "A mano: 160,9344 m/min; 32,1869 + 2,8968 + 3,5 = 38,5837; 180 lb = 81,6466 kg; 38,5837/3,5 · 81,6466 / 3 = 300,02"
+   }
+  ],
+  "calculadora": "gasto_metabolico_caminar_correr",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-gasto-caminar-correr-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "gasto_metabolico_caminar_correr__de",
+  "slug": "kalorienverbrauch-gehen-laufen-rechner",
+  "titulo_provisional": "Kalorienverbrauch beim Gehen und Laufen berechnen",
+  "palabras_clave": [
+   "kalorienverbrauch gehen rechner",
+   "kalorienverbrauch joggen berechnen",
+   "laufband kalorien mit steigung",
+   "kalorien beim gehen berechnen",
+   "energieverbrauch laufen rechner",
+   "acsm formel laufen",
+   "kalorienverbrauch bergauf gehen"
+  ],
+  "grupo": "gasto_metabolico_caminar_correr",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": []
+}

@@ -1,0 +1,48 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <fieldset class="cx-modo"><legend>{{T_modo}}</legend>
+          <div class="cx-seg"><label><input type="radio" name="modo" value="caminar" checked><span>{{T_caminar}}</span></label><label><input type="radio" name="modo" value="correr"><span>{{T_correr}}</span></label></div>
+        </fieldset>
+        <fieldset class="cx-modo cx-oculto" id="b-sistema"><legend>{{T_sistema}}</legend>
+          <div class="cx-seg"><label><input type="radio" name="sistema" value="metrico" checked><span>km/h · kg</span></label><label><input type="radio" name="sistema" value="imperial"><span>mph · lb</span></label></div>
+        </fieldset>
+        <div class="cx-campo"><label for="c-velocidad">{{T_velocidad}}</label>
+          <div class="cx-entrada"><input id="c-velocidad" type="number" inputmode="decimal"><span class="cx-uni" id="u-vel">km/h</span></div>
+          <input class="cx-rango" id="s-velocidad" type="range" aria-label="{{T_velocidad}}">
+          <p class="cx-ayuda">{{T_ayuda_velocidad}}</p></div>
+        <div class="cx-campo"><label for="c-pendiente">{{T_pendiente}}</label>
+          <div class="cx-entrada"><input id="c-pendiente" type="number" inputmode="decimal"><span class="cx-uni">%</span></div>
+          <input class="cx-rango" id="s-pendiente" type="range" aria-label="{{T_pendiente}}">
+          <p class="cx-ayuda">{{T_ayuda_pendiente}}</p></div>
+        <div class="cx-campo"><label for="c-peso">{{T_peso}}</label>
+          <div class="cx-entrada"><input id="c-peso" type="number" inputmode="decimal"><span class="cx-uni" id="u-peso">kg</span></div>
+          <input class="cx-rango" id="s-peso" type="range" aria-label="{{T_peso}}"></div>
+        <div class="cx-campo"><label for="c-minutos">{{T_minutos}}</label>
+          <div class="cx-entrada"><input id="c-minutos" type="number" inputmode="numeric"><span class="cx-uni">min</span></div>
+          <input class="cx-rango" id="s-minutos" type="range" aria-label="{{T_minutos}}"></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res_kcal}}</p>
+        <div class="cx-cifra num" id="r-kcal">—</div>
+        <p class="cx-nota-cifra">{{T_nota_cifra}}</p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_vo2}}</span><b id="r-vo2">—</b></li>
+          <li><span>{{T_res_met}}</span><b id="r-met">—</b></li>
+          <li><span>{{T_res_hora}}</span><b id="r-hora">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-gasto"></div>
+        </div>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>
