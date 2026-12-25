@@ -11,7 +11,7 @@
     var a=p[n-1],b=p[0],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
     var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+escapar(T('aria_graf'))+'">';
     s+='<path class="cx-a" d="M'+cx+' '+cy+' L'+c(a)+' L'+c(b)+' Z"/>';
-    s+='<path class="cx-linea" fill="none" d="M'+p.map(c).join(' L')+' Z"/>';
+    s+='<path fill="none" stroke="var(--cx-suave)" stroke-width="1.5" d="M'+p.map(c).join(' L')+' Z"/>';
     s+='<line class="cx-eje" x1="'+cx+'" y1="'+cy+'" x2="'+mx.toFixed(2)+'" y2="'+my.toFixed(2)+'"/>';
     $('g-fig').innerHTML=s+'</svg>';
   }
