@@ -1,0 +1,154 @@
+{
+ "formula": {
+  "id": "integral_definida_polinomio__en-gb",
+  "descripcion": "Definite integral of a polynomial and area under the curve.",
+  "fuente": "Department for Education, GCE AS and A level mathematics subject content, H3: «Evaluate definite integrals; use a definite integral to find the area under a curve and the area between two curves»",
+  "url_fuente": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Department for Education, GCE AS and A level mathematics subject content, H3: «Evaluate definite integrals; use a definite integral to find the area under a curve and the area between two curves». https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf (leído el 25/12/2026)."
+  ],
+  "formula": "∫ab P(x) dx = F(b) − F(a), con F primitiva de P; área = suma de |F(v) − F(u)| en los tramos entre cambios de signo.",
+  "verificado_el": "2026-12-25",
+  "modulo": "integral_definida_polinomio",
+  "avisos_obligatorios": [
+   "Your own circumstances may differ."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "p": "1 0 0",
+     "a": 0,
+     "b": 3
+    },
+    "esperado": 9,
+    "esperado_detalle": {
+     "area": 9,
+     "n_cortes": 0
+    },
+    "origen": "A mano: F = x³/3; F(3) − F(0) = 9"
+   },
+   {
+    "entrada": {
+     "p": "1 0 -1 0",
+     "a": -1,
+     "b": 1
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "area": 0.5,
+     "n_cortes": 1,
+     "x1": 0
+    },
+    "origen": "A mano: x³−x es impar; cada lado encierra |1/4 − 1/2| = 0,25; área 0,5"
+   },
+   {
+    "entrada": {
+     "p": "1 0 -4",
+     "a": 0,
+     "b": 3
+    },
+    "esperado": -3,
+    "esperado_detalle": {
+     "area": 7.6667,
+     "negativa": 5.3333,
+     "positiva": 2.3333,
+     "n_cortes": 1,
+     "x1": 2
+    },
+    "origen": "A mano: F = x³/3 − 4x; F(2) = −16/3, F(3) = −3; área 16/3 + 7/3 = 23/3"
+   },
+   {
+    "entrada": {
+     "p": "1 -6 11 -6",
+     "a": 0,
+     "b": 4
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "area": 5,
+     "n_cortes": 3,
+     "x1": 1,
+     "x2": 2,
+     "x3": 3
+    },
+    "origen": "A mano: F = x⁴/4 − 2x³ + 11x²/2 − 6x vale 0, −2,25, −2, −2,25, 0 en x = 0…4; área 2,25+0,25+0,25+2,25"
+   },
+   {
+    "entrada": {
+     "p": "1 0 0",
+     "a": 3,
+     "b": 0
+    },
+    "esperado": -9,
+    "esperado_detalle": {
+     "area": 9
+    },
+    "origen": "Límite: extremos invertidos, la integral cambia de signo y el área no"
+   },
+   {
+    "entrada": {
+     "p": "1 0 0 0 0 0",
+     "a": -1,
+     "b": 2
+    },
+    "esperado": 10.5,
+    "esperado_detalle": {
+     "area": 10.8333,
+     "n_cortes": 1,
+     "x1": 0
+    },
+    "origen": "A mano: grado 5, F = x⁶/6; (64 − 1)/6 = 10,5; área (64 + 1)/6"
+   },
+   {
+    "entrada": {
+     "p": "1 -2 1",
+     "a": 0,
+     "b": 2
+    },
+    "esperado": 0.6667,
+    "esperado_detalle": {
+     "area": 0.6667,
+     "n_cortes": 0
+    },
+    "origen": "Límite: raíz doble en x = 1 (toca el eje sin cambiar de signo); ∫(x−1)² = 2/3"
+   },
+   {
+    "entrada": {
+     "p": "2 1",
+     "a": 1,
+     "b": 1
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "area": 0
+    },
+    "origen": "Límite: a = b"
+   }
+  ],
+  "calculadora": "integral_definida_polinomio",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "tema": {
+  "id": "calc-integral-definida-polinomio-gb",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "integral_definida_polinomio__en-gb",
+  "slug": "definite-integral-calculator-polynomials-uk",
+  "titulo_provisional": "A level definite integration calculator",
+  "palabras_clave": [
+   "definite integration calculator",
+   "a level integration area under a curve",
+   "definite integral of a polynomial",
+   "area under a curve calculator",
+   "area below the x axis integration",
+   "integration with limits calculator",
+   "a level maths definite integrals"
+  ],
+  "grupo": "integral_definida_polinomio",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "dominios_nuevos": []
+}

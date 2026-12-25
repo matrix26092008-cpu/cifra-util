@@ -1,0 +1,139 @@
+{
+ "formula": {
+  "id": "error_absoluto_relativo__de",
+  "descripcion": "Absolute, relative und prozentuale Abweichung eines Messwerts.",
+  "fuente": "Rahmenlehrplan für die gymnasiale Oberstufe Berlin-Brandenburg, Teil C Physik: «An geeigneten Messreihen sind die Größen systematische und zufällige Messabweichungen, absolute und relative Abweichungen, Mittelwert und Standardabweichung zu thematisieren»",
+  "url_fuente": "https://bildungsserver.berlin-brandenburg.de/fileadmin/bbb/unterricht/rahmenlehrplaene/gymnasiale_oberstufe/curricula/2022/Teil_C_RLP_GOST_2022_Physik.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Rahmenlehrplan für die gymnasiale Oberstufe Berlin-Brandenburg, Teil C Physik: «An geeigneten Messreihen sind die Größen systematische und zufällige Messabweichungen, absolute und relative Abweichungen, Mittelwert und Standardabweichung zu thematisieren». https://bildungsserver.berlin-brandenburg.de/fileadmin/bbb/unterricht/rahmenlehrplaene/gymnasiale_oberstufe/curricula/2022/Teil_C_RLP_GOST_2022_Physik.pdf (leído el 25/12/2026)."
+  ],
+  "formula": "error absoluto = |aproximado − real|; error relativo = error absoluto / |real|; porcentual = relativo · 100. Con incertidumbre: relativo = incertidumbre / |medida|.",
+  "verificado_el": "2026-12-25",
+  "modulo": "error_absoluto_relativo",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "valor",
+     "real": 100,
+     "aproximado": 98
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "absoluto": 2,
+     "relativo": 0.02,
+     "diferencia": -2
+    },
+    "origen": "A mano: |98 − 100| = 2; 2/100"
+   },
+   {
+    "entrada": {
+     "modo": "valor",
+     "real": 10,
+     "aproximado": 9
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "absoluto": 1,
+     "relativo": 0.1
+    },
+    "origen": "A mano: estimación 9 frente a 10 real"
+   },
+   {
+    "entrada": {
+     "modo": "valor",
+     "real": 3.14159265,
+     "aproximado": 3.14
+    },
+    "esperado": 0.0507,
+    "esperado_detalle": {
+     "absoluto": 0.0016,
+     "relativo": 0.0005
+    },
+    "origen": "A mano: 0,00159265/3,14159265 = 0,000506957"
+   },
+   {
+    "entrada": {
+     "modo": "valor",
+     "real": -5,
+     "aproximado": -4.5
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "absoluto": 0.5,
+     "diferencia": 0.5
+    },
+    "origen": "Límite: valor real negativo; se divide entre |−5|"
+   },
+   {
+    "entrada": {
+     "modo": "valor",
+     "real": 7,
+     "aproximado": 7
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "absoluto": 0,
+     "relativo": 0
+    },
+    "origen": "Límite: aproximación exacta"
+   },
+   {
+    "entrada": {
+     "modo": "incertidumbre",
+     "medida": 25,
+     "incertidumbre": 0.5
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "relativo": 0.02,
+     "minimo": 24.5,
+     "maximo": 25.5
+    },
+    "origen": "A mano: 0,5/25 = 0,02"
+   },
+   {
+    "entrada": {
+     "modo": "incertidumbre",
+     "medida": -8,
+     "incertidumbre": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "minimo": -8,
+     "maximo": -8
+    },
+    "origen": "Límite: incertidumbre nula y medida negativa"
+   }
+  ],
+  "calculadora": "error_absoluto_relativo",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-error-absoluto-relativo-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "error_absoluto_relativo__de",
+  "slug": "absoluter-und-relativer-fehler-rechner",
+  "titulo_provisional": "Rechner für absoluten und relativen Fehler",
+  "palabras_clave": [
+   "absoluter fehler rechner",
+   "relativer fehler berechnen",
+   "prozentualer fehler rechner",
+   "absolute und relative abweichung",
+   "messabweichung berechnen",
+   "messunsicherheit prozent physik",
+   "fehlerrechnung physik rechner"
+  ],
+  "grupo": "error_absoluto_relativo",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": [
+  "bildungsserver.berlin-brandenburg.de"
+ ]
+}

@@ -1,0 +1,154 @@
+{
+ "formula": {
+  "id": "integral_definida_polinomio__de",
+  "descripcion": "Bestimmtes Integral einer ganzrationalen Funktion, Flächenbilanz und Flächeninhalt.",
+  "fuente": "LehrplanPLUS Bayern, Berufsoberschule 12, Mathematik, Lernbereich 5 Integralrechnung: «berechnen mithilfe von Stammfunktionen Werte von bestimmten Integralen, um damit Flächenbilanzen und Maßzahlen von Flächeninhalten endlicher Flächenstücke zu bestimmen, die durch vertikale Geraden und/oder Graphen von ganzrationalen Funktionen begrenzt sind»",
+  "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/bos/12/mathematik/abu-s-w-gh-iw",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "LehrplanPLUS Bayern, Berufsoberschule 12, Mathematik, Lernbereich 5 Integralrechnung: «berechnen mithilfe von Stammfunktionen Werte von bestimmten Integralen, um damit Flächenbilanzen und Maßzahlen von Flächeninhalten endlicher Flächenstücke zu bestimmen, die durch vertikale Geraden und/oder Graphen von ganzrationalen Funktionen begrenzt sind». https://www.lehrplanplus.bayern.de/fachlehrplan/bos/12/mathematik/abu-s-w-gh-iw (leído el 25/12/2026)."
+  ],
+  "formula": "∫ab P(x) dx = F(b) − F(a), con F primitiva de P; área = suma de |F(v) − F(u)| en los tramos entre cambios de signo.",
+  "verificado_el": "2026-12-25",
+  "modulo": "integral_definida_polinomio",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "p": "1 0 0",
+     "a": 0,
+     "b": 3
+    },
+    "esperado": 9,
+    "esperado_detalle": {
+     "area": 9,
+     "n_cortes": 0
+    },
+    "origen": "A mano: F = x³/3; F(3) − F(0) = 9"
+   },
+   {
+    "entrada": {
+     "p": "1 0 -1 0",
+     "a": -1,
+     "b": 1
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "area": 0.5,
+     "n_cortes": 1,
+     "x1": 0
+    },
+    "origen": "A mano: x³−x es impar; cada lado encierra |1/4 − 1/2| = 0,25; área 0,5"
+   },
+   {
+    "entrada": {
+     "p": "1 0 -4",
+     "a": 0,
+     "b": 3
+    },
+    "esperado": -3,
+    "esperado_detalle": {
+     "area": 7.6667,
+     "negativa": 5.3333,
+     "positiva": 2.3333,
+     "n_cortes": 1,
+     "x1": 2
+    },
+    "origen": "A mano: F = x³/3 − 4x; F(2) = −16/3, F(3) = −3; área 16/3 + 7/3 = 23/3"
+   },
+   {
+    "entrada": {
+     "p": "1 -6 11 -6",
+     "a": 0,
+     "b": 4
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "area": 5,
+     "n_cortes": 3,
+     "x1": 1,
+     "x2": 2,
+     "x3": 3
+    },
+    "origen": "A mano: F = x⁴/4 − 2x³ + 11x²/2 − 6x vale 0, −2,25, −2, −2,25, 0 en x = 0…4; área 2,25+0,25+0,25+2,25"
+   },
+   {
+    "entrada": {
+     "p": "1 0 0",
+     "a": 3,
+     "b": 0
+    },
+    "esperado": -9,
+    "esperado_detalle": {
+     "area": 9
+    },
+    "origen": "Límite: extremos invertidos, la integral cambia de signo y el área no"
+   },
+   {
+    "entrada": {
+     "p": "1 0 0 0 0 0",
+     "a": -1,
+     "b": 2
+    },
+    "esperado": 10.5,
+    "esperado_detalle": {
+     "area": 10.8333,
+     "n_cortes": 1,
+     "x1": 0
+    },
+    "origen": "A mano: grado 5, F = x⁶/6; (64 − 1)/6 = 10,5; área (64 + 1)/6"
+   },
+   {
+    "entrada": {
+     "p": "1 -2 1",
+     "a": 0,
+     "b": 2
+    },
+    "esperado": 0.6667,
+    "esperado_detalle": {
+     "area": 0.6667,
+     "n_cortes": 0
+    },
+    "origen": "Límite: raíz doble en x = 1 (toca el eje sin cambiar de signo); ∫(x−1)² = 2/3"
+   },
+   {
+    "entrada": {
+     "p": "2 1",
+     "a": 1,
+     "b": 1
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "area": 0
+    },
+    "origen": "Límite: a = b"
+   }
+  ],
+  "calculadora": "integral_definida_polinomio",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-integral-definida-polinomio-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "integral_definida_polinomio__de",
+  "slug": "bestimmtes-integral-rechner-polynom",
+  "titulo_provisional": "Rechner für bestimmte Integrale und Flächeninhalt",
+  "palabras_clave": [
+   "bestimmtes integral rechner",
+   "integral ganzrationale funktion",
+   "flächeninhalt zwischen graph und x-achse",
+   "flächenbilanz berechnen",
+   "stammfunktion integral berechnen",
+   "integralrechnung polynom",
+   "fläche mit nullstellen berechnen"
+  ],
+  "grupo": "integral_definida_polinomio",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": []
+}

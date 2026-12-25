@@ -1,0 +1,154 @@
+{
+ "formula": {
+  "id": "integral_definida_polinomio__en-us",
+  "descripcion": "Definite integral of a polynomial from a to b and area between the curve and the x-axis.",
+  "fuente": "California Common Core State Standards: Mathematics, Calculus, standards 13.0, 15.0 and 16.0: «Students know the definition of the definite integral»; «use definite integrals in problems involving area»",
+  "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "California Common Core State Standards: Mathematics, Calculus, standards 13.0, 15.0 and 16.0: «Students know the definition of the definite integral»; «use definite integrals in problems involving area». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf (leído el 25/12/2026)."
+  ],
+  "formula": "∫ab P(x) dx = F(b) − F(a), con F primitiva de P; área = suma de |F(v) − F(u)| en los tramos entre cambios de signo.",
+  "verificado_el": "2026-12-25",
+  "modulo": "integral_definida_polinomio",
+  "avisos_obligatorios": [
+   "Your own situation may differ."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "p": "1 0 0",
+     "a": 0,
+     "b": 3
+    },
+    "esperado": 9,
+    "esperado_detalle": {
+     "area": 9,
+     "n_cortes": 0
+    },
+    "origen": "A mano: F = x³/3; F(3) − F(0) = 9"
+   },
+   {
+    "entrada": {
+     "p": "1 0 -1 0",
+     "a": -1,
+     "b": 1
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "area": 0.5,
+     "n_cortes": 1,
+     "x1": 0
+    },
+    "origen": "A mano: x³−x es impar; cada lado encierra |1/4 − 1/2| = 0,25; área 0,5"
+   },
+   {
+    "entrada": {
+     "p": "1 0 -4",
+     "a": 0,
+     "b": 3
+    },
+    "esperado": -3,
+    "esperado_detalle": {
+     "area": 7.6667,
+     "negativa": 5.3333,
+     "positiva": 2.3333,
+     "n_cortes": 1,
+     "x1": 2
+    },
+    "origen": "A mano: F = x³/3 − 4x; F(2) = −16/3, F(3) = −3; área 16/3 + 7/3 = 23/3"
+   },
+   {
+    "entrada": {
+     "p": "1 -6 11 -6",
+     "a": 0,
+     "b": 4
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "area": 5,
+     "n_cortes": 3,
+     "x1": 1,
+     "x2": 2,
+     "x3": 3
+    },
+    "origen": "A mano: F = x⁴/4 − 2x³ + 11x²/2 − 6x vale 0, −2,25, −2, −2,25, 0 en x = 0…4; área 2,25+0,25+0,25+2,25"
+   },
+   {
+    "entrada": {
+     "p": "1 0 0",
+     "a": 3,
+     "b": 0
+    },
+    "esperado": -9,
+    "esperado_detalle": {
+     "area": 9
+    },
+    "origen": "Límite: extremos invertidos, la integral cambia de signo y el área no"
+   },
+   {
+    "entrada": {
+     "p": "1 0 0 0 0 0",
+     "a": -1,
+     "b": 2
+    },
+    "esperado": 10.5,
+    "esperado_detalle": {
+     "area": 10.8333,
+     "n_cortes": 1,
+     "x1": 0
+    },
+    "origen": "A mano: grado 5, F = x⁶/6; (64 − 1)/6 = 10,5; área (64 + 1)/6"
+   },
+   {
+    "entrada": {
+     "p": "1 -2 1",
+     "a": 0,
+     "b": 2
+    },
+    "esperado": 0.6667,
+    "esperado_detalle": {
+     "area": 0.6667,
+     "n_cortes": 0
+    },
+    "origen": "Límite: raíz doble en x = 1 (toca el eje sin cambiar de signo); ∫(x−1)² = 2/3"
+   },
+   {
+    "entrada": {
+     "p": "2 1",
+     "a": 1,
+     "b": 1
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "area": 0
+    },
+    "origen": "Límite: a = b"
+   }
+  ],
+  "calculadora": "integral_definida_polinomio",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "tema": {
+  "id": "calc-integral-definida-polinomio-us",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "integral_definida_polinomio__en-us",
+  "slug": "definite-integral-calculator-polynomials",
+  "titulo_provisional": "Definite integral calculator for polynomials",
+  "palabras_clave": [
+   "definite integral calculator",
+   "integral of a polynomial calculator",
+   "area under the curve calculator",
+   "area between curve and x axis",
+   "fundamental theorem of calculus calculator",
+   "signed area calculator",
+   "calculus definite integral"
+  ],
+  "grupo": "integral_definida_polinomio",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "dominios_nuevos": []
+}

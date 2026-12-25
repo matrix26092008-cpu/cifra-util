@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "nombre_corto": "Flow rate converter: gpm, L/s, m³/h and cfm",
+  "app_categoria": "UtilitiesApplication",
+  "aviso_titulo": "A unit conversion, not pump or pipe sizing.",
+  "aviso_texto": "A US gallon and an imperial gallon are different sizes: check which one your data sheet uses. This is volumetric flow; turning it into mass per time needs the fluid density. For gases the volume also depends on pressure and temperature, which this tool does not correct.",
+  "nota_metodo": "Volumetric flow is volume divided by time. Every value goes through m³/s: 1 h = 3,600 s, 1 min = 60 s and 1 L = 0.001 m³. Gallons and cubic feet follow NIST SP 811 and NIST Handbook 44. Rounding happens only when the result is displayed. Your own situation may differ.",
+  "formula_html": "1 m³/s = 3,600 m³/h = 1,000 L/s = 60,000 L/min. 1 gpm (US) = 3.785411784 L/min."
+ },
+ "t": {
+  "titulo": "Convert a flow rate between gpm, cfm, L/s, L/min, m³/h and m³/s",
+  "ejemplo": "Example value: replace it with your own.",
+  "valor": "Flow rate",
+  "de": "From",
+  "a": "To",
+  "invertir": "Swap units",
+  "res": "Result",
+  "graf_titulo": "The same flow rate on both scales",
+  "aria_graf": "Two parallel rulers showing the same flow rate in the source unit and the target unit",
+  "exactas": "Definitions used: 1 US gal = 231 in³ = 3.785411784 L; 1 imperial gal = 4.54609 L; 1 ft³ = 28.316846592 L.",
+  "voz": "{v} equals {r}.",
+  "u_m3_s": "cubic meters per second (m³/s)",
+  "s_m3_s": "m³/s",
+  "u_m3_h": "cubic meters per hour (m³/h)",
+  "s_m3_h": "m³/h",
+  "u_l_s": "liters per second (L/s)",
+  "s_l_s": "L/s",
+  "u_l_min": "liters per minute (L/min)",
+  "s_l_min": "L/min",
+  "u_gpm_us": "US gallons per minute (gpm)",
+  "s_gpm_us": "US gal/min",
+  "u_gpm_imp": "imperial gallons per minute",
+  "s_gpm_imp": "imp. gal/min",
+  "u_cfm": "cubic feet per minute (cfm)",
+  "s_cfm": "ft³/min"
+ },
+ "err": {
+  "de": "Choose the source unit.",
+  "a": "Choose the target unit.",
+  "valor": "Enter a number from 0 to 1,000,000,000,000."
+ },
+ "cfg": {
+  "campos": {
+   "valor_m3_s": {
+    "rmin": 0,
+    "rmax": 10,
+    "paso_rango": 0.01
+   },
+   "valor_m3_h": {
+    "rmin": 0,
+    "rmax": 1000,
+    "paso_rango": 1
+   },
+   "valor_l_s": {
+    "rmin": 0,
+    "rmax": 500,
+    "paso_rango": 0.5
+   },
+   "valor_l_min": {
+    "rmin": 0,
+    "rmax": 1000,
+    "paso_rango": 1
+   },
+   "valor_gpm_us": {
+    "rmin": 0,
+    "rmax": 500,
+    "paso_rango": 1
+   },
+   "valor_gpm_imp": {
+    "rmin": 0,
+    "rmax": 500,
+    "paso_rango": 1
+   },
+   "valor_cfm": {
+    "rmin": 0,
+    "rmax": 5000,
+    "paso_rango": 5
+   }
+  },
+  "ejemplo": {
+   "valor": 100,
+   "de": "gpm_us",
+   "a": "l_s"
+  }
+ }
+}

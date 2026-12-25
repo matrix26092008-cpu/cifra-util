@@ -1,0 +1,123 @@
+{
+ "formula": {
+  "id": "caudal_conversion",
+  "descripcion": "Convierte un caudal volumétrico entre m³/s, m³/h, L/s, L/min, galones de EE. UU. e imperiales por minuto y ft³/min.",
+  "fuente": "NIST SP 811, apéndice B.8: factores de caudal (ft³/min, galones por minuto, litro); m³ y litro según el Real Decreto 2032/2009",
+  "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "BOE-A-2010-927, Real Decreto 2032/2009 (abierto y leído el 25/12/2026): «metro cúbico — m3», «litro (d)»; no recoge las unidades anglosajonas. https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+   "NIST SP 811, Appendix B.8 (abierto y leído el 25/12/2026): «cubic foot per minute (ft3/min) → cubic meter per second (m3/s): 4.719 474 E−04», «gallon (U.S.) per minute (gpm) (gal/min) → liter per second (L/s): 6.309 020 E−02», «gallon [Canadian and U.K. (Imperial)] (gal) → liter (L): 4.546 09 E+00». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "NIST Handbook 44 (2023), Appendix C (abierto y leído el 25/12/2026): «1 gallon (gal) = 231 cubic inches», «1 avoirdupois pound (lb) … 0.453 592 37» (kg). https://www.nist.gov/system/files/documents/2023/01/30/appc-23-HB44.pdf"
+  ],
+  "formula": "Valor en destino = valor · (m³/s de la unidad de origen) / (m³/s de la unidad de destino)",
+  "verificado_el": "2026-12-25",
+  "modulo": "caudal_conversion",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "valor": 36,
+     "de": "m3_h",
+     "a": "l_s"
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "l_min": 600,
+     "m3_s": 0.01
+    },
+    "origen": "36 m³ = 36 000 L; en 3600 s son 10 L/s; 600 L/min; 0,01 m³/s"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "gpm_us",
+     "a": "l_s"
+    },
+    "esperado": 0.06309,
+    "esperado_detalle": {
+     "l_min": 3.785412,
+     "m3_h": 0.227125
+    },
+    "origen": "231 · 0,0254³ m³ = 3,785411784 L; /60 = 0,0630901964 L/s (NIST B.8: 6,309020E-02); ·60/1000 = 0,227125 m³/h"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "gpm_imp",
+     "a": "l_min"
+    },
+    "esperado": 4.54609,
+    "esperado_detalle": {
+     "l_s": 0.075768,
+     "gpm_us": 1.20095
+    },
+    "origen": "Galón imperial = 4,54609 L; /60 = 0,0757682 L/s; 4,54609/3,785411784 = 1,200950"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "cfm",
+     "a": "l_s"
+    },
+    "esperado": 0.471947,
+    "esperado_detalle": {
+     "m3_h": 1.699011,
+     "gpm_us": 7.480519,
+     "l_min": 28.316847
+    },
+    "origen": "0,3048³ = 0,028316846592 m³; /60 = 0,4719474 L/s (NIST B.8: 4,719474E-01); ·3600/1000 = 1,699011 m³/h; 1728/231 = 7,480519"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "m3_s",
+     "a": "gpm_us"
+    },
+    "esperado": 15850.323141,
+    "esperado_detalle": {
+     "m3_h": 3600,
+     "l_min": 60000,
+     "cfm": 2118.880003
+    },
+    "origen": "1/6,309020E-05 = 15 850,32 (NIST B.8); 60 000/3,785411784 = 15 850,323141; 60/0,028316846592 = 2118,880003"
+   },
+   {
+    "entrada": {
+     "valor": 0,
+     "de": "l_min",
+     "a": "m3_h"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "l_s": 0,
+     "cfm": 0
+    },
+    "origen": "Caso límite: caudal cero"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-conversor-caudal",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "caudal_conversion",
+  "slug": "calculadora-conversor-de-caudal-m3h-litros-por-segundo-gpm",
+  "titulo_provisional": "Conversor de caudal: m³/h, L/s, L/min y gpm",
+  "palabras_clave": [
+   "conversor de caudal",
+   "m3/h a l/s",
+   "litros por segundo a m3 hora",
+   "gpm a litros por minuto",
+   "l/min a m3/h",
+   "cfm a m3/h",
+   "galones por minuto a litros por segundo"
+  ],
+  "grupo": "caudal_conversion",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}
