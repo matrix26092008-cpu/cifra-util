@@ -1,0 +1,174 @@
+{
+ "calculadora": {
+  "id": "espejo_esferico",
+  "descripcion": "Espejo esférico cóncavo o convexo (convenio DIN): imagen, distancia focal u objeto y aumento.",
+  "fuente": "Real Decreto 243/2022 (Bachillerato), Física: «Sistemas ópticos: lentes delgadas, espejos planos y curvos y sus aplicaciones»",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), Física: «Sistemas ópticos: lentes delgadas, espejos planos y curvos y sus aplicaciones». https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521 (leído el 26/12/2026).",
+   "Directrices y orientaciones PAU (Andalucía), Física, curso 2026-27: «Utilizar la ecuación de las lentes delgadas y su equivalente para los espejos esféricos para determinar las características de la imagen (tamaño, posición y tipo)». https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_fisica.pdf (leído el 26/12/2026)."
+  ],
+  "formula": "1/s' + 1/s = 1/f; f = R/2; A = −s'/s",
+  "verificado_el": "2026-12-26",
+  "modulo": "espejo_esferico",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "i",
+     "conv": "dc",
+     "f": -10,
+     "o": -30
+    },
+    "esperado": -15,
+    "origen": "Convenio DIN/cartesiano. A mano: cóncavo de f = 10 cm y objeto a 30 cm: 1/di = 1/10 − 1/30 = 1/15; aumento −15/30 = −0,5; radio 20 cm",
+    "esperado_detalle": {
+     "f": -10,
+     "objeto": -30,
+     "imagen": -15,
+     "aumento": -0.5,
+     "radio": -20,
+     "concavo": 1,
+     "real": 1
+    }
+   },
+   {
+    "entrada": {
+     "modo": "i",
+     "conv": "dc",
+     "f": -10,
+     "o": -5
+    },
+    "esperado": 10,
+    "origen": "Convenio DIN/cartesiano. A mano: objeto entre el foco y el espejo: 1/di = 1/10 − 1/5 = −1/10, imagen virtual; aumento 10/5 = 2",
+    "esperado_detalle": {
+     "f": -10,
+     "objeto": -5,
+     "imagen": 10,
+     "aumento": 2,
+     "radio": -20,
+     "concavo": 1,
+     "real": 0
+    }
+   },
+   {
+    "entrada": {
+     "modo": "i",
+     "conv": "dc",
+     "f": 15,
+     "o": -30
+    },
+    "esperado": 10,
+    "origen": "Convenio DIN/cartesiano. A mano: convexo: 1/di = −1/15 − 1/30 = −1/10, imagen virtual; aumento 10/30 = 0,333333",
+    "esperado_detalle": {
+     "f": 15,
+     "objeto": -30,
+     "imagen": 10,
+     "aumento": 0.333333,
+     "radio": 30,
+     "concavo": 0,
+     "real": 0
+    }
+   },
+   {
+    "entrada": {
+     "modo": "f",
+     "conv": "dc",
+     "o": -30,
+     "i": -15
+    },
+    "esperado": -10,
+    "origen": "Convenio DIN/cartesiano. A mano: 1/f = 1/30 + 1/15 = 3/30: f = 10 cm",
+    "esperado_detalle": {
+     "f": -10,
+     "objeto": -30,
+     "imagen": -15,
+     "aumento": -0.5,
+     "radio": -20,
+     "concavo": 1,
+     "real": 1
+    }
+   },
+   {
+    "entrada": {
+     "modo": "o",
+     "conv": "dc",
+     "f": -10,
+     "i": -15
+    },
+    "esperado": -30,
+    "origen": "Convenio DIN/cartesiano. A mano: 1/do = 1/10 − 1/15 = 1/30: objeto a 30 cm",
+    "esperado_detalle": {
+     "f": -10,
+     "objeto": -30,
+     "imagen": -15,
+     "aumento": -0.5,
+     "radio": -20,
+     "concavo": 1,
+     "real": 1
+    }
+   },
+   {
+    "entrada": {
+     "modo": "i",
+     "conv": "dc",
+     "f": -10,
+     "o": -20
+    },
+    "esperado": -20,
+    "origen": "Convenio DIN/cartesiano. A mano: caso límite, objeto en el centro de curvatura (do = 2f): imagen a 20 cm, mismo tamaño e invertida",
+    "esperado_detalle": {
+     "f": -10,
+     "objeto": -20,
+     "imagen": -20,
+     "aumento": -1,
+     "radio": -20,
+     "concavo": 1,
+     "real": 1
+    }
+   }
+  ]
+ },
+ "cifras_citables": [
+  -30.0,
+  -29.999999999999993,
+  -20.0,
+  -15.0,
+  -14.999999999999996,
+  -10.0,
+  -5.0,
+  -1.0,
+  -0.5000000000000001,
+  -0.5,
+  -0.4999999999999999,
+  0.0,
+  0.333333,
+  0.3333333333333333,
+  0.4999999999999999,
+  0.5,
+  0.5000000000000001,
+  1.0,
+  2.0,
+  5.0,
+  10.0,
+  12.0,
+  14.999999999999996,
+  15.0,
+  20.0,
+  26.0,
+  27.0,
+  29.999999999999993,
+  30.0,
+  243.0,
+  2022.0,
+  2026.0,
+  2027.0,
+  5521.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-26"
+}

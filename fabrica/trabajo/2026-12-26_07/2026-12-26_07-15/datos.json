@@ -1,0 +1,189 @@
+{
+ "calculadora": {
+  "id": "continuidad_bernoulli",
+  "descripcion": "Caudal, velocidad y presión de un fluido ideal en una tubería.",
+  "fuente": "Real Decreto 1445/2018 (BOE-A-2019-545, texto consolidado), título de Técnico Superior en mantenimiento aeromecánico de aviones con motor de turbina, módulo Aerodinámica básica: «Se han realizado cálculos a partir de las fórmulas que definen la “ecuación de continuidad”, según el teorema de Bernouilli y el “efecto Venturi”»",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-545",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Real Decreto 1445/2018 (BOE-A-2019-545, texto consolidado), título de Técnico Superior en mantenimiento aeromecánico de aviones con motor de turbina, módulo Aerodinámica básica: «Se han realizado cálculos a partir de las fórmulas que definen la “ecuación de continuidad”, según el teorema de Bernouilli y el “efecto Venturi”». https://www.boe.es/buscar/act.php?id=BOE-A-2019-545 (leído el 26/12/2026).",
+   "NIST, CODATA: aceleración normal de la gravedad 9,80665 m/s² (exacta). https://physics.nist.gov/cgi-bin/cuu/Value?gn (leído el 26/12/2026)."
+  ],
+  "formula": "Q = v1·A1 = v2·A2; p1 + ρ·v1²/2 = p2 + ρ·v2²/2 + ρ·g·(z2 − z1)",
+  "verificado_el": "2026-12-26",
+  "modulo": "continuidad_bernoulli",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "d1": 4,
+     "d2": 2,
+     "v1": 2,
+     "p1": 200,
+     "rho": 1000,
+     "dz": 0,
+     "g": 9.80665
+    },
+    "esperado": 170,
+    "esperado_detalle": {
+     "p2_kpa": 170,
+     "v2": 8,
+     "q_ls": 2.513274,
+     "dp_kpa": -30
+    },
+    "origen": "A mano: v2 = 2·2² = 8 m/s; p2 = 200 000 + 500·(4 − 64) = 170 000 Pa; Q = π·0,02²·2 = 0,002513274 m³/s"
+   },
+   {
+    "entrada": {
+     "d1": 10,
+     "d2": 5,
+     "v1": 1,
+     "p1": 150,
+     "rho": 1000,
+     "dz": 0,
+     "g": 9.80665
+    },
+    "esperado": 142.5,
+    "esperado_detalle": {
+     "p2_kpa": 142.5,
+     "v2": 4,
+     "q_ls": 7.853982,
+     "dp_kpa": -7.5
+    },
+    "origen": "A mano: v2 = 4; p2 = 150 000 + 500·(1 − 16) = 142 500 Pa; Q = π·0,05²·1 = 0,007853982 m³/s"
+   },
+   {
+    "entrada": {
+     "d1": 2,
+     "d2": 4,
+     "v1": 8,
+     "p1": 100,
+     "rho": 1000,
+     "dz": 0,
+     "g": 9.80665
+    },
+    "esperado": 130,
+    "esperado_detalle": {
+     "p2_kpa": 130,
+     "v2": 2,
+     "q_ls": 2.513274,
+     "dp_kpa": 30
+    },
+    "origen": "Ensanchamiento, a mano: v2 = 8/4 = 2; p2 = 100 000 + 500·(64 − 4) = 130 000 Pa; Q = π·0,01²·8"
+   },
+   {
+    "entrada": {
+     "d1": 5,
+     "d2": 5,
+     "v1": 3,
+     "p1": 300,
+     "rho": 1000,
+     "dz": 10,
+     "g": 10
+    },
+    "esperado": 200,
+    "esperado_detalle": {
+     "p2_kpa": 200,
+     "v2": 3,
+     "q_ls": 5.890486,
+     "dp_kpa": -100
+    },
+    "origen": "Solo desnivel, a mano: v2 = v1; p2 = 300 000 − 1000·10·10 = 200 000 Pa; Q = π·0,025²·3 = 0,005890486 m³/s"
+   },
+   {
+    "entrada": {
+     "d1": 6,
+     "d2": 3,
+     "v1": 1.5,
+     "p1": 120,
+     "rho": 800,
+     "dz": -2,
+     "g": 10
+    },
+    "esperado": 122.5,
+    "esperado_detalle": {
+     "p2_kpa": 122.5,
+     "v2": 6,
+     "q_ls": 4.24115,
+     "dp_kpa": 2.5
+    },
+    "origen": "A mano: v2 = 6; 400·(2,25 − 36) = −13 500; −800·10·(−2) = +16 000; p2 = 122 500 Pa; Q = π·0,03²·1,5"
+   },
+   {
+    "entrada": {
+     "d1": 4,
+     "d2": 2,
+     "v1": 0,
+     "p1": 101.325,
+     "rho": 1000,
+     "dz": -1,
+     "g": 9.80665
+    },
+    "esperado": 111.13165,
+    "esperado_detalle": {
+     "p2_kpa": 111.13165,
+     "v2": 0,
+     "q_ls": 0,
+     "dp_kpa": 9.80665
+    },
+    "origen": "Límite en reposo: p2 = p1 + ρ·g·1 m = 101 325 + 9806,65 Pa"
+   }
+  ]
+ },
+ "cifras_citables": [
+  -100.0,
+  -30.0,
+  -7.5,
+  -2.0,
+  -1.0,
+  0.0,
+  1.0,
+  1.5,
+  2.0,
+  2.5,
+  2.513274,
+  2.5132741228718345,
+  3.0,
+  4.0,
+  4.24115,
+  4.241150082346221,
+  5.0,
+  5.890486,
+  5.890486225480863,
+  6.0,
+  7.5,
+  7.853981633974484,
+  7.853982,
+  8.0,
+  9.80665,
+  9.806650000000005,
+  10.0,
+  12.0,
+  26.0,
+  30.0,
+  100.0,
+  101.325,
+  111.13165,
+  111.13165000000001,
+  120.0,
+  122.5,
+  130.0,
+  142.5,
+  150.0,
+  170.0,
+  200.0,
+  300.0,
+  545.0,
+  800.0,
+  1000.0,
+  1445.0,
+  2018.0,
+  2019.0,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-26"
+}
