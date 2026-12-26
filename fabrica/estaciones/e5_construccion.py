@@ -55,40 +55,66 @@ def leer_redaccion(ruta: Path):
     return meta, m.group(2).strip()
 
 
+def tabla_md(filas: list) -> str:
+    """Tabla de Markdown (cabecera, línea de guiones y filas). Sin línea de guiones no es una tabla: párrafo normal."""
+    celdas = [[c.strip() for c in re.split(r"(?<!\\)\|", f.strip().strip("|"))] for f in filas]
+    if len(celdas) < 3 or not all(re.fullmatch(r":?-{2,}:?", c) for c in celdas[1]):
+        return f"<p>{inline(' '.join(filas))}</p>"
+    n = len(celdas[0])
+
+    def fila(cs, et):
+        return "<tr>" + "".join(f"<{et}>{inline(c)}</{et}>" for c in (cs + [""] * n)[:max(n, len(cs))]) + "</tr>"
+    return ('<div class="tabla-scroll"><table><thead>' + fila(celdas[0], "th") + "</thead><tbody>"
+            + "".join(fila(c, "td") for c in celdas[2:]) + "</tbody></table></div>")
+
+
 def md_a_html(md: str) -> str:
-    """Subtítulos, listas y párrafos. El texto o la lista pegados a un subtítulo (sin línea en blanco) no se pierden."""
+    """Subtítulos, listas, tablas y párrafos. Lo pegado a un subtítulo (sin línea en blanco) no se pierde."""
     out = []
     for bloque in re.split(r"\n\s*\n", md.strip()):
-        parrafo, puntos = [], []
+        tipo, lineas = None, []
 
         def cerrar():
-            if parrafo:
-                out.append(f"<p>{inline(' '.join(parrafo))}</p>")
-            if puntos:
-                out.append("<ul>" + "".join(f"<li>{inline(x)}</li>" for x in puntos) + "</ul>")
-            parrafo.clear()
-            puntos.clear()
+            if tipo == "p":
+                out.append(f"<p>{inline(' '.join(lineas))}</p>")
+            elif tipo == "ul":
+                out.append("<ul>" + "".join(f"<li>{inline(x)}</li>" for x in lineas) + "</ul>")
+            elif tipo == "ol":
+                inicio = f' start="{lineas[0][0]}"' if lineas[0][0] != 1 else ""
+                out.append(f"<ol{inicio}>" + "".join(f"<li>{inline(x)}</li>" for _, x in lineas) + "</ol>")
+            elif tipo == "tabla":
+                out.append(tabla_md(lineas))
 
         for linea in (x.strip() for x in bloque.strip().splitlines()):
+            if not linea:
+                continue
             sub = re.match(r"#{2,4} +(.+)", linea)
+            num = re.match(r"(\d{1,2})[.)] +(.+)", linea)
             if sub:
                 cerrar()
+                tipo, lineas = None, []
                 out.append(f"<h3>{inline(sub.group(1))}</h3>")
-            elif linea.startswith("- "):
-                if parrafo:
-                    cerrar()
-                puntos.append(linea[2:])
-            elif linea:
-                if puntos:
-                    cerrar()
-                parrafo.append(linea)
+                continue
+            if linea.startswith("- "):
+                nuevo, valor = "ul", linea[2:]
+            elif num and (tipo == "ol" or int(num.group(1)) == 1):
+                nuevo, valor = "ol", (int(num.group(1)), num.group(2))
+            elif linea.startswith("|"):
+                nuevo, valor = "tabla", linea
+            else:
+                nuevo, valor = "p", linea
+            if nuevo != tipo:
+                cerrar()
+                tipo, lineas = nuevo, []
+            lineas.append(valor)
         cerrar()
     return "\n".join(out)
 
 
 def inline(s: str) -> str:
     s = html.escape(s, quote=False)
-    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    return re.sub(r"(?<![\w*])\*([^*<>\s](?:[^*<>]*[^*<>\s])?)\*(?![\w*])", r"<em>\1</em>", s)
 
 
 def texto_plano(md: str) -> str:

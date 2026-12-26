@@ -1,4 +1,5 @@
 """Tests de la fábrica (Fase 2). Ejecutar: .venv/bin/python -m unittest discover -s tests -v"""
+import re
 import importlib.util
 import json
 import os
@@ -104,6 +105,24 @@ class Calidad(unittest.TestCase):
         E5 = cargar_estacion("e5_construccion")
         self.assertEqual(E5.md_a_html("### Uno\nTexto **a**\nsigue.\n- p1\n- p2\n### Dos\n\nFin."),
                          "<h3>Uno</h3>\n<p>Texto <strong>a</strong> sigue.</p>\n<ul><li>p1</li><li>p2</li></ul>\n<h3>Dos</h3>\n<p>Fin.</p>")
+
+    def test_tablas_listas_numeradas_y_cursivas(self):
+        E5 = cargar_estacion("e5_construccion")
+        self.assertEqual(E5.md_a_html("### T\n| A | B |\n|---|---:|\n| 1 | **2** |\nFin."),
+                         '<h3>T</h3>\n<div class="tabla-scroll"><table><thead><tr><th>A</th><th>B</th></tr></thead>'
+                         "<tbody><tr><td>1</td><td><strong>2</strong></td></tr></tbody></table></div>\n<p>Fin.</p>")
+        self.assertEqual(E5.md_a_html("1. uno\n2. dos"), "<ol><li>uno</li><li>dos</li></ol>")
+        self.assertEqual(E5.md_a_html("En\n12. línea partida, *así* y 2 * 3 * 4."),
+                         "<p>En 12. línea partida, <em>así</em> y 2 * 3 * 4.</p>")
+
+    def test_ningun_texto_deja_marcas_sin_convertir(self):
+        E5 = cargar_estacion("e5_construccion")
+        malos = []
+        for f in (FAB / "redaccion").glob("*.md"):
+            cuerpo = f.read_text(encoding="utf-8").split("---", 2)[-1]
+            if re.search(r"<p>\||\|\s*:?-{2,}|\*\*|<p>1\. ", E5.md_a_html(cuerpo)):
+                malos.append(f.name)
+        self.assertEqual(malos, [])
 
     def test_citables_enormes_no_revientan(self):
         self.assertEqual(E6.c_cifras("Pesa 18,015 g", [18.015, 6.02214076e26], CFG), [])
