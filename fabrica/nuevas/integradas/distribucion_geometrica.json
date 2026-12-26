@@ -1,0 +1,125 @@
+{
+ "formula": {
+  "id": "distribucion_geometrica",
+  "descripcion": "Distribución geométrica: probabilidad de que el primer éxito llegue en el ensayo k, acumuladas, media y desviación típica.",
+  "fuente": "BOE-A-2025-25428, Resolución de 2 de diciembre de 2025 (Cuerpo Superior de Actuarios, Estadísticos y Economistas de la Seguridad Social), programa, tema 3: «Distribución binomial negativa. Distribución geométrica. Distribución hipergeométrica»",
+  "url_fuente": "https://www.boe.es/boe/dias/2025/12/12/pdfs/BOE-A-2025-25428.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "BOE-A-2025-25428, Resolución de 2 de diciembre de 2025 (Cuerpo Superior de Actuarios, Estadísticos y Economistas de la Seguridad Social), programa, tema 3: «Distribución binomial negativa. Distribución geométrica. Distribución hipergeométrica». https://www.boe.es/boe/dias/2025/12/12/pdfs/BOE-A-2025-25428.pdf (leído el 26/12/2026).",
+   "NIST Dataplot Reference Manual, GEOPDF: «The geometric probability distribution is the distribution of the number of failures before obtaining the first success»; «mean of (1-p)/p and a standard deviation of sqrt((1-p)/p2)». https://www.itl.nist.gov/div898/software/dataplot/refman2/ch8/geopdf.pdf (leído el 26/12/2026)."
+  ],
+  "formula": "P(X = k) = (1 − p)^(k − 1)·p; E(X) = 1/p; V(X) = (1 − p)/p².",
+  "verificado_el": "2026-12-26",
+  "modulo": "distribucion_geometrica",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "p": 0.5,
+     "k": 3
+    },
+    "esperado": 0.125,
+    "esperado_detalle": {
+     "como_mucho": 0.875,
+     "al_menos": 0.25,
+     "media": 2,
+     "varianza": 2
+    },
+    "origen": "A mano: (1/2)^3; 1 − 1/8; (1/2)^2"
+   },
+   {
+    "entrada": {
+     "p": 0.25,
+     "k": 4
+    },
+    "esperado": 0.10546875,
+    "esperado_detalle": {
+     "como_mucho": 0.68359375,
+     "al_menos": 0.421875,
+     "media": 4,
+     "varianza": 12,
+     "desviacion": 3.4641016151,
+     "fracasos_media": 3
+    },
+    "origen": "A mano: 27/256; 1 − 81/256; 27/64; media NIST de fracasos (1 − p)/p = 3, más 1"
+   },
+   {
+    "entrada": {
+     "p": 0.2,
+     "k": 1
+    },
+    "esperado": 0.2,
+    "esperado_detalle": {
+     "como_mucho": 0.2,
+     "al_menos": 1,
+     "media": 5,
+     "varianza": 20
+    },
+    "origen": "A mano: primer ensayo, P = p"
+   },
+   {
+    "entrada": {
+     "p": 0.1,
+     "k": 10
+    },
+    "esperado": 0.0387420489,
+    "esperado_detalle": {
+     "como_mucho": 0.6513215599,
+     "al_menos": 0.387420489,
+     "media": 10,
+     "varianza": 90
+    },
+    "origen": "A mano: 0,9^9 = 0,387420489 y 0,9^10 = 0,3486784401"
+   },
+   {
+    "entrada": {
+     "p": 1,
+     "k": 1
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "media": 1,
+     "varianza": 0,
+     "como_mucho": 1
+    },
+    "origen": "Caso límite p = 1: el primer ensayo siempre es éxito"
+   },
+   {
+    "entrada": {
+     "p": 1,
+     "k": 2
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "al_menos": 0,
+     "como_mucho": 1
+    },
+    "origen": "Caso límite p = 1: nunca hace falta un segundo ensayo"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-distribucion-geometrica",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "distribucion_geometrica",
+  "slug": "calculadora-distribucion-geometrica",
+  "titulo_provisional": "Calculadora de distribución geométrica: probabilidad y media",
+  "palabras_clave": [
+   "calculadora distribución geométrica",
+   "distribución geométrica",
+   "probabilidad del primer éxito",
+   "media distribución geométrica",
+   "desviación típica distribución geométrica",
+   "probabilidad acumulada geométrica",
+   "ejercicios distribución geométrica"
+  ],
+  "grupo": "distribucion_geometrica",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

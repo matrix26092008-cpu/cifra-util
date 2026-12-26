@@ -23,6 +23,7 @@
   "jse.amstat.org",
   "lor2.gadoe.org",
   "media.doe.in.gov",
+  "nssdc.gsfc.nasa.gov",
   "nvlpubs.nist.gov",
   "odphp.health.gov",
   "physics.nist.gov",
@@ -58,6 +59,7 @@
   "www.destatis.de",
   "www.doe.mass.edu",
   "www.ecb.europa.eu",
+  "www.educa.jcyl.es",
   "www.education.gouv.fr",
   "www.efficienzaenergetica.enea.it",
   "www.efsa.europa.eu",
@@ -151317,6 +151319,5840 @@
    "calculadora": "tabla_frecuencias",
    "idioma": "it",
    "pais": "IT"
+  },
+  {
+   "id": "area_entre_curvas",
+   "descripcion": "Área entre las gráficas de dos polinomios y sus puntos de corte",
+   "fuente": "Junta de Castilla y León y universidades públicas, Guía de calificación de Matemáticas II, PAU 2027 (curso 2026-2027)",
+   "url_fuente": "https://www.educa.jcyl.es/universidad/fr/servicio-ensenanza-universitaria/acceso-universidades-publicas-castilla-leon/pau-2027/guias-calificacion-pau-2027.fichiers/1976777-Gu%C3%ADa%20Calificaci%C3%B3n%20Matem%C3%A1ticas%20II%20.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "h(x) = P(x) − Q(x); cortes: h(x) = 0. Área = Σ |H(v) − H(u)| entre cortes consecutivos, con H′ = h",
+   "verificado_el": "2026-12-26",
+   "modulo": "area_entre_curvas",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "p": "1 2",
+      "q": "1 0 0",
+      "a": "",
+      "b": ""
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "area": 4.5,
+      "integral": 4.5,
+      "a": -1,
+      "b": 2,
+      "n_cortes": 2,
+      "x1": -1,
+      "x2": 2
+     },
+     "origen": "A mano: x+2=x² en x=−1 y 2; [x²/2+2x−x³/3] de −1 a 2 = 10/3+7/6 = 9/2"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0 0",
+      "q": "1 0",
+      "a": "",
+      "b": ""
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "area": 0.5,
+      "integral": 0,
+      "n_cortes": 3,
+      "x1": -1,
+      "x2": 0,
+      "x3": 1
+     },
+     "origen": "A mano: x³=x en −1, 0, 1; dos lóbulos de 1/4"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0",
+      "q": "-1 0 2",
+      "a": "",
+      "b": ""
+     },
+     "esperado": 2.666667,
+     "esperado_detalle": {
+      "area": 2.666667,
+      "integral": -2.666667,
+      "a": -1,
+      "b": 1,
+      "n_cortes": 2
+     },
+     "origen": "A mano: h=2x²−2, cortes ±1; ∫=−8/3"
+    },
+    {
+     "entrada": {
+      "p": "1 0",
+      "q": "0",
+      "a": 0,
+      "b": 3
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "area": 4.5,
+      "integral": 4.5,
+      "n_cortes": 1,
+      "x1": 0
+     },
+     "origen": "A mano: triángulo de base 3 y altura 3"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0",
+      "q": "2 -1",
+      "a": 0,
+      "b": 3
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "area": 3,
+      "integral": 3,
+      "n_cortes": 1,
+      "x1": 1
+     },
+     "origen": "Tangencia: h=(x−1)²; ∫0..3 = (8+1)/3 = 3"
+    },
+    {
+     "entrada": {
+      "p": "1 0 1",
+      "q": "0",
+      "a": -1,
+      "b": 1
+     },
+     "esperado": 2.666667,
+     "esperado_detalle": {
+      "area": 2.666667,
+      "n_cortes": 0
+     },
+     "origen": "Sin cortes: ∫−1..1 (x²+1) = 2/3+2 = 8/3"
+    },
+    {
+     "entrada": {
+      "p": "1 2",
+      "q": "1 0 0",
+      "a": 2,
+      "b": -1
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "area": 4.5,
+      "integral": -4.5,
+      "a": 2,
+      "b": -1
+     },
+     "origen": "Límites invertidos: la integral cambia de signo, el área no"
+    }
+   ],
+   "referencias": [
+    "Castilla y León, Guía de calificación de Matemáticas II, PAU 2027: «B.8. Calcula el área de recintos limitados por rectas y curvas sencillas o por dos curvas». https://www.educa.jcyl.es/universidad/fr/servicio-ensenanza-universitaria/acceso-universidades-publicas-castilla-leon/pau-2027/guias-calificacion-pau-2027.fichiers/1976777-Gu%C3%ADa%20Calificaci%C3%B3n%20Matem%C3%A1ticas%20II%20.pdf (leído el 26/12/2026)."
+   ]
+  },
+  {
+   "id": "area_entre_curvas__de",
+   "descripcion": "Flächeninhalt zwischen zwei ganzrationalen Funktionen mit Schnittstellen",
+   "fuente": "LehrplanPLUS Bayern, Berufsoberschule 12, Mathematik, Integralrechnung",
+   "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/bos/12/mathematik/abu-s-w-gh-iw",
+   "tipo_fuente": "oficial",
+   "formula": "h(x) = P(x) − Q(x); cortes: h(x) = 0. Área = Σ |H(v) − H(u)| entre cortes consecutivos, con H′ = h",
+   "verificado_el": "2026-12-26",
+   "modulo": "area_entre_curvas",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "p": "1 2",
+      "q": "1 0 0",
+      "a": "",
+      "b": ""
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "area": 4.5,
+      "integral": 4.5,
+      "a": -1,
+      "b": 2,
+      "n_cortes": 2,
+      "x1": -1,
+      "x2": 2
+     },
+     "origen": "A mano: x+2=x² en x=−1 y 2; [x²/2+2x−x³/3] de −1 a 2 = 10/3+7/6 = 9/2"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0 0",
+      "q": "1 0",
+      "a": "",
+      "b": ""
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "area": 0.5,
+      "integral": 0,
+      "n_cortes": 3,
+      "x1": -1,
+      "x2": 0,
+      "x3": 1
+     },
+     "origen": "A mano: x³=x en −1, 0, 1; dos lóbulos de 1/4"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0",
+      "q": "-1 0 2",
+      "a": "",
+      "b": ""
+     },
+     "esperado": 2.666667,
+     "esperado_detalle": {
+      "area": 2.666667,
+      "integral": -2.666667,
+      "a": -1,
+      "b": 1,
+      "n_cortes": 2
+     },
+     "origen": "A mano: h=2x²−2, cortes ±1; ∫=−8/3"
+    },
+    {
+     "entrada": {
+      "p": "1 0",
+      "q": "0",
+      "a": 0,
+      "b": 3
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "area": 4.5,
+      "integral": 4.5,
+      "n_cortes": 1,
+      "x1": 0
+     },
+     "origen": "A mano: triángulo de base 3 y altura 3"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0",
+      "q": "2 -1",
+      "a": 0,
+      "b": 3
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "area": 3,
+      "integral": 3,
+      "n_cortes": 1,
+      "x1": 1
+     },
+     "origen": "Tangencia: h=(x−1)²; ∫0..3 = (8+1)/3 = 3"
+    },
+    {
+     "entrada": {
+      "p": "1 0 1",
+      "q": "0",
+      "a": -1,
+      "b": 1
+     },
+     "esperado": 2.666667,
+     "esperado_detalle": {
+      "area": 2.666667,
+      "n_cortes": 0
+     },
+     "origen": "Sin cortes: ∫−1..1 (x²+1) = 2/3+2 = 8/3"
+    },
+    {
+     "entrada": {
+      "p": "1 2",
+      "q": "1 0 0",
+      "a": 2,
+      "b": -1
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "area": 4.5,
+      "integral": -4.5,
+      "a": 2,
+      "b": -1
+     },
+     "origen": "Límites invertidos: la integral cambia de signo, el área no"
+    }
+   ],
+   "referencias": [
+    "LehrplanPLUS Bayern, Berufsoberschule 12, Mathematik, Integralrechnung: «Flächeninhalten endlicher Flächenstücke …, die durch vertikale Geraden und/oder Graphen von ganzrationalen Funktionen begrenzt sind». https://www.lehrplanplus.bayern.de/fachlehrplan/bos/12/mathematik/abu-s-w-gh-iw (gelesen am 26.12.2026)."
+   ],
+   "calculadora": "area_entre_curvas",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "area_entre_curvas__en-gb",
+   "descripcion": "Area between two polynomial curves and their intersections",
+   "fuente": "Department for Education, GCE AS and A level mathematics subject content, H3",
+   "url_fuente": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "h(x) = P(x) − Q(x); cortes: h(x) = 0. Área = Σ |H(v) − H(u)| entre cortes consecutivos, con H′ = h",
+   "verificado_el": "2026-12-26",
+   "modulo": "area_entre_curvas",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "p": "1 2",
+      "q": "1 0 0",
+      "a": "",
+      "b": ""
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "area": 4.5,
+      "integral": 4.5,
+      "a": -1,
+      "b": 2,
+      "n_cortes": 2,
+      "x1": -1,
+      "x2": 2
+     },
+     "origen": "A mano: x+2=x² en x=−1 y 2; [x²/2+2x−x³/3] de −1 a 2 = 10/3+7/6 = 9/2"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0 0",
+      "q": "1 0",
+      "a": "",
+      "b": ""
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "area": 0.5,
+      "integral": 0,
+      "n_cortes": 3,
+      "x1": -1,
+      "x2": 0,
+      "x3": 1
+     },
+     "origen": "A mano: x³=x en −1, 0, 1; dos lóbulos de 1/4"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0",
+      "q": "-1 0 2",
+      "a": "",
+      "b": ""
+     },
+     "esperado": 2.666667,
+     "esperado_detalle": {
+      "area": 2.666667,
+      "integral": -2.666667,
+      "a": -1,
+      "b": 1,
+      "n_cortes": 2
+     },
+     "origen": "A mano: h=2x²−2, cortes ±1; ∫=−8/3"
+    },
+    {
+     "entrada": {
+      "p": "1 0",
+      "q": "0",
+      "a": 0,
+      "b": 3
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "area": 4.5,
+      "integral": 4.5,
+      "n_cortes": 1,
+      "x1": 0
+     },
+     "origen": "A mano: triángulo de base 3 y altura 3"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0",
+      "q": "2 -1",
+      "a": 0,
+      "b": 3
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "area": 3,
+      "integral": 3,
+      "n_cortes": 1,
+      "x1": 1
+     },
+     "origen": "Tangencia: h=(x−1)²; ∫0..3 = (8+1)/3 = 3"
+    },
+    {
+     "entrada": {
+      "p": "1 0 1",
+      "q": "0",
+      "a": -1,
+      "b": 1
+     },
+     "esperado": 2.666667,
+     "esperado_detalle": {
+      "area": 2.666667,
+      "n_cortes": 0
+     },
+     "origen": "Sin cortes: ∫−1..1 (x²+1) = 2/3+2 = 8/3"
+    },
+    {
+     "entrada": {
+      "p": "1 2",
+      "q": "1 0 0",
+      "a": 2,
+      "b": -1
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "area": 4.5,
+      "integral": -4.5,
+      "a": 2,
+      "b": -1
+     },
+     "origen": "Límites invertidos: la integral cambia de signo, el área no"
+    }
+   ],
+   "referencias": [
+    "Department for Education, GCE AS and A level mathematics subject content, H3: «Evaluate definite integrals; use a definite integral to find the area under a curve and the area between two curves». https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf (read 26/12/2026)."
+   ],
+   "calculadora": "area_entre_curvas",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "area_entre_curvas__en-us",
+   "descripcion": "Area between two polynomial curves and their intersection points",
+   "fuente": "Georgia Department of Education, Georgia's K-12 Mathematics Standards, Calculus Curriculum Map (May 2023)",
+   "url_fuente": "https://lor2.gadoe.org/gadoe/file/15f985b2-aeb1-4fc1-ad01-4656611b3bcb/1/HS-Calculus-Curriculum-Map.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "h(x) = P(x) − Q(x); cortes: h(x) = 0. Área = Σ |H(v) − H(u)| entre cortes consecutivos, con H′ = h",
+   "verificado_el": "2026-12-26",
+   "modulo": "area_entre_curvas",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "p": "1 2",
+      "q": "1 0 0",
+      "a": "",
+      "b": ""
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "area": 4.5,
+      "integral": 4.5,
+      "a": -1,
+      "b": 2,
+      "n_cortes": 2,
+      "x1": -1,
+      "x2": 2
+     },
+     "origen": "A mano: x+2=x² en x=−1 y 2; [x²/2+2x−x³/3] de −1 a 2 = 10/3+7/6 = 9/2"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0 0",
+      "q": "1 0",
+      "a": "",
+      "b": ""
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "area": 0.5,
+      "integral": 0,
+      "n_cortes": 3,
+      "x1": -1,
+      "x2": 0,
+      "x3": 1
+     },
+     "origen": "A mano: x³=x en −1, 0, 1; dos lóbulos de 1/4"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0",
+      "q": "-1 0 2",
+      "a": "",
+      "b": ""
+     },
+     "esperado": 2.666667,
+     "esperado_detalle": {
+      "area": 2.666667,
+      "integral": -2.666667,
+      "a": -1,
+      "b": 1,
+      "n_cortes": 2
+     },
+     "origen": "A mano: h=2x²−2, cortes ±1; ∫=−8/3"
+    },
+    {
+     "entrada": {
+      "p": "1 0",
+      "q": "0",
+      "a": 0,
+      "b": 3
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "area": 4.5,
+      "integral": 4.5,
+      "n_cortes": 1,
+      "x1": 0
+     },
+     "origen": "A mano: triángulo de base 3 y altura 3"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0",
+      "q": "2 -1",
+      "a": 0,
+      "b": 3
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "area": 3,
+      "integral": 3,
+      "n_cortes": 1,
+      "x1": 1
+     },
+     "origen": "Tangencia: h=(x−1)²; ∫0..3 = (8+1)/3 = 3"
+    },
+    {
+     "entrada": {
+      "p": "1 0 1",
+      "q": "0",
+      "a": -1,
+      "b": 1
+     },
+     "esperado": 2.666667,
+     "esperado_detalle": {
+      "area": 2.666667,
+      "n_cortes": 0
+     },
+     "origen": "Sin cortes: ∫−1..1 (x²+1) = 2/3+2 = 8/3"
+    },
+    {
+     "entrada": {
+      "p": "1 2",
+      "q": "1 0 0",
+      "a": 2,
+      "b": -1
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "area": 4.5,
+      "integral": -4.5,
+      "a": 2,
+      "b": -1
+     },
+     "origen": "Límites invertidos: la integral cambia de signo, el área no"
+    }
+   ],
+   "referencias": [
+    "Georgia Department of Education, Calculus Curriculum Map (May 2023), Unit 5: «Applications of the definite integral will also be applied to find the area between two curves». https://lor2.gadoe.org/gadoe/file/15f985b2-aeb1-4fc1-ad01-4656611b3bcb/1/HS-Calculus-Curriculum-Map.pdf (read 12/26/2026)."
+   ],
+   "calculadora": "area_entre_curvas",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "area_entre_curvas__fr",
+   "descripcion": "Aire entre deux courbes polynomiales et points d'intersection",
+   "fuente": "Programme de spécialité de mathématiques de terminale générale, « Calcul intégral »",
+   "url_fuente": "https://eduscol.education.gouv.fr/sites/default/files/document/spe246annexe1158907pdf-84159.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "h(x) = P(x) − Q(x); cortes: h(x) = 0. Área = Σ |H(v) − H(u)| entre cortes consecutivos, con H′ = h",
+   "verificado_el": "2026-12-26",
+   "modulo": "area_entre_curvas",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "p": "1 2",
+      "q": "1 0 0",
+      "a": "",
+      "b": ""
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "area": 4.5,
+      "integral": 4.5,
+      "a": -1,
+      "b": 2,
+      "n_cortes": 2,
+      "x1": -1,
+      "x2": 2
+     },
+     "origen": "A mano: x+2=x² en x=−1 y 2; [x²/2+2x−x³/3] de −1 a 2 = 10/3+7/6 = 9/2"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0 0",
+      "q": "1 0",
+      "a": "",
+      "b": ""
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "area": 0.5,
+      "integral": 0,
+      "n_cortes": 3,
+      "x1": -1,
+      "x2": 0,
+      "x3": 1
+     },
+     "origen": "A mano: x³=x en −1, 0, 1; dos lóbulos de 1/4"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0",
+      "q": "-1 0 2",
+      "a": "",
+      "b": ""
+     },
+     "esperado": 2.666667,
+     "esperado_detalle": {
+      "area": 2.666667,
+      "integral": -2.666667,
+      "a": -1,
+      "b": 1,
+      "n_cortes": 2
+     },
+     "origen": "A mano: h=2x²−2, cortes ±1; ∫=−8/3"
+    },
+    {
+     "entrada": {
+      "p": "1 0",
+      "q": "0",
+      "a": 0,
+      "b": 3
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "area": 4.5,
+      "integral": 4.5,
+      "n_cortes": 1,
+      "x1": 0
+     },
+     "origen": "A mano: triángulo de base 3 y altura 3"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0",
+      "q": "2 -1",
+      "a": 0,
+      "b": 3
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "area": 3,
+      "integral": 3,
+      "n_cortes": 1,
+      "x1": 1
+     },
+     "origen": "Tangencia: h=(x−1)²; ∫0..3 = (8+1)/3 = 3"
+    },
+    {
+     "entrada": {
+      "p": "1 0 1",
+      "q": "0",
+      "a": -1,
+      "b": 1
+     },
+     "esperado": 2.666667,
+     "esperado_detalle": {
+      "area": 2.666667,
+      "n_cortes": 0
+     },
+     "origen": "Sin cortes: ∫−1..1 (x²+1) = 2/3+2 = 8/3"
+    },
+    {
+     "entrada": {
+      "p": "1 2",
+      "q": "1 0 0",
+      "a": 2,
+      "b": -1
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "area": 4.5,
+      "integral": -4.5,
+      "a": 2,
+      "b": -1
+     },
+     "origen": "Límites invertidos: la integral cambia de signo, el área no"
+    }
+   ],
+   "referencias": [
+    "Programme de spécialité de mathématiques de terminale générale (en vigueur en 2026-2027), « Calcul intégral » : « Calculer l’aire entre deux courbes. » https://eduscol.education.gouv.fr/sites/default/files/document/spe246annexe1158907pdf-84159.pdf (lu le 26/12/2026).",
+    "Nouveau programme de terminale (BO n° 14 du 2 avril 2026, applicable à la rentrée 2027-2028) : « Calculer l’aire entre deux courbes. » https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2014%20du%202%20avril%202026-515432.pdf (lu le 26/12/2026)."
+   ],
+   "calculadora": "area_entre_curvas",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "calor_latente_cambio_estado",
+   "descripcion": "Calor, masa o calor latente específico en un cambio de estado (Q = m·L).",
+   "fuente": "Real Decreto 1793/2010, título de Técnico en Instalaciones Frigoríficas y de Climatización (BOE-A-2011-1957), módulo «Máquinas y equipos térmicos», contenidos básicos: «Termometría y calorimetría. Calor específico, sensible y latente» y «Cambio de estado»",
+   "url_fuente": "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-1957",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 1793/2010, título de Técnico en Instalaciones Frigoríficas y de Climatización (BOE-A-2011-1957), módulo «Máquinas y equipos térmicos», contenidos básicos: «Termometría y calorimetría. Calor específico, sensible y latente» y «Cambio de estado». https://www.boe.es/buscar/doc.php?id=BOE-A-2011-1957 (leído el 26/12/2026)."
+   ],
+   "formula": "Q = m · L",
+   "verificado_el": "2026-12-26",
+   "modulo": "calor_latente_cambio_estado",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "q",
+      "m": 2,
+      "l": 300
+     },
+     "esperado": 600,
+     "esperado_detalle": {
+      "julios": 600000
+     },
+     "origen": "A mano: 2 · 300 = 600 kJ = 600000 J"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "m": 0.25,
+      "l": 200
+     },
+     "esperado": 50,
+     "esperado_detalle": {
+      "julios": 50000
+     },
+     "origen": "A mano: 200/4 = 50 kJ"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "q": 900,
+      "l": 300
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "q": 900
+     },
+     "origen": "A mano: 900/300 = 3 kg"
+    },
+    {
+     "entrada": {
+      "modo": "l",
+      "q": 1000,
+      "m": 4
+     },
+     "esperado": 250,
+     "esperado_detalle": {
+      "julios": 1000000
+     },
+     "origen": "A mano: 1000/4 = 250 kJ/kg"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "m": 1.5,
+      "l": 2000
+     },
+     "esperado": 3000,
+     "esperado_detalle": {
+      "m": 1.5
+     },
+     "origen": "A mano: 1,5 · 2000 = 3000 kJ"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "q": 1,
+      "l": 400
+     },
+     "esperado": 0.0025,
+     "esperado_detalle": {
+      "julios": 1000
+     },
+     "origen": "A mano: 1/400 = 0,0025 kg"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "m": 1000000,
+      "l": 1000
+     },
+     "esperado": 1000000000,
+     "esperado_detalle": {
+      "l": 1000
+     },
+     "origen": "A mano: 10^6 · 10^3 = 10^9 kJ"
+    }
+   ]
+  },
+  {
+   "id": "calor_latente_cambio_estado__de",
+   "descripcion": "Wärme, Masse oder spezifische Schmelz- bzw. Verdampfungswärme (Q = m·L).",
+   "fuente": "LehrplanPLUS Bayern, Realschule Physik 9 (Wahlpflichtfächergruppe I): „verwenden das Teilchenmodell und ihre Kenntnisse über Schmelz- und Verdampfungsenergie, um Aggregatzustandsänderungen im Alltag zu veranschaulichen und quantitativ zu betrachten“",
+   "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/9/physik/wpfg1",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "LehrplanPLUS Bayern, Realschule Physik 9 (Wahlpflichtfächergruppe I): „verwenden das Teilchenmodell und ihre Kenntnisse über Schmelz- und Verdampfungsenergie, um Aggregatzustandsänderungen im Alltag zu veranschaulichen und quantitativ zu betrachten“. https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/9/physik/wpfg1 (gelesen am 26.12.2026)."
+   ],
+   "formula": "Q = m · L",
+   "verificado_el": "2026-12-26",
+   "modulo": "calor_latente_cambio_estado",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "q",
+      "m": 2,
+      "l": 300
+     },
+     "esperado": 600,
+     "esperado_detalle": {
+      "julios": 600000
+     },
+     "origen": "A mano: 2 · 300 = 600 kJ = 600000 J"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "m": 0.25,
+      "l": 200
+     },
+     "esperado": 50,
+     "esperado_detalle": {
+      "julios": 50000
+     },
+     "origen": "A mano: 200/4 = 50 kJ"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "q": 900,
+      "l": 300
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "q": 900
+     },
+     "origen": "A mano: 900/300 = 3 kg"
+    },
+    {
+     "entrada": {
+      "modo": "l",
+      "q": 1000,
+      "m": 4
+     },
+     "esperado": 250,
+     "esperado_detalle": {
+      "julios": 1000000
+     },
+     "origen": "A mano: 1000/4 = 250 kJ/kg"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "m": 1.5,
+      "l": 2000
+     },
+     "esperado": 3000,
+     "esperado_detalle": {
+      "m": 1.5
+     },
+     "origen": "A mano: 1,5 · 2000 = 3000 kJ"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "q": 1,
+      "l": 400
+     },
+     "esperado": 0.0025,
+     "esperado_detalle": {
+      "julios": 1000
+     },
+     "origen": "A mano: 1/400 = 0,0025 kg"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "m": 1000000,
+      "l": 1000
+     },
+     "esperado": 1000000000,
+     "esperado_detalle": {
+      "l": 1000
+     },
+     "origen": "A mano: 10^6 · 10^3 = 10^9 kJ"
+    }
+   ],
+   "calculadora": "calor_latente_cambio_estado",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "calor_latente_cambio_estado__en-gb",
+   "descripcion": "Thermal energy, mass or specific latent heat for a change of state.",
+   "fuente": "Department for Education, «Combined science: GCSE subject content», equations: «thermal energy for a change of state = m x specific latent heat»",
+   "url_fuente": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, «Combined science: GCSE subject content», equations: «thermal energy for a change of state = m x specific latent heat». https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf (read on 26 December 2026)."
+   ],
+   "formula": "E = m · L",
+   "verificado_el": "2026-12-26",
+   "modulo": "calor_latente_cambio_estado",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "q",
+      "m": 2,
+      "l": 300
+     },
+     "esperado": 600,
+     "esperado_detalle": {
+      "julios": 600000
+     },
+     "origen": "A mano: 2 · 300 = 600 kJ = 600000 J"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "m": 0.25,
+      "l": 200
+     },
+     "esperado": 50,
+     "esperado_detalle": {
+      "julios": 50000
+     },
+     "origen": "A mano: 200/4 = 50 kJ"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "q": 900,
+      "l": 300
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "q": 900
+     },
+     "origen": "A mano: 900/300 = 3 kg"
+    },
+    {
+     "entrada": {
+      "modo": "l",
+      "q": 1000,
+      "m": 4
+     },
+     "esperado": 250,
+     "esperado_detalle": {
+      "julios": 1000000
+     },
+     "origen": "A mano: 1000/4 = 250 kJ/kg"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "m": 1.5,
+      "l": 2000
+     },
+     "esperado": 3000,
+     "esperado_detalle": {
+      "m": 1.5
+     },
+     "origen": "A mano: 1,5 · 2000 = 3000 kJ"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "q": 1,
+      "l": 400
+     },
+     "esperado": 0.0025,
+     "esperado_detalle": {
+      "julios": 1000
+     },
+     "origen": "A mano: 1/400 = 0,0025 kg"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "m": 1000000,
+      "l": 1000
+     },
+     "esperado": 1000000000,
+     "esperado_detalle": {
+      "l": 1000
+     },
+     "origen": "A mano: 10^6 · 10^3 = 10^9 kJ"
+    }
+   ],
+   "calculadora": "calor_latente_cambio_estado",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "calor_latente_cambio_estado__en-us",
+   "descripcion": "Heat, mass or heat of fusion or vaporization for a phase change (q = mL).",
+   "fuente": "New York State Education Department, «Reference Tables for Physical Science: Chemistry», 2025 Edition: «q = mHf» and «q = mHv», with «Hf = heat of fusion» and «Hv = heat of vaporization»",
+   "url_fuente": "https://www.nysed.gov/sites/default/files/programs/state-assessment/chemrt-2025.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "New York State Education Department, «Reference Tables for Physical Science: Chemistry», 2025 Edition: «q = mHf» and «q = mHv», with «Hf = heat of fusion» and «Hv = heat of vaporization». https://www.nysed.gov/sites/default/files/programs/state-assessment/chemrt-2025.pdf (read on December 26, 2026)."
+   ],
+   "formula": "q = m · L (L = Hf or Hv)",
+   "verificado_el": "2026-12-26",
+   "modulo": "calor_latente_cambio_estado",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "q",
+      "m": 2,
+      "l": 300
+     },
+     "esperado": 600,
+     "esperado_detalle": {
+      "julios": 600000
+     },
+     "origen": "A mano: 2 · 300 = 600 kJ = 600000 J"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "m": 0.25,
+      "l": 200
+     },
+     "esperado": 50,
+     "esperado_detalle": {
+      "julios": 50000
+     },
+     "origen": "A mano: 200/4 = 50 kJ"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "q": 900,
+      "l": 300
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "q": 900
+     },
+     "origen": "A mano: 900/300 = 3 kg"
+    },
+    {
+     "entrada": {
+      "modo": "l",
+      "q": 1000,
+      "m": 4
+     },
+     "esperado": 250,
+     "esperado_detalle": {
+      "julios": 1000000
+     },
+     "origen": "A mano: 1000/4 = 250 kJ/kg"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "m": 1.5,
+      "l": 2000
+     },
+     "esperado": 3000,
+     "esperado_detalle": {
+      "m": 1.5
+     },
+     "origen": "A mano: 1,5 · 2000 = 3000 kJ"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "q": 1,
+      "l": 400
+     },
+     "esperado": 0.0025,
+     "esperado_detalle": {
+      "julios": 1000
+     },
+     "origen": "A mano: 1/400 = 0,0025 kg"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "m": 1000000,
+      "l": 1000
+     },
+     "esperado": 1000000000,
+     "esperado_detalle": {
+      "l": 1000
+     },
+     "origen": "A mano: 10^6 · 10^3 = 10^9 kJ"
+    }
+   ],
+   "calculadora": "calor_latente_cambio_estado",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "calor_latente_cambio_estado__fr",
+   "descripcion": "Énergie, masse ou énergie massique de changement d’état (Q = m·L).",
+   "fuente": "Ministère de l’Éducation nationale, programme de physique-chimie de terminale STI2D : « Utiliser l’énergie massique de changement d’état et les capacités thermiques massiques pour calculer les énergies mises en jeu »",
+   "url_fuente": "https://eduscol.education.fr/document/24922/download",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministère de l’Éducation nationale, programme de physique-chimie de terminale STI2D : « Utiliser l’énergie massique de changement d’état et les capacités thermiques massiques pour calculer les énergies mises en jeu ». https://eduscol.education.fr/document/24922/download (lu le 26/12/2026)."
+   ],
+   "formula": "Q = m · L",
+   "verificado_el": "2026-12-26",
+   "modulo": "calor_latente_cambio_estado",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "q",
+      "m": 2,
+      "l": 300
+     },
+     "esperado": 600,
+     "esperado_detalle": {
+      "julios": 600000
+     },
+     "origen": "A mano: 2 · 300 = 600 kJ = 600000 J"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "m": 0.25,
+      "l": 200
+     },
+     "esperado": 50,
+     "esperado_detalle": {
+      "julios": 50000
+     },
+     "origen": "A mano: 200/4 = 50 kJ"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "q": 900,
+      "l": 300
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "q": 900
+     },
+     "origen": "A mano: 900/300 = 3 kg"
+    },
+    {
+     "entrada": {
+      "modo": "l",
+      "q": 1000,
+      "m": 4
+     },
+     "esperado": 250,
+     "esperado_detalle": {
+      "julios": 1000000
+     },
+     "origen": "A mano: 1000/4 = 250 kJ/kg"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "m": 1.5,
+      "l": 2000
+     },
+     "esperado": 3000,
+     "esperado_detalle": {
+      "m": 1.5
+     },
+     "origen": "A mano: 1,5 · 2000 = 3000 kJ"
+    },
+    {
+     "entrada": {
+      "modo": "m",
+      "q": 1,
+      "l": 400
+     },
+     "esperado": 0.0025,
+     "esperado_detalle": {
+      "julios": 1000
+     },
+     "origen": "A mano: 1/400 = 0,0025 kg"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "m": 1000000,
+      "l": 1000
+     },
+     "esperado": 1000000000,
+     "esperado_detalle": {
+      "l": 1000
+     },
+     "origen": "A mano: 10^6 · 10^3 = 10^9 kJ"
+    }
+   ],
+   "calculadora": "calor_latente_cambio_estado",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "contraste_hipotesis",
+   "descripcion": "Contraste de hipótesis z para una media (σ conocida) o una proporción: estadístico, valor p y decisión.",
+   "fuente": "BOE-A-2025-26900, Resolución de 22 de diciembre de 2025 (Cuerpo Superior de Estadísticos del Estado), programa: «Tests de hipótesis. Introducción. Métodos para encontrar tests […] probabilidades de error y función de potencia»",
+   "url_fuente": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-26900",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BOE-A-2025-26900, Resolución de 22 de diciembre de 2025 (Cuerpo Superior de Estadísticos del Estado), programa: «Tests de hipótesis. Introducción. Métodos para encontrar tests […] probabilidades de error y función de potencia». https://www.boe.es/buscar/doc.php?id=BOE-A-2025-26900 (leído el 26/12/2026).",
+    "BOE-A-2025-25428, Resolución de 2 de diciembre de 2025 (Cuerpo Superior de Actuarios, Estadísticos y Economistas de la Seguridad Social), programa, tema 18: «Estimación por intervalo. Contraste de hipótesis». https://www.boe.es/boe/dias/2025/12/12/pdfs/BOE-A-2025-25428.pdf (leído el 26/12/2026).",
+    "NIST/SEMATECH e-Handbook of Statistical Methods, 7.2.2: «If the standard deviation is known, the form of the test statistic is» z = (Ȳ − μ0)/(σ/√N). https://www.itl.nist.gov/div898/handbook/prc/section2/prc22.htm (leído el 26/12/2026).",
+    "NIST/SEMATECH e-Handbook of Statistical Methods, 7.2.4: «The test statistic, z = (p̂ − p0)/√(p0(1−p0)/N), depends on a normal approximation to the binomial distribution». https://www.itl.nist.gov/div898/handbook/prc/section2/prc24.htm (leído el 26/12/2026)."
+   ],
+   "formula": "z = (x̄ − μ0)/(σ/√n); z = (p̂ − p0)/√(p0(1 − p0)/n); p-valor según H1; se rechaza H0 si p <= α.",
+   "verificado_el": "2026-12-26",
+   "modulo": "contraste_hipotesis",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "cola": "derecha",
+      "exitos": 26,
+      "p0": 0.1,
+      "n": 200,
+      "alfa": 0.05
+     },
+     "esperado": 1.4142135624,
+     "esperado_detalle": {
+      "z": 1.4142135624,
+      "p_valor": 0.0786496035,
+      "rechaza": 0,
+      "z_critico": 1.644853627,
+      "estimacion": 0.13,
+      "aproximacion_ok": 1
+     },
+     "origen": "Ejemplo del NIST e-Handbook 7.2.4 (26 de 200, p0 = 0,10): z = 1,414 < 1,645; a mano z = √2 y p = erfc(1)/2 = 0,0786496"
+    },
+    {
+     "entrada": {
+      "tipo": "media",
+      "cola": "bilateral",
+      "media": 103,
+      "mu0": 100,
+      "sigma": 15,
+      "n": 100,
+      "alfa": 0.05
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "p_valor": 0.0455002639,
+      "rechaza": 1,
+      "z_critico": 1.959963985,
+      "error_estandar": 1.5
+     },
+     "origen": "A mano: (103 − 100)/(15/10) = 2; tabla normal: 2·P(Z > 2) = 0,0455002639"
+    },
+    {
+     "entrada": {
+      "tipo": "media",
+      "cola": "derecha",
+      "media": 103,
+      "mu0": 100,
+      "sigma": 15,
+      "n": 100,
+      "alfa": 0.01
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "p_valor": 0.022750132,
+      "rechaza": 0,
+      "z_critico": 2.326347874
+     },
+     "origen": "Tabla normal: P(Z > 2) = 0,022750132; z crítico al 1 % unilateral 2,326347874"
+    },
+    {
+     "entrada": {
+      "tipo": "media",
+      "cola": "izquierda",
+      "media": 103,
+      "mu0": 100,
+      "sigma": 15,
+      "n": 100,
+      "alfa": 0.05
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "p_valor": 0.977249868,
+      "rechaza": 0,
+      "z_critico": -1.644853627
+     },
+     "origen": "Tabla normal: Φ(2) = 0,977249868"
+    },
+    {
+     "entrada": {
+      "tipo": "media",
+      "cola": "bilateral",
+      "media": 98.04,
+      "mu0": 100,
+      "sigma": 10,
+      "n": 100,
+      "alfa": 0.05
+     },
+     "esperado": -1.96,
+     "esperado_detalle": {
+      "p_valor": 0.04999579,
+      "rechaza": 1
+     },
+     "origen": "A mano: −1,96/1 = −1,96; tabla: 2·Φ(−1,96) = 0,0499958, apenas por debajo de 0,05"
+    },
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "cola": "bilateral",
+      "exitos": 50,
+      "p0": 0.5,
+      "n": 100,
+      "alfa": 0.05
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "p_valor": 1,
+      "rechaza": 0,
+      "estimacion": 0.5,
+      "error_estandar": 0.05
+     },
+     "origen": "Caso límite: proporción igual a la de H0, z = 0 y p = 1"
+    },
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "cola": "izquierda",
+      "exitos": 3,
+      "p0": 0.5,
+      "n": 20,
+      "alfa": 0.05
+     },
+     "esperado": -3.1304951685,
+     "esperado_detalle": {
+      "rechaza": 1,
+      "aproximacion_ok": 0
+     },
+     "origen": "A mano: (0,15 − 0,5)/√(0,25/20) = −0,35/0,1118034 = −3,1304952; n = 20 no supera 30"
+    }
+   ]
+  },
+  {
+   "id": "contraste_hipotesis__en-gb",
+   "descripcion": "z test for a mean (known variance) or a proportion (normal approximation): statistic, p-value and decision.",
+   "fuente": "Department for Education, Statistics GCE AS and A level content, A1.8: «conduct a statistical hypothesis test for the proportion in the binomial distribution and interpret the results in context using exact probabilities or, where appropriate, a normal approximation» and «for the mean of a normal distribution with known or assumed, from a large sample, variance»",
+   "url_fuente": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/593857/Statistics_AS_and_A_level_content_formatted.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, Statistics GCE AS and A level content, A1.8: «conduct a statistical hypothesis test for the proportion in the binomial distribution and interpret the results in context using exact probabilities or, where appropriate, a normal approximation» and «for the mean of a normal distribution with known or assumed, from a large sample, variance». https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/593857/Statistics_AS_and_A_level_content_formatted.pdf (read on 26/12/2026).",
+    "NIST/SEMATECH e-Handbook of Statistical Methods, 7.2.2: «If the standard deviation is known, the form of the test statistic is» z = (Ȳ − μ0)/(σ/√N). https://www.itl.nist.gov/div898/handbook/prc/section2/prc22.htm (read on 26/12/2026).",
+    "NIST/SEMATECH e-Handbook of Statistical Methods, 7.2.4: «The test statistic, z = (p̂ − p0)/√(p0(1−p0)/N), depends on a normal approximation to the binomial distribution». https://www.itl.nist.gov/div898/handbook/prc/section2/prc24.htm (read on 26/12/2026)."
+   ],
+   "formula": "z = (x̄ − μ0)/(σ/√n); z = (p̂ − p0)/√(p0(1 − p0)/n); p-valor según H1; se rechaza H0 si p <= α.",
+   "verificado_el": "2026-12-26",
+   "modulo": "contraste_hipotesis",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "cola": "derecha",
+      "exitos": 26,
+      "p0": 0.1,
+      "n": 200,
+      "alfa": 0.05
+     },
+     "esperado": 1.4142135624,
+     "esperado_detalle": {
+      "z": 1.4142135624,
+      "p_valor": 0.0786496035,
+      "rechaza": 0,
+      "z_critico": 1.644853627,
+      "estimacion": 0.13,
+      "aproximacion_ok": 1
+     },
+     "origen": "Ejemplo del NIST e-Handbook 7.2.4 (26 de 200, p0 = 0,10): z = 1,414 < 1,645; a mano z = √2 y p = erfc(1)/2 = 0,0786496"
+    },
+    {
+     "entrada": {
+      "tipo": "media",
+      "cola": "bilateral",
+      "media": 103,
+      "mu0": 100,
+      "sigma": 15,
+      "n": 100,
+      "alfa": 0.05
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "p_valor": 0.0455002639,
+      "rechaza": 1,
+      "z_critico": 1.959963985,
+      "error_estandar": 1.5
+     },
+     "origen": "A mano: (103 − 100)/(15/10) = 2; tabla normal: 2·P(Z > 2) = 0,0455002639"
+    },
+    {
+     "entrada": {
+      "tipo": "media",
+      "cola": "derecha",
+      "media": 103,
+      "mu0": 100,
+      "sigma": 15,
+      "n": 100,
+      "alfa": 0.01
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "p_valor": 0.022750132,
+      "rechaza": 0,
+      "z_critico": 2.326347874
+     },
+     "origen": "Tabla normal: P(Z > 2) = 0,022750132; z crítico al 1 % unilateral 2,326347874"
+    },
+    {
+     "entrada": {
+      "tipo": "media",
+      "cola": "izquierda",
+      "media": 103,
+      "mu0": 100,
+      "sigma": 15,
+      "n": 100,
+      "alfa": 0.05
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "p_valor": 0.977249868,
+      "rechaza": 0,
+      "z_critico": -1.644853627
+     },
+     "origen": "Tabla normal: Φ(2) = 0,977249868"
+    },
+    {
+     "entrada": {
+      "tipo": "media",
+      "cola": "bilateral",
+      "media": 98.04,
+      "mu0": 100,
+      "sigma": 10,
+      "n": 100,
+      "alfa": 0.05
+     },
+     "esperado": -1.96,
+     "esperado_detalle": {
+      "p_valor": 0.04999579,
+      "rechaza": 1
+     },
+     "origen": "A mano: −1,96/1 = −1,96; tabla: 2·Φ(−1,96) = 0,0499958, apenas por debajo de 0,05"
+    },
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "cola": "bilateral",
+      "exitos": 50,
+      "p0": 0.5,
+      "n": 100,
+      "alfa": 0.05
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "p_valor": 1,
+      "rechaza": 0,
+      "estimacion": 0.5,
+      "error_estandar": 0.05
+     },
+     "origen": "Caso límite: proporción igual a la de H0, z = 0 y p = 1"
+    },
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "cola": "izquierda",
+      "exitos": 3,
+      "p0": 0.5,
+      "n": 20,
+      "alfa": 0.05
+     },
+     "esperado": -3.1304951685,
+     "esperado_detalle": {
+      "rechaza": 1,
+      "aproximacion_ok": 0
+     },
+     "origen": "A mano: (0,15 − 0,5)/√(0,25/20) = −0,35/0,1118034 = −3,1304952; n = 20 no supera 30"
+    }
+   ],
+   "calculadora": "contraste_hipotesis",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "contraste_hipotesis__en-us",
+   "descripcion": "Z test for a mean (known sigma) or a proportion: statistic, p-value and decision.",
+   "fuente": "California Common Core State Standards: Mathematics, Advanced Placement Probability and Statistics 18.0: «Students determine the P-value for a statistic for a simple random sample from a normal distribution»",
+   "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "California Common Core State Standards: Mathematics, Advanced Placement Probability and Statistics 18.0: «Students determine the P-value for a statistic for a simple random sample from a normal distribution». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf (read on 12/26/2026).",
+    "NIST/SEMATECH e-Handbook of Statistical Methods, 7.2.2: «If the standard deviation is known, the form of the test statistic is» z = (Ȳ − μ0)/(σ/√N). https://www.itl.nist.gov/div898/handbook/prc/section2/prc22.htm (read on 12/26/2026).",
+    "NIST/SEMATECH e-Handbook of Statistical Methods, 7.2.4: «The test statistic, z = (p̂ − p0)/√(p0(1−p0)/N), depends on a normal approximation to the binomial distribution». https://www.itl.nist.gov/div898/handbook/prc/section2/prc24.htm (read on 12/26/2026)."
+   ],
+   "formula": "z = (x̄ − μ0)/(σ/√n); z = (p̂ − p0)/√(p0(1 − p0)/n); p-valor según H1; se rechaza H0 si p <= α.",
+   "verificado_el": "2026-12-26",
+   "modulo": "contraste_hipotesis",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "cola": "derecha",
+      "exitos": 26,
+      "p0": 0.1,
+      "n": 200,
+      "alfa": 0.05
+     },
+     "esperado": 1.4142135624,
+     "esperado_detalle": {
+      "z": 1.4142135624,
+      "p_valor": 0.0786496035,
+      "rechaza": 0,
+      "z_critico": 1.644853627,
+      "estimacion": 0.13,
+      "aproximacion_ok": 1
+     },
+     "origen": "Ejemplo del NIST e-Handbook 7.2.4 (26 de 200, p0 = 0,10): z = 1,414 < 1,645; a mano z = √2 y p = erfc(1)/2 = 0,0786496"
+    },
+    {
+     "entrada": {
+      "tipo": "media",
+      "cola": "bilateral",
+      "media": 103,
+      "mu0": 100,
+      "sigma": 15,
+      "n": 100,
+      "alfa": 0.05
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "p_valor": 0.0455002639,
+      "rechaza": 1,
+      "z_critico": 1.959963985,
+      "error_estandar": 1.5
+     },
+     "origen": "A mano: (103 − 100)/(15/10) = 2; tabla normal: 2·P(Z > 2) = 0,0455002639"
+    },
+    {
+     "entrada": {
+      "tipo": "media",
+      "cola": "derecha",
+      "media": 103,
+      "mu0": 100,
+      "sigma": 15,
+      "n": 100,
+      "alfa": 0.01
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "p_valor": 0.022750132,
+      "rechaza": 0,
+      "z_critico": 2.326347874
+     },
+     "origen": "Tabla normal: P(Z > 2) = 0,022750132; z crítico al 1 % unilateral 2,326347874"
+    },
+    {
+     "entrada": {
+      "tipo": "media",
+      "cola": "izquierda",
+      "media": 103,
+      "mu0": 100,
+      "sigma": 15,
+      "n": 100,
+      "alfa": 0.05
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "p_valor": 0.977249868,
+      "rechaza": 0,
+      "z_critico": -1.644853627
+     },
+     "origen": "Tabla normal: Φ(2) = 0,977249868"
+    },
+    {
+     "entrada": {
+      "tipo": "media",
+      "cola": "bilateral",
+      "media": 98.04,
+      "mu0": 100,
+      "sigma": 10,
+      "n": 100,
+      "alfa": 0.05
+     },
+     "esperado": -1.96,
+     "esperado_detalle": {
+      "p_valor": 0.04999579,
+      "rechaza": 1
+     },
+     "origen": "A mano: −1,96/1 = −1,96; tabla: 2·Φ(−1,96) = 0,0499958, apenas por debajo de 0,05"
+    },
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "cola": "bilateral",
+      "exitos": 50,
+      "p0": 0.5,
+      "n": 100,
+      "alfa": 0.05
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "p_valor": 1,
+      "rechaza": 0,
+      "estimacion": 0.5,
+      "error_estandar": 0.05
+     },
+     "origen": "Caso límite: proporción igual a la de H0, z = 0 y p = 1"
+    },
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "cola": "izquierda",
+      "exitos": 3,
+      "p0": 0.5,
+      "n": 20,
+      "alfa": 0.05
+     },
+     "esperado": -3.1304951685,
+     "esperado_detalle": {
+      "rechaza": 1,
+      "aproximacion_ok": 0
+     },
+     "origen": "A mano: (0,15 − 0,5)/√(0,25/20) = −0,35/0,1118034 = −3,1304952; n = 20 no supera 30"
+    }
+   ],
+   "calculadora": "contraste_hipotesis",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "contraste_hipotesis__fr",
+   "descripcion": "Test z sur une moyenne (écart type connu) ou une proportion : statistique, valeur p et décision.",
+   "fuente": "Ministère de l’Éducation nationale, programme de mathématiques des BTS (arrêté du 4 juin 2013, BO n° 27 du 4 juillet 2013), module Statistique inférentielle : « Tests bilatéraux et unilatéraux relatifs à : une proportion […] ; une moyenne »",
+   "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/BO_MEN_4_7_2013_260259.pdf-233727.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministère de l’Éducation nationale, programme de mathématiques des BTS (arrêté du 4 juin 2013, BO n° 27 du 4 juillet 2013), module Statistique inférentielle : « Tests bilatéraux et unilatéraux relatifs à : une proportion […] ; une moyenne ». https://www.education.gouv.fr/sites/default/files/document/BO_MEN_4_7_2013_260259.pdf-233727.pdf (consulté le 26/12/2026).",
+    "NIST/SEMATECH e-Handbook of Statistical Methods, 7.2.2: «If the standard deviation is known, the form of the test statistic is» z = (Ȳ − μ0)/(σ/√N). https://www.itl.nist.gov/div898/handbook/prc/section2/prc22.htm (consulté le 26/12/2026).",
+    "NIST/SEMATECH e-Handbook of Statistical Methods, 7.2.4: «The test statistic, z = (p̂ − p0)/√(p0(1−p0)/N), depends on a normal approximation to the binomial distribution». https://www.itl.nist.gov/div898/handbook/prc/section2/prc24.htm (consulté le 26/12/2026)."
+   ],
+   "formula": "z = (x̄ − μ0)/(σ/√n); z = (p̂ − p0)/√(p0(1 − p0)/n); p-valor según H1; se rechaza H0 si p <= α.",
+   "verificado_el": "2026-12-26",
+   "modulo": "contraste_hipotesis",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "cola": "derecha",
+      "exitos": 26,
+      "p0": 0.1,
+      "n": 200,
+      "alfa": 0.05
+     },
+     "esperado": 1.4142135624,
+     "esperado_detalle": {
+      "z": 1.4142135624,
+      "p_valor": 0.0786496035,
+      "rechaza": 0,
+      "z_critico": 1.644853627,
+      "estimacion": 0.13,
+      "aproximacion_ok": 1
+     },
+     "origen": "Ejemplo del NIST e-Handbook 7.2.4 (26 de 200, p0 = 0,10): z = 1,414 < 1,645; a mano z = √2 y p = erfc(1)/2 = 0,0786496"
+    },
+    {
+     "entrada": {
+      "tipo": "media",
+      "cola": "bilateral",
+      "media": 103,
+      "mu0": 100,
+      "sigma": 15,
+      "n": 100,
+      "alfa": 0.05
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "p_valor": 0.0455002639,
+      "rechaza": 1,
+      "z_critico": 1.959963985,
+      "error_estandar": 1.5
+     },
+     "origen": "A mano: (103 − 100)/(15/10) = 2; tabla normal: 2·P(Z > 2) = 0,0455002639"
+    },
+    {
+     "entrada": {
+      "tipo": "media",
+      "cola": "derecha",
+      "media": 103,
+      "mu0": 100,
+      "sigma": 15,
+      "n": 100,
+      "alfa": 0.01
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "p_valor": 0.022750132,
+      "rechaza": 0,
+      "z_critico": 2.326347874
+     },
+     "origen": "Tabla normal: P(Z > 2) = 0,022750132; z crítico al 1 % unilateral 2,326347874"
+    },
+    {
+     "entrada": {
+      "tipo": "media",
+      "cola": "izquierda",
+      "media": 103,
+      "mu0": 100,
+      "sigma": 15,
+      "n": 100,
+      "alfa": 0.05
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "p_valor": 0.977249868,
+      "rechaza": 0,
+      "z_critico": -1.644853627
+     },
+     "origen": "Tabla normal: Φ(2) = 0,977249868"
+    },
+    {
+     "entrada": {
+      "tipo": "media",
+      "cola": "bilateral",
+      "media": 98.04,
+      "mu0": 100,
+      "sigma": 10,
+      "n": 100,
+      "alfa": 0.05
+     },
+     "esperado": -1.96,
+     "esperado_detalle": {
+      "p_valor": 0.04999579,
+      "rechaza": 1
+     },
+     "origen": "A mano: −1,96/1 = −1,96; tabla: 2·Φ(−1,96) = 0,0499958, apenas por debajo de 0,05"
+    },
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "cola": "bilateral",
+      "exitos": 50,
+      "p0": 0.5,
+      "n": 100,
+      "alfa": 0.05
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "p_valor": 1,
+      "rechaza": 0,
+      "estimacion": 0.5,
+      "error_estandar": 0.05
+     },
+     "origen": "Caso límite: proporción igual a la de H0, z = 0 y p = 1"
+    },
+    {
+     "entrada": {
+      "tipo": "proporcion",
+      "cola": "izquierda",
+      "exitos": 3,
+      "p0": 0.5,
+      "n": 20,
+      "alfa": 0.05
+     },
+     "esperado": -3.1304951685,
+     "esperado_detalle": {
+      "rechaza": 1,
+      "aproximacion_ok": 0
+     },
+     "origen": "A mano: (0,15 − 0,5)/√(0,25/20) = −0,35/0,1118034 = −3,1304952; n = 20 no supera 30"
+    }
+   ],
+   "calculadora": "contraste_hipotesis",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "distribucion_geometrica",
+   "descripcion": "Distribución geométrica: probabilidad de que el primer éxito llegue en el ensayo k, acumuladas, media y desviación típica.",
+   "fuente": "BOE-A-2025-25428, Resolución de 2 de diciembre de 2025 (Cuerpo Superior de Actuarios, Estadísticos y Economistas de la Seguridad Social), programa, tema 3: «Distribución binomial negativa. Distribución geométrica. Distribución hipergeométrica»",
+   "url_fuente": "https://www.boe.es/boe/dias/2025/12/12/pdfs/BOE-A-2025-25428.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "BOE-A-2025-25428, Resolución de 2 de diciembre de 2025 (Cuerpo Superior de Actuarios, Estadísticos y Economistas de la Seguridad Social), programa, tema 3: «Distribución binomial negativa. Distribución geométrica. Distribución hipergeométrica». https://www.boe.es/boe/dias/2025/12/12/pdfs/BOE-A-2025-25428.pdf (leído el 26/12/2026).",
+    "NIST Dataplot Reference Manual, GEOPDF: «The geometric probability distribution is the distribution of the number of failures before obtaining the first success»; «mean of (1-p)/p and a standard deviation of sqrt((1-p)/p2)». https://www.itl.nist.gov/div898/software/dataplot/refman2/ch8/geopdf.pdf (leído el 26/12/2026)."
+   ],
+   "formula": "P(X = k) = (1 − p)^(k − 1)·p; E(X) = 1/p; V(X) = (1 − p)/p².",
+   "verificado_el": "2026-12-26",
+   "modulo": "distribucion_geometrica",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "p": 0.5,
+      "k": 3
+     },
+     "esperado": 0.125,
+     "esperado_detalle": {
+      "como_mucho": 0.875,
+      "al_menos": 0.25,
+      "media": 2,
+      "varianza": 2
+     },
+     "origen": "A mano: (1/2)^3; 1 − 1/8; (1/2)^2"
+    },
+    {
+     "entrada": {
+      "p": 0.25,
+      "k": 4
+     },
+     "esperado": 0.10546875,
+     "esperado_detalle": {
+      "como_mucho": 0.68359375,
+      "al_menos": 0.421875,
+      "media": 4,
+      "varianza": 12,
+      "desviacion": 3.4641016151,
+      "fracasos_media": 3
+     },
+     "origen": "A mano: 27/256; 1 − 81/256; 27/64; media NIST de fracasos (1 − p)/p = 3, más 1"
+    },
+    {
+     "entrada": {
+      "p": 0.2,
+      "k": 1
+     },
+     "esperado": 0.2,
+     "esperado_detalle": {
+      "como_mucho": 0.2,
+      "al_menos": 1,
+      "media": 5,
+      "varianza": 20
+     },
+     "origen": "A mano: primer ensayo, P = p"
+    },
+    {
+     "entrada": {
+      "p": 0.1,
+      "k": 10
+     },
+     "esperado": 0.0387420489,
+     "esperado_detalle": {
+      "como_mucho": 0.6513215599,
+      "al_menos": 0.387420489,
+      "media": 10,
+      "varianza": 90
+     },
+     "origen": "A mano: 0,9^9 = 0,387420489 y 0,9^10 = 0,3486784401"
+    },
+    {
+     "entrada": {
+      "p": 1,
+      "k": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "media": 1,
+      "varianza": 0,
+      "como_mucho": 1
+     },
+     "origen": "Caso límite p = 1: el primer ensayo siempre es éxito"
+    },
+    {
+     "entrada": {
+      "p": 1,
+      "k": 2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "al_menos": 0,
+      "como_mucho": 1
+     },
+     "origen": "Caso límite p = 1: nunca hace falta un segundo ensayo"
+    }
+   ]
+  },
+  {
+   "id": "distribucion_geometrica__en-us",
+   "descripcion": "Geometric distribution: probability that the first success is on trial k, cumulative, mean and standard deviation.",
+   "fuente": "19 Texas Administrative Code §111.43, Mathematical Models with Applications, (c)(8)(C): «use experiments to determine the reasonableness of a theoretical model such as binomial or geometric»",
+   "url_fuente": "https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111c.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "19 Texas Administrative Code §111.43, Mathematical Models with Applications, (c)(8)(C): «use experiments to determine the reasonableness of a theoretical model such as binomial or geometric». https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111c.pdf (read on 12/26/2026).",
+    "NIST Dataplot Reference Manual, GEOPDF: «The geometric probability distribution is the distribution of the number of failures before obtaining the first success»; «mean of (1-p)/p and a standard deviation of sqrt((1-p)/p2)». https://www.itl.nist.gov/div898/software/dataplot/refman2/ch8/geopdf.pdf (read on 12/26/2026)."
+   ],
+   "formula": "P(X = k) = (1 − p)^(k − 1)·p; E(X) = 1/p; V(X) = (1 − p)/p².",
+   "verificado_el": "2026-12-26",
+   "modulo": "distribucion_geometrica",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "p": 0.5,
+      "k": 3
+     },
+     "esperado": 0.125,
+     "esperado_detalle": {
+      "como_mucho": 0.875,
+      "al_menos": 0.25,
+      "media": 2,
+      "varianza": 2
+     },
+     "origen": "A mano: (1/2)^3; 1 − 1/8; (1/2)^2"
+    },
+    {
+     "entrada": {
+      "p": 0.25,
+      "k": 4
+     },
+     "esperado": 0.10546875,
+     "esperado_detalle": {
+      "como_mucho": 0.68359375,
+      "al_menos": 0.421875,
+      "media": 4,
+      "varianza": 12,
+      "desviacion": 3.4641016151,
+      "fracasos_media": 3
+     },
+     "origen": "A mano: 27/256; 1 − 81/256; 27/64; media NIST de fracasos (1 − p)/p = 3, más 1"
+    },
+    {
+     "entrada": {
+      "p": 0.2,
+      "k": 1
+     },
+     "esperado": 0.2,
+     "esperado_detalle": {
+      "como_mucho": 0.2,
+      "al_menos": 1,
+      "media": 5,
+      "varianza": 20
+     },
+     "origen": "A mano: primer ensayo, P = p"
+    },
+    {
+     "entrada": {
+      "p": 0.1,
+      "k": 10
+     },
+     "esperado": 0.0387420489,
+     "esperado_detalle": {
+      "como_mucho": 0.6513215599,
+      "al_menos": 0.387420489,
+      "media": 10,
+      "varianza": 90
+     },
+     "origen": "A mano: 0,9^9 = 0,387420489 y 0,9^10 = 0,3486784401"
+    },
+    {
+     "entrada": {
+      "p": 1,
+      "k": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "media": 1,
+      "varianza": 0,
+      "como_mucho": 1
+     },
+     "origen": "Caso límite p = 1: el primer ensayo siempre es éxito"
+    },
+    {
+     "entrada": {
+      "p": 1,
+      "k": 2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "al_menos": 0,
+      "como_mucho": 1
+     },
+     "origen": "Caso límite p = 1: nunca hace falta un segundo ensayo"
+    }
+   ],
+   "calculadora": "distribucion_geometrica",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "distribucion_geometrica__fr",
+   "descripcion": "Loi géométrique : probabilité du premier succès au rang k, cumulée, espérance et écart type.",
+   "fuente": "Ministère de l’Éducation nationale, programme de mathématiques complémentaires de terminale générale (2019, applicable jusqu’à la rentrée 2027) : « La loi géométrique est vue soit comme la distribution du premier succès dans un schéma de Bernoulli »",
+   "url_fuente": "https://eduscol.education.fr/document/24571/download",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministère de l’Éducation nationale, programme de mathématiques complémentaires de terminale générale (2019, applicable jusqu’à la rentrée 2027) : « La loi géométrique est vue soit comme la distribution du premier succès dans un schéma de Bernoulli ». https://eduscol.education.fr/document/24571/download (consulté le 26/12/2026).",
+    "NIST Dataplot Reference Manual, GEOPDF: «The geometric probability distribution is the distribution of the number of failures before obtaining the first success»; «mean of (1-p)/p and a standard deviation of sqrt((1-p)/p2)». https://www.itl.nist.gov/div898/software/dataplot/refman2/ch8/geopdf.pdf (consulté le 26/12/2026)."
+   ],
+   "formula": "P(X = k) = (1 − p)^(k − 1)·p; E(X) = 1/p; V(X) = (1 − p)/p².",
+   "verificado_el": "2026-12-26",
+   "modulo": "distribucion_geometrica",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "p": 0.5,
+      "k": 3
+     },
+     "esperado": 0.125,
+     "esperado_detalle": {
+      "como_mucho": 0.875,
+      "al_menos": 0.25,
+      "media": 2,
+      "varianza": 2
+     },
+     "origen": "A mano: (1/2)^3; 1 − 1/8; (1/2)^2"
+    },
+    {
+     "entrada": {
+      "p": 0.25,
+      "k": 4
+     },
+     "esperado": 0.10546875,
+     "esperado_detalle": {
+      "como_mucho": 0.68359375,
+      "al_menos": 0.421875,
+      "media": 4,
+      "varianza": 12,
+      "desviacion": 3.4641016151,
+      "fracasos_media": 3
+     },
+     "origen": "A mano: 27/256; 1 − 81/256; 27/64; media NIST de fracasos (1 − p)/p = 3, más 1"
+    },
+    {
+     "entrada": {
+      "p": 0.2,
+      "k": 1
+     },
+     "esperado": 0.2,
+     "esperado_detalle": {
+      "como_mucho": 0.2,
+      "al_menos": 1,
+      "media": 5,
+      "varianza": 20
+     },
+     "origen": "A mano: primer ensayo, P = p"
+    },
+    {
+     "entrada": {
+      "p": 0.1,
+      "k": 10
+     },
+     "esperado": 0.0387420489,
+     "esperado_detalle": {
+      "como_mucho": 0.6513215599,
+      "al_menos": 0.387420489,
+      "media": 10,
+      "varianza": 90
+     },
+     "origen": "A mano: 0,9^9 = 0,387420489 y 0,9^10 = 0,3486784401"
+    },
+    {
+     "entrada": {
+      "p": 1,
+      "k": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "media": 1,
+      "varianza": 0,
+      "como_mucho": 1
+     },
+     "origen": "Caso límite p = 1: el primer ensayo siempre es éxito"
+    },
+    {
+     "entrada": {
+      "p": 1,
+      "k": 2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "al_menos": 0,
+      "como_mucho": 1
+     },
+     "origen": "Caso límite p = 1: nunca hace falta un segundo ensayo"
+    }
+   ],
+   "calculadora": "distribucion_geometrica",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "ecuacion_radical",
+   "descripcion": "Ecuaciones con una raíz: √(ax + b) = cx + d, descartando soluciones falsas.",
+   "fuente": "Comunidad de Madrid, Decreto 65/2022 (currículo de ESO), Matemáticas B, bloque Álgebra: «planteamiento y resolución de ecuaciones que contienen radicales o fracciones algebraicas»",
+   "url_fuente": "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Comunidad de Madrid, Decreto 65/2022 (currículo de ESO), Matemáticas B, bloque Álgebra: «planteamiento y resolución de ecuaciones que contienen radicales o fracciones algebraicas». https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF (leído el 26/12/2026)."
+   ],
+   "formula": "c²x² + (2cd − a)x + (d² − b) = 0; solo valen las raíces con cx + d ≥ 0.",
+   "verificado_el": "2026-12-26",
+   "modulo": "ecuacion_radical",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a": 1,
+      "b": 7,
+      "c": 1,
+      "d": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "n_candidatas": 2,
+      "n_soluciones": 1,
+      "n_falsas": 1,
+      "x1": 2,
+      "falsa": -3
+     },
+     "origen": "A mano: x + 7 = (x + 1)² da x² + x − 6 = 0, x = 2 (√9 = 3) o x = −3 (√4 = 2 ≠ −2)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 1,
+      "c": 1,
+      "d": -5
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x1": 8,
+      "falsa": 3,
+      "n_falsas": 1
+     },
+     "origen": "A mano: x² − 11x + 24 = 0; x = 8: √9 = 3; x = 3: √4 ≠ −2"
+    },
+    {
+     "entrada": {
+      "a": 2,
+      "b": 3,
+      "c": 1,
+      "d": 0
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x1": 3,
+      "falsa": -1,
+      "discriminante": 16
+     },
+     "origen": "A mano: 2x + 3 = x² da x = 3 o x = −1; −1 no cumple √1 = −1"
+    },
+    {
+     "entrada": {
+      "a": 5,
+      "b": -4,
+      "c": 1,
+      "d": 0
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "x1": 1,
+      "x2": 4,
+      "n_falsas": 0
+     },
+     "origen": "A mano: x² − 5x + 4 = 0, x = 1 (√1) y x = 4 (√16)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": -1,
+      "c": 0,
+      "d": 3
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x1": 10,
+      "n_falsas": 0
+     },
+     "origen": "A mano: √(x − 1) = 3 da x = 10"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": -2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "n_candidatas": 1,
+      "n_soluciones": 0,
+      "falsa": 4
+     },
+     "origen": "Caso límite: √x = −2 no tiene solución; al elevar aparece x = 4"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": -5,
+      "c": 1,
+      "d": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "n_candidatas": 0,
+      "discriminante": -19
+     },
+     "origen": "A mano: x² − x + 5 = 0, discriminante 1 − 20 = −19"
+    },
+    {
+     "entrada": {
+      "a": 2,
+      "b": -1,
+      "c": 1,
+      "d": 0
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x1": 1,
+      "n_candidatas": 1,
+      "discriminante": 0
+     },
+     "origen": "Caso límite, raíz doble: x² − 2x + 1 = 0, x = 1"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": -2,
+      "c": 1,
+      "d": -2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "x1": 2,
+      "x2": 3,
+      "n_falsas": 0
+     },
+     "origen": "A mano: x² − 5x + 6 = 0; en x = 2 la derecha vale 0 (válida) y en x = 3 vale 1"
+    }
+   ]
+  },
+  {
+   "id": "ecuacion_radical__de",
+   "calculadora": "ecuacion_radical",
+   "idioma": "de",
+   "pais": "DE",
+   "descripcion": "Wurzelgleichungen √(ax + b) = cx + d mit Probe.",
+   "fuente": "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Mathematik, Klassenstufe 9, Lernbereich 1: «Lösen einfacher Wurzelgleichungen»",
+   "url_fuente": "https://www.schulportal.sachsen.de/lplandb/lehrplan/file/461/SPos4aG4oIhjKYDcHVW8",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Mathematik, Klassenstufe 9, Lernbereich 1: «Lösen einfacher Wurzelgleichungen». https://www.schulportal.sachsen.de/lplandb/lehrplan/file/461/SPos4aG4oIhjKYDcHVW8 (abgerufen am 26.12.2026)."
+   ],
+   "formula": "c²x² + (2cd − a)x + (d² − b) = 0; solo valen las raíces con cx + d ≥ 0.",
+   "verificado_el": "2026-12-26",
+   "modulo": "ecuacion_radical",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a": 1,
+      "b": 7,
+      "c": 1,
+      "d": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "n_candidatas": 2,
+      "n_soluciones": 1,
+      "n_falsas": 1,
+      "x1": 2,
+      "falsa": -3
+     },
+     "origen": "A mano: x + 7 = (x + 1)² da x² + x − 6 = 0, x = 2 (√9 = 3) o x = −3 (√4 = 2 ≠ −2)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 1,
+      "c": 1,
+      "d": -5
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x1": 8,
+      "falsa": 3,
+      "n_falsas": 1
+     },
+     "origen": "A mano: x² − 11x + 24 = 0; x = 8: √9 = 3; x = 3: √4 ≠ −2"
+    },
+    {
+     "entrada": {
+      "a": 2,
+      "b": 3,
+      "c": 1,
+      "d": 0
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x1": 3,
+      "falsa": -1,
+      "discriminante": 16
+     },
+     "origen": "A mano: 2x + 3 = x² da x = 3 o x = −1; −1 no cumple √1 = −1"
+    },
+    {
+     "entrada": {
+      "a": 5,
+      "b": -4,
+      "c": 1,
+      "d": 0
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "x1": 1,
+      "x2": 4,
+      "n_falsas": 0
+     },
+     "origen": "A mano: x² − 5x + 4 = 0, x = 1 (√1) y x = 4 (√16)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": -1,
+      "c": 0,
+      "d": 3
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x1": 10,
+      "n_falsas": 0
+     },
+     "origen": "A mano: √(x − 1) = 3 da x = 10"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": -2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "n_candidatas": 1,
+      "n_soluciones": 0,
+      "falsa": 4
+     },
+     "origen": "Caso límite: √x = −2 no tiene solución; al elevar aparece x = 4"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": -5,
+      "c": 1,
+      "d": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "n_candidatas": 0,
+      "discriminante": -19
+     },
+     "origen": "A mano: x² − x + 5 = 0, discriminante 1 − 20 = −19"
+    },
+    {
+     "entrada": {
+      "a": 2,
+      "b": -1,
+      "c": 1,
+      "d": 0
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x1": 1,
+      "n_candidatas": 1,
+      "discriminante": 0
+     },
+     "origen": "Caso límite, raíz doble: x² − 2x + 1 = 0, x = 1"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": -2,
+      "c": 1,
+      "d": -2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "x1": 2,
+      "x2": 3,
+      "n_falsas": 0
+     },
+     "origen": "A mano: x² − 5x + 6 = 0; en x = 2 la derecha vale 0 (válida) y en x = 3 vale 1"
+    }
+   ]
+  },
+  {
+   "id": "ecuacion_radical__en-us",
+   "calculadora": "ecuacion_radical",
+   "idioma": "en-us",
+   "pais": "US",
+   "descripcion": "Radical equations √(ax + b) = cx + d with extraneous solutions.",
+   "fuente": "California Department of Education, California Common Core State Standards: Mathematics, A-REI.2: «Solve simple rational and radical equations in one variable, and give examples showing how extraneous solutions may arise.»",
+   "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "California Department of Education, California Common Core State Standards: Mathematics, A-REI.2: «Solve simple rational and radical equations in one variable, and give examples showing how extraneous solutions may arise.». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf (read 12/26/2026)."
+   ],
+   "formula": "c²x² + (2cd − a)x + (d² − b) = 0; solo valen las raíces con cx + d ≥ 0.",
+   "verificado_el": "2026-12-26",
+   "modulo": "ecuacion_radical",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a": 1,
+      "b": 7,
+      "c": 1,
+      "d": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "n_candidatas": 2,
+      "n_soluciones": 1,
+      "n_falsas": 1,
+      "x1": 2,
+      "falsa": -3
+     },
+     "origen": "A mano: x + 7 = (x + 1)² da x² + x − 6 = 0, x = 2 (√9 = 3) o x = −3 (√4 = 2 ≠ −2)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 1,
+      "c": 1,
+      "d": -5
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x1": 8,
+      "falsa": 3,
+      "n_falsas": 1
+     },
+     "origen": "A mano: x² − 11x + 24 = 0; x = 8: √9 = 3; x = 3: √4 ≠ −2"
+    },
+    {
+     "entrada": {
+      "a": 2,
+      "b": 3,
+      "c": 1,
+      "d": 0
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x1": 3,
+      "falsa": -1,
+      "discriminante": 16
+     },
+     "origen": "A mano: 2x + 3 = x² da x = 3 o x = −1; −1 no cumple √1 = −1"
+    },
+    {
+     "entrada": {
+      "a": 5,
+      "b": -4,
+      "c": 1,
+      "d": 0
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "x1": 1,
+      "x2": 4,
+      "n_falsas": 0
+     },
+     "origen": "A mano: x² − 5x + 4 = 0, x = 1 (√1) y x = 4 (√16)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": -1,
+      "c": 0,
+      "d": 3
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x1": 10,
+      "n_falsas": 0
+     },
+     "origen": "A mano: √(x − 1) = 3 da x = 10"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": -2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "n_candidatas": 1,
+      "n_soluciones": 0,
+      "falsa": 4
+     },
+     "origen": "Caso límite: √x = −2 no tiene solución; al elevar aparece x = 4"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": -5,
+      "c": 1,
+      "d": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "n_candidatas": 0,
+      "discriminante": -19
+     },
+     "origen": "A mano: x² − x + 5 = 0, discriminante 1 − 20 = −19"
+    },
+    {
+     "entrada": {
+      "a": 2,
+      "b": -1,
+      "c": 1,
+      "d": 0
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x1": 1,
+      "n_candidatas": 1,
+      "discriminante": 0
+     },
+     "origen": "Caso límite, raíz doble: x² − 2x + 1 = 0, x = 1"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": -2,
+      "c": 1,
+      "d": -2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "x1": 2,
+      "x2": 3,
+      "n_falsas": 0
+     },
+     "origen": "A mano: x² − 5x + 6 = 0; en x = 2 la derecha vale 0 (válida) y en x = 3 vale 1"
+    }
+   ]
+  },
+  {
+   "id": "generador_resistencia_interna__en-gb",
+   "descripcion": "emf, internal resistance, current, terminal p.d. and power.",
+   "fuente": "Department for Education, «GCE AS and A level subject content for biology, chemistry, physics and psychology», physics, electric circuits: «definition of emf and concept of internal resistance»",
+   "url_fuente": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, «GCE AS and A level subject content for biology, chemistry, physics and psychology», physics, electric circuits: «definition of emf and concept of internal resistance». https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf (read on 26 December 2026)."
+   ],
+   "formula": "V = ε − I·r; I = ε/(R + r); r = (V1 − V2)/(I2 − I1)",
+   "verificado_el": "2026-12-26",
+   "modulo": "generador_resistencia_interna",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "rext",
+      "fem": 12,
+      "r": 1,
+      "rext": 5
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "v": 10,
+      "p_gen": 24,
+      "p_int": 4,
+      "p_ext": 20,
+      "i_cc": 12
+     },
+     "origen": "A mano: I = 12/6 = 2 A; V = 10 V; 24, 4 y 20 W; Icc = 12 A"
+    },
+    {
+     "entrada": {
+      "modo": "i",
+      "fem": 9,
+      "r": 0.5,
+      "i": 2
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "r_ext": 4,
+      "p_gen": 18,
+      "p_int": 2,
+      "p_ext": 16
+     },
+     "origen": "A mano: V = 9 − 1 = 8 V; R = 4 Ω; 18, 2 y 16 W"
+    },
+    {
+     "entrada": {
+      "modo": "dos",
+      "i1": 1,
+      "v1": 11,
+      "i2": 2,
+      "v2": 10
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "fem": 12,
+      "i_cc": 12
+     },
+     "origen": "A mano: r = (11 − 10)/(2 − 1) = 1 Ω; ε = 11 + 1 = 12 V"
+    },
+    {
+     "entrada": {
+      "modo": "rext",
+      "fem": 6,
+      "r": 0,
+      "rext": 3
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "v": 6,
+      "p_int": 0,
+      "p_ext": 12
+     },
+     "origen": "Generador ideal: I = 6/3 = 2 A, V = fem"
+    },
+    {
+     "entrada": {
+      "modo": "rext",
+      "fem": 1.5,
+      "r": 0.5,
+      "rext": 0
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "v": 0,
+      "p_ext": 0,
+      "p_int": 4.5
+     },
+     "origen": "Cortocircuito: I = 1,5/0,5 = 3 A; todo se disipa dentro: 4,5 W"
+    },
+    {
+     "entrada": {
+      "modo": "i",
+      "fem": 4.5,
+      "r": 1.5,
+      "i": 0
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "p_gen": 0
+     },
+     "origen": "Circuito abierto: V = fem"
+    },
+    {
+     "entrada": {
+      "modo": "dos",
+      "i1": 0,
+      "v1": 4.5,
+      "i2": 0.5,
+      "v2": 4
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "fem": 4.5,
+      "i_cc": 4.5
+     },
+     "origen": "A mano: r = 0,5/0,5 = 1 Ω; ε = 4,5 V"
+    }
+   ],
+   "calculadora": "generador_resistencia_interna",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "generador_resistencia_interna__fr",
+   "descripcion": "Source réelle de tension : résistance interne, intensité, tension et puissance.",
+   "fuente": "Ministère de l’Éducation nationale, programme de physique-chimie de première générale (spécialité) : « Modèle d’une source réelle de tension continue comme association en série d’une source idéale de tension continue et d’une résistance »",
+   "url_fuente": "https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/43/2/spe635_annexe_1063432.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministère de l’Éducation nationale, programme de physique-chimie de première générale (spécialité) : « Modèle d’une source réelle de tension continue comme association en série d’une source idéale de tension continue et d’une résistance ». https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/43/2/spe635_annexe_1063432.pdf (lu le 26/12/2026)."
+   ],
+   "formula": "V = ε − I·r; I = ε/(R + r); r = (V1 − V2)/(I2 − I1)",
+   "verificado_el": "2026-12-26",
+   "modulo": "generador_resistencia_interna",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "rext",
+      "fem": 12,
+      "r": 1,
+      "rext": 5
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "v": 10,
+      "p_gen": 24,
+      "p_int": 4,
+      "p_ext": 20,
+      "i_cc": 12
+     },
+     "origen": "A mano: I = 12/6 = 2 A; V = 10 V; 24, 4 y 20 W; Icc = 12 A"
+    },
+    {
+     "entrada": {
+      "modo": "i",
+      "fem": 9,
+      "r": 0.5,
+      "i": 2
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "r_ext": 4,
+      "p_gen": 18,
+      "p_int": 2,
+      "p_ext": 16
+     },
+     "origen": "A mano: V = 9 − 1 = 8 V; R = 4 Ω; 18, 2 y 16 W"
+    },
+    {
+     "entrada": {
+      "modo": "dos",
+      "i1": 1,
+      "v1": 11,
+      "i2": 2,
+      "v2": 10
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "fem": 12,
+      "i_cc": 12
+     },
+     "origen": "A mano: r = (11 − 10)/(2 − 1) = 1 Ω; ε = 11 + 1 = 12 V"
+    },
+    {
+     "entrada": {
+      "modo": "rext",
+      "fem": 6,
+      "r": 0,
+      "rext": 3
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "v": 6,
+      "p_int": 0,
+      "p_ext": 12
+     },
+     "origen": "Generador ideal: I = 6/3 = 2 A, V = fem"
+    },
+    {
+     "entrada": {
+      "modo": "rext",
+      "fem": 1.5,
+      "r": 0.5,
+      "rext": 0
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "v": 0,
+      "p_ext": 0,
+      "p_int": 4.5
+     },
+     "origen": "Cortocircuito: I = 1,5/0,5 = 3 A; todo se disipa dentro: 4,5 W"
+    },
+    {
+     "entrada": {
+      "modo": "i",
+      "fem": 4.5,
+      "r": 1.5,
+      "i": 0
+     },
+     "esperado": 4.5,
+     "esperado_detalle": {
+      "p_gen": 0
+     },
+     "origen": "Circuito abierto: V = fem"
+    },
+    {
+     "entrada": {
+      "modo": "dos",
+      "i1": 0,
+      "v1": 4.5,
+      "i2": 0.5,
+      "v2": 4
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "fem": 4.5,
+      "i_cc": 4.5
+     },
+     "origen": "A mano: r = 0,5/0,5 = 1 Ω; ε = 4,5 V"
+    }
+   ],
+   "calculadora": "generador_resistencia_interna",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "hiperbola_ecuacion__en-us",
+   "descripcion": "Foci, vertices, asymptotes and eccentricity of a hyperbola with axes parallel to the coordinate axes",
+   "fuente": "California Common Core State Standards: Mathematics, G-GPE.3 and G-GPE.3.1",
+   "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "(x − h)²/a² − (y − k)²/b² = 1 (o con x e y intercambiadas); c = √(a² + b²), e = c/a; asíntotas de pendiente ±b/a o ±a/b",
+   "verificado_el": "2026-12-26",
+   "modulo": "hiperbola_ecuacion",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "h": 0,
+      "k": 0,
+      "a": 3,
+      "b": 4,
+      "eje": "x"
+     },
+     "esperado": 1.666667,
+     "esperado_detalle": {
+      "excentricidad": 1.666667,
+      "a": 3,
+      "b": 4,
+      "c": 5,
+      "v1x": -3,
+      "v1y": 0,
+      "v2x": 3,
+      "v2y": 0,
+      "f1x": -5,
+      "f1y": 0,
+      "f2x": 5,
+      "f2y": 0,
+      "pendiente": 1.333333,
+      "diferencia": 6
+     },
+     "origen": "A mano: c=√(9+16)=5, e=5/3, m=4/3"
+    },
+    {
+     "entrada": {
+      "h": 0,
+      "k": 0,
+      "a": 4,
+      "b": 3,
+      "eje": "x"
+     },
+     "esperado": 1.25,
+     "esperado_detalle": {
+      "excentricidad": 1.25,
+      "a": 4,
+      "b": 3,
+      "c": 5,
+      "v1x": -4,
+      "v1y": 0,
+      "v2x": 4,
+      "v2y": 0,
+      "f1x": -5,
+      "f1y": 0,
+      "f2x": 5,
+      "f2y": 0,
+      "pendiente": 0.75,
+      "diferencia": 8
+     },
+     "origen": "A mano: c=5, e=5/4, m=3/4"
+    },
+    {
+     "entrada": {
+      "h": 2,
+      "k": -1,
+      "a": 12,
+      "b": 5,
+      "eje": "y"
+     },
+     "esperado": 1.083333,
+     "esperado_detalle": {
+      "excentricidad": 1.083333,
+      "a": 12,
+      "b": 5,
+      "c": 13,
+      "v1x": 2,
+      "v1y": -13,
+      "v2x": 2,
+      "v2y": 11,
+      "f1x": 2,
+      "f1y": -14,
+      "f2x": 2,
+      "f2y": 12,
+      "pendiente": 2.4,
+      "diferencia": 24
+     },
+     "origen": "A mano: eje vertical, c=13, e=13/12, m=a/b=12/5"
+    },
+    {
+     "entrada": {
+      "h": 0,
+      "k": 0,
+      "a": 1,
+      "b": 1,
+      "eje": "x"
+     },
+     "esperado": 1.414214,
+     "esperado_detalle": {
+      "excentricidad": 1.414214,
+      "a": 1,
+      "b": 1,
+      "c": 1.414214,
+      "v1x": -1,
+      "v1y": 0,
+      "v2x": 1,
+      "v2y": 0,
+      "f1x": -1.414214,
+      "f1y": 0,
+      "f2x": 1.414214,
+      "f2y": 0,
+      "pendiente": 1,
+      "diferencia": 2
+     },
+     "origen": "Caso especial: equilátera, e=√2"
+    },
+    {
+     "entrada": {
+      "h": -3,
+      "k": 2,
+      "a": 5,
+      "b": 12,
+      "eje": "x"
+     },
+     "esperado": 2.6,
+     "esperado_detalle": {
+      "excentricidad": 2.6,
+      "a": 5,
+      "b": 12,
+      "c": 13,
+      "v1x": -8,
+      "v1y": 2,
+      "v2x": 2,
+      "v2y": 2,
+      "f1x": -16,
+      "f1y": 2,
+      "f2x": 10,
+      "f2y": 2,
+      "pendiente": 2.4,
+      "diferencia": 10
+     },
+     "origen": "A mano: c=13, e=13/5; focos (−3∓13, 2)"
+    },
+    {
+     "entrada": {
+      "h": 1,
+      "k": 1,
+      "a": 8,
+      "b": 15,
+      "eje": "y"
+     },
+     "esperado": 2.125,
+     "esperado_detalle": {
+      "excentricidad": 2.125,
+      "a": 8,
+      "b": 15,
+      "c": 17,
+      "v1x": 1,
+      "v1y": -7,
+      "v2x": 1,
+      "v2y": 9,
+      "f1x": 1,
+      "f1y": -16,
+      "f2x": 1,
+      "f2y": 18,
+      "pendiente": 0.533333,
+      "diferencia": 16
+     },
+     "origen": "A mano: c=17, e=17/8, m=8/15"
+    }
+   ],
+   "referencias": [
+    "California Common Core State Standards: Mathematics, G-GPE.3: «(+) Derive the equations of ellipses and hyperbolas given the foci, using the fact that the sum or difference of distances from the foci is constant»; 3.1 (CA): «identify whether the graph of the equation is a circle, ellipse, parabola, or hyperbola and graph the equation». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf (read 12/26/2026)."
+   ],
+   "calculadora": "hiperbola_ecuacion",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "masa_atomica_media_isotopos__en-gb",
+   "descripcion": "Relative atomic mass of an element from isotopic abundances.",
+   "fuente": "Department for Education, “GCE AS and A level subject content for biology, chemistry, physics and psychology”, mathematical requirements: “calculate weighted means, e.g. calculation of an atomic mass based on supplied isotopic abundances”.",
+   "url_fuente": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, “GCE AS and A level subject content for biology, chemistry, physics and psychology”, mathematical requirements: “calculate weighted means, e.g. calculation of an atomic mass based on supplied isotopic abundances”. https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf (read on 26 December 2026).",
+    "Department for Education, same document, chemistry: “use of mass spectrometry in determining relative atomic mass and relative abundance of isotopes”. https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf (read on 26 December 2026)."
+   ],
+   "formula": "M = Σ(masa_i·abundancia_i) / Σ abundancia_i",
+   "verificado_el": "2026-12-26",
+   "modulo": "masa_atomica_media_isotopos",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "m1": 10,
+      "a1": 20,
+      "m2": 11,
+      "a2": 80
+     },
+     "esperado": 10.8,
+     "esperado_detalle": {
+      "n_isotopos": 2,
+      "suma_abundancias": 100
+     },
+     "origen": "A mano: (10·20 + 11·80)/100 = 1080/100 = 10,8"
+    },
+    {
+     "entrada": {
+      "m1": 50,
+      "a1": 60,
+      "m2": 52,
+      "a2": 40
+     },
+     "esperado": 50.8,
+     "esperado_detalle": {
+      "masa_media": 50.8
+     },
+     "origen": "A mano: (3000 + 2080)/100 = 50,8"
+    },
+    {
+     "entrada": {
+      "m1": 24,
+      "a1": 80,
+      "m2": 25,
+      "a2": 10,
+      "m3": 26,
+      "a3": 10
+     },
+     "esperado": 24.3,
+     "esperado_detalle": {
+      "n_isotopos": 3
+     },
+     "origen": "A mano: (1920 + 250 + 260)/100 = 24,3"
+    },
+    {
+     "entrada": {
+      "m1": 19,
+      "a1": 100
+     },
+     "esperado": 19,
+     "esperado_detalle": {
+      "n_isotopos": 1
+     },
+     "origen": "Caso límite: un solo isótopo, la media es su masa"
+    },
+    {
+     "entrada": {
+      "m1": 10,
+      "a1": 25,
+      "m2": 20,
+      "a2": 25,
+      "m3": 30,
+      "a3": 25,
+      "m4": 40,
+      "a4": 25
+     },
+     "esperado": 25,
+     "esperado_detalle": {
+      "n_isotopos": 4
+     },
+     "origen": "A mano: cuatro partes iguales, (10+20+30+40)/4 = 25"
+    },
+    {
+     "entrada": {
+      "m1": 34.9688527,
+      "a1": 75,
+      "m2": 36.9659026,
+      "a2": 25
+     },
+     "esperado": 35.4681,
+     "esperado_detalle": {
+      "suma_abundancias": 100
+     },
+     "origen": "A mano con las masas de 35Cl y 37Cl de la tabla CIAAW y abundancias redondeadas de ejercicio: 26,22664 + 9,24148 = 35,46812"
+    },
+    {
+     "entrada": {
+      "m1": 10,
+      "a1": 49.95,
+      "m2": 20,
+      "a2": 50
+     },
+     "esperado": 15.0025,
+     "esperado_detalle": {
+      "suma_abundancias": 99.95
+     },
+     "origen": "Caso límite de redondeo: (499,5 + 1000)/99,95 = 15,0025"
+    }
+   ],
+   "calculadora": "masa_atomica_media_isotopos",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "masa_atomica_media_isotopos__en-us",
+   "descripcion": "Average atomic mass of an element from its isotopic composition.",
+   "fuente": "Texas Education Agency, 19 TAC §112.43 (Chemistry), (c)(6)(D): “calculate average atomic mass of an element using isotopic composition”.",
+   "url_fuente": "https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Texas Education Agency, 19 TAC §112.43 (Chemistry), (c)(6)(D): “calculate average atomic mass of an element using isotopic composition”. https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf (read on December 26, 2026)."
+   ],
+   "formula": "M = Σ(masa_i·abundancia_i) / Σ abundancia_i",
+   "verificado_el": "2026-12-26",
+   "modulo": "masa_atomica_media_isotopos",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "m1": 10,
+      "a1": 20,
+      "m2": 11,
+      "a2": 80
+     },
+     "esperado": 10.8,
+     "esperado_detalle": {
+      "n_isotopos": 2,
+      "suma_abundancias": 100
+     },
+     "origen": "A mano: (10·20 + 11·80)/100 = 1080/100 = 10,8"
+    },
+    {
+     "entrada": {
+      "m1": 50,
+      "a1": 60,
+      "m2": 52,
+      "a2": 40
+     },
+     "esperado": 50.8,
+     "esperado_detalle": {
+      "masa_media": 50.8
+     },
+     "origen": "A mano: (3000 + 2080)/100 = 50,8"
+    },
+    {
+     "entrada": {
+      "m1": 24,
+      "a1": 80,
+      "m2": 25,
+      "a2": 10,
+      "m3": 26,
+      "a3": 10
+     },
+     "esperado": 24.3,
+     "esperado_detalle": {
+      "n_isotopos": 3
+     },
+     "origen": "A mano: (1920 + 250 + 260)/100 = 24,3"
+    },
+    {
+     "entrada": {
+      "m1": 19,
+      "a1": 100
+     },
+     "esperado": 19,
+     "esperado_detalle": {
+      "n_isotopos": 1
+     },
+     "origen": "Caso límite: un solo isótopo, la media es su masa"
+    },
+    {
+     "entrada": {
+      "m1": 10,
+      "a1": 25,
+      "m2": 20,
+      "a2": 25,
+      "m3": 30,
+      "a3": 25,
+      "m4": 40,
+      "a4": 25
+     },
+     "esperado": 25,
+     "esperado_detalle": {
+      "n_isotopos": 4
+     },
+     "origen": "A mano: cuatro partes iguales, (10+20+30+40)/4 = 25"
+    },
+    {
+     "entrada": {
+      "m1": 34.9688527,
+      "a1": 75,
+      "m2": 36.9659026,
+      "a2": 25
+     },
+     "esperado": 35.4681,
+     "esperado_detalle": {
+      "suma_abundancias": 100
+     },
+     "origen": "A mano con las masas de 35Cl y 37Cl de la tabla CIAAW y abundancias redondeadas de ejercicio: 26,22664 + 9,24148 = 35,46812"
+    },
+    {
+     "entrada": {
+      "m1": 10,
+      "a1": 49.95,
+      "m2": 20,
+      "a2": 50
+     },
+     "esperado": 15.0025,
+     "esperado_detalle": {
+      "suma_abundancias": 99.95
+     },
+     "origen": "Caso límite de redondeo: (499,5 + 1000)/99,95 = 15,0025"
+    }
+   ],
+   "calculadora": "masa_atomica_media_isotopos",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "masa_atomica_media_isotopos__fr",
+   "descripcion": "Masse molaire ou atomique moyenne d’un élément à partir de sa composition isotopique.",
+   "fuente": "Programme de physique-chimie et mathématiques de première STL : « Déterminer la valeur de la masse molaire d’un élément chimique à partir de sa composition isotopique. »",
+   "url_fuente": "https://eduscol.education.fr/document/23098/download",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Programme de physique-chimie et mathématiques de première STL : « Déterminer la valeur de la masse molaire d’un élément chimique à partir de sa composition isotopique. » https://eduscol.education.fr/document/23098/download (lu le 26/12/2026).",
+    "CIAAW (IUPAC), « Standard Atomic Weights ». https://ciaaw.org/atomic-weights.htm (lu le 26/12/2026)."
+   ],
+   "formula": "M = Σ(masa_i·abundancia_i) / Σ abundancia_i",
+   "verificado_el": "2026-12-26",
+   "modulo": "masa_atomica_media_isotopos",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "m1": 10,
+      "a1": 20,
+      "m2": 11,
+      "a2": 80
+     },
+     "esperado": 10.8,
+     "esperado_detalle": {
+      "n_isotopos": 2,
+      "suma_abundancias": 100
+     },
+     "origen": "A mano: (10·20 + 11·80)/100 = 1080/100 = 10,8"
+    },
+    {
+     "entrada": {
+      "m1": 50,
+      "a1": 60,
+      "m2": 52,
+      "a2": 40
+     },
+     "esperado": 50.8,
+     "esperado_detalle": {
+      "masa_media": 50.8
+     },
+     "origen": "A mano: (3000 + 2080)/100 = 50,8"
+    },
+    {
+     "entrada": {
+      "m1": 24,
+      "a1": 80,
+      "m2": 25,
+      "a2": 10,
+      "m3": 26,
+      "a3": 10
+     },
+     "esperado": 24.3,
+     "esperado_detalle": {
+      "n_isotopos": 3
+     },
+     "origen": "A mano: (1920 + 250 + 260)/100 = 24,3"
+    },
+    {
+     "entrada": {
+      "m1": 19,
+      "a1": 100
+     },
+     "esperado": 19,
+     "esperado_detalle": {
+      "n_isotopos": 1
+     },
+     "origen": "Caso límite: un solo isótopo, la media es su masa"
+    },
+    {
+     "entrada": {
+      "m1": 10,
+      "a1": 25,
+      "m2": 20,
+      "a2": 25,
+      "m3": 30,
+      "a3": 25,
+      "m4": 40,
+      "a4": 25
+     },
+     "esperado": 25,
+     "esperado_detalle": {
+      "n_isotopos": 4
+     },
+     "origen": "A mano: cuatro partes iguales, (10+20+30+40)/4 = 25"
+    },
+    {
+     "entrada": {
+      "m1": 34.9688527,
+      "a1": 75,
+      "m2": 36.9659026,
+      "a2": 25
+     },
+     "esperado": 35.4681,
+     "esperado_detalle": {
+      "suma_abundancias": 100
+     },
+     "origen": "A mano con las masas de 35Cl y 37Cl de la tabla CIAAW y abundancias redondeadas de ejercicio: 26,22664 + 9,24148 = 35,46812"
+    },
+    {
+     "entrada": {
+      "m1": 10,
+      "a1": 49.95,
+      "m2": 20,
+      "a2": 50
+     },
+     "esperado": 15.0025,
+     "esperado_detalle": {
+      "suma_abundancias": 99.95
+     },
+     "origen": "Caso límite de redondeo: (499,5 + 1000)/99,95 = 15,0025"
+    }
+   ],
+   "calculadora": "masa_atomica_media_isotopos",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "peso_gravedad_planetas",
+   "descripcion": "Peso de una masa en la Tierra, la Luna y los planetas con las gravedades de la NASA.",
+   "fuente": "Real Decreto 217/2022 (ESO, BOE-A-2022-4975), Física y Química: «Ley de la gravitación universal: atracción entre los cuerpos que componen el universo. Concepto de peso»",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 217/2022 (ESO, BOE-A-2022-4975), Física y Química: «Ley de la gravitación universal: atracción entre los cuerpos que componen el universo. Concepto de peso». https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975 (leído el 26/12/2026).",
+    "Gravedades: NASA/NSSDC, «Planetary Fact Sheet - Metric», columnas de los planetas y la Luna, fila «Gravity (m/s2)» (última actualización 13/11/2026). https://nssdc.gsfc.nasa.gov/planetary/factsheet/ (leído el 26/12/2026)."
+   ],
+   "formula": "P = m · g",
+   "verificado_el": "2026-12-26",
+   "modulo": "peso_gravedad_planetas",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "m": 10,
+      "cuerpo": "luna"
+     },
+     "esperado": 16,
+     "esperado_detalle": {
+      "g": 1.6,
+      "p_tierra": 98,
+      "kg_balanza": 1.632653
+     },
+     "origen": "A mano: 10·1,6 = 16; 10·9,8 = 98; 16/9,8 = 1,632653"
+    },
+    {
+     "entrada": {
+      "m": 70,
+      "cuerpo": "tierra"
+     },
+     "esperado": 686,
+     "esperado_detalle": {
+      "proporcion": 1,
+      "kg_balanza": 70
+     },
+     "origen": "A mano: 70·9,8 = 686"
+    },
+    {
+     "entrada": {
+      "m": 70,
+      "cuerpo": "marte"
+     },
+     "esperado": 259,
+     "esperado_detalle": {
+      "p_tierra": 686,
+      "kg_balanza": 26.428571
+     },
+     "origen": "A mano: 70·3,7 = 259; 259/9,8 = 26,428571"
+    },
+    {
+     "entrada": {
+      "m": 50,
+      "cuerpo": "jupiter"
+     },
+     "esperado": 1155,
+     "esperado_detalle": {
+      "g": 23.1,
+      "proporcion": 2.357143
+     },
+     "origen": "A mano: 50·23,1 = 1155; 23,1/9,8 = 2,357143"
+    },
+    {
+     "entrada": {
+      "m": 100,
+      "cuerpo": "saturno"
+     },
+     "esperado": 900,
+     "esperado_detalle": {
+      "p_tierra": 980
+     },
+     "origen": "A mano: 100·9 = 900"
+    },
+    {
+     "entrada": {
+      "m": 2.5,
+      "cuerpo": "neptuno"
+     },
+     "esperado": 27.5,
+     "esperado_detalle": {
+      "g": 11
+     },
+     "origen": "A mano: 2,5·11 = 27,5"
+    },
+    {
+     "entrada": {
+      "m": 1,
+      "cuerpo": "venus"
+     },
+     "esperado": 8.9,
+     "esperado_detalle": {
+      "p_tierra": 9.8
+     },
+     "origen": "A mano: 1·8,9"
+    },
+    {
+     "entrada": {
+      "m": 20,
+      "cuerpo": "urano"
+     },
+     "esperado": 174,
+     "esperado_detalle": {
+      "g": 8.7
+     },
+     "origen": "A mano: 20·8,7 = 174"
+    },
+    {
+     "entrada": {
+      "m": 0.001,
+      "cuerpo": "mercurio"
+     },
+     "esperado": 0.0037,
+     "esperado_detalle": {
+      "g": 3.7
+     },
+     "origen": "A mano: 0,001·3,7 = 0,0037"
+    }
+   ]
+  },
+  {
+   "id": "peso_gravedad_planetas__de",
+   "descripcion": "Gewichtskraft einer Masse auf Erde, Mond und Planeten mit NASA-Ortsfaktoren.",
+   "fuente": "LehrplanPLUS Bayern, Realschule Physik 7 (Wahlpflichtfächergruppe I): „nutzen den Zusammenhang zwischen Masse und Gewichtskraft (Ortsfaktor) in einfachen Berechnungen unter Beachtung der Einheiten“",
+   "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/7/physik/wpfg1",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "LehrplanPLUS Bayern, Realschule Physik 7 (Wahlpflichtfächergruppe I): „nutzen den Zusammenhang zwischen Masse und Gewichtskraft (Ortsfaktor) in einfachen Berechnungen unter Beachtung der Einheiten“. https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/7/physik/wpfg1 (gelesen am 26.12.2026).",
+    "Ortsfaktoren: NASA/NSSDC, „Planetary Fact Sheet - Metric“, Zeile „Gravity (m/s2)“ (Stand 13.11.2026). https://nssdc.gsfc.nasa.gov/planetary/factsheet/ (gelesen am 26.12.2026)."
+   ],
+   "formula": "F_G = m · g",
+   "verificado_el": "2026-12-26",
+   "modulo": "peso_gravedad_planetas",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "m": 10,
+      "cuerpo": "luna"
+     },
+     "esperado": 16,
+     "esperado_detalle": {
+      "g": 1.6,
+      "p_tierra": 98,
+      "kg_balanza": 1.632653
+     },
+     "origen": "A mano: 10·1,6 = 16; 10·9,8 = 98; 16/9,8 = 1,632653"
+    },
+    {
+     "entrada": {
+      "m": 70,
+      "cuerpo": "tierra"
+     },
+     "esperado": 686,
+     "esperado_detalle": {
+      "proporcion": 1,
+      "kg_balanza": 70
+     },
+     "origen": "A mano: 70·9,8 = 686"
+    },
+    {
+     "entrada": {
+      "m": 70,
+      "cuerpo": "marte"
+     },
+     "esperado": 259,
+     "esperado_detalle": {
+      "p_tierra": 686,
+      "kg_balanza": 26.428571
+     },
+     "origen": "A mano: 70·3,7 = 259; 259/9,8 = 26,428571"
+    },
+    {
+     "entrada": {
+      "m": 50,
+      "cuerpo": "jupiter"
+     },
+     "esperado": 1155,
+     "esperado_detalle": {
+      "g": 23.1,
+      "proporcion": 2.357143
+     },
+     "origen": "A mano: 50·23,1 = 1155; 23,1/9,8 = 2,357143"
+    },
+    {
+     "entrada": {
+      "m": 100,
+      "cuerpo": "saturno"
+     },
+     "esperado": 900,
+     "esperado_detalle": {
+      "p_tierra": 980
+     },
+     "origen": "A mano: 100·9 = 900"
+    },
+    {
+     "entrada": {
+      "m": 2.5,
+      "cuerpo": "neptuno"
+     },
+     "esperado": 27.5,
+     "esperado_detalle": {
+      "g": 11
+     },
+     "origen": "A mano: 2,5·11 = 27,5"
+    },
+    {
+     "entrada": {
+      "m": 1,
+      "cuerpo": "venus"
+     },
+     "esperado": 8.9,
+     "esperado_detalle": {
+      "p_tierra": 9.8
+     },
+     "origen": "A mano: 1·8,9"
+    },
+    {
+     "entrada": {
+      "m": 20,
+      "cuerpo": "urano"
+     },
+     "esperado": 174,
+     "esperado_detalle": {
+      "g": 8.7
+     },
+     "origen": "A mano: 20·8,7 = 174"
+    },
+    {
+     "entrada": {
+      "m": 0.001,
+      "cuerpo": "mercurio"
+     },
+     "esperado": 0.0037,
+     "esperado_detalle": {
+      "g": 3.7
+     },
+     "origen": "A mano: 0,001·3,7 = 0,0037"
+    }
+   ],
+   "calculadora": "peso_gravedad_planetas",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "peso_gravedad_planetas__en-gb",
+   "descripcion": "Weight of a mass on Earth, the Moon and the planets using NASA gravity values.",
+   "fuente": "Department for Education, «National curriculum in England: science programmes of study», key stage 3: «gravity force, weight = mass x gravitational field strength (g), on Earth g=10 N/kg, different on other planets and stars»",
+   "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, «National curriculum in England: science programmes of study», key stage 3: «gravity force, weight = mass x gravitational field strength (g), on Earth g=10 N/kg, different on other planets and stars». https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study (read on 26 December 2026).",
+    "Gravity values: NASA/NSSDC, «Planetary Fact Sheet - Metric», row «Gravity (m/s2)» (last updated 13 November 2026). https://nssdc.gsfc.nasa.gov/planetary/factsheet/ (read on 26 December 2026)."
+   ],
+   "formula": "W = m · g",
+   "verificado_el": "2026-12-26",
+   "modulo": "peso_gravedad_planetas",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "m": 10,
+      "cuerpo": "luna"
+     },
+     "esperado": 16,
+     "esperado_detalle": {
+      "g": 1.6,
+      "p_tierra": 98,
+      "kg_balanza": 1.632653
+     },
+     "origen": "A mano: 10·1,6 = 16; 10·9,8 = 98; 16/9,8 = 1,632653"
+    },
+    {
+     "entrada": {
+      "m": 70,
+      "cuerpo": "tierra"
+     },
+     "esperado": 686,
+     "esperado_detalle": {
+      "proporcion": 1,
+      "kg_balanza": 70
+     },
+     "origen": "A mano: 70·9,8 = 686"
+    },
+    {
+     "entrada": {
+      "m": 70,
+      "cuerpo": "marte"
+     },
+     "esperado": 259,
+     "esperado_detalle": {
+      "p_tierra": 686,
+      "kg_balanza": 26.428571
+     },
+     "origen": "A mano: 70·3,7 = 259; 259/9,8 = 26,428571"
+    },
+    {
+     "entrada": {
+      "m": 50,
+      "cuerpo": "jupiter"
+     },
+     "esperado": 1155,
+     "esperado_detalle": {
+      "g": 23.1,
+      "proporcion": 2.357143
+     },
+     "origen": "A mano: 50·23,1 = 1155; 23,1/9,8 = 2,357143"
+    },
+    {
+     "entrada": {
+      "m": 100,
+      "cuerpo": "saturno"
+     },
+     "esperado": 900,
+     "esperado_detalle": {
+      "p_tierra": 980
+     },
+     "origen": "A mano: 100·9 = 900"
+    },
+    {
+     "entrada": {
+      "m": 2.5,
+      "cuerpo": "neptuno"
+     },
+     "esperado": 27.5,
+     "esperado_detalle": {
+      "g": 11
+     },
+     "origen": "A mano: 2,5·11 = 27,5"
+    },
+    {
+     "entrada": {
+      "m": 1,
+      "cuerpo": "venus"
+     },
+     "esperado": 8.9,
+     "esperado_detalle": {
+      "p_tierra": 9.8
+     },
+     "origen": "A mano: 1·8,9"
+    },
+    {
+     "entrada": {
+      "m": 20,
+      "cuerpo": "urano"
+     },
+     "esperado": 174,
+     "esperado_detalle": {
+      "g": 8.7
+     },
+     "origen": "A mano: 20·8,7 = 174"
+    },
+    {
+     "entrada": {
+      "m": 0.001,
+      "cuerpo": "mercurio"
+     },
+     "esperado": 0.0037,
+     "esperado_detalle": {
+      "g": 3.7
+     },
+     "origen": "A mano: 0,001·3,7 = 0,0037"
+    }
+   ],
+   "calculadora": "peso_gravedad_planetas",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "peso_gravedad_planetas__en-us",
+   "descripcion": "Weight of a mass on Earth, the Moon and the planets using NASA gravity values.",
+   "fuente": "New York State Education Department, «Reference Tables for Physical Science: Physics», 2025 Edition: «Fg = mg», with «Fg = weight or gravitational force»",
+   "url_fuente": "https://www.nysed.gov/sites/default/files/programs/state-assessment/physics-ref-tables-2025.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "New York State Education Department, «Reference Tables for Physical Science: Physics», 2025 Edition: «Fg = mg», with «Fg = weight or gravitational force». https://www.nysed.gov/sites/default/files/programs/state-assessment/physics-ref-tables-2025.pdf (read on December 26, 2026).",
+    "Gravity values: NASA/NSSDC, «Planetary Fact Sheet - Metric», row «Gravity (m/s2)» (last updated 13 November 2026). https://nssdc.gsfc.nasa.gov/planetary/factsheet/ (read on December 26, 2026)."
+   ],
+   "formula": "Fg = m · g",
+   "verificado_el": "2026-12-26",
+   "modulo": "peso_gravedad_planetas",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "m": 10,
+      "cuerpo": "luna"
+     },
+     "esperado": 16,
+     "esperado_detalle": {
+      "g": 1.6,
+      "p_tierra": 98,
+      "kg_balanza": 1.632653
+     },
+     "origen": "A mano: 10·1,6 = 16; 10·9,8 = 98; 16/9,8 = 1,632653"
+    },
+    {
+     "entrada": {
+      "m": 70,
+      "cuerpo": "tierra"
+     },
+     "esperado": 686,
+     "esperado_detalle": {
+      "proporcion": 1,
+      "kg_balanza": 70
+     },
+     "origen": "A mano: 70·9,8 = 686"
+    },
+    {
+     "entrada": {
+      "m": 70,
+      "cuerpo": "marte"
+     },
+     "esperado": 259,
+     "esperado_detalle": {
+      "p_tierra": 686,
+      "kg_balanza": 26.428571
+     },
+     "origen": "A mano: 70·3,7 = 259; 259/9,8 = 26,428571"
+    },
+    {
+     "entrada": {
+      "m": 50,
+      "cuerpo": "jupiter"
+     },
+     "esperado": 1155,
+     "esperado_detalle": {
+      "g": 23.1,
+      "proporcion": 2.357143
+     },
+     "origen": "A mano: 50·23,1 = 1155; 23,1/9,8 = 2,357143"
+    },
+    {
+     "entrada": {
+      "m": 100,
+      "cuerpo": "saturno"
+     },
+     "esperado": 900,
+     "esperado_detalle": {
+      "p_tierra": 980
+     },
+     "origen": "A mano: 100·9 = 900"
+    },
+    {
+     "entrada": {
+      "m": 2.5,
+      "cuerpo": "neptuno"
+     },
+     "esperado": 27.5,
+     "esperado_detalle": {
+      "g": 11
+     },
+     "origen": "A mano: 2,5·11 = 27,5"
+    },
+    {
+     "entrada": {
+      "m": 1,
+      "cuerpo": "venus"
+     },
+     "esperado": 8.9,
+     "esperado_detalle": {
+      "p_tierra": 9.8
+     },
+     "origen": "A mano: 1·8,9"
+    },
+    {
+     "entrada": {
+      "m": 20,
+      "cuerpo": "urano"
+     },
+     "esperado": 174,
+     "esperado_detalle": {
+      "g": 8.7
+     },
+     "origen": "A mano: 20·8,7 = 174"
+    },
+    {
+     "entrada": {
+      "m": 0.001,
+      "cuerpo": "mercurio"
+     },
+     "esperado": 0.0037,
+     "esperado_detalle": {
+      "g": 3.7
+     },
+     "origen": "A mano: 0,001·3,7 = 0,0037"
+    }
+   ],
+   "calculadora": "peso_gravedad_planetas",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "peso_gravedad_planetas__fr",
+   "descripcion": "Poids d’une masse sur la Terre, la Lune et les planètes avec les valeurs de la NASA.",
+   "fuente": "Ministère de l’Éducation nationale, programme du cycle 4, physique-chimie : « Force de pesanteur et son expression P=mg » ; « Pesanteur sur Terre et sur la Lune, différence entre poids et masse (unités) »",
+   "url_fuente": "https://eduscol.education.fr/document/621/download",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministère de l’Éducation nationale, programme du cycle 4, physique-chimie : « Force de pesanteur et son expression P=mg » ; « Pesanteur sur Terre et sur la Lune, différence entre poids et masse (unités) ». https://eduscol.education.fr/document/621/download (lu le 26/12/2026).",
+    "Valeurs de g : NASA/NSSDC, « Planetary Fact Sheet - Metric », ligne « Gravity (m/s2) » (mise à jour du 13/11/2026). https://nssdc.gsfc.nasa.gov/planetary/factsheet/ (lu le 26/12/2026)."
+   ],
+   "formula": "P = m · g",
+   "verificado_el": "2026-12-26",
+   "modulo": "peso_gravedad_planetas",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "m": 10,
+      "cuerpo": "luna"
+     },
+     "esperado": 16,
+     "esperado_detalle": {
+      "g": 1.6,
+      "p_tierra": 98,
+      "kg_balanza": 1.632653
+     },
+     "origen": "A mano: 10·1,6 = 16; 10·9,8 = 98; 16/9,8 = 1,632653"
+    },
+    {
+     "entrada": {
+      "m": 70,
+      "cuerpo": "tierra"
+     },
+     "esperado": 686,
+     "esperado_detalle": {
+      "proporcion": 1,
+      "kg_balanza": 70
+     },
+     "origen": "A mano: 70·9,8 = 686"
+    },
+    {
+     "entrada": {
+      "m": 70,
+      "cuerpo": "marte"
+     },
+     "esperado": 259,
+     "esperado_detalle": {
+      "p_tierra": 686,
+      "kg_balanza": 26.428571
+     },
+     "origen": "A mano: 70·3,7 = 259; 259/9,8 = 26,428571"
+    },
+    {
+     "entrada": {
+      "m": 50,
+      "cuerpo": "jupiter"
+     },
+     "esperado": 1155,
+     "esperado_detalle": {
+      "g": 23.1,
+      "proporcion": 2.357143
+     },
+     "origen": "A mano: 50·23,1 = 1155; 23,1/9,8 = 2,357143"
+    },
+    {
+     "entrada": {
+      "m": 100,
+      "cuerpo": "saturno"
+     },
+     "esperado": 900,
+     "esperado_detalle": {
+      "p_tierra": 980
+     },
+     "origen": "A mano: 100·9 = 900"
+    },
+    {
+     "entrada": {
+      "m": 2.5,
+      "cuerpo": "neptuno"
+     },
+     "esperado": 27.5,
+     "esperado_detalle": {
+      "g": 11
+     },
+     "origen": "A mano: 2,5·11 = 27,5"
+    },
+    {
+     "entrada": {
+      "m": 1,
+      "cuerpo": "venus"
+     },
+     "esperado": 8.9,
+     "esperado_detalle": {
+      "p_tierra": 9.8
+     },
+     "origen": "A mano: 1·8,9"
+    },
+    {
+     "entrada": {
+      "m": 20,
+      "cuerpo": "urano"
+     },
+     "esperado": 174,
+     "esperado_detalle": {
+      "g": 8.7
+     },
+     "origen": "A mano: 20·8,7 = 174"
+    },
+    {
+     "entrada": {
+      "m": 0.001,
+      "cuerpo": "mercurio"
+     },
+     "esperado": 0.0037,
+     "esperado_detalle": {
+      "g": 3.7
+     },
+     "origen": "A mano: 0,001·3,7 = 0,0037"
+    }
+   ],
+   "calculadora": "peso_gravedad_planetas",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "producto_solubilidad",
+   "descripcion": "Solubilidad molar y producto de solubilidad de una sal poco soluble.",
+   "fuente": "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), materia Química: «Relación entre KC y KP y producto de solubilidad en equilibrios heterogéneos».",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), materia Química: «Relación entre KC y KP y producto de solubilidad en equilibrios heterogéneos». https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521 (leído el 26/12/2026)."
+   ],
+   "formula": "Kps = (m·s)^m · (n·s)^n; s = (Kps / (m^m·n^n))^(1/(m+n))",
+   "verificado_el": "2026-12-26",
+   "modulo": "producto_solubilidad",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "kps",
+      "m": 1,
+      "n": 2,
+      "coef": 4,
+      "exponente": -12
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "s_coef": 1,
+      "s_exp": -4,
+      "pkps": 11.3979
+     },
+     "origen": "A mano: 4e-12/(1·4)=1e-12; raíz cúbica = 1e-4 mol/L; ps = 4; pKps = 12 − log 4 = 11,398"
+    },
+    {
+     "entrada": {
+      "modo": "kps",
+      "m": 1,
+      "n": 1,
+      "coef": 1,
+      "exponente": -10
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "s_coef": 1,
+      "s_exp": -5,
+      "kps_exp": -10
+     },
+     "origen": "A mano: s = raíz cuadrada de 1e-10 = 1e-5; ps = 5"
+    },
+    {
+     "entrada": {
+      "modo": "kps",
+      "m": 1,
+      "n": 1,
+      "coef": 9,
+      "exponente": -16
+     },
+     "esperado": 7.5229,
+     "esperado_detalle": {
+      "s_coef": 3,
+      "s_exp": -8
+     },
+     "origen": "A mano: s = raíz de 9e-16 = 3e-8; ps = 8 − log 3 = 7,523"
+    },
+    {
+     "entrada": {
+      "modo": "kps",
+      "m": 2,
+      "n": 3,
+      "coef": 1.08,
+      "exponente": -23
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "s_coef": 1,
+      "s_exp": -5
+     },
+     "origen": "A mano: 2²·3³ = 108; 1,08e-23/108 = 1e-25; raíz quinta = 1e-5"
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "m": 1,
+      "n": 2,
+      "coef": 1,
+      "exponente": -4
+     },
+     "esperado": 11.3979,
+     "esperado_detalle": {
+      "kps_coef": 4,
+      "kps_exp": -12,
+      "ps": 4
+     },
+     "origen": "A mano: (1e-4)·(2e-4)² = 4e-12; pKps = 11,398"
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "m": 1,
+      "n": 3,
+      "coef": 1,
+      "exponente": -3
+     },
+     "esperado": 10.5686,
+     "esperado_detalle": {
+      "kps_coef": 2.7,
+      "kps_exp": -11
+     },
+     "origen": "A mano: (1e-3)·(3e-3)³ = 2,7e-11; pKps = 11 − log 2,7 = 10,569"
+    },
+    {
+     "entrada": {
+      "modo": "kps",
+      "m": 1,
+      "n": 1,
+      "coef": 4,
+      "exponente": -2,
+      "masa_molar": 150
+     },
+     "esperado": 0.699,
+     "esperado_detalle": {
+      "s": 0.2,
+      "gramos_litro": 30,
+      "cation": 0.2,
+      "anion": 0.2
+     },
+     "origen": "A mano: s = raíz de 0,04 = 0,2; g/L = 0,2·150 = 30; ps = −log 0,2 = 0,699"
+    }
+   ]
+  },
+  {
+   "id": "producto_solubilidad__de",
+   "descripcion": "Molare Löslichkeit und Löslichkeitsprodukt eines schwer löslichen Salzes.",
+   "fuente": "LehrplanPLUS Bayern, Gymnasium, Chemie 12 (erhöhtes Anforderungsniveau): „wenden das Löslichkeitsprodukt als besondere Form der Gleichgewichtskonstante an“.",
+   "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/chemie/erhoeht",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "LehrplanPLUS Bayern, Gymnasium, Chemie 12 (erhöhtes Anforderungsniveau): „wenden das Löslichkeitsprodukt als besondere Form der Gleichgewichtskonstante an“. https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/chemie/erhoeht (gelesen am 26.12.2026).",
+    "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Chemie (Fassung 2025): „Löslichkeitsprodukt“, „Berechnen von Gleichgewichtskonzentrationen und Löslichkeiten“. https://www.schulportal.sachsen.de/lplandb/lehrplan/file/521/lnuYavMOfLLQRd2MlehG (gelesen am 26.12.2026)."
+   ],
+   "formula": "Kps = (m·s)^m · (n·s)^n; s = (Kps / (m^m·n^n))^(1/(m+n))",
+   "verificado_el": "2026-12-26",
+   "modulo": "producto_solubilidad",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "kps",
+      "m": 1,
+      "n": 2,
+      "coef": 4,
+      "exponente": -12
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "s_coef": 1,
+      "s_exp": -4,
+      "pkps": 11.3979
+     },
+     "origen": "A mano: 4e-12/(1·4)=1e-12; raíz cúbica = 1e-4 mol/L; ps = 4; pKps = 12 − log 4 = 11,398"
+    },
+    {
+     "entrada": {
+      "modo": "kps",
+      "m": 1,
+      "n": 1,
+      "coef": 1,
+      "exponente": -10
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "s_coef": 1,
+      "s_exp": -5,
+      "kps_exp": -10
+     },
+     "origen": "A mano: s = raíz cuadrada de 1e-10 = 1e-5; ps = 5"
+    },
+    {
+     "entrada": {
+      "modo": "kps",
+      "m": 1,
+      "n": 1,
+      "coef": 9,
+      "exponente": -16
+     },
+     "esperado": 7.5229,
+     "esperado_detalle": {
+      "s_coef": 3,
+      "s_exp": -8
+     },
+     "origen": "A mano: s = raíz de 9e-16 = 3e-8; ps = 8 − log 3 = 7,523"
+    },
+    {
+     "entrada": {
+      "modo": "kps",
+      "m": 2,
+      "n": 3,
+      "coef": 1.08,
+      "exponente": -23
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "s_coef": 1,
+      "s_exp": -5
+     },
+     "origen": "A mano: 2²·3³ = 108; 1,08e-23/108 = 1e-25; raíz quinta = 1e-5"
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "m": 1,
+      "n": 2,
+      "coef": 1,
+      "exponente": -4
+     },
+     "esperado": 11.3979,
+     "esperado_detalle": {
+      "kps_coef": 4,
+      "kps_exp": -12,
+      "ps": 4
+     },
+     "origen": "A mano: (1e-4)·(2e-4)² = 4e-12; pKps = 11,398"
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "m": 1,
+      "n": 3,
+      "coef": 1,
+      "exponente": -3
+     },
+     "esperado": 10.5686,
+     "esperado_detalle": {
+      "kps_coef": 2.7,
+      "kps_exp": -11
+     },
+     "origen": "A mano: (1e-3)·(3e-3)³ = 2,7e-11; pKps = 11 − log 2,7 = 10,569"
+    },
+    {
+     "entrada": {
+      "modo": "kps",
+      "m": 1,
+      "n": 1,
+      "coef": 4,
+      "exponente": -2,
+      "masa_molar": 150
+     },
+     "esperado": 0.699,
+     "esperado_detalle": {
+      "s": 0.2,
+      "gramos_litro": 30,
+      "cation": 0.2,
+      "anion": 0.2
+     },
+     "origen": "A mano: s = raíz de 0,04 = 0,2; g/L = 0,2·150 = 30; ps = −log 0,2 = 0,699"
+    }
+   ],
+   "calculadora": "producto_solubilidad",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "producto_solubilidad__fr",
+   "descripcion": "Solubilité molaire et constante de solubilité d’un solide ionique peu soluble.",
+   "fuente": "Programme de sciences physiques et chimiques en laboratoire de terminale STL : « Déterminer la solubilité d’une espèce chimique dans l’eau pure à partir de Ks (sans tenir compte des propriétés acide-base des ions). »",
+   "url_fuente": "https://eduscol.education.fr/document/23104/download",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Programme de sciences physiques et chimiques en laboratoire de terminale STL : « Déterminer la solubilité d’une espèce chimique dans l’eau pure à partir de Ks (sans tenir compte des propriétés acide-base des ions). » https://eduscol.education.fr/document/23104/download (lu le 26/12/2026)."
+   ],
+   "formula": "Kps = (m·s)^m · (n·s)^n; s = (Kps / (m^m·n^n))^(1/(m+n))",
+   "verificado_el": "2026-12-26",
+   "modulo": "producto_solubilidad",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "kps",
+      "m": 1,
+      "n": 2,
+      "coef": 4,
+      "exponente": -12
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "s_coef": 1,
+      "s_exp": -4,
+      "pkps": 11.3979
+     },
+     "origen": "A mano: 4e-12/(1·4)=1e-12; raíz cúbica = 1e-4 mol/L; ps = 4; pKps = 12 − log 4 = 11,398"
+    },
+    {
+     "entrada": {
+      "modo": "kps",
+      "m": 1,
+      "n": 1,
+      "coef": 1,
+      "exponente": -10
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "s_coef": 1,
+      "s_exp": -5,
+      "kps_exp": -10
+     },
+     "origen": "A mano: s = raíz cuadrada de 1e-10 = 1e-5; ps = 5"
+    },
+    {
+     "entrada": {
+      "modo": "kps",
+      "m": 1,
+      "n": 1,
+      "coef": 9,
+      "exponente": -16
+     },
+     "esperado": 7.5229,
+     "esperado_detalle": {
+      "s_coef": 3,
+      "s_exp": -8
+     },
+     "origen": "A mano: s = raíz de 9e-16 = 3e-8; ps = 8 − log 3 = 7,523"
+    },
+    {
+     "entrada": {
+      "modo": "kps",
+      "m": 2,
+      "n": 3,
+      "coef": 1.08,
+      "exponente": -23
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "s_coef": 1,
+      "s_exp": -5
+     },
+     "origen": "A mano: 2²·3³ = 108; 1,08e-23/108 = 1e-25; raíz quinta = 1e-5"
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "m": 1,
+      "n": 2,
+      "coef": 1,
+      "exponente": -4
+     },
+     "esperado": 11.3979,
+     "esperado_detalle": {
+      "kps_coef": 4,
+      "kps_exp": -12,
+      "ps": 4
+     },
+     "origen": "A mano: (1e-4)·(2e-4)² = 4e-12; pKps = 11,398"
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "m": 1,
+      "n": 3,
+      "coef": 1,
+      "exponente": -3
+     },
+     "esperado": 10.5686,
+     "esperado_detalle": {
+      "kps_coef": 2.7,
+      "kps_exp": -11
+     },
+     "origen": "A mano: (1e-3)·(3e-3)³ = 2,7e-11; pKps = 11 − log 2,7 = 10,569"
+    },
+    {
+     "entrada": {
+      "modo": "kps",
+      "m": 1,
+      "n": 1,
+      "coef": 4,
+      "exponente": -2,
+      "masa_molar": 150
+     },
+     "esperado": 0.699,
+     "esperado_detalle": {
+      "s": 0.2,
+      "gramos_litro": 30,
+      "cation": 0.2,
+      "anion": 0.2
+     },
+     "origen": "A mano: s = raíz de 0,04 = 0,2; g/L = 0,2·150 = 30; ps = −log 0,2 = 0,699"
+    }
+   ],
+   "calculadora": "producto_solubilidad",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "producto_solubilidad__it",
+   "descripcion": "Solubilità molare e prodotto di solubilità di un sale poco solubile.",
+   "fuente": "MUR, Syllabus del semestre filtro a.a. 2026/2027, Chimica e propedeutica biochimica: «Prodotto di solubilità, effetto dello ione in comune».",
+   "url_fuente": "https://www.mur.gov.it/sites/default/files/2026-06/Syllabus%20Chim.Prop_.Bioch_.%20-%20finale-%202026.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "MUR, Syllabus del semestre filtro a.a. 2026/2027, Chimica e propedeutica biochimica: «Prodotto di solubilità, effetto dello ione in comune». https://www.mur.gov.it/sites/default/files/2026-06/Syllabus%20Chim.Prop_.Bioch_.%20-%20finale-%202026.pdf (letto il 26/12/2026)."
+   ],
+   "formula": "Kps = (m·s)^m · (n·s)^n; s = (Kps / (m^m·n^n))^(1/(m+n))",
+   "verificado_el": "2026-12-26",
+   "modulo": "producto_solubilidad",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "kps",
+      "m": 1,
+      "n": 2,
+      "coef": 4,
+      "exponente": -12
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "s_coef": 1,
+      "s_exp": -4,
+      "pkps": 11.3979
+     },
+     "origen": "A mano: 4e-12/(1·4)=1e-12; raíz cúbica = 1e-4 mol/L; ps = 4; pKps = 12 − log 4 = 11,398"
+    },
+    {
+     "entrada": {
+      "modo": "kps",
+      "m": 1,
+      "n": 1,
+      "coef": 1,
+      "exponente": -10
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "s_coef": 1,
+      "s_exp": -5,
+      "kps_exp": -10
+     },
+     "origen": "A mano: s = raíz cuadrada de 1e-10 = 1e-5; ps = 5"
+    },
+    {
+     "entrada": {
+      "modo": "kps",
+      "m": 1,
+      "n": 1,
+      "coef": 9,
+      "exponente": -16
+     },
+     "esperado": 7.5229,
+     "esperado_detalle": {
+      "s_coef": 3,
+      "s_exp": -8
+     },
+     "origen": "A mano: s = raíz de 9e-16 = 3e-8; ps = 8 − log 3 = 7,523"
+    },
+    {
+     "entrada": {
+      "modo": "kps",
+      "m": 2,
+      "n": 3,
+      "coef": 1.08,
+      "exponente": -23
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "s_coef": 1,
+      "s_exp": -5
+     },
+     "origen": "A mano: 2²·3³ = 108; 1,08e-23/108 = 1e-25; raíz quinta = 1e-5"
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "m": 1,
+      "n": 2,
+      "coef": 1,
+      "exponente": -4
+     },
+     "esperado": 11.3979,
+     "esperado_detalle": {
+      "kps_coef": 4,
+      "kps_exp": -12,
+      "ps": 4
+     },
+     "origen": "A mano: (1e-4)·(2e-4)² = 4e-12; pKps = 11,398"
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "m": 1,
+      "n": 3,
+      "coef": 1,
+      "exponente": -3
+     },
+     "esperado": 10.5686,
+     "esperado_detalle": {
+      "kps_coef": 2.7,
+      "kps_exp": -11
+     },
+     "origen": "A mano: (1e-3)·(3e-3)³ = 2,7e-11; pKps = 11 − log 2,7 = 10,569"
+    },
+    {
+     "entrada": {
+      "modo": "kps",
+      "m": 1,
+      "n": 1,
+      "coef": 4,
+      "exponente": -2,
+      "masa_molar": 150
+     },
+     "esperado": 0.699,
+     "esperado_detalle": {
+      "s": 0.2,
+      "gramos_litro": 30,
+      "cation": 0.2,
+      "anion": 0.2
+     },
+     "origen": "A mano: s = raíz de 0,04 = 0,2; g/L = 0,2·150 = 30; ps = −log 0,2 = 0,699"
+    }
+   ],
+   "calculadora": "producto_solubilidad",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "resistividad_conductor",
+   "descripcion": "Resistencia de un conductor a partir de resistividad, longitud y sección.",
+   "fuente": "Real Decreto 177/2008 (BOE-A-2008-3957, texto consolidado), título de Técnico en Instalaciones Eléctricas y Automáticas, módulo 0234 Electrotecnia: «Resistencia eléctrica. Ley de Ohm. Resistencia de un conductor»",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-3957",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 177/2008 (BOE-A-2008-3957, texto consolidado), título de Técnico en Instalaciones Eléctricas y Automáticas, módulo 0234 Electrotecnia: «Resistencia eléctrica. Ley de Ohm. Resistencia de un conductor». https://www.boe.es/buscar/act.php?id=BOE-A-2008-3957 (leído el 26/12/2026)."
+   ],
+   "formula": "R = ρ·L/S",
+   "verificado_el": "2026-12-26",
+   "modulo": "resistividad_conductor",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "r",
+      "rho": 0.02,
+      "l": 100,
+      "s": 2
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "rho_m": 2e-08
+     },
+     "origen": "A mano: 0,02·100/2 = 1 Ω"
+    },
+    {
+     "entrada": {
+      "modo": "r",
+      "rho": 2e-08,
+      "urho": "m",
+      "l": 500,
+      "s": 2.5
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "rho_mm2": 0.02
+     },
+     "origen": "A mano: 2·10^-8 Ω·m·500 m / 2,5·10^-6 m² = 4 Ω"
+    },
+    {
+     "entrada": {
+      "modo": "rho",
+      "r": 3,
+      "l": 60,
+      "s": 10
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "r_ohm": 3
+     },
+     "origen": "A mano: 3·10/60 = 0,5 Ω·mm²/m"
+    },
+    {
+     "entrada": {
+      "modo": "l",
+      "r": 5,
+      "rho": 0.5,
+      "s": 0.2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "l_m": 2
+     },
+     "origen": "A mano: 5·0,2/0,5 = 2 m"
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "r": 2,
+      "rho": 0.1,
+      "l": 80
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "s_mm2": 4
+     },
+     "origen": "A mano: 0,1·80/2 = 4 mm²"
+    },
+    {
+     "entrada": {
+      "modo": "r",
+      "rho": 1,
+      "l": 1,
+      "s": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "rho_m": 1e-06
+     },
+     "origen": "Caso unidad: 1 Ω·mm²/m·1 m/1 mm² = 1 Ω"
+    },
+    {
+     "entrada": {
+      "modo": "r",
+      "rho": 0.4,
+      "l": 0.5,
+      "s": 0.04
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "r_ohm": 5
+     },
+     "origen": "A mano: 0,4·0,5/0,04 = 5 Ω"
+    }
+   ]
+  },
+  {
+   "id": "resistividad_conductor__de",
+   "descripcion": "Widerstand eines Leiters aus spezifischem Widerstand, Länge und Querschnitt.",
+   "fuente": "Lehrplan Gymnasium Physik Sachsen (Fassung 2025), Klassenstufe 8, Lernbereich 3 „Eigenschaften elektrischer Bauelemente“: „Kennen des Widerstandsgesetzes“",
+   "url_fuente": "https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Lehrplan Gymnasium Physik Sachsen (Fassung 2025), Klassenstufe 8, Lernbereich 3 „Eigenschaften elektrischer Bauelemente“: „Kennen des Widerstandsgesetzes“. https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso (gelesen am 26.12.2026)."
+   ],
+   "formula": "R = ρ·L/S",
+   "verificado_el": "2026-12-26",
+   "modulo": "resistividad_conductor",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "r",
+      "rho": 0.02,
+      "l": 100,
+      "s": 2
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "rho_m": 2e-08
+     },
+     "origen": "A mano: 0,02·100/2 = 1 Ω"
+    },
+    {
+     "entrada": {
+      "modo": "r",
+      "rho": 2e-08,
+      "urho": "m",
+      "l": 500,
+      "s": 2.5
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "rho_mm2": 0.02
+     },
+     "origen": "A mano: 2·10^-8 Ω·m·500 m / 2,5·10^-6 m² = 4 Ω"
+    },
+    {
+     "entrada": {
+      "modo": "rho",
+      "r": 3,
+      "l": 60,
+      "s": 10
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "r_ohm": 3
+     },
+     "origen": "A mano: 3·10/60 = 0,5 Ω·mm²/m"
+    },
+    {
+     "entrada": {
+      "modo": "l",
+      "r": 5,
+      "rho": 0.5,
+      "s": 0.2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "l_m": 2
+     },
+     "origen": "A mano: 5·0,2/0,5 = 2 m"
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "r": 2,
+      "rho": 0.1,
+      "l": 80
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "s_mm2": 4
+     },
+     "origen": "A mano: 0,1·80/2 = 4 mm²"
+    },
+    {
+     "entrada": {
+      "modo": "r",
+      "rho": 1,
+      "l": 1,
+      "s": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "rho_m": 1e-06
+     },
+     "origen": "Caso unidad: 1 Ω·mm²/m·1 m/1 mm² = 1 Ω"
+    },
+    {
+     "entrada": {
+      "modo": "r",
+      "rho": 0.4,
+      "l": 0.5,
+      "s": 0.04
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "r_ohm": 5
+     },
+     "origen": "A mano: 0,4·0,5/0,04 = 5 Ω"
+    }
+   ],
+   "calculadora": "resistividad_conductor",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "resistividad_conductor__en-gb",
+   "descripcion": "Resistance of a conductor from resistivity, length and cross-sectional area.",
+   "fuente": "Department for Education, «GCE AS and A level subject content for biology, chemistry, physics and psychology», physics, electric circuits: «resistance: definition; resistivity; Ohm’s law»",
+   "url_fuente": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, «GCE AS and A level subject content for biology, chemistry, physics and psychology», physics, electric circuits: «resistance: definition; resistivity; Ohm’s law». https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf (read on 26 December 2026)."
+   ],
+   "formula": "R = ρ·L/S",
+   "verificado_el": "2026-12-26",
+   "modulo": "resistividad_conductor",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "r",
+      "rho": 0.02,
+      "l": 100,
+      "s": 2
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "rho_m": 2e-08
+     },
+     "origen": "A mano: 0,02·100/2 = 1 Ω"
+    },
+    {
+     "entrada": {
+      "modo": "r",
+      "rho": 2e-08,
+      "urho": "m",
+      "l": 500,
+      "s": 2.5
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "rho_mm2": 0.02
+     },
+     "origen": "A mano: 2·10^-8 Ω·m·500 m / 2,5·10^-6 m² = 4 Ω"
+    },
+    {
+     "entrada": {
+      "modo": "rho",
+      "r": 3,
+      "l": 60,
+      "s": 10
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "r_ohm": 3
+     },
+     "origen": "A mano: 3·10/60 = 0,5 Ω·mm²/m"
+    },
+    {
+     "entrada": {
+      "modo": "l",
+      "r": 5,
+      "rho": 0.5,
+      "s": 0.2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "l_m": 2
+     },
+     "origen": "A mano: 5·0,2/0,5 = 2 m"
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "r": 2,
+      "rho": 0.1,
+      "l": 80
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "s_mm2": 4
+     },
+     "origen": "A mano: 0,1·80/2 = 4 mm²"
+    },
+    {
+     "entrada": {
+      "modo": "r",
+      "rho": 1,
+      "l": 1,
+      "s": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "rho_m": 1e-06
+     },
+     "origen": "Caso unidad: 1 Ω·mm²/m·1 m/1 mm² = 1 Ω"
+    },
+    {
+     "entrada": {
+      "modo": "r",
+      "rho": 0.4,
+      "l": 0.5,
+      "s": 0.04
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "r_ohm": 5
+     },
+     "origen": "A mano: 0,4·0,5/0,04 = 5 Ω"
+    }
+   ],
+   "calculadora": "resistividad_conductor",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "resistividad_conductor__en-us",
+   "descripcion": "Resistance of a wire from resistivity, length and area.",
+   "fuente": "Texas Education Agency, 19 TAC §127.397 (Engineering Science), (c)(9): «understands the relationships between material conductivity, resistance, and geometry»",
+   "url_fuente": "https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Texas Education Agency, 19 TAC §127.397 (Engineering Science), (c)(9): «understands the relationships between material conductivity, resistance, and geometry». https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf (read on December 26, 2026)."
+   ],
+   "formula": "R = ρ·L/S",
+   "verificado_el": "2026-12-26",
+   "modulo": "resistividad_conductor",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "r",
+      "rho": 0.02,
+      "l": 100,
+      "s": 2
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "rho_m": 2e-08
+     },
+     "origen": "A mano: 0,02·100/2 = 1 Ω"
+    },
+    {
+     "entrada": {
+      "modo": "r",
+      "rho": 2e-08,
+      "urho": "m",
+      "l": 500,
+      "s": 2.5
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "rho_mm2": 0.02
+     },
+     "origen": "A mano: 2·10^-8 Ω·m·500 m / 2,5·10^-6 m² = 4 Ω"
+    },
+    {
+     "entrada": {
+      "modo": "rho",
+      "r": 3,
+      "l": 60,
+      "s": 10
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "r_ohm": 3
+     },
+     "origen": "A mano: 3·10/60 = 0,5 Ω·mm²/m"
+    },
+    {
+     "entrada": {
+      "modo": "l",
+      "r": 5,
+      "rho": 0.5,
+      "s": 0.2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "l_m": 2
+     },
+     "origen": "A mano: 5·0,2/0,5 = 2 m"
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "r": 2,
+      "rho": 0.1,
+      "l": 80
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "s_mm2": 4
+     },
+     "origen": "A mano: 0,1·80/2 = 4 mm²"
+    },
+    {
+     "entrada": {
+      "modo": "r",
+      "rho": 1,
+      "l": 1,
+      "s": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "rho_m": 1e-06
+     },
+     "origen": "Caso unidad: 1 Ω·mm²/m·1 m/1 mm² = 1 Ω"
+    },
+    {
+     "entrada": {
+      "modo": "r",
+      "rho": 0.4,
+      "l": 0.5,
+      "s": 0.04
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "r_ohm": 5
+     },
+     "origen": "A mano: 0,4·0,5/0,04 = 5 Ω"
+    }
+   ],
+   "calculadora": "resistividad_conductor",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "resistividad_conductor__it",
+   "descripcion": "Resistenza di un conduttore da resistività, lunghezza e sezione.",
+   "fuente": "Ministero dell’Università e della Ricerca, Syllabus del semestre filtro 2026/2027, insegnamento di Fisica: «Leggi di Ohm, resistenza e resistività dei materiali»",
+   "url_fuente": "https://www.mur.gov.it/sites/default/files/2026-06/Syllabus_FISICA_%20finale%202026.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministero dell’Università e della Ricerca, Syllabus del semestre filtro 2026/2027, insegnamento di Fisica: «Leggi di Ohm, resistenza e resistività dei materiali». https://www.mur.gov.it/sites/default/files/2026-06/Syllabus_FISICA_%20finale%202026.pdf (letto il 26/12/2026)."
+   ],
+   "formula": "R = ρ·L/S",
+   "verificado_el": "2026-12-26",
+   "modulo": "resistividad_conductor",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "r",
+      "rho": 0.02,
+      "l": 100,
+      "s": 2
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "rho_m": 2e-08
+     },
+     "origen": "A mano: 0,02·100/2 = 1 Ω"
+    },
+    {
+     "entrada": {
+      "modo": "r",
+      "rho": 2e-08,
+      "urho": "m",
+      "l": 500,
+      "s": 2.5
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "rho_mm2": 0.02
+     },
+     "origen": "A mano: 2·10^-8 Ω·m·500 m / 2,5·10^-6 m² = 4 Ω"
+    },
+    {
+     "entrada": {
+      "modo": "rho",
+      "r": 3,
+      "l": 60,
+      "s": 10
+     },
+     "esperado": 0.5,
+     "esperado_detalle": {
+      "r_ohm": 3
+     },
+     "origen": "A mano: 3·10/60 = 0,5 Ω·mm²/m"
+    },
+    {
+     "entrada": {
+      "modo": "l",
+      "r": 5,
+      "rho": 0.5,
+      "s": 0.2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "l_m": 2
+     },
+     "origen": "A mano: 5·0,2/0,5 = 2 m"
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "r": 2,
+      "rho": 0.1,
+      "l": 80
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "s_mm2": 4
+     },
+     "origen": "A mano: 0,1·80/2 = 4 mm²"
+    },
+    {
+     "entrada": {
+      "modo": "r",
+      "rho": 1,
+      "l": 1,
+      "s": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "rho_m": 1e-06
+     },
+     "origen": "Caso unidad: 1 Ω·mm²/m·1 m/1 mm² = 1 Ω"
+    },
+    {
+     "entrada": {
+      "modo": "r",
+      "rho": 0.4,
+      "l": 0.5,
+      "s": 0.04
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "r_ohm": 5
+     },
+     "origen": "A mano: 0,4·0,5/0,04 = 5 Ω"
+    }
+   ],
+   "calculadora": "resistividad_conductor",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "simplificar_radicales",
+   "descripcion": "Simplificar radicales: extraer factores de una raíz cuadrada a·√n.",
+   "fuente": "Comunidad de Madrid, Decreto 65/2022 (currículo de ESO), Matemáticas B, bloque Números y operaciones: «Racionalización, propiedades de los radicales y aplicaciones»",
+   "url_fuente": "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Comunidad de Madrid, Decreto 65/2022 (currículo de ESO), Matemáticas B, bloque Números y operaciones: «Racionalización, propiedades de los radicales y aplicaciones». https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF (leído el 26/12/2026)."
+   ],
+   "formula": "n = m²·r ⇒ a·√n = (a·m)·√r, con r sin factores cuadrados.",
+   "verificado_el": "2026-12-26",
+   "modulo": "simplificar_radicales",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a": 1,
+      "n": 72
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "fuera": 6,
+      "dentro": 2,
+      "factor": 6,
+      "cuadrado": 36,
+      "valor": 8.4853
+     },
+     "origen": "A mano: 72 = 36 · 2, √72 = 6√2 ≈ 6 · 1,414214"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 12
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "fuera": 2,
+      "dentro": 3
+     },
+     "origen": "Ejemplo del DfE (GCSE subject content): √12 = √(4 × 3) = 2√3"
+    },
+    {
+     "entrada": {
+      "a": 3,
+      "n": 50
+     },
+     "esperado": 15,
+     "esperado_detalle": {
+      "fuera": 15,
+      "dentro": 2,
+      "factor": 5
+     },
+     "origen": "A mano: 50 = 25 · 2, 3√50 = 3 · 5√2 = 15√2"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 144
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "fuera": 12,
+      "dentro": 1,
+      "exacta": true,
+      "valor": 12
+     },
+     "origen": "A mano: 12 · 12 = 144"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 30
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "fuera": 1,
+      "dentro": 30,
+      "simplificable": false
+     },
+     "origen": "A mano: 30 = 2 · 3 · 5, sin factores repetidos"
+    },
+    {
+     "entrada": {
+      "a": -2,
+      "n": 360
+     },
+     "esperado": -12,
+     "esperado_detalle": {
+      "fuera": -12,
+      "dentro": 10,
+      "factor": 6
+     },
+     "origen": "A mano: 360 = 36 · 10, −2√360 = −12√10"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "fuera": 1,
+      "dentro": 1,
+      "exacta": true
+     },
+     "origen": "Caso límite: √1 = 1"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 1000000000
+     },
+     "esperado": 10000,
+     "esperado_detalle": {
+      "fuera": 10000,
+      "dentro": 10
+     },
+     "origen": "Caso límite: 10^9 = (10^4)² · 10"
+    }
+   ]
+  },
+  {
+   "id": "simplificar_radicales__de",
+   "calculadora": "simplificar_radicales",
+   "idioma": "de",
+   "pais": "DE",
+   "descripcion": "Teilweises Radizieren von a·√n.",
+   "fuente": "ISB Bayern, LehrplanPLUS Gymnasium, Mathematik 9, Quadratwurzeln: «Wurzelterme mit Variablen vereinfachen sie durch teilweises Radizieren»",
+   "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/9/mathematik",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "ISB Bayern, LehrplanPLUS Gymnasium, Mathematik 9, Quadratwurzeln: «Wurzelterme mit Variablen vereinfachen sie durch teilweises Radizieren». https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/9/mathematik (abgerufen am 26.12.2026)."
+   ],
+   "formula": "n = m²·r ⇒ a·√n = (a·m)·√r, con r sin factores cuadrados.",
+   "verificado_el": "2026-12-26",
+   "modulo": "simplificar_radicales",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a": 1,
+      "n": 72
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "fuera": 6,
+      "dentro": 2,
+      "factor": 6,
+      "cuadrado": 36,
+      "valor": 8.4853
+     },
+     "origen": "A mano: 72 = 36 · 2, √72 = 6√2 ≈ 6 · 1,414214"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 12
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "fuera": 2,
+      "dentro": 3
+     },
+     "origen": "Ejemplo del DfE (GCSE subject content): √12 = √(4 × 3) = 2√3"
+    },
+    {
+     "entrada": {
+      "a": 3,
+      "n": 50
+     },
+     "esperado": 15,
+     "esperado_detalle": {
+      "fuera": 15,
+      "dentro": 2,
+      "factor": 5
+     },
+     "origen": "A mano: 50 = 25 · 2, 3√50 = 3 · 5√2 = 15√2"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 144
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "fuera": 12,
+      "dentro": 1,
+      "exacta": true,
+      "valor": 12
+     },
+     "origen": "A mano: 12 · 12 = 144"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 30
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "fuera": 1,
+      "dentro": 30,
+      "simplificable": false
+     },
+     "origen": "A mano: 30 = 2 · 3 · 5, sin factores repetidos"
+    },
+    {
+     "entrada": {
+      "a": -2,
+      "n": 360
+     },
+     "esperado": -12,
+     "esperado_detalle": {
+      "fuera": -12,
+      "dentro": 10,
+      "factor": 6
+     },
+     "origen": "A mano: 360 = 36 · 10, −2√360 = −12√10"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "fuera": 1,
+      "dentro": 1,
+      "exacta": true
+     },
+     "origen": "Caso límite: √1 = 1"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 1000000000
+     },
+     "esperado": 10000,
+     "esperado_detalle": {
+      "fuera": 10000,
+      "dentro": 10
+     },
+     "origen": "Caso límite: 10^9 = (10^4)² · 10"
+    }
+   ]
+  },
+  {
+   "id": "simplificar_radicales__en-gb",
+   "calculadora": "simplificar_radicales",
+   "idioma": "en-gb",
+   "pais": "GB",
+   "descripcion": "Simplifying surds of the form a·√n.",
+   "fuente": "Department for Education, GCSE mathematics: subject content and assessment objectives, Number 8: «simplify surd expressions involving squares»",
+   "url_fuente": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, GCSE mathematics: subject content and assessment objectives, Number 8: «simplify surd expressions involving squares». https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf (read 26/12/2026)."
+   ],
+   "formula": "n = m²·r ⇒ a·√n = (a·m)·√r, con r sin factores cuadrados.",
+   "verificado_el": "2026-12-26",
+   "modulo": "simplificar_radicales",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a": 1,
+      "n": 72
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "fuera": 6,
+      "dentro": 2,
+      "factor": 6,
+      "cuadrado": 36,
+      "valor": 8.4853
+     },
+     "origen": "A mano: 72 = 36 · 2, √72 = 6√2 ≈ 6 · 1,414214"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 12
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "fuera": 2,
+      "dentro": 3
+     },
+     "origen": "Ejemplo del DfE (GCSE subject content): √12 = √(4 × 3) = 2√3"
+    },
+    {
+     "entrada": {
+      "a": 3,
+      "n": 50
+     },
+     "esperado": 15,
+     "esperado_detalle": {
+      "fuera": 15,
+      "dentro": 2,
+      "factor": 5
+     },
+     "origen": "A mano: 50 = 25 · 2, 3√50 = 3 · 5√2 = 15√2"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 144
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "fuera": 12,
+      "dentro": 1,
+      "exacta": true,
+      "valor": 12
+     },
+     "origen": "A mano: 12 · 12 = 144"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 30
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "fuera": 1,
+      "dentro": 30,
+      "simplificable": false
+     },
+     "origen": "A mano: 30 = 2 · 3 · 5, sin factores repetidos"
+    },
+    {
+     "entrada": {
+      "a": -2,
+      "n": 360
+     },
+     "esperado": -12,
+     "esperado_detalle": {
+      "fuera": -12,
+      "dentro": 10,
+      "factor": 6
+     },
+     "origen": "A mano: 360 = 36 · 10, −2√360 = −12√10"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "fuera": 1,
+      "dentro": 1,
+      "exacta": true
+     },
+     "origen": "Caso límite: √1 = 1"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 1000000000
+     },
+     "esperado": 10000,
+     "esperado_detalle": {
+      "fuera": 10000,
+      "dentro": 10
+     },
+     "origen": "Caso límite: 10^9 = (10^4)² · 10"
+    }
+   ]
+  },
+  {
+   "id": "simplificar_radicales__en-us",
+   "calculadora": "simplificar_radicales",
+   "idioma": "en-us",
+   "pais": "US",
+   "descripcion": "Simplifying square-root radicals a·√n.",
+   "fuente": "California Department of Education, California Common Core State Standards: Mathematics, N-RN.2: «Rewrite expressions involving radicals and rational exponents using the properties of exponents.»",
+   "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "California Department of Education, California Common Core State Standards: Mathematics, N-RN.2: «Rewrite expressions involving radicals and rational exponents using the properties of exponents.». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf (read 12/26/2026)."
+   ],
+   "formula": "n = m²·r ⇒ a·√n = (a·m)·√r, con r sin factores cuadrados.",
+   "verificado_el": "2026-12-26",
+   "modulo": "simplificar_radicales",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a": 1,
+      "n": 72
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "fuera": 6,
+      "dentro": 2,
+      "factor": 6,
+      "cuadrado": 36,
+      "valor": 8.4853
+     },
+     "origen": "A mano: 72 = 36 · 2, √72 = 6√2 ≈ 6 · 1,414214"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 12
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "fuera": 2,
+      "dentro": 3
+     },
+     "origen": "Ejemplo del DfE (GCSE subject content): √12 = √(4 × 3) = 2√3"
+    },
+    {
+     "entrada": {
+      "a": 3,
+      "n": 50
+     },
+     "esperado": 15,
+     "esperado_detalle": {
+      "fuera": 15,
+      "dentro": 2,
+      "factor": 5
+     },
+     "origen": "A mano: 50 = 25 · 2, 3√50 = 3 · 5√2 = 15√2"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 144
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "fuera": 12,
+      "dentro": 1,
+      "exacta": true,
+      "valor": 12
+     },
+     "origen": "A mano: 12 · 12 = 144"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 30
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "fuera": 1,
+      "dentro": 30,
+      "simplificable": false
+     },
+     "origen": "A mano: 30 = 2 · 3 · 5, sin factores repetidos"
+    },
+    {
+     "entrada": {
+      "a": -2,
+      "n": 360
+     },
+     "esperado": -12,
+     "esperado_detalle": {
+      "fuera": -12,
+      "dentro": 10,
+      "factor": 6
+     },
+     "origen": "A mano: 360 = 36 · 10, −2√360 = −12√10"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "fuera": 1,
+      "dentro": 1,
+      "exacta": true
+     },
+     "origen": "Caso límite: √1 = 1"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 1000000000
+     },
+     "esperado": 10000,
+     "esperado_detalle": {
+      "fuera": 10000,
+      "dentro": 10
+     },
+     "origen": "Caso límite: 10^9 = (10^4)² · 10"
+    }
+   ]
+  },
+  {
+   "id": "simplificar_radicales__fr",
+   "calculadora": "simplificar_radicales",
+   "idioma": "fr",
+   "pais": "FR",
+   "descripcion": "Simplifier une racine carrée a·√n.",
+   "fuente": "Ministère de l’Éducation nationale, programme de mathématiques de seconde, BO n° 14 du 2 avril 2026 : «Règles de calcul sur les puissances entières relatives, sur les racines carrées.»",
+   "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2014%20du%202%20avril%202026-515432.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministère de l’Éducation nationale, programme de mathématiques de seconde, BO n° 14 du 2 avril 2026 : «Règles de calcul sur les puissances entières relatives, sur les racines carrées.». https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2014%20du%202%20avril%202026-515432.pdf (consulté le 26/12/2026)."
+   ],
+   "formula": "n = m²·r ⇒ a·√n = (a·m)·√r, con r sin factores cuadrados.",
+   "verificado_el": "2026-12-26",
+   "modulo": "simplificar_radicales",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a": 1,
+      "n": 72
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "fuera": 6,
+      "dentro": 2,
+      "factor": 6,
+      "cuadrado": 36,
+      "valor": 8.4853
+     },
+     "origen": "A mano: 72 = 36 · 2, √72 = 6√2 ≈ 6 · 1,414214"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 12
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "fuera": 2,
+      "dentro": 3
+     },
+     "origen": "Ejemplo del DfE (GCSE subject content): √12 = √(4 × 3) = 2√3"
+    },
+    {
+     "entrada": {
+      "a": 3,
+      "n": 50
+     },
+     "esperado": 15,
+     "esperado_detalle": {
+      "fuera": 15,
+      "dentro": 2,
+      "factor": 5
+     },
+     "origen": "A mano: 50 = 25 · 2, 3√50 = 3 · 5√2 = 15√2"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 144
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "fuera": 12,
+      "dentro": 1,
+      "exacta": true,
+      "valor": 12
+     },
+     "origen": "A mano: 12 · 12 = 144"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 30
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "fuera": 1,
+      "dentro": 30,
+      "simplificable": false
+     },
+     "origen": "A mano: 30 = 2 · 3 · 5, sin factores repetidos"
+    },
+    {
+     "entrada": {
+      "a": -2,
+      "n": 360
+     },
+     "esperado": -12,
+     "esperado_detalle": {
+      "fuera": -12,
+      "dentro": 10,
+      "factor": 6
+     },
+     "origen": "A mano: 360 = 36 · 10, −2√360 = −12√10"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "fuera": 1,
+      "dentro": 1,
+      "exacta": true
+     },
+     "origen": "Caso límite: √1 = 1"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 1000000000
+     },
+     "esperado": 10000,
+     "esperado_detalle": {
+      "fuera": 10000,
+      "dentro": 10
+     },
+     "origen": "Caso límite: 10^9 = (10^4)² · 10"
+    }
+   ]
+  },
+  {
+   "id": "simplificar_radicales__it",
+   "calculadora": "simplificar_radicales",
+   "idioma": "it",
+   "pais": "IT",
+   "descripcion": "Semplificazione dei radicali quadratici a·√n.",
+   "fuente": "Indicazioni nazionali per i licei (D.I. 7 ottobre 2010, n. 211, testo pubblicato da INDIRE), Matematica, primo biennio: «L’acquisizione dei metodi di calcolo dei radicali non sarà accompagnata da eccessivi tecnicismi manipolatori»",
+   "url_fuente": "https://www.indire.it/lucabas/lkmw_file/licei2010/indicazioni_nuovo_impaginato/_decreto_indicazioni_nazionali.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Indicazioni nazionali per i licei (D.I. 7 ottobre 2010, n. 211, testo pubblicato da INDIRE), Matematica, primo biennio: «L’acquisizione dei metodi di calcolo dei radicali non sarà accompagnata da eccessivi tecnicismi manipolatori». https://www.indire.it/lucabas/lkmw_file/licei2010/indicazioni_nuovo_impaginato/_decreto_indicazioni_nazionali.pdf (letto il 26/12/2026)."
+   ],
+   "formula": "n = m²·r ⇒ a·√n = (a·m)·√r, con r sin factores cuadrados.",
+   "verificado_el": "2026-12-26",
+   "modulo": "simplificar_radicales",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a": 1,
+      "n": 72
+     },
+     "esperado": 6,
+     "esperado_detalle": {
+      "fuera": 6,
+      "dentro": 2,
+      "factor": 6,
+      "cuadrado": 36,
+      "valor": 8.4853
+     },
+     "origen": "A mano: 72 = 36 · 2, √72 = 6√2 ≈ 6 · 1,414214"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 12
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "fuera": 2,
+      "dentro": 3
+     },
+     "origen": "Ejemplo del DfE (GCSE subject content): √12 = √(4 × 3) = 2√3"
+    },
+    {
+     "entrada": {
+      "a": 3,
+      "n": 50
+     },
+     "esperado": 15,
+     "esperado_detalle": {
+      "fuera": 15,
+      "dentro": 2,
+      "factor": 5
+     },
+     "origen": "A mano: 50 = 25 · 2, 3√50 = 3 · 5√2 = 15√2"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 144
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "fuera": 12,
+      "dentro": 1,
+      "exacta": true,
+      "valor": 12
+     },
+     "origen": "A mano: 12 · 12 = 144"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 30
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "fuera": 1,
+      "dentro": 30,
+      "simplificable": false
+     },
+     "origen": "A mano: 30 = 2 · 3 · 5, sin factores repetidos"
+    },
+    {
+     "entrada": {
+      "a": -2,
+      "n": 360
+     },
+     "esperado": -12,
+     "esperado_detalle": {
+      "fuera": -12,
+      "dentro": 10,
+      "factor": 6
+     },
+     "origen": "A mano: 360 = 36 · 10, −2√360 = −12√10"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "fuera": 1,
+      "dentro": 1,
+      "exacta": true
+     },
+     "origen": "Caso límite: √1 = 1"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "n": 1000000000
+     },
+     "esperado": 10000,
+     "esperado_detalle": {
+      "fuera": 10000,
+      "dentro": 10
+     },
+     "origen": "Caso límite: 10^9 = (10^4)² · 10"
+    }
+   ]
   }
  ]
 }

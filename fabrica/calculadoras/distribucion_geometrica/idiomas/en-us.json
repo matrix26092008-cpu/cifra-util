@@ -1,0 +1,53 @@
+{
+ "meta": {
+  "nombre_corto": "Geometric distribution",
+  "app_categoria": "EducationalApplication",
+  "aviso_titulo": "Check that the geometric model applies.",
+  "aviso_texto": "You need independent trials with the same probability of success. Here X is the trial on which the first success occurs; subtract 1 to count only the failures before it.",
+  "nota_metodo": "The NIST Dataplot manual defines the geometric distribution by the number of failures before the first success, with mean (1 − p)/p; counting trials adds 1 (mean 1/p) and leaves the standard deviation unchanged. Your own situation may differ.",
+  "formula_html": "P(X = k) = (1 − p)<sup>k−1</sup>·p; E(X) = 1/p; V(X) = (1 − p)/p<sup>2</sup>."
+ },
+ "t": {
+  "titulo": "Calculate geometric probabilities",
+  "ejemplo": "These values are an example; replace them with your own.",
+  "p": "Probability of success on each trial (p)",
+  "k": "Trial of the first success (k)",
+  "res": "Exact probability",
+  "res_k": "P(X = {k})",
+  "res_max": "By trial k, P(X ≤ k)",
+  "res_min": "On trial k or later, P(X ≥ k)",
+  "res_media": "Mean number of trials, E(X)",
+  "res_fr": "Mean failures before success, E(X) − 1",
+  "res_var": "Variance",
+  "res_dt": "Standard deviation",
+  "graf_titulo": "Probability of each trial",
+  "formula": "P(X = k) = (1 − p)^(k − 1) · p",
+  "nota": "Probability that the first success is on trial {k} with p = {p}: {pc}%"
+ },
+ "err": {
+  "p": "p must be between 0.000001 and 1.",
+  "k": "k must be a whole number from 1 to 1,000,000."
+ },
+ "cfg": {
+  "campos": {
+   "p": {
+    "min": 1e-06,
+    "max": 1,
+    "valor": 0.2,
+    "step": "any",
+    "rmin": 0.01,
+    "rmax": 1,
+    "paso_rango": 0.01
+   },
+   "k": {
+    "min": 1,
+    "max": 1000000,
+    "valor": 3,
+    "step": 1,
+    "rmin": 1,
+    "rmax": 40,
+    "paso_rango": 1
+   }
+  }
+ }
+}

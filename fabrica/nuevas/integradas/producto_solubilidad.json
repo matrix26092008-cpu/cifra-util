@@ -1,0 +1,151 @@
+{
+ "formula": {
+  "id": "producto_solubilidad",
+  "descripcion": "Solubilidad molar y producto de solubilidad de una sal poco soluble.",
+  "fuente": "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), materia Química: «Relación entre KC y KP y producto de solubilidad en equilibrios heterogéneos».",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), materia Química: «Relación entre KC y KP y producto de solubilidad en equilibrios heterogéneos». https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521 (leído el 26/12/2026)."
+  ],
+  "formula": "Kps = (m·s)^m · (n·s)^n; s = (Kps / (m^m·n^n))^(1/(m+n))",
+  "verificado_el": "2026-12-26",
+  "modulo": "producto_solubilidad",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "kps",
+     "m": 1,
+     "n": 2,
+     "coef": 4,
+     "exponente": -12
+    },
+    "esperado": 4,
+    "esperado_detalle": {
+     "s_coef": 1,
+     "s_exp": -4,
+     "pkps": 11.3979
+    },
+    "origen": "A mano: 4e-12/(1·4)=1e-12; raíz cúbica = 1e-4 mol/L; ps = 4; pKps = 12 − log 4 = 11,398"
+   },
+   {
+    "entrada": {
+     "modo": "kps",
+     "m": 1,
+     "n": 1,
+     "coef": 1,
+     "exponente": -10
+    },
+    "esperado": 5,
+    "esperado_detalle": {
+     "s_coef": 1,
+     "s_exp": -5,
+     "kps_exp": -10
+    },
+    "origen": "A mano: s = raíz cuadrada de 1e-10 = 1e-5; ps = 5"
+   },
+   {
+    "entrada": {
+     "modo": "kps",
+     "m": 1,
+     "n": 1,
+     "coef": 9,
+     "exponente": -16
+    },
+    "esperado": 7.5229,
+    "esperado_detalle": {
+     "s_coef": 3,
+     "s_exp": -8
+    },
+    "origen": "A mano: s = raíz de 9e-16 = 3e-8; ps = 8 − log 3 = 7,523"
+   },
+   {
+    "entrada": {
+     "modo": "kps",
+     "m": 2,
+     "n": 3,
+     "coef": 1.08,
+     "exponente": -23
+    },
+    "esperado": 5,
+    "esperado_detalle": {
+     "s_coef": 1,
+     "s_exp": -5
+    },
+    "origen": "A mano: 2²·3³ = 108; 1,08e-23/108 = 1e-25; raíz quinta = 1e-5"
+   },
+   {
+    "entrada": {
+     "modo": "s",
+     "m": 1,
+     "n": 2,
+     "coef": 1,
+     "exponente": -4
+    },
+    "esperado": 11.3979,
+    "esperado_detalle": {
+     "kps_coef": 4,
+     "kps_exp": -12,
+     "ps": 4
+    },
+    "origen": "A mano: (1e-4)·(2e-4)² = 4e-12; pKps = 11,398"
+   },
+   {
+    "entrada": {
+     "modo": "s",
+     "m": 1,
+     "n": 3,
+     "coef": 1,
+     "exponente": -3
+    },
+    "esperado": 10.5686,
+    "esperado_detalle": {
+     "kps_coef": 2.7,
+     "kps_exp": -11
+    },
+    "origen": "A mano: (1e-3)·(3e-3)³ = 2,7e-11; pKps = 11 − log 2,7 = 10,569"
+   },
+   {
+    "entrada": {
+     "modo": "kps",
+     "m": 1,
+     "n": 1,
+     "coef": 4,
+     "exponente": -2,
+     "masa_molar": 150
+    },
+    "esperado": 0.699,
+    "esperado_detalle": {
+     "s": 0.2,
+     "gramos_litro": 30,
+     "cation": 0.2,
+     "anion": 0.2
+    },
+    "origen": "A mano: s = raíz de 0,04 = 0,2; g/L = 0,2·150 = 30; ps = −log 0,2 = 0,699"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-producto-solubilidad",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "producto_solubilidad",
+  "slug": "calculadora-producto-de-solubilidad-kps",
+  "titulo_provisional": "Calculadora de producto de solubilidad (Kps) y solubilidad molar",
+  "palabras_clave": [
+   "producto de solubilidad calculadora",
+   "calcular solubilidad a partir de kps",
+   "calcular kps a partir de la solubilidad",
+   "solubilidad molar de una sal",
+   "kps ejercicios resueltos bachillerato",
+   "equilibrio de solubilidad"
+  ],
+  "grupo": "producto_solubilidad",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

@@ -1,0 +1,140 @@
+{
+ "formula": {
+  "id": "masa_atomica_media_isotopos__de",
+  "descripcion": "Mittlere Atommasse eines Elements aus seinen Isotopen.",
+  "fuente": "LehrplanPLUS Bayern, Realschule, Chemie 8: „beschreiben das Auftreten von verschiedenen Massen bei Atomen desselben Elements mithilfe der Isotopie und erklären damit nicht ganzzahlige molare Massen“.",
+  "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/8/chemie",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "LehrplanPLUS Bayern, Realschule, Chemie 8: „beschreiben das Auftreten von verschiedenen Massen bei Atomen desselben Elements mithilfe der Isotopie und erklären damit nicht ganzzahlige molare Massen“. https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/8/chemie (gelesen am 26.12.2026).",
+   "CIAAW (IUPAC), „Standard Atomic Weights“. https://ciaaw.org/atomic-weights.htm (gelesen am 26.12.2026)."
+  ],
+  "formula": "M = Σ(masa_i·abundancia_i) / Σ abundancia_i",
+  "verificado_el": "2026-12-26",
+  "modulo": "masa_atomica_media_isotopos",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "m1": 10,
+     "a1": 20,
+     "m2": 11,
+     "a2": 80
+    },
+    "esperado": 10.8,
+    "esperado_detalle": {
+     "n_isotopos": 2,
+     "suma_abundancias": 100
+    },
+    "origen": "A mano: (10·20 + 11·80)/100 = 1080/100 = 10,8"
+   },
+   {
+    "entrada": {
+     "m1": 50,
+     "a1": 60,
+     "m2": 52,
+     "a2": 40
+    },
+    "esperado": 50.8,
+    "esperado_detalle": {
+     "masa_media": 50.8
+    },
+    "origen": "A mano: (3000 + 2080)/100 = 50,8"
+   },
+   {
+    "entrada": {
+     "m1": 24,
+     "a1": 80,
+     "m2": 25,
+     "a2": 10,
+     "m3": 26,
+     "a3": 10
+    },
+    "esperado": 24.3,
+    "esperado_detalle": {
+     "n_isotopos": 3
+    },
+    "origen": "A mano: (1920 + 250 + 260)/100 = 24,3"
+   },
+   {
+    "entrada": {
+     "m1": 19,
+     "a1": 100
+    },
+    "esperado": 19,
+    "esperado_detalle": {
+     "n_isotopos": 1
+    },
+    "origen": "Caso límite: un solo isótopo, la media es su masa"
+   },
+   {
+    "entrada": {
+     "m1": 10,
+     "a1": 25,
+     "m2": 20,
+     "a2": 25,
+     "m3": 30,
+     "a3": 25,
+     "m4": 40,
+     "a4": 25
+    },
+    "esperado": 25,
+    "esperado_detalle": {
+     "n_isotopos": 4
+    },
+    "origen": "A mano: cuatro partes iguales, (10+20+30+40)/4 = 25"
+   },
+   {
+    "entrada": {
+     "m1": 34.9688527,
+     "a1": 75,
+     "m2": 36.9659026,
+     "a2": 25
+    },
+    "esperado": 35.4681,
+    "esperado_detalle": {
+     "suma_abundancias": 100
+    },
+    "origen": "A mano con las masas de 35Cl y 37Cl de la tabla CIAAW y abundancias redondeadas de ejercicio: 26,22664 + 9,24148 = 35,46812"
+   },
+   {
+    "entrada": {
+     "m1": 10,
+     "a1": 49.95,
+     "m2": 20,
+     "a2": 50
+    },
+    "esperado": 15.0025,
+    "esperado_detalle": {
+     "suma_abundancias": 99.95
+    },
+    "origen": "Caso límite de redondeo: (499,5 + 1000)/99,95 = 15,0025"
+   }
+  ],
+  "calculadora": "masa_atomica_media_isotopos",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-masa-atomica-media-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "masa_atomica_media_isotopos__de",
+  "slug": "mittlere-atommasse-rechner",
+  "titulo_provisional": "Rechner für die mittlere Atommasse aus Isotopen",
+  "palabras_clave": [
+   "mittlere atommasse berechnen",
+   "durchschnittliche atommasse isotope",
+   "atommasse aus isotopenhäufigkeit",
+   "isotope rechner",
+   "relative atommasse berechnen",
+   "isotopie chemie"
+  ],
+  "grupo": "masa_atomica_media_isotopos",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": []
+}

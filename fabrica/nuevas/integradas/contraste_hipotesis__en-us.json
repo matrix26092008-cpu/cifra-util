@@ -1,0 +1,172 @@
+{
+ "formula": {
+  "id": "contraste_hipotesis__en-us",
+  "descripcion": "Z test for a mean (known sigma) or a proportion: statistic, p-value and decision.",
+  "fuente": "California Common Core State Standards: Mathematics, Advanced Placement Probability and Statistics 18.0: «Students determine the P-value for a statistic for a simple random sample from a normal distribution»",
+  "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "California Common Core State Standards: Mathematics, Advanced Placement Probability and Statistics 18.0: «Students determine the P-value for a statistic for a simple random sample from a normal distribution». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf (read on 12/26/2026).",
+   "NIST/SEMATECH e-Handbook of Statistical Methods, 7.2.2: «If the standard deviation is known, the form of the test statistic is» z = (Ȳ − μ0)/(σ/√N). https://www.itl.nist.gov/div898/handbook/prc/section2/prc22.htm (read on 12/26/2026).",
+   "NIST/SEMATECH e-Handbook of Statistical Methods, 7.2.4: «The test statistic, z = (p̂ − p0)/√(p0(1−p0)/N), depends on a normal approximation to the binomial distribution». https://www.itl.nist.gov/div898/handbook/prc/section2/prc24.htm (read on 12/26/2026)."
+  ],
+  "formula": "z = (x̄ − μ0)/(σ/√n); z = (p̂ − p0)/√(p0(1 − p0)/n); p-valor según H1; se rechaza H0 si p <= α.",
+  "verificado_el": "2026-12-26",
+  "modulo": "contraste_hipotesis",
+  "avisos_obligatorios": [
+   "Your own situation may differ."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "cola": "derecha",
+     "exitos": 26,
+     "p0": 0.1,
+     "n": 200,
+     "alfa": 0.05
+    },
+    "esperado": 1.4142135624,
+    "esperado_detalle": {
+     "z": 1.4142135624,
+     "p_valor": 0.0786496035,
+     "rechaza": 0,
+     "z_critico": 1.644853627,
+     "estimacion": 0.13,
+     "aproximacion_ok": 1
+    },
+    "origen": "Ejemplo del NIST e-Handbook 7.2.4 (26 de 200, p0 = 0,10): z = 1,414 < 1,645; a mano z = √2 y p = erfc(1)/2 = 0,0786496"
+   },
+   {
+    "entrada": {
+     "tipo": "media",
+     "cola": "bilateral",
+     "media": 103,
+     "mu0": 100,
+     "sigma": 15,
+     "n": 100,
+     "alfa": 0.05
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "p_valor": 0.0455002639,
+     "rechaza": 1,
+     "z_critico": 1.959963985,
+     "error_estandar": 1.5
+    },
+    "origen": "A mano: (103 − 100)/(15/10) = 2; tabla normal: 2·P(Z > 2) = 0,0455002639"
+   },
+   {
+    "entrada": {
+     "tipo": "media",
+     "cola": "derecha",
+     "media": 103,
+     "mu0": 100,
+     "sigma": 15,
+     "n": 100,
+     "alfa": 0.01
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "p_valor": 0.022750132,
+     "rechaza": 0,
+     "z_critico": 2.326347874
+    },
+    "origen": "Tabla normal: P(Z > 2) = 0,022750132; z crítico al 1 % unilateral 2,326347874"
+   },
+   {
+    "entrada": {
+     "tipo": "media",
+     "cola": "izquierda",
+     "media": 103,
+     "mu0": 100,
+     "sigma": 15,
+     "n": 100,
+     "alfa": 0.05
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "p_valor": 0.977249868,
+     "rechaza": 0,
+     "z_critico": -1.644853627
+    },
+    "origen": "Tabla normal: Φ(2) = 0,977249868"
+   },
+   {
+    "entrada": {
+     "tipo": "media",
+     "cola": "bilateral",
+     "media": 98.04,
+     "mu0": 100,
+     "sigma": 10,
+     "n": 100,
+     "alfa": 0.05
+    },
+    "esperado": -1.96,
+    "esperado_detalle": {
+     "p_valor": 0.04999579,
+     "rechaza": 1
+    },
+    "origen": "A mano: −1,96/1 = −1,96; tabla: 2·Φ(−1,96) = 0,0499958, apenas por debajo de 0,05"
+   },
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "cola": "bilateral",
+     "exitos": 50,
+     "p0": 0.5,
+     "n": 100,
+     "alfa": 0.05
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "p_valor": 1,
+     "rechaza": 0,
+     "estimacion": 0.5,
+     "error_estandar": 0.05
+    },
+    "origen": "Caso límite: proporción igual a la de H0, z = 0 y p = 1"
+   },
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "cola": "izquierda",
+     "exitos": 3,
+     "p0": 0.5,
+     "n": 20,
+     "alfa": 0.05
+    },
+    "esperado": -3.1304951685,
+    "esperado_detalle": {
+     "rechaza": 1,
+     "aproximacion_ok": 0
+    },
+    "origen": "A mano: (0,15 − 0,5)/√(0,25/20) = −0,35/0,1118034 = −3,1304952; n = 20 no supera 30"
+   }
+  ],
+  "calculadora": "contraste_hipotesis",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "tema": {
+  "id": "calc-contraste-hipotesis-us",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "contraste_hipotesis__en-us",
+  "slug": "hypothesis-test-p-value-calculator",
+  "titulo_provisional": "Hypothesis test calculator: z statistic and p-value",
+  "palabras_clave": [
+   "hypothesis test calculator",
+   "p value calculator from z",
+   "one sample z test calculator",
+   "one proportion z test calculator",
+   "z test statistic calculator",
+   "two tailed p value",
+   "ap statistics hypothesis test"
+  ],
+  "grupo": "contraste_hipotesis",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "dominios_nuevos": []
+}

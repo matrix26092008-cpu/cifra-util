@@ -1,0 +1,128 @@
+{
+ "formula": {
+  "id": "distribucion_geometrica__en-us",
+  "descripcion": "Geometric distribution: probability that the first success is on trial k, cumulative, mean and standard deviation.",
+  "fuente": "19 Texas Administrative Code §111.43, Mathematical Models with Applications, (c)(8)(C): «use experiments to determine the reasonableness of a theoretical model such as binomial or geometric»",
+  "url_fuente": "https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111c.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "19 Texas Administrative Code §111.43, Mathematical Models with Applications, (c)(8)(C): «use experiments to determine the reasonableness of a theoretical model such as binomial or geometric». https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111c.pdf (read on 12/26/2026).",
+   "NIST Dataplot Reference Manual, GEOPDF: «The geometric probability distribution is the distribution of the number of failures before obtaining the first success»; «mean of (1-p)/p and a standard deviation of sqrt((1-p)/p2)». https://www.itl.nist.gov/div898/software/dataplot/refman2/ch8/geopdf.pdf (read on 12/26/2026)."
+  ],
+  "formula": "P(X = k) = (1 − p)^(k − 1)·p; E(X) = 1/p; V(X) = (1 − p)/p².",
+  "verificado_el": "2026-12-26",
+  "modulo": "distribucion_geometrica",
+  "avisos_obligatorios": [
+   "Your own situation may differ."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "p": 0.5,
+     "k": 3
+    },
+    "esperado": 0.125,
+    "esperado_detalle": {
+     "como_mucho": 0.875,
+     "al_menos": 0.25,
+     "media": 2,
+     "varianza": 2
+    },
+    "origen": "A mano: (1/2)^3; 1 − 1/8; (1/2)^2"
+   },
+   {
+    "entrada": {
+     "p": 0.25,
+     "k": 4
+    },
+    "esperado": 0.10546875,
+    "esperado_detalle": {
+     "como_mucho": 0.68359375,
+     "al_menos": 0.421875,
+     "media": 4,
+     "varianza": 12,
+     "desviacion": 3.4641016151,
+     "fracasos_media": 3
+    },
+    "origen": "A mano: 27/256; 1 − 81/256; 27/64; media NIST de fracasos (1 − p)/p = 3, más 1"
+   },
+   {
+    "entrada": {
+     "p": 0.2,
+     "k": 1
+    },
+    "esperado": 0.2,
+    "esperado_detalle": {
+     "como_mucho": 0.2,
+     "al_menos": 1,
+     "media": 5,
+     "varianza": 20
+    },
+    "origen": "A mano: primer ensayo, P = p"
+   },
+   {
+    "entrada": {
+     "p": 0.1,
+     "k": 10
+    },
+    "esperado": 0.0387420489,
+    "esperado_detalle": {
+     "como_mucho": 0.6513215599,
+     "al_menos": 0.387420489,
+     "media": 10,
+     "varianza": 90
+    },
+    "origen": "A mano: 0,9^9 = 0,387420489 y 0,9^10 = 0,3486784401"
+   },
+   {
+    "entrada": {
+     "p": 1,
+     "k": 1
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "media": 1,
+     "varianza": 0,
+     "como_mucho": 1
+    },
+    "origen": "Caso límite p = 1: el primer ensayo siempre es éxito"
+   },
+   {
+    "entrada": {
+     "p": 1,
+     "k": 2
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "al_menos": 0,
+     "como_mucho": 1
+    },
+    "origen": "Caso límite p = 1: nunca hace falta un segundo ensayo"
+   }
+  ],
+  "calculadora": "distribucion_geometrica",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "tema": {
+  "id": "calc-distribucion-geometrica-us",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "distribucion_geometrica__en-us",
+  "slug": "geometric-distribution-calculator",
+  "titulo_provisional": "Geometric distribution calculator: probability and mean",
+  "palabras_clave": [
+   "geometric distribution calculator",
+   "geometric probability calculator",
+   "probability of first success",
+   "geometpdf calculator",
+   "geometcdf calculator",
+   "mean of geometric distribution",
+   "standard deviation geometric distribution"
+  ],
+  "grupo": "distribucion_geometrica",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "dominios_nuevos": []
+}

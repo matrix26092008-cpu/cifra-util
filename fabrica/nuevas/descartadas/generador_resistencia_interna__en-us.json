@@ -1,0 +1,150 @@
+{
+ "formula": {
+  "id": "generador_resistencia_interna__en-us",
+  "descripcion": "EMF, internal resistance, current, terminal voltage and power.",
+  "fuente": "Scientific publication (not an official body): Ochirbat A., Badarch G., Khanakhuu B., Altangerel N. (2026), «Determine the internal resistance and electromotive force (EMF) of alkaline battery by using Raspberry Pi Pico», Physics Education 61(5):055019 (abstract: «measure the internal resistance and electromotive force (EMF)», «current–voltage relationship»)",
+  "url_fuente": "https://doi.org/10.1088/1361-6552/ae9f0c",
+  "tipo_fuente": "publicacion_cientifica",
+  "referencias": [
+   "Scientific publication (not an official body): Ochirbat A., Badarch G., Khanakhuu B., Altangerel N. (2026), «Determine the internal resistance and electromotive force (EMF) of alkaline battery by using Raspberry Pi Pico», Physics Education 61(5):055019 (abstract: «measure the internal resistance and electromotive force (EMF)», «current–voltage relationship»). https://doi.org/10.1088/1361-6552/ae9f0c (read on December 26, 2026)."
+  ],
+  "formula": "V = ε − I·r; I = ε/(R + r); r = (V1 − V2)/(I2 − I1)",
+  "verificado_el": "2026-12-26",
+  "modulo": "generador_resistencia_interna",
+  "avisos_obligatorios": [
+   "Your own situation may differ."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "rext",
+     "fem": 12,
+     "r": 1,
+     "rext": 5
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "v": 10,
+     "p_gen": 24,
+     "p_int": 4,
+     "p_ext": 20,
+     "i_cc": 12
+    },
+    "origen": "A mano: I = 12/6 = 2 A; V = 10 V; 24, 4 y 20 W; Icc = 12 A"
+   },
+   {
+    "entrada": {
+     "modo": "i",
+     "fem": 9,
+     "r": 0.5,
+     "i": 2
+    },
+    "esperado": 8,
+    "esperado_detalle": {
+     "r_ext": 4,
+     "p_gen": 18,
+     "p_int": 2,
+     "p_ext": 16
+    },
+    "origen": "A mano: V = 9 − 1 = 8 V; R = 4 Ω; 18, 2 y 16 W"
+   },
+   {
+    "entrada": {
+     "modo": "dos",
+     "i1": 1,
+     "v1": 11,
+     "i2": 2,
+     "v2": 10
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "fem": 12,
+     "i_cc": 12
+    },
+    "origen": "A mano: r = (11 − 10)/(2 − 1) = 1 Ω; ε = 11 + 1 = 12 V"
+   },
+   {
+    "entrada": {
+     "modo": "rext",
+     "fem": 6,
+     "r": 0,
+     "rext": 3
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "v": 6,
+     "p_int": 0,
+     "p_ext": 12
+    },
+    "origen": "Generador ideal: I = 6/3 = 2 A, V = fem"
+   },
+   {
+    "entrada": {
+     "modo": "rext",
+     "fem": 1.5,
+     "r": 0.5,
+     "rext": 0
+    },
+    "esperado": 3,
+    "esperado_detalle": {
+     "v": 0,
+     "p_ext": 0,
+     "p_int": 4.5
+    },
+    "origen": "Cortocircuito: I = 1,5/0,5 = 3 A; todo se disipa dentro: 4,5 W"
+   },
+   {
+    "entrada": {
+     "modo": "i",
+     "fem": 4.5,
+     "r": 1.5,
+     "i": 0
+    },
+    "esperado": 4.5,
+    "esperado_detalle": {
+     "p_gen": 0
+    },
+    "origen": "Circuito abierto: V = fem"
+   },
+   {
+    "entrada": {
+     "modo": "dos",
+     "i1": 0,
+     "v1": 4.5,
+     "i2": 0.5,
+     "v2": 4
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "fem": 4.5,
+     "i_cc": 4.5
+    },
+    "origen": "A mano: r = 0,5/0,5 = 1 Ω; ε = 4,5 V"
+   }
+  ],
+  "calculadora": "generador_resistencia_interna",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "tema": {
+  "id": "calc-internal-resistance",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "generador_resistencia_interna__en-us",
+  "slug": "battery-internal-resistance-calculator",
+  "titulo_provisional": "Battery internal resistance calculator",
+  "palabras_clave": [
+   "internal resistance calculator",
+   "battery internal resistance",
+   "terminal voltage calculator",
+   "emf calculator",
+   "find internal resistance from voltage and current",
+   "short circuit current battery",
+   "power delivered by battery"
+  ],
+  "grupo": "generador_resistencia_interna",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "dominios_nuevos": []
+}

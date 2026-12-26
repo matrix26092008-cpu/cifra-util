@@ -1,0 +1,150 @@
+{
+ "formula": {
+  "id": "generador_resistencia_interna__fr",
+  "descripcion": "Source réelle de tension : résistance interne, intensité, tension et puissance.",
+  "fuente": "Ministère de l’Éducation nationale, programme de physique-chimie de première générale (spécialité) : « Modèle d’une source réelle de tension continue comme association en série d’une source idéale de tension continue et d’une résistance »",
+  "url_fuente": "https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/43/2/spe635_annexe_1063432.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Ministère de l’Éducation nationale, programme de physique-chimie de première générale (spécialité) : « Modèle d’une source réelle de tension continue comme association en série d’une source idéale de tension continue et d’une résistance ». https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/43/2/spe635_annexe_1063432.pdf (lu le 26/12/2026)."
+  ],
+  "formula": "V = ε − I·r; I = ε/(R + r); r = (V1 − V2)/(I2 − I1)",
+  "verificado_el": "2026-12-26",
+  "modulo": "generador_resistencia_interna",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "rext",
+     "fem": 12,
+     "r": 1,
+     "rext": 5
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "v": 10,
+     "p_gen": 24,
+     "p_int": 4,
+     "p_ext": 20,
+     "i_cc": 12
+    },
+    "origen": "A mano: I = 12/6 = 2 A; V = 10 V; 24, 4 y 20 W; Icc = 12 A"
+   },
+   {
+    "entrada": {
+     "modo": "i",
+     "fem": 9,
+     "r": 0.5,
+     "i": 2
+    },
+    "esperado": 8,
+    "esperado_detalle": {
+     "r_ext": 4,
+     "p_gen": 18,
+     "p_int": 2,
+     "p_ext": 16
+    },
+    "origen": "A mano: V = 9 − 1 = 8 V; R = 4 Ω; 18, 2 y 16 W"
+   },
+   {
+    "entrada": {
+     "modo": "dos",
+     "i1": 1,
+     "v1": 11,
+     "i2": 2,
+     "v2": 10
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "fem": 12,
+     "i_cc": 12
+    },
+    "origen": "A mano: r = (11 − 10)/(2 − 1) = 1 Ω; ε = 11 + 1 = 12 V"
+   },
+   {
+    "entrada": {
+     "modo": "rext",
+     "fem": 6,
+     "r": 0,
+     "rext": 3
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "v": 6,
+     "p_int": 0,
+     "p_ext": 12
+    },
+    "origen": "Generador ideal: I = 6/3 = 2 A, V = fem"
+   },
+   {
+    "entrada": {
+     "modo": "rext",
+     "fem": 1.5,
+     "r": 0.5,
+     "rext": 0
+    },
+    "esperado": 3,
+    "esperado_detalle": {
+     "v": 0,
+     "p_ext": 0,
+     "p_int": 4.5
+    },
+    "origen": "Cortocircuito: I = 1,5/0,5 = 3 A; todo se disipa dentro: 4,5 W"
+   },
+   {
+    "entrada": {
+     "modo": "i",
+     "fem": 4.5,
+     "r": 1.5,
+     "i": 0
+    },
+    "esperado": 4.5,
+    "esperado_detalle": {
+     "p_gen": 0
+    },
+    "origen": "Circuito abierto: V = fem"
+   },
+   {
+    "entrada": {
+     "modo": "dos",
+     "i1": 0,
+     "v1": 4.5,
+     "i2": 0.5,
+     "v2": 4
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "fem": 4.5,
+     "i_cc": 4.5
+    },
+    "origen": "A mano: r = 0,5/0,5 = 1 Ω; ε = 4,5 V"
+   }
+  ],
+  "calculadora": "generador_resistencia_interna",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "tema": {
+  "id": "calc-resistance-interne",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "generador_resistencia_interna__fr",
+  "slug": "calculateur-resistance-interne-source-tension",
+  "titulo_provisional": "Calculateur de résistance interne et de tension aux bornes",
+  "palabras_clave": [
+   "résistance interne d'une pile",
+   "source réelle de tension",
+   "tension aux bornes d'un générateur",
+   "force électromotrice calcul",
+   "caractéristique d'une pile",
+   "courant de court-circuit pile",
+   "calcul résistance interne"
+  ],
+  "grupo": "generador_resistencia_interna",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "dominios_nuevos": []
+}

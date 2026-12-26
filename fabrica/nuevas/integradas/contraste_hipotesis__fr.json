@@ -1,0 +1,172 @@
+{
+ "formula": {
+  "id": "contraste_hipotesis__fr",
+  "descripcion": "Test z sur une moyenne (écart type connu) ou une proportion : statistique, valeur p et décision.",
+  "fuente": "Ministère de l’Éducation nationale, programme de mathématiques des BTS (arrêté du 4 juin 2013, BO n° 27 du 4 juillet 2013), module Statistique inférentielle : « Tests bilatéraux et unilatéraux relatifs à : une proportion […] ; une moyenne »",
+  "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/BO_MEN_4_7_2013_260259.pdf-233727.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Ministère de l’Éducation nationale, programme de mathématiques des BTS (arrêté du 4 juin 2013, BO n° 27 du 4 juillet 2013), module Statistique inférentielle : « Tests bilatéraux et unilatéraux relatifs à : une proportion […] ; une moyenne ». https://www.education.gouv.fr/sites/default/files/document/BO_MEN_4_7_2013_260259.pdf-233727.pdf (consulté le 26/12/2026).",
+   "NIST/SEMATECH e-Handbook of Statistical Methods, 7.2.2: «If the standard deviation is known, the form of the test statistic is» z = (Ȳ − μ0)/(σ/√N). https://www.itl.nist.gov/div898/handbook/prc/section2/prc22.htm (consulté le 26/12/2026).",
+   "NIST/SEMATECH e-Handbook of Statistical Methods, 7.2.4: «The test statistic, z = (p̂ − p0)/√(p0(1−p0)/N), depends on a normal approximation to the binomial distribution». https://www.itl.nist.gov/div898/handbook/prc/section2/prc24.htm (consulté le 26/12/2026)."
+  ],
+  "formula": "z = (x̄ − μ0)/(σ/√n); z = (p̂ − p0)/√(p0(1 − p0)/n); p-valor según H1; se rechaza H0 si p <= α.",
+  "verificado_el": "2026-12-26",
+  "modulo": "contraste_hipotesis",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "cola": "derecha",
+     "exitos": 26,
+     "p0": 0.1,
+     "n": 200,
+     "alfa": 0.05
+    },
+    "esperado": 1.4142135624,
+    "esperado_detalle": {
+     "z": 1.4142135624,
+     "p_valor": 0.0786496035,
+     "rechaza": 0,
+     "z_critico": 1.644853627,
+     "estimacion": 0.13,
+     "aproximacion_ok": 1
+    },
+    "origen": "Ejemplo del NIST e-Handbook 7.2.4 (26 de 200, p0 = 0,10): z = 1,414 < 1,645; a mano z = √2 y p = erfc(1)/2 = 0,0786496"
+   },
+   {
+    "entrada": {
+     "tipo": "media",
+     "cola": "bilateral",
+     "media": 103,
+     "mu0": 100,
+     "sigma": 15,
+     "n": 100,
+     "alfa": 0.05
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "p_valor": 0.0455002639,
+     "rechaza": 1,
+     "z_critico": 1.959963985,
+     "error_estandar": 1.5
+    },
+    "origen": "A mano: (103 − 100)/(15/10) = 2; tabla normal: 2·P(Z > 2) = 0,0455002639"
+   },
+   {
+    "entrada": {
+     "tipo": "media",
+     "cola": "derecha",
+     "media": 103,
+     "mu0": 100,
+     "sigma": 15,
+     "n": 100,
+     "alfa": 0.01
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "p_valor": 0.022750132,
+     "rechaza": 0,
+     "z_critico": 2.326347874
+    },
+    "origen": "Tabla normal: P(Z > 2) = 0,022750132; z crítico al 1 % unilateral 2,326347874"
+   },
+   {
+    "entrada": {
+     "tipo": "media",
+     "cola": "izquierda",
+     "media": 103,
+     "mu0": 100,
+     "sigma": 15,
+     "n": 100,
+     "alfa": 0.05
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "p_valor": 0.977249868,
+     "rechaza": 0,
+     "z_critico": -1.644853627
+    },
+    "origen": "Tabla normal: Φ(2) = 0,977249868"
+   },
+   {
+    "entrada": {
+     "tipo": "media",
+     "cola": "bilateral",
+     "media": 98.04,
+     "mu0": 100,
+     "sigma": 10,
+     "n": 100,
+     "alfa": 0.05
+    },
+    "esperado": -1.96,
+    "esperado_detalle": {
+     "p_valor": 0.04999579,
+     "rechaza": 1
+    },
+    "origen": "A mano: −1,96/1 = −1,96; tabla: 2·Φ(−1,96) = 0,0499958, apenas por debajo de 0,05"
+   },
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "cola": "bilateral",
+     "exitos": 50,
+     "p0": 0.5,
+     "n": 100,
+     "alfa": 0.05
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "p_valor": 1,
+     "rechaza": 0,
+     "estimacion": 0.5,
+     "error_estandar": 0.05
+    },
+    "origen": "Caso límite: proporción igual a la de H0, z = 0 y p = 1"
+   },
+   {
+    "entrada": {
+     "tipo": "proporcion",
+     "cola": "izquierda",
+     "exitos": 3,
+     "p0": 0.5,
+     "n": 20,
+     "alfa": 0.05
+    },
+    "esperado": -3.1304951685,
+    "esperado_detalle": {
+     "rechaza": 1,
+     "aproximacion_ok": 0
+    },
+    "origen": "A mano: (0,15 − 0,5)/√(0,25/20) = −0,35/0,1118034 = −3,1304952; n = 20 no supera 30"
+   }
+  ],
+  "calculadora": "contraste_hipotesis",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "tema": {
+  "id": "calc-contraste-hipotesis-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "contraste_hipotesis__fr",
+  "slug": "calculateur-test-hypothese",
+  "titulo_provisional": "Test d’hypothèse : calculatrice de z et de la valeur p",
+  "palabras_clave": [
+   "test d'hypothèse calculatrice",
+   "test sur une moyenne",
+   "test sur une proportion",
+   "calcul p value",
+   "statistique z",
+   "test bilatéral unilatéral",
+   "test hypothèse bts"
+  ],
+  "grupo": "contraste_hipotesis",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "dominios_nuevos": []
+}

@@ -1,0 +1,136 @@
+{
+ "formula": {
+  "id": "resistividad_conductor__en-us",
+  "descripcion": "Resistance of a wire from resistivity, length and area.",
+  "fuente": "Texas Education Agency, 19 TAC §127.397 (Engineering Science), (c)(9): «understands the relationships between material conductivity, resistance, and geometry»",
+  "url_fuente": "https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Texas Education Agency, 19 TAC §127.397 (Engineering Science), (c)(9): «understands the relationships between material conductivity, resistance, and geometry». https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf (read on December 26, 2026)."
+  ],
+  "formula": "R = ρ·L/S",
+  "verificado_el": "2026-12-26",
+  "modulo": "resistividad_conductor",
+  "avisos_obligatorios": [
+   "Your own situation may differ."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "r",
+     "rho": 0.02,
+     "l": 100,
+     "s": 2
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "rho_m": 2e-08
+    },
+    "origen": "A mano: 0,02·100/2 = 1 Ω"
+   },
+   {
+    "entrada": {
+     "modo": "r",
+     "rho": 2e-08,
+     "urho": "m",
+     "l": 500,
+     "s": 2.5
+    },
+    "esperado": 4,
+    "esperado_detalle": {
+     "rho_mm2": 0.02
+    },
+    "origen": "A mano: 2·10^-8 Ω·m·500 m / 2,5·10^-6 m² = 4 Ω"
+   },
+   {
+    "entrada": {
+     "modo": "rho",
+     "r": 3,
+     "l": 60,
+     "s": 10
+    },
+    "esperado": 0.5,
+    "esperado_detalle": {
+     "r_ohm": 3
+    },
+    "origen": "A mano: 3·10/60 = 0,5 Ω·mm²/m"
+   },
+   {
+    "entrada": {
+     "modo": "l",
+     "r": 5,
+     "rho": 0.5,
+     "s": 0.2
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "l_m": 2
+    },
+    "origen": "A mano: 5·0,2/0,5 = 2 m"
+   },
+   {
+    "entrada": {
+     "modo": "s",
+     "r": 2,
+     "rho": 0.1,
+     "l": 80
+    },
+    "esperado": 4,
+    "esperado_detalle": {
+     "s_mm2": 4
+    },
+    "origen": "A mano: 0,1·80/2 = 4 mm²"
+   },
+   {
+    "entrada": {
+     "modo": "r",
+     "rho": 1,
+     "l": 1,
+     "s": 1
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "rho_m": 1e-06
+    },
+    "origen": "Caso unidad: 1 Ω·mm²/m·1 m/1 mm² = 1 Ω"
+   },
+   {
+    "entrada": {
+     "modo": "r",
+     "rho": 0.4,
+     "l": 0.5,
+     "s": 0.04
+    },
+    "esperado": 5,
+    "esperado_detalle": {
+     "r_ohm": 5
+    },
+    "origen": "A mano: 0,4·0,5/0,04 = 5 Ω"
+   }
+  ],
+  "calculadora": "resistividad_conductor",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "tema": {
+  "id": "calc-wire-resistance",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "resistividad_conductor__en-us",
+  "slug": "wire-resistance-resistivity-calculator",
+  "titulo_provisional": "Wire resistance calculator from resistivity, length and area",
+  "palabras_clave": [
+   "wire resistance calculator",
+   "resistivity formula",
+   "resistance of a wire",
+   "calculate resistivity",
+   "resistance length area",
+   "conductor resistance calculator",
+   "r = rho l over a"
+  ],
+  "grupo": "resistividad_conductor",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "dominios_nuevos": []
+}

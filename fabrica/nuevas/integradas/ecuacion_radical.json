@@ -1,0 +1,176 @@
+{
+ "formula": {
+  "id": "ecuacion_radical",
+  "descripcion": "Ecuaciones con una raíz: √(ax + b) = cx + d, descartando soluciones falsas.",
+  "fuente": "Comunidad de Madrid, Decreto 65/2022 (currículo de ESO), Matemáticas B, bloque Álgebra: «planteamiento y resolución de ecuaciones que contienen radicales o fracciones algebraicas»",
+  "url_fuente": "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Comunidad de Madrid, Decreto 65/2022 (currículo de ESO), Matemáticas B, bloque Álgebra: «planteamiento y resolución de ecuaciones que contienen radicales o fracciones algebraicas». https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF (leído el 26/12/2026)."
+  ],
+  "formula": "c²x² + (2cd − a)x + (d² − b) = 0; solo valen las raíces con cx + d ≥ 0.",
+  "verificado_el": "2026-12-26",
+  "modulo": "ecuacion_radical",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "a": 1,
+     "b": 7,
+     "c": 1,
+     "d": 1
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "n_candidatas": 2,
+     "n_soluciones": 1,
+     "n_falsas": 1,
+     "x1": 2,
+     "falsa": -3
+    },
+    "origen": "A mano: x + 7 = (x + 1)² da x² + x − 6 = 0, x = 2 (√9 = 3) o x = −3 (√4 = 2 ≠ −2)"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": 1,
+     "c": 1,
+     "d": -5
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "x1": 8,
+     "falsa": 3,
+     "n_falsas": 1
+    },
+    "origen": "A mano: x² − 11x + 24 = 0; x = 8: √9 = 3; x = 3: √4 ≠ −2"
+   },
+   {
+    "entrada": {
+     "a": 2,
+     "b": 3,
+     "c": 1,
+     "d": 0
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "x1": 3,
+     "falsa": -1,
+     "discriminante": 16
+    },
+    "origen": "A mano: 2x + 3 = x² da x = 3 o x = −1; −1 no cumple √1 = −1"
+   },
+   {
+    "entrada": {
+     "a": 5,
+     "b": -4,
+     "c": 1,
+     "d": 0
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "x1": 1,
+     "x2": 4,
+     "n_falsas": 0
+    },
+    "origen": "A mano: x² − 5x + 4 = 0, x = 1 (√1) y x = 4 (√16)"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": -1,
+     "c": 0,
+     "d": 3
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "x1": 10,
+     "n_falsas": 0
+    },
+    "origen": "A mano: √(x − 1) = 3 da x = 10"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": 0,
+     "c": 0,
+     "d": -2
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "n_candidatas": 1,
+     "n_soluciones": 0,
+     "falsa": 4
+    },
+    "origen": "Caso límite: √x = −2 no tiene solución; al elevar aparece x = 4"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": -5,
+     "c": 1,
+     "d": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "n_candidatas": 0,
+     "discriminante": -19
+    },
+    "origen": "A mano: x² − x + 5 = 0, discriminante 1 − 20 = −19"
+   },
+   {
+    "entrada": {
+     "a": 2,
+     "b": -1,
+     "c": 1,
+     "d": 0
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "x1": 1,
+     "n_candidatas": 1,
+     "discriminante": 0
+    },
+    "origen": "Caso límite, raíz doble: x² − 2x + 1 = 0, x = 1"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": -2,
+     "c": 1,
+     "d": -2
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "x1": 2,
+     "x2": 3,
+     "n_falsas": 0
+    },
+    "origen": "A mano: x² − 5x + 6 = 0; en x = 2 la derecha vale 0 (válida) y en x = 3 vale 1"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-ecuacion-radical",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "ecuacion_radical",
+  "slug": "calculadora-ecuaciones-con-raices",
+  "titulo_provisional": "Calculadora de ecuaciones con raíces (ecuaciones irracionales)",
+  "palabras_clave": [
+   "ecuaciones con raíces",
+   "ecuaciones irracionales calculadora",
+   "resolver ecuaciones con radicales",
+   "ecuaciones radicales paso a paso",
+   "soluciones falsas ecuaciones con raíces",
+   "raíz cuadrada igual a binomio",
+   "calculadora ecuaciones radicales"
+  ],
+  "grupo": "ecuacion_radical",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

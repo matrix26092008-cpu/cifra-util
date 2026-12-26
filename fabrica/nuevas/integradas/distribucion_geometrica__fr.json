@@ -1,0 +1,128 @@
+{
+ "formula": {
+  "id": "distribucion_geometrica__fr",
+  "descripcion": "Loi géométrique : probabilité du premier succès au rang k, cumulée, espérance et écart type.",
+  "fuente": "Ministère de l’Éducation nationale, programme de mathématiques complémentaires de terminale générale (2019, applicable jusqu’à la rentrée 2027) : « La loi géométrique est vue soit comme la distribution du premier succès dans un schéma de Bernoulli »",
+  "url_fuente": "https://eduscol.education.fr/document/24571/download",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Ministère de l’Éducation nationale, programme de mathématiques complémentaires de terminale générale (2019, applicable jusqu’à la rentrée 2027) : « La loi géométrique est vue soit comme la distribution du premier succès dans un schéma de Bernoulli ». https://eduscol.education.fr/document/24571/download (consulté le 26/12/2026).",
+   "NIST Dataplot Reference Manual, GEOPDF: «The geometric probability distribution is the distribution of the number of failures before obtaining the first success»; «mean of (1-p)/p and a standard deviation of sqrt((1-p)/p2)». https://www.itl.nist.gov/div898/software/dataplot/refman2/ch8/geopdf.pdf (consulté le 26/12/2026)."
+  ],
+  "formula": "P(X = k) = (1 − p)^(k − 1)·p; E(X) = 1/p; V(X) = (1 − p)/p².",
+  "verificado_el": "2026-12-26",
+  "modulo": "distribucion_geometrica",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "p": 0.5,
+     "k": 3
+    },
+    "esperado": 0.125,
+    "esperado_detalle": {
+     "como_mucho": 0.875,
+     "al_menos": 0.25,
+     "media": 2,
+     "varianza": 2
+    },
+    "origen": "A mano: (1/2)^3; 1 − 1/8; (1/2)^2"
+   },
+   {
+    "entrada": {
+     "p": 0.25,
+     "k": 4
+    },
+    "esperado": 0.10546875,
+    "esperado_detalle": {
+     "como_mucho": 0.68359375,
+     "al_menos": 0.421875,
+     "media": 4,
+     "varianza": 12,
+     "desviacion": 3.4641016151,
+     "fracasos_media": 3
+    },
+    "origen": "A mano: 27/256; 1 − 81/256; 27/64; media NIST de fracasos (1 − p)/p = 3, más 1"
+   },
+   {
+    "entrada": {
+     "p": 0.2,
+     "k": 1
+    },
+    "esperado": 0.2,
+    "esperado_detalle": {
+     "como_mucho": 0.2,
+     "al_menos": 1,
+     "media": 5,
+     "varianza": 20
+    },
+    "origen": "A mano: primer ensayo, P = p"
+   },
+   {
+    "entrada": {
+     "p": 0.1,
+     "k": 10
+    },
+    "esperado": 0.0387420489,
+    "esperado_detalle": {
+     "como_mucho": 0.6513215599,
+     "al_menos": 0.387420489,
+     "media": 10,
+     "varianza": 90
+    },
+    "origen": "A mano: 0,9^9 = 0,387420489 y 0,9^10 = 0,3486784401"
+   },
+   {
+    "entrada": {
+     "p": 1,
+     "k": 1
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "media": 1,
+     "varianza": 0,
+     "como_mucho": 1
+    },
+    "origen": "Caso límite p = 1: el primer ensayo siempre es éxito"
+   },
+   {
+    "entrada": {
+     "p": 1,
+     "k": 2
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "al_menos": 0,
+     "como_mucho": 1
+    },
+    "origen": "Caso límite p = 1: nunca hace falta un segundo ensayo"
+   }
+  ],
+  "calculadora": "distribucion_geometrica",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "tema": {
+  "id": "calc-distribucion-geometrica-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "distribucion_geometrica__fr",
+  "slug": "calculateur-loi-geometrique",
+  "titulo_provisional": "Calculatrice de loi géométrique : probabilité et espérance",
+  "palabras_clave": [
+   "calculatrice loi géométrique",
+   "loi géométrique",
+   "probabilité premier succès",
+   "espérance loi géométrique",
+   "écart type loi géométrique",
+   "loi géométrique cumulée",
+   "maths complémentaires loi géométrique"
+  ],
+  "grupo": "distribucion_geometrica",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "dominios_nuevos": []
+}

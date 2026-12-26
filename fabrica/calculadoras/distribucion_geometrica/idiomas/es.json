@@ -1,0 +1,53 @@
+{
+ "meta": {
+  "nombre_corto": "Distribución geométrica",
+  "app_categoria": "EducationalApplication",
+  "aviso_titulo": "Comprueba que el modelo geométrico encaja.",
+  "aviso_texto": "Hacen falta ensayos independientes con la misma probabilidad de éxito. Aquí X es el número del ensayo en el que sale el primer éxito; si cuentas solo los fracasos previos, resta 1 a X.",
+  "nota_metodo": "El manual NIST Dataplot define la distribución geométrica contando los fracasos antes del primer éxito, con media (1 − p)/p; contando los ensayos se suma 1 (media 1/p) y la desviación típica no cambia. Tu caso concreto puede variar.",
+  "formula_html": "P(X = k) = (1 − p)<sup>k−1</sup>·p; E(X) = 1/p; V(X) = (1 − p)/p<sup>2</sup>."
+ },
+ "t": {
+  "titulo": "Calcula probabilidades de la distribución geométrica",
+  "ejemplo": "Los valores son un ejemplo; cámbialos por los tuyos.",
+  "p": "Probabilidad de éxito en cada ensayo (p)",
+  "k": "Ensayo del primer éxito (k)",
+  "res": "Probabilidad exacta",
+  "res_k": "P(X = {k})",
+  "res_max": "Como muy tarde en el ensayo k, P(X ≤ k)",
+  "res_min": "En el ensayo k o después, P(X ≥ k)",
+  "res_media": "Media de ensayos, E(X)",
+  "res_fr": "Media de fracasos previos, E(X) − 1",
+  "res_var": "Varianza",
+  "res_dt": "Desviación típica",
+  "graf_titulo": "Probabilidad de cada ensayo",
+  "formula": "P(X = k) = (1 − p)^(k − 1) · p",
+  "nota": "Probabilidad de que el primer éxito llegue en el ensayo {k} con p = {p}: {pc} %"
+ },
+ "err": {
+  "p": "p debe estar entre 0,000001 y 1.",
+  "k": "k debe ser un número entero de 1 a 1.000.000."
+ },
+ "cfg": {
+  "campos": {
+   "p": {
+    "min": 1e-06,
+    "max": 1,
+    "valor": 0.2,
+    "step": "any",
+    "rmin": 0.01,
+    "rmax": 1,
+    "paso_rango": 0.01
+   },
+   "k": {
+    "min": 1,
+    "max": 1000000,
+    "valor": 3,
+    "step": 1,
+    "rmin": 1,
+    "rmax": 40,
+    "paso_rango": 1
+   }
+  }
+ }
+}
