@@ -17,7 +17,7 @@ Una viga, un raíl o el líquido de un tanque no miden lo mismo en enero que en 
 - **Superficial:** ΔA ≈ 2α·A₀·ΔT, para chapas y placas.
 - **Volumétrica:** ΔV = γ·V₀·ΔT, para líquidos y sólidos macizos.
 
-El coeficiente se introduce en millonésimas por kelvin, y el salto ΔT es la temperatura final menos la inicial.
+El coeficiente se introduce en millonésimas por kelvin, y el salto ΔT es la temperatura final menos la inicial. Al abrir la página verás un 10 en esa casilla: es un número de ejercicio, no el de un material, y hay que cambiarlo por el de tu tabla o enunciado.
 
 ### Una barra que se calienta y otra que se enfría
 

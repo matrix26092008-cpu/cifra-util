@@ -16,7 +16,7 @@ fecha: 2026-12-26
 - Surface : **ΔA ≈ 2α·A₀·ΔT**
 - Volume : **ΔV = γ·V₀·ΔT**
 
-α désigne le coefficient de dilatation linéaire, γ le coefficient volumique, et ΔT la température finale moins la température initiale. Les coefficients se saisissent en millionièmes par degré : taper 12 signifie douze millionièmes.
+α désigne le coefficient de dilatation linéaire, γ le coefficient volumique, et ΔT la température finale moins la température initiale. Les coefficients se saisissent en millionièmes par degré : taper 12 signifie douze millionièmes. Le 10 affiché à l’ouverture de la page n’est qu’une valeur d’exercice, sans lien avec un matériau réel : remplacez-le par votre propre donnée.
 
 ### Lire un résultat pas à pas
 

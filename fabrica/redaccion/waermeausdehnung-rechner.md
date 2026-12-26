@@ -18,7 +18,7 @@ Feste und flüssige Stoffe verändern ihre Abmessungen, wenn sich die Temperatur
 - **Fläche:** ΔA ≈ 2α·A₀·ΔT
 - **Volumen:** ΔV = γ·V₀·ΔT
 
-α heißt Längenausdehnungskoeffizient, γ Volumenausdehnungskoeffizient. Die Koeffizienten werden als Vielfache von 10^-6 pro Kelvin eingetragen. Eine Differenz in Kelvin ist zahlengleich mit einer in Grad Celsius.
+α heißt Längenausdehnungskoeffizient, γ Volumenausdehnungskoeffizient. Die Koeffizienten werden als Vielfache von 10^-6 pro Kelvin eingetragen. Die 10, die beim Öffnen der Seite im Feld steht, ist nur eine Übungszahl und gehört zu keinem Werkstoff; ersetzen Sie sie durch Ihren Wert. Eine Differenz in Kelvin ist zahlengleich mit einer in Grad Celsius.
 
 ### Beispiele zur Länge
 
