@@ -30,7 +30,7 @@ def detalle(valor, de, a):
         raise ValueError("valor")
     base = F(valor) * FACTOR[de]
     todas = {u: float(base / FACTOR[u]) for u in familia}
-    return {"resultado": todas[a], "todas": todas}
+    return {**todas, "resultado": todas[a], "todas": todas}
 
 
 def calcular(valor, de, a):

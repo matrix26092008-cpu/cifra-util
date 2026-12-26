@@ -14,6 +14,6 @@ function detalle(e){
   var todas={};
   ORDEN.forEach(function(u){var x=desdeKelvin(k,u);todas[u]=Math.abs(x)<1e-9?0:x;});
   todas[e.de]=v;
-  return {resultado:todas[e.a],todas:todas};
+  var r={resultado:todas[e.a],todas:todas};for(var k in todas)r[k]=todas[k];return r;
 }
 function calcular(e){var d=detalle(e);return d.error?null:d.resultado;}

@@ -12,6 +12,6 @@ function detalle(e){
   if(!(v>=0&&v<=LIMITE))return {error:'valor'};
   var base=v*FACTOR[e.de],todas={};
   FAMILIAS[f].forEach(function(u){todas[u]=base/FACTOR[u];});
-  return {resultado:todas[e.a],todas:todas};
+  var r={resultado:todas[e.a],todas:todas};for(var k in todas)r[k]=todas[k];return r;
 }
 function calcular(e){var d=detalle(e);return d.error?null:d.resultado;}

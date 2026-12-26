@@ -23,7 +23,7 @@ def detalle(valor, de, a):
         raise ValueError("valor")
     salida = {"C": k - F("273.15"), "F": k * F("1.8") - F("459.67"), "K": k, "R": k * F("1.8")}
     todas = {u: float(salida[u]) for u in ORDEN}
-    return {"resultado": todas[a], "todas": todas}
+    return {**todas, "resultado": todas[a], "todas": todas}
 
 
 def calcular(valor, de, a):
