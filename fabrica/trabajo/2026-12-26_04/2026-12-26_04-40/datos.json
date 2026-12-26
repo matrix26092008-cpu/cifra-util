@@ -1,0 +1,265 @@
+{
+ "calculadora": {
+  "id": "inecuacion_primer_grado__fr",
+  "calculadora": "inecuacion_primer_grado",
+  "idioma": "fr",
+  "pais": "FR",
+  "descripcion": "Inéquation du premier degré avec x dans les deux membres.",
+  "fuente": "Programme de mathématiques de seconde générale et technologique (BO n° 14 du 2 avril 2026) : « Donner l’ensemble des solutions d’une équation du premier degré […], d’une inéquation du premier degré du type a ⩾ b, a + x ⩾ b, ax + b ⩾ cx + d »",
+  "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2014%20du%202%20avril%202026-515432.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Programme de mathématiques de seconde générale et technologique (BO n° 14 du 2 avril 2026) : « Donner l’ensemble des solutions d’une équation du premier degré […], d’une inéquation du premier degré du type a ⩾ b, a + x ⩾ b, ax + b ⩾ cx + d ». https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2014%20du%202%20avril%202026-515432.pdf (lu le 26/12/2026)."
+  ],
+  "formula": "ax + b < cx + d ⇔ (a − c)x < d − b; al dividir entre a − c, si es negativo cambia el sentido. Si a = c, la solución es toda la recta o ninguna.",
+  "verificado_el": "2026-12-26",
+  "modulo": "inecuacion_primer_grado",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "a": 3,
+     "b": 2,
+     "c": 1,
+     "d": 8,
+     "signo": "lt"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "x1": 3,
+     "coef": 2,
+     "termino": 6,
+     "invierte": false,
+     "intervalos": [
+      [
+       null,
+       3,
+       false,
+       false
+      ]
+     ]
+    },
+    "origen": "A mano: 3x + 2 < x + 8 ⇔ 2x < 6 ⇔ x < 3"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": 5,
+     "c": 4,
+     "d": -1,
+     "signo": "le"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "x1": 2,
+     "coef": -3,
+     "termino": -6,
+     "invierte": true,
+     "signo_final": "ge",
+     "intervalos": [
+      [
+       2,
+       null,
+       true,
+       false
+      ]
+     ]
+    },
+    "origen": "A mano: x + 5 ≤ 4x − 1 ⇔ −3x ≤ −6 ⇔ x ≥ 2 (cambia el sentido)"
+   },
+   {
+    "entrada": {
+     "a": 5,
+     "b": -4,
+     "c": 2,
+     "d": 8,
+     "signo": "gt"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "x1": 4,
+     "intervalos": [
+      [
+       4,
+       null,
+       false,
+       false
+      ]
+     ]
+    },
+    "origen": "A mano: 5x − 4 > 2x + 8 ⇔ 3x > 12 ⇔ x > 4"
+   },
+   {
+    "entrada": {
+     "a": -2,
+     "b": 1,
+     "c": 3,
+     "d": 11,
+     "signo": "ge"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "x1": -2,
+     "signo_final": "le",
+     "intervalos": [
+      [
+       null,
+       -2,
+       false,
+       true
+      ]
+     ]
+    },
+    "origen": "A mano: −2x + 1 ≥ 3x + 11 ⇔ −5x ≥ 10 ⇔ x ≤ −2"
+   },
+   {
+    "entrada": {
+     "a": 0.5,
+     "b": 1,
+     "c": 0.2,
+     "d": 1.9,
+     "signo": "gt"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "x1": 3,
+     "intervalos": [
+      [
+       3,
+       null,
+       false,
+       false
+      ]
+     ]
+    },
+    "origen": "A mano: 0,3x > 0,9 ⇔ x > 3"
+   },
+   {
+    "entrada": {
+     "a": 0,
+     "b": 4,
+     "c": 2,
+     "d": 0,
+     "signo": "lt"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "x1": 2,
+     "intervalos": [
+      [
+       2,
+       null,
+       false,
+       false
+      ]
+     ]
+    },
+    "origen": "A mano: 4 < 2x ⇔ x > 2"
+   },
+   {
+    "entrada": {
+     "a": 2,
+     "b": 1,
+     "c": 2,
+     "d": 5,
+     "signo": "lt"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "forma": "reales",
+     "x1": null,
+     "intervalos": [
+      [
+       null,
+       null,
+       false,
+       false
+      ]
+     ]
+    },
+    "origen": "Límite: queda 1 < 5, cierto para todo x"
+   },
+   {
+    "entrada": {
+     "a": 2,
+     "b": 5,
+     "c": 2,
+     "d": 1,
+     "signo": "lt"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "forma": "vacio",
+     "x1": null,
+     "intervalos": []
+    },
+    "origen": "Límite: queda 5 < 1, falso"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": 3,
+     "c": 1,
+     "d": 3,
+     "signo": "le"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "forma": "reales"
+    },
+    "origen": "Límite: 3 ≤ 3 es cierto"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": 3,
+     "c": 1,
+     "d": 3,
+     "signo": "lt"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "forma": "vacio"
+    },
+    "origen": "Límite: 3 < 3 es falso"
+   }
+  ]
+ },
+ "cifras_citables": [
+  -6.0,
+  -5.0,
+  -4.0,
+  -3.0,
+  -2.0,
+  -1.0,
+  0.0,
+  0.2,
+  0.3,
+  0.5,
+  0.8999999999999999,
+  1.0,
+  1.9,
+  2.0,
+  3.0,
+  4.0,
+  5.0,
+  6.0,
+  8.0,
+  10.0,
+  11.0,
+  12.0,
+  14.0,
+  20.0,
+  26.0,
+  202.0,
+  2014.0,
+  2026.0,
+  202026.0,
+  515432.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-26"
+}

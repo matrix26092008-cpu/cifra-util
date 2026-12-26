@@ -1,0 +1,178 @@
+{
+ "calculadora": {
+  "id": "induccion_faraday__en-gb",
+  "descripcion": "Magnetic flux and mean induced emf (Faraday’s law).",
+  "fuente": "Department for Education, «GCE AS and A level subject content for biology, chemistry, physics and psychology», Physics, flux and electromagnetic induction: «Faraday’s and Lenz’s laws», «emf equals rate of change of magnetic flux linkage»",
+  "url_fuente": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Department for Education, «GCE AS and A level subject content for biology, chemistry, physics and psychology», Physics, flux and electromagnetic induction: «Faraday’s and Lenz’s laws», «emf equals rate of change of magnetic flux linkage». https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf (read on 26 December 2026)."
+  ],
+  "formula": "ε = −N·(Φ2 − Φ1)/Δt; Φ = B·A·cos θ",
+  "verificado_el": "2026-12-26",
+  "modulo": "induccion_faraday",
+  "avisos_obligatorios": [
+   "Your own circumstances may differ."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "b",
+     "n": 100,
+     "b1": 0,
+     "b2": 0.5,
+     "a": 100,
+     "ang": 0,
+     "dt": 0.1
+    },
+    "esperado": -5,
+    "origen": "A mano: Φ2 = 0,5 T·0,01 m² = 0,005 Wb; ε = −100·0,005/0,1 = −5 V",
+    "esperado_detalle": {
+     "phi1": 0,
+     "phi2": 0.005,
+     "ndphi": 0.5
+    }
+   },
+   {
+    "entrada": {
+     "modo": "b",
+     "n": 200,
+     "b1": 0.8,
+     "b2": 0.2,
+     "a": 0.05,
+     "uaf": "m2",
+     "ang": 60,
+     "dt": 20,
+     "udt": "ms"
+    },
+    "esperado": 150,
+    "origen": "A mano: cos 60° = 0,5; Φ1 = 0,8·0,05·0,5 = 0,02 Wb; Φ2 = 0,005 Wb; ε = 200·0,015/0,02 = 150 V",
+    "esperado_detalle": {
+     "phi1": 0.02,
+     "phi2": 0.005,
+     "dphi": -0.015
+    }
+   },
+   {
+    "entrada": {
+     "modo": "a",
+     "n": 50,
+     "b": 400,
+     "ubf": "mt",
+     "a1": 200,
+     "a2": 50,
+     "ang": 0,
+     "dt": 0.5
+    },
+    "esperado": 0.6,
+    "origen": "A mano: Φ1 = 0,4·0,02 = 0,008 Wb; Φ2 = 0,4·0,005 = 0,002 Wb; ε = 50·0,006/0,5 = 0,6 V",
+    "esperado_detalle": {
+     "phi1": 0.008,
+     "phi2": 0.002
+    }
+   },
+   {
+    "entrada": {
+     "modo": "f",
+     "n": 1,
+     "f1": 3,
+     "f2": 7,
+     "dt": 2,
+     "udt": "ms"
+    },
+    "esperado": -2,
+    "origen": "A mano: ΔΦ = 4 mWb; ε = −1·0,004/0,002 = −2 V",
+    "esperado_detalle": {
+     "dphi": 0.004,
+     "modulo_fem": 2
+    }
+   },
+   {
+    "entrada": {
+     "modo": "b",
+     "n": 300,
+     "b1": 0,
+     "b2": 1,
+     "a": 50,
+     "ang": 90,
+     "dt": 1
+    },
+    "esperado": 0,
+    "origen": "Límite: campo paralelo al plano de la espira (θ = 90°), no hay flujo",
+    "esperado_detalle": {
+     "phi2": 0
+    }
+   },
+   {
+    "entrada": {
+     "modo": "f",
+     "n": 500,
+     "f1": 0.02,
+     "f2": 0.02,
+     "uf1": "wb",
+     "uf2": "wb",
+     "dt": 1
+    },
+    "esperado": 0,
+    "origen": "Límite: flujo constante, no se induce fuerza electromotriz",
+    "esperado_detalle": {
+     "dphi": 0
+    }
+   }
+  ],
+  "calculadora": "induccion_faraday",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "cifras_citables": [
+  -5.0,
+  -3.0000000000000013,
+  -2.0,
+  -0.3,
+  -0.015000000000000006,
+  -0.015,
+  -0.006,
+  0.0,
+  0.002,
+  0.003,
+  0.004,
+  0.005,
+  0.005000000000000002,
+  0.006,
+  0.007,
+  0.008,
+  0.015,
+  0.015000000000000006,
+  0.02,
+  0.020000000000000007,
+  0.05,
+  0.1,
+  0.2,
+  0.3,
+  0.5,
+  0.6,
+  0.8,
+  1.0,
+  2.0,
+  3.0,
+  3.0000000000000013,
+  5.0,
+  7.0,
+  20.0,
+  26.0,
+  50.0,
+  60.0,
+  90.0,
+  100.0,
+  150.0,
+  150.00000000000006,
+  200.0,
+  300.0,
+  400.0,
+  500.0,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-26"
+}

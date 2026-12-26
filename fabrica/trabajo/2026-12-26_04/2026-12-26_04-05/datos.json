@@ -1,0 +1,156 @@
+{
+ "calculadora": {
+  "id": "campo_magnetico_conversion__en-us",
+  "descripcion": "Converts magnetic flux density between tesla and its submultiples, gauss, kilogauss, milligauss and gamma.",
+  "fuente": "NIST SP 811, Appendix B.8 (gauss and gamma to tesla); BIPM SI Brochure (tesla)",
+  "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "NIST SP 811, Appendix B.8 (opened and read on 26 December 2026): «gauss (Gs, G) → tesla (T) 1.0 E−04», «gamma (γ) → tesla (T) 1.0 E−09». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "NIST SP 811 (2008), Table 10 (opened and read on 26 December 2026): «CGS units with special names (not accepted for use with the SI by this Guide)», «gauss — 1 Gs corresponds to 10−4 T». https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+   "BIPM, SI Brochure, 9th edition (opened and read on 26 December 2026): «magnetic flux density — tesla — T — kg s−2 A−1». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+  ],
+  "formula": "1 T = 10,000 G; 1 G = 100 µT; 1 γ = 1 nT",
+  "verificado_el": "2026-12-26",
+  "modulo": "campo_magnetico_conversion",
+  "avisos_obligatorios": [
+   "Your own situation may differ."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "T",
+     "a": "G"
+    },
+    "esperado": 10000,
+    "origen": "1 G = 0,0001 T, luego 1 T = 10 000 G = 10 kG = 1000 mT",
+    "esperado_detalle": {
+     "mT": 1000,
+     "kG": 10
+    }
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "G",
+     "a": "uT"
+    },
+    "esperado": 100,
+    "origen": "0,0001 T = 100 µT = 0,1 mT = 1000 mG",
+    "esperado_detalle": {
+     "mT": 0.1,
+     "mG": 1000
+    }
+   },
+   {
+    "entrada": {
+     "valor": 50,
+     "de": "uT",
+     "a": "G"
+    },
+    "esperado": 0.5,
+    "origen": "50 µT / 100 = 0,5 G = 50 000 nT = 50 000 γ",
+    "esperado_detalle": {
+     "nT": 50000,
+     "gamma": 50000
+    }
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "gamma",
+     "a": "nT"
+    },
+    "esperado": 1,
+    "origen": "1 γ = 1 E-09 T = 1 nT (NIST B.8)"
+   },
+   {
+    "entrada": {
+     "valor": 3,
+     "de": "kG",
+     "a": "T"
+    },
+    "esperado": 0.3,
+    "origen": "3 kG = 3000 G = 0,3 T = 300 mT",
+    "esperado_detalle": {
+     "mT": 300
+    }
+   },
+   {
+    "entrada": {
+     "valor": 250,
+     "de": "mG",
+     "a": "uT"
+    },
+    "esperado": 25,
+    "origen": "250 mG = 0,25 G = 25 µT"
+   },
+   {
+    "entrada": {
+     "valor": 0,
+     "de": "T",
+     "a": "G"
+    },
+    "esperado": 0,
+    "origen": "Caso límite: campo nulo"
+   }
+  ],
+  "calculadora": "campo_magnetico_conversion",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "cifras_citables": [
+  0.0,
+  1e-09,
+  1e-08,
+  1e-06,
+  1e-05,
+  2.5e-05,
+  5e-05,
+  0.0001,
+  0.00025,
+  0.0005,
+  0.001,
+  0.01,
+  0.025,
+  0.05,
+  0.1,
+  0.25,
+  0.3,
+  0.5,
+  1.0,
+  2.0,
+  3.0,
+  4.0,
+  9.0,
+  10.0,
+  25.0,
+  26.0,
+  50.0,
+  100.0,
+  250.0,
+  300.0,
+  500.0,
+  811.0,
+  1000.0,
+  2008.0,
+  2026.0,
+  3000.0,
+  10000.0,
+  20126.0,
+  25000.0,
+  50000.0,
+  100000.0,
+  300000.0,
+  1000000.0,
+  3000000.0,
+  10000000.0,
+  41483022.0,
+  300000000.0,
+  1000000000.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-26"
+}

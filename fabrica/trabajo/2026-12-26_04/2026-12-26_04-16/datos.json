@@ -1,0 +1,162 @@
+{
+ "calculadora": {
+  "id": "dilatacion_termica__fr",
+  "descripcion": "Dilatation thermique linéaire, surfacique et volumique.",
+  "fuente": "Arrêté du 11 décembre 2020 (BTS Management économique de la construction, JORF du 31/01/2021) : « Utiliser le coefficient de dilatation thermique linéaire pour déterminer les variations des dimensions d’un objet parallélépipédique au cours d’une variation de température »",
+  "url_fuente": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/bts/bts-management-economique-de-la-construction-mec/13292-referentiel-bts-mec-joe-20210131-0027-0073.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Arrêté du 11 décembre 2020 (BTS Management économique de la construction, JORF du 31/01/2021) : « Utiliser le coefficient de dilatation thermique linéaire pour déterminer les variations des dimensions d’un objet parallélépipédique au cours d’une variation de température ». https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/bts/bts-management-economique-de-la-construction-mec/13292-referentiel-bts-mec-joe-20210131-0027-0073.pdf (lu le 26/12/2026).",
+   "Document d’accompagnement du BTS Travaux publics (avril 2023) : « Estimer les valeurs de dilatations linéaire, surfacique ou volumique d’un matériau ». https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/bts/bts-travaux-publics-tp/15643-document-daccompagnement-bts-tp-version-1-avril-2023.pdf (lu le 26/12/2026)."
+  ],
+  "formula": "ΔL = α·L₀·ΔT; ΔA ≈ 2α·A₀·ΔT; ΔV = γ·V₀·ΔT",
+  "verificado_el": "2026-12-26",
+  "modulo": "dilatacion_termica",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "lineal",
+     "x0": 10,
+     "coef": 12,
+     "dt": 50
+    },
+    "esperado": 6,
+    "esperado_detalle": {
+     "variacion": 0.006,
+     "final": 10.006,
+     "coef_usado": 12
+    },
+    "origen": "A mano: 12e-6·10·50 = 0,006 m = 6 mm"
+   },
+   {
+    "entrada": {
+     "modo": "lineal",
+     "x0": 25,
+     "coef": 20,
+     "dt": -40
+    },
+    "esperado": -20,
+    "esperado_detalle": {
+     "final": 24.98
+    },
+    "origen": "A mano: 20e-6·25·(−40) = −0,02 m = −20 mm; 25 − 0,02 = 24,98"
+   },
+   {
+    "entrada": {
+     "modo": "superficial",
+     "x0": 4,
+     "coef": 25,
+     "dt": 100
+    },
+    "esperado": 200,
+    "esperado_detalle": {
+     "variacion": 0.02,
+     "final": 4.02,
+     "coef_usado": 50
+    },
+    "origen": "A mano: 2·25e-6·4·100 = 0,02 m² = 200 cm²"
+   },
+   {
+    "entrada": {
+     "modo": "volumetrica",
+     "x0": 2,
+     "coef": 1000,
+     "dt": 30
+    },
+    "esperado": 60,
+    "esperado_detalle": {
+     "variacion": 0.06,
+     "final": 2.06,
+     "relativa": 3
+    },
+    "origen": "A mano: 1000e-6·2·30 = 0,06 m³ = 60 L; 3 %"
+   },
+   {
+    "entrada": {
+     "modo": "lineal",
+     "x0": 100,
+     "coef": 10,
+     "dt": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "final": 100
+    },
+    "origen": "Límite: sin cambio de temperatura no hay dilatación"
+   },
+   {
+    "entrada": {
+     "modo": "volumetrica",
+     "x0": 0.5,
+     "coef": 200,
+     "dt": 20
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "final": 0.502
+    },
+    "origen": "A mano: 200e-6·0,5·20 = 0,002 m³ = 2 L"
+   }
+  ],
+  "calculadora": "dilatacion_termica",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "cifras_citables": [
+  -40.0,
+  -20.0,
+  -0.08,
+  -0.02,
+  0.0,
+  0.002,
+  0.006,
+  0.019999999999999997,
+  0.02,
+  0.06,
+  0.060000000000000005,
+  0.08,
+  0.4,
+  0.49999999999999994,
+  0.5,
+  0.502,
+  1.0,
+  2.0,
+  2.06,
+  3.0,
+  4.0,
+  4.02,
+  6.0,
+  10.0,
+  10.006,
+  11.0,
+  12.0,
+  20.0,
+  24.98,
+  25.0,
+  26.0,
+  27.0,
+  30.0,
+  31.0,
+  40.0,
+  50.0,
+  60.0,
+  73.0,
+  100.0,
+  199.99999999999997,
+  200.0,
+  1000.0,
+  2020.0,
+  2021.0,
+  2023.0,
+  2026.0,
+  13292.0,
+  15643.0,
+  20210131.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-26"
+}
