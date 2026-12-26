@@ -1,0 +1,163 @@
+{
+ "calculadora": {
+  "id": "energia_libre_gibbs__en-gb",
+  "descripcion": "Works out ΔG = ΔH − TΔS, feasibility and the temperature where ΔG is zero.",
+  "fuente": "Qualifications Scotland, Advanced Higher Chemistry Course Specification (C813 77, from session 2026–27): «The change in free energy for a reaction is related to the enthalpy and entropy changes»",
+  "url_fuente": "https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-chemistry.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Qualifications Scotland (SQA), Advanced Higher Chemistry Course Specification, C813 77, valid from session 2026–27, «Reaction feasibility»: «The change in free energy for a reaction is related to the enthalpy and entropy changes» and «The temperatures at which a reaction may be feasible can be estimated». https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-chemistry.pdf (read on 25 December 2026).",
+   "NIST Chemistry WebBook (SRD 69), thermochemical data used in the example (read on 25 December 2026). https://webbook.nist.gov/cgi/cbook.cgi?ID=C7664417&Units=SI&Mask=1 ; https://webbook.nist.gov/cgi/cbook.cgi?ID=C7727379&Units=SI&Mask=1 ; https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&Units=SI&Mask=1"
+  ],
+  "formula": "ΔG = ΔH − T·ΔS/1000; T_eq = 1000·ΔH/ΔS",
+  "verificado_el": "2026-12-25",
+  "modulo": "energia_libre_gibbs",
+  "avisos_obligatorios": [
+   "Your own circumstances may differ."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "dh": -91.88,
+     "ds": -198.109,
+     "t": 298.15
+    },
+    "esperado": -32.8138,
+    "origen": "a mano, NIST: ΔS = 2·192,77 − 191,609 − 3·130,680 = −198,109; 298,15·(−198,109)/1000 = −59,0662; ΔG = −91,88 + 59,0662 = −32,8138; T = 91880/198,109 = 463,785",
+    "esperado_detalle": {
+     "teq": 463.785,
+     "signo": -1
+    }
+   },
+   {
+    "entrada": {
+     "dh": 178,
+     "ds": 161,
+     "t": 298
+    },
+    "esperado": 130.022,
+    "origen": "a mano (cifras de prueba): 298·0,161 = 47,978; 178 − 47,978 = 130,022; T = 178000/161 = 1105,590",
+    "esperado_detalle": {
+     "teq": 1105.59,
+     "signo": 1
+    }
+   },
+   {
+    "entrada": {
+     "dh": 178,
+     "ds": 161,
+     "t": 1200
+    },
+    "esperado": -15.2,
+    "origen": "a mano: 1200·0,161 = 193,2; 178 − 193,2 = −15,2",
+    "esperado_detalle": {
+     "signo": -1
+    }
+   },
+   {
+    "entrada": {
+     "dh": -100,
+     "ds": 50,
+     "t": 300
+    },
+    "esperado": -115,
+    "origen": "caso límite: ΔH<0 y ΔS>0, espontánea siempre: −100 − 15 = −115",
+    "esperado_detalle": {
+     "signo": -1
+    }
+   },
+   {
+    "entrada": {
+     "dh": 50,
+     "ds": -100,
+     "t": 400
+    },
+    "esperado": 90,
+    "origen": "caso límite: nunca espontánea: 50 + 40 = 90",
+    "esperado_detalle": {
+     "signo": 1
+    }
+   },
+   {
+    "entrada": {
+     "dh": 30,
+     "ds": 100,
+     "t": 300
+    },
+    "esperado": 0,
+    "origen": "caso límite en la temperatura de equilibrio: 30 − 300·0,1 = 0; T = 30000/100 = 300",
+    "esperado_detalle": {
+     "signo": 0,
+     "teq": 300
+    }
+   },
+   {
+    "entrada": {
+     "dh": 0,
+     "ds": 0,
+     "t": 100
+    },
+    "esperado": 0,
+    "origen": "caso límite: ΔH = ΔS = 0, ΔG = 0",
+    "esperado_detalle": {
+     "signo": 0
+    }
+   }
+  ],
+  "calculadora": "energia_libre_gibbs",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "cifras_citables": [
+  -198.109,
+  -115.0,
+  -100.0,
+  -91.88,
+  -59.06619835,
+  -40.0,
+  -32.813801649999995,
+  -32.8138,
+  -15.2,
+  -15.199999999999989,
+  -1.0,
+  0.0,
+  1.0,
+  15.0,
+  15.199999999999989,
+  15.2,
+  25.0,
+  27.0,
+  30.0,
+  32.8138,
+  32.813801649999995,
+  40.0,
+  47.978,
+  50.0,
+  59.06619835,
+  69.0,
+  77.0,
+  90.0,
+  91.88,
+  100.0,
+  115.0,
+  130.022,
+  161.0,
+  178.0,
+  193.2,
+  198.109,
+  298.0,
+  298.15,
+  300.0,
+  400.0,
+  463.785,
+  463.78508800710716,
+  1000.0,
+  1105.59,
+  1105.5900621118012,
+  1200.0,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}

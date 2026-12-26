@@ -1,0 +1,180 @@
+{
+ "calculadora": {
+  "id": "velocidad_escape_orbital",
+  "descripcion": "Velocidad de escape y velocidad orbital circular a partir de la masa, el radio y la altitud.",
+  "fuente": "Junta de Andalucía, Directrices y orientaciones de Física para las pruebas de acceso a la universidad, curso 2026-27: «Velocidad orbital, velocidad de escape, energía mecánica en la órbita circular, tercera ley de Kepler, periodo orbital»",
+  "url_fuente": "https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_fisica.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Junta de Andalucía, Directrices y orientaciones de Física para las pruebas de acceso a la universidad, curso 2026-27: «Velocidad orbital, velocidad de escape, energía mecánica en la órbita circular, tercera ley de Kepler, periodo orbital». https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_fisica.pdf (leído el 25/12/2026).",
+   "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), Física: «Leyes que se verifican en el movimiento planetario y extrapolación al movimiento de satélites y cuerpos celestes». https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521 (leído el 25/12/2026).",
+   "Constante de gravitación G = 6,67430·10⁻¹¹ m³·kg⁻¹·s⁻²: CODATA, NIST. https://physics.nist.gov/cgi-bin/cuu/Value?bg (leído el 25/12/2026).",
+   "Masas y radios medios de los planetas: NASA/JPL, «Planetary Physical Parameters». https://ssd.jpl.nasa.gov/planets/phys_par.html (leído el 25/12/2026)."
+  ],
+  "formula": "v_e = √(2·G·M/r); v_o = √(G·M/r); r = R + h",
+  "verificado_el": "2026-12-25",
+  "modulo": "velocidad_escape_orbital",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "m": 5.97217,
+     "r": 6371.0084
+    },
+    "esperado": 11.19,
+    "esperado_detalle": {
+     "orbital": 7.91
+    },
+    "origen": "Tierra: la tabla de NASA/JPL (Planetary Physical Parameters) da velocidad de escape 11,19 km/s con esa masa y radio medio; orbital = 11,19/√2 = 7,91"
+   },
+   {
+    "entrada": {
+     "m": 0.641691,
+     "r": 3389.5
+    },
+    "esperado": 5.03,
+    "esperado_detalle": {
+     "orbital": 3.555
+    },
+    "origen": "Marte: la tabla de NASA/JPL da 5,03 km/s; orbital = 5,027/√2 = 3,555"
+   },
+   {
+    "entrada": {
+     "m": 1898.125,
+     "r": 69911
+    },
+    "esperado": 60.2,
+    "esperado_detalle": {
+     "orbital": 42.57
+    },
+    "origen": "Júpiter: la tabla de NASA/JPL da 60,20 km/s; orbital = 60,20/√2 = 42,57"
+   },
+   {
+    "entrada": {
+     "m": 5.97217,
+     "r": 6371.0084,
+     "h": 19113.0252
+    },
+    "esperado": 5.593065,
+    "esperado_detalle": {
+     "distancia": 25484.0336
+    },
+    "origen": "h = 3R, luego r = 4R y la velocidad de escape es la mitad de la de la superficie: 11,18613/2 = 5,593065"
+   },
+   {
+    "entrada": {
+     "m": 5.97217,
+     "r": 6371.0084,
+     "h": 35786
+    },
+    "esperado": 4.348596,
+    "esperado_detalle": {
+     "orbital": 3.074922,
+     "periodo": 1435.702154
+    },
+    "origen": "Cálculo aparte con bc: GM = 6,67430e-11·5,97217e24; d = 42157008,4 m; √(2GM/d), √(GM/d) y 2πd/v"
+   },
+   {
+    "entrada": {
+     "m": 5.97217,
+     "r": 6371.0084,
+     "h": 400
+    },
+    "esperado": 10.850688,
+    "esperado_detalle": {
+     "orbital": 7.672595,
+     "periodo": 92.414412
+    },
+    "origen": "Órbita baja a 400 km, cálculo aparte con bc: d = 6771008,4 m"
+   },
+   {
+    "entrada": {
+     "m": 100,
+     "r": 1000
+    },
+    "esperado": 115.536142,
+    "esperado_detalle": {
+     "orbital": 81.696389,
+     "gravedad": 6674.3
+    },
+    "origen": "A mano: GM = 6,6743e-11·1e26 = 6,6743e15; g = GM/(1e6)² = 6674,3; v = √(GM/1e6) = 81696,4 m/s; escape = v·√2"
+   }
+  ]
+ },
+ "cifras_citables": [
+  0.22428401220748548,
+  0.6137641917412305,
+  0.641691,
+  1.281816200328637,
+  2.0,
+  3.0749216228412504,
+  3.074922,
+  3.554659587541593,
+  3.555,
+  3.727866878094518,
+  3.9548940927426055,
+  4.348595862256383,
+  4.348596,
+  5.027047798320873,
+  5.03,
+  5.5930648637058304,
+  5.593065,
+  5.97217,
+  6.6743,
+  7.672594856484741,
+  7.672595,
+  7.909788185485211,
+  7.91,
+  8.69423110326611,
+  9.820227067859689,
+  10.0,
+  10.850687704634773,
+  10.850688,
+  11.186129727411661,
+  11.19,
+  12.0,
+  25.0,
+  25.9202690025144,
+  27.0,
+  42.568907975596275,
+  42.57,
+  60.2,
+  60.20152699450046,
+  81.696389,
+  81.69638914909275,
+  84.34744696926029,
+  92.41441191983124,
+  92.414412,
+  99.85417766081196,
+  100.0,
+  115.53614153155712,
+  115.536142,
+  171.98145661541335,
+  243.0,
+  400.0,
+  674.7795757540823,
+  1000.0,
+  1435.7021536523753,
+  1435.702154,
+  1898.125,
+  2022.0,
+  2026.0,
+  2027.0,
+  3389.5,
+  5521.0,
+  6371.0084,
+  6674.299999999999,
+  6674.3,
+  6771.0084,
+  19113.0252,
+  25484.0336,
+  35786.0,
+  42157.0084,
+  69911.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}

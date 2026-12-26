@@ -1,0 +1,203 @@
+{
+ "calculadora": {
+  "id": "probabilidad_simple_compuesta",
+  "descripcion": "Probabilidad de dos sucesos independientes con la regla de Laplace: contrario, unión e intersección.",
+  "fuente": "Real Decreto 217/2022 (ESO), sentido estocástico: regla de Laplace en experimentos simples y compuestos; BOE",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Real Decreto 217/2022 (BOE-A-2022-4975), sentido estocástico: «Probabilidad: cálculo aplicando la regla de Laplace y técnicas de recuento en experimentos simples y compuestos (mediante diagramas de árbol, tablas…) y aplicación a la toma de decisiones fundamentadas.» https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975 (leído el 25/12/2026).",
+   "Real Decreto 243/2022 (BOE-A-2022-5521): «Cálculo de probabilidades en experimentos compuestos. Probabilidad condicionada e independencia de sucesos aleatorios.» https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521 (leído el 25/12/2026)."
+  ],
+  "formula": "P(A) = favorables/posibles; P(no A) = 1 − P(A); P(A∩B) = P(A)·P(B) (independientes); P(A∪B) = P(A) + P(B) − P(A∩B)",
+  "verificado_el": "2026-12-25",
+  "modulo": "probabilidad_simple_compuesta",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "favorables_a": 2,
+     "posibles_a": 6,
+     "favorables_b": 1,
+     "posibles_b": 2,
+     "que": "union"
+    },
+    "esperado": 66.666667,
+    "esperado_detalle": {
+     "p_a": 33.333333,
+     "p_b": 50,
+     "p_no_a": 66.666667,
+     "p_interseccion": 16.666667,
+     "p_ninguno": 33.333333,
+     "p_exactamente_uno": 50
+    },
+    "origen": "A mano: P(A)=1/3, P(B)=1/2; P(A∩B)=1/6; unión 1/3+1/2−1/6=2/3; ninguno 1−2/3=1/3; solo uno 2/3−1/6=1/2"
+   },
+   {
+    "entrada": {
+     "favorables_a": 2,
+     "posibles_a": 6,
+     "favorables_b": 1,
+     "posibles_b": 2,
+     "que": "interseccion"
+    },
+    "esperado": 16.666667,
+    "esperado_detalle": {
+     "p_union": 66.666667,
+     "p_solo_a": 16.666667,
+     "p_solo_b": 33.333333
+    },
+    "origen": "Recuento: 6·2=12 resultados; A y B en 2 (2/12), solo A en 2, solo B en 4"
+   },
+   {
+    "entrada": {
+     "favorables_a": 4,
+     "posibles_a": 40,
+     "favorables_b": 10,
+     "posibles_b": 40,
+     "que": "union"
+    },
+    "esperado": 32.5,
+    "esperado_detalle": {
+     "p_interseccion": 2.5,
+     "p_no_a": 90,
+     "p_no_b": 75
+    },
+    "origen": "Baraja de 40 con reposición (as; oros): 0,1+0,25−0,025=0,325"
+   },
+   {
+    "entrada": {
+     "favorables_a": 1,
+     "posibles_a": 2,
+     "favorables_b": 1,
+     "posibles_b": 2,
+     "que": "union"
+    },
+    "esperado": 75,
+    "esperado_detalle": {
+     "p_interseccion": 25,
+     "p_ninguno": 25
+    },
+    "origen": "Dos monedas: CC, CX, XC, XX; al menos una cara en 3 de 4"
+   },
+   {
+    "entrada": {
+     "favorables_a": 0,
+     "posibles_a": 6,
+     "favorables_b": 3,
+     "posibles_b": 6,
+     "que": "union"
+    },
+    "esperado": 50,
+    "esperado_detalle": {
+     "p_interseccion": 0,
+     "p_no_a": 100
+    },
+    "origen": "Límite: A imposible; unión = P(B)=1/2"
+   },
+   {
+    "entrada": {
+     "favorables_a": 6,
+     "posibles_a": 6,
+     "favorables_b": 1,
+     "posibles_b": 4,
+     "que": "interseccion"
+    },
+    "esperado": 25,
+    "esperado_detalle": {
+     "p_union": 100,
+     "p_no_a": 0,
+     "p_ninguno": 0
+    },
+    "origen": "Límite: A seguro; intersección = P(B)=1/4 y unión 1"
+   },
+   {
+    "entrada": {
+     "favorables_a": 13,
+     "posibles_a": 52,
+     "favorables_b": 4,
+     "posibles_b": 52,
+     "que": "interseccion"
+    },
+    "esperado": 1.923077,
+    "esperado_detalle": {
+     "p_union": 30.769231
+    },
+    "origen": "Baraja de 52, dos extracciones con reposición: (1/4)(1/13)=1/52; 1/4+1/13−1/52=16/52"
+   },
+   {
+    "entrada": {
+     "favorables_a": 1,
+     "posibles_a": 6,
+     "favorables_b": 1,
+     "posibles_b": 6,
+     "que": "union"
+    },
+    "esperado": 30.555556,
+    "esperado_detalle": {
+     "p_interseccion": 2.777778
+    },
+    "origen": "Dos dados: al menos un seis en 11 de 36; los dos en 1 de 36"
+   }
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  1.0,
+  1.9230769230769231,
+  1.923077,
+  2.0,
+  2.5,
+  2.7777777777777777,
+  2.777778,
+  3.0,
+  4.0,
+  5.769230769230769,
+  6.0,
+  7.5,
+  7.6923076923076925,
+  10.0,
+  12.0,
+  13.0,
+  13.88888888888889,
+  16.666666666666668,
+  16.666667,
+  22.5,
+  23.076923076923077,
+  25.0,
+  27.77777777777778,
+  28.846153846153847,
+  30.0,
+  30.555555555555557,
+  30.555556,
+  30.76923076923077,
+  30.769231,
+  32.5,
+  33.333333,
+  33.333333333333336,
+  40.0,
+  50.0,
+  52.0,
+  66.66666666666667,
+  66.666667,
+  67.5,
+  69.23076923076923,
+  69.44444444444444,
+  75.0,
+  83.33333333333333,
+  90.0,
+  92.3076923076923,
+  100.0,
+  217.0,
+  243.0,
+  2022.0,
+  2026.0,
+  4975.0,
+  5521.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}

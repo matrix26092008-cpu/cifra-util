@@ -1,0 +1,193 @@
+{
+ "calculadora": {
+  "id": "poligono_regular",
+  "descripcion": "Calcula ángulo interior, exterior y central, suma de ángulos, perímetro, apotema, radio y área de un polígono regular a partir del número de lados y del lado.",
+  "fuente": "Decreto 65/2022 de la Comunidad de Madrid (currículo de la ESO), Matemáticas: «Ángulos exteriores e interiores de un polígono. Medida y cálculo de ángulos en figuras planas» y «Diagonales, apotema y simetrías en polígonos regulares»",
+  "url_fuente": "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF",
+  "tipo_fuente": "oficial",
+  "formula": "α = (n − 2)·180°/n; β = γ = 360°/n; S = (n − 2)·180°; P = n·l; a = l/(2·tan(π/n)); R = l/(2·sen(π/n)); A = P·a/2",
+  "verificado_el": "2026-12-25",
+  "modulo": "poligono_regular",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "n": 3,
+     "lado": 2
+    },
+    "esperado": 60,
+    "esperado_detalle": {
+     "exterior": 120,
+     "central": 120,
+     "suma": 180,
+     "perimetro": 6,
+     "apotema": 0.57735,
+     "radio": 1.154701,
+     "area": 1.732051
+    },
+    "origen": "A mano: triángulo equilátero de lado 2; apotema = 1/√3, radio = 2/√3, área = √3"
+   },
+   {
+    "entrada": {
+     "n": 4,
+     "lado": 5
+    },
+    "esperado": 90,
+    "esperado_detalle": {
+     "exterior": 90,
+     "central": 90,
+     "suma": 360,
+     "perimetro": 20,
+     "apotema": 2.5,
+     "radio": 3.535534,
+     "area": 25
+    },
+    "origen": "A mano: cuadrado de lado 5; apotema 2,5, radio = 5√2/2, área 25"
+   },
+   {
+    "entrada": {
+     "n": 5,
+     "lado": 1
+    },
+    "esperado": 108,
+    "esperado_detalle": {
+     "exterior": 72,
+     "central": 72,
+     "suma": 540,
+     "perimetro": 5,
+     "apotema": 0.688191,
+     "radio": 0.850651,
+     "area": 1.720477
+    },
+    "origen": "A mano con radicales del pentágono: área = √(25+10√5)/4, apotema = √(25+10√5)/10, radio = √(50+10√5)/10"
+   },
+   {
+    "entrada": {
+     "n": 6,
+     "lado": 10
+    },
+    "esperado": 120,
+    "esperado_detalle": {
+     "exterior": 60,
+     "central": 60,
+     "suma": 720,
+     "perimetro": 60,
+     "apotema": 8.660254,
+     "radio": 10,
+     "area": 259.807621
+    },
+    "origen": "A mano: hexágono = seis triángulos equiláteros; apotema = 5√3, radio = 10, área = 150√3"
+   },
+   {
+    "entrada": {
+     "n": 8,
+     "lado": 1
+    },
+    "esperado": 135,
+    "esperado_detalle": {
+     "exterior": 45,
+     "central": 45,
+     "suma": 1080,
+     "perimetro": 8,
+     "apotema": 1.207107,
+     "radio": 1.306563,
+     "area": 4.828427
+    },
+    "origen": "A mano: octógono; apotema = (1+√2)/2, radio = √(4+2√2)/2, área = 2(1+√2)"
+   },
+   {
+    "entrada": {
+     "n": 12,
+     "lado": 1
+    },
+    "esperado": 150,
+    "esperado_detalle": {
+     "exterior": 30,
+     "central": 30,
+     "suma": 1800,
+     "perimetro": 12,
+     "apotema": 1.866025,
+     "radio": 1.931852,
+     "area": 11.196152
+    },
+    "origen": "A mano: dodecágono; apotema = (2+√3)/2, radio = (√6+√2)/2, área = 3(2+√3)"
+   }
+  ],
+  "referencias": [
+   "Decreto 65/2022 de la Comunidad de Madrid (currículo de la ESO), Matemáticas: «Ángulos exteriores e interiores de un polígono. Medida y cálculo de ángulos en figuras planas» y «Diagonales, apotema y simetrías en polígonos regulares». https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF (leído el 25/12/2026)."
+  ]
+ },
+ "cifras_citables": [
+  0.57735,
+  0.577350269189626,
+  0.6881909602355868,
+  0.688191,
+  0.8506508083520399,
+  0.850651,
+  1.0,
+  1.1547005383792517,
+  1.154701,
+  1.2071067811865475,
+  1.207107,
+  1.3065629648763766,
+  1.306563,
+  1.720477,
+  1.720477400588967,
+  1.7320508075688779,
+  1.732051,
+  1.866025,
+  1.8660254037844388,
+  1.9318516525781368,
+  1.931852,
+  2.0,
+  2.5,
+  2.5000000000000004,
+  3.0,
+  3.5355339059327378,
+  3.535534,
+  4.0,
+  4.828427,
+  4.82842712474619,
+  5.0,
+  6.0,
+  7.0,
+  8.0,
+  8.660254,
+  8.660254037844387,
+  10.0,
+  10.000000000000002,
+  11.196152,
+  11.196152422706632,
+  12.0,
+  20.0,
+  25.0,
+  25.000000000000004,
+  26.0,
+  30.0,
+  45.0,
+  60.0,
+  65.0,
+  72.0,
+  90.0,
+  108.0,
+  120.0,
+  135.0,
+  150.0,
+  180.0,
+  259.807621,
+  259.8076211353316,
+  360.0,
+  540.0,
+  720.0,
+  1080.0,
+  1800.0,
+  2022.0,
+  2026.0,
+  20220726.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}

@@ -1,0 +1,215 @@
+{
+ "calculadora": {
+  "id": "radiactividad_dosis_conversion__fr",
+  "descripcion": "Convertit les unités d’activité (Bq, Ci), de dose absorbée (Gy, rad) et d’équivalent de dose (Sv, rem), grandeur par grandeur.",
+  "fuente": "NIST SP 811, annexe B.8 (curie, rad, rem) et BIPM, SI Brochure (becquerel, gray, sievert)",
+  "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "NIST SP 811, annexe B.8 (ouvert et lu le 25/12/2026, en anglais): «curie (Ci) → becquerel (Bq): 3.7 E+10», «rad (absorbed dose) (rad) → gray (Gy): 1.0 E−02», «rem (rem) → sievert (Sv): 1.0 E−02». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "NIST SP 811 (2008), Table 9 (ouvert et lu le 25/12/2026, en anglais): «1 Ci = 3.7 x 10¹⁰ Bq», «1 rad = 1 cGy = 10−2 Gy», «1 rem = 1 cSv = 10−2 Sv». https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+   "BIPM, SI Brochure, 9th edition, Table 4 (ouvert et lu le 25/12/2026, en anglais): «activity referred to a radionuclide — becquerel», «absorbed dose, kerma — gray — J/kg», «dose equivalent — sievert — J/kg». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+  ],
+  "formula": "1 Ci = 3,7·10^10 Bq; 1 rad = 0,01 Gy; 1 rem = 0,01 Sv; préfixes du SI. Résultat = valeur · facteur(départ) / facteur(arrivée)",
+  "verificado_el": "2026-12-25",
+  "modulo": "radiactividad_dosis_conversion",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "magnitud": "actividad",
+     "valor": 1,
+     "de": "Ci",
+     "a": "Bq"
+    },
+    "esperado": 37000000000,
+    "esperado_detalle": {
+     "GBq": 37,
+     "MBq": 37000,
+     "kBq": 37000000,
+     "mCi": 1000,
+     "uCi": 1000000
+    },
+    "origen": "NIST: 1 Ci = 3,7·10^10 Bq = 37 GBq = 37 000 MBq; 1 Ci = 1000 mCi = 10^6 µCi"
+   },
+   {
+    "entrada": {
+     "magnitud": "actividad",
+     "valor": 37,
+     "de": "MBq",
+     "a": "mCi"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "Ci": 0.001,
+     "uCi": 1000,
+     "Bq": 37000000,
+     "GBq": 0.037
+    },
+    "origen": "37·10^6 / 3,7·10^10 = 0,001 Ci = 1 mCi"
+   },
+   {
+    "entrada": {
+     "magnitud": "actividad",
+     "valor": 100,
+     "de": "uCi",
+     "a": "MBq"
+    },
+    "esperado": 3.7,
+    "esperado_detalle": {
+     "kBq": 3700,
+     "Bq": 3700000,
+     "mCi": 0.1
+    },
+    "origen": "100·10^-6 · 3,7·10^10 = 3,7·10^6 Bq"
+   },
+   {
+    "entrada": {
+     "magnitud": "actividad",
+     "valor": 1000000000,
+     "de": "Bq",
+     "a": "Ci"
+    },
+    "esperado": 0.027027,
+    "esperado_detalle": {
+     "GBq": 1,
+     "mCi": 27.027027
+    },
+    "origen": "10^9 / 3,7·10^10 = 1/37 = 0,027027"
+   },
+   {
+    "entrada": {
+     "magnitud": "absorbida",
+     "valor": 2,
+     "de": "Gy",
+     "a": "rad"
+    },
+    "esperado": 200,
+    "esperado_detalle": {
+     "mGy": 2000,
+     "uGy": 2000000,
+     "mrad": 200000
+    },
+    "origen": "1 rad = 0,01 Gy: 2/0,01 = 200"
+   },
+   {
+    "entrada": {
+     "magnitud": "absorbida",
+     "valor": 250,
+     "de": "mrad",
+     "a": "mGy"
+    },
+    "esperado": 2.5,
+    "esperado_detalle": {
+     "Gy": 0.0025,
+     "rad": 0.25
+    },
+    "origen": "250 mrad = 0,25 rad = 0,0025 Gy"
+   },
+   {
+    "entrada": {
+     "magnitud": "equivalente",
+     "valor": 5,
+     "de": "mSv",
+     "a": "mrem"
+    },
+    "esperado": 500,
+    "esperado_detalle": {
+     "Sv": 0.005,
+     "rem": 0.5,
+     "uSv": 5000
+    },
+    "origen": "0,005 Sv / 0,01 = 0,5 rem = 500 mrem"
+   },
+   {
+    "entrada": {
+     "magnitud": "equivalente",
+     "valor": 1,
+     "de": "rem",
+     "a": "mSv"
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "Sv": 0.01,
+     "uSv": 10000,
+     "mrem": 1000
+    },
+    "origen": "1 rem = 0,01 Sv = 10 mSv"
+   },
+   {
+    "entrada": {
+     "magnitud": "actividad",
+     "valor": 0,
+     "de": "Bq",
+     "a": "Ci"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "MBq": 0
+    },
+    "origen": "Límite: cero"
+   }
+  ],
+  "calculadora": "radiactividad_dosis_conversion",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "cifras_citables": [
+  0.0,
+  0.0001,
+  0.001,
+  0.0025,
+  0.0037,
+  0.005,
+  0.01,
+  0.027027,
+  0.02702702702702703,
+  0.037,
+  0.1,
+  0.25,
+  0.5,
+  1.0,
+  2.0,
+  2.5,
+  3.0,
+  3.7,
+  4.0,
+  5.0,
+  9.0,
+  10.0,
+  12.0,
+  25.0,
+  27.027027,
+  27.027027027027028,
+  37.0,
+  100.0,
+  200.0,
+  250.0,
+  500.0,
+  811.0,
+  1000.0,
+  2000.0,
+  2008.0,
+  2026.0,
+  2500.0,
+  3700.0,
+  5000.0,
+  10000.0,
+  20126.0,
+  27027.027027027027,
+  37000.0,
+  200000.0,
+  1000000.0,
+  2000000.0,
+  3700000.0,
+  37000000.0,
+  41483022.0,
+  1000000000.0,
+  37000000000.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}

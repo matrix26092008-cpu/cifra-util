@@ -1,0 +1,219 @@
+{
+ "calculadora": {
+  "id": "efecto_fotoelectrico__en-us",
+  "descripcion": "Photoelectric effect: electron kinetic energy, work function, threshold frequency and stopping voltage.",
+  "fuente": "Indiana Department of Education, Indiana Academic Standards for Science, Physics II, HS-PSII-9.3: «describe the relationship between the frequency of a photon and the kinetic energy of an electron emitted through the photoelectric effect»",
+  "url_fuente": "https://media.doe.in.gov/news/physics-2-standards.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Indiana Department of Education, Indiana Academic Standards for Science, Physics II, HS-PSII-9.3: «describe the relationship between the frequency of a photon and the kinetic energy of an electron emitted through the photoelectric effect». https://media.doe.in.gov/news/physics-2-standards.pdf (read on December 25, 2026).",
+   "NIST, CODATA values: h = 6.626 070 15 × 10⁻³⁴ J Hz⁻¹. https://physics.nist.gov/cgi-bin/cuu/Value?h (read on December 26, 2026).",
+   "NIST, CODATA values: c = 299 792 458 m s⁻¹. https://physics.nist.gov/cgi-bin/cuu/Value?c (read on December 26, 2026).",
+   "NIST, CODATA values: e = 1.602 176 634 × 10⁻¹⁹ C. https://physics.nist.gov/cgi-bin/cuu/Value?e (read on December 26, 2026)."
+  ],
+  "formula": "h·f = W + Ec,máx; f0 = W/h; e·V = Ec,máx",
+  "verificado_el": "2026-12-26",
+  "modulo": "efecto_fotoelectrico",
+  "avisos_obligatorios": [
+   "Your own situation may differ."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "l",
+     "l": 400,
+     "met": "w",
+     "w": 2.3
+    },
+    "esperado": 0.7996049608300065,
+    "origen": "A mano: h·c/e = 1239,841984 eV·nm; /400 = 3,099605 eV; − 2,3 = 0,799605 eV",
+    "esperado_detalle": {
+     "ev": 3.0996049608300065,
+     "v_frenado": 0.7996049608300065,
+     "emite": true
+    }
+   },
+   {
+    "entrada": {
+     "modo": "f",
+     "f": 1000,
+     "met": "w",
+     "w": 2
+    },
+    "esperado": 2.135667696923859,
+    "origen": "A mano: h/e = 4,135667697·10⁻¹⁵ eV·s; ×10¹⁵ Hz = 4,135668 eV; − 2 = 2,135668 eV; f0 = 2/h·e = 483,597848 THz",
+    "esperado_detalle": {
+     "f0_thz": 483.59784841698365,
+     "emite": true
+    }
+   },
+   {
+    "entrada": {
+     "modo": "l",
+     "l": 700,
+     "met": "w",
+     "w": 2.3
+    },
+    "esperado": 0.0,
+    "origen": "Sin emisión: 1239,841984/700 = 1,771203 eV < 2,3 eV",
+    "esperado_detalle": {
+     "ev": 1.7712028347600037,
+     "emite": false,
+     "v_frenado": 0.0
+    }
+   },
+   {
+    "entrada": {
+     "modo": "f",
+     "f": 1200,
+     "met": "f0",
+     "f0": 500
+    },
+    "esperado": 2.8949673878467013,
+    "origen": "A mano: Ec = h·(1200 − 500) THz = 4,135667697·10⁻¹⁵ × 7·10¹⁴ = 2,894967 eV; W = h·f0 = 2,067834 eV",
+    "esperado_detalle": {
+     "w": 2.0678338484619294,
+     "f0_thz": 500.0
+    }
+   },
+   {
+    "entrada": {
+     "modo": "l",
+     "l": 250,
+     "met": "v",
+     "vs": 0.5
+    },
+    "esperado": 0.5,
+    "origen": "A mano: E = 1239,841984/250 = 4,959368 eV; W = E − 0,5 = 4,459368 eV",
+    "esperado_detalle": {
+     "w": 4.45936793732801,
+     "v_frenado": 0.5
+    }
+   },
+   {
+    "entrada": {
+     "modo": "f",
+     "f": 500,
+     "met": "f0",
+     "f0": 500
+    },
+    "esperado": 0.0,
+    "origen": "Límite: a la frecuencia umbral hay emisión con energía cinética nula",
+    "esperado_detalle": {
+     "emite": true,
+     "w": 2.0678338484619294
+    }
+   },
+   {
+    "entrada": {
+     "modo": "l",
+     "l": 200,
+     "met": "w",
+     "w": 6.4e-19,
+     "uw": "j"
+    },
+    "esperado": 2.204644114005125,
+    "origen": "Aparte en decimal: W = 6,4·10⁻¹⁹/1,602176634·10⁻¹⁹ = 3,994566 eV; E = 6,199210 eV; diferencia 2,204644 eV",
+    "esperado_detalle": {
+     "w": 3.994565807654888,
+     "ev": 6.199209921660013
+    }
+   },
+   {
+    "entrada": {
+     "modo": "l",
+     "l": 1e-10,
+     "ul": "m",
+     "met": "w",
+     "w": 4.5
+    },
+    "esperado": 12393.919843320025,
+    "origen": "A mano: 1239,841984/0,1 nm = 12398,419843 eV; − 4,5 = 12393,919843 eV",
+    "esperado_detalle": {
+     "l0_nm": 275.52044096266724
+    }
+   }
+  ],
+  "calculadora": "efecto_fotoelectrico",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "cifras_citables": [
+  0.0,
+  8.01088317e-20,
+  1.2811083846723218e-19,
+  3.421716882e-19,
+  3.532229285744643e-19,
+  4.638249104999999e-19,
+  6.4e-19,
+  1.985724877663629e-15,
+  1e-10,
+  0.09999999999999999,
+  0.5,
+  0.7996049608300065,
+  0.7996049608300067,
+  1.7712028347600037,
+  2.0,
+  2.0678338484619294,
+  2.135667696923859,
+  2.204644114005125,
+  2.3,
+  2.894967387846701,
+  2.8949673878467013,
+  3.0996049608300065,
+  3.994565807654888,
+  4.135667696923859,
+  4.459367937328009,
+  4.45936793732801,
+  4.5,
+  4.959367937328009,
+  4.96280123630863,
+  6.199209921660013,
+  9.0,
+  10.0,
+  15.0,
+  25.0,
+  26.0,
+  70.0,
+  176.0,
+  200.0,
+  249.82704833333332,
+  250.0,
+  250.00000000000003,
+  275.52044096266724,
+  278.0308783120728,
+  299.0,
+  299.79245799999995,
+  310.3821651795201,
+  400.0,
+  428.27493999999996,
+  458.0,
+  483.59784841698365,
+  500.0,
+  539.0617323182621,
+  556.1375256795311,
+  599.5849159999999,
+  619.9209921660013,
+  634.0,
+  700.0,
+  749.4811449999999,
+  792.0,
+  965.8817149709771,
+  1000.0,
+  1078.2703698957537,
+  1088.0951589382132,
+  1199.1698319999998,
+  1200.0,
+  1498.9622899999997,
+  1602.0,
+  2026.0,
+  6626.0,
+  12393.919843320025,
+  12393.919843320027,
+  12398.419843320027,
+  2997924.58
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-26"
+}

@@ -1,0 +1,301 @@
+{
+ "calculadora": {
+  "id": "fuerza_magnetica__fr",
+  "descripcion": "Force magnétique sur une charge en mouvement ou un conducteur rectiligne, et rayon de la trajectoire.",
+  "fuente": "Ministère de l’Enseignement supérieur, programme de physique-chimie de la classe préparatoire MPSI (BO spécial n° 1 du 11/02/2021) : « Force de Lorentz exercée sur une charge ponctuelle », « Déterminer le rayon de la trajectoire », « Résultante et puissance des forces de Laplace »",
+  "url_fuente": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/imported_files/documents/BOSPE1_MESRI_1378831.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Ministère de l’Enseignement supérieur, programme de physique-chimie de la classe préparatoire MPSI (BO spécial n° 1 du 11/02/2021) : « Force de Lorentz exercée sur une charge ponctuelle », « Déterminer le rayon de la trajectoire », « Résultante et puissance des forces de Laplace ». https://www.enseignementsup-recherche.gouv.fr/sites/default/files/imported_files/documents/BOSPE1_MESRI_1378831.pdf (lu le 25/12/2026).",
+   "NIST, valeurs CODATA : e = 1.602 176 634 × 10⁻¹⁹ C. https://physics.nist.gov/cgi-bin/cuu/Value?e (lu le 26/12/2026).",
+   "NIST, valeurs CODATA : mₑ = 9.109 383 7139 × 10⁻³¹ kg. https://physics.nist.gov/cgi-bin/cuu/Value?me (lu le 26/12/2026).",
+   "NIST, valeurs CODATA : mₚ = 1.672 621 925 95 × 10⁻²⁷ kg. https://physics.nist.gov/cgi-bin/cuu/Value?mp (lu le 26/12/2026).",
+   "NIST, valeurs CODATA : mᵤ = 1.660 539 068 92 × 10⁻²⁷ kg. https://physics.nist.gov/cgi-bin/cuu/Value?ukg (lu le 26/12/2026)."
+  ],
+  "formula": "F = |q| · v · B · sin θ ; F = B · |I| · L · sin θ ; r = m · v · sin θ / (|q| · B).",
+  "verificado_el": "2026-12-26",
+  "modulo": "fuerza_magnetica",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "q",
+     "q": 4,
+     "uq": "mc",
+     "v": 5000,
+     "b": 2,
+     "ang": 90
+    },
+    "esperado": 40.0,
+    "origen": "A mano: 4·10⁻³ C × 5000 m/s × 2 T × sen 90° = 40 N",
+    "esperado_detalle": {
+     "fmax": 40.0,
+     "r": null
+    }
+   },
+   {
+    "entrada": {
+     "modo": "q",
+     "q": -3,
+     "uq": "mc",
+     "v": 2,
+     "uv": "kms",
+     "b": 500,
+     "ub": "mt",
+     "ang": 30
+    },
+    "esperado": 1.5,
+    "origen": "A mano: |−3·10⁻³|×2000×0,5 = 3 N; sen 30° = 0,5 → 1,5 N",
+    "esperado_detalle": {
+     "fmax": 3.0,
+     "sen": 0.5
+    }
+   },
+   {
+    "entrada": {
+     "modo": "q",
+     "q": 2,
+     "uq": "c",
+     "v": 10,
+     "b": 3,
+     "ang": 0
+    },
+    "esperado": 0.0,
+    "origen": "Límite: velocidad paralela al campo, sen 0° = 0, no hay fuerza",
+    "esperado_detalle": {
+     "fmax": 60.0
+    }
+   },
+   {
+    "entrada": {
+     "modo": "q",
+     "q": 1,
+     "uq": "c",
+     "v": 100,
+     "b": 0.5,
+     "ang": 150
+    },
+    "esperado": 25.0,
+    "origen": "A mano: 1×100×0,5 = 50 N; sen 150° = 0,5 → 25 N",
+    "esperado_detalle": {
+     "fmax": 50.0
+    }
+   },
+   {
+    "entrada": {
+     "modo": "q",
+     "q": 5,
+     "uq": "mc",
+     "v": 1000,
+     "b": 2,
+     "ang": 90,
+     "m": 0.02
+    },
+    "esperado": 10.0,
+    "origen": "A mano: F = 0,005×1000×2 = 10 N; r = 0,02×1000/(0,005×2) = 2000 m",
+    "esperado_detalle": {
+     "r": 2000.0
+    }
+   },
+   {
+    "entrada": {
+     "modo": "q",
+     "q": 5,
+     "uq": "mc",
+     "v": 1000,
+     "b": 2,
+     "ang": 30,
+     "m": 0.02
+    },
+    "esperado": 5.0,
+    "origen": "A mano: F = 10×sen 30° = 5 N; radio de la hélice r = 0,02×1000×0,5/(0,005×2) = 1000 m",
+    "esperado_detalle": {
+     "r": 1000.0
+    }
+   },
+   {
+    "entrada": {
+     "modo": "q",
+     "q": 1,
+     "uq": "e",
+     "v": 1000000.0,
+     "b": 2,
+     "ub": "mt",
+     "ang": 90,
+     "m": 1,
+     "um": "mp"
+    },
+    "esperado": 3.204353268e-16,
+    "origen": "Protón (masa CODATA 1,67262192595·10⁻²⁷ kg), calculado aparte en decimal: r = m·v/(e·B) = 5,21984 m",
+    "esperado_detalle": {
+     "r": 5.219842464479481
+    }
+   },
+   {
+    "entrada": {
+     "modo": "q",
+     "q": -1,
+     "uq": "e",
+     "v": 10000000.0,
+     "b": 1,
+     "ub": "ut",
+     "ang": 90,
+     "m": 1,
+     "um": "me"
+    },
+    "esperado": 1.602176634e-18,
+    "origen": "Electrón (masa CODATA 9,1093837139·10⁻³¹ kg), calculado aparte en decimal: r = m·v/(e·B) = 56,8563 m",
+    "esperado_detalle": {
+     "r": 56.856301113051934
+    }
+   },
+   {
+    "entrada": {
+     "modo": "i",
+     "i": 10,
+     "l": 2,
+     "b": 0.5,
+     "ang": 90
+    },
+    "esperado": 10.0,
+    "origen": "A mano: B·I·L = 0,5×10×2 = 10 N",
+    "esperado_detalle": {
+     "fmax": 10.0,
+     "r": null
+    }
+   },
+   {
+    "entrada": {
+     "modo": "i",
+     "i": 4,
+     "l": 50,
+     "ul": "cm",
+     "b": 800,
+     "ub": "mt",
+     "ang": 30
+    },
+    "esperado": 0.8,
+    "origen": "A mano: 0,8×4×0,5 = 1,6 N; sen 30° = 0,5 → 0,8 N",
+    "esperado_detalle": {
+     "fmax": 1.6
+    }
+   },
+   {
+    "entrada": {
+     "modo": "i",
+     "i": -20,
+     "l": 3,
+     "b": 0.25,
+     "ang": 90
+    },
+    "esperado": 15.0,
+    "origen": "A mano: 0,25×|−20|×3 = 15 N (el signo de I solo cambia el sentido)"
+   },
+   {
+    "entrada": {
+     "modo": "i",
+     "i": 7,
+     "l": 2,
+     "b": 1,
+     "ang": 180
+    },
+    "esperado": 0.0,
+    "origen": "Límite: corriente antiparalela al campo, sen 180° = 0",
+    "esperado_detalle": {
+     "fmax": 14.0
+    }
+   },
+   {
+    "entrada": {
+     "modo": "i",
+     "i": 15,
+     "l": 1.2,
+     "b": 2,
+     "ang": 45
+    },
+    "esperado": 25.45584412271571,
+    "origen": "A mano: 2×15×1,2 = 36 N; × √2/2 = 25,4558 N"
+   }
+  ],
+  "calculadora": "fuerza_magnetica",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "cifras_citables": [
+  -20.0,
+  -3.0,
+  -1.0,
+  0.0,
+  1.602176634e-18,
+  3.204353268e-16,
+  0.02,
+  0.25,
+  0.49999999999999994,
+  0.5,
+  0.7071067811865475,
+  0.7999999999999999,
+  0.8,
+  1.0,
+  1.2,
+  1.4999999999999998,
+  1.5,
+  1.6,
+  2.0,
+  3.0,
+  4.0,
+  4.999999999999999,
+  5.0,
+  5.219842464479481,
+  7.0,
+  10.0,
+  11.0,
+  12.0,
+  14.0,
+  15.0,
+  20.0,
+  24.999999999999996,
+  25.0,
+  25.45584412271571,
+  26.0,
+  30.0,
+  36.0,
+  40.0,
+  45.0,
+  50.0,
+  56.856301113051934,
+  60.0,
+  68.0,
+  90.0,
+  92.0,
+  95.0,
+  100.0,
+  150.0,
+  176.0,
+  180.0,
+  383.0,
+  500.0,
+  539.0,
+  621.0,
+  634.0,
+  800.0,
+  925.0,
+  999.9999999999998,
+  1000.0,
+  1602.0,
+  1660.0,
+  1672.0,
+  2000.0,
+  2021.0,
+  2026.0,
+  5000.0,
+  7139.0,
+  9109.0,
+  1000000.0,
+  10000000.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-26"
+}

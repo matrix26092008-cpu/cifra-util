@@ -1,0 +1,164 @@
+{
+ "calculadora": {
+  "id": "entalpia_reaccion__de",
+  "descripcion": "Berechnet die Reaktionsenthalpie aus Bildungsenthalpien.",
+  "fuente": "LehrplanPLUS Bayern, Gymnasium Chemie 12: „indem sie die Formel zur Berechnung von Standard-Reaktionsenthalpien aus tabellierten molaren Standard-Bildungsenthalpien anwenden“",
+  "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/chemie/grundlegend",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "LehrplanPLUS Bayern, Gymnasium, Chemie 12: „charakterisieren Reaktionen als exo- oder endotherm, indem sie die Formel zur Berechnung von Standard-Reaktionsenthalpien aus tabellierten molaren Standard-Bildungsenthalpien anwenden“. https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/chemie/grundlegend (gelesen am 25.12.2026).",
+   "NIST Chemistry WebBook (SRD 69), thermochemische Daten des Beispiels (gelesen am 25.12.2026). https://webbook.nist.gov/cgi/cbook.cgi?ID=C74828&Units=SI&Mask=1 ; https://webbook.nist.gov/cgi/cbook.cgi?ID=C124389&Units=SI&Mask=1 ; https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Units=SI&Mask=2 ; https://webbook.nist.gov/cgi/cbook.cgi?ID=C7664417&Units=SI&Mask=1"
+  ],
+  "formula": "ΔH = Σ n·ΔfH(productos) − Σ n·ΔfH(reactivos); enlaces: ΔH = Σ n·E(rotos) − Σ n·E(formados)",
+  "verificado_el": "2026-12-25",
+  "modulo": "entalpia_reaccion",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "f",
+     "r1n": 1,
+     "r1h": -74.6,
+     "r2n": 2,
+     "r2h": 0,
+     "p1n": 1,
+     "p1h": -393.51,
+     "p2n": 2,
+     "p2h": -285.83
+    },
+    "esperado": -890.57,
+    "origen": "a mano, datos NIST: productos −393,51 + 2·(−285,83) = −965,17; reactivos −74,6; −965,17 − (−74,6) = −890,57",
+    "esperado_detalle": {
+     "suma_a": -74.6,
+     "suma_b": -965.17,
+     "tipo": 1
+    }
+   },
+   {
+    "entrada": {
+     "modo": "f",
+     "r1n": 1,
+     "r1h": 0,
+     "r2n": 3,
+     "r2h": 0,
+     "p1n": 2,
+     "p1h": -45.94
+    },
+    "esperado": -91.88,
+    "origen": "a mano, NIST: N2 + 3 H2 → 2 NH3; 2·(−45,94) = −91,88",
+    "esperado_detalle": {
+     "tipo": 1
+    }
+   },
+   {
+    "entrada": {
+     "modo": "f",
+     "r1n": 1,
+     "r1h": -100,
+     "p1n": 1,
+     "p1h": 50,
+     "p2n": 2,
+     "p2h": 25
+    },
+    "esperado": 200,
+    "origen": "a mano (cifras de prueba): (50 + 2·25) − (−100) = 200",
+    "esperado_detalle": {
+     "tipo": 2
+    }
+   },
+   {
+    "entrada": {
+     "modo": "f",
+     "r1n": 2,
+     "r1h": 10,
+     "p1n": 1,
+     "p1h": 20
+    },
+    "esperado": 0,
+    "origen": "caso límite: 20 − 2·10 = 0",
+    "esperado_detalle": {
+     "tipo": 0
+    }
+   },
+   {
+    "entrada": {
+     "modo": "f",
+     "r1n": 1,
+     "r1h": 0,
+     "r2n": 0.5,
+     "r2h": 0,
+     "p1n": 1,
+     "p1h": -285.83
+    },
+    "esperado": -285.83,
+    "origen": "a mano: coeficiente fraccionario; H2 + ½ O2 → H2O(l), −285,83 (NIST)"
+   },
+   {
+    "entrada": {
+     "modo": "f",
+     "r1n": 2,
+     "r1h": -50,
+     "r2n": 1,
+     "r2h": 30,
+     "p1n": 3,
+     "p1h": -120,
+     "p2n": 0,
+     "p2h": 999
+    },
+    "esperado": -290,
+    "origen": "a mano: productos 3·(−120) = −360; reactivos 2·(−50)+30 = −70; −360 − (−70) = −290; la fila con coeficiente 0 no cuenta"
+   }
+  ],
+  "calculadora": "entalpia_reaccion",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "cifras_citables": [
+  -965.17,
+  -890.57,
+  -890.5699999999999,
+  -393.51,
+  -360.0,
+  -290.0,
+  -285.83,
+  -120.0,
+  -100.0,
+  -91.88,
+  -74.6,
+  -70.0,
+  -50.0,
+  -45.94,
+  0.0,
+  0.5,
+  1.0,
+  2.0,
+  3.0,
+  10.0,
+  12.0,
+  20.0,
+  25.0,
+  30.0,
+  45.94,
+  50.0,
+  69.0,
+  70.0,
+  74.6,
+  91.88,
+  100.0,
+  120.0,
+  200.0,
+  285.83,
+  290.0,
+  360.0,
+  393.51,
+  890.5699999999999,
+  890.57,
+  965.17,
+  999.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-25"
+}
