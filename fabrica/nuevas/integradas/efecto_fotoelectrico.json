@@ -1,0 +1,159 @@
+{
+ "formula": {
+  "id": "efecto_fotoelectrico",
+  "descripcion": "Energía cinética máxima, trabajo de extracción, frecuencia umbral y potencial de frenado en el efecto fotoeléctrico.",
+  "fuente": "Comunidad de Madrid, Decreto 64/2022 (Bachillerato, BOCM 26/07/2022), Física: «Trabajo de extracción y energía cinética de los fotoelectrones en el efecto fotoeléctrico»",
+  "url_fuente": "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-1.PDF",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Comunidad de Madrid, Decreto 64/2022 (Bachillerato, BOCM 26/07/2022), Física: «Trabajo de extracción y energía cinética de los fotoelectrones en el efecto fotoeléctrico». https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-1.PDF (leído el 25/12/2026).",
+   "Orientaciones de la prueba de acceso a la universidad (Andalucía), Física, curso 2026-27: «balance energético en el efecto fotoeléctrico». https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_fisica.pdf (leído el 25/12/2026).",
+   "NIST, CODATA: h = 6.626 070 15 × 10⁻³⁴ J Hz⁻¹. https://physics.nist.gov/cgi-bin/cuu/Value?h (leído el 26/12/2026).",
+   "NIST, CODATA: c = 299 792 458 m s⁻¹. https://physics.nist.gov/cgi-bin/cuu/Value?c (leído el 26/12/2026).",
+   "NIST, CODATA: e = 1.602 176 634 × 10⁻¹⁹ C. https://physics.nist.gov/cgi-bin/cuu/Value?e (leído el 26/12/2026)."
+  ],
+  "formula": "h·f = W + Ec,máx; f0 = W/h; e·V = Ec,máx",
+  "verificado_el": "2026-12-26",
+  "modulo": "efecto_fotoelectrico",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "l",
+     "l": 400,
+     "met": "w",
+     "w": 2.3
+    },
+    "esperado": 0.7996049608300065,
+    "origen": "A mano: h·c/e = 1239,841984 eV·nm; /400 = 3,099605 eV; − 2,3 = 0,799605 eV",
+    "esperado_detalle": {
+     "ev": 3.0996049608300065,
+     "v_frenado": 0.7996049608300065,
+     "emite": true
+    }
+   },
+   {
+    "entrada": {
+     "modo": "f",
+     "f": 1000,
+     "met": "w",
+     "w": 2
+    },
+    "esperado": 2.135667696923859,
+    "origen": "A mano: h/e = 4,135667697·10⁻¹⁵ eV·s; ×10¹⁵ Hz = 4,135668 eV; − 2 = 2,135668 eV; f0 = 2/h·e = 483,597848 THz",
+    "esperado_detalle": {
+     "f0_thz": 483.59784841698365,
+     "emite": true
+    }
+   },
+   {
+    "entrada": {
+     "modo": "l",
+     "l": 700,
+     "met": "w",
+     "w": 2.3
+    },
+    "esperado": 0.0,
+    "origen": "Sin emisión: 1239,841984/700 = 1,771203 eV < 2,3 eV",
+    "esperado_detalle": {
+     "ev": 1.7712028347600037,
+     "emite": false,
+     "v_frenado": 0.0
+    }
+   },
+   {
+    "entrada": {
+     "modo": "f",
+     "f": 1200,
+     "met": "f0",
+     "f0": 500
+    },
+    "esperado": 2.8949673878467013,
+    "origen": "A mano: Ec = h·(1200 − 500) THz = 4,135667697·10⁻¹⁵ × 7·10¹⁴ = 2,894967 eV; W = h·f0 = 2,067834 eV",
+    "esperado_detalle": {
+     "w": 2.0678338484619294,
+     "f0_thz": 500.0
+    }
+   },
+   {
+    "entrada": {
+     "modo": "l",
+     "l": 250,
+     "met": "v",
+     "vs": 0.5
+    },
+    "esperado": 0.5,
+    "origen": "A mano: E = 1239,841984/250 = 4,959368 eV; W = E − 0,5 = 4,459368 eV",
+    "esperado_detalle": {
+     "w": 4.45936793732801,
+     "v_frenado": 0.5
+    }
+   },
+   {
+    "entrada": {
+     "modo": "f",
+     "f": 500,
+     "met": "f0",
+     "f0": 500
+    },
+    "esperado": 0.0,
+    "origen": "Límite: a la frecuencia umbral hay emisión con energía cinética nula",
+    "esperado_detalle": {
+     "emite": true,
+     "w": 2.0678338484619294
+    }
+   },
+   {
+    "entrada": {
+     "modo": "l",
+     "l": 200,
+     "met": "w",
+     "w": 6.4e-19,
+     "uw": "j"
+    },
+    "esperado": 2.204644114005125,
+    "origen": "Aparte en decimal: W = 6,4·10⁻¹⁹/1,602176634·10⁻¹⁹ = 3,994566 eV; E = 6,199210 eV; diferencia 2,204644 eV",
+    "esperado_detalle": {
+     "w": 3.994565807654888,
+     "ev": 6.199209921660013
+    }
+   },
+   {
+    "entrada": {
+     "modo": "l",
+     "l": 1e-10,
+     "ul": "m",
+     "met": "w",
+     "w": 4.5
+    },
+    "esperado": 12393.919843320025,
+    "origen": "A mano: 1239,841984/0,1 nm = 12398,419843 eV; − 4,5 = 12393,919843 eV",
+    "esperado_detalle": {
+     "l0_nm": 275.52044096266724
+    }
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-efecto-fotoelectrico",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "efecto_fotoelectrico",
+  "slug": "calculadora-efecto-fotoelectrico",
+  "titulo_provisional": "Calculadora del efecto fotoeléctrico",
+  "palabras_clave": [
+   "calculadora efecto fotoeléctrico",
+   "energía cinética máxima fotoelectrones",
+   "trabajo de extracción calculadora",
+   "frecuencia umbral calculadora",
+   "potencial de frenado calcular",
+   "efecto fotoeléctrico ejercicios"
+  ],
+  "grupo": "efecto_fotoelectrico",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

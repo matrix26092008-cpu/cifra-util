@@ -1,0 +1,131 @@
+{
+ "formula": {
+  "id": "energia_libre_gibbs__fr",
+  "descripcion": "Calcule ΔrG = ΔrH − T·ΔrS et la température d’inversion.",
+  "fuente": "Arrêté du 19-7-2021 (NOR ESRS2115656A), programme de chimie de seconde année de CPGE TPC : « Enthalpie de réaction, entropie de réaction, enthalpie libre de réaction ; grandeurs standard associées »",
+  "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/BO_34_MENJS_1418704.pdf-310296.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Bulletin officiel n° 34 du 16 septembre 2021, arrêté du 19-7-2021 (NOR ESRS2115656A), programme de chimie de CPGE TPC seconde année : « Enthalpie de réaction, entropie de réaction, enthalpie libre de réaction ; grandeurs standard associées » et « les enthalpies et entropies standard de réaction sont supposées indépendantes de la température ». https://www.education.gouv.fr/sites/default/files/document/BO_34_MENJS_1418704.pdf-310296.pdf (lu le 25/12/2026).",
+   "NIST Chemistry WebBook (SRD 69), données thermochimiques de l’exemple (consulté le 25/12/2026). https://webbook.nist.gov/cgi/cbook.cgi?ID=C7664417&Units=SI&Mask=1 ; https://webbook.nist.gov/cgi/cbook.cgi?ID=C7727379&Units=SI&Mask=1 ; https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&Units=SI&Mask=1"
+  ],
+  "formula": "ΔG = ΔH − T·ΔS/1000; T_eq = 1000·ΔH/ΔS",
+  "verificado_el": "2026-12-25",
+  "modulo": "energia_libre_gibbs",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "dh": -91.88,
+     "ds": -198.109,
+     "t": 298.15
+    },
+    "esperado": -32.8138,
+    "origen": "a mano, NIST: ΔS = 2·192,77 − 191,609 − 3·130,680 = −198,109; 298,15·(−198,109)/1000 = −59,0662; ΔG = −91,88 + 59,0662 = −32,8138; T = 91880/198,109 = 463,785",
+    "esperado_detalle": {
+     "teq": 463.785,
+     "signo": -1
+    }
+   },
+   {
+    "entrada": {
+     "dh": 178,
+     "ds": 161,
+     "t": 298
+    },
+    "esperado": 130.022,
+    "origen": "a mano (cifras de prueba): 298·0,161 = 47,978; 178 − 47,978 = 130,022; T = 178000/161 = 1105,590",
+    "esperado_detalle": {
+     "teq": 1105.59,
+     "signo": 1
+    }
+   },
+   {
+    "entrada": {
+     "dh": 178,
+     "ds": 161,
+     "t": 1200
+    },
+    "esperado": -15.2,
+    "origen": "a mano: 1200·0,161 = 193,2; 178 − 193,2 = −15,2",
+    "esperado_detalle": {
+     "signo": -1
+    }
+   },
+   {
+    "entrada": {
+     "dh": -100,
+     "ds": 50,
+     "t": 300
+    },
+    "esperado": -115,
+    "origen": "caso límite: ΔH<0 y ΔS>0, espontánea siempre: −100 − 15 = −115",
+    "esperado_detalle": {
+     "signo": -1
+    }
+   },
+   {
+    "entrada": {
+     "dh": 50,
+     "ds": -100,
+     "t": 400
+    },
+    "esperado": 90,
+    "origen": "caso límite: nunca espontánea: 50 + 40 = 90",
+    "esperado_detalle": {
+     "signo": 1
+    }
+   },
+   {
+    "entrada": {
+     "dh": 30,
+     "ds": 100,
+     "t": 300
+    },
+    "esperado": 0,
+    "origen": "caso límite en la temperatura de equilibrio: 30 − 300·0,1 = 0; T = 30000/100 = 300",
+    "esperado_detalle": {
+     "signo": 0,
+     "teq": 300
+    }
+   },
+   {
+    "entrada": {
+     "dh": 0,
+     "ds": 0,
+     "t": 100
+    },
+    "esperado": 0,
+    "origen": "caso límite: ΔH = ΔS = 0, ΔG = 0",
+    "esperado_detalle": {
+     "signo": 0
+    }
+   }
+  ],
+  "calculadora": "energia_libre_gibbs",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "tema": {
+  "id": "calc-energia-libre-gibbs-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "energia_libre_gibbs__fr",
+  "slug": "calculateur-enthalpie-libre",
+  "titulo_provisional": "Enthalpie libre de réaction : calculateur",
+  "palabras_clave": [
+   "enthalpie libre de réaction",
+   "calcul delta rG",
+   "température d'inversion",
+   "enthalpie libre de Gibbs",
+   "delta G = delta H - T delta S",
+   "calcul enthalpie libre standard"
+  ],
+  "grupo": "energia_libre_gibbs",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "dominios_nuevos": []
+}

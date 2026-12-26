@@ -1,0 +1,181 @@
+{
+ "formula": {
+  "id": "binomio_newton__en-gb",
+  "descripcion": "Binomial expansion of (ax + b)^n",
+  "fuente": "Department for Education, GCE AS and A level mathematics subject content, D1: «Understand and use the binomial expansion of (a + bx)n for positive integer n; the notations n! and nCr»",
+  "url_fuente": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Department for Education, GCE AS and A level mathematics subject content, D1: «Understand and use the binomial expansion of (a + bx)n for positive integer n; the notations n! and nCr». https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf (read 25/12/2026)."
+  ],
+  "formula": "(a·x + b)ⁿ = Σ C(n,k)·aᵏ·bⁿ⁻ᵏ·xᵏ, k = 0…n; C(n,k) es la fila n del triángulo de Pascal",
+  "verificado_el": "2026-12-25",
+  "modulo": "binomio_newton",
+  "avisos_obligatorios": [
+   "Your own circumstances may differ."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "a": 1,
+     "b": 1,
+     "n": 4,
+     "k": 2
+    },
+    "esperado": 6,
+    "origen": "(x+1)⁴: fila 4 del triángulo de Pascal 1 4 6 4 1; suma 16",
+    "esperado_detalle": {
+     "binomial": 6,
+     "suma": 16,
+     "terminos": 5,
+     "c4": 1,
+     "c3": 4,
+     "c1": 4,
+     "c0": 1
+    }
+   },
+   {
+    "entrada": {
+     "a": 2,
+     "b": 3,
+     "n": 3,
+     "k": 2
+    },
+    "esperado": 36,
+    "origen": "(2x+3)³ a mano: 8x³+36x²+54x+27; suma 125=5³",
+    "esperado_detalle": {
+     "binomial": 3,
+     "suma": 125,
+     "c3": 8,
+     "c1": 54,
+     "c0": 27
+    }
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": -2,
+     "n": 5,
+     "k": 3
+    },
+    "esperado": 40,
+    "origen": "(x−2)⁵: x⁵−10x⁴+40x³−80x²+80x−32; suma (−1)⁵=−1",
+    "esperado_detalle": {
+     "binomial": 10,
+     "suma": -1,
+     "c4": -10,
+     "c2": -80,
+     "c1": 80,
+     "c0": -32
+    }
+   },
+   {
+    "entrada": {
+     "a": 3,
+     "b": -1,
+     "n": 4,
+     "k": 4
+    },
+    "esperado": 81,
+    "origen": "(3x−1)⁴: 81x⁴−108x³+54x²−12x+1; suma 2⁴=16",
+    "esperado_detalle": {
+     "binomial": 1,
+     "suma": 16,
+     "c3": -108,
+     "c2": 54,
+     "c1": -12,
+     "c0": 1
+    }
+   },
+   {
+    "entrada": {
+     "a": 5,
+     "b": 7,
+     "n": 0,
+     "k": 0
+    },
+    "esperado": 1,
+    "origen": "Exponente 0: el desarrollo es 1",
+    "esperado_detalle": {
+     "suma": 1,
+     "terminos": 1,
+     "c0": 1,
+     "c1": 0
+    }
+   },
+   {
+    "entrada": {
+     "a": 0.5,
+     "b": 1,
+     "n": 2,
+     "k": 1
+    },
+    "esperado": 1,
+    "origen": "(0,5x+1)² = 0,25x²+x+1; suma 1,5²=2,25",
+    "esperado_detalle": {
+     "binomial": 2,
+     "suma": 2.25,
+     "c2": 0.25,
+     "c0": 1
+    }
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": 1,
+     "n": 10,
+     "k": 5
+    },
+    "esperado": 252,
+    "origen": "C(10,5)=10·9·8·7·6/120=252; suma 2¹⁰=1024",
+    "esperado_detalle": {
+     "binomial": 252,
+     "suma": 1024,
+     "terminos": 11,
+     "c10": 1,
+     "c9": 10,
+     "c8": 45
+    }
+   },
+   {
+    "entrada": {
+     "a": 0,
+     "b": 2,
+     "n": 3,
+     "k": 0
+    },
+    "esperado": 8,
+    "origen": "a=0: (0x+2)³=8",
+    "esperado_detalle": {
+     "suma": 8,
+     "c3": 0,
+     "c1": 0
+    }
+   }
+  ],
+  "calculadora": "binomio_newton",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "tema": {
+  "id": "calc-binomio-newton-uk",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "binomio_newton__en-gb",
+  "slug": "binomial-expansion-calculator-uk",
+  "titulo_provisional": "Binomial expansion calculator for (ax + b) to the power n",
+  "palabras_clave": [
+   "binomial expansion a level",
+   "expand (a+bx)^n calculator",
+   "binomial expansion calculator uk",
+   "nCr binomial expansion",
+   "pascals triangle expansion",
+   "coefficient of x^2 binomial",
+   "a level maths binomial"
+  ],
+  "grupo": "binomio_newton",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "dominios_nuevos": []
+}
