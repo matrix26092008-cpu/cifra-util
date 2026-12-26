@@ -6,6 +6,12 @@
 <title>Regla del 72: en cuántos años se duplica tu capital</title>
 <meta name="description" content="Calcula en cuántos años se duplica un capital con la regla del 72 y compáralo con el resultado exacto del interés compuesto para cada tipo anual.">
 <link rel="canonical" href="https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-regla-del-72-duplicar-dinero/">
+<link rel="alternate" hreflang="es-ES" href="https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-regla-del-72-duplicar-dinero/">
+<link rel="alternate" hreflang="en-US" href="https://cifra-util.matrix26092008.workers.dev/en-us/calculators/rule-of-72-calculator/">
+<link rel="alternate" hreflang="de-DE" href="https://cifra-util.matrix26092008.workers.dev/de/rechner/regel-der-72-rechner/">
+<link rel="alternate" hreflang="fr-FR" href="https://cifra-util.matrix26092008.workers.dev/fr/calculateurs/calculateur-regle-de-72/">
+<link rel="alternate" hreflang="it-IT" href="https://cifra-util.matrix26092008.workers.dev/it/calcolatori/calcolatore-regola-del-72/">
+<link rel="alternate" hreflang="x-default" href="https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-regla-del-72-duplicar-dinero/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Cifra Útil">
@@ -397,7 +403,7 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
 <h3>Cómo usarla con criterio</h3>
 <p>La regla te sirve para comparar ideas, no para planificar. Te ayuda a ver por ejemplo que duplicar con un 3 % exige bastante más tiempo que con un 6 %, y que una diferencia de tipo pequeña cambia mucho el horizonte. Si necesitas una cifra para decidir algo, usa el valor exacto que muestra la calculadora, no la aproximación.</p>
 <h3>Límites</h3>
-<p>1. Supone un tipo constante todos los años, con intereses que se reinvierten. 2. No descuenta comisiones, impuestos ni inflación, así que el dinero «duplicado» no equivale a poder adquisitivo duplicado. 3. Los tipos que escribes son hipótesis tuyas: la herramienta no te indica qué rentabilidad esperar de ningún producto. 4. Es una pieza didáctica, y la propia Investor.gov, de la SEC estadounidense, la presenta como una estimación rápida.</p>
+<ol><li>Supone un tipo constante todos los años, con intereses que se reinvierten.</li><li>No descuenta comisiones, impuestos ni inflación, así que el dinero «duplicado» no equivale a poder adquisitivo duplicado.</li><li>Los tipos que escribes son hipótesis tuyas: la herramienta no te indica qué rentabilidad esperar de ningún producto.</li><li>Es una pieza didáctica, y la propia Investor.gov, de la SEC estadounidense, la presenta como una estimación rápida.</li></ol>
   </div>
 </section>
 
@@ -420,7 +426,7 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
     <p><strong>Cifra Útil</strong> · Herramientas con datos oficiales sobre vivienda, pensiones e impuestos.</p>
     <p>Origen de los datos: Ministerio de Vivienda y Agenda Urbana · Elaboración propia con datos extraídos del sitio web del INE: www.ine.es.</p>
     <p>Esta web no está vinculada a ningún organismo público ni cuenta con su patrocinio o aprobación. Sin cookies y sin peticiones a otros servidores: todos los cálculos se hacen en tu navegador.</p>
-    <p class="pie__meta">Datos actualizados por la fuente: 16/12/2026 · Página generada: 16/12/2026 · <a href="../../como-calculamos.html">Cómo calculamos</a> · <a href="../../fuentes-y-licencias.html">Fuentes y licencias</a> · <a href="../../aviso-legal.html">Aviso legal</a> · <a href="../../privacidad.html">Privacidad</a></p>
+    <p class="pie__meta">Datos actualizados por la fuente: 16/12/2026 · Página generada: 26/12/2026 · <a href="../../como-calculamos.html">Cómo calculamos</a> · <a href="../../fuentes-y-licencias.html">Fuentes y licencias</a> · <a href="../../aviso-legal.html">Aviso legal</a> · <a href="../../privacidad.html">Privacidad</a></p>
   </div>
 </footer>
 
@@ -547,7 +553,7 @@ function interactivo(cont,svgW,n,xDe,cb){
 }
 
 (function(){
-  var ids=['tasa'],voz=null;
+  var ids=['tasa'],voz=null,PCT=CFG.pct!==undefined?CFG.pct:' %';
   ids.forEach(iniciarCampo);parametrosUrl(ids);ids.forEach(sincronizar);
   function barras(tabla){
     var W=640,H=250,ml=52,mr=8,mt=10,mb=28,t=tabla.length,max=0;
@@ -574,7 +580,7 @@ function interactivo(cont,svgW,n,xDe,cb){
     $('r-exacto').textContent=fmt(d.exacto,2)+' '+T('anios_abrev');
     $('r-dif').textContent=(d.diferencia>0?'+':'')+fmt(d.diferencia,2)+' '+T('anios_abrev');
     barras(d.tabla);
-    $('r-tabla').innerHTML=d.tabla.map(function(r){return '<tr><td>'+fmt(r.tasa,0)+' %</td><td class="n">'+fmt(r.aproximado,1)+'</td><td class="n">'+fmt(r.exacto,1)+'</td></tr>';}).join('');
+    $('r-tabla').innerHTML=d.tabla.map(function(r){return '<tr><td>'+fmt(r.tasa,0)+PCT+'</td><td class="n">'+fmt(r.aproximado,1)+'</td><td class="n">'+fmt(r.exacto,1)+'</td></tr>';}).join('');
     clearTimeout(voz);voz=setTimeout(function(){$('r-voz').textContent=T('voz',{t:fmt(+$('c-tasa').value,2),a:fmt(d.aproximado,1),e:fmt(d.exacto,1)});},700);
   }
   ids.forEach(function(k){ligarCampo(k,pintar);});

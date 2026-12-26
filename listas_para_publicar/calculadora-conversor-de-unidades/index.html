@@ -6,6 +6,12 @@
 <title>Conversor de unidades: pulgadas, libras, galones y °F</title>
 <meta name="description" content="Convierte longitud, masa, volumen y temperatura entre el SI y las unidades usuales (pulgada, pie, milla, libra, onza, galón, °F) con factores exactos.">
 <link rel="canonical" href="https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-conversor-de-unidades/">
+<link rel="alternate" hreflang="es-ES" href="https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-conversor-de-unidades/">
+<link rel="alternate" hreflang="en-US" href="https://cifra-util.matrix26092008.workers.dev/en-us/calculators/unit-converter/">
+<link rel="alternate" hreflang="de-DE" href="https://cifra-util.matrix26092008.workers.dev/de/rechner/einheitenumrechner/">
+<link rel="alternate" hreflang="fr-FR" href="https://cifra-util.matrix26092008.workers.dev/fr/calculateurs/convertisseur-unites/">
+<link rel="alternate" hreflang="it-IT" href="https://cifra-util.matrix26092008.workers.dev/it/calcolatori/convertitore-unita-di-misura/">
+<link rel="alternate" hreflang="x-default" href="https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-conversor-de-unidades/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Cifra Útil">
@@ -395,7 +401,7 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
 <h3>Ejemplos resueltos</h3>
 <ul><li>Un kilómetro son 39.370,08 pulgadas.</li><li>Una maratón de 26,2 millas equivale a 42.164,81 metros.</li><li>Cien kilos son 220,46 libras.</li><li>2,5 galones de EE. UU. son 9,46 litros, y 10 litros dan 338,14 onzas líquidas.</li><li>Una libra son 16 onzas, y 72 pulgadas son 6 pies.</li><li>100 °C son 212 °F; 98,6 °F son 37 °C; y -40 °C coincide con -40 °F, el único punto donde las dos escalas se cruzan.</li><li>El cero absoluto, 0 K, es -273,15 °C.</li></ul>
 <h3>Qué conviene tener presente</h3>
-<p>1. Los factores son exactos, pero la pantalla redondea a dos decimales; si necesitas más precisión, trabaja con el factor completo. 2. Las unidades de volumen son las de EE. UU. El galón imperial del Reino Unido es otro, y esta herramienta no lo contempla. 3. Solo se convierte dentro de la misma magnitud: no puedes pasar kilos a litros, porque eso depende de la densidad de cada sustancia. 4. No comprueba que el valor sea razonable. Una temperatura por debajo del cero absoluto se calcula igual, aunque físicamente no exista.</p>
+<ol><li>Los factores son exactos, pero la pantalla redondea a dos decimales; si necesitas más precisión, trabaja con el factor completo.</li><li>Las unidades de volumen son las de EE. UU. El galón imperial del Reino Unido es otro, y esta herramienta no lo contempla.</li><li>Solo se convierte dentro de la misma magnitud: no puedes pasar kilos a litros, porque eso depende de la densidad de cada sustancia.</li><li>No comprueba que el valor sea razonable. Una temperatura por debajo del cero absoluto se calcula igual, aunque físicamente no exista.</li></ol>
 <p>Para un uso profesional, como ingeniería, laboratorio o comercio, contrasta el resultado con la norma aplicable a tu sector.</p>
   </div>
 </section>
@@ -421,7 +427,7 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
     <p><strong>Cifra Útil</strong> · Herramientas con datos oficiales sobre vivienda, pensiones e impuestos.</p>
     <p>Origen de los datos: Ministerio de Vivienda y Agenda Urbana · Elaboración propia con datos extraídos del sitio web del INE: www.ine.es.</p>
     <p>Esta web no está vinculada a ningún organismo público ni cuenta con su patrocinio o aprobación. Sin cookies y sin peticiones a otros servidores: todos los cálculos se hacen en tu navegador.</p>
-    <p class="pie__meta">Datos actualizados por la fuente: 16/12/2026 · Página generada: 16/12/2026 · <a href="../../como-calculamos.html">Cómo calculamos</a> · <a href="../../fuentes-y-licencias.html">Fuentes y licencias</a> · <a href="../../aviso-legal.html">Aviso legal</a> · <a href="../../privacidad.html">Privacidad</a></p>
+    <p class="pie__meta">Datos actualizados por la fuente: 16/12/2026 · Página generada: 26/12/2026 · <a href="../../como-calculamos.html">Cómo calculamos</a> · <a href="../../fuentes-y-licencias.html">Fuentes y licencias</a> · <a href="../../aviso-legal.html">Aviso legal</a> · <a href="../../privacidad.html">Privacidad</a></p>
   </div>
 </footer>
 
@@ -568,7 +574,7 @@ function interactivo(cont,svgW,n,xDe,cb){
 
 (function(){
   var ids=['valor','de','a'],voz=null;
-  var EJ={longitud:{v:10,de:'km',a:'mi'},masa:{v:70,de:'kg',a:'lb'},volumen:{v:3,de:'gal',a:'L'},temperatura:{v:20,de:'C',a:'F'}};
+  var EJ=CFG.ejemplos||{longitud:{v:10,de:'km',a:'mi'},masa:{v:70,de:'kg',a:'lb'},volumen:{v:3,de:'gal',a:'L'},temperatura:{v:20,de:'C',a:'F'}};
   function mag(){var r=document.querySelector('input[name="magnitud"]:checked');return r?r.value:'longitud';}
   function llenar(sel,m,sel_v){var h='';Object.keys(UNIDADES[m]).forEach(function(u){h+='<option value="'+u+'">'+escapar(T('u_'+u))+'</option>';});sel.innerHTML=h;sel.value=sel_v;}
   function aplicarMag(m,ej){

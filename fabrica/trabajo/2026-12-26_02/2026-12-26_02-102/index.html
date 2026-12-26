@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decimal to Fraction Converter, with Recurring Decimals</title>
+<meta name="description" content="Change a terminating or recurring decimal into a fraction in its simplest form, or turn a fraction into a decimal with its mixed number and recurring digits.">
+<link rel="canonical" href="https://cifra-util.matrix26092008.workers.dev/en-gb/calculators/decimal-to-fraction-calculator-uk/">
+<link rel="alternate" hreflang="es-ES" href="https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-decimal-a-fraccion/">
+<link rel="alternate" hreflang="en-US" href="https://cifra-util.matrix26092008.workers.dev/en-us/calculators/decimal-to-fraction-calculator/">
+<link rel="alternate" hreflang="de-DE" href="https://cifra-util.matrix26092008.workers.dev/de/rechner/dezimalzahl-in-bruch-umrechnen/">
+<link rel="alternate" hreflang="fr-FR" href="https://cifra-util.matrix26092008.workers.dev/fr/calculateurs/calculatrice-decimal-fraction/">
+<link rel="alternate" hreflang="it-IT" href="https://cifra-util.matrix26092008.workers.dev/it/calcolatori/calcolatore-decimale-frazione/">
+<link rel="alternate" hreflang="en-GB" href="https://cifra-util.matrix26092008.workers.dev/en-gb/calculators/decimal-to-fraction-calculator-uk/">
+<link rel="alternate" hreflang="x-default" href="https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-decimal-a-fraccion/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Cifra Útil">
+<meta property="og:title" content="Decimal to Fraction Converter, with Recurring Decimals">
+<meta property="og:description" content="Change a terminating or recurring decimal into a fraction in its simplest form, or turn a fraction into a decimal with its mixed number and recurring digits.">
+<meta property="og:url" content="https://cifra-util.matrix26092008.workers.dev/en-gb/calculators/decimal-to-fraction-calculator-uk/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculators", "item": "https://cifra-util.matrix26092008.workers.dev/en-gb/calculators/"}, {"@type": "ListItem", "position": 2, "name": "Decimal to Fraction Calculator, Including Recurring Decimals", "item": "https://cifra-util.matrix26092008.workers.dev/en-gb/calculators/decimal-to-fraction-calculator-uk/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Decimal to Fraction Converter, with Recurring Decimals", "url": "https://cifra-util.matrix26092008.workers.dev/en-gb/calculators/decimal-to-fraction-calculator-uk/", "description": "Change a terminating or recurring decimal into a fraction in its simplest form, or turn a fraction into a decimal with its mixed number and recurring digits.", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "en-GB", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}}</script>
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<script>/* tema antes de pintar: evita el parpadeo. Se guarda en localStorage (no es una cookie). */
+(function(){try{var t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<style>
+/* ===== Tokens ===== */
+:root{
+  color-scheme: light;
+  --fondo:#f6f7f9; --superficie:#ffffff; --superficie-2:#f0f2f5; --borde:#dfe3e8; --borde-fuerte:#c5ccd5;
+  --texto:#191919; --texto-2:#555b63; --texto-3:#737a83;
+  --acento:#1b64be; --acento-suave:#e6f0fc; --acento-texto:#ffffff;
+  --aviso-fondo:#fff6db; --aviso-borde:#e0a800; --aviso-texto:#4d3800;
+  --ok:#0a7a28; --mal:#b42318;
+  --serie-1:#257de0; --serie-2:#f47230; --serie-3:#00b894; --serie-4:#f2a600;
+  --barra:#c9d1db; --rejilla:#e9ecf0;
+  --radio:12px; --radio-s:8px; --sombra:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+  --fuente: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --fondo:#121416; --superficie:#191b1e; --superficie-2:#22252a; --borde:#2f343a; --borde-fuerte:#444b53;
+    --texto:#efefef; --texto-2:#b4bac2; --texto-3:#9c9c9c;
+    --acento:#5aa2f2; --acento-suave:#17304f; --acento-texto:#0b1420;
+    --aviso-fondo:#2e2507; --aviso-borde:#d29b00; --aviso-texto:#ffe39a;
+    --ok:#4cc26a; --mal:#ff8a80;
+    --serie-1:#338ced; --serie-2:#e76624; --serie-3:#00a888; --serie-4:#d28e05;
+    --barra:#3a4048; --rejilla:#262a2f;
+    --sombra:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --fondo:#121416; --superficie:#191b1e; --superficie-2:#22252a; --borde:#2f343a; --borde-fuerte:#444b53;
+  --texto:#efefef; --texto-2:#b4bac2; --texto-3:#9c9c9c;
+  --acento:#5aa2f2; --acento-suave:#17304f; --acento-texto:#0b1420;
+  --aviso-fondo:#2e2507; --aviso-borde:#d29b00; --aviso-texto:#ffe39a;
+  --ok:#4cc26a; --mal:#ff8a80;
+  --serie-1:#338ced; --serie-2:#e76624; --serie-3:#00a888; --serie-4:#d28e05;
+  --barra:#3a4048; --rejilla:#262a2f;
+  --sombra:0 1px 2px rgba(0,0,0,.4);
+}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.55 var(--fuente)}
+a{color:var(--acento)}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(1.6rem,1.1rem + 2vw,2.3rem);letter-spacing:-.01em}
+h2{font-size:1.3rem}
+h3{font-size:1.05rem}
+p{margin:0 0 .8em}
+small,.peq{font-size:.85rem}
+.contenedor{width:min(1120px,100% - 2rem);margin-inline:auto}
+.saltar{position:absolute;left:-999px;top:0;background:var(--acento);color:var(--acento-texto);padding:.5rem 1rem;z-index:10}
+.saltar:focus{left:1rem}
+:focus-visible{outline:3px solid var(--acento);outline-offset:2px;border-radius:4px}
+.oculto-visual{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+
+/* ===== Cabecera / pie ===== */
+.cabecera{background:var(--superficie);border-bottom:1px solid var(--borde);position:sticky;top:0;z-index:5}
+.cabecera__fila{display:flex;align-items:center;gap:1rem;min-height:56px}
+.marca{display:flex;align-items:center;gap:.5rem;font-weight:700;color:var(--texto);text-decoration:none;font-size:1.05rem}
+.marca svg{fill:var(--acento)}
+.nav{display:flex;gap:1rem;margin-left:auto;flex-wrap:wrap}
+.nav a{color:var(--texto-2);text-decoration:none;font-size:.95rem}
+.nav a:hover{color:var(--texto)}
+.boton-tema{border:1px solid var(--borde);background:var(--superficie-2);color:var(--texto);border-radius:999px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer}
+.boton-tema svg{fill:currentColor;stroke:currentColor}
+.ico-luna{display:none}
+:root[data-theme="dark"] .ico-sol{display:none} :root[data-theme="dark"] .ico-luna{display:block}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ico-sol{display:none}:root:not([data-theme="light"]) .ico-luna{display:block}}
+@media (max-width:640px){.nav{display:none}.boton-tema{margin-left:auto}}
+.pie{margin-top:3rem;border-top:1px solid var(--borde);background:var(--superficie);color:var(--texto-2);font-size:.9rem;padding:1.5rem 0}
+.pie__meta{color:var(--texto-3)}
+.hueco-anuncio[hidden],.banner-cookies[hidden]{display:none!important}
+.hueco-anuncio{min-height:90px;margin:1rem auto;width:min(1120px,100% - 2rem);border:1px dashed var(--borde-fuerte);border-radius:var(--radio-s)}
+.banner-cookies{position:fixed;inset:auto 1rem 1rem 1rem;background:var(--superficie);border:1px solid var(--borde);padding:1rem;border-radius:var(--radio);box-shadow:var(--sombra);display:flex;gap:1rem;align-items:center}
+
+/* ===== Componentes ===== */
+.cabeza-pagina{padding:2rem 0 1rem}
+.cabeza-pagina .entradilla{color:var(--texto-2);font-size:1.08rem;max-width:62ch}
+.migas{font-size:.85rem;color:var(--texto-3);margin-bottom:.6rem}
+.migas a{color:var(--texto-3)}
+.aviso{display:flex;gap:.8rem;align-items:flex-start;background:var(--aviso-fondo);border:1px solid var(--aviso-borde);border-left-width:6px;color:var(--aviso-texto);border-radius:var(--radio-s);padding:.9rem 1rem;margin:1rem 0}
+.aviso svg{flex:none;fill:currentColor;margin-top:2px}
+.aviso strong{font-size:1.05rem}
+.aviso p{margin:.2rem 0 0}
+.tarjeta{background:var(--superficie);border:1px solid var(--borde);border-radius:var(--radio);padding:1.25rem;box-shadow:var(--sombra)}
+.seccion{margin-top:1.5rem}
+.seccion > h2{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.seccion > h2 .sub{font-size:.9rem;font-weight:400;color:var(--texto-3)}
+.rejilla{display:grid;gap:1rem}
+.rejilla-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.rejilla-4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+label,.etiqueta{display:block;font-size:.85rem;font-weight:600;color:var(--texto-2);margin-bottom:.3rem}
+select,input[type="number"]{width:100%;font:inherit;color:var(--texto);background:var(--superficie);border:1px solid var(--borde-fuerte);border-radius:var(--radio-s);padding:.55rem .7rem;min-height:44px}
+select:disabled{opacity:.6}
+.ayuda{font-size:.8rem;color:var(--texto-3);margin-top:.3rem}
+.segmentado{display:inline-flex;border:1px solid var(--borde-fuerte);border-radius:var(--radio-s);overflow:hidden;flex-wrap:wrap}
+.segmentado button{font:inherit;font-size:.9rem;border:0;background:var(--superficie);color:var(--texto-2);padding:.45rem .8rem;cursor:pointer;min-height:38px}
+.segmentado button+button{border-left:1px solid var(--borde-fuerte)}
+.segmentado button[aria-pressed="true"]{background:var(--acento);color:var(--acento-texto)}
+.boton{font:inherit;border:1px solid var(--borde-fuerte);background:var(--superficie-2);color:var(--texto);border-radius:var(--radio-s);padding:.5rem .9rem;cursor:pointer;min-height:40px}
+.boton:hover{border-color:var(--acento)}
+.cifra{font-size:clamp(1.8rem,1.3rem + 1.6vw,2.4rem);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.cifra .ud{font-size:.5em;font-weight:600;color:var(--texto-2);margin-left:.2rem}
+.dato-meta{font-size:.82rem;color:var(--texto-3);margin-top:.5rem}
+.dato-meta a{color:var(--texto-3)}
+.cambio{display:inline-block;font-weight:600;font-size:.9rem;margin-top:.4rem}
+.cambio.sube{color:var(--ok)} .cambio.baja{color:var(--mal)}
+.chip{display:inline-block;font-size:.75rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;background:var(--superficie-2);color:var(--texto-2);border:1px solid var(--borde)}
+.chip.alerta{background:var(--aviso-fondo);color:var(--aviso-texto);border-color:var(--aviso-borde)}
+.estimacion{border:2px solid var(--aviso-borde)}
+.estimacion .resultado{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.1rem);font-weight:700}
+.formula{font-family:var(--mono);font-size:.85rem;background:var(--superficie-2);border-radius:6px;padding:.4rem .6rem;display:inline-block;margin-top:.4rem;color:var(--texto-2)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--borde);vertical-align:top}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:var(--texto-3);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.mia td{background:var(--acento-suave);font-weight:600}
+.tabla-scroll{overflow-x:auto}
+details{margin-top:.8rem}
+summary{cursor:pointer;color:var(--acento);font-weight:600}
+.leyenda{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.88rem;color:var(--texto-2);margin:.2rem 0 .6rem}
+.leyenda span{display:inline-flex;align-items:center;gap:.4rem}
+.leyenda i{display:inline-block;width:14px;height:3px;border-radius:2px}
+.grafico{position:relative}
+.grafico svg{display:block;width:100%;height:auto;overflow:visible}
+.grafico .eje text{fill:var(--texto-3);font-size:11px}
+.grafico .rejilla-l{stroke:var(--rejilla);stroke-width:1}
+.grafico .linea{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.grafico .etq-fin{font-size:11px;font-weight:600;fill:var(--texto-2)}
+.grafico .cruz{stroke:var(--texto-3);stroke-width:1;stroke-dasharray:3 3}
+.tooltip{position:absolute;pointer-events:none;background:var(--superficie);border:1px solid var(--borde-fuerte);border-radius:var(--radio-s);box-shadow:var(--sombra);padding:.5rem .65rem;font-size:.82rem;min-width:160px;z-index:3}
+.tooltip[hidden]{display:none}
+.tooltip b{display:block;margin-bottom:.2rem}
+.tooltip .fila{display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.tooltip .fila i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:.35rem;vertical-align:middle}
+.ranking{list-style:none;margin:0;padding:0;columns:2 320px;column-gap:2rem}
+.ranking li{display:grid;grid-template-columns:1.6rem minmax(7rem,9.5rem) 1fr auto;align-items:center;gap:.5rem;padding:.18rem 0;font-size:.86rem;break-inside:avoid}
+.ranking .pos{color:var(--texto-3);text-align:right;font-variant-numeric:tabular-nums}
+.ranking .nom{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ranking .barra{height:10px;border-radius:0 4px 4px 0;background:var(--barra);min-width:2px}
+.ranking li.mia .barra{background:var(--serie-1)}
+.ranking li.mia{font-weight:700}
+.ranking .val{font-variant-numeric:tabular-nums;color:var(--texto-2)}
+.lista-fuentes li{margin-bottom:.6rem}
+.tarjetas-herr{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.tarjeta-herr{display:block;text-decoration:none;color:inherit}
+.tarjeta-herr:hover{border-color:var(--acento)}
+.pronto{opacity:.65}
+@media print{.cabecera,.boton-tema,.pie,.hueco-anuncio{display:none}.tarjeta{box-shadow:none}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.lista-analisis{columns:2 260px;column-gap:2rem;padding-left:1.1rem;margin:.4rem 0 0}
+.lista-analisis li{break-inside:avoid;margin:.2rem 0}
+
+/* Nota de método: discreta, pequeña y en color neutro (sin iconos ni alarmas) */
+.nota-metodo{font-size:.82rem;color:var(--texto-suave,#667);margin:.7rem 0 0;line-height:1.45}
+.nota-metodo a{color:inherit}
+.relacionadas ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))}
+
+/* Calculadora de las páginas de zona */
+.calc-fila{display:flex;flex-wrap:wrap;gap:1rem}
+.calc-campo{display:flex;flex-direction:column;gap:.35rem;flex:1 1 14rem;font-size:.9rem;color:var(--texto-2)}
+.calc-campo input,.calc-campo select{font:inherit;font-size:1rem;padding:.6rem .7rem;border:1px solid var(--borde);border-radius:.5rem;background:var(--superficie);color:var(--texto)}
+.calc-res{margin:1rem 0 .2rem;font-size:1rem}
+.calc-res strong{display:block;font-size:2rem;line-height:1.15;color:var(--texto)}
+
+/* Calculadoras de la fábrica (fabrica/calculadoras/) */
+.calc-error{margin:1rem 0 0;padding:.7rem .9rem;border-radius:var(--radio-s);background:var(--aviso-fondo);border:1px solid var(--aviso-borde);color:var(--aviso-texto);font-size:.95rem}
+.calc-res-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-top:1.2rem}
+.calc-res-grid .cifra{font-size:1.45rem;overflow-wrap:anywhere}
+.calc-res-grid .principal{grid-column:1/-1}
+.calc-res-grid .principal .cifra{font-size:clamp(1.9rem,1.4rem + 2vw,2.6rem)}
+.calc-res-grid>div{padding:.2rem 0}
+.calc-modo{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin:0 0 1rem;padding:0;border:0}
+.calc-modo legend{font-size:.85rem;font-weight:600;color:var(--texto-2);margin-bottom:.4rem;padding:0}
+.calc-modo label{display:inline-flex;align-items:center;gap:.5rem;font-weight:500;color:var(--texto);margin:0;min-height:44px}
+.calc-modo input{width:auto;min-height:0;margin:0}
+.calc-campo.oculto{display:none}
+.grafico text{font-family:inherit}
+.tabla-calc{margin-top:1rem}
+.formula-calc{font-size:1.05rem;line-height:1.7;margin:.2rem 0 .4rem}
+.lista-fuentes li{overflow-wrap:anywhere}
+
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a class="marca" href="../../../en-gb/calculators/index.html" aria-label="Cifra Útil, Home">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="11" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg>
+      <span>Cifra Útil</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../../../en-gb/calculators/index.html">Calculators</a>
+    </nav>
+    <button class="boton-tema" type="button" id="boton-tema" aria-label="Switch light or dark theme" title="Light / dark theme">
+      <svg class="ico-sol" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+      <svg class="ico-luna" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- HUECO DE ANUNCIO (cabecera). Desactivado: se activa en web/plantilla/config.json -->
+<aside class="hueco-anuncio" data-hueco="cabecera" data-activo="false" hidden aria-hidden="true"></aside>
+
+<main id="contenido" class="contenedor">
+<div class="cabeza-pagina">
+  <div class="migas"><a href="../../../en-gb/calculators/index.html">Calculators</a> › Decimal to fraction and fraction to decimal calculator</div>
+  <h1>Decimal to Fraction Calculator, Including Recurring Decimals</h1>
+  <p class="entradilla">Useful for homework checks from primary school fractions to GCSE work on recurring decimals.</p>
+  <div class="aviso aviso-sobrio" role="note">
+    <div><strong>Exact integer arithmetic, no rounding.</strong>
+      <p>The decimal can be terminating (0.75) or recurring, with the recurring block in brackets: 0.(3) is 0.333… and 1.2(45) is 1.2454545…. Up to 15 digits in total are accepted. In fraction mode the numerator can reach 1,000,000,000,000 in absolute value and the denominator 1,000,000. If the recurring block is very long, only the first 40 decimal digits are shown.</p></div>
+  </div>
+</div>
+
+<style>
+/* Calculadoras de la fábrica · diseño minimalista de tres colores: tinta/gris (neutro), un acento y un color de alerta.
+   Usa las variables del sitio (claro y oscuro). Sin fuentes web ni recursos externos. */
+.cx{--cx-tinta:var(--texto);--cx-gris:var(--texto-2);--cx-suave:var(--texto-3);--cx-linea:var(--borde);--cx-acento:var(--acento);--cx-alerta:var(--mal);
+  --cx-fondo:var(--superficie);--cx-sub:var(--superficie-2);margin-top:1.5rem}
+.cx *{box-sizing:border-box}
+.cx-cab{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.cx-cab h2{margin:0;font-size:1.25rem;font-weight:650;letter-spacing:-.01em}
+.cx-ejemplo{margin:0;font-size:.82rem;color:var(--cx-suave)}
+.cx-grid{display:grid;gap:1.25rem;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}
+@media (max-width:820px){.cx-grid{grid-template-columns:minmax(0,1fr)}}
+.cx-panel,.cx-resultado{background:var(--cx-fondo);border:1px solid var(--cx-linea);border-radius:16px;padding:1.5rem}
+@media (max-width:520px){.cx-panel,.cx-resultado{padding:1.1rem;border-radius:14px}}
+.cx-resultado{position:sticky;top:72px}
+@media (max-width:820px){.cx-resultado{position:static}}
+.cx-campos{display:grid;gap:1.35rem}
+.cx-fila2{display:grid;gap:1.35rem;grid-template-columns:1fr 1fr}
+@media (max-width:520px){.cx-fila2{grid-template-columns:1fr}}
+.cx-campo label,.cx-campo .cx-etq{display:block;font-size:.86rem;font-weight:600;color:var(--cx-gris);margin:0 0 .4rem}
+.cx-entrada{display:flex;align-items:center;border:1px solid var(--borde-fuerte);border-radius:10px;background:var(--cx-fondo);padding:0 .8rem;transition:border-color .15s,box-shadow .15s}
+.cx-entrada:focus-within{border-color:var(--cx-acento);box-shadow:0 0 0 3px var(--acento-suave)}
+.cx-entrada input{flex:1;min-width:0;border:0;background:transparent;color:var(--cx-tinta);font:inherit;font-size:1.15rem;font-weight:600;padding:.6rem 0;min-height:46px;outline:0;font-variant-numeric:tabular-nums;width:100%}
+.cx-entrada input::-webkit-inner-spin-button{opacity:.4}
+.cx-uni{color:var(--cx-suave);font-weight:600;margin-left:.5rem;white-space:nowrap}
+.cx-campo select{width:100%;font:inherit;font-size:1rem;color:var(--cx-tinta);background:var(--cx-fondo);border:1px solid var(--borde-fuerte);border-radius:10px;padding:.6rem .8rem;min-height:46px}
+.cx-campo select:focus-visible,.cx-campo select:focus{border-color:var(--cx-acento);outline:3px solid var(--acento-suave)}
+.cx-rango{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:.35rem 0 0;cursor:pointer;display:block}
+.cx-rango::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--cx-acento) var(--cx-p,0%),var(--cx-linea) var(--cx-p,0%))}
+.cx-rango::-moz-range-track{height:4px;border-radius:2px;background:var(--cx-linea)}
+.cx-rango::-moz-range-progress{height:4px;border-radius:2px;background:var(--cx-acento)}
+.cx-rango::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--cx-fondo);border:2px solid var(--cx-acento);margin-top:-9px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.cx-rango::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--cx-fondo);border:2px solid var(--cx-acento)}
+.cx-rango:focus-visible{outline:3px solid var(--acento-suave);outline-offset:2px;border-radius:6px}
+.cx-rango:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--acento-suave)}
+.cx-ayuda{font-size:.8rem;color:var(--cx-suave);margin:.35rem 0 0}
+.cx-sub{margin:1.6rem 0 .9rem;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cx-suave);font-weight:700}
+.cx-seg{display:inline-flex;border:1px solid var(--borde-fuerte);border-radius:10px;padding:3px;gap:2px;background:var(--cx-sub);flex-wrap:wrap}
+.cx-seg label{margin:0;cursor:pointer}
+.cx-seg input{position:absolute;opacity:0;pointer-events:none}
+.cx-seg span{display:block;padding:.45rem .9rem;border-radius:7px;font-size:.9rem;font-weight:600;color:var(--cx-gris);min-height:36px;display:flex;align-items:center}
+.cx-seg input:checked+span{background:var(--cx-fondo);color:var(--cx-acento);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.cx-seg input:focus-visible+span{outline:3px solid var(--cx-acento);outline-offset:1px}
+.cx-modo{margin:0 0 1.35rem;padding:0;border:0}
+.cx-modo legend{font-size:.86rem;font-weight:600;color:var(--cx-gris);padding:0;margin-bottom:.45rem}
+/* resultado */
+.cx-etq-res{font-size:.86rem;font-weight:600;color:var(--cx-gris);margin:0}
+.cx-cifra{font-size:clamp(2.5rem,1.6rem + 4vw,3.6rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:.25rem 0 .2rem;color:var(--cx-acento);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cx-cifra small{font-size:.38em;font-weight:600;color:var(--cx-gris);letter-spacing:0;margin-left:.3rem}
+.cx-nota-cifra{margin:0;font-size:.86rem;color:var(--cx-suave)}
+.cx-desglose{margin:1.3rem 0 0;padding:0;list-style:none;border-top:1px solid var(--cx-linea)}
+.cx-desglose li{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--cx-linea);font-size:.95rem}
+.cx-desglose span{color:var(--cx-gris)}
+.cx-desglose b{font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
+.cx-error{margin:0;padding:.8rem 1rem;border-radius:10px;border:1px solid var(--cx-alerta);color:var(--cx-alerta);font-size:.95rem;background:transparent}
+.cx-indicador{margin:1.2rem 0 0;padding:.85rem 1rem;border-radius:12px;background:var(--cx-sub);border-left:4px solid var(--cx-acento);font-size:.92rem}
+.cx-indicador.fuera{border-left-color:var(--cx-alerta)}
+.cx-indicador b{font-variant-numeric:tabular-nums}
+.cx-indicador p{margin:0}
+.cx-indicador p+p{margin-top:.4rem}
+.cx-indicador small{display:block;margin-top:.45rem;color:var(--cx-suave);font-size:.78rem;line-height:1.4}
+/* gráficos */
+.cx-graf{margin-top:1.5rem}
+.cx-graf h3{margin:0 0 .6rem;font-size:.95rem;font-weight:650}
+.cx-graf svg{display:block;width:100%;height:auto;overflow:visible}
+.cx-leyenda{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin:0 0 .6rem;font-size:.84rem;color:var(--cx-gris)}
+.cx-leyenda span{display:inline-flex;align-items:center;gap:.4rem}
+.cx-leyenda i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.cx-a{fill:var(--cx-acento)}.cx-b{fill:var(--cx-suave);opacity:.55}.cx-c{fill:var(--cx-tinta);opacity:.8}
+.cx-la{stroke:var(--cx-acento);fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.cx-lb{stroke:var(--cx-suave);fill:none;stroke-width:2;stroke-dasharray:5 4}
+.cx-eje{stroke:var(--cx-linea);stroke-width:1}
+.cx-txt{fill:var(--cx-suave);font-size:11px;font-family:inherit}
+.cx-txt-f{fill:var(--cx-tinta);font-size:12px;font-weight:600;font-family:inherit}
+.cx-barra{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--cx-linea)}
+.cx-barra i{display:block;height:100%}
+.cx-tabla{margin-top:1.2rem}
+.cx-tabla summary{cursor:pointer;color:var(--cx-acento);font-weight:600;font-size:.92rem}
+.cx-tabla table{margin-top:.6rem;font-size:.88rem}
+.cx-acciones{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.cx-boton{font:inherit;font-size:.9rem;font-weight:600;color:var(--cx-acento);background:transparent;border:1px solid var(--cx-acento);border-radius:10px;padding:.5rem 1rem;min-height:42px;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem}
+.cx-boton:hover{background:var(--acento-suave)}
+.cx-boton:focus-visible{outline:3px solid var(--acento-suave);outline-offset:2px}
+.cx-estado{font-size:.86rem;color:var(--cx-gris)}
+.cx-oculto{display:none!important}
+/* aviso sobrio (sustituye al recuadro amarillo) */
+.aviso.aviso-sobrio{background:transparent;border:0;border-left:3px solid var(--acento);border-radius:0;color:var(--texto-2);padding:.2rem 0 .2rem 1rem;margin:1.2rem 0}
+.aviso.aviso-sobrio svg{display:none}
+.aviso.aviso-sobrio strong{display:block;color:var(--texto);font-size:1rem;font-weight:650}
+.aviso.aviso-sobrio p{font-size:.92rem;margin:.25rem 0 0;max-width:70ch}
+.cx-seccion{margin-top:2.2rem}
+.cx-seccion .tarjeta{border-radius:16px;box-shadow:none}
+.cx .num{font-variant-numeric:tabular-nums}
+.cx-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
+.cx-chip{font-size:.78rem;font-weight:600;padding:.2rem .6rem;border-radius:999px;background:var(--acento-suave);color:var(--cx-acento)}
+@media print{.cx-boton,.cx-rango{display:none}}
+
+</style>
+
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">Change a decimal into a fraction, or a fraction into a decimal</h2><p class="cx-ejemplo">Example values: replace them with your own.</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <fieldset class="cx-modo"><legend>What do you want to do</legend>
+          <div class="cx-seg"><label><input type="radio" name="modo" value="decimal" checked><span>Decimal to fraction</span></label><label><input type="radio" name="modo" value="fraccion"><span>Fraction to decimal</span></label></div>
+        </fieldset>
+        <div class="cx-campo" id="b-valor"><label for="c-valor">Decimal number</label>
+          <div class="cx-entrada"><input id="c-valor" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
+          <p class="cx-ayuda">Use a point or a comma. Put the recurring block in brackets: 0.(3) is 0.333… and 1.2(45) is 1.2454545…</p></div>
+        <div class="cx-fila2 cx-oculto" id="b-frac">
+          <div class="cx-campo"><label for="c-num">Numerator</label>
+            <div class="cx-entrada"><input id="c-num" type="number" inputmode="numeric" step="1"></div>
+            <input class="cx-rango" id="s-num" type="range" aria-label="Numerator"></div>
+          <div class="cx-campo"><label for="c-den">Denominator</label>
+            <div class="cx-entrada"><input id="c-den" type="number" inputmode="numeric" step="1"></div>
+            <input class="cx-rango" id="s-den" type="range" aria-label="Denominator"></div>
+        </div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res" id="r-etq">—</p>
+        <div class="cx-cifra num" id="r-principal" style="overflow-wrap:anywhere">—</div>
+        <p class="cx-nota-cifra" id="r-nota" style="overflow-wrap:anywhere"></p>
+        <ul class="cx-desglose">
+          <li><span>Fraction in simplest form</span><b id="r-1">—</b></li>
+          <li><span>Mixed number</span><b id="r-2">—</b></li>
+          <li><span>Decimal</span><b id="r-3" style="overflow-wrap:anywhere">—</b></li>
+          <li><span>Type of decimal</span><b id="r-4">—</b></li>
+          <li><span>Divided by (HCF)</span><b id="r-5">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>The fraction in equal parts</h3>
+          <div id="g-partes"></div>
+        </div>
+        <p class="cx-ayuda">Terminating: a.b = (ab)/10^k. Recurring: a.b(c) = [(abc) − (ab)] / [10^k · (10^m − 1)]. Then divide by the HCF.</p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">Copy link with my numbers</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="seccion" aria-labelledby="t-metodo">
+  <h2 id="t-metodo">How it is calculated</h2>
+  <div class="tarjeta">
+    <p class="formula-calc">a.b(c) = [(abc) − (ab)] / [10ᵏ · (10ᵐ − 1)]; simplest form = n/d divided by hcf(n, d); 0.(9) = 1.</p>
+    <p class="nota-metodo">The national curriculum in England asks pupils to read and write decimal numbers as fractions (0.71 = 71/100), to use common factors to simplify fractions and, at key stage 4, to change recurring decimals into fractions and vice versa. A terminating decimal with k decimal places is that number divided by 10^k; a recurring one is solved by subtracting the number without the recurring block from the number with it: a.b(c) = [(abc) − (ab)] / [10^k · (10^m − 1)]. The numerator and denominator are then divided by their highest common factor. To go from fraction to decimal we do long division, and the recurring block starts when a remainder repeats. Your own circumstances may differ.</p>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="t-texto">
+  <h2 id="t-texto">From decimals to fractions in their simplest form</h2>
+  <div class="tarjeta texto-redactado">
+<p>The national curriculum in England builds this skill in stages. In year 5, pupils write decimals as fractions, with 0.71 = 71/100 given as the example. In year 6 they simplify using common factors, and at key stage 4 they move between recurring decimals and fractions. The calculator follows the same path.</p>
+<h3>Terminating decimals</h3>
+<p>Count the decimal places, write the digits over 10, 100 and so on to match, then cancel by the highest common factor. With 0.71 that factor is 1, which means 71/100 is already as simple as it gets. In another case the factor is 125, and what is left is <strong>3/8</strong>.</p>
+<h3>Recurring decimals, step by step</h3>
+<p>Type the recurring digits inside brackets. Take 0.(3):</p>
+<ol><li>Call the number x.</li><li>Multiply by 10, so that the repeating tail lines up.</li><li>Subtract x from 10x, which leaves 9x = 3.</li><li>Cancel 3/9 to reach <strong>1/3</strong>.</li></ol>
+<p>The same working on 0.(9) gives 9x = 9, so x is <strong>1</strong>. It is not merely close to 1.</p>
+<p>When there are non-recurring digits first, the bottom of the fraction has a 9 for each recurring digit and a 0 for each digit before them. One such mixed example finishes at <strong>137/110</strong> after cancelling by 9, which is 1 and 27/110, or 1.25 to two decimal places.</p>
+<h3>Going the other way</h3>
+<p>Enter a numerator and a denominator and the tool performs long division, watching for a remainder it has met before.</p>
+<ul><li>1/6 comes out as 0.1(6).</li><li>1/7 has a recurring block of 6 digits.</li><li>22/7 has a whole part of 3 and a remainder of 1.</li><li>-5/20 simplifies to -1/4, which is -0.25.</li></ul>
+<h3>Before you rely on it</h3>
+<p>The bottom number cannot be zero. The large result is shown to two decimal places, so 3/8 displays as 0.38; quote the fraction when an exam question asks for an exact answer. Surds such as the square root of 2 are irrational and have no fraction form at all, so entering a few digits only converts your rounded version. Finally, marks are usually awarded for method, and a bare answer copied from a screen may not earn them.</p>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="t-fuentes">
+  <h2 id="t-fuentes">Sources</h2>
+  <div class="tarjeta"><ul class="lista-fuentes">
+<li><strong>Department for Education (UK Government), «National curriculum in England: mathematics programmes of study», year 5, fractions: «read and write decimal numbers as fractions [for example, 0.71 = 71/100]»; year 6: «use common factors to simplify fractions»; key stage 4: «change recurring decimals into their corresponding fractions and vice versa»</strong>. <a href="https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study" rel="noopener noreferrer">Link to the source</a> (official source). Formula checked with 12 test cases on 21/12/2026.</li>
+<li>Department for Education, National curriculum in England: mathematics programmes of study (page opened and read on 21/12/2026): year 5, Number - fractions (including decimals and percentages): «read and write decimal numbers as fractions [for example, 0.71 = 71/100]»; year 6, Number - fractions (including decimals and percentages): «use common factors to simplify fractions»; key stage 4, Number: «{change recurring decimals into their corresponding fractions and vice versa}» (the braces are the curriculum&#x27;s own marking for content beyond the core of key stage 4); notes and guidance: «Pupils can explore and make conjectures about converting a simple fraction to a decimal fraction (for example, 3 ÷ 8 = 0.375)». <a href="https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study" rel="noopener noreferrer">https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study</a></li>
+  </ul>
+  <p class="ayuda">Calculation verified automatically against independently solved test cases. Text drafted with AI assistance and reviewed by the automatic quality control (source, formula, figures and originality).</p></div>
+</section>
+
+</main>
+
+<!-- HUECO DE ANUNCIO (pie). Desactivado. -->
+<aside class="hueco-anuncio" data-hueco="pie" data-activo="false" hidden aria-hidden="true"></aside>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p><strong>Cifra Útil</strong> · Calculators with official sources for the United Kingdom.</p>
+    <p>Each page names its source and the formula it uses.</p>
+    <p>This website is not affiliated with, sponsored by or endorsed by any public body. No cookies and no requests to other servers: every calculation runs in your browser.</p>
+    <p class="pie__meta">Last checked: 21/12/2026 · Page generated: 26/12/2026 · <a href="../../../aviso-legal.html" hreflang="es" lang="es">Legal notice (Spanish)</a> · <a href="../../../privacidad.html" hreflang="es" lang="es">Privacy (Spanish)</a></p>
+  </div>
+</footer>
+
+<!-- BANNER DE COOKIES. Desactivado: el sitio no usa cookies. Solo se mostraría si se activa en config.json. -->
+<div class="banner-cookies" id="banner-cookies" data-activo="false" role="dialog" aria-label="This site does not use first-party or third-party cookies." hidden>
+  <p>This site does not use first-party or third-party cookies.</p>
+  <button type="button" data-cerrar-banner>Got it</button>
+</div>
+
+<script>
+/* JS común a todas las páginas. Sin red, sin cookies. */
+(function () {
+  var raiz = document.documentElement;
+  var boton = document.getElementById('boton-tema');
+  function temaEfectivo() {
+    if (raiz.dataset.theme) return raiz.dataset.theme;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  if (boton) {
+    boton.addEventListener('click', function () {
+      var nuevo = temaEfectivo() === 'dark' ? 'light' : 'dark';
+      raiz.dataset.theme = nuevo;
+      try { localStorage.setItem('tema', nuevo); } catch (e) { /* modo privado: sin persistencia */ }
+      document.dispatchEvent(new CustomEvent('tema-cambiado'));
+    });
+  }
+  // Huecos de anuncio y banner de cookies: solo se muestran si la plantilla los activa.
+  document.querySelectorAll('.hueco-anuncio').forEach(function (h) {
+    if (h.dataset.activo === 'true') { h.hidden = false; h.removeAttribute('aria-hidden'); }
+  });
+  var banner = document.getElementById('banner-cookies');
+  if (banner && banner.dataset.activo === 'true') {
+    banner.hidden = false;
+    banner.querySelector('[data-cerrar-banner]').addEventListener('click', function () { banner.hidden = true; });
+  }
+})();
+
+</script>
+<script id="calc-puro">
+/* Cálculo puro (sin DOM). Misma lógica que fabrica/formulas/decimal_fraccion.py (BigInt internamente) */
+var LIM_CIFRAS=15,LIM_NUM=1e12,LIM_DEN=1e6,MOSTRAR=40;
+function entDf(x,lo,hi){
+  if(x===''||x===null||x===undefined||typeof x==='boolean')return NaN;
+  var v=Number(x);return (isFinite(v)&&Math.floor(v)===v&&v>=lo&&v<=hi)?v:NaN;
+}
+function mcdDf(a,b){while(b){var t=a%b;a=b;b=t;}return a;}
+function aDecimalDf(n,d){
+  var neg=n<0n,q,r,vistos={},dig=[],ante,per,txt,la,lp,trunc=false;
+  if(neg)n=-n;
+  q=n/d;r=n%d;
+  while(r!==0n&&vistos[r.toString()]===undefined){vistos[r.toString()]=dig.length;r*=10n;dig.push((r/d).toString());r%=d;}
+  if(r===0n){ante=dig.join('');per='';}else{ante=dig.slice(0,vistos[r.toString()]).join('');per=dig.slice(vistos[r.toString()]).join('');}
+  la=ante.length;lp=per.length;
+  if(la+lp>MOSTRAR){
+    var pt;trunc=true;
+    if(la>=MOSTRAR){ante=ante.slice(0,MOSTRAR);pt='';}else pt=per.slice(0,MOSTRAR-la);
+    txt=q.toString()+'.'+ante+(pt?'('+pt+'…)':'…');
+  }else txt=q.toString()+((ante||per)?'.'+ante+(per?'('+per+')':''):'');
+  return {txt:(neg&&n!==0n?'-':'')+txt,la:la,lp:lp,trunc:trunc};
+}
+function detalle(e){
+  var n,d,m;
+  if(e.modo==='decimal'){
+    if(typeof e.valor!=='string')return {error:'valor'};
+    m=/^(-)?(\d+)(?:[.,](\d*)(?:\((\d+)\))?)?$/.exec(e.valor.trim().replace(/ /g,''));
+    if(!m)return {error:'valor'};
+    var ent=m[2],ante0=m[3]||'',per0=m[4]||'';
+    if(ent.length+ante0.length+per0.length>LIM_CIFRAS)return {error:'largo'};
+    if(per0){n=BigInt(ent+ante0+per0)-BigInt(ent+ante0);d=(10n**BigInt(ante0.length))*(10n**BigInt(per0.length)-1n);}
+    else{n=BigInt(ent+ante0);d=10n**BigInt(ante0.length);}
+    if(m[1])n=-n;
+  }else if(e.modo==='fraccion'){
+    var a=entDf(e.num,-LIM_NUM,LIM_NUM),b=entDf(e.den,1,LIM_DEN);
+    if(isNaN(a))return {error:'num'};
+    if(isNaN(b))return {error:'den'};
+    n=BigInt(a);d=BigInt(b);
+  }else return {error:'modo'};
+  var an=n<0n?-n:n,g=mcdDf(an,d);if(g===0n)g=d;
+  var nr=n/g,dr=d/g,anr=nr<0n?-nr:nr,t=aDecimalDf(nr,dr);
+  return {
+    resultado:Number(nr)/Number(dr),num:Number(nr),den:Number(dr),mcd:Number(g),
+    entero:Number(anr/dr),resto:Number(anr%dr),negativo:nr<0n,decimal:t.txt,
+    periodico:t.lp>0,long_antiperiodo:t.la,long_periodo:t.lp,truncado:t.trunc
+  };
+}
+function calcular(e){var d=detalle(e);return d.error?null:d.resultado;}
+
+</script>
+<script id="calc-i18n">var I18N={"t":{"titulo":"Change a decimal into a fraction, or a fraction into a decimal","ejemplo":"Example values: replace them with your own.","modo":"What do you want to do","m_decimal":"Decimal to fraction","m_fraccion":"Fraction to decimal","valor":"Decimal number","ayuda_valor":"Use a point or a comma. Put the recurring block in brackets: 0.(3) is 0.333… and 1.2(45) is 1.2454545…","num":"Numerator","den":"Denominator","res_fraccion":"Fraction in simplest form","res_decimal":"Decimal","res_irred":"Fraction in simplest form","res_mixto":"Mixed number","res_tipo":"Type of decimal","res_mcd":"Divided by (HCF)","no_mixto":"Not needed (less than 1, or a whole number)","periodico":"Recurring, block of {n} digits","exacto":"Terminating","ya_irred":"Already in simplest form","graf_titulo":"The fraction in equal parts","aria_graf":"Bars divided into equal parts with the parts of the fraction highlighted","mas_barras":"… and up to {n} whole units","formula":"Terminating: a.b = (ab)/10^k. Recurring: a.b(c) = [(abc) − (ab)] / [10^k · (10^m − 1)]. Then divide by the HCF.","voz_decimal":"{v} equals the fraction {r}.","voz_fraccion":"{f} equals the decimal {r}.","sep":".","copiar":"Copy link with my numbers","enlace_copiado":"Link copied. Your numbers live only in the address; nothing is sent anywhere.","uni_anios":"years","por_mes":"/month"},"err":{"modo":"Choose whether to go from decimal to fraction or the other way round.","valor":"Enter a decimal such as 0.75, 3 or 0.(3): digits, a point or comma and, for a recurring block, brackets at the end.","largo":"Use at most 15 digits in total.","num":"Enter a whole-number numerator between −1,000,000,000,000 and 1,000,000,000,000.","den":"Enter a whole-number denominator between 1 and 1,000,000."},"c":{"copiar":"Copy link with my numbers","enlace_copiado":"Link copied. Your numbers live only in the address; nothing is sent anywhere.","ejemplo":"Example values: replace them with your own.","uni_anios":"years","por_mes":"/month"}};var CFG={"campos":{"valor":{"valor":"0.375"},"num":{"min":-1000000000000,"max":1000000000000,"rmin":-20,"rmax":40,"paso_rango":1,"valor":3,"step":1},"den":{"min":1,"max":1000000,"rmin":1,"rmax":40,"paso_rango":1,"valor":8,"step":1}},"locale":"en-GB","moneda":"GBP"};</script>
+<script id="calc-ui">
+/* Ayudas de interfaz comunes a las calculadoras (sin red, sin cookies, sin fetch).
+   Necesita las variables I18N (textos del idioma) y CFG (locale, moneda, campos, norma) que incrusta la página. */
+function $(id){return document.getElementById(id);}
+var _nf={};
+function _formato(o){var k=JSON.stringify(o);return _nf[k]||(_nf[k]=new Intl.NumberFormat(CFG.locale,o));}
+function fmt(x,d){d=d===undefined?0:d;return _formato({minimumFractionDigits:d,maximumFractionDigits:d}).format(x);}
+function dinero(x,d){d=d===undefined?2:d;return _formato({style:'currency',currency:CFG.moneda,minimumFractionDigits:d,maximumFractionDigits:d}).format(x);}
+function corto(x){return _formato({notation:'compact',maximumFractionDigits:1}).format(x);}
+function pct(x,d){return fmt(x,d===undefined?1:d)+' %';}
+function escapar(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function T(k,v){var s=(I18N.t&&I18N.t[k]!==undefined)?I18N.t[k]:(I18N.c&&I18N.c[k]!==undefined?I18N.c[k]:k);if(v)for(var n in v)s=s.split('{'+n+'}').join(v[n]);return s;}
+function nodo(id){return $(id);}
+
+/* Campos numéricos con deslizador sincronizado: #c-<id> (número) y #s-<id> (deslizador, opcional). Los rangos salen de CFG.campos. */
+function conf(id){return (CFG.campos&&CFG.campos[id])||{};}
+function pintarRango(s){var mn=+s.min,mx=+s.max,v=+s.value;s.style.setProperty('--cx-p',(mx>mn?Math.max(0,Math.min(100,(v-mn)/(mx-mn)*100)):0)+'%');}
+function iniciarCampo(id){
+  var n=$('c-'+id),s=$('s-'+id),c=conf(id);if(!n)return;
+  if(c.min!==undefined)n.min=c.min;if(c.max!==undefined)n.max=c.max;n.step=c.step||'any';
+  if(c.valor!==undefined&&n.value==='')n.value=c.valor;
+  if(s){s.min=c.rmin!==undefined?c.rmin:c.min;s.max=c.rmax!==undefined?c.rmax:c.max;s.step=c.paso_rango||1;s.value=n.value;pintarRango(s);}
+}
+function ligarCampo(id,alCambiar){
+  var n=$('c-'+id),s=$('s-'+id);if(!n)return;
+  n.addEventListener('input',function(){if(s){s.value=n.value;pintarRango(s);}alCambiar();});
+  n.addEventListener('change',alCambiar);
+  if(s)s.addEventListener('input',function(){n.value=s.value;pintarRango(s);alCambiar();});
+}
+function sincronizar(id){var n=$('c-'+id),s=$('s-'+id);if(n&&s){s.value=n.value;pintarRango(s);}}
+function leerCampos(prefijo,ids){var e={};ids.forEach(function(k){var el=$(prefijo+k);if(el)e[k]=el.value;});return e;}
+function escuchar(prefijo,ids,fn){ids.forEach(function(k){var el=$(prefijo+k);if(el){el.addEventListener('input',fn);el.addEventListener('change',fn);}});}
+
+/* Errores: puro.js devuelve un código (el nombre del campo); el texto sale de I18N.err */
+function mostrarError(cod){
+  var er=$('c-error'),rs=$('c-res');
+  if(cod){er.textContent=(I18N.err&&I18N.err[cod])||cod;er.classList.remove('cx-oculto');rs.classList.add('cx-oculto');}
+  else{er.classList.add('cx-oculto');rs.classList.remove('cx-oculto');}
+}
+
+/* Enlace con tus datos: los parámetros van en la URL (?precio=...), se leen y se escriben solo en el navegador. */
+function parametrosUrl(ids,radios){
+  var p;try{p=new URLSearchParams(location.search);}catch(e){return;}
+  ids.forEach(function(k){if(p.has(k)){var el=$('c-'+k);if(el){el.value=p.get(k);}}});
+  (radios||[]).forEach(function(r){if(p.has(r)){var el=document.querySelector('input[name="'+r+'"][value="'+p.get(r)+'"]');if(el)el.checked=true;}});
+}
+function enlaceActual(ids,radios){
+  var q=[];ids.forEach(function(k){var el=$('c-'+k);if(el&&el.value!=='')q.push(k+'='+encodeURIComponent(el.value));});
+  (radios||[]).forEach(function(r){var el=document.querySelector('input[name="'+r+'"]:checked');if(el)q.push(r+'='+encodeURIComponent(el.value));});
+  return location.origin+location.pathname+(q.length?'?'+q.join('&'):'');
+}
+function iniciarCopiar(ids,radios){
+  var b=$('c-copiar'),est=$('c-copiado');if(!b)return;
+  b.addEventListener('click',function(){
+    var u=enlaceActual(ids,radios),ok=function(){est.textContent=T('enlace_copiado');setTimeout(function(){est.textContent='';},3500);};
+    function respaldo(){var t=document.createElement('textarea');t.value=u;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var r=false;try{r=document.execCommand('copy');}catch(e){}document.body.removeChild(t);if(r)ok();else est.textContent=u;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,respaldo);}else respaldo();
+  });
+}
+
+/* Gráficos SVG propios */
+function escala(max){if(!(max>0))return {paso:1,tope:1};var paso=Math.pow(10,Math.floor(Math.log(max/4)/Math.LN10)),m=[1,2,2.5,5,10];for(var i=0;i<m.length;i++){if(max/(paso*m[i])<=5){paso*=m[i];break;}}return {paso:paso,tope:Math.ceil(max/paso-1e-9)*paso};}
+function ejeY(W,H,ml,mr,mt,mb,tope,paso,Y){var h='';for(var v=0;v<=tope+1e-9;v+=paso){h+='<line class="cx-eje" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'"/><text class="cx-txt" x="'+(ml-8)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end">'+corto(v)+'</text>';}return h;}
+/* Lectura al pasar el ratón o al tocar: llama a cb(indice) que devuelve {x, texto}; mueve la guía vertical y escribe la lectura */
+function interactivo(cont,svgW,n,xDe,cb){
+  var svg=cont.querySelector('svg'),guia=cont.querySelector('.cx-guia'),leer=cont.querySelector('.cx-leer');if(!svg||!guia||!leer)return;
+  function ir(ev){var r=svg.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*svgW,best=0,bd=1e9;for(var i=0;i<n;i++){var d=Math.abs(xDe(i)-x);if(d<bd){bd=d;best=i;}}
+    var o=cb(best);guia.setAttribute('x1',o.x);guia.setAttribute('x2',o.x);guia.style.display='';leer.textContent=o.texto;}
+  svg.addEventListener('pointermove',ir);svg.addEventListener('pointerdown',ir);
+  svg.addEventListener('pointerleave',function(){guia.style.display='none';leer.textContent=leer.getAttribute('data-defecto')||'';});
+}
+
+(function(){
+  var ids=['valor','num','den'],voz=null,SEP=T('sep');
+  function modo(){var r=document.querySelector('input[name="modo"]:checked');return r?r.value:'decimal';}
+  parametrosUrl([],['modo']);
+  ['num','den'].forEach(iniciarCampo);$('c-valor').value=conf('valor').valor||'';
+  parametrosUrl(ids,['modo']);['num','den'].forEach(sincronizar);
+  function loc(s){return s.replace('.',SEP);}
+  function frac(n,d){return fmt(n,0)+'/'+fmt(d,0);}
+  function visibilidad(m){$('b-valor').classList.toggle('cx-oculto',m!=='decimal');$('b-frac').classList.toggle('cx-oculto',m!=='fraccion');}
+  /* barras de partes iguales: una por unidad entera (hasta 4) y una última con la parte fraccionaria */
+  function partes(d){
+    var W=640,den=d.den,cuenta=Math.min(d.entero+(d.resto>0?1:0),4),ml=8,L=W-16,h=14+Math.max(cuenta,1)*34,s='<svg viewBox="0 0 '+W+' '+h+'" role="img" aria-label="'+escapar(T('aria_graf'))+'">',i,k,y,llenas,x;
+    if(cuenta===0)cuenta=1;
+    for(i=0;i<cuenta;i++){
+      y=8+i*34;
+      llenas=(i<d.entero)?den:d.resto;
+      if(den<=24){
+        for(k=0;k<den;k++){x=ml+L*k/den;s+='<rect class="'+(k<llenas?'cx-a':'cx-b')+'" x="'+(x+1).toFixed(1)+'" y="'+y+'" width="'+Math.max(1,L/den-2).toFixed(1)+'" height="22" rx="3"/>';}
+      }else{
+        s+='<rect class="cx-b" x="'+ml+'" y="'+y+'" width="'+L+'" height="22" rx="4"/>';
+        if(llenas>0)s+='<rect class="cx-a" x="'+ml+'" y="'+y+'" width="'+(L*llenas/den).toFixed(1)+'" height="22" rx="4"/>';
+      }
+    }
+    if(d.entero>4)s+='<text class="cx-txt" x="'+ml+'" y="'+(h-2)+'">'+escapar(T('mas_barras',{n:fmt(d.entero,0)}))+'</text>';
+    $('g-partes').innerHTML=s+'</svg>';
+  }
+  function pintar(){
+    var m=modo(),e=leerCampos('c-',ids);e.modo=m;visibilidad(m);
+    var d=detalle(e);
+    if(d.error){mostrarError(d.error);return;}
+    mostrarError('');
+    var sg=d.negativo?'−':'',fr=sg+frac(d.num<0?-d.num:d.num,d.den),dec=loc(d.decimal).replace('-','−'),
+        mixto=(d.entero>0&&d.resto>0)?sg+fmt(d.entero,0)+' '+frac(d.resto,d.den):T('no_mixto');
+    $('r-etq').textContent=T(m==='decimal'?'res_fraccion':'res_decimal');
+    $('r-principal').textContent=m==='decimal'?(d.den===1?sg+fmt(d.entero,0):fr):dec;
+    $('r-nota').textContent=m==='decimal'?(String(e.valor).trim()+' = '+(d.den===1?sg+fmt(d.entero,0):fr)):(sg+frac(Math.abs(+e.num),+e.den)+' = '+dec);
+    $('r-1').textContent=d.den===1?sg+fmt(d.entero,0):fr;
+    $('r-2').textContent=mixto;
+    $('r-3').textContent=dec;
+    $('r-4').textContent=d.periodico?T('periodico',{n:fmt(d.long_periodo,0)}):T('exacto');
+    $('r-5').textContent=d.mcd>1?fmt(d.mcd,0):T('ya_irred');
+    partes(d);
+    clearTimeout(voz);voz=setTimeout(function(){$('r-voz').textContent=m==='decimal'?T('voz_decimal',{v:String(e.valor).trim(),r:d.den===1?sg+fmt(d.entero,0):fr}):T('voz_fraccion',{f:frac(Math.abs(+e.num),+e.den),r:dec});},700);
+  }
+  ['valor','num','den'].forEach(function(k){ligarCampo(k,pintar);});
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="modo"]'),function(x){x.addEventListener('change',pintar);});
+  iniciarCopiar(ids,['modo']);pintar();
+})();
+
+</script>
+<script>/* contador anónimo de páginas vistas: solo la ruta, al mismo servidor, sin cookies ni identificadores */
+if(!navigator.webdriver&&/^https?:$/.test(location.protocol)&&navigator.sendBeacon){try{navigator.sendBeacon('/_c',location.pathname)}catch(e){}}</script>
+</body>
+</html>

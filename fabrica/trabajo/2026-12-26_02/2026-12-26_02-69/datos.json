@@ -1,0 +1,167 @@
+{
+ "calculadora": {
+  "id": "horas_trabajadas",
+  "descripcion": "Horas de trabajo efectivo al día y a la semana a partir de la hora de entrada, la de salida y el descanso no computado, comparadas con las referencias de 9 horas diarias y 40 semanales del Estatuto de los Trabajadores.",
+  "fuente": "BOE, Estatuto de los Trabajadores (Real Decreto Legislativo 2/2015, BOE-A-2015-11430): art. 34.1, «La duración máxima de la jornada ordinaria de trabajo será de cuarenta horas semanales de trabajo efectivo de promedio en cómputo anual»; art. 34.3, «El número de horas ordinarias de trabajo efectivo no podrá ser superior a nueve diarias, salvo que por convenio colectivo o, en su defecto, acuerdo entre la empresa y los representantes de los trabajadores, se establezca otra distribución del tiempo de trabajo diario». El cálculo de horas y minutos es aritmética",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430",
+  "tipo_fuente": "oficial",
+  "formula": "minutos brutos = (salida − entrada) mod 24 h; horas al día = (minutos brutos − descanso) / 60; horas a la semana = horas al día × días; referencias: 9 h diarias y 40 h semanales de promedio anual",
+  "verificado_el": "2026-12-16",
+  "modulo": "horas_trabajadas",
+  "avisos_obligatorios": [
+   "Referencia orientativa"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "entrada": "09:00",
+     "salida": "17:00",
+     "descanso_min": 30,
+     "dias_semana": 5
+    },
+    "esperado": 7.5,
+    "esperado_detalle": {
+     "bruto_min": 480,
+     "minutos_dia": 450,
+     "horas_semana": 37.5,
+     "supera_9_h": false,
+     "supera_40_h": false
+    },
+    "origen": "De 09:00 a 17:00 hay 8 h = 480 min; 480 − 30 = 450 min = 7,5 h; × 5 días = 37,5 h, a mano"
+   },
+   {
+    "entrada": {
+     "entrada": "08:00",
+     "salida": "18:00",
+     "descanso_min": 60,
+     "dias_semana": 5
+    },
+    "esperado": 9,
+    "esperado_detalle": {
+     "bruto_min": 600,
+     "minutos_dia": 540,
+     "horas_semana": 45,
+     "supera_9_h": false,
+     "supera_40_h": true
+    },
+    "origen": "Caso límite: 10 h − 60 min = 9 h exactas (no superan las 9 diarias); × 5 = 45 h, que superan las 40, a mano"
+   },
+   {
+    "entrada": {
+     "entrada": "22:00",
+     "salida": "06:00",
+     "descanso_min": 30,
+     "dias_semana": 5
+    },
+    "esperado": 7.5,
+    "esperado_detalle": {
+     "bruto_min": 480,
+     "minutos_dia": 450,
+     "horas_semana": 37.5
+    },
+    "origen": "Turno de noche que cruza la medianoche: de 22:00 a 24:00 son 2 h y de 00:00 a 06:00 otras 6 h = 8 h = 480 min; − 30 = 450 min = 7,5 h; × 5 = 37,5 h, a mano"
+   },
+   {
+    "entrada": {
+     "entrada": "09:00",
+     "salida": "20:15",
+     "descanso_min": 45,
+     "dias_semana": 4
+    },
+    "esperado": 10.5,
+    "esperado_detalle": {
+     "bruto_min": 675,
+     "minutos_dia": 630,
+     "horas_semana": 42,
+     "supera_9_h": true,
+     "supera_40_h": true
+    },
+    "origen": "De 09:00 a 20:15 hay 11 h 15 min = 675 min; − 45 = 630 min = 10,5 h; × 4 = 42 h. Supera 9 diarias y 40 semanales, a mano"
+   },
+   {
+    "entrada": {
+     "entrada": "07:30",
+     "salida": "15:00",
+     "descanso_min": 0,
+     "dias_semana": 6
+    },
+    "esperado": 7.5,
+    "esperado_detalle": {
+     "bruto_min": 450,
+     "minutos_dia": 450,
+     "horas_semana": 45,
+     "supera_40_h": true
+    },
+    "origen": "Sin descanso: de 07:30 a 15:00 hay 7 h 30 min = 450 min = 7,5 h; × 6 días = 45 h, a mano"
+   },
+   {
+    "entrada": {
+     "entrada": "00:00",
+     "salida": "23:59",
+     "descanso_min": 0,
+     "dias_semana": 1
+    },
+    "esperado": 23.98333,
+    "esperado_detalle": {
+     "bruto_min": 1439,
+     "minutos_dia": 1439,
+     "horas_semana": 23.98333,
+     "supera_9_h": true,
+     "supera_40_h": false
+    },
+    "origen": "Caso límite: de 00:00 a 23:59 hay 23 × 60 + 59 = 1.439 min; / 60 = 23,98333 h, a mano"
+   },
+   {
+    "entrada": {
+     "entrada": "08:15",
+     "salida": "12:45",
+     "descanso_min": 0,
+     "dias_semana": 5
+    },
+    "esperado": 4.5,
+    "esperado_detalle": {
+     "bruto_min": 270,
+     "horas_semana": 22.5,
+     "supera_9_h": false
+    },
+    "origen": "De 08:15 a 12:45 hay 4 h 30 min = 270 min = 4,5 h; × 5 = 22,5 h, a mano"
+   }
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  1.0,
+  2.0,
+  4.0,
+  4.5,
+  5.0,
+  6.0,
+  7.5,
+  9.0,
+  10.5,
+  22.5,
+  23.98333,
+  23.983333333333334,
+  24.0,
+  30.0,
+  34.0,
+  37.5,
+  40.0,
+  42.0,
+  45.0,
+  60.0,
+  270.0,
+  450.0,
+  480.0,
+  540.0,
+  600.0,
+  630.0,
+  675.0,
+  1439.0,
+  2015.0,
+  11430.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-16"
+}

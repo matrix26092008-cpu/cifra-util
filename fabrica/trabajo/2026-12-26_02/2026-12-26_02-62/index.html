@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de transformador eléctrico: espiras y voltios</title>
+<meta name="description" content="Halla la tensión del secundario o las espiras que necesita un transformador ideal, con la corriente del primario, la potencia y si eleva o reduce.">
+<link rel="canonical" href="https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-transformador-electrico/">
+<link rel="alternate" hreflang="es-ES" href="https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-transformador-electrico/">
+<link rel="alternate" hreflang="en-US" href="https://cifra-util.matrix26092008.workers.dev/en-us/calculators/transformer-turns-ratio-calculator/">
+<link rel="alternate" hreflang="de-DE" href="https://cifra-util.matrix26092008.workers.dev/de/rechner/transformator-rechner/">
+<link rel="alternate" hreflang="fr-FR" href="https://cifra-util.matrix26092008.workers.dev/fr/calculateurs/calcul-rapport-de-transformation/">
+<link rel="alternate" hreflang="en-GB" href="https://cifra-util.matrix26092008.workers.dev/en-gb/calculators/transformer-equation-calculator-uk/">
+<link rel="alternate" hreflang="x-default" href="https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-transformador-electrico/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Cifra Útil">
+<meta property="og:title" content="Calculadora de transformador eléctrico: espiras y voltios">
+<meta property="og:description" content="Halla la tensión del secundario o las espiras que necesita un transformador ideal, con la corriente del primario, la potencia y si eleva o reduce.">
+<meta property="og:url" content="https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-transformador-electrico/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://cifra-util.matrix26092008.workers.dev/"}, {"@type": "ListItem", "position": 2, "name": "Calculadoras", "item": "https://cifra-util.matrix26092008.workers.dev/calculadoras/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de transformador: tensión, espiras y corriente", "item": "https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-transformador-electrico/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de transformador eléctrico: espiras y voltios", "url": "https://cifra-util.matrix26092008.workers.dev/calculadoras/calculadora-transformador-electrico/", "description": "Halla la tensión del secundario o las espiras que necesita un transformador ideal, con la corriente del primario, la potencia y si eleva o reduce.", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "es", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<script>/* tema antes de pintar: evita el parpadeo. Se guarda en localStorage (no es una cookie). */
+(function(){try{var t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<style>
+/* ===== Tokens ===== */
+:root{
+  color-scheme: light;
+  --fondo:#f6f7f9; --superficie:#ffffff; --superficie-2:#f0f2f5; --borde:#dfe3e8; --borde-fuerte:#c5ccd5;
+  --texto:#191919; --texto-2:#555b63; --texto-3:#737a83;
+  --acento:#1b64be; --acento-suave:#e6f0fc; --acento-texto:#ffffff;
+  --aviso-fondo:#fff6db; --aviso-borde:#e0a800; --aviso-texto:#4d3800;
+  --ok:#0a7a28; --mal:#b42318;
+  --serie-1:#257de0; --serie-2:#f47230; --serie-3:#00b894; --serie-4:#f2a600;
+  --barra:#c9d1db; --rejilla:#e9ecf0;
+  --radio:12px; --radio-s:8px; --sombra:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+  --fuente: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --fondo:#121416; --superficie:#191b1e; --superficie-2:#22252a; --borde:#2f343a; --borde-fuerte:#444b53;
+    --texto:#efefef; --texto-2:#b4bac2; --texto-3:#9c9c9c;
+    --acento:#5aa2f2; --acento-suave:#17304f; --acento-texto:#0b1420;
+    --aviso-fondo:#2e2507; --aviso-borde:#d29b00; --aviso-texto:#ffe39a;
+    --ok:#4cc26a; --mal:#ff8a80;
+    --serie-1:#338ced; --serie-2:#e76624; --serie-3:#00a888; --serie-4:#d28e05;
+    --barra:#3a4048; --rejilla:#262a2f;
+    --sombra:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --fondo:#121416; --superficie:#191b1e; --superficie-2:#22252a; --borde:#2f343a; --borde-fuerte:#444b53;
+  --texto:#efefef; --texto-2:#b4bac2; --texto-3:#9c9c9c;
+  --acento:#5aa2f2; --acento-suave:#17304f; --acento-texto:#0b1420;
+  --aviso-fondo:#2e2507; --aviso-borde:#d29b00; --aviso-texto:#ffe39a;
+  --ok:#4cc26a; --mal:#ff8a80;
+  --serie-1:#338ced; --serie-2:#e76624; --serie-3:#00a888; --serie-4:#d28e05;
+  --barra:#3a4048; --rejilla:#262a2f;
+  --sombra:0 1px 2px rgba(0,0,0,.4);
+}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.55 var(--fuente)}
+a{color:var(--acento)}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(1.6rem,1.1rem + 2vw,2.3rem);letter-spacing:-.01em}
+h2{font-size:1.3rem}
+h3{font-size:1.05rem}
+p{margin:0 0 .8em}
+small,.peq{font-size:.85rem}
+.contenedor{width:min(1120px,100% - 2rem);margin-inline:auto}
+.saltar{position:absolute;left:-999px;top:0;background:var(--acento);color:var(--acento-texto);padding:.5rem 1rem;z-index:10}
+.saltar:focus{left:1rem}
+:focus-visible{outline:3px solid var(--acento);outline-offset:2px;border-radius:4px}
+.oculto-visual{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+
+/* ===== Cabecera / pie ===== */
+.cabecera{background:var(--superficie);border-bottom:1px solid var(--borde);position:sticky;top:0;z-index:5}
+.cabecera__fila{display:flex;align-items:center;gap:1rem;min-height:56px}
+.marca{display:flex;align-items:center;gap:.5rem;font-weight:700;color:var(--texto);text-decoration:none;font-size:1.05rem}
+.marca svg{fill:var(--acento)}
+.nav{display:flex;gap:1rem;margin-left:auto;flex-wrap:wrap}
+.nav a{color:var(--texto-2);text-decoration:none;font-size:.95rem}
+.nav a:hover{color:var(--texto)}
+.boton-tema{border:1px solid var(--borde);background:var(--superficie-2);color:var(--texto);border-radius:999px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer}
+.boton-tema svg{fill:currentColor;stroke:currentColor}
+.ico-luna{display:none}
+:root[data-theme="dark"] .ico-sol{display:none} :root[data-theme="dark"] .ico-luna{display:block}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ico-sol{display:none}:root:not([data-theme="light"]) .ico-luna{display:block}}
+@media (max-width:640px){.nav{display:none}.boton-tema{margin-left:auto}}
+.pie{margin-top:3rem;border-top:1px solid var(--borde);background:var(--superficie);color:var(--texto-2);font-size:.9rem;padding:1.5rem 0}
+.pie__meta{color:var(--texto-3)}
+.hueco-anuncio[hidden],.banner-cookies[hidden]{display:none!important}
+.hueco-anuncio{min-height:90px;margin:1rem auto;width:min(1120px,100% - 2rem);border:1px dashed var(--borde-fuerte);border-radius:var(--radio-s)}
+.banner-cookies{position:fixed;inset:auto 1rem 1rem 1rem;background:var(--superficie);border:1px solid var(--borde);padding:1rem;border-radius:var(--radio);box-shadow:var(--sombra);display:flex;gap:1rem;align-items:center}
+
+/* ===== Componentes ===== */
+.cabeza-pagina{padding:2rem 0 1rem}
+.cabeza-pagina .entradilla{color:var(--texto-2);font-size:1.08rem;max-width:62ch}
+.migas{font-size:.85rem;color:var(--texto-3);margin-bottom:.6rem}
+.migas a{color:var(--texto-3)}
+.aviso{display:flex;gap:.8rem;align-items:flex-start;background:var(--aviso-fondo);border:1px solid var(--aviso-borde);border-left-width:6px;color:var(--aviso-texto);border-radius:var(--radio-s);padding:.9rem 1rem;margin:1rem 0}
+.aviso svg{flex:none;fill:currentColor;margin-top:2px}
+.aviso strong{font-size:1.05rem}
+.aviso p{margin:.2rem 0 0}
+.tarjeta{background:var(--superficie);border:1px solid var(--borde);border-radius:var(--radio);padding:1.25rem;box-shadow:var(--sombra)}
+.seccion{margin-top:1.5rem}
+.seccion > h2{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.seccion > h2 .sub{font-size:.9rem;font-weight:400;color:var(--texto-3)}
+.rejilla{display:grid;gap:1rem}
+.rejilla-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.rejilla-4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+label,.etiqueta{display:block;font-size:.85rem;font-weight:600;color:var(--texto-2);margin-bottom:.3rem}
+select,input[type="number"]{width:100%;font:inherit;color:var(--texto);background:var(--superficie);border:1px solid var(--borde-fuerte);border-radius:var(--radio-s);padding:.55rem .7rem;min-height:44px}
+select:disabled{opacity:.6}
+.ayuda{font-size:.8rem;color:var(--texto-3);margin-top:.3rem}
+.segmentado{display:inline-flex;border:1px solid var(--borde-fuerte);border-radius:var(--radio-s);overflow:hidden;flex-wrap:wrap}
+.segmentado button{font:inherit;font-size:.9rem;border:0;background:var(--superficie);color:var(--texto-2);padding:.45rem .8rem;cursor:pointer;min-height:38px}
+.segmentado button+button{border-left:1px solid var(--borde-fuerte)}
+.segmentado button[aria-pressed="true"]{background:var(--acento);color:var(--acento-texto)}
+.boton{font:inherit;border:1px solid var(--borde-fuerte);background:var(--superficie-2);color:var(--texto);border-radius:var(--radio-s);padding:.5rem .9rem;cursor:pointer;min-height:40px}
+.boton:hover{border-color:var(--acento)}
+.cifra{font-size:clamp(1.8rem,1.3rem + 1.6vw,2.4rem);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.cifra .ud{font-size:.5em;font-weight:600;color:var(--texto-2);margin-left:.2rem}
+.dato-meta{font-size:.82rem;color:var(--texto-3);margin-top:.5rem}
+.dato-meta a{color:var(--texto-3)}
+.cambio{display:inline-block;font-weight:600;font-size:.9rem;margin-top:.4rem}
+.cambio.sube{color:var(--ok)} .cambio.baja{color:var(--mal)}
+.chip{display:inline-block;font-size:.75rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;background:var(--superficie-2);color:var(--texto-2);border:1px solid var(--borde)}
+.chip.alerta{background:var(--aviso-fondo);color:var(--aviso-texto);border-color:var(--aviso-borde)}
+.estimacion{border:2px solid var(--aviso-borde)}
+.estimacion .resultado{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.1rem);font-weight:700}
+.formula{font-family:var(--mono);font-size:.85rem;background:var(--superficie-2);border-radius:6px;padding:.4rem .6rem;display:inline-block;margin-top:.4rem;color:var(--texto-2)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--borde);vertical-align:top}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:var(--texto-3);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.mia td{background:var(--acento-suave);font-weight:600}
+.tabla-scroll{overflow-x:auto}
+details{margin-top:.8rem}
+summary{cursor:pointer;color:var(--acento);font-weight:600}
+.leyenda{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.88rem;color:var(--texto-2);margin:.2rem 0 .6rem}
+.leyenda span{display:inline-flex;align-items:center;gap:.4rem}
+.leyenda i{display:inline-block;width:14px;height:3px;border-radius:2px}
+.grafico{position:relative}
+.grafico svg{display:block;width:100%;height:auto;overflow:visible}
+.grafico .eje text{fill:var(--texto-3);font-size:11px}
+.grafico .rejilla-l{stroke:var(--rejilla);stroke-width:1}
+.grafico .linea{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.grafico .etq-fin{font-size:11px;font-weight:600;fill:var(--texto-2)}
+.grafico .cruz{stroke:var(--texto-3);stroke-width:1;stroke-dasharray:3 3}
+.tooltip{position:absolute;pointer-events:none;background:var(--superficie);border:1px solid var(--borde-fuerte);border-radius:var(--radio-s);box-shadow:var(--sombra);padding:.5rem .65rem;font-size:.82rem;min-width:160px;z-index:3}
+.tooltip[hidden]{display:none}
+.tooltip b{display:block;margin-bottom:.2rem}
+.tooltip .fila{display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.tooltip .fila i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:.35rem;vertical-align:middle}
+.ranking{list-style:none;margin:0;padding:0;columns:2 320px;column-gap:2rem}
+.ranking li{display:grid;grid-template-columns:1.6rem minmax(7rem,9.5rem) 1fr auto;align-items:center;gap:.5rem;padding:.18rem 0;font-size:.86rem;break-inside:avoid}
+.ranking .pos{color:var(--texto-3);text-align:right;font-variant-numeric:tabular-nums}
+.ranking .nom{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ranking .barra{height:10px;border-radius:0 4px 4px 0;background:var(--barra);min-width:2px}
+.ranking li.mia .barra{background:var(--serie-1)}
+.ranking li.mia{font-weight:700}
+.ranking .val{font-variant-numeric:tabular-nums;color:var(--texto-2)}
+.lista-fuentes li{margin-bottom:.6rem}
+.tarjetas-herr{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.tarjeta-herr{display:block;text-decoration:none;color:inherit}
+.tarjeta-herr:hover{border-color:var(--acento)}
+.pronto{opacity:.65}
+@media print{.cabecera,.boton-tema,.pie,.hueco-anuncio{display:none}.tarjeta{box-shadow:none}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.lista-analisis{columns:2 260px;column-gap:2rem;padding-left:1.1rem;margin:.4rem 0 0}
+.lista-analisis li{break-inside:avoid;margin:.2rem 0}
+
+/* Nota de método: discreta, pequeña y en color neutro (sin iconos ni alarmas) */
+.nota-metodo{font-size:.82rem;color:var(--texto-suave,#667);margin:.7rem 0 0;line-height:1.45}
+.nota-metodo a{color:inherit}
+.relacionadas ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))}
+
+/* Calculadora de las páginas de zona */
+.calc-fila{display:flex;flex-wrap:wrap;gap:1rem}
+.calc-campo{display:flex;flex-direction:column;gap:.35rem;flex:1 1 14rem;font-size:.9rem;color:var(--texto-2)}
+.calc-campo input,.calc-campo select{font:inherit;font-size:1rem;padding:.6rem .7rem;border:1px solid var(--borde);border-radius:.5rem;background:var(--superficie);color:var(--texto)}
+.calc-res{margin:1rem 0 .2rem;font-size:1rem}
+.calc-res strong{display:block;font-size:2rem;line-height:1.15;color:var(--texto)}
+
+/* Calculadoras de la fábrica (fabrica/calculadoras/) */
+.calc-error{margin:1rem 0 0;padding:.7rem .9rem;border-radius:var(--radio-s);background:var(--aviso-fondo);border:1px solid var(--aviso-borde);color:var(--aviso-texto);font-size:.95rem}
+.calc-res-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-top:1.2rem}
+.calc-res-grid .cifra{font-size:1.45rem;overflow-wrap:anywhere}
+.calc-res-grid .principal{grid-column:1/-1}
+.calc-res-grid .principal .cifra{font-size:clamp(1.9rem,1.4rem + 2vw,2.6rem)}
+.calc-res-grid>div{padding:.2rem 0}
+.calc-modo{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin:0 0 1rem;padding:0;border:0}
+.calc-modo legend{font-size:.85rem;font-weight:600;color:var(--texto-2);margin-bottom:.4rem;padding:0}
+.calc-modo label{display:inline-flex;align-items:center;gap:.5rem;font-weight:500;color:var(--texto);margin:0;min-height:44px}
+.calc-modo input{width:auto;min-height:0;margin:0}
+.calc-campo.oculto{display:none}
+.grafico text{font-family:inherit}
+.tabla-calc{margin-top:1rem}
+.formula-calc{font-size:1.05rem;line-height:1.7;margin:.2rem 0 .4rem}
+.lista-fuentes li{overflow-wrap:anywhere}
+
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a class="marca" href="../../index.html" aria-label="Cifra Útil, inicio">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="11" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg>
+      <span>Cifra Útil</span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="../../vivienda/index.html">Vivienda</a>
+      <a href="../../calculadoras/index.html">Calculadoras</a>
+      <a href="../../index.html#pensiones">Pensiones</a>
+      <a href="../../index.html#impuestos">Impuestos</a>
+      <a href="../../fuentes-y-licencias.html">Fuentes</a>
+    </nav>
+    <button class="boton-tema" type="button" id="boton-tema" aria-label="Cambiar tema claro u oscuro" title="Tema claro / oscuro">
+      <svg class="ico-sol" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+      <svg class="ico-luna" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- HUECO DE ANUNCIO (cabecera). Desactivado: se activa en web/plantilla/config.json -->
+<aside class="hueco-anuncio" data-hueco="cabecera" data-activo="false" hidden aria-hidden="true"></aside>
+
+<main id="contenido" class="contenedor">
+<div class="cabeza-pagina">
+  <div class="migas"><a href="../../index.html">Inicio</a> › <a href="../../calculadoras/index.html">Calculadoras</a> › Transformador</div>
+  <h1>Calculadora de transformador: tensión, espiras y corriente</h1>
+  <p class="entradilla">Introduce los datos del primario y del secundario y comprueba al momento cómo cambian la tensión y la intensidad en un transformador ideal.</p>
+  <div class="aviso aviso-sobrio" role="note">
+    <div><strong>Modelo de transformador ideal, en corriente alterna.</strong>
+      <p>Un transformador real tiene pérdidas, caída de tensión en carga y una potencia nominal que no puede superarse. Es una herramienta de estudio: no la uses para montar o dimensionar una instalación.</p></div>
+  </div>
+</div>
+
+<style>
+/* Calculadoras de la fábrica · diseño minimalista de tres colores: tinta/gris (neutro), un acento y un color de alerta.
+   Usa las variables del sitio (claro y oscuro). Sin fuentes web ni recursos externos. */
+.cx{--cx-tinta:var(--texto);--cx-gris:var(--texto-2);--cx-suave:var(--texto-3);--cx-linea:var(--borde);--cx-acento:var(--acento);--cx-alerta:var(--mal);
+  --cx-fondo:var(--superficie);--cx-sub:var(--superficie-2);margin-top:1.5rem}
+.cx *{box-sizing:border-box}
+.cx-cab{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.cx-cab h2{margin:0;font-size:1.25rem;font-weight:650;letter-spacing:-.01em}
+.cx-ejemplo{margin:0;font-size:.82rem;color:var(--cx-suave)}
+.cx-grid{display:grid;gap:1.25rem;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}
+@media (max-width:820px){.cx-grid{grid-template-columns:minmax(0,1fr)}}
+.cx-panel,.cx-resultado{background:var(--cx-fondo);border:1px solid var(--cx-linea);border-radius:16px;padding:1.5rem}
+@media (max-width:520px){.cx-panel,.cx-resultado{padding:1.1rem;border-radius:14px}}
+.cx-resultado{position:sticky;top:72px}
+@media (max-width:820px){.cx-resultado{position:static}}
+.cx-campos{display:grid;gap:1.35rem}
+.cx-fila2{display:grid;gap:1.35rem;grid-template-columns:1fr 1fr}
+@media (max-width:520px){.cx-fila2{grid-template-columns:1fr}}
+.cx-campo label,.cx-campo .cx-etq{display:block;font-size:.86rem;font-weight:600;color:var(--cx-gris);margin:0 0 .4rem}
+.cx-entrada{display:flex;align-items:center;border:1px solid var(--borde-fuerte);border-radius:10px;background:var(--cx-fondo);padding:0 .8rem;transition:border-color .15s,box-shadow .15s}
+.cx-entrada:focus-within{border-color:var(--cx-acento);box-shadow:0 0 0 3px var(--acento-suave)}
+.cx-entrada input{flex:1;min-width:0;border:0;background:transparent;color:var(--cx-tinta);font:inherit;font-size:1.15rem;font-weight:600;padding:.6rem 0;min-height:46px;outline:0;font-variant-numeric:tabular-nums;width:100%}
+.cx-entrada input::-webkit-inner-spin-button{opacity:.4}
+.cx-uni{color:var(--cx-suave);font-weight:600;margin-left:.5rem;white-space:nowrap}
+.cx-campo select{width:100%;font:inherit;font-size:1rem;color:var(--cx-tinta);background:var(--cx-fondo);border:1px solid var(--borde-fuerte);border-radius:10px;padding:.6rem .8rem;min-height:46px}
+.cx-campo select:focus-visible,.cx-campo select:focus{border-color:var(--cx-acento);outline:3px solid var(--acento-suave)}
+.cx-rango{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:.35rem 0 0;cursor:pointer;display:block}
+.cx-rango::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--cx-acento) var(--cx-p,0%),var(--cx-linea) var(--cx-p,0%))}
+.cx-rango::-moz-range-track{height:4px;border-radius:2px;background:var(--cx-linea)}
+.cx-rango::-moz-range-progress{height:4px;border-radius:2px;background:var(--cx-acento)}
+.cx-rango::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--cx-fondo);border:2px solid var(--cx-acento);margin-top:-9px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.cx-rango::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--cx-fondo);border:2px solid var(--cx-acento)}
+.cx-rango:focus-visible{outline:3px solid var(--acento-suave);outline-offset:2px;border-radius:6px}
+.cx-rango:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--acento-suave)}
+.cx-ayuda{font-size:.8rem;color:var(--cx-suave);margin:.35rem 0 0}
+.cx-sub{margin:1.6rem 0 .9rem;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cx-suave);font-weight:700}
+.cx-seg{display:inline-flex;border:1px solid var(--borde-fuerte);border-radius:10px;padding:3px;gap:2px;background:var(--cx-sub);flex-wrap:wrap}
+.cx-seg label{margin:0;cursor:pointer}
+.cx-seg input{position:absolute;opacity:0;pointer-events:none}
+.cx-seg span{display:block;padding:.45rem .9rem;border-radius:7px;font-size:.9rem;font-weight:600;color:var(--cx-gris);min-height:36px;display:flex;align-items:center}
+.cx-seg input:checked+span{background:var(--cx-fondo);color:var(--cx-acento);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.cx-seg input:focus-visible+span{outline:3px solid var(--cx-acento);outline-offset:1px}
+.cx-modo{margin:0 0 1.35rem;padding:0;border:0}
+.cx-modo legend{font-size:.86rem;font-weight:600;color:var(--cx-gris);padding:0;margin-bottom:.45rem}
+/* resultado */
+.cx-etq-res{font-size:.86rem;font-weight:600;color:var(--cx-gris);margin:0}
+.cx-cifra{font-size:clamp(2.5rem,1.6rem + 4vw,3.6rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:.25rem 0 .2rem;color:var(--cx-acento);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cx-cifra small{font-size:.38em;font-weight:600;color:var(--cx-gris);letter-spacing:0;margin-left:.3rem}
+.cx-nota-cifra{margin:0;font-size:.86rem;color:var(--cx-suave)}
+.cx-desglose{margin:1.3rem 0 0;padding:0;list-style:none;border-top:1px solid var(--cx-linea)}
+.cx-desglose li{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--cx-linea);font-size:.95rem}
+.cx-desglose span{color:var(--cx-gris)}
+.cx-desglose b{font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
+.cx-error{margin:0;padding:.8rem 1rem;border-radius:10px;border:1px solid var(--cx-alerta);color:var(--cx-alerta);font-size:.95rem;background:transparent}
+.cx-indicador{margin:1.2rem 0 0;padding:.85rem 1rem;border-radius:12px;background:var(--cx-sub);border-left:4px solid var(--cx-acento);font-size:.92rem}
+.cx-indicador.fuera{border-left-color:var(--cx-alerta)}
+.cx-indicador b{font-variant-numeric:tabular-nums}
+.cx-indicador p{margin:0}
+.cx-indicador p+p{margin-top:.4rem}
+.cx-indicador small{display:block;margin-top:.45rem;color:var(--cx-suave);font-size:.78rem;line-height:1.4}
+/* gráficos */
+.cx-graf{margin-top:1.5rem}
+.cx-graf h3{margin:0 0 .6rem;font-size:.95rem;font-weight:650}
+.cx-graf svg{display:block;width:100%;height:auto;overflow:visible}
+.cx-leyenda{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin:0 0 .6rem;font-size:.84rem;color:var(--cx-gris)}
+.cx-leyenda span{display:inline-flex;align-items:center;gap:.4rem}
+.cx-leyenda i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.cx-a{fill:var(--cx-acento)}.cx-b{fill:var(--cx-suave);opacity:.55}.cx-c{fill:var(--cx-tinta);opacity:.8}
+.cx-la{stroke:var(--cx-acento);fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.cx-lb{stroke:var(--cx-suave);fill:none;stroke-width:2;stroke-dasharray:5 4}
+.cx-eje{stroke:var(--cx-linea);stroke-width:1}
+.cx-txt{fill:var(--cx-suave);font-size:11px;font-family:inherit}
+.cx-txt-f{fill:var(--cx-tinta);font-size:12px;font-weight:600;font-family:inherit}
+.cx-barra{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--cx-linea)}
+.cx-barra i{display:block;height:100%}
+.cx-tabla{margin-top:1.2rem}
+.cx-tabla summary{cursor:pointer;color:var(--cx-acento);font-weight:600;font-size:.92rem}
+.cx-tabla table{margin-top:.6rem;font-size:.88rem}
+.cx-acciones{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.cx-boton{font:inherit;font-size:.9rem;font-weight:600;color:var(--cx-acento);background:transparent;border:1px solid var(--cx-acento);border-radius:10px;padding:.5rem 1rem;min-height:42px;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem}
+.cx-boton:hover{background:var(--acento-suave)}
+.cx-boton:focus-visible{outline:3px solid var(--acento-suave);outline-offset:2px}
+.cx-estado{font-size:.86rem;color:var(--cx-gris)}
+.cx-oculto{display:none!important}
+/* aviso sobrio (sustituye al recuadro amarillo) */
+.aviso.aviso-sobrio{background:transparent;border:0;border-left:3px solid var(--acento);border-radius:0;color:var(--texto-2);padding:.2rem 0 .2rem 1rem;margin:1.2rem 0}
+.aviso.aviso-sobrio svg{display:none}
+.aviso.aviso-sobrio strong{display:block;color:var(--texto);font-size:1rem;font-weight:650}
+.aviso.aviso-sobrio p{font-size:.92rem;margin:.25rem 0 0;max-width:70ch}
+.cx-seccion{margin-top:2.2rem}
+.cx-seccion .tarjeta{border-radius:16px;box-shadow:none}
+.cx .num{font-variant-numeric:tabular-nums}
+.cx-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
+.cx-chip{font-size:.78rem;font-weight:600;padding:.2rem .6rem;border-radius:999px;background:var(--acento-suave);color:var(--cx-acento)}
+@media print{.cx-boton,.cx-rango{display:none}}
+
+</style>
+
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">Calcula tensiones, espiras y corrientes del transformador</h2><p class="cx-ejemplo">Valores de ejemplo: cámbialos por los tuyos.</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <fieldset class="cx-modo"><legend>¿Qué quieres calcular?</legend>
+        <div class="cx-seg"><label><input type="radio" name="modo" value="vs" checked><span>Tensión secundaria</span></label><label><input type="radio" name="modo" value="ns"><span>Espiras del secundario</span></label></div>
+      </fieldset>
+      <div class="cx-campos">
+        <div class="cx-campo" id="f-vp"><label for="c-vp">Tensión del primario (Vp)</label>
+          <div class="cx-entrada"><input id="c-vp" type="number" inputmode="decimal" step="any"><span class="cx-uni">V</span></div>
+          <input class="cx-rango" id="s-vp" type="range" aria-label="Tensión del primario (Vp)"></div>
+        <div class="cx-campo" id="f-np"><label for="c-np">Espiras del primario (Np)</label>
+          <div class="cx-entrada"><input id="c-np" type="number" inputmode="decimal" step="any"></div>
+          <input class="cx-rango" id="s-np" type="range" aria-label="Espiras del primario (Np)"></div>
+        <div class="cx-campo" id="f-ns"><label for="c-ns">Espiras del secundario (Ns)</label>
+          <div class="cx-entrada"><input id="c-ns" type="number" inputmode="decimal" step="any"></div>
+          <input class="cx-rango" id="s-ns" type="range" aria-label="Espiras del secundario (Ns)"></div>
+        <div class="cx-campo" id="f-vs"><label for="c-vs">Tensión del secundario (Vs)</label>
+          <div class="cx-entrada"><input id="c-vs" type="number" inputmode="decimal" step="any"><span class="cx-uni">V</span></div>
+          <input class="cx-rango" id="s-vs" type="range" aria-label="Tensión del secundario (Vs)"></div>
+        <div class="cx-campo" id="f-isec"><label for="c-isec">Corriente del secundario (Is)</label>
+          <div class="cx-entrada"><input id="c-isec" type="number" inputmode="decimal" step="any"><span class="cx-uni">A</span></div>
+          <input class="cx-rango" id="s-isec" type="range" aria-label="Corriente del secundario (Is)"></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res" id="r-etq">Tensión del secundario (Vs)</p>
+        <div class="cx-cifra num" id="r-principal" style="overflow-wrap:anywhere;font-size:clamp(1.8rem,1.2rem + 3vw,2.8rem)">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li id="l-tens"><span>Tensión del secundario (Vs)</span><b id="r-tens">—</b></li>
+          <li id="l-ip"><span>Corriente del primario (Ip)</span><b id="r-ip">—</b></li>
+          <li id="l-isec"><span>Corriente del secundario (Is)</span><b id="r-isec">—</b></li>
+          <li id="l-esp"><span>Espiras del secundario (Ns)</span><b id="r-esp">—</b></li>
+          <li id="l-razon"><span>Relación de transformación (Np : Ns)</span><b id="r-razon">—</b></li>
+          <li id="l-p"><span>Potencia transferida</span><b id="r-p">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>Primario frente a secundario</h3>
+          <div id="g-tr"></div>
+        </div>
+        <p class="cx-ayuda">Vp / Vs = Np / Ns; Ip / Is = Ns / Np.</p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">Copiar enlace con mis datos</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="seccion" aria-labelledby="t-metodo">
+  <h2 id="t-metodo">Cómo se calcula</h2>
+  <div class="tarjeta">
+    <p class="formula-calc">Vp / Vs = Np / Ns; Vp · Ip = Vs · Is.</p>
+    <p class="nota-metodo">El módulo Electrotecnia del título de Técnico en Instalaciones Eléctricas y Automáticas (Real Decreto 177/2008) incluye los transformadores y su relación de transformación; las fórmulas son las del modelo ideal, sin pérdidas. Tu caso concreto puede variar. <a href="../../como-calculamos.html">Cómo calculamos</a></p>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="t-texto">
+  <h2 id="t-texto">Relación de transformación: tensiones, espiras y corrientes</h2>
+  <div class="tarjeta texto-redactado">
+<p>Un transformador son dos bobinados que comparten un núcleo. Lo que manda es cuántas vueltas de hilo tiene cada uno: de esa proporción sale todo lo demás.</p>
+<h3>Dos igualdades</h3>
+<p>La primera liga tensiones y espiras: Vp / Vs = Np / Ns. La segunda dice que, sin pérdidas, la potencia que entra es la que sale: Vp · Ip = Vs · Is. De ahí se deduce que si la tensión baja, la intensidad disponible sube en la misma medida, y al revés.</p>
+<p>La herramienta trabaja en dos sentidos. Puedes darle las espiras de ambos lados para obtener la tensión de salida, o indicar la tensión que quieres y dejar que calcule las vueltas del secundario.</p>
+<h3>Un reductor desde la red</h3>
+<p>Partimos de 230 V en el primario, 1.000 espiras arriba, 50 abajo y una carga que pide 2 A.</p>
+<ol><li>La relación de transformación es 20 a 1.</li><li>La tensión secundaria queda en <strong>11,50 V</strong>.</li><li>La corriente del primario es de apenas 0,10 A.</li><li>La potencia que pasa de un lado a otro son 23 VA.</li></ol>
+<h3>El caso contrario</h3>
+<p>Con 12 V de entrada, 100 espiras en el primario y 2.000 en el secundario se llega a 240 V. Para entregar 0,5 A por la salida, el primario tiene que absorber 10 A: elevar la tensión no regala potencia.</p>
+<h3>Cuando buscas las espiras</h3>
+<p>Si tienes 920 vueltas a 230 V y quieres 12 V, necesitas 48 en el secundario. No siempre sale tan limpio: para sacar 9 V con 1.000 espiras de primario la cuenta da 39,13, y en un bobinado real hay que elegir un número entero, lo que desplaza un poco la tensión final.</p>
+<h3>Dónde deja de valer el modelo</h3>
+<ul><li>Hay pérdidas en el hierro y en el cobre, de modo que el primario consume algo más de lo calculado.</li><li>Al conectar carga, la tensión de salida cae respecto a la de vacío.</li><li>Cada aparato tiene una potencia nominal que no debe superarse.</li><li>La corriente de la carga es un dato que escribes tú: la calculadora no la deduce del aparato que conectes.</li></ul>
+<p>Úsala para estudiar o para comprobar un ejercicio. Dimensionar o montar un equipo conectado a la red exige criterios de seguridad que estas dos fórmulas no contienen, y la intervención de alguien cualificado.</p>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="t-fuentes">
+  <h2 id="t-fuentes">Fuentes</h2>
+  <div class="tarjeta"><ul class="lista-fuentes">
+<li><strong>Real Decreto 177/2008 (BOE-A-2008-3957, texto consolidado), título de Técnico en Instalaciones Eléctricas y Automáticas, módulo 0234 Electrotecnia: «Reconoce las características de los transformadores realizando ensayos y cálculos» y «la relación de transformación»</strong>. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2008-3957" rel="noopener noreferrer">Enlace a la fuente</a> (fuente oficial). Fórmula comprobada con 7 casos de prueba el 25/12/2026.</li>
+<li>Real Decreto 177/2008 (BOE-A-2008-3957, texto consolidado), título de Técnico en Instalaciones Eléctricas y Automáticas, módulo 0234 Electrotecnia: «Reconoce las características de los transformadores realizando ensayos y cálculos» y «la relación de transformación». <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2008-3957" rel="noopener noreferrer">https://www.boe.es/buscar/act.php?id=BOE-A-2008-3957</a> (leído el 25/12/2026).</li>
+  </ul>
+  <p class="ayuda">Cálculo comprobado automáticamente con casos de prueba resueltos de forma independiente. Texto redactado con ayuda de IA y revisado por el control de calidad automático (fuente, fórmula, cifras y originalidad).</p></div>
+</section>
+
+</main>
+
+<!-- HUECO DE ANUNCIO (pie). Desactivado. -->
+<aside class="hueco-anuncio" data-hueco="pie" data-activo="false" hidden aria-hidden="true"></aside>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p><strong>Cifra Útil</strong> · Herramientas con datos oficiales sobre vivienda, pensiones e impuestos.</p>
+    <p>Origen de los datos: Ministerio de Vivienda y Agenda Urbana · Elaboración propia con datos extraídos del sitio web del INE: www.ine.es.</p>
+    <p>Esta web no está vinculada a ningún organismo público ni cuenta con su patrocinio o aprobación. Sin cookies y sin peticiones a otros servidores: todos los cálculos se hacen en tu navegador.</p>
+    <p class="pie__meta">Datos actualizados por la fuente: 25/12/2026 · Página generada: 26/12/2026 · <a href="../../como-calculamos.html">Cómo calculamos</a> · <a href="../../fuentes-y-licencias.html">Fuentes y licencias</a> · <a href="../../aviso-legal.html">Aviso legal</a> · <a href="../../privacidad.html">Privacidad</a></p>
+  </div>
+</footer>
+
+<!-- BANNER DE COOKIES. Desactivado: el sitio no usa cookies. Solo se mostraría si se activa en config.json. -->
+<div class="banner-cookies" id="banner-cookies" data-activo="false" role="dialog" aria-label="Aviso de cookies" hidden>
+  <p>Este sitio no utiliza cookies propias ni de terceros.</p>
+  <button type="button" data-cerrar-banner>Entendido</button>
+</div>
+
+<script>
+/* JS común a todas las páginas. Sin red, sin cookies. */
+(function () {
+  var raiz = document.documentElement;
+  var boton = document.getElementById('boton-tema');
+  function temaEfectivo() {
+    if (raiz.dataset.theme) return raiz.dataset.theme;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  if (boton) {
+    boton.addEventListener('click', function () {
+      var nuevo = temaEfectivo() === 'dark' ? 'light' : 'dark';
+      raiz.dataset.theme = nuevo;
+      try { localStorage.setItem('tema', nuevo); } catch (e) { /* modo privado: sin persistencia */ }
+      document.dispatchEvent(new CustomEvent('tema-cambiado'));
+    });
+  }
+  // Huecos de anuncio y banner de cookies: solo se muestran si la plantilla los activa.
+  document.querySelectorAll('.hueco-anuncio').forEach(function (h) {
+    if (h.dataset.activo === 'true') { h.hidden = false; h.removeAttribute('aria-hidden'); }
+  });
+  var banner = document.getElementById('banner-cookies');
+  if (banner && banner.dataset.activo === 'true') {
+    banner.hidden = false;
+    banner.querySelector('[data-cerrar-banner]').addEventListener('click', function () { banner.hidden = true; });
+  }
+})();
+
+</script>
+<script id="calc-puro">
+/* Cálculo puro (sin DOM). Misma lógica que fabrica/formulas/transformador_electrico.py. */
+function numTr(x,min,max,entero){
+  if(x===''||x===null||x===undefined||typeof x==='boolean')return NaN;
+  var n=Number(x);if(!isFinite(n)||n>max||(min===null?n<=0:n<min)||(entero&&n!==Math.floor(n)))return NaN;return n;
+}
+function detalle(e){
+  var m=e.modo;if(m!=='vs'&&m!=='ns')return {error:'modo'};
+  var vp=numTr(e.vp,null,1e9);if(isNaN(vp))return {error:'vp'};
+  var np=numTr(e.np,1,1e7,true);if(isNaN(np))return {error:'np'};
+  var ns,vs;
+  if(m==='vs'){ns=numTr(e.ns,1,1e7,true);if(isNaN(ns))return {error:'ns'};vs=vp*ns/np;}
+  else{vs=numTr(e.vs,null,1e9);if(isNaN(vs))return {error:'vs'};ns=np*vs/vp;}
+  var is=numTr(e.isec,0,1e9);if(isNaN(is))return {error:'isec'};
+  var tipo=Math.abs(ns-np)<=1e-12*Math.max(ns,np)?0:(ns>np?1:-1);
+  var s={vp:vp,vs:vs,np:np,ns:ns,ip:is*ns/np,isec:is,p:vs*is,relacion:np/ns,m:ns/np,tipo:tipo};
+  s.resultado=s[m];return s;
+}
+function calcular(e){var d=detalle(e);return d.error?null:d.resultado;}
+
+</script>
+<script id="calc-i18n">var I18N={"t":{"titulo":"Calcula tensiones, espiras y corrientes del transformador","ejemplo":"Valores de ejemplo: cámbialos por los tuyos.","modo":"¿Qué quieres calcular?","m_vs":"Tensión secundaria","m_ns":"Espiras del secundario","vp":"Tensión del primario (Vp)","np":"Espiras del primario (Np)","ns":"Espiras del secundario (Ns)","vs":"Tensión del secundario (Vs)","isec":"Corriente del secundario (Is)","ip":"Corriente del primario (Ip)","razon":"Relación de transformación (Np : Ns)","p":"Potencia transferida","primario":"Primario","secundario":"Secundario","graf_titulo":"Primario frente a secundario","g_tension":"Tensión","g_corriente":"Corriente","elevador":"Es elevador: sube la tensión.","reductor":"Es reductor: baja la tensión.","igual":"Relación 1:1: la tensión no cambia.","no_entero":"El número de espiras no sale entero: en un bobinado real hay que redondearlo.","formula":"Vp / Vs = Np / Ns; Ip / Is = Ns / Np.","unidad":"Unidad","copiar":"Copiar enlace con mis datos","enlace_copiado":"Enlace copiado. Los datos van solo en la dirección, no se envían a ningún sitio.","uni_anios":"años","por_mes":"/mes"},"err":{"vp":"La tensión del primario debe ser mayor que 0.","np":"Las espiras del primario deben ser un número entero de 1 a 10 millones.","ns":"Las espiras del secundario deben ser un número entero de 1 a 10 millones.","vs":"La tensión del secundario debe ser mayor que 0.","isec":"La corriente del secundario debe ser 0 o mayor.","modo":"Elige qué quieres calcular."},"c":{"copiar":"Copiar enlace con mis datos","enlace_copiado":"Enlace copiado. Los datos van solo en la dirección, no se envían a ningún sitio.","ejemplo":"Valores de ejemplo: cámbialos por los tuyos.","uni_anios":"años","por_mes":"/mes"}};var CFG={"razon":"a","campos":{"vp":{"min":0,"max":1000000000.0,"valor":230,"step":"any","rmin":1,"rmax":400,"paso_rango":1},"np":{"min":1,"max":10000000.0,"valor":1000,"step":"any","rmin":1,"rmax":3000,"paso_rango":1},"ns":{"min":1,"max":10000000.0,"valor":50,"step":"any","rmin":1,"rmax":3000,"paso_rango":1},"vs":{"min":0,"max":1000000000.0,"valor":12,"step":"any","rmin":1,"rmax":400,"paso_rango":0.5},"isec":{"min":0,"max":1000000000.0,"valor":2,"step":"any","rmin":0,"rmax":20,"paso_rango":0.1}},"locale":"es-ES","moneda":"EUR"};</script>
+<script id="calc-ui">
+/* Ayudas de interfaz comunes a las calculadoras (sin red, sin cookies, sin fetch).
+   Necesita las variables I18N (textos del idioma) y CFG (locale, moneda, campos, norma) que incrusta la página. */
+function $(id){return document.getElementById(id);}
+var _nf={};
+function _formato(o){var k=JSON.stringify(o);return _nf[k]||(_nf[k]=new Intl.NumberFormat(CFG.locale,o));}
+function fmt(x,d){d=d===undefined?0:d;return _formato({minimumFractionDigits:d,maximumFractionDigits:d}).format(x);}
+function dinero(x,d){d=d===undefined?2:d;return _formato({style:'currency',currency:CFG.moneda,minimumFractionDigits:d,maximumFractionDigits:d}).format(x);}
+function corto(x){return _formato({notation:'compact',maximumFractionDigits:1}).format(x);}
+function pct(x,d){return fmt(x,d===undefined?1:d)+' %';}
+function escapar(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function T(k,v){var s=(I18N.t&&I18N.t[k]!==undefined)?I18N.t[k]:(I18N.c&&I18N.c[k]!==undefined?I18N.c[k]:k);if(v)for(var n in v)s=s.split('{'+n+'}').join(v[n]);return s;}
+function nodo(id){return $(id);}
+
+/* Campos numéricos con deslizador sincronizado: #c-<id> (número) y #s-<id> (deslizador, opcional). Los rangos salen de CFG.campos. */
+function conf(id){return (CFG.campos&&CFG.campos[id])||{};}
+function pintarRango(s){var mn=+s.min,mx=+s.max,v=+s.value;s.style.setProperty('--cx-p',(mx>mn?Math.max(0,Math.min(100,(v-mn)/(mx-mn)*100)):0)+'%');}
+function iniciarCampo(id){
+  var n=$('c-'+id),s=$('s-'+id),c=conf(id);if(!n)return;
+  if(c.min!==undefined)n.min=c.min;if(c.max!==undefined)n.max=c.max;n.step=c.step||'any';
+  if(c.valor!==undefined&&n.value==='')n.value=c.valor;
+  if(s){s.min=c.rmin!==undefined?c.rmin:c.min;s.max=c.rmax!==undefined?c.rmax:c.max;s.step=c.paso_rango||1;s.value=n.value;pintarRango(s);}
+}
+function ligarCampo(id,alCambiar){
+  var n=$('c-'+id),s=$('s-'+id);if(!n)return;
+  n.addEventListener('input',function(){if(s){s.value=n.value;pintarRango(s);}alCambiar();});
+  n.addEventListener('change',alCambiar);
+  if(s)s.addEventListener('input',function(){n.value=s.value;pintarRango(s);alCambiar();});
+}
+function sincronizar(id){var n=$('c-'+id),s=$('s-'+id);if(n&&s){s.value=n.value;pintarRango(s);}}
+function leerCampos(prefijo,ids){var e={};ids.forEach(function(k){var el=$(prefijo+k);if(el)e[k]=el.value;});return e;}
+function escuchar(prefijo,ids,fn){ids.forEach(function(k){var el=$(prefijo+k);if(el){el.addEventListener('input',fn);el.addEventListener('change',fn);}});}
+
+/* Errores: puro.js devuelve un código (el nombre del campo); el texto sale de I18N.err */
+function mostrarError(cod){
+  var er=$('c-error'),rs=$('c-res');
+  if(cod){er.textContent=(I18N.err&&I18N.err[cod])||cod;er.classList.remove('cx-oculto');rs.classList.add('cx-oculto');}
+  else{er.classList.add('cx-oculto');rs.classList.remove('cx-oculto');}
+}
+
+/* Enlace con tus datos: los parámetros van en la URL (?precio=...), se leen y se escriben solo en el navegador. */
+function parametrosUrl(ids,radios){
+  var p;try{p=new URLSearchParams(location.search);}catch(e){return;}
+  ids.forEach(function(k){if(p.has(k)){var el=$('c-'+k);if(el){el.value=p.get(k);}}});
+  (radios||[]).forEach(function(r){if(p.has(r)){var el=document.querySelector('input[name="'+r+'"][value="'+p.get(r)+'"]');if(el)el.checked=true;}});
+}
+function enlaceActual(ids,radios){
+  var q=[];ids.forEach(function(k){var el=$('c-'+k);if(el&&el.value!=='')q.push(k+'='+encodeURIComponent(el.value));});
+  (radios||[]).forEach(function(r){var el=document.querySelector('input[name="'+r+'"]:checked');if(el)q.push(r+'='+encodeURIComponent(el.value));});
+  return location.origin+location.pathname+(q.length?'?'+q.join('&'):'');
+}
+function iniciarCopiar(ids,radios){
+  var b=$('c-copiar'),est=$('c-copiado');if(!b)return;
+  b.addEventListener('click',function(){
+    var u=enlaceActual(ids,radios),ok=function(){est.textContent=T('enlace_copiado');setTimeout(function(){est.textContent='';},3500);};
+    function respaldo(){var t=document.createElement('textarea');t.value=u;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var r=false;try{r=document.execCommand('copy');}catch(e){}document.body.removeChild(t);if(r)ok();else est.textContent=u;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,respaldo);}else respaldo();
+  });
+}
+
+/* Gráficos SVG propios */
+function escala(max){if(!(max>0))return {paso:1,tope:1};var paso=Math.pow(10,Math.floor(Math.log(max/4)/Math.LN10)),m=[1,2,2.5,5,10];for(var i=0;i<m.length;i++){if(max/(paso*m[i])<=5){paso*=m[i];break;}}return {paso:paso,tope:Math.ceil(max/paso-1e-9)*paso};}
+function ejeY(W,H,ml,mr,mt,mb,tope,paso,Y){var h='';for(var v=0;v<=tope+1e-9;v+=paso){h+='<line class="cx-eje" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'"/><text class="cx-txt" x="'+(ml-8)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end">'+corto(v)+'</text>';}return h;}
+/* Lectura al pasar el ratón o al tocar: llama a cb(indice) que devuelve {x, texto}; mueve la guía vertical y escribe la lectura */
+function interactivo(cont,svgW,n,xDe,cb){
+  var svg=cont.querySelector('svg'),guia=cont.querySelector('.cx-guia'),leer=cont.querySelector('.cx-leer');if(!svg||!guia||!leer)return;
+  function ir(ev){var r=svg.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*svgW,best=0,bd=1e9;for(var i=0;i<n;i++){var d=Math.abs(xDe(i)-x);if(d<bd){bd=d;best=i;}}
+    var o=cb(best);guia.setAttribute('x1',o.x);guia.setAttribute('x2',o.x);guia.style.display='';leer.textContent=o.texto;}
+  svg.addEventListener('pointermove',ir);svg.addEventListener('pointerdown',ir);
+  svg.addEventListener('pointerleave',function(){guia.style.display='none';leer.textContent=leer.getAttribute('data-defecto')||'';});
+}
+
+(function(){
+  var ids=['vp','np','ns','vs','isec'],voz=null;
+  function modo(){var r=document.querySelector('input[name="modo"]:checked');return r?r.value:'vs';}
+  ids.forEach(iniciarCampo);
+  parametrosUrl(ids,['modo']);
+  ids.forEach(sincronizar);
+  function num(x){var a=Math.abs(x);return _formato(a>=1e9||(a>0&&a<1e-4)?{notation:'scientific',maximumSignificantDigits:5}:{maximumSignificantDigits:6}).format(x);}
+  function barras(y,titulo,a,b,uni){
+    var max=Math.max(a,b)||1,h='<text class="cx-txt" x="0" y="'+y+'">'+escapar(titulo)+'</text>';
+    [[a,T('primario'),'cx-a'],[b,T('secundario'),'cx-b']].forEach(function(f,i){
+      var yy=y+8+i*24,w=Math.max(1,f[0]/max*150);
+      h+='<rect class="'+f[2]+'" x="0" y="'+yy+'" width="'+w.toFixed(1)+'" height="14" rx="3"/>'
+        +'<text class="cx-txt-f" x="'+(w+6).toFixed(1)+'" y="'+(yy+11)+'">'+escapar(f[1]+': '+num(f[0])+' '+uni)+'</text>';
+    });
+    return h;
+  }
+  function pintar(){
+    var m=modo(),e=leerCampos('c-',ids);e.modo=m;
+    $('f-ns').classList.toggle('cx-oculto',m!=='vs');
+    $('f-vs').classList.toggle('cx-oculto',m!=='ns');
+    var d=detalle(e);
+    if(d.error){mostrarError(d.error);return;}
+    mostrarError('');
+    var principal=m==='vs'?num(d.vs)+' V':num(d.ns);
+    $('r-etq').textContent=T(m);
+    $('r-principal').textContent=principal;
+    var nota=T(d.tipo>0?'elevador':(d.tipo<0?'reductor':'igual'));
+    if(m==='ns'&&Math.abs(d.ns-Math.round(d.ns))>1e-9)nota+=' '+T('no_entero');
+    $('r-nota').textContent=nota;
+    $('r-tens').textContent=num(d.vs)+' V';
+    $('r-ip').textContent=num(d.ip)+' A';
+    $('r-isec').textContent=num(d.isec)+' A';
+    $('r-esp').textContent=num(d.ns);
+    $('r-razon').textContent=CFG.razon==='m'?num(d.m):num(d.relacion)+' : 1';
+    $('r-p').textContent=num(d.p)+' W';
+    $('g-tr').innerHTML='<svg viewBox="0 0 320 140" role="img" aria-label="'+escapar(T('graf_titulo'))+'">'
+      +barras(12,T('g_tension'),d.vp,d.vs,'V')+barras(84,T('g_corriente'),d.ip,d.isec,'A')+'</svg>';
+    clearTimeout(voz);voz=setTimeout(function(){$('r-voz').textContent=T(m)+': '+principal+'. '+nota;},700);
+  }
+  ids.forEach(function(k){ligarCampo(k,pintar);});
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="modo"]'),function(r){r.addEventListener('change',pintar);});
+  iniciarCopiar(ids,['modo']);pintar();
+})();
+
+</script>
+<script>/* contador anónimo de páginas vistas: solo la ruta, al mismo servidor, sin cookies ni identificadores */
+if(!navigator.webdriver&&/^https?:$/.test(location.protocol)&&navigator.sendBeacon){try{navigator.sendBeacon('/_c',location.pathname)}catch(e){}}</script>
+</body>
+</html>

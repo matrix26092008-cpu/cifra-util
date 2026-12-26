@@ -1,0 +1,264 @@
+{
+ "calculadora": {
+  "id": "decimal_fraccion__en-us",
+  "descripcion": "Converts a decimal (terminating or repeating) into a fraction in lowest terms, and a fraction into a decimal, with its mixed number and repeating block.",
+  "fuente": "California Department of Education, «California Common Core State Standards: Mathematics», 8.NS.A.1 («Understand informally that every number has a decimal expansion; for rational numbers show that the decimal expansion repeats eventually, and convert a decimal expansion which repeats eventually into a rational number»)",
+  "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "California Department of Education, California Common Core State Standards: Mathematics (August 2013, PDF opened and read on 12/21/2026): grade 8, The Number System, 8.NS.A.1: «Know that numbers that are not rational are called irrational. Understand informally that every number has a decimal expansion; for rational numbers show that the decimal expansion repeats eventually, and convert a decimal expansion which repeats eventually into a rational number.» https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf. The standard names the conversion of a repeating decimal into a rational number; terminating decimals and lowest terms are the same arithmetic (a.b(c) = [(abc) − (ab)] / [10^k · (10^m − 1)])."
+  ],
+  "formula": "Terminating decimal: a.b = (ab)/10^k, with k decimal places. Repeating: a.b(c) = [(abc) − (ab)] / [10^k · (10^m − 1)], with k digits before the repeating block and m digits in it. Divide the numerator and denominator by their GCD to reach lowest terms. Fraction → decimal: long division until a remainder repeats",
+  "verificado_el": "2026-12-21",
+  "modulo": "decimal_fraccion",
+  "avisos_obligatorios": [
+   "Your own situation may differ"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "decimal",
+     "valor": "0.71"
+    },
+    "esperado": 0.71,
+    "esperado_detalle": {
+     "num": 71,
+     "den": 100,
+     "mcd": 1,
+     "decimal": "0.71",
+     "periodico": false
+    },
+    "origen": "Ejemplo del currículo nacional de Inglaterra (year 5): «0.71 = 71/100»; 71 es primo, así que 71/100 ya es irreducible"
+   },
+   {
+    "entrada": {
+     "modo": "decimal",
+     "valor": "0.375"
+    },
+    "esperado": 0.375,
+    "esperado_detalle": {
+     "num": 3,
+     "den": 8,
+     "mcd": 125,
+     "decimal": "0.375",
+     "periodico": false
+    },
+    "origen": "A mano: 0,375 = 375/1000 y 375 = 3 · 125, 1000 = 8 · 125, luego 3/8 (el currículo de Inglaterra da 3 ÷ 8 = 0.375)"
+   },
+   {
+    "entrada": {
+     "modo": "decimal",
+     "valor": "0.(3)"
+    },
+    "esperado": 0.333333,
+    "esperado_detalle": {
+     "num": 1,
+     "den": 3,
+     "mcd": 3,
+     "periodico": true,
+     "long_antiperiodo": 0,
+     "long_periodo": 1
+    },
+    "origen": "A mano (método de Common Core 8.NS.A.1): x = 0,333…; 10x − x = 3; 9x = 3; x = 3/9 = 1/3"
+   },
+   {
+    "entrada": {
+     "modo": "decimal",
+     "valor": "0.(9)"
+    },
+    "esperado": 1.0,
+    "esperado_detalle": {
+     "num": 1,
+     "den": 1,
+     "entero": 1,
+     "resto": 0,
+     "periodico": false
+    },
+    "origen": "Caso límite, a mano: x = 0,999…; 10x − x = 9; 9x = 9; x = 1 (0,(9) y 1 son el mismo número)"
+   },
+   {
+    "entrada": {
+     "modo": "decimal",
+     "valor": "1.2(45)"
+    },
+    "esperado": 1.245455,
+    "esperado_detalle": {
+     "num": 137,
+     "den": 110,
+     "mcd": 9,
+     "entero": 1,
+     "resto": 27,
+     "periodico": true,
+     "long_antiperiodo": 1,
+     "long_periodo": 2
+    },
+    "origen": "A mano: x = 1,2454545…; 1000x − 10x = 1245,4545… − 12,4545… = 1233; 990x = 1233; x = 1233/990 = 137/110 (÷ 9); 137 = 110 + 27"
+   },
+   {
+    "entrada": {
+     "modo": "decimal",
+     "valor": "-0,125"
+    },
+    "esperado": -0.125,
+    "esperado_detalle": {
+     "num": -1,
+     "den": 8,
+     "mcd": 125,
+     "negativo": true,
+     "decimal": "-0.125"
+    },
+    "origen": "A mano: 0,125 = 125/1000 = 1/8 (125 · 8 = 1000), con signo negativo; la coma decimal también se acepta"
+   },
+   {
+    "entrada": {
+     "modo": "fraccion",
+     "num": 1,
+     "den": 7
+    },
+    "esperado": 0.142857,
+    "esperado_detalle": {
+     "num": 1,
+     "den": 7,
+     "mcd": 1,
+     "decimal": "0.(142857)",
+     "periodico": true,
+     "long_antiperiodo": 0,
+     "long_periodo": 6
+    },
+    "origen": "A mano: 142 857 × 7 = 999 999, luego 1/7 = 0,(142857) con periodo de 6 cifras"
+   },
+   {
+    "entrada": {
+     "modo": "fraccion",
+     "num": 3,
+     "den": 8
+    },
+    "esperado": 0.375,
+    "esperado_detalle": {
+     "num": 3,
+     "den": 8,
+     "mcd": 1,
+     "decimal": "0.375",
+     "periodico": false,
+     "long_antiperiodo": 3
+    },
+    "origen": "A mano: 3/8 = (3 · 125)/(8 · 125) = 375/1000 = 0,375 (el denominador 8 = 2³ solo tiene el factor 2)"
+   },
+   {
+    "entrada": {
+     "modo": "fraccion",
+     "num": 22,
+     "den": 7
+    },
+    "esperado": 3.142857,
+    "esperado_detalle": {
+     "num": 22,
+     "den": 7,
+     "entero": 3,
+     "resto": 1,
+     "decimal": "3.(142857)"
+    },
+    "origen": "A mano: 22 = 3 · 7 + 1, luego 22/7 = 3 + 1/7 = 3 + 0,(142857)"
+   },
+   {
+    "entrada": {
+     "modo": "fraccion",
+     "num": -5,
+     "den": 20
+    },
+    "esperado": -0.25,
+    "esperado_detalle": {
+     "num": -1,
+     "den": 4,
+     "mcd": 5,
+     "negativo": true,
+     "decimal": "-0.25"
+    },
+    "origen": "A mano: mcd(5, 20) = 5 (5 · 4 = 20), luego −5/20 = −1/4 = −25/100 = −0,25"
+   },
+   {
+    "entrada": {
+     "modo": "fraccion",
+     "num": 0,
+     "den": 5
+    },
+    "esperado": 0.0,
+    "esperado_detalle": {
+     "num": 0,
+     "den": 1,
+     "entero": 0,
+     "resto": 0,
+     "decimal": "0",
+     "negativo": false
+    },
+    "origen": "Caso límite: 0 dividido entre cualquier entero positivo es 0, que se escribe 0/1"
+   },
+   {
+    "entrada": {
+     "modo": "fraccion",
+     "num": 1,
+     "den": 6
+    },
+    "esperado": 0.166667,
+    "esperado_detalle": {
+     "num": 1,
+     "den": 6,
+     "decimal": "0.1(6)",
+     "periodico": true,
+     "long_antiperiodo": 1,
+     "long_periodo": 1
+    },
+    "origen": "A mano, división larga: 10 ÷ 6 = 1 resto 4; 40 ÷ 6 = 6 resto 4; el resto 4 se repite, luego 1/6 = 0,1(6) (el LehrplanPLUS bayerisch cita «0,166666667» en la calculadora al teclear 1 : 6)"
+   }
+  ],
+  "calculadora": "decimal_fraccion",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "cifras_citables": [
+  -5.0,
+  -1.0,
+  -0.25,
+  -0.125,
+  0.0,
+  0.125,
+  0.142857,
+  0.14285714285714285,
+  0.16666666666666666,
+  0.166667,
+  0.25,
+  0.333333,
+  0.3333333333333333,
+  0.375,
+  0.71,
+  1.0,
+  1.2454545454545454,
+  1.245455,
+  2.0,
+  3.0,
+  3.142857,
+  3.142857142857143,
+  4.0,
+  5.0,
+  6.0,
+  7.0,
+  8.0,
+  9.0,
+  10.0,
+  12.0,
+  20.0,
+  21.0,
+  22.0,
+  27.0,
+  71.0,
+  100.0,
+  110.0,
+  125.0,
+  137.0,
+  2013.0,
+  2026.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-21"
+}
