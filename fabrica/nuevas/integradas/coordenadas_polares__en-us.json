@@ -1,0 +1,175 @@
+{
+ "formula": {
+  "id": "coordenadas_polares__en-us",
+  "descripcion": "Convert rectangular coordinates to polar and back, in degrees or radians",
+  "fuente": "California Department of Education, California Common Core State Standards: Mathematics, Interpreting Functions F-IF.11: «(+) Graph polar coordinates and curves. Convert between polar and rectangular coordinate systems. CA»",
+  "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+  "tipo_fuente": "oficial",
+  "formula": "r = √(x² + y²); θ = atan2(y, x), con θ en (−180°, 180°]; x = r·cos θ; y = r·sen θ",
+  "verificado_el": "2026-12-26",
+  "modulo": "coordenadas_polares",
+  "avisos_obligatorios": [
+   "Your own situation may differ."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "polar",
+     "x": 3,
+     "y": 4
+    },
+    "esperado": 5,
+    "esperado_detalle": {
+     "r": 5,
+     "grados": 53.130102,
+     "radianes": 0.927295,
+     "grados_360": 53.130102,
+     "origen": 0
+    },
+    "origen": "A mano: triángulo 3-4-5; θ = arctan(4/3) = 53,130102° = 0,927295 rad"
+   },
+   {
+    "entrada": {
+     "modo": "polar",
+     "x": -1,
+     "y": 1
+    },
+    "esperado": 1.414214,
+    "esperado_detalle": {
+     "r": 1.414214,
+     "grados": 135,
+     "radianes": 2.356194,
+     "grados_360": 135,
+     "origen": 0
+    },
+    "origen": "A mano: segundo cuadrante; r = √2, θ = 180° − 45° = 135° = 3π/4"
+   },
+   {
+    "entrada": {
+     "modo": "polar",
+     "x": 0,
+     "y": -2
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "r": 2,
+     "grados": -90,
+     "radianes": -1.570796,
+     "grados_360": 270,
+     "origen": 0
+    },
+    "origen": "A mano: punto sobre el semieje negativo de ordenadas; θ = −90° = −π/2, equivalente a 270°"
+   },
+   {
+    "entrada": {
+     "modo": "polar",
+     "x": -5,
+     "y": 0
+    },
+    "esperado": 5,
+    "esperado_detalle": {
+     "r": 5,
+     "grados": 180,
+     "radianes": 3.141593,
+     "grados_360": 180,
+     "origen": 0
+    },
+    "origen": "Caso límite a mano: semieje negativo de abscisas; θ = 180° = π (no −180°)"
+   },
+   {
+    "entrada": {
+     "modo": "polar",
+     "x": 0,
+     "y": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "r": 0,
+     "grados": 0,
+     "radianes": 0,
+     "grados_360": 0,
+     "origen": 1
+    },
+    "origen": "Caso límite: el origen tiene r = 0 y ningún ángulo único (se marca origen = 1)"
+   },
+   {
+    "entrada": {
+     "modo": "cartesianas",
+     "unidad": "grados",
+     "r": 2,
+     "a": 60
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "x": 1,
+     "y": 1.732051,
+     "grados": 60,
+     "radianes": 1.047198,
+     "grados_360": 60
+    },
+    "origen": "A mano: x = 2·cos 60° = 1; y = 2·sen 60° = √3; 60° = π/3"
+   },
+   {
+    "entrada": {
+     "modo": "cartesianas",
+     "unidad": "rad",
+     "r": 4,
+     "a": 3.141592653589793
+    },
+    "esperado": -4,
+    "esperado_detalle": {
+     "x": -4,
+     "y": 0,
+     "grados": 180,
+     "radianes": 3.141593,
+     "grados_360": 180
+    },
+    "origen": "A mano: θ = π rad; x = −4, y = 0"
+   },
+   {
+    "entrada": {
+     "modo": "cartesianas",
+     "unidad": "grados",
+     "r": 10,
+     "a": -45
+    },
+    "esperado": 7.071068,
+    "esperado_detalle": {
+     "x": 7.071068,
+     "y": -7.071068,
+     "grados": -45,
+     "radianes": -0.785398,
+     "grados_360": 315
+    },
+    "origen": "A mano: x = 10·√2/2, y = −10·√2/2; −45° = −π/4 = 315°"
+   }
+  ],
+  "referencias": [
+   "California Department of Education, California Common Core State Standards: Mathematics, Interpreting Functions F-IF.11: «(+) Graph polar coordinates and curves. Convert between polar and rectangular coordinate systems. CA». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf (read 12/26/2026)."
+  ],
+  "calculadora": "coordenadas_polares",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "tema": {
+  "id": "calc-coordenadas-polares-us",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "coordenadas_polares__en-us",
+  "slug": "polar-to-rectangular-coordinates-calculator",
+  "titulo_provisional": "Polar to rectangular coordinates calculator, both ways",
+  "palabras_clave": [
+   "polar to rectangular calculator",
+   "rectangular to polar calculator",
+   "polar coordinates calculator",
+   "convert cartesian to polar",
+   "polar to cartesian converter",
+   "find r and theta from x and y",
+   "polar coordinates in radians"
+  ],
+  "grupo": "coordenadas_polares",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "dominios_nuevos": []
+}

@@ -1,0 +1,150 @@
+{
+ "calculadora": {
+  "id": "dilatacion_termica",
+  "descripcion": "Dilatación térmica lineal, superficial y volumétrica.",
+  "fuente": "Real Decreto 174/2008 (título de Técnico Superior en Construcciones Metálicas, BOE-A-2008-3867), módulo «Diseño de construcciones metálicas», contenidos: «Cálculo de dilataciones»",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-3867",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Real Decreto 174/2008 (título de Técnico Superior en Construcciones Metálicas, BOE-A-2008-3867), módulo «Diseño de construcciones metálicas», contenidos: «Cálculo de dilataciones». https://www.boe.es/buscar/act.php?id=BOE-A-2008-3867 (leído el 26/12/2026)."
+  ],
+  "formula": "ΔL = α·L₀·ΔT; ΔA ≈ 2α·A₀·ΔT; ΔV = γ·V₀·ΔT",
+  "verificado_el": "2026-12-26",
+  "modulo": "dilatacion_termica",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "lineal",
+     "x0": 10,
+     "coef": 12,
+     "dt": 50
+    },
+    "esperado": 6,
+    "esperado_detalle": {
+     "variacion": 0.006,
+     "final": 10.006,
+     "coef_usado": 12
+    },
+    "origen": "A mano: 12e-6·10·50 = 0,006 m = 6 mm"
+   },
+   {
+    "entrada": {
+     "modo": "lineal",
+     "x0": 25,
+     "coef": 20,
+     "dt": -40
+    },
+    "esperado": -20,
+    "esperado_detalle": {
+     "final": 24.98
+    },
+    "origen": "A mano: 20e-6·25·(−40) = −0,02 m = −20 mm; 25 − 0,02 = 24,98"
+   },
+   {
+    "entrada": {
+     "modo": "superficial",
+     "x0": 4,
+     "coef": 25,
+     "dt": 100
+    },
+    "esperado": 200,
+    "esperado_detalle": {
+     "variacion": 0.02,
+     "final": 4.02,
+     "coef_usado": 50
+    },
+    "origen": "A mano: 2·25e-6·4·100 = 0,02 m² = 200 cm²"
+   },
+   {
+    "entrada": {
+     "modo": "volumetrica",
+     "x0": 2,
+     "coef": 1000,
+     "dt": 30
+    },
+    "esperado": 60,
+    "esperado_detalle": {
+     "variacion": 0.06,
+     "final": 2.06,
+     "relativa": 3
+    },
+    "origen": "A mano: 1000e-6·2·30 = 0,06 m³ = 60 L; 3 %"
+   },
+   {
+    "entrada": {
+     "modo": "lineal",
+     "x0": 100,
+     "coef": 10,
+     "dt": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "final": 100
+    },
+    "origen": "Límite: sin cambio de temperatura no hay dilatación"
+   },
+   {
+    "entrada": {
+     "modo": "volumetrica",
+     "x0": 0.5,
+     "coef": 200,
+     "dt": 20
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "final": 0.502
+    },
+    "origen": "A mano: 200e-6·0,5·20 = 0,002 m³ = 2 L"
+   }
+  ]
+ },
+ "cifras_citables": [
+  -40.0,
+  -20.0,
+  -0.08,
+  -0.02,
+  0.0,
+  0.002,
+  0.006,
+  0.019999999999999997,
+  0.02,
+  0.06,
+  0.060000000000000005,
+  0.08,
+  0.4,
+  0.49999999999999994,
+  0.5,
+  0.502,
+  2.0,
+  2.06,
+  3.0,
+  4.0,
+  4.02,
+  6.0,
+  10.0,
+  10.006,
+  12.0,
+  20.0,
+  24.98,
+  25.0,
+  26.0,
+  30.0,
+  40.0,
+  50.0,
+  60.0,
+  100.0,
+  174.0,
+  199.99999999999997,
+  200.0,
+  1000.0,
+  2008.0,
+  2026.0,
+  3867.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-26"
+}

@@ -1,0 +1,129 @@
+{
+ "formula": {
+  "id": "campo_magnetico_conductor_solenoide__en-gb",
+  "descripcion": "Magnetic induction of a long straight wire, a circular loop and a solenoid.",
+  "fuente": "SQA (Qualifications Scotland), «Advanced Higher Physics Course Specification», version 3.1: «problems involving magnetic induction around a current-carrying wire, the current in the wire and the distance from the wire»",
+  "url_fuente": "https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-physics.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "SQA (Qualifications Scotland), «Advanced Higher Physics Course Specification», version 3.1: «problems involving magnetic induction around a current-carrying wire, the current in the wire and the distance from the wire»; «Sketch of magnetic field patterns between magnetic poles and around solenoids». https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-physics.pdf (read on 26 December 2026).",
+   "NIST, CODATA value of the vacuum magnetic permeability: 1.256 637 061 27×10^-6 N A^-2. https://physics.nist.gov/cgi-bin/cuu/Value?mu0 (read on 26 December 2026).",
+   "Simpson, Lane, Immer and Youngquist, «Simple Analytic Expressions for the Magnetic Field of a Circular Current Loop», NASA, 2001 (field on the axis of the loop). https://ntrs.nasa.gov/citations/20010038494 (read on 26 December 2026)."
+  ],
+  "formula": "Hilo: B = μ0·I/(2π·d). Espira (centro): B = μ0·N·I/(2R). Solenoide: B = μ0·μr·N·I/L",
+  "verificado_el": "2026-12-26",
+  "modulo": "campo_magnetico_conductor_solenoide",
+  "avisos_obligatorios": [
+   "Your own circumstances may differ."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "h",
+     "i": 5,
+     "d": 10
+    },
+    "esperado": 10.0,
+    "origen": "A mano: mu0/(2·pi) ≈ 2·10^-7; 2·10^-7·5/0,10 = 10^-5 T = 10 µT",
+    "esperado_detalle": {
+     "B_uT": 10.0,
+     "B_mT": 0.01
+    }
+   },
+   {
+    "entrada": {
+     "modo": "h",
+     "i": 20,
+     "d": 2
+    },
+    "esperado": 200.0,
+    "origen": "A mano: 2·10^-7·20/0,02 = 2·10^-4 T = 200 µT"
+   },
+   {
+    "entrada": {
+     "modo": "e",
+     "i": 5,
+     "radio": 10,
+     "espiras": 1
+    },
+    "esperado": 31.4159,
+    "origen": "A mano: mu0·I/(2R) = 4·pi·10^-7·5/0,20 = pi·10^-5 T = 31,416 µT"
+   },
+   {
+    "entrada": {
+     "modo": "e",
+     "i": 2,
+     "radio": 5,
+     "espiras": 50
+    },
+    "esperado": 1256.637,
+    "origen": "A mano: 4·pi·10^-7·50·2/0,10 = 4·pi·10^-4 T = 1256,637 µT"
+   },
+   {
+    "entrada": {
+     "modo": "s",
+     "i": 2,
+     "espiras": 500,
+     "largo": 25,
+     "mur": 1
+    },
+    "esperado": 5026.548,
+    "origen": "A mano: n = 500/0,25 = 2000 m^-1; 4·pi·10^-7·2000·2 = 5026,548 µT",
+    "esperado_detalle": {
+     "n": 2000.0,
+     "B_mT": 5.0265
+    }
+   },
+   {
+    "entrada": {
+     "modo": "s",
+     "i": 1,
+     "espiras": 1000,
+     "largo": 50
+    },
+    "esperado": 2513.274,
+    "origen": "A mano: n = 2000 m^-1; 4·pi·10^-7·2000 = 2513,274 µT; mur = 1 por defecto",
+    "esperado_detalle": {
+     "n": 2000.0
+    }
+   },
+   {
+    "entrada": {
+     "modo": "s",
+     "i": 0.5,
+     "espiras": 100,
+     "largo": 20,
+     "mur": 200
+    },
+    "esperado": 62831.853,
+    "origen": "A mano: n = 500 m^-1; 4·pi·10^-7·200·500·0,5 = 0,02·pi T = 62831,853 µT",
+    "esperado_detalle": {
+     "B_mT": 62.8319
+    }
+   }
+  ],
+  "calculadora": "campo_magnetico_conductor_solenoide",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "tema": {
+  "id": "calc-campo-magnetico-hilo-solenoide-gb",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "campo_magnetico_conductor_solenoide__en-gb",
+  "slug": "magnetic-field-wire-loop-solenoid-calculator-uk",
+  "titulo_provisional": "Magnetic induction calculator for wires and coils",
+  "palabras_clave": [
+   "magnetic induction around a wire calculator",
+   "magnetic field of a wire calculator uk",
+   "solenoid magnetic field calculator uk",
+   "advanced higher physics magnetic induction",
+   "magnetic field at centre of a coil",
+   "B = mu0 I / 2 pi r calculator"
+  ],
+  "grupo": "campo_magnetico_conductor_solenoide",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "dominios_nuevos": []
+}

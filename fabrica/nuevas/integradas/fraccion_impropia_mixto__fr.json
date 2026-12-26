@@ -1,0 +1,171 @@
+{
+ "formula": {
+  "id": "fraccion_impropia_mixto__fr",
+  "descripcion": "Écrit une fraction supérieure à 1 comme la somme d’un entier et d’une fraction inférieure à 1, et l’inverse, avec le reste, la forme simplifiée et l’écriture décimale.",
+  "fuente": "Ministère de l’Éducation nationale, programme de mathématiques du cycle 3 (arrêté du 10 avril 2025, BO n° 16 du 17 avril 2025) : « Savoir écrire une fraction supérieure à 1 comme la somme d’un entier et d’une fraction inférieure à 1 » et « écrire la somme d’un entier et d’une fraction inférieure à 1 comme une unique fraction »",
+  "url_fuente": "https://www.education.gouv.fr/sites/default/files/ensel620_annexe2-v2.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Programme de mathématiques pour le cycle 3, annexe 2 (PDF ouvert et lu le 26/12/2026), cours moyen, « Les fractions » : « Savoir écrire une fraction supérieure à 1 comme la somme d’un entier et d’une fraction inférieure à 1 » ; « Savoir écrire la somme d’un entier et d’une fraction inférieure à 1 comme une unique fraction ». https://www.education.gouv.fr/sites/default/files/ensel620_annexe2-v2.pdf",
+   "Bulletin officiel n° 16 du 17 avril 2025, arrêté du 10-04-2025, NOR MENE2504620A, article 3 : application à la rentrée 2025-2026 en CM1 et sixième, à la rentrée 2026-2027 en CM2. https://www.education.gouv.fr/sites/default/files/Bulletin_officiel_MENJS_2025_04_17_BO16-1744875208.pdf"
+  ],
+  "formula": "n = e·d + r avec 0 ≤ r < d → n/d = e + r/d ; e + p/d = (e·d + p)/d avec 0 ≤ p < d",
+  "verificado_el": "2026-12-26",
+  "modulo": "fraccion_impropia_mixto",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "impropia",
+     "numerador": 6,
+     "denominador": 5
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "entero": 1,
+     "resto": 1,
+     "denominador": 5
+    },
+    "origen": "National curriculum de Inglaterra, year 5: «2/5 + 4/5 = 6/5 = 1 1/5»"
+   },
+   {
+    "entrada": {
+     "modo": "mixto",
+     "entero": 2,
+     "parte": 1,
+     "denominador": 8
+    },
+    "esperado": 17,
+    "esperado_detalle": {
+     "numerador_impropio": 17,
+     "denominador": 8
+    },
+    "origen": "Common Core 4.NF.B.3b: 2 1/8 = 1 + 1 + 1/8 = 8/8 + 8/8 + 1/8 = 17/8"
+   },
+   {
+    "entrada": {
+     "modo": "impropia",
+     "numerador": 17,
+     "denominador": 5
+    },
+    "esperado": 3,
+    "esperado_detalle": {
+     "entero": 3,
+     "resto": 2,
+     "es_impropia": true,
+     "decimal": 3.4
+    },
+    "origen": "A mano: 17 = 3·5 + 2; 17/5 = 3,4"
+   },
+   {
+    "entrada": {
+     "modo": "impropia",
+     "numerador": 18,
+     "denominador": 4
+    },
+    "esperado": 4,
+    "esperado_detalle": {
+     "resto": 2,
+     "mcd": 2,
+     "resto_reducido": 1,
+     "denominador_reducido": 2
+    },
+    "origen": "A mano: 18 = 4·4 + 2; 2/4 = 1/2"
+   },
+   {
+    "entrada": {
+     "modo": "impropia",
+     "numerador": 20,
+     "denominador": 5
+    },
+    "esperado": 4,
+    "esperado_detalle": {
+     "resto": 0,
+     "es_entero": true
+    },
+    "origen": "Límite, a mano: 20 = 4·5 exacto"
+   },
+   {
+    "entrada": {
+     "modo": "impropia",
+     "numerador": 3,
+     "denominador": 7
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "resto": 3,
+     "es_impropia": false
+    },
+    "origen": "Límite, a mano: 3 < 7, fracción propia sin parte entera"
+   },
+   {
+    "entrada": {
+     "modo": "impropia",
+     "numerador": 7,
+     "denominador": 7
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "resto": 0,
+     "es_impropia": true
+    },
+    "origen": "Límite, a mano: 7/7 = 1"
+   },
+   {
+    "entrada": {
+     "modo": "mixto",
+     "entero": 0,
+     "parte": 0,
+     "denominador": 9
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "numerador_impropio": 0,
+     "es_impropia": false
+    },
+    "origen": "Límite, a mano: 0·9 + 0 = 0"
+   },
+   {
+    "entrada": {
+     "modo": "mixto",
+     "entero": 12,
+     "parte": 11,
+     "denominador": 12
+    },
+    "esperado": 155,
+    "esperado_detalle": {
+     "numerador_impropio": 155,
+     "mcd": 1
+    },
+    "origen": "A mano: 12·12 + 11 = 155"
+   }
+  ],
+  "calculadora": "fraccion_impropia_mixto",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "tema": {
+  "id": "calc-fraccion-impropia-mixto-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "fraccion_impropia_mixto__fr",
+  "slug": "fraction-superieure-a-1-entier-plus-fraction",
+  "titulo_provisional": "Fraction supérieure à 1 : l’écrire comme entier plus fraction",
+  "palabras_clave": [
+   "fraction en nombre mixte",
+   "écrire une fraction comme somme d’un entier et d’une fraction",
+   "fraction supérieure à 1",
+   "nombre mixte en fraction",
+   "convertir une fraction en nombre mixte",
+   "calculateur de nombre mixte",
+   "entier plus fraction inférieure à 1",
+   "fraction cm1 cm2 entier et fraction"
+  ],
+  "grupo": "fraccion_impropia_mixto",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "dominios_nuevos": []
+}

@@ -1,0 +1,127 @@
+{
+ "formula": {
+  "id": "campo_magnetico_conductor_solenoide",
+  "descripcion": "Campo magnético creado por un hilo recto, una espira y un solenoide.",
+  "fuente": "Comunidad de Madrid, Decreto 64/2022 (Bachillerato, BOCM 26/07/2022), Física: «Campos magnéticos generados por hilos con corriente eléctrica en distintas configuraciones geométricas: rectilíneos, espiras, solenoides o toros»",
+  "url_fuente": "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-1.PDF",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Comunidad de Madrid, Decreto 64/2022 (Bachillerato, BOCM 26/07/2022), Física: «Campos magnéticos generados por hilos con corriente eléctrica en distintas configuraciones geométricas: rectilíneos, espiras, solenoides o toros». https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-1.PDF (leído el 26/12/2026).",
+   "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), Física: «Campos magnéticos generados por hilos con corriente eléctrica en distintas configuraciones geométricas: rectilíneos, espiras, solenoides o toros». https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521 (leído el 26/12/2026).",
+   "NIST, CODATA, «vacuum magnetic permeability»: μ0 = 1,256 637 061 27·10^-6 N A^-2. https://physics.nist.gov/cgi-bin/cuu/Value?mu0 (leído el 26/12/2026).",
+   "Simpson, Lane, Immer y Youngquist, «Simple Analytic Expressions for the Magnetic Field of a Circular Current Loop», NASA, 2001 (campo sobre el eje de la espira). https://ntrs.nasa.gov/citations/20010038494 (leído el 26/12/2026)."
+  ],
+  "formula": "Hilo: B = μ0·I/(2π·d). Espira (centro): B = μ0·N·I/(2R). Solenoide: B = μ0·μr·N·I/L",
+  "verificado_el": "2026-12-26",
+  "modulo": "campo_magnetico_conductor_solenoide",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "h",
+     "i": 5,
+     "d": 10
+    },
+    "esperado": 10.0,
+    "origen": "A mano: mu0/(2·pi) ≈ 2·10^-7; 2·10^-7·5/0,10 = 10^-5 T = 10 µT",
+    "esperado_detalle": {
+     "B_uT": 10.0,
+     "B_mT": 0.01
+    }
+   },
+   {
+    "entrada": {
+     "modo": "h",
+     "i": 20,
+     "d": 2
+    },
+    "esperado": 200.0,
+    "origen": "A mano: 2·10^-7·20/0,02 = 2·10^-4 T = 200 µT"
+   },
+   {
+    "entrada": {
+     "modo": "e",
+     "i": 5,
+     "radio": 10,
+     "espiras": 1
+    },
+    "esperado": 31.4159,
+    "origen": "A mano: mu0·I/(2R) = 4·pi·10^-7·5/0,20 = pi·10^-5 T = 31,416 µT"
+   },
+   {
+    "entrada": {
+     "modo": "e",
+     "i": 2,
+     "radio": 5,
+     "espiras": 50
+    },
+    "esperado": 1256.637,
+    "origen": "A mano: 4·pi·10^-7·50·2/0,10 = 4·pi·10^-4 T = 1256,637 µT"
+   },
+   {
+    "entrada": {
+     "modo": "s",
+     "i": 2,
+     "espiras": 500,
+     "largo": 25,
+     "mur": 1
+    },
+    "esperado": 5026.548,
+    "origen": "A mano: n = 500/0,25 = 2000 m^-1; 4·pi·10^-7·2000·2 = 5026,548 µT",
+    "esperado_detalle": {
+     "n": 2000.0,
+     "B_mT": 5.0265
+    }
+   },
+   {
+    "entrada": {
+     "modo": "s",
+     "i": 1,
+     "espiras": 1000,
+     "largo": 50
+    },
+    "esperado": 2513.274,
+    "origen": "A mano: n = 2000 m^-1; 4·pi·10^-7·2000 = 2513,274 µT; mur = 1 por defecto",
+    "esperado_detalle": {
+     "n": 2000.0
+    }
+   },
+   {
+    "entrada": {
+     "modo": "s",
+     "i": 0.5,
+     "espiras": 100,
+     "largo": 20,
+     "mur": 200
+    },
+    "esperado": 62831.853,
+    "origen": "A mano: n = 500 m^-1; 4·pi·10^-7·200·500·0,5 = 0,02·pi T = 62831,853 µT",
+    "esperado_detalle": {
+     "B_mT": 62.8319
+    }
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-campo-magnetico-hilo-solenoide",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "campo_magnetico_conductor_solenoide",
+  "slug": "calculadora-campo-magnetico-hilo-espira-solenoide",
+  "titulo_provisional": "Calculadora del campo magnético: hilo, espira y solenoide",
+  "palabras_clave": [
+   "campo magnetico hilo recto calculadora",
+   "campo magnetico solenoide calculadora",
+   "campo magnetico en el centro de una espira",
+   "formula campo magnetico solenoide",
+   "calcular campo magnetico de una bobina",
+   "campo magnetico bachillerato ejercicios"
+  ],
+  "grupo": "campo_magnetico_conductor_solenoide",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

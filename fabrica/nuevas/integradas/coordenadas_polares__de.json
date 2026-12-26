@@ -1,0 +1,175 @@
+{
+ "formula": {
+  "id": "coordenadas_polares__de",
+  "descripcion": "Polarkoordinaten und kartesische Koordinaten in beide Richtungen umrechnen",
+  "fuente": "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Mathematik (2004/2009/2011/2013/2019/2021), Klassenstufe 10, Wahlbereich 3 «Kurven in Parameterdarstellung und in Polarkoordinaten»: «Umrechnen von Polarkoordinaten in kartesische Koordinaten und umgekehrt»",
+  "url_fuente": "https://www.schulportal.sachsen.de/lplandb/index.php?lplanid=461&lplansc=SPos4aG4oIhjKYDcHVW8",
+  "tipo_fuente": "oficial",
+  "formula": "r = √(x² + y²); θ = atan2(y, x), con θ en (−180°, 180°]; x = r·cos θ; y = r·sen θ",
+  "verificado_el": "2026-12-26",
+  "modulo": "coordenadas_polares",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "polar",
+     "x": 3,
+     "y": 4
+    },
+    "esperado": 5,
+    "esperado_detalle": {
+     "r": 5,
+     "grados": 53.130102,
+     "radianes": 0.927295,
+     "grados_360": 53.130102,
+     "origen": 0
+    },
+    "origen": "A mano: triángulo 3-4-5; θ = arctan(4/3) = 53,130102° = 0,927295 rad"
+   },
+   {
+    "entrada": {
+     "modo": "polar",
+     "x": -1,
+     "y": 1
+    },
+    "esperado": 1.414214,
+    "esperado_detalle": {
+     "r": 1.414214,
+     "grados": 135,
+     "radianes": 2.356194,
+     "grados_360": 135,
+     "origen": 0
+    },
+    "origen": "A mano: segundo cuadrante; r = √2, θ = 180° − 45° = 135° = 3π/4"
+   },
+   {
+    "entrada": {
+     "modo": "polar",
+     "x": 0,
+     "y": -2
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "r": 2,
+     "grados": -90,
+     "radianes": -1.570796,
+     "grados_360": 270,
+     "origen": 0
+    },
+    "origen": "A mano: punto sobre el semieje negativo de ordenadas; θ = −90° = −π/2, equivalente a 270°"
+   },
+   {
+    "entrada": {
+     "modo": "polar",
+     "x": -5,
+     "y": 0
+    },
+    "esperado": 5,
+    "esperado_detalle": {
+     "r": 5,
+     "grados": 180,
+     "radianes": 3.141593,
+     "grados_360": 180,
+     "origen": 0
+    },
+    "origen": "Caso límite a mano: semieje negativo de abscisas; θ = 180° = π (no −180°)"
+   },
+   {
+    "entrada": {
+     "modo": "polar",
+     "x": 0,
+     "y": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "r": 0,
+     "grados": 0,
+     "radianes": 0,
+     "grados_360": 0,
+     "origen": 1
+    },
+    "origen": "Caso límite: el origen tiene r = 0 y ningún ángulo único (se marca origen = 1)"
+   },
+   {
+    "entrada": {
+     "modo": "cartesianas",
+     "unidad": "grados",
+     "r": 2,
+     "a": 60
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "x": 1,
+     "y": 1.732051,
+     "grados": 60,
+     "radianes": 1.047198,
+     "grados_360": 60
+    },
+    "origen": "A mano: x = 2·cos 60° = 1; y = 2·sen 60° = √3; 60° = π/3"
+   },
+   {
+    "entrada": {
+     "modo": "cartesianas",
+     "unidad": "rad",
+     "r": 4,
+     "a": 3.141592653589793
+    },
+    "esperado": -4,
+    "esperado_detalle": {
+     "x": -4,
+     "y": 0,
+     "grados": 180,
+     "radianes": 3.141593,
+     "grados_360": 180
+    },
+    "origen": "A mano: θ = π rad; x = −4, y = 0"
+   },
+   {
+    "entrada": {
+     "modo": "cartesianas",
+     "unidad": "grados",
+     "r": 10,
+     "a": -45
+    },
+    "esperado": 7.071068,
+    "esperado_detalle": {
+     "x": 7.071068,
+     "y": -7.071068,
+     "grados": -45,
+     "radianes": -0.785398,
+     "grados_360": 315
+    },
+    "origen": "A mano: x = 10·√2/2, y = −10·√2/2; −45° = −π/4 = 315°"
+   }
+  ],
+  "referencias": [
+   "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Mathematik (2004/2009/2011/2013/2019/2021), Klassenstufe 10, Wahlbereich 3 «Kurven in Parameterdarstellung und in Polarkoordinaten»: «Umrechnen von Polarkoordinaten in kartesische Koordinaten und umgekehrt». https://www.schulportal.sachsen.de/lplandb/index.php?lplanid=461&lplansc=SPos4aG4oIhjKYDcHVW8 (gelesen am 26.12.2026)."
+  ],
+  "calculadora": "coordenadas_polares",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-coordenadas-polares-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "coordenadas_polares__de",
+  "slug": "polarkoordinaten-umrechnen-rechner",
+  "titulo_provisional": "Polarkoordinaten umrechnen: Rechner in beide Richtungen",
+  "palabras_clave": [
+   "polarkoordinaten rechner",
+   "polarkoordinaten umrechnen",
+   "kartesische koordinaten in polarkoordinaten",
+   "polarkoordinaten in kartesische koordinaten",
+   "radius und winkel berechnen",
+   "koordinaten umrechnen bogenmaß",
+   "polarform eines punktes"
+  ],
+  "grupo": "coordenadas_polares",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": []
+}

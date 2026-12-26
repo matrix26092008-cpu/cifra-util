@@ -1,0 +1,185 @@
+{
+ "calculadora": {
+  "id": "distancia_punto_recta__fr",
+  "descripcion": "Distance d’un point à une droite du plan et projeté orthogonal.",
+  "fuente": "Programme de l’enseignement de spécialité de mathématiques de la classe de première générale, arrêté du 26-2-2026 (BO n° 14 du 2 avril 2026), en application à la rentrée 2026-2027, Géométrie repérée : « Déterminer les coordonnées du projeté orthogonal d’un point sur une droite. »",
+  "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2014%20du%202%20avril%202026-515432.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Programme de l’enseignement de spécialité de mathématiques de la classe de première générale, arrêté du 26-2-2026 (BO n° 14 du 2 avril 2026), en application à la rentrée 2026-2027, Géométrie repérée : « Déterminer les coordonnées du projeté orthogonal d’un point sur une droite. » https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2014%20du%202%20avril%202026-515432.pdf (lu le 26/12/2026).",
+   "Même BO, programme de spécialité de terminale (applicable à la rentrée 2027-2028) : « Utiliser la projection orthogonale pour déterminer la distance d’un point à une droite ou à un plan. » https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2014%20du%202%20avril%202026-515432.pdf (lu le 26/12/2026)."
+  ],
+  "formula": "d = |a·x0 + b·y0 + c| / √(a² + b²); H = (x0 − a·t, y0 − b·t), t = (a·x0 + b·y0 + c)/(a² + b²).",
+  "verificado_el": "2026-12-26",
+  "modulo": "distancia_punto_recta",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "a": 3,
+     "b": 4,
+     "c": -5,
+     "x0": 4,
+     "y0": 7
+    },
+    "esperado": 7,
+    "esperado_detalle": {
+     "distancia": 7,
+     "pie_x": -0.2,
+     "pie_y": 1.4,
+     "valor": 35,
+     "norma": 5
+    },
+    "origen": "A mano: |12+28−5|/5 = 35/5 = 7; t = 35/25 = 1,4; pie (4−4,2; 7−5,6)"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": -1,
+     "c": 0,
+     "x0": 0,
+     "y0": 2
+    },
+    "esperado": 1.414214,
+    "esperado_detalle": {
+     "distancia": 1.414214,
+     "pie_x": 1,
+     "pie_y": 1,
+     "valor": -2,
+     "norma": 1.414214
+    },
+    "origen": "A mano: recta y = x; distancia √2; el pie de (0,2) es (1,1)"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": 0,
+     "c": -3,
+     "x0": -2,
+     "y0": 5
+    },
+    "esperado": 5,
+    "esperado_detalle": {
+     "distancia": 5,
+     "pie_x": 3,
+     "pie_y": 5,
+     "valor": -5,
+     "norma": 1
+    },
+    "origen": "Caso límite recta vertical x = 3: distancia |−2−3| = 5, pie (3,5)"
+   },
+   {
+    "entrada": {
+     "a": 0,
+     "b": 2,
+     "c": 4,
+     "x0": 7,
+     "y0": 1
+    },
+    "esperado": 3,
+    "esperado_detalle": {
+     "distancia": 3,
+     "pie_x": 7,
+     "pie_y": -2,
+     "valor": 6,
+     "norma": 2
+    },
+    "origen": "Caso límite recta horizontal y = −2: distancia 1−(−2) = 3, pie (7,−2)"
+   },
+   {
+    "entrada": {
+     "a": 2,
+     "b": 1,
+     "c": -4,
+     "x0": 1,
+     "y0": 2
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "distancia": 0,
+     "pie_x": 1,
+     "pie_y": 2,
+     "valor": 0,
+     "norma": 2.236068
+    },
+    "origen": "Caso límite punto en la recta: 2+2−4 = 0, distancia 0"
+   },
+   {
+    "entrada": {
+     "a": 5,
+     "b": 12,
+     "c": -7,
+     "x0": -3,
+     "y0": -4
+    },
+    "esperado": 5.384615,
+    "esperado_detalle": {
+     "distancia": 5.384615,
+     "pie_x": -0.928994,
+     "pie_y": 0.970414,
+     "valor": -70,
+     "norma": 13
+    },
+    "origen": "A mano: |−15−48−7| = 70; 70/13; pie (−3+350/169; −4+840/169)"
+   }
+  ],
+  "calculadora": "distancia_punto_recta",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "cifras_citables": [
+  -70.0,
+  -7.0,
+  -5.0,
+  -4.0,
+  -3.0,
+  -2.0,
+  -1.0,
+  -0.9289940828402368,
+  -0.928994,
+  -0.2,
+  -0.1999999999999993,
+  0.0,
+  0.1999999999999993,
+  0.2,
+  0.928994,
+  0.9289940828402368,
+  0.970414,
+  0.9704142011834325,
+  1.0,
+  1.4,
+  1.4000000000000004,
+  1.414213562373095,
+  1.4142135623730951,
+  1.414214,
+  2.0,
+  2.23606797749979,
+  2.236068,
+  3.0,
+  4.0,
+  5.0,
+  5.384615,
+  5.384615384615385,
+  6.0,
+  7.0,
+  12.0,
+  13.0,
+  14.0,
+  20.0,
+  26.0,
+  35.0,
+  70.0,
+  202.0,
+  2014.0,
+  2026.0,
+  2027.0,
+  2028.0,
+  202026.0,
+  515432.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-26"
+}

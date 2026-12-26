@@ -1,0 +1,177 @@
+{
+ "formula": {
+  "id": "constante_equilibrio",
+  "descripcion": "Constante de equilibrio Kc y cociente de reacción Q.",
+  "fuente": "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), materia Química, «Equilibrio químico»: «Expresión de la constante de equilibrio mediante la ley de acción de masas» y «Principio de Le Châtelier y el cociente de reacción»",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), materia Química, «Equilibrio químico»: «Expresión de la constante de equilibrio mediante la ley de acción de masas» y «Principio de Le Châtelier y el cociente de reacción». https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521 (leído el 26/12/2026)."
+  ],
+  "formula": "Kc = [C]^c·[D]^d / ([A]^a·[B]^b)",
+  "verificado_el": "2026-12-26",
+  "modulo": "constante_equilibrio",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "kc",
+     "a": 1,
+     "b": 1,
+     "c": 2,
+     "d": 0,
+     "ca": 0.2,
+     "cb": 0.2,
+     "cc": 0.4,
+     "cd": 0
+    },
+    "esperado": 4,
+    "esperado_detalle": {
+     "numerador": 0.16,
+     "denominador": 0.04,
+     "delta_n": 0
+    },
+    "origen": "A mano: 0,4²/(0,2·0,2) = 0,16/0,04 = 4"
+   },
+   {
+    "entrada": {
+     "modo": "kc",
+     "a": 1,
+     "b": 3,
+     "c": 2,
+     "d": 0,
+     "ca": 1,
+     "cb": 2,
+     "cc": 4,
+     "cd": 0
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "numerador": 16,
+     "denominador": 8,
+     "delta_n": -2
+    },
+    "origen": "A mano: 4²/(1·2³) = 16/8 = 2; Δn = 2 − 4 = −2"
+   },
+   {
+    "entrada": {
+     "modo": "kc",
+     "a": 1,
+     "b": 0,
+     "c": 1,
+     "d": 1,
+     "ca": 0.5,
+     "cb": 0,
+     "cc": 0.1,
+     "cd": 0.2
+    },
+    "esperado": 0.04,
+    "esperado_detalle": {
+     "denominador": 0.5,
+     "delta_n": 1
+    },
+    "origen": "A mano: 0,1·0,2/0,5 = 0,04; sin especie B"
+   },
+   {
+    "entrada": {
+     "modo": "q",
+     "a": 1,
+     "b": 1,
+     "c": 2,
+     "d": 0,
+     "ca": 0.5,
+     "cb": 0.5,
+     "cc": 0.5,
+     "cd": 0,
+     "k": 10
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "sentido": 1
+    },
+    "origen": "A mano: 0,25/0,25 = 1 < 10, avanza a productos"
+   },
+   {
+    "entrada": {
+     "modo": "q",
+     "a": 1,
+     "b": 0,
+     "c": 1,
+     "d": 0,
+     "ca": 0.1,
+     "cb": 0,
+     "cc": 0.5,
+     "cd": 0,
+     "k": 2
+    },
+    "esperado": 5,
+    "esperado_detalle": {
+     "sentido": -1
+    },
+    "origen": "A mano: 0,5/0,1 = 5 > 2, avanza a reactivos"
+   },
+   {
+    "entrada": {
+     "modo": "q",
+     "a": 2,
+     "b": 0,
+     "c": 1,
+     "d": 0,
+     "ca": 0.5,
+     "cb": 0,
+     "cc": 1,
+     "cd": 0,
+     "k": 4
+    },
+    "esperado": 4,
+    "esperado_detalle": {
+     "sentido": 0,
+     "delta_n": -1
+    },
+    "origen": "A mano: 1/0,5² = 4 = Kc, equilibrio"
+   },
+   {
+    "entrada": {
+     "modo": "q",
+     "a": 1,
+     "b": 1,
+     "c": 1,
+     "d": 0,
+     "ca": 1,
+     "cb": 1,
+     "cc": 0,
+     "cd": 0,
+     "k": 3
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "sentido": 1
+    },
+    "origen": "Caso límite: sin producto, Q = 0 < Kc"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-constante-equilibrio",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "constante_equilibrio",
+  "slug": "calculadora-constante-equilibrio",
+  "titulo_provisional": "Calculadora de la constante de equilibrio Kc y el cociente de reacción Q",
+  "palabras_clave": [
+   "calculadora constante de equilibrio",
+   "calcular kc",
+   "cociente de reacción calculadora",
+   "calcular q y kc",
+   "constante de equilibrio a partir de concentraciones",
+   "equilibrio químico ejercicios kc",
+   "ley de acción de masas calculadora"
+  ],
+  "grupo": "constante_equilibrio",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

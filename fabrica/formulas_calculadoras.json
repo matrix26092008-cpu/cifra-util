@@ -13,6 +13,7 @@
   "cuvo.nibis.de",
   "data.ademe.fr",
   "doe.juntaex.es",
+  "doe.mass.edu",
   "economiapertutti.bancaditalia.it",
   "education.ohio.gov",
   "eduscol.education.fr",
@@ -139219,6 +139220,5499 @@
    "calculadora": "viscosidad_conversion",
    "idioma": "it",
    "pais": "IT"
+  },
+  {
+   "id": "campo_magnetico_conductor_solenoide",
+   "descripcion": "Campo magnético creado por un hilo recto, una espira y un solenoide.",
+   "fuente": "Comunidad de Madrid, Decreto 64/2022 (Bachillerato, BOCM 26/07/2022), Física: «Campos magnéticos generados por hilos con corriente eléctrica en distintas configuraciones geométricas: rectilíneos, espiras, solenoides o toros»",
+   "url_fuente": "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-1.PDF",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Comunidad de Madrid, Decreto 64/2022 (Bachillerato, BOCM 26/07/2022), Física: «Campos magnéticos generados por hilos con corriente eléctrica en distintas configuraciones geométricas: rectilíneos, espiras, solenoides o toros». https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-1.PDF (leído el 26/12/2026).",
+    "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), Física: «Campos magnéticos generados por hilos con corriente eléctrica en distintas configuraciones geométricas: rectilíneos, espiras, solenoides o toros». https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521 (leído el 26/12/2026).",
+    "NIST, CODATA, «vacuum magnetic permeability»: μ0 = 1,256 637 061 27·10^-6 N A^-2. https://physics.nist.gov/cgi-bin/cuu/Value?mu0 (leído el 26/12/2026).",
+    "Simpson, Lane, Immer y Youngquist, «Simple Analytic Expressions for the Magnetic Field of a Circular Current Loop», NASA, 2001 (campo sobre el eje de la espira). https://ntrs.nasa.gov/citations/20010038494 (leído el 26/12/2026)."
+   ],
+   "formula": "Hilo: B = μ0·I/(2π·d). Espira (centro): B = μ0·N·I/(2R). Solenoide: B = μ0·μr·N·I/L",
+   "verificado_el": "2026-12-26",
+   "modulo": "campo_magnetico_conductor_solenoide",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "h",
+      "i": 5,
+      "d": 10
+     },
+     "esperado": 10.0,
+     "origen": "A mano: mu0/(2·pi) ≈ 2·10^-7; 2·10^-7·5/0,10 = 10^-5 T = 10 µT",
+     "esperado_detalle": {
+      "B_uT": 10.0,
+      "B_mT": 0.01
+     }
+    },
+    {
+     "entrada": {
+      "modo": "h",
+      "i": 20,
+      "d": 2
+     },
+     "esperado": 200.0,
+     "origen": "A mano: 2·10^-7·20/0,02 = 2·10^-4 T = 200 µT"
+    },
+    {
+     "entrada": {
+      "modo": "e",
+      "i": 5,
+      "radio": 10,
+      "espiras": 1
+     },
+     "esperado": 31.4159,
+     "origen": "A mano: mu0·I/(2R) = 4·pi·10^-7·5/0,20 = pi·10^-5 T = 31,416 µT"
+    },
+    {
+     "entrada": {
+      "modo": "e",
+      "i": 2,
+      "radio": 5,
+      "espiras": 50
+     },
+     "esperado": 1256.637,
+     "origen": "A mano: 4·pi·10^-7·50·2/0,10 = 4·pi·10^-4 T = 1256,637 µT"
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "i": 2,
+      "espiras": 500,
+      "largo": 25,
+      "mur": 1
+     },
+     "esperado": 5026.548,
+     "origen": "A mano: n = 500/0,25 = 2000 m^-1; 4·pi·10^-7·2000·2 = 5026,548 µT",
+     "esperado_detalle": {
+      "n": 2000.0,
+      "B_mT": 5.0265
+     }
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "i": 1,
+      "espiras": 1000,
+      "largo": 50
+     },
+     "esperado": 2513.274,
+     "origen": "A mano: n = 2000 m^-1; 4·pi·10^-7·2000 = 2513,274 µT; mur = 1 por defecto",
+     "esperado_detalle": {
+      "n": 2000.0
+     }
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "i": 0.5,
+      "espiras": 100,
+      "largo": 20,
+      "mur": 200
+     },
+     "esperado": 62831.853,
+     "origen": "A mano: n = 500 m^-1; 4·pi·10^-7·200·500·0,5 = 0,02·pi T = 62831,853 µT",
+     "esperado_detalle": {
+      "B_mT": 62.8319
+     }
+    }
+   ]
+  },
+  {
+   "id": "campo_magnetico_conductor_solenoide__de",
+   "descripcion": "Magnetische Flussdichte eines geraden Leiters, einer Leiterschleife und einer langen Spule.",
+   "fuente": "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Physik: „Feld um einen geraden stromdurchflossenen Leiter“, „Flussdichte im Innenraum einer langen schlanken Spule B = μ0·μr·N·I/l“",
+   "url_fuente": "https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Physik: „Feld um einen geraden stromdurchflossenen Leiter“, „Flussdichte im Innenraum einer langen schlanken Spule B = μ0·μr·N·I/l“. https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso (gelesen am 26.12.2026).",
+    "Hessisches Kultusministerium, Kerncurriculum gymnasiale Oberstufe Physik, Q1.2: „Feld eines geraden Leiters und einer stromdurchflossenen langen Spule“, „Flussdichte im Inneren einer langen Spule“. https://www.fortbildung.kultus.hessen.de/sites/kultus.hessen.de/files/2025-10/kernkurriculum_gymnasiale_oberstufe-physik.pdf (gelesen am 26.12.2026).",
+    "NIST, CODATA, magnetische Feldkonstante: 1,256 637 061 27·10^-6 N A^-2. https://physics.nist.gov/cgi-bin/cuu/Value?mu0 (gelesen am 26.12.2026).",
+    "Simpson, Lane, Immer und Youngquist, «Simple Analytic Expressions for the Magnetic Field of a Circular Current Loop», NASA, 2001 (Feld auf der Achse der Leiterschleife). https://ntrs.nasa.gov/citations/20010038494 (gelesen am 26.12.2026)."
+   ],
+   "formula": "Hilo: B = μ0·I/(2π·d). Espira (centro): B = μ0·N·I/(2R). Solenoide: B = μ0·μr·N·I/L",
+   "verificado_el": "2026-12-26",
+   "modulo": "campo_magnetico_conductor_solenoide",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "h",
+      "i": 5,
+      "d": 10
+     },
+     "esperado": 10.0,
+     "origen": "A mano: mu0/(2·pi) ≈ 2·10^-7; 2·10^-7·5/0,10 = 10^-5 T = 10 µT",
+     "esperado_detalle": {
+      "B_uT": 10.0,
+      "B_mT": 0.01
+     }
+    },
+    {
+     "entrada": {
+      "modo": "h",
+      "i": 20,
+      "d": 2
+     },
+     "esperado": 200.0,
+     "origen": "A mano: 2·10^-7·20/0,02 = 2·10^-4 T = 200 µT"
+    },
+    {
+     "entrada": {
+      "modo": "e",
+      "i": 5,
+      "radio": 10,
+      "espiras": 1
+     },
+     "esperado": 31.4159,
+     "origen": "A mano: mu0·I/(2R) = 4·pi·10^-7·5/0,20 = pi·10^-5 T = 31,416 µT"
+    },
+    {
+     "entrada": {
+      "modo": "e",
+      "i": 2,
+      "radio": 5,
+      "espiras": 50
+     },
+     "esperado": 1256.637,
+     "origen": "A mano: 4·pi·10^-7·50·2/0,10 = 4·pi·10^-4 T = 1256,637 µT"
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "i": 2,
+      "espiras": 500,
+      "largo": 25,
+      "mur": 1
+     },
+     "esperado": 5026.548,
+     "origen": "A mano: n = 500/0,25 = 2000 m^-1; 4·pi·10^-7·2000·2 = 5026,548 µT",
+     "esperado_detalle": {
+      "n": 2000.0,
+      "B_mT": 5.0265
+     }
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "i": 1,
+      "espiras": 1000,
+      "largo": 50
+     },
+     "esperado": 2513.274,
+     "origen": "A mano: n = 2000 m^-1; 4·pi·10^-7·2000 = 2513,274 µT; mur = 1 por defecto",
+     "esperado_detalle": {
+      "n": 2000.0
+     }
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "i": 0.5,
+      "espiras": 100,
+      "largo": 20,
+      "mur": 200
+     },
+     "esperado": 62831.853,
+     "origen": "A mano: n = 500 m^-1; 4·pi·10^-7·200·500·0,5 = 0,02·pi T = 62831,853 µT",
+     "esperado_detalle": {
+      "B_mT": 62.8319
+     }
+    }
+   ],
+   "calculadora": "campo_magnetico_conductor_solenoide",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "campo_magnetico_conductor_solenoide__en-gb",
+   "descripcion": "Magnetic induction of a long straight wire, a circular loop and a solenoid.",
+   "fuente": "SQA (Qualifications Scotland), «Advanced Higher Physics Course Specification», version 3.1: «problems involving magnetic induction around a current-carrying wire, the current in the wire and the distance from the wire»",
+   "url_fuente": "https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-physics.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "SQA (Qualifications Scotland), «Advanced Higher Physics Course Specification», version 3.1: «problems involving magnetic induction around a current-carrying wire, the current in the wire and the distance from the wire»; «Sketch of magnetic field patterns between magnetic poles and around solenoids». https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-physics.pdf (read on 26 December 2026).",
+    "NIST, CODATA value of the vacuum magnetic permeability: 1.256 637 061 27×10^-6 N A^-2. https://physics.nist.gov/cgi-bin/cuu/Value?mu0 (read on 26 December 2026).",
+    "Simpson, Lane, Immer and Youngquist, «Simple Analytic Expressions for the Magnetic Field of a Circular Current Loop», NASA, 2001 (field on the axis of the loop). https://ntrs.nasa.gov/citations/20010038494 (read on 26 December 2026)."
+   ],
+   "formula": "Hilo: B = μ0·I/(2π·d). Espira (centro): B = μ0·N·I/(2R). Solenoide: B = μ0·μr·N·I/L",
+   "verificado_el": "2026-12-26",
+   "modulo": "campo_magnetico_conductor_solenoide",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "h",
+      "i": 5,
+      "d": 10
+     },
+     "esperado": 10.0,
+     "origen": "A mano: mu0/(2·pi) ≈ 2·10^-7; 2·10^-7·5/0,10 = 10^-5 T = 10 µT",
+     "esperado_detalle": {
+      "B_uT": 10.0,
+      "B_mT": 0.01
+     }
+    },
+    {
+     "entrada": {
+      "modo": "h",
+      "i": 20,
+      "d": 2
+     },
+     "esperado": 200.0,
+     "origen": "A mano: 2·10^-7·20/0,02 = 2·10^-4 T = 200 µT"
+    },
+    {
+     "entrada": {
+      "modo": "e",
+      "i": 5,
+      "radio": 10,
+      "espiras": 1
+     },
+     "esperado": 31.4159,
+     "origen": "A mano: mu0·I/(2R) = 4·pi·10^-7·5/0,20 = pi·10^-5 T = 31,416 µT"
+    },
+    {
+     "entrada": {
+      "modo": "e",
+      "i": 2,
+      "radio": 5,
+      "espiras": 50
+     },
+     "esperado": 1256.637,
+     "origen": "A mano: 4·pi·10^-7·50·2/0,10 = 4·pi·10^-4 T = 1256,637 µT"
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "i": 2,
+      "espiras": 500,
+      "largo": 25,
+      "mur": 1
+     },
+     "esperado": 5026.548,
+     "origen": "A mano: n = 500/0,25 = 2000 m^-1; 4·pi·10^-7·2000·2 = 5026,548 µT",
+     "esperado_detalle": {
+      "n": 2000.0,
+      "B_mT": 5.0265
+     }
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "i": 1,
+      "espiras": 1000,
+      "largo": 50
+     },
+     "esperado": 2513.274,
+     "origen": "A mano: n = 2000 m^-1; 4·pi·10^-7·2000 = 2513,274 µT; mur = 1 por defecto",
+     "esperado_detalle": {
+      "n": 2000.0
+     }
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "i": 0.5,
+      "espiras": 100,
+      "largo": 20,
+      "mur": 200
+     },
+     "esperado": 62831.853,
+     "origen": "A mano: n = 500 m^-1; 4·pi·10^-7·200·500·0,5 = 0,02·pi T = 62831,853 µT",
+     "esperado_detalle": {
+      "B_mT": 62.8319
+     }
+    }
+   ],
+   "calculadora": "campo_magnetico_conductor_solenoide",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "campo_magnetico_conductor_solenoide__en-us",
+   "descripcion": "Magnetic field of a long straight wire, a circular loop and a solenoid.",
+   "fuente": "Indiana Department of Education, Indiana Academic Standards: Science, Physics II, HS-PSII-6.2: «the relationship between the magnetic field created by a long straight wire carrying an electric current, the magnitude of the current, and the distance to the wire»",
+   "url_fuente": "https://media.doe.in.gov/news/physics-2-standards.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Indiana Department of Education, Indiana Academic Standards: Science, Physics II, HS-PSII-6.2: «the relationship between the magnetic field created by a long straight wire carrying an electric current, the magnitude of the current, and the distance to the wire». https://media.doe.in.gov/news/physics-2-standards.pdf (read on December 26, 2026).",
+    "NIST, CODATA value of the vacuum magnetic permeability: 1.256 637 061 27×10^-6 N A^-2. https://physics.nist.gov/cgi-bin/cuu/Value?mu0 (read on 26 December 2026).",
+    "Simpson, Lane, Immer and Youngquist, «Simple Analytic Expressions for the Magnetic Field of a Circular Current Loop», NASA, 2001 (field on the axis of the loop). https://ntrs.nasa.gov/citations/20010038494 (read on 26 December 2026)."
+   ],
+   "formula": "Hilo: B = μ0·I/(2π·d). Espira (centro): B = μ0·N·I/(2R). Solenoide: B = μ0·μr·N·I/L",
+   "verificado_el": "2026-12-26",
+   "modulo": "campo_magnetico_conductor_solenoide",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "h",
+      "i": 5,
+      "d": 10
+     },
+     "esperado": 10.0,
+     "origen": "A mano: mu0/(2·pi) ≈ 2·10^-7; 2·10^-7·5/0,10 = 10^-5 T = 10 µT",
+     "esperado_detalle": {
+      "B_uT": 10.0,
+      "B_mT": 0.01
+     }
+    },
+    {
+     "entrada": {
+      "modo": "h",
+      "i": 20,
+      "d": 2
+     },
+     "esperado": 200.0,
+     "origen": "A mano: 2·10^-7·20/0,02 = 2·10^-4 T = 200 µT"
+    },
+    {
+     "entrada": {
+      "modo": "e",
+      "i": 5,
+      "radio": 10,
+      "espiras": 1
+     },
+     "esperado": 31.4159,
+     "origen": "A mano: mu0·I/(2R) = 4·pi·10^-7·5/0,20 = pi·10^-5 T = 31,416 µT"
+    },
+    {
+     "entrada": {
+      "modo": "e",
+      "i": 2,
+      "radio": 5,
+      "espiras": 50
+     },
+     "esperado": 1256.637,
+     "origen": "A mano: 4·pi·10^-7·50·2/0,10 = 4·pi·10^-4 T = 1256,637 µT"
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "i": 2,
+      "espiras": 500,
+      "largo": 25,
+      "mur": 1
+     },
+     "esperado": 5026.548,
+     "origen": "A mano: n = 500/0,25 = 2000 m^-1; 4·pi·10^-7·2000·2 = 5026,548 µT",
+     "esperado_detalle": {
+      "n": 2000.0,
+      "B_mT": 5.0265
+     }
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "i": 1,
+      "espiras": 1000,
+      "largo": 50
+     },
+     "esperado": 2513.274,
+     "origen": "A mano: n = 2000 m^-1; 4·pi·10^-7·2000 = 2513,274 µT; mur = 1 por defecto",
+     "esperado_detalle": {
+      "n": 2000.0
+     }
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "i": 0.5,
+      "espiras": 100,
+      "largo": 20,
+      "mur": 200
+     },
+     "esperado": 62831.853,
+     "origen": "A mano: n = 500 m^-1; 4·pi·10^-7·200·500·0,5 = 0,02·pi T = 62831,853 µT",
+     "esperado_detalle": {
+      "B_mT": 62.8319
+     }
+    }
+   ],
+   "calculadora": "campo_magnetico_conductor_solenoide",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "campo_magnetico_conductor_solenoide__fr",
+   "descripcion": "Champ magnétique créé par un fil rectiligne, une spire et un solénoïde.",
+   "fuente": "Ministère de l’Enseignement supérieur, programme de physique-chimie de la classe préparatoire MP (2021) : « Établir les expressions des champs magnétostatiques créés en tout point de l’espace par un fil rectiligne infini […] par un solénoïde infini »",
+   "url_fuente": "https://cache.media.education.gouv.fr/file/31/08/5/ensecsup702_annexes_1417085.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministère de l’Enseignement supérieur, programme de physique-chimie de la classe préparatoire MP (2021) : « Établir les expressions des champs magnétostatiques créés en tout point de l’espace par un fil rectiligne infini […] par un solénoïde infini » (le passage porte aussi sur un fil de section non nulle et sur un champ extérieur nul pour le solénoïde). https://cache.media.education.gouv.fr/file/31/08/5/ensecsup702_annexes_1417085.pdf (lu le 26/12/2026).",
+    "NIST, CODATA, perméabilité du vide : 1,256 637 061 27·10^-6 N A^-2. https://physics.nist.gov/cgi-bin/cuu/Value?mu0 (lu le 26/12/2026).",
+    "Simpson, Lane, Immer et Youngquist, «Simple Analytic Expressions for the Magnetic Field of a Circular Current Loop», NASA, 2001 (champ sur l’axe de la spire). https://ntrs.nasa.gov/citations/20010038494 (lu le 26/12/2026)."
+   ],
+   "formula": "Hilo: B = μ0·I/(2π·d). Espira (centro): B = μ0·N·I/(2R). Solenoide: B = μ0·μr·N·I/L",
+   "verificado_el": "2026-12-26",
+   "modulo": "campo_magnetico_conductor_solenoide",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "h",
+      "i": 5,
+      "d": 10
+     },
+     "esperado": 10.0,
+     "origen": "A mano: mu0/(2·pi) ≈ 2·10^-7; 2·10^-7·5/0,10 = 10^-5 T = 10 µT",
+     "esperado_detalle": {
+      "B_uT": 10.0,
+      "B_mT": 0.01
+     }
+    },
+    {
+     "entrada": {
+      "modo": "h",
+      "i": 20,
+      "d": 2
+     },
+     "esperado": 200.0,
+     "origen": "A mano: 2·10^-7·20/0,02 = 2·10^-4 T = 200 µT"
+    },
+    {
+     "entrada": {
+      "modo": "e",
+      "i": 5,
+      "radio": 10,
+      "espiras": 1
+     },
+     "esperado": 31.4159,
+     "origen": "A mano: mu0·I/(2R) = 4·pi·10^-7·5/0,20 = pi·10^-5 T = 31,416 µT"
+    },
+    {
+     "entrada": {
+      "modo": "e",
+      "i": 2,
+      "radio": 5,
+      "espiras": 50
+     },
+     "esperado": 1256.637,
+     "origen": "A mano: 4·pi·10^-7·50·2/0,10 = 4·pi·10^-4 T = 1256,637 µT"
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "i": 2,
+      "espiras": 500,
+      "largo": 25,
+      "mur": 1
+     },
+     "esperado": 5026.548,
+     "origen": "A mano: n = 500/0,25 = 2000 m^-1; 4·pi·10^-7·2000·2 = 5026,548 µT",
+     "esperado_detalle": {
+      "n": 2000.0,
+      "B_mT": 5.0265
+     }
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "i": 1,
+      "espiras": 1000,
+      "largo": 50
+     },
+     "esperado": 2513.274,
+     "origen": "A mano: n = 2000 m^-1; 4·pi·10^-7·2000 = 2513,274 µT; mur = 1 por defecto",
+     "esperado_detalle": {
+      "n": 2000.0
+     }
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "i": 0.5,
+      "espiras": 100,
+      "largo": 20,
+      "mur": 200
+     },
+     "esperado": 62831.853,
+     "origen": "A mano: n = 500 m^-1; 4·pi·10^-7·200·500·0,5 = 0,02·pi T = 62831,853 µT",
+     "esperado_detalle": {
+      "B_mT": 62.8319
+     }
+    }
+   ],
+   "calculadora": "campo_magnetico_conductor_solenoide",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "campo_magnetico_conductor_solenoide__it",
+   "descripcion": "Campo magnetico di un filo rettilineo, di una spira e di un solenoide.",
+   "fuente": "Ministero dell’Istruzione, DM 769/2018, Quadro di riferimento della seconda prova, Liceo scientifico (LI02), Fisica: «le caratteristiche di un campo magnetico generato da un filo percorso da corrente e da un solenoide ideale»",
+   "url_fuente": "https://www.mim.gov.it/documents/20182/0/QDR_Licei_26+novembre.zip/9ad205ba-e769-4e29-b827-e9f3f97dad83",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministero dell’Istruzione, DM 769/2018, Quadro di riferimento della seconda prova, Liceo scientifico (LI02), Fisica: «le caratteristiche di un campo magnetico generato da un filo percorso da corrente e da un solenoide ideale». https://www.mim.gov.it/documents/20182/0/QDR_Licei_26+novembre.zip/9ad205ba-e769-4e29-b827-e9f3f97dad83 (letto il 26/12/2026).",
+    "NIST, CODATA, permeabilità magnetica del vuoto: 1,256 637 061 27·10^-6 N A^-2. https://physics.nist.gov/cgi-bin/cuu/Value?mu0 (letto il 26/12/2026).",
+    "Simpson, Lane, Immer e Youngquist, «Simple Analytic Expressions for the Magnetic Field of a Circular Current Loop», NASA, 2001 (campo sull’asse della spira). https://ntrs.nasa.gov/citations/20010038494 (letto il 26/12/2026)."
+   ],
+   "formula": "Hilo: B = μ0·I/(2π·d). Espira (centro): B = μ0·N·I/(2R). Solenoide: B = μ0·μr·N·I/L",
+   "verificado_el": "2026-12-26",
+   "modulo": "campo_magnetico_conductor_solenoide",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "h",
+      "i": 5,
+      "d": 10
+     },
+     "esperado": 10.0,
+     "origen": "A mano: mu0/(2·pi) ≈ 2·10^-7; 2·10^-7·5/0,10 = 10^-5 T = 10 µT",
+     "esperado_detalle": {
+      "B_uT": 10.0,
+      "B_mT": 0.01
+     }
+    },
+    {
+     "entrada": {
+      "modo": "h",
+      "i": 20,
+      "d": 2
+     },
+     "esperado": 200.0,
+     "origen": "A mano: 2·10^-7·20/0,02 = 2·10^-4 T = 200 µT"
+    },
+    {
+     "entrada": {
+      "modo": "e",
+      "i": 5,
+      "radio": 10,
+      "espiras": 1
+     },
+     "esperado": 31.4159,
+     "origen": "A mano: mu0·I/(2R) = 4·pi·10^-7·5/0,20 = pi·10^-5 T = 31,416 µT"
+    },
+    {
+     "entrada": {
+      "modo": "e",
+      "i": 2,
+      "radio": 5,
+      "espiras": 50
+     },
+     "esperado": 1256.637,
+     "origen": "A mano: 4·pi·10^-7·50·2/0,10 = 4·pi·10^-4 T = 1256,637 µT"
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "i": 2,
+      "espiras": 500,
+      "largo": 25,
+      "mur": 1
+     },
+     "esperado": 5026.548,
+     "origen": "A mano: n = 500/0,25 = 2000 m^-1; 4·pi·10^-7·2000·2 = 5026,548 µT",
+     "esperado_detalle": {
+      "n": 2000.0,
+      "B_mT": 5.0265
+     }
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "i": 1,
+      "espiras": 1000,
+      "largo": 50
+     },
+     "esperado": 2513.274,
+     "origen": "A mano: n = 2000 m^-1; 4·pi·10^-7·2000 = 2513,274 µT; mur = 1 por defecto",
+     "esperado_detalle": {
+      "n": 2000.0
+     }
+    },
+    {
+     "entrada": {
+      "modo": "s",
+      "i": 0.5,
+      "espiras": 100,
+      "largo": 20,
+      "mur": 200
+     },
+     "esperado": 62831.853,
+     "origen": "A mano: n = 500 m^-1; 4·pi·10^-7·200·500·0,5 = 0,02·pi T = 62831,853 µT",
+     "esperado_detalle": {
+      "B_mT": 62.8319
+     }
+    }
+   ],
+   "calculadora": "campo_magnetico_conductor_solenoide",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "constante_equilibrio",
+   "descripcion": "Constante de equilibrio Kc y cociente de reacción Q.",
+   "fuente": "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), materia Química, «Equilibrio químico»: «Expresión de la constante de equilibrio mediante la ley de acción de masas» y «Principio de Le Châtelier y el cociente de reacción»",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), materia Química, «Equilibrio químico»: «Expresión de la constante de equilibrio mediante la ley de acción de masas» y «Principio de Le Châtelier y el cociente de reacción». https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521 (leído el 26/12/2026)."
+   ],
+   "formula": "Kc = [C]^c·[D]^d / ([A]^a·[B]^b)",
+   "verificado_el": "2026-12-26",
+   "modulo": "constante_equilibrio",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "kc",
+      "a": 1,
+      "b": 1,
+      "c": 2,
+      "d": 0,
+      "ca": 0.2,
+      "cb": 0.2,
+      "cc": 0.4,
+      "cd": 0
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "numerador": 0.16,
+      "denominador": 0.04,
+      "delta_n": 0
+     },
+     "origen": "A mano: 0,4²/(0,2·0,2) = 0,16/0,04 = 4"
+    },
+    {
+     "entrada": {
+      "modo": "kc",
+      "a": 1,
+      "b": 3,
+      "c": 2,
+      "d": 0,
+      "ca": 1,
+      "cb": 2,
+      "cc": 4,
+      "cd": 0
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "numerador": 16,
+      "denominador": 8,
+      "delta_n": -2
+     },
+     "origen": "A mano: 4²/(1·2³) = 16/8 = 2; Δn = 2 − 4 = −2"
+    },
+    {
+     "entrada": {
+      "modo": "kc",
+      "a": 1,
+      "b": 0,
+      "c": 1,
+      "d": 1,
+      "ca": 0.5,
+      "cb": 0,
+      "cc": 0.1,
+      "cd": 0.2
+     },
+     "esperado": 0.04,
+     "esperado_detalle": {
+      "denominador": 0.5,
+      "delta_n": 1
+     },
+     "origen": "A mano: 0,1·0,2/0,5 = 0,04; sin especie B"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "a": 1,
+      "b": 1,
+      "c": 2,
+      "d": 0,
+      "ca": 0.5,
+      "cb": 0.5,
+      "cc": 0.5,
+      "cd": 0,
+      "k": 10
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "sentido": 1
+     },
+     "origen": "A mano: 0,25/0,25 = 1 < 10, avanza a productos"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "a": 1,
+      "b": 0,
+      "c": 1,
+      "d": 0,
+      "ca": 0.1,
+      "cb": 0,
+      "cc": 0.5,
+      "cd": 0,
+      "k": 2
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "sentido": -1
+     },
+     "origen": "A mano: 0,5/0,1 = 5 > 2, avanza a reactivos"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "a": 2,
+      "b": 0,
+      "c": 1,
+      "d": 0,
+      "ca": 0.5,
+      "cb": 0,
+      "cc": 1,
+      "cd": 0,
+      "k": 4
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "sentido": 0,
+      "delta_n": -1
+     },
+     "origen": "A mano: 1/0,5² = 4 = Kc, equilibrio"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "a": 1,
+      "b": 1,
+      "c": 1,
+      "d": 0,
+      "ca": 1,
+      "cb": 1,
+      "cc": 0,
+      "cd": 0,
+      "k": 3
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "sentido": 1
+     },
+     "origen": "Caso límite: sin producto, Q = 0 < Kc"
+    }
+   ]
+  },
+  {
+   "id": "constante_equilibrio__de",
+   "descripcion": "Gleichgewichtskonstante Kc und Massenwirkungsquotient Q.",
+   "fuente": "LehrplanPLUS Bayern, Gymnasium, Chemie 12: „Massenwirkungsgesetz: Massenwirkungsquotient Q, Gleichgewichtskonstante Kc; einfache Rechenbeispiele für homogene Systeme“",
+   "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/chemie/grundlegend",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "LehrplanPLUS Bayern, Gymnasium, Chemie 12: „Massenwirkungsgesetz: Massenwirkungsquotient Q, Gleichgewichtskonstante Kc; einfache Rechenbeispiele für homogene Systeme“. https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/chemie/grundlegend (gelesen am 26.12.2026)."
+   ],
+   "formula": "Kc = [C]^c·[D]^d / ([A]^a·[B]^b)",
+   "verificado_el": "2026-12-26",
+   "modulo": "constante_equilibrio",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "kc",
+      "a": 1,
+      "b": 1,
+      "c": 2,
+      "d": 0,
+      "ca": 0.2,
+      "cb": 0.2,
+      "cc": 0.4,
+      "cd": 0
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "numerador": 0.16,
+      "denominador": 0.04,
+      "delta_n": 0
+     },
+     "origen": "A mano: 0,4²/(0,2·0,2) = 0,16/0,04 = 4"
+    },
+    {
+     "entrada": {
+      "modo": "kc",
+      "a": 1,
+      "b": 3,
+      "c": 2,
+      "d": 0,
+      "ca": 1,
+      "cb": 2,
+      "cc": 4,
+      "cd": 0
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "numerador": 16,
+      "denominador": 8,
+      "delta_n": -2
+     },
+     "origen": "A mano: 4²/(1·2³) = 16/8 = 2; Δn = 2 − 4 = −2"
+    },
+    {
+     "entrada": {
+      "modo": "kc",
+      "a": 1,
+      "b": 0,
+      "c": 1,
+      "d": 1,
+      "ca": 0.5,
+      "cb": 0,
+      "cc": 0.1,
+      "cd": 0.2
+     },
+     "esperado": 0.04,
+     "esperado_detalle": {
+      "denominador": 0.5,
+      "delta_n": 1
+     },
+     "origen": "A mano: 0,1·0,2/0,5 = 0,04; sin especie B"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "a": 1,
+      "b": 1,
+      "c": 2,
+      "d": 0,
+      "ca": 0.5,
+      "cb": 0.5,
+      "cc": 0.5,
+      "cd": 0,
+      "k": 10
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "sentido": 1
+     },
+     "origen": "A mano: 0,25/0,25 = 1 < 10, avanza a productos"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "a": 1,
+      "b": 0,
+      "c": 1,
+      "d": 0,
+      "ca": 0.1,
+      "cb": 0,
+      "cc": 0.5,
+      "cd": 0,
+      "k": 2
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "sentido": -1
+     },
+     "origen": "A mano: 0,5/0,1 = 5 > 2, avanza a reactivos"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "a": 2,
+      "b": 0,
+      "c": 1,
+      "d": 0,
+      "ca": 0.5,
+      "cb": 0,
+      "cc": 1,
+      "cd": 0,
+      "k": 4
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "sentido": 0,
+      "delta_n": -1
+     },
+     "origen": "A mano: 1/0,5² = 4 = Kc, equilibrio"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "a": 1,
+      "b": 1,
+      "c": 1,
+      "d": 0,
+      "ca": 1,
+      "cb": 1,
+      "cc": 0,
+      "cd": 0,
+      "k": 3
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "sentido": 1
+     },
+     "origen": "Caso límite: sin producto, Q = 0 < Kc"
+    }
+   ],
+   "calculadora": "constante_equilibrio",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "constante_equilibrio__en-gb",
+   "descripcion": "Equilibrium constant Kc and reaction quotient Q.",
+   "fuente": "Department for Education, “GCE AS and A level subject content for biology, chemistry, physics and psychology”, chemistry, Equilibria: “equilibrium constants, Kc” and “calculation of Kc and reacting quantities”",
+   "url_fuente": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, “GCE AS and A level subject content for biology, chemistry, physics and psychology”, chemistry, Equilibria: “equilibrium constants, Kc” and “calculation of Kc and reacting quantities”. https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf (read on 26 December 2026)."
+   ],
+   "formula": "Kc = [C]^c·[D]^d / ([A]^a·[B]^b)",
+   "verificado_el": "2026-12-26",
+   "modulo": "constante_equilibrio",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "kc",
+      "a": 1,
+      "b": 1,
+      "c": 2,
+      "d": 0,
+      "ca": 0.2,
+      "cb": 0.2,
+      "cc": 0.4,
+      "cd": 0
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "numerador": 0.16,
+      "denominador": 0.04,
+      "delta_n": 0
+     },
+     "origen": "A mano: 0,4²/(0,2·0,2) = 0,16/0,04 = 4"
+    },
+    {
+     "entrada": {
+      "modo": "kc",
+      "a": 1,
+      "b": 3,
+      "c": 2,
+      "d": 0,
+      "ca": 1,
+      "cb": 2,
+      "cc": 4,
+      "cd": 0
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "numerador": 16,
+      "denominador": 8,
+      "delta_n": -2
+     },
+     "origen": "A mano: 4²/(1·2³) = 16/8 = 2; Δn = 2 − 4 = −2"
+    },
+    {
+     "entrada": {
+      "modo": "kc",
+      "a": 1,
+      "b": 0,
+      "c": 1,
+      "d": 1,
+      "ca": 0.5,
+      "cb": 0,
+      "cc": 0.1,
+      "cd": 0.2
+     },
+     "esperado": 0.04,
+     "esperado_detalle": {
+      "denominador": 0.5,
+      "delta_n": 1
+     },
+     "origen": "A mano: 0,1·0,2/0,5 = 0,04; sin especie B"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "a": 1,
+      "b": 1,
+      "c": 2,
+      "d": 0,
+      "ca": 0.5,
+      "cb": 0.5,
+      "cc": 0.5,
+      "cd": 0,
+      "k": 10
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "sentido": 1
+     },
+     "origen": "A mano: 0,25/0,25 = 1 < 10, avanza a productos"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "a": 1,
+      "b": 0,
+      "c": 1,
+      "d": 0,
+      "ca": 0.1,
+      "cb": 0,
+      "cc": 0.5,
+      "cd": 0,
+      "k": 2
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "sentido": -1
+     },
+     "origen": "A mano: 0,5/0,1 = 5 > 2, avanza a reactivos"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "a": 2,
+      "b": 0,
+      "c": 1,
+      "d": 0,
+      "ca": 0.5,
+      "cb": 0,
+      "cc": 1,
+      "cd": 0,
+      "k": 4
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "sentido": 0,
+      "delta_n": -1
+     },
+     "origen": "A mano: 1/0,5² = 4 = Kc, equilibrio"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "a": 1,
+      "b": 1,
+      "c": 1,
+      "d": 0,
+      "ca": 1,
+      "cb": 1,
+      "cc": 0,
+      "cd": 0,
+      "k": 3
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "sentido": 1
+     },
+     "origen": "Caso límite: sin producto, Q = 0 < Kc"
+    }
+   ],
+   "calculadora": "constante_equilibrio",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "constante_equilibrio__fr",
+   "descripcion": "Constante d’équilibre et quotient de réaction.",
+   "fuente": "Programme de physique-chimie de terminale générale (spécialité, 2019) : « Quotient de réaction Qr. », « Système à l’équilibre chimique : constante d’équilibre K(T). » et « Déterminer le sens d’évolution spontanée d’un système. »",
+   "url_fuente": "https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/92/9/spe249_annexe_1158929.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Programme de physique-chimie de terminale générale (spécialité, 2019) : « Quotient de réaction Qr. », « Système à l’équilibre chimique : constante d’équilibre K(T). » et « Déterminer le sens d’évolution spontanée d’un système. ». https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/92/9/spe249_annexe_1158929.pdf (lu le 26/12/2026)."
+   ],
+   "formula": "Kc = [C]^c·[D]^d / ([A]^a·[B]^b)",
+   "verificado_el": "2026-12-26",
+   "modulo": "constante_equilibrio",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "kc",
+      "a": 1,
+      "b": 1,
+      "c": 2,
+      "d": 0,
+      "ca": 0.2,
+      "cb": 0.2,
+      "cc": 0.4,
+      "cd": 0
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "numerador": 0.16,
+      "denominador": 0.04,
+      "delta_n": 0
+     },
+     "origen": "A mano: 0,4²/(0,2·0,2) = 0,16/0,04 = 4"
+    },
+    {
+     "entrada": {
+      "modo": "kc",
+      "a": 1,
+      "b": 3,
+      "c": 2,
+      "d": 0,
+      "ca": 1,
+      "cb": 2,
+      "cc": 4,
+      "cd": 0
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "numerador": 16,
+      "denominador": 8,
+      "delta_n": -2
+     },
+     "origen": "A mano: 4²/(1·2³) = 16/8 = 2; Δn = 2 − 4 = −2"
+    },
+    {
+     "entrada": {
+      "modo": "kc",
+      "a": 1,
+      "b": 0,
+      "c": 1,
+      "d": 1,
+      "ca": 0.5,
+      "cb": 0,
+      "cc": 0.1,
+      "cd": 0.2
+     },
+     "esperado": 0.04,
+     "esperado_detalle": {
+      "denominador": 0.5,
+      "delta_n": 1
+     },
+     "origen": "A mano: 0,1·0,2/0,5 = 0,04; sin especie B"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "a": 1,
+      "b": 1,
+      "c": 2,
+      "d": 0,
+      "ca": 0.5,
+      "cb": 0.5,
+      "cc": 0.5,
+      "cd": 0,
+      "k": 10
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "sentido": 1
+     },
+     "origen": "A mano: 0,25/0,25 = 1 < 10, avanza a productos"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "a": 1,
+      "b": 0,
+      "c": 1,
+      "d": 0,
+      "ca": 0.1,
+      "cb": 0,
+      "cc": 0.5,
+      "cd": 0,
+      "k": 2
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "sentido": -1
+     },
+     "origen": "A mano: 0,5/0,1 = 5 > 2, avanza a reactivos"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "a": 2,
+      "b": 0,
+      "c": 1,
+      "d": 0,
+      "ca": 0.5,
+      "cb": 0,
+      "cc": 1,
+      "cd": 0,
+      "k": 4
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "sentido": 0,
+      "delta_n": -1
+     },
+     "origen": "A mano: 1/0,5² = 4 = Kc, equilibrio"
+    },
+    {
+     "entrada": {
+      "modo": "q",
+      "a": 1,
+      "b": 1,
+      "c": 1,
+      "d": 0,
+      "ca": 1,
+      "cb": 1,
+      "cc": 0,
+      "cd": 0,
+      "k": 3
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "sentido": 1
+     },
+     "origen": "Caso límite: sin producto, Q = 0 < Kc"
+    }
+   ],
+   "calculadora": "constante_equilibrio",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "coordenadas_polares__de",
+   "descripcion": "Polarkoordinaten und kartesische Koordinaten in beide Richtungen umrechnen",
+   "fuente": "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Mathematik (2004/2009/2011/2013/2019/2021), Klassenstufe 10, Wahlbereich 3 «Kurven in Parameterdarstellung und in Polarkoordinaten»: «Umrechnen von Polarkoordinaten in kartesische Koordinaten und umgekehrt»",
+   "url_fuente": "https://www.schulportal.sachsen.de/lplandb/index.php?lplanid=461&lplansc=SPos4aG4oIhjKYDcHVW8",
+   "tipo_fuente": "oficial",
+   "formula": "r = √(x² + y²); θ = atan2(y, x), con θ en (−180°, 180°]; x = r·cos θ; y = r·sen θ",
+   "verificado_el": "2026-12-26",
+   "modulo": "coordenadas_polares",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "polar",
+      "x": 3,
+      "y": 4
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "r": 5,
+      "grados": 53.130102,
+      "radianes": 0.927295,
+      "grados_360": 53.130102,
+      "origen": 0
+     },
+     "origen": "A mano: triángulo 3-4-5; θ = arctan(4/3) = 53,130102° = 0,927295 rad"
+    },
+    {
+     "entrada": {
+      "modo": "polar",
+      "x": -1,
+      "y": 1
+     },
+     "esperado": 1.414214,
+     "esperado_detalle": {
+      "r": 1.414214,
+      "grados": 135,
+      "radianes": 2.356194,
+      "grados_360": 135,
+      "origen": 0
+     },
+     "origen": "A mano: segundo cuadrante; r = √2, θ = 180° − 45° = 135° = 3π/4"
+    },
+    {
+     "entrada": {
+      "modo": "polar",
+      "x": 0,
+      "y": -2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "r": 2,
+      "grados": -90,
+      "radianes": -1.570796,
+      "grados_360": 270,
+      "origen": 0
+     },
+     "origen": "A mano: punto sobre el semieje negativo de ordenadas; θ = −90° = −π/2, equivalente a 270°"
+    },
+    {
+     "entrada": {
+      "modo": "polar",
+      "x": -5,
+      "y": 0
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "r": 5,
+      "grados": 180,
+      "radianes": 3.141593,
+      "grados_360": 180,
+      "origen": 0
+     },
+     "origen": "Caso límite a mano: semieje negativo de abscisas; θ = 180° = π (no −180°)"
+    },
+    {
+     "entrada": {
+      "modo": "polar",
+      "x": 0,
+      "y": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "r": 0,
+      "grados": 0,
+      "radianes": 0,
+      "grados_360": 0,
+      "origen": 1
+     },
+     "origen": "Caso límite: el origen tiene r = 0 y ningún ángulo único (se marca origen = 1)"
+    },
+    {
+     "entrada": {
+      "modo": "cartesianas",
+      "unidad": "grados",
+      "r": 2,
+      "a": 60
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x": 1,
+      "y": 1.732051,
+      "grados": 60,
+      "radianes": 1.047198,
+      "grados_360": 60
+     },
+     "origen": "A mano: x = 2·cos 60° = 1; y = 2·sen 60° = √3; 60° = π/3"
+    },
+    {
+     "entrada": {
+      "modo": "cartesianas",
+      "unidad": "rad",
+      "r": 4,
+      "a": 3.141592653589793
+     },
+     "esperado": -4,
+     "esperado_detalle": {
+      "x": -4,
+      "y": 0,
+      "grados": 180,
+      "radianes": 3.141593,
+      "grados_360": 180
+     },
+     "origen": "A mano: θ = π rad; x = −4, y = 0"
+    },
+    {
+     "entrada": {
+      "modo": "cartesianas",
+      "unidad": "grados",
+      "r": 10,
+      "a": -45
+     },
+     "esperado": 7.071068,
+     "esperado_detalle": {
+      "x": 7.071068,
+      "y": -7.071068,
+      "grados": -45,
+      "radianes": -0.785398,
+      "grados_360": 315
+     },
+     "origen": "A mano: x = 10·√2/2, y = −10·√2/2; −45° = −π/4 = 315°"
+    }
+   ],
+   "referencias": [
+    "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Mathematik (2004/2009/2011/2013/2019/2021), Klassenstufe 10, Wahlbereich 3 «Kurven in Parameterdarstellung und in Polarkoordinaten»: «Umrechnen von Polarkoordinaten in kartesische Koordinaten und umgekehrt». https://www.schulportal.sachsen.de/lplandb/index.php?lplanid=461&lplansc=SPos4aG4oIhjKYDcHVW8 (gelesen am 26.12.2026)."
+   ],
+   "calculadora": "coordenadas_polares",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "coordenadas_polares__en-gb",
+   "descripcion": "Convert between polar and Cartesian coordinates",
+   "fuente": "Department for Education, GCE AS and A level further mathematics subject content, G1: «Understand and use polar coordinates and be able to convert between polar and cartesian coordinates»",
+   "url_fuente": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "r = √(x² + y²); θ = atan2(y, x), con θ en (−180°, 180°]; x = r·cos θ; y = r·sen θ",
+   "verificado_el": "2026-12-26",
+   "modulo": "coordenadas_polares",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "polar",
+      "x": 3,
+      "y": 4
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "r": 5,
+      "grados": 53.130102,
+      "radianes": 0.927295,
+      "grados_360": 53.130102,
+      "origen": 0
+     },
+     "origen": "A mano: triángulo 3-4-5; θ = arctan(4/3) = 53,130102° = 0,927295 rad"
+    },
+    {
+     "entrada": {
+      "modo": "polar",
+      "x": -1,
+      "y": 1
+     },
+     "esperado": 1.414214,
+     "esperado_detalle": {
+      "r": 1.414214,
+      "grados": 135,
+      "radianes": 2.356194,
+      "grados_360": 135,
+      "origen": 0
+     },
+     "origen": "A mano: segundo cuadrante; r = √2, θ = 180° − 45° = 135° = 3π/4"
+    },
+    {
+     "entrada": {
+      "modo": "polar",
+      "x": 0,
+      "y": -2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "r": 2,
+      "grados": -90,
+      "radianes": -1.570796,
+      "grados_360": 270,
+      "origen": 0
+     },
+     "origen": "A mano: punto sobre el semieje negativo de ordenadas; θ = −90° = −π/2, equivalente a 270°"
+    },
+    {
+     "entrada": {
+      "modo": "polar",
+      "x": -5,
+      "y": 0
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "r": 5,
+      "grados": 180,
+      "radianes": 3.141593,
+      "grados_360": 180,
+      "origen": 0
+     },
+     "origen": "Caso límite a mano: semieje negativo de abscisas; θ = 180° = π (no −180°)"
+    },
+    {
+     "entrada": {
+      "modo": "polar",
+      "x": 0,
+      "y": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "r": 0,
+      "grados": 0,
+      "radianes": 0,
+      "grados_360": 0,
+      "origen": 1
+     },
+     "origen": "Caso límite: el origen tiene r = 0 y ningún ángulo único (se marca origen = 1)"
+    },
+    {
+     "entrada": {
+      "modo": "cartesianas",
+      "unidad": "grados",
+      "r": 2,
+      "a": 60
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x": 1,
+      "y": 1.732051,
+      "grados": 60,
+      "radianes": 1.047198,
+      "grados_360": 60
+     },
+     "origen": "A mano: x = 2·cos 60° = 1; y = 2·sen 60° = √3; 60° = π/3"
+    },
+    {
+     "entrada": {
+      "modo": "cartesianas",
+      "unidad": "rad",
+      "r": 4,
+      "a": 3.141592653589793
+     },
+     "esperado": -4,
+     "esperado_detalle": {
+      "x": -4,
+      "y": 0,
+      "grados": 180,
+      "radianes": 3.141593,
+      "grados_360": 180
+     },
+     "origen": "A mano: θ = π rad; x = −4, y = 0"
+    },
+    {
+     "entrada": {
+      "modo": "cartesianas",
+      "unidad": "grados",
+      "r": 10,
+      "a": -45
+     },
+     "esperado": 7.071068,
+     "esperado_detalle": {
+      "x": 7.071068,
+      "y": -7.071068,
+      "grados": -45,
+      "radianes": -0.785398,
+      "grados_360": 315
+     },
+     "origen": "A mano: x = 10·√2/2, y = −10·√2/2; −45° = −π/4 = 315°"
+    }
+   ],
+   "referencias": [
+    "Department for Education, GCE AS and A level further mathematics subject content, G1: «Understand and use polar coordinates and be able to convert between polar and cartesian coordinates». https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf (read 26/12/2026)."
+   ],
+   "calculadora": "coordenadas_polares",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "coordenadas_polares__en-us",
+   "descripcion": "Convert rectangular coordinates to polar and back, in degrees or radians",
+   "fuente": "California Department of Education, California Common Core State Standards: Mathematics, Interpreting Functions F-IF.11: «(+) Graph polar coordinates and curves. Convert between polar and rectangular coordinate systems. CA»",
+   "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "r = √(x² + y²); θ = atan2(y, x), con θ en (−180°, 180°]; x = r·cos θ; y = r·sen θ",
+   "verificado_el": "2026-12-26",
+   "modulo": "coordenadas_polares",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "polar",
+      "x": 3,
+      "y": 4
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "r": 5,
+      "grados": 53.130102,
+      "radianes": 0.927295,
+      "grados_360": 53.130102,
+      "origen": 0
+     },
+     "origen": "A mano: triángulo 3-4-5; θ = arctan(4/3) = 53,130102° = 0,927295 rad"
+    },
+    {
+     "entrada": {
+      "modo": "polar",
+      "x": -1,
+      "y": 1
+     },
+     "esperado": 1.414214,
+     "esperado_detalle": {
+      "r": 1.414214,
+      "grados": 135,
+      "radianes": 2.356194,
+      "grados_360": 135,
+      "origen": 0
+     },
+     "origen": "A mano: segundo cuadrante; r = √2, θ = 180° − 45° = 135° = 3π/4"
+    },
+    {
+     "entrada": {
+      "modo": "polar",
+      "x": 0,
+      "y": -2
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "r": 2,
+      "grados": -90,
+      "radianes": -1.570796,
+      "grados_360": 270,
+      "origen": 0
+     },
+     "origen": "A mano: punto sobre el semieje negativo de ordenadas; θ = −90° = −π/2, equivalente a 270°"
+    },
+    {
+     "entrada": {
+      "modo": "polar",
+      "x": -5,
+      "y": 0
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "r": 5,
+      "grados": 180,
+      "radianes": 3.141593,
+      "grados_360": 180,
+      "origen": 0
+     },
+     "origen": "Caso límite a mano: semieje negativo de abscisas; θ = 180° = π (no −180°)"
+    },
+    {
+     "entrada": {
+      "modo": "polar",
+      "x": 0,
+      "y": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "r": 0,
+      "grados": 0,
+      "radianes": 0,
+      "grados_360": 0,
+      "origen": 1
+     },
+     "origen": "Caso límite: el origen tiene r = 0 y ningún ángulo único (se marca origen = 1)"
+    },
+    {
+     "entrada": {
+      "modo": "cartesianas",
+      "unidad": "grados",
+      "r": 2,
+      "a": 60
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x": 1,
+      "y": 1.732051,
+      "grados": 60,
+      "radianes": 1.047198,
+      "grados_360": 60
+     },
+     "origen": "A mano: x = 2·cos 60° = 1; y = 2·sen 60° = √3; 60° = π/3"
+    },
+    {
+     "entrada": {
+      "modo": "cartesianas",
+      "unidad": "rad",
+      "r": 4,
+      "a": 3.141592653589793
+     },
+     "esperado": -4,
+     "esperado_detalle": {
+      "x": -4,
+      "y": 0,
+      "grados": 180,
+      "radianes": 3.141593,
+      "grados_360": 180
+     },
+     "origen": "A mano: θ = π rad; x = −4, y = 0"
+    },
+    {
+     "entrada": {
+      "modo": "cartesianas",
+      "unidad": "grados",
+      "r": 10,
+      "a": -45
+     },
+     "esperado": 7.071068,
+     "esperado_detalle": {
+      "x": 7.071068,
+      "y": -7.071068,
+      "grados": -45,
+      "radianes": -0.785398,
+      "grados_360": 315
+     },
+     "origen": "A mano: x = 10·√2/2, y = −10·√2/2; −45° = −π/4 = 315°"
+    }
+   ],
+   "referencias": [
+    "California Department of Education, California Common Core State Standards: Mathematics, Interpreting Functions F-IF.11: «(+) Graph polar coordinates and curves. Convert between polar and rectangular coordinate systems. CA». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf (read 12/26/2026)."
+   ],
+   "calculadora": "coordenadas_polares",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "distancia_punto_recta",
+   "descripcion": "Distancia de un punto a una recta del plano y pie de la perpendicular.",
+   "fuente": "Comunidad de Madrid, Decreto 64/2022 (currículo de Bachillerato), Matemáticas I, bloque Geometría en el plano: «Planteamiento y resolución de problemas de geometría métrica relacionados con la medida de ángulos entre rectas y la medida de distancias entre puntos y rectas».",
+   "url_fuente": "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-1.PDF",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Comunidad de Madrid, Decreto 64/2022 (currículo de Bachillerato), Matemáticas I, bloque Geometría en el plano: «Planteamiento y resolución de problemas de geometría métrica relacionados con la medida de ángulos entre rectas y la medida de distancias entre puntos y rectas». https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-1.PDF (leído el 26/12/2026)."
+   ],
+   "formula": "d = |a·x0 + b·y0 + c| / √(a² + b²); H = (x0 − a·t, y0 − b·t), t = (a·x0 + b·y0 + c)/(a² + b²).",
+   "verificado_el": "2026-12-26",
+   "modulo": "distancia_punto_recta",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a": 3,
+      "b": 4,
+      "c": -5,
+      "x0": 4,
+      "y0": 7
+     },
+     "esperado": 7,
+     "esperado_detalle": {
+      "distancia": 7,
+      "pie_x": -0.2,
+      "pie_y": 1.4,
+      "valor": 35,
+      "norma": 5
+     },
+     "origen": "A mano: |12+28−5|/5 = 35/5 = 7; t = 35/25 = 1,4; pie (4−4,2; 7−5,6)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": -1,
+      "c": 0,
+      "x0": 0,
+      "y0": 2
+     },
+     "esperado": 1.414214,
+     "esperado_detalle": {
+      "distancia": 1.414214,
+      "pie_x": 1,
+      "pie_y": 1,
+      "valor": -2,
+      "norma": 1.414214
+     },
+     "origen": "A mano: recta y = x; distancia √2; el pie de (0,2) es (1,1)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 0,
+      "c": -3,
+      "x0": -2,
+      "y0": 5
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "distancia": 5,
+      "pie_x": 3,
+      "pie_y": 5,
+      "valor": -5,
+      "norma": 1
+     },
+     "origen": "Caso límite recta vertical x = 3: distancia |−2−3| = 5, pie (3,5)"
+    },
+    {
+     "entrada": {
+      "a": 0,
+      "b": 2,
+      "c": 4,
+      "x0": 7,
+      "y0": 1
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "distancia": 3,
+      "pie_x": 7,
+      "pie_y": -2,
+      "valor": 6,
+      "norma": 2
+     },
+     "origen": "Caso límite recta horizontal y = −2: distancia 1−(−2) = 3, pie (7,−2)"
+    },
+    {
+     "entrada": {
+      "a": 2,
+      "b": 1,
+      "c": -4,
+      "x0": 1,
+      "y0": 2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "distancia": 0,
+      "pie_x": 1,
+      "pie_y": 2,
+      "valor": 0,
+      "norma": 2.236068
+     },
+     "origen": "Caso límite punto en la recta: 2+2−4 = 0, distancia 0"
+    },
+    {
+     "entrada": {
+      "a": 5,
+      "b": 12,
+      "c": -7,
+      "x0": -3,
+      "y0": -4
+     },
+     "esperado": 5.384615,
+     "esperado_detalle": {
+      "distancia": 5.384615,
+      "pie_x": -0.928994,
+      "pie_y": 0.970414,
+      "valor": -70,
+      "norma": 13
+     },
+     "origen": "A mano: |−15−48−7| = 70; 70/13; pie (−3+350/169; −4+840/169)"
+    }
+   ]
+  },
+  {
+   "id": "distancia_punto_recta__de",
+   "descripcion": "Abstand eines Punktes von einer Geraden in der Ebene und Lotfußpunkt.",
+   "fuente": "Kultusministerkonferenz, Bildungsstandards im Fach Mathematik für die Allgemeine Hochschulreife (Beschluss vom 18.10.2012), Leitidee Messen, erhöhtes Anforderungsniveau: „Abstände zwischen Punkten, Geraden und Ebenen bestimmen“.",
+   "url_fuente": "https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2012/2012_10_18-Bildungsstandards-Mathe-Abi.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Kultusministerkonferenz, Bildungsstandards im Fach Mathematik für die Allgemeine Hochschulreife (Beschluss vom 18.10.2012), Leitidee Messen, erhöhtes Anforderungsniveau: „Abstände zwischen Punkten, Geraden und Ebenen bestimmen“. https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2012/2012_10_18-Bildungsstandards-Mathe-Abi.pdf (gelesen am 26.12.2026)."
+   ],
+   "formula": "d = |a·x0 + b·y0 + c| / √(a² + b²); H = (x0 − a·t, y0 − b·t), t = (a·x0 + b·y0 + c)/(a² + b²).",
+   "verificado_el": "2026-12-26",
+   "modulo": "distancia_punto_recta",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a": 3,
+      "b": 4,
+      "c": -5,
+      "x0": 4,
+      "y0": 7
+     },
+     "esperado": 7,
+     "esperado_detalle": {
+      "distancia": 7,
+      "pie_x": -0.2,
+      "pie_y": 1.4,
+      "valor": 35,
+      "norma": 5
+     },
+     "origen": "A mano: |12+28−5|/5 = 35/5 = 7; t = 35/25 = 1,4; pie (4−4,2; 7−5,6)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": -1,
+      "c": 0,
+      "x0": 0,
+      "y0": 2
+     },
+     "esperado": 1.414214,
+     "esperado_detalle": {
+      "distancia": 1.414214,
+      "pie_x": 1,
+      "pie_y": 1,
+      "valor": -2,
+      "norma": 1.414214
+     },
+     "origen": "A mano: recta y = x; distancia √2; el pie de (0,2) es (1,1)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 0,
+      "c": -3,
+      "x0": -2,
+      "y0": 5
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "distancia": 5,
+      "pie_x": 3,
+      "pie_y": 5,
+      "valor": -5,
+      "norma": 1
+     },
+     "origen": "Caso límite recta vertical x = 3: distancia |−2−3| = 5, pie (3,5)"
+    },
+    {
+     "entrada": {
+      "a": 0,
+      "b": 2,
+      "c": 4,
+      "x0": 7,
+      "y0": 1
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "distancia": 3,
+      "pie_x": 7,
+      "pie_y": -2,
+      "valor": 6,
+      "norma": 2
+     },
+     "origen": "Caso límite recta horizontal y = −2: distancia 1−(−2) = 3, pie (7,−2)"
+    },
+    {
+     "entrada": {
+      "a": 2,
+      "b": 1,
+      "c": -4,
+      "x0": 1,
+      "y0": 2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "distancia": 0,
+      "pie_x": 1,
+      "pie_y": 2,
+      "valor": 0,
+      "norma": 2.236068
+     },
+     "origen": "Caso límite punto en la recta: 2+2−4 = 0, distancia 0"
+    },
+    {
+     "entrada": {
+      "a": 5,
+      "b": 12,
+      "c": -7,
+      "x0": -3,
+      "y0": -4
+     },
+     "esperado": 5.384615,
+     "esperado_detalle": {
+      "distancia": 5.384615,
+      "pie_x": -0.928994,
+      "pie_y": 0.970414,
+      "valor": -70,
+      "norma": 13
+     },
+     "origen": "A mano: |−15−48−7| = 70; 70/13; pie (−3+350/169; −4+840/169)"
+    }
+   ],
+   "calculadora": "distancia_punto_recta",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "distancia_punto_recta__en-gb",
+   "descripcion": "Perpendicular distance from a point to a line in the plane and foot of the perpendicular.",
+   "fuente": "Department for Education, GCE AS and A level further mathematics subject content, F (Further vectors): «Calculate the perpendicular distance between two lines, from a point to a line and from a point to a plane».",
+   "url_fuente": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, GCE AS and A level further mathematics subject content, F (Further vectors): «Calculate the perpendicular distance between two lines, from a point to a line and from a point to a plane». https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf (read 26/12/2026)."
+   ],
+   "formula": "d = |a·x0 + b·y0 + c| / √(a² + b²); H = (x0 − a·t, y0 − b·t), t = (a·x0 + b·y0 + c)/(a² + b²).",
+   "verificado_el": "2026-12-26",
+   "modulo": "distancia_punto_recta",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a": 3,
+      "b": 4,
+      "c": -5,
+      "x0": 4,
+      "y0": 7
+     },
+     "esperado": 7,
+     "esperado_detalle": {
+      "distancia": 7,
+      "pie_x": -0.2,
+      "pie_y": 1.4,
+      "valor": 35,
+      "norma": 5
+     },
+     "origen": "A mano: |12+28−5|/5 = 35/5 = 7; t = 35/25 = 1,4; pie (4−4,2; 7−5,6)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": -1,
+      "c": 0,
+      "x0": 0,
+      "y0": 2
+     },
+     "esperado": 1.414214,
+     "esperado_detalle": {
+      "distancia": 1.414214,
+      "pie_x": 1,
+      "pie_y": 1,
+      "valor": -2,
+      "norma": 1.414214
+     },
+     "origen": "A mano: recta y = x; distancia √2; el pie de (0,2) es (1,1)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 0,
+      "c": -3,
+      "x0": -2,
+      "y0": 5
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "distancia": 5,
+      "pie_x": 3,
+      "pie_y": 5,
+      "valor": -5,
+      "norma": 1
+     },
+     "origen": "Caso límite recta vertical x = 3: distancia |−2−3| = 5, pie (3,5)"
+    },
+    {
+     "entrada": {
+      "a": 0,
+      "b": 2,
+      "c": 4,
+      "x0": 7,
+      "y0": 1
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "distancia": 3,
+      "pie_x": 7,
+      "pie_y": -2,
+      "valor": 6,
+      "norma": 2
+     },
+     "origen": "Caso límite recta horizontal y = −2: distancia 1−(−2) = 3, pie (7,−2)"
+    },
+    {
+     "entrada": {
+      "a": 2,
+      "b": 1,
+      "c": -4,
+      "x0": 1,
+      "y0": 2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "distancia": 0,
+      "pie_x": 1,
+      "pie_y": 2,
+      "valor": 0,
+      "norma": 2.236068
+     },
+     "origen": "Caso límite punto en la recta: 2+2−4 = 0, distancia 0"
+    },
+    {
+     "entrada": {
+      "a": 5,
+      "b": 12,
+      "c": -7,
+      "x0": -3,
+      "y0": -4
+     },
+     "esperado": 5.384615,
+     "esperado_detalle": {
+      "distancia": 5.384615,
+      "pie_x": -0.928994,
+      "pie_y": 0.970414,
+      "valor": -70,
+      "norma": 13
+     },
+     "origen": "A mano: |−15−48−7| = 70; 70/13; pie (−3+350/169; −4+840/169)"
+    }
+   ],
+   "calculadora": "distancia_punto_recta",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "distancia_punto_recta__fr",
+   "descripcion": "Distance d’un point à une droite du plan et projeté orthogonal.",
+   "fuente": "Programme de l’enseignement de spécialité de mathématiques de la classe de première générale, arrêté du 26-2-2026 (BO n° 14 du 2 avril 2026), en application à la rentrée 2026-2027, Géométrie repérée : « Déterminer les coordonnées du projeté orthogonal d’un point sur une droite. »",
+   "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2014%20du%202%20avril%202026-515432.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Programme de l’enseignement de spécialité de mathématiques de la classe de première générale, arrêté du 26-2-2026 (BO n° 14 du 2 avril 2026), en application à la rentrée 2026-2027, Géométrie repérée : « Déterminer les coordonnées du projeté orthogonal d’un point sur une droite. » https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2014%20du%202%20avril%202026-515432.pdf (lu le 26/12/2026).",
+    "Même BO, programme de spécialité de terminale (applicable à la rentrée 2027-2028) : « Utiliser la projection orthogonale pour déterminer la distance d’un point à une droite ou à un plan. » https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2014%20du%202%20avril%202026-515432.pdf (lu le 26/12/2026)."
+   ],
+   "formula": "d = |a·x0 + b·y0 + c| / √(a² + b²); H = (x0 − a·t, y0 − b·t), t = (a·x0 + b·y0 + c)/(a² + b²).",
+   "verificado_el": "2026-12-26",
+   "modulo": "distancia_punto_recta",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a": 3,
+      "b": 4,
+      "c": -5,
+      "x0": 4,
+      "y0": 7
+     },
+     "esperado": 7,
+     "esperado_detalle": {
+      "distancia": 7,
+      "pie_x": -0.2,
+      "pie_y": 1.4,
+      "valor": 35,
+      "norma": 5
+     },
+     "origen": "A mano: |12+28−5|/5 = 35/5 = 7; t = 35/25 = 1,4; pie (4−4,2; 7−5,6)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": -1,
+      "c": 0,
+      "x0": 0,
+      "y0": 2
+     },
+     "esperado": 1.414214,
+     "esperado_detalle": {
+      "distancia": 1.414214,
+      "pie_x": 1,
+      "pie_y": 1,
+      "valor": -2,
+      "norma": 1.414214
+     },
+     "origen": "A mano: recta y = x; distancia √2; el pie de (0,2) es (1,1)"
+    },
+    {
+     "entrada": {
+      "a": 1,
+      "b": 0,
+      "c": -3,
+      "x0": -2,
+      "y0": 5
+     },
+     "esperado": 5,
+     "esperado_detalle": {
+      "distancia": 5,
+      "pie_x": 3,
+      "pie_y": 5,
+      "valor": -5,
+      "norma": 1
+     },
+     "origen": "Caso límite recta vertical x = 3: distancia |−2−3| = 5, pie (3,5)"
+    },
+    {
+     "entrada": {
+      "a": 0,
+      "b": 2,
+      "c": 4,
+      "x0": 7,
+      "y0": 1
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "distancia": 3,
+      "pie_x": 7,
+      "pie_y": -2,
+      "valor": 6,
+      "norma": 2
+     },
+     "origen": "Caso límite recta horizontal y = −2: distancia 1−(−2) = 3, pie (7,−2)"
+    },
+    {
+     "entrada": {
+      "a": 2,
+      "b": 1,
+      "c": -4,
+      "x0": 1,
+      "y0": 2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "distancia": 0,
+      "pie_x": 1,
+      "pie_y": 2,
+      "valor": 0,
+      "norma": 2.236068
+     },
+     "origen": "Caso límite punto en la recta: 2+2−4 = 0, distancia 0"
+    },
+    {
+     "entrada": {
+      "a": 5,
+      "b": 12,
+      "c": -7,
+      "x0": -3,
+      "y0": -4
+     },
+     "esperado": 5.384615,
+     "esperado_detalle": {
+      "distancia": 5.384615,
+      "pie_x": -0.928994,
+      "pie_y": 0.970414,
+      "valor": -70,
+      "norma": 13
+     },
+     "origen": "A mano: |−15−48−7| = 70; 70/13; pie (−3+350/169; −4+840/169)"
+    }
+   ],
+   "calculadora": "distancia_punto_recta",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "electrolisis_faraday",
+   "descripcion": "Masa depositada en una electrolisis con las leyes de Faraday.",
+   "fuente": "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), materia Química, «Reacciones redox»: «Leyes de Faraday: cantidad de carga eléctrica y las cantidades de sustancia en un proceso electroquímico. Cálculos estequiométricos en cubas electrolíticas»",
+   "url_fuente": "https://www.boe.es/boe/dias/2022/04/06/pdfs/BOE-A-2022-5521.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), materia Química, «Reacciones redox»: «Leyes de Faraday: cantidad de carga eléctrica y las cantidades de sustancia en un proceso electroquímico. Cálculos estequiométricos en cubas electrolíticas». https://www.boe.es/boe/dias/2022/04/06/pdfs/BOE-A-2022-5521.pdf (leído el 26/12/2026).",
+    "NIST, CODATA 2022, «Faraday constant»: 96 485.332 12... C mol⁻¹ (exacta). https://physics.nist.gov/cgi-bin/cuu/Value?f (leído el 26/12/2026)."
+   ],
+   "formula": "m = M · I · t / (z · F); F = 96485,33212 C/mol",
+   "verificado_el": "2026-12-26",
+   "modulo": "electrolisis_faraday",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "mm": 60,
+      "z": 2,
+      "i": 2,
+      "t": 30
+     },
+     "esperado": 1.119341,
+     "origen": "Q = 2·1800 = 3600 C; m = 60·3600/(2·96485,33212) = 216000/192970,66424 = 1,11934 g",
+     "esperado_detalle": {
+      "q": 3600,
+      "ne": 0.037311,
+      "n": 0.018656
+     }
+    },
+    {
+     "entrada": {
+      "mm": 100,
+      "z": 1,
+      "i": 5,
+      "t": 193
+     },
+     "esperado": 60.00912,
+     "origen": "Q = 5·11580 = 57900 C; n = 57900/96485,33212 = 0,600091 mol (57891,199 C son 0,6 mol; sobran 8,801 C = 0,000091 mol); ·100 = 60,0091 g",
+     "esperado_detalle": {
+      "q": 57900,
+      "n": 0.600091
+     }
+    },
+    {
+     "entrada": {
+      "mm": 27,
+      "z": 3,
+      "i": 10,
+      "t": 60
+     },
+     "esperado": 3.358,
+     "origen": "Q = 10·3600 = 36000 C; ne = 0,373114; n = ne/3 = 0,124371; ·27 = 3,3580 g",
+     "esperado_detalle": {
+      "q": 36000,
+      "ne": 0.373114,
+      "n": 0.124371
+     }
+    },
+    {
+     "entrada": {
+      "mm": 2,
+      "z": 2,
+      "i": 1,
+      "t": 96.5
+     },
+     "esperado": 0.0600092,
+     "origen": "Q = 5790 C; 5790/96485,33212 = 0,060009 mol e⁻; /2·2 = 0,0600 g",
+     "esperado_detalle": {
+      "q": 5790,
+      "ne": 0.060009
+     }
+    },
+    {
+     "entrada": {
+      "mm": 200,
+      "z": 4,
+      "i": 0.5,
+      "t": 10
+     },
+     "esperado": 0.155464,
+     "origen": "Q = 300 C; m = 200·300/(4·96485,33212) = 60000/385941,33 = 0,15546 g",
+     "esperado_detalle": {
+      "q": 300
+     }
+    },
+    {
+     "entrada": {
+      "mm": 50,
+      "z": 1,
+      "i": 0.001,
+      "t": 1
+     },
+     "esperado": 3.11e-05,
+     "origen": "Límite pequeño: Q = 0,06 C; 50·0,06/96485 = 0,000031 g",
+     "esperado_detalle": {
+      "q": 0.06
+     }
+    }
+   ]
+  },
+  {
+   "id": "electrolisis_faraday__de",
+   "descripcion": "Abgeschiedene Masse bei der Elektrolyse nach den Faraday-Gesetzen.",
+   "fuente": "LehrplanPLUS Bayern, Gymnasium, Chemie 13 (erhöhtes Anforderungsniveau): „wenden die Faraday-Gesetze an, um Elektrolysen quantitativ zu beschreiben.“",
+   "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/13/chemie/erhoeht",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "LehrplanPLUS Bayern, Gymnasium, Chemie 13 (erhöhtes Anforderungsniveau): „wenden die Faraday-Gesetze an, um Elektrolysen quantitativ zu beschreiben.“. https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/13/chemie/erhoeht (gelesen am 26.12.2026).",
+    "NIST, CODATA 2022, „Faraday constant“: 96 485.332 12... C mol⁻¹ (exakt). https://physics.nist.gov/cgi-bin/cuu/Value?f (gelesen am 26.12.2026)."
+   ],
+   "formula": "m = M · I · t / (z · F); F = 96485,33212 C/mol",
+   "verificado_el": "2026-12-26",
+   "modulo": "electrolisis_faraday",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "mm": 60,
+      "z": 2,
+      "i": 2,
+      "t": 30
+     },
+     "esperado": 1.119341,
+     "origen": "Q = 2·1800 = 3600 C; m = 60·3600/(2·96485,33212) = 216000/192970,66424 = 1,11934 g",
+     "esperado_detalle": {
+      "q": 3600,
+      "ne": 0.037311,
+      "n": 0.018656
+     }
+    },
+    {
+     "entrada": {
+      "mm": 100,
+      "z": 1,
+      "i": 5,
+      "t": 193
+     },
+     "esperado": 60.00912,
+     "origen": "Q = 5·11580 = 57900 C; n = 57900/96485,33212 = 0,600091 mol (57891,199 C son 0,6 mol; sobran 8,801 C = 0,000091 mol); ·100 = 60,0091 g",
+     "esperado_detalle": {
+      "q": 57900,
+      "n": 0.600091
+     }
+    },
+    {
+     "entrada": {
+      "mm": 27,
+      "z": 3,
+      "i": 10,
+      "t": 60
+     },
+     "esperado": 3.358,
+     "origen": "Q = 10·3600 = 36000 C; ne = 0,373114; n = ne/3 = 0,124371; ·27 = 3,3580 g",
+     "esperado_detalle": {
+      "q": 36000,
+      "ne": 0.373114,
+      "n": 0.124371
+     }
+    },
+    {
+     "entrada": {
+      "mm": 2,
+      "z": 2,
+      "i": 1,
+      "t": 96.5
+     },
+     "esperado": 0.0600092,
+     "origen": "Q = 5790 C; 5790/96485,33212 = 0,060009 mol e⁻; /2·2 = 0,0600 g",
+     "esperado_detalle": {
+      "q": 5790,
+      "ne": 0.060009
+     }
+    },
+    {
+     "entrada": {
+      "mm": 200,
+      "z": 4,
+      "i": 0.5,
+      "t": 10
+     },
+     "esperado": 0.155464,
+     "origen": "Q = 300 C; m = 200·300/(4·96485,33212) = 60000/385941,33 = 0,15546 g",
+     "esperado_detalle": {
+      "q": 300
+     }
+    },
+    {
+     "entrada": {
+      "mm": 50,
+      "z": 1,
+      "i": 0.001,
+      "t": 1
+     },
+     "esperado": 3.11e-05,
+     "origen": "Límite pequeño: Q = 0,06 C; 50·0,06/96485 = 0,000031 g",
+     "esperado_detalle": {
+      "q": 0.06
+     }
+    }
+   ],
+   "calculadora": "electrolisis_faraday",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "electrolisis_faraday__fr",
+   "descripcion": "Masse formée lors d’une électrolyse (loi de Faraday).",
+   "fuente": "Programme de physique-chimie de terminale générale (spécialité, 2019) : « Relier la durée, l’intensité du courant et les quantités de matière de produits formés. »",
+   "url_fuente": "https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/92/9/spe249_annexe_1158929.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Programme de physique-chimie de terminale générale (spécialité, 2019) : « Relier la durée, l’intensité du courant et les quantités de matière de produits formés. ». https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/92/9/spe249_annexe_1158929.pdf (lu le 26/12/2026).",
+    "NIST, CODATA 2022, « Faraday constant » : 96 485.332 12... C mol⁻¹ (exacte). https://physics.nist.gov/cgi-bin/cuu/Value?f (lu le 26/12/2026)."
+   ],
+   "formula": "m = M · I · t / (z · F); F = 96485,33212 C/mol",
+   "verificado_el": "2026-12-26",
+   "modulo": "electrolisis_faraday",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "mm": 60,
+      "z": 2,
+      "i": 2,
+      "t": 30
+     },
+     "esperado": 1.119341,
+     "origen": "Q = 2·1800 = 3600 C; m = 60·3600/(2·96485,33212) = 216000/192970,66424 = 1,11934 g",
+     "esperado_detalle": {
+      "q": 3600,
+      "ne": 0.037311,
+      "n": 0.018656
+     }
+    },
+    {
+     "entrada": {
+      "mm": 100,
+      "z": 1,
+      "i": 5,
+      "t": 193
+     },
+     "esperado": 60.00912,
+     "origen": "Q = 5·11580 = 57900 C; n = 57900/96485,33212 = 0,600091 mol (57891,199 C son 0,6 mol; sobran 8,801 C = 0,000091 mol); ·100 = 60,0091 g",
+     "esperado_detalle": {
+      "q": 57900,
+      "n": 0.600091
+     }
+    },
+    {
+     "entrada": {
+      "mm": 27,
+      "z": 3,
+      "i": 10,
+      "t": 60
+     },
+     "esperado": 3.358,
+     "origen": "Q = 10·3600 = 36000 C; ne = 0,373114; n = ne/3 = 0,124371; ·27 = 3,3580 g",
+     "esperado_detalle": {
+      "q": 36000,
+      "ne": 0.373114,
+      "n": 0.124371
+     }
+    },
+    {
+     "entrada": {
+      "mm": 2,
+      "z": 2,
+      "i": 1,
+      "t": 96.5
+     },
+     "esperado": 0.0600092,
+     "origen": "Q = 5790 C; 5790/96485,33212 = 0,060009 mol e⁻; /2·2 = 0,0600 g",
+     "esperado_detalle": {
+      "q": 5790,
+      "ne": 0.060009
+     }
+    },
+    {
+     "entrada": {
+      "mm": 200,
+      "z": 4,
+      "i": 0.5,
+      "t": 10
+     },
+     "esperado": 0.155464,
+     "origen": "Q = 300 C; m = 200·300/(4·96485,33212) = 60000/385941,33 = 0,15546 g",
+     "esperado_detalle": {
+      "q": 300
+     }
+    },
+    {
+     "entrada": {
+      "mm": 50,
+      "z": 1,
+      "i": 0.001,
+      "t": 1
+     },
+     "esperado": 3.11e-05,
+     "origen": "Límite pequeño: Q = 0,06 C; 50·0,06/96485 = 0,000031 g",
+     "esperado_detalle": {
+      "q": 0.06
+     }
+    }
+   ],
+   "calculadora": "electrolisis_faraday",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "extremos_monotonia_polinomio",
+   "descripcion": "Extremos relativos e intervalos de crecimiento y decrecimiento de un polinomio",
+   "fuente": "Comunidad de Madrid, Decreto 64/2022 (currículo de Bachillerato), Matemáticas: «obtención de extremos relativos e intervalos de crecimiento y decrecimiento de una función»",
+   "url_fuente": "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-1.PDF",
+   "tipo_fuente": "oficial",
+   "formula": "P'(x) = 0 da los puntos críticos; el signo de P' indica crecimiento (+) o decrecimiento (−) y su cambio de signo, máximo o mínimo relativo",
+   "verificado_el": "2026-12-26",
+   "modulo": "extremos_monotonia_polinomio",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "p": "1 0 -3 2"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "x_max": -1,
+      "y_max": 4,
+      "x_min": 1,
+      "y_min": 0,
+      "n_extremos": 2
+     },
+     "origen": "A mano: P′ = 3x² − 3 = 0 en x = ±1; P(−1) = 4, P(1) = 0"
+    },
+    {
+     "entrada": {
+      "p": "1 -6 9 1"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "x_max": 1,
+      "y_max": 5,
+      "x_min": 3,
+      "y_min": 1,
+      "n_extremos": 2
+     },
+     "origen": "A mano: P′ = 3(x − 1)(x − 3); P(1) = 5, P(3) = 1"
+    },
+    {
+     "entrada": {
+      "p": "-2 3 12 0"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "x_min": -1,
+      "y_min": -7,
+      "x_max": 2,
+      "y_max": 20,
+      "n_extremos": 2
+     },
+     "origen": "A mano: P′ = −6(x − 2)(x + 1); P(−1) = −7, P(2) = 20"
+    },
+    {
+     "entrada": {
+      "p": "1 -4 3"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x_min": 2,
+      "y_min": -1,
+      "n_extremos": 1
+     },
+     "origen": "A mano: parábola, vértice en x = 2 con P = −1 (mínimo)"
+    },
+    {
+     "entrada": {
+      "p": "-1 4 0"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x_max": 2,
+      "y_max": 4,
+      "n_extremos": 1
+     },
+     "origen": "A mano: parábola abierta hacia abajo, máximo (2, 4)"
+    },
+    {
+     "entrada": {
+      "p": "1 -3 3 0"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "x_c1": 1,
+      "y_c1": 1,
+      "n_extremos": 0
+     },
+     "origen": "Caso límite a mano: P = (x − 1)³ + 1; P′ = 3(x − 1)² no cambia de signo"
+    },
+    {
+     "entrada": {
+      "p": "1 0 3 0"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "grado": 3,
+      "n_criticos": 0,
+      "n_extremos": 0
+     },
+     "origen": "A mano: P′ = 3x² + 3 > 0 siempre; creciente sin extremos"
+    },
+    {
+     "entrada": {
+      "p": "2 -5"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "grado": 1,
+      "n_criticos": 0,
+      "n_extremos": 0
+     },
+     "origen": "A mano: recta de pendiente 2, sin extremos"
+    }
+   ],
+   "referencias": [
+    "Comunidad de Madrid, Decreto 64/2022 (currículo de Bachillerato), Matemáticas: «obtención de extremos relativos e intervalos de crecimiento y decrecimiento de una función». https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-1.PDF (leído el 26/12/2026)."
+   ]
+  },
+  {
+   "id": "extremos_monotonia_polinomio__de",
+   "descripcion": "Lokale Extremstellen und Monotonieintervalle einer ganzrationalen Funktion",
+   "fuente": "LehrplanPLUS Bayern, Gymnasium, Mathematik 11: «wie man aus der ersten Ableitung einer Funktion Rückschlüsse auf deren Monotonieverhalten sowie auf deren Extremstellen ziehen kann, und nutzen diese Zusammenhänge bei der Untersuchung ganzrationaler Funktionen»",
+   "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/11/mathematik",
+   "tipo_fuente": "oficial",
+   "formula": "P'(x) = 0 da los puntos críticos; el signo de P' indica crecimiento (+) o decrecimiento (−) y su cambio de signo, máximo o mínimo relativo",
+   "verificado_el": "2026-12-26",
+   "modulo": "extremos_monotonia_polinomio",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "p": "1 0 -3 2"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "x_max": -1,
+      "y_max": 4,
+      "x_min": 1,
+      "y_min": 0,
+      "n_extremos": 2
+     },
+     "origen": "A mano: P′ = 3x² − 3 = 0 en x = ±1; P(−1) = 4, P(1) = 0"
+    },
+    {
+     "entrada": {
+      "p": "1 -6 9 1"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "x_max": 1,
+      "y_max": 5,
+      "x_min": 3,
+      "y_min": 1,
+      "n_extremos": 2
+     },
+     "origen": "A mano: P′ = 3(x − 1)(x − 3); P(1) = 5, P(3) = 1"
+    },
+    {
+     "entrada": {
+      "p": "-2 3 12 0"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "x_min": -1,
+      "y_min": -7,
+      "x_max": 2,
+      "y_max": 20,
+      "n_extremos": 2
+     },
+     "origen": "A mano: P′ = −6(x − 2)(x + 1); P(−1) = −7, P(2) = 20"
+    },
+    {
+     "entrada": {
+      "p": "1 -4 3"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x_min": 2,
+      "y_min": -1,
+      "n_extremos": 1
+     },
+     "origen": "A mano: parábola, vértice en x = 2 con P = −1 (mínimo)"
+    },
+    {
+     "entrada": {
+      "p": "-1 4 0"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x_max": 2,
+      "y_max": 4,
+      "n_extremos": 1
+     },
+     "origen": "A mano: parábola abierta hacia abajo, máximo (2, 4)"
+    },
+    {
+     "entrada": {
+      "p": "1 -3 3 0"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "x_c1": 1,
+      "y_c1": 1,
+      "n_extremos": 0
+     },
+     "origen": "Caso límite a mano: P = (x − 1)³ + 1; P′ = 3(x − 1)² no cambia de signo"
+    },
+    {
+     "entrada": {
+      "p": "1 0 3 0"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "grado": 3,
+      "n_criticos": 0,
+      "n_extremos": 0
+     },
+     "origen": "A mano: P′ = 3x² + 3 > 0 siempre; creciente sin extremos"
+    },
+    {
+     "entrada": {
+      "p": "2 -5"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "grado": 1,
+      "n_criticos": 0,
+      "n_extremos": 0
+     },
+     "origen": "A mano: recta de pendiente 2, sin extremos"
+    }
+   ],
+   "referencias": [
+    "LehrplanPLUS Bayern, Gymnasium, Mathematik 11: «wie man aus der ersten Ableitung einer Funktion Rückschlüsse auf deren Monotonieverhalten sowie auf deren Extremstellen ziehen kann, und nutzen diese Zusammenhänge bei der Untersuchung ganzrationaler Funktionen». https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/11/mathematik (gelesen am 26.12.2026)."
+   ],
+   "calculadora": "extremos_monotonia_polinomio",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "extremos_monotonia_polinomio__en-gb",
+   "descripcion": "Stationary points and increasing or decreasing intervals of a polynomial",
+   "fuente": "Department for Education, GCE AS and A level mathematics subject content, G3: «Apply differentiation to find gradients, tangents and normals, maxima and minima and stationary points» and «Identify where functions are increasing or decreasing»",
+   "url_fuente": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "P'(x) = 0 da los puntos críticos; el signo de P' indica crecimiento (+) o decrecimiento (−) y su cambio de signo, máximo o mínimo relativo",
+   "verificado_el": "2026-12-26",
+   "modulo": "extremos_monotonia_polinomio",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "p": "1 0 -3 2"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "x_max": -1,
+      "y_max": 4,
+      "x_min": 1,
+      "y_min": 0,
+      "n_extremos": 2
+     },
+     "origen": "A mano: P′ = 3x² − 3 = 0 en x = ±1; P(−1) = 4, P(1) = 0"
+    },
+    {
+     "entrada": {
+      "p": "1 -6 9 1"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "x_max": 1,
+      "y_max": 5,
+      "x_min": 3,
+      "y_min": 1,
+      "n_extremos": 2
+     },
+     "origen": "A mano: P′ = 3(x − 1)(x − 3); P(1) = 5, P(3) = 1"
+    },
+    {
+     "entrada": {
+      "p": "-2 3 12 0"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "x_min": -1,
+      "y_min": -7,
+      "x_max": 2,
+      "y_max": 20,
+      "n_extremos": 2
+     },
+     "origen": "A mano: P′ = −6(x − 2)(x + 1); P(−1) = −7, P(2) = 20"
+    },
+    {
+     "entrada": {
+      "p": "1 -4 3"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x_min": 2,
+      "y_min": -1,
+      "n_extremos": 1
+     },
+     "origen": "A mano: parábola, vértice en x = 2 con P = −1 (mínimo)"
+    },
+    {
+     "entrada": {
+      "p": "-1 4 0"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x_max": 2,
+      "y_max": 4,
+      "n_extremos": 1
+     },
+     "origen": "A mano: parábola abierta hacia abajo, máximo (2, 4)"
+    },
+    {
+     "entrada": {
+      "p": "1 -3 3 0"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "x_c1": 1,
+      "y_c1": 1,
+      "n_extremos": 0
+     },
+     "origen": "Caso límite a mano: P = (x − 1)³ + 1; P′ = 3(x − 1)² no cambia de signo"
+    },
+    {
+     "entrada": {
+      "p": "1 0 3 0"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "grado": 3,
+      "n_criticos": 0,
+      "n_extremos": 0
+     },
+     "origen": "A mano: P′ = 3x² + 3 > 0 siempre; creciente sin extremos"
+    },
+    {
+     "entrada": {
+      "p": "2 -5"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "grado": 1,
+      "n_criticos": 0,
+      "n_extremos": 0
+     },
+     "origen": "A mano: recta de pendiente 2, sin extremos"
+    }
+   ],
+   "referencias": [
+    "Department for Education, GCE AS and A level mathematics subject content, G3: «Apply differentiation to find gradients, tangents and normals, maxima and minima and stationary points» and «Identify where functions are increasing or decreasing». https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf (read 26/12/2026)."
+   ],
+   "calculadora": "extremos_monotonia_polinomio",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "extremos_monotonia_polinomio__en-us",
+   "descripcion": "Relative extrema and increasing or decreasing intervals of a polynomial",
+   "fuente": "California Department of Education, California Common Core State Standards: Mathematics, Calculus 9.0: «Students use differentiation to sketch, by hand, graphs of functions. They can identify maxima, minima, inflection points, and intervals in which the function is increasing and decreasing»",
+   "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "P'(x) = 0 da los puntos críticos; el signo de P' indica crecimiento (+) o decrecimiento (−) y su cambio de signo, máximo o mínimo relativo",
+   "verificado_el": "2026-12-26",
+   "modulo": "extremos_monotonia_polinomio",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "p": "1 0 -3 2"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "x_max": -1,
+      "y_max": 4,
+      "x_min": 1,
+      "y_min": 0,
+      "n_extremos": 2
+     },
+     "origen": "A mano: P′ = 3x² − 3 = 0 en x = ±1; P(−1) = 4, P(1) = 0"
+    },
+    {
+     "entrada": {
+      "p": "1 -6 9 1"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "x_max": 1,
+      "y_max": 5,
+      "x_min": 3,
+      "y_min": 1,
+      "n_extremos": 2
+     },
+     "origen": "A mano: P′ = 3(x − 1)(x − 3); P(1) = 5, P(3) = 1"
+    },
+    {
+     "entrada": {
+      "p": "-2 3 12 0"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "x_min": -1,
+      "y_min": -7,
+      "x_max": 2,
+      "y_max": 20,
+      "n_extremos": 2
+     },
+     "origen": "A mano: P′ = −6(x − 2)(x + 1); P(−1) = −7, P(2) = 20"
+    },
+    {
+     "entrada": {
+      "p": "1 -4 3"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x_min": 2,
+      "y_min": -1,
+      "n_extremos": 1
+     },
+     "origen": "A mano: parábola, vértice en x = 2 con P = −1 (mínimo)"
+    },
+    {
+     "entrada": {
+      "p": "-1 4 0"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x_max": 2,
+      "y_max": 4,
+      "n_extremos": 1
+     },
+     "origen": "A mano: parábola abierta hacia abajo, máximo (2, 4)"
+    },
+    {
+     "entrada": {
+      "p": "1 -3 3 0"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "x_c1": 1,
+      "y_c1": 1,
+      "n_extremos": 0
+     },
+     "origen": "Caso límite a mano: P = (x − 1)³ + 1; P′ = 3(x − 1)² no cambia de signo"
+    },
+    {
+     "entrada": {
+      "p": "1 0 3 0"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "grado": 3,
+      "n_criticos": 0,
+      "n_extremos": 0
+     },
+     "origen": "A mano: P′ = 3x² + 3 > 0 siempre; creciente sin extremos"
+    },
+    {
+     "entrada": {
+      "p": "2 -5"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "grado": 1,
+      "n_criticos": 0,
+      "n_extremos": 0
+     },
+     "origen": "A mano: recta de pendiente 2, sin extremos"
+    }
+   ],
+   "referencias": [
+    "California Department of Education, California Common Core State Standards: Mathematics, Calculus 9.0: «Students use differentiation to sketch, by hand, graphs of functions. They can identify maxima, minima, inflection points, and intervals in which the function is increasing and decreasing». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf (read 12/26/2026)."
+   ],
+   "calculadora": "extremos_monotonia_polinomio",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "extremos_monotonia_polinomio__fr",
+   "descripcion": "Extremums locaux et variations d’un polynôme",
+   "fuente": "Bulletin officiel de l’Éducation nationale n° 14 du 2 avril 2026, programme de spécialité de mathématiques de première de la voie générale (arrêté du 26 février 2026) : « Étudier les variations d’une fonction. Déterminer les extrémums. »",
+   "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2014%20du%202%20avril%202026-515432.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "P'(x) = 0 da los puntos críticos; el signo de P' indica crecimiento (+) o decrecimiento (−) y su cambio de signo, máximo o mínimo relativo",
+   "verificado_el": "2026-12-26",
+   "modulo": "extremos_monotonia_polinomio",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "p": "1 0 -3 2"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "x_max": -1,
+      "y_max": 4,
+      "x_min": 1,
+      "y_min": 0,
+      "n_extremos": 2
+     },
+     "origen": "A mano: P′ = 3x² − 3 = 0 en x = ±1; P(−1) = 4, P(1) = 0"
+    },
+    {
+     "entrada": {
+      "p": "1 -6 9 1"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "x_max": 1,
+      "y_max": 5,
+      "x_min": 3,
+      "y_min": 1,
+      "n_extremos": 2
+     },
+     "origen": "A mano: P′ = 3(x − 1)(x − 3); P(1) = 5, P(3) = 1"
+    },
+    {
+     "entrada": {
+      "p": "-2 3 12 0"
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "x_min": -1,
+      "y_min": -7,
+      "x_max": 2,
+      "y_max": 20,
+      "n_extremos": 2
+     },
+     "origen": "A mano: P′ = −6(x − 2)(x + 1); P(−1) = −7, P(2) = 20"
+    },
+    {
+     "entrada": {
+      "p": "1 -4 3"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x_min": 2,
+      "y_min": -1,
+      "n_extremos": 1
+     },
+     "origen": "A mano: parábola, vértice en x = 2 con P = −1 (mínimo)"
+    },
+    {
+     "entrada": {
+      "p": "-1 4 0"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "x_max": 2,
+      "y_max": 4,
+      "n_extremos": 1
+     },
+     "origen": "A mano: parábola abierta hacia abajo, máximo (2, 4)"
+    },
+    {
+     "entrada": {
+      "p": "1 -3 3 0"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "x_c1": 1,
+      "y_c1": 1,
+      "n_extremos": 0
+     },
+     "origen": "Caso límite a mano: P = (x − 1)³ + 1; P′ = 3(x − 1)² no cambia de signo"
+    },
+    {
+     "entrada": {
+      "p": "1 0 3 0"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "grado": 3,
+      "n_criticos": 0,
+      "n_extremos": 0
+     },
+     "origen": "A mano: P′ = 3x² + 3 > 0 siempre; creciente sin extremos"
+    },
+    {
+     "entrada": {
+      "p": "2 -5"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "grado": 1,
+      "n_criticos": 0,
+      "n_extremos": 0
+     },
+     "origen": "A mano: recta de pendiente 2, sin extremos"
+    }
+   ],
+   "referencias": [
+    "Bulletin officiel de l’Éducation nationale n° 14 du 2 avril 2026, programme de spécialité de mathématiques de première de la voie générale (arrêté du 26 février 2026) : « Étudier les variations d’une fonction. Déterminer les extrémums. ». https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2014%20du%202%20avril%202026-515432.pdf (lu le 26/12/2026)."
+   ],
+   "calculadora": "extremos_monotonia_polinomio",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "fraccion_impropia_mixto",
+   "descripcion": "Convierte una fracción impropia en número mixto y un número mixto en fracción impropia, con parte entera, resto, forma simplificada y decimal.",
+   "fuente": "Decreto 38/2022, de 29 de septiembre, currículo de Educación Primaria de Castilla y León (BOCyL n.º 190, 30/9/2022), Matemáticas, sexto curso: «Fracciones propias e impropias. El número mixto»",
+   "url_fuente": "https://bocyl.jcyl.es/boletines/2022/09/30/pdf/BOCYL-D-30092022-2.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Decreto 38/2022, de 29 de septiembre, currículo de Educación Primaria de Castilla y León (BOCyL n.º 190, 30/9/2022), Matemáticas, sexto curso: «Fracciones propias e impropias. El número mixto» (bloque del sentido numérico; PDF del BOCyL abierto y leído el 26/12/2026). Es norma autonómica: el Real Decreto 157/2022 estatal no nombra el número mixto. https://bocyl.jcyl.es/boletines/2022/09/30/pdf/BOCYL-D-30092022-2.pdf",
+    "Junta de Castilla y León, página «Educación Primaria - Ordenación y Currículo», que mantiene publicado el Decreto 38/2022 (consultada el 26/12/2026). https://www.educa.jcyl.es/es/informacion/sistema-educativo/educacion-primaria/educacion-primaria-ordenacion-curriculo"
+   ],
+   "formula": "n = e·d + r con 0 ≤ r < d → n/d = e r/d; e p/d = (e·d + p)/d con 0 ≤ p < d",
+   "verificado_el": "2026-12-26",
+   "modulo": "fraccion_impropia_mixto",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "impropia",
+      "numerador": 6,
+      "denominador": 5
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "entero": 1,
+      "resto": 1,
+      "denominador": 5
+     },
+     "origen": "National curriculum de Inglaterra, year 5: «2/5 + 4/5 = 6/5 = 1 1/5»"
+    },
+    {
+     "entrada": {
+      "modo": "mixto",
+      "entero": 2,
+      "parte": 1,
+      "denominador": 8
+     },
+     "esperado": 17,
+     "esperado_detalle": {
+      "numerador_impropio": 17,
+      "denominador": 8
+     },
+     "origen": "Common Core 4.NF.B.3b: 2 1/8 = 1 + 1 + 1/8 = 8/8 + 8/8 + 1/8 = 17/8"
+    },
+    {
+     "entrada": {
+      "modo": "impropia",
+      "numerador": 17,
+      "denominador": 5
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "entero": 3,
+      "resto": 2,
+      "es_impropia": true,
+      "decimal": 3.4
+     },
+     "origen": "A mano: 17 = 3·5 + 2; 17/5 = 3,4"
+    },
+    {
+     "entrada": {
+      "modo": "impropia",
+      "numerador": 18,
+      "denominador": 4
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "resto": 2,
+      "mcd": 2,
+      "resto_reducido": 1,
+      "denominador_reducido": 2
+     },
+     "origen": "A mano: 18 = 4·4 + 2; 2/4 = 1/2"
+    },
+    {
+     "entrada": {
+      "modo": "impropia",
+      "numerador": 20,
+      "denominador": 5
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "resto": 0,
+      "es_entero": true
+     },
+     "origen": "Límite, a mano: 20 = 4·5 exacto"
+    },
+    {
+     "entrada": {
+      "modo": "impropia",
+      "numerador": 3,
+      "denominador": 7
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "resto": 3,
+      "es_impropia": false
+     },
+     "origen": "Límite, a mano: 3 < 7, fracción propia sin parte entera"
+    },
+    {
+     "entrada": {
+      "modo": "impropia",
+      "numerador": 7,
+      "denominador": 7
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "resto": 0,
+      "es_impropia": true
+     },
+     "origen": "Límite, a mano: 7/7 = 1"
+    },
+    {
+     "entrada": {
+      "modo": "mixto",
+      "entero": 0,
+      "parte": 0,
+      "denominador": 9
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "numerador_impropio": 0,
+      "es_impropia": false
+     },
+     "origen": "Límite, a mano: 0·9 + 0 = 0"
+    },
+    {
+     "entrada": {
+      "modo": "mixto",
+      "entero": 12,
+      "parte": 11,
+      "denominador": 12
+     },
+     "esperado": 155,
+     "esperado_detalle": {
+      "numerador_impropio": 155,
+      "mcd": 1
+     },
+     "origen": "A mano: 12·12 + 11 = 155"
+    }
+   ]
+  },
+  {
+   "id": "fraccion_impropia_mixto__en-gb",
+   "descripcion": "Converts an improper fraction into a mixed number and a mixed number into an improper fraction, with the whole-number part, remainder, simplest form and decimal.",
+   "fuente": "Department for Education, «National curriculum in England: mathematics programmes of study», year 5: «recognise mixed numbers and improper fractions and convert from one form to the other»",
+   "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, National curriculum in England: mathematics programmes of study (page opened and read on 26/12/2026), year 5, Number - fractions: «recognise mixed numbers and improper fractions and convert from one form to the other and write mathematical statements > 1 as a mixed number [for example, 2/5 + 4/5 = 6/5 = 1 1/5]». https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study"
+   ],
+   "formula": "n = w·d + r with 0 ≤ r < d → n/d = w r/d; w p/d = (w·d + p)/d with 0 ≤ p < d",
+   "verificado_el": "2026-12-26",
+   "modulo": "fraccion_impropia_mixto",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "impropia",
+      "numerador": 6,
+      "denominador": 5
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "entero": 1,
+      "resto": 1,
+      "denominador": 5
+     },
+     "origen": "National curriculum de Inglaterra, year 5: «2/5 + 4/5 = 6/5 = 1 1/5»"
+    },
+    {
+     "entrada": {
+      "modo": "mixto",
+      "entero": 2,
+      "parte": 1,
+      "denominador": 8
+     },
+     "esperado": 17,
+     "esperado_detalle": {
+      "numerador_impropio": 17,
+      "denominador": 8
+     },
+     "origen": "Common Core 4.NF.B.3b: 2 1/8 = 1 + 1 + 1/8 = 8/8 + 8/8 + 1/8 = 17/8"
+    },
+    {
+     "entrada": {
+      "modo": "impropia",
+      "numerador": 17,
+      "denominador": 5
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "entero": 3,
+      "resto": 2,
+      "es_impropia": true,
+      "decimal": 3.4
+     },
+     "origen": "A mano: 17 = 3·5 + 2; 17/5 = 3,4"
+    },
+    {
+     "entrada": {
+      "modo": "impropia",
+      "numerador": 18,
+      "denominador": 4
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "resto": 2,
+      "mcd": 2,
+      "resto_reducido": 1,
+      "denominador_reducido": 2
+     },
+     "origen": "A mano: 18 = 4·4 + 2; 2/4 = 1/2"
+    },
+    {
+     "entrada": {
+      "modo": "impropia",
+      "numerador": 20,
+      "denominador": 5
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "resto": 0,
+      "es_entero": true
+     },
+     "origen": "Límite, a mano: 20 = 4·5 exacto"
+    },
+    {
+     "entrada": {
+      "modo": "impropia",
+      "numerador": 3,
+      "denominador": 7
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "resto": 3,
+      "es_impropia": false
+     },
+     "origen": "Límite, a mano: 3 < 7, fracción propia sin parte entera"
+    },
+    {
+     "entrada": {
+      "modo": "impropia",
+      "numerador": 7,
+      "denominador": 7
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "resto": 0,
+      "es_impropia": true
+     },
+     "origen": "Límite, a mano: 7/7 = 1"
+    },
+    {
+     "entrada": {
+      "modo": "mixto",
+      "entero": 0,
+      "parte": 0,
+      "denominador": 9
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "numerador_impropio": 0,
+      "es_impropia": false
+     },
+     "origen": "Límite, a mano: 0·9 + 0 = 0"
+    },
+    {
+     "entrada": {
+      "modo": "mixto",
+      "entero": 12,
+      "parte": 11,
+      "denominador": 12
+     },
+     "esperado": 155,
+     "esperado_detalle": {
+      "numerador_impropio": 155,
+      "mcd": 1
+     },
+     "origen": "A mano: 12·12 + 11 = 155"
+    }
+   ],
+   "calculadora": "fraccion_impropia_mixto",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "fraccion_impropia_mixto__en-us",
+   "descripcion": "Converts an improper fraction into a mixed number and a mixed number into an improper fraction, with the whole part, remainder, lowest terms and decimal.",
+   "fuente": "California Department of Education, «California Common Core State Standards: Mathematics», grade 4, 4.NF.B.3: «2 1/8 = 1 + 1 + 1/8 = 8/8 + 8/8 + 1/8» and «replacing each mixed number with an equivalent fraction»",
+   "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "California Department of Education, California Common Core State Standards: Mathematics (August 2013, PDF opened and read on 12/26/2026), grade 4, 4.NF.B.3.b: «Examples: 3/8 = 1/8 + 1/8 + 1/8 ; 3/8 = 1/8 + 2/8 ; 2 1/8 = 1 + 1 + 1/8 = 8/8 + 8/8 + 1/8»; 4.NF.B.3.c: «Add and subtract mixed numbers with like denominators, e.g., by replacing each mixed number with an equivalent fraction». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf. It is the California edition of the Common Core; the standard names mixed numbers and their replacement by an equivalent fraction, and does not use the term «improper fraction» there."
+   ],
+   "formula": "n = w·d + r with 0 ≤ r < d → n/d = w r/d; w p/d = (w·d + p)/d with 0 ≤ p < d",
+   "verificado_el": "2026-12-26",
+   "modulo": "fraccion_impropia_mixto",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "impropia",
+      "numerador": 6,
+      "denominador": 5
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "entero": 1,
+      "resto": 1,
+      "denominador": 5
+     },
+     "origen": "National curriculum de Inglaterra, year 5: «2/5 + 4/5 = 6/5 = 1 1/5»"
+    },
+    {
+     "entrada": {
+      "modo": "mixto",
+      "entero": 2,
+      "parte": 1,
+      "denominador": 8
+     },
+     "esperado": 17,
+     "esperado_detalle": {
+      "numerador_impropio": 17,
+      "denominador": 8
+     },
+     "origen": "Common Core 4.NF.B.3b: 2 1/8 = 1 + 1 + 1/8 = 8/8 + 8/8 + 1/8 = 17/8"
+    },
+    {
+     "entrada": {
+      "modo": "impropia",
+      "numerador": 17,
+      "denominador": 5
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "entero": 3,
+      "resto": 2,
+      "es_impropia": true,
+      "decimal": 3.4
+     },
+     "origen": "A mano: 17 = 3·5 + 2; 17/5 = 3,4"
+    },
+    {
+     "entrada": {
+      "modo": "impropia",
+      "numerador": 18,
+      "denominador": 4
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "resto": 2,
+      "mcd": 2,
+      "resto_reducido": 1,
+      "denominador_reducido": 2
+     },
+     "origen": "A mano: 18 = 4·4 + 2; 2/4 = 1/2"
+    },
+    {
+     "entrada": {
+      "modo": "impropia",
+      "numerador": 20,
+      "denominador": 5
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "resto": 0,
+      "es_entero": true
+     },
+     "origen": "Límite, a mano: 20 = 4·5 exacto"
+    },
+    {
+     "entrada": {
+      "modo": "impropia",
+      "numerador": 3,
+      "denominador": 7
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "resto": 3,
+      "es_impropia": false
+     },
+     "origen": "Límite, a mano: 3 < 7, fracción propia sin parte entera"
+    },
+    {
+     "entrada": {
+      "modo": "impropia",
+      "numerador": 7,
+      "denominador": 7
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "resto": 0,
+      "es_impropia": true
+     },
+     "origen": "Límite, a mano: 7/7 = 1"
+    },
+    {
+     "entrada": {
+      "modo": "mixto",
+      "entero": 0,
+      "parte": 0,
+      "denominador": 9
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "numerador_impropio": 0,
+      "es_impropia": false
+     },
+     "origen": "Límite, a mano: 0·9 + 0 = 0"
+    },
+    {
+     "entrada": {
+      "modo": "mixto",
+      "entero": 12,
+      "parte": 11,
+      "denominador": 12
+     },
+     "esperado": 155,
+     "esperado_detalle": {
+      "numerador_impropio": 155,
+      "mcd": 1
+     },
+     "origen": "A mano: 12·12 + 11 = 155"
+    }
+   ],
+   "calculadora": "fraccion_impropia_mixto",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "fraccion_impropia_mixto__fr",
+   "descripcion": "Écrit une fraction supérieure à 1 comme la somme d’un entier et d’une fraction inférieure à 1, et l’inverse, avec le reste, la forme simplifiée et l’écriture décimale.",
+   "fuente": "Ministère de l’Éducation nationale, programme de mathématiques du cycle 3 (arrêté du 10 avril 2025, BO n° 16 du 17 avril 2025) : « Savoir écrire une fraction supérieure à 1 comme la somme d’un entier et d’une fraction inférieure à 1 » et « écrire la somme d’un entier et d’une fraction inférieure à 1 comme une unique fraction »",
+   "url_fuente": "https://www.education.gouv.fr/sites/default/files/ensel620_annexe2-v2.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Programme de mathématiques pour le cycle 3, annexe 2 (PDF ouvert et lu le 26/12/2026), cours moyen, « Les fractions » : « Savoir écrire une fraction supérieure à 1 comme la somme d’un entier et d’une fraction inférieure à 1 » ; « Savoir écrire la somme d’un entier et d’une fraction inférieure à 1 comme une unique fraction ». https://www.education.gouv.fr/sites/default/files/ensel620_annexe2-v2.pdf",
+    "Bulletin officiel n° 16 du 17 avril 2025, arrêté du 10-04-2025, NOR MENE2504620A, article 3 : application à la rentrée 2025-2026 en CM1 et sixième, à la rentrée 2026-2027 en CM2. https://www.education.gouv.fr/sites/default/files/Bulletin_officiel_MENJS_2025_04_17_BO16-1744875208.pdf"
+   ],
+   "formula": "n = e·d + r avec 0 ≤ r < d → n/d = e + r/d ; e + p/d = (e·d + p)/d avec 0 ≤ p < d",
+   "verificado_el": "2026-12-26",
+   "modulo": "fraccion_impropia_mixto",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "impropia",
+      "numerador": 6,
+      "denominador": 5
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "entero": 1,
+      "resto": 1,
+      "denominador": 5
+     },
+     "origen": "National curriculum de Inglaterra, year 5: «2/5 + 4/5 = 6/5 = 1 1/5»"
+    },
+    {
+     "entrada": {
+      "modo": "mixto",
+      "entero": 2,
+      "parte": 1,
+      "denominador": 8
+     },
+     "esperado": 17,
+     "esperado_detalle": {
+      "numerador_impropio": 17,
+      "denominador": 8
+     },
+     "origen": "Common Core 4.NF.B.3b: 2 1/8 = 1 + 1 + 1/8 = 8/8 + 8/8 + 1/8 = 17/8"
+    },
+    {
+     "entrada": {
+      "modo": "impropia",
+      "numerador": 17,
+      "denominador": 5
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "entero": 3,
+      "resto": 2,
+      "es_impropia": true,
+      "decimal": 3.4
+     },
+     "origen": "A mano: 17 = 3·5 + 2; 17/5 = 3,4"
+    },
+    {
+     "entrada": {
+      "modo": "impropia",
+      "numerador": 18,
+      "denominador": 4
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "resto": 2,
+      "mcd": 2,
+      "resto_reducido": 1,
+      "denominador_reducido": 2
+     },
+     "origen": "A mano: 18 = 4·4 + 2; 2/4 = 1/2"
+    },
+    {
+     "entrada": {
+      "modo": "impropia",
+      "numerador": 20,
+      "denominador": 5
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "resto": 0,
+      "es_entero": true
+     },
+     "origen": "Límite, a mano: 20 = 4·5 exacto"
+    },
+    {
+     "entrada": {
+      "modo": "impropia",
+      "numerador": 3,
+      "denominador": 7
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "resto": 3,
+      "es_impropia": false
+     },
+     "origen": "Límite, a mano: 3 < 7, fracción propia sin parte entera"
+    },
+    {
+     "entrada": {
+      "modo": "impropia",
+      "numerador": 7,
+      "denominador": 7
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "resto": 0,
+      "es_impropia": true
+     },
+     "origen": "Límite, a mano: 7/7 = 1"
+    },
+    {
+     "entrada": {
+      "modo": "mixto",
+      "entero": 0,
+      "parte": 0,
+      "denominador": 9
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "numerador_impropio": 0,
+      "es_impropia": false
+     },
+     "origen": "Límite, a mano: 0·9 + 0 = 0"
+    },
+    {
+     "entrada": {
+      "modo": "mixto",
+      "entero": 12,
+      "parte": 11,
+      "denominador": 12
+     },
+     "esperado": 155,
+     "esperado_detalle": {
+      "numerador_impropio": 155,
+      "mcd": 1
+     },
+     "origen": "A mano: 12·12 + 11 = 155"
+    }
+   ],
+   "calculadora": "fraccion_impropia_mixto",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "ondas_estacionarias_cuerda_tubo",
+   "descripcion": "Armónicos de una cuerda y de un tubo abierto o cerrado.",
+   "fuente": "Junta de Andalucía, Directrices y orientaciones de la prueba de acceso a la universidad, Física, curso 2026-27: «Ondas estacionarias en una cuerda»",
+   "url_fuente": "https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_fisica.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Junta de Andalucía, Directrices y orientaciones de la prueba de acceso a la universidad, Física, curso 2026-27: «Ondas estacionarias en una cuerda». https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_fisica.pdf (leído el 26/12/2026).",
+    "Liu y O’Farrell, NASA Contractor Report 4652, 1995: «When both ends of a pipe are open or closed, standing waves form […] based on a wavelength corresponding to twice the length of the pipe». https://ntrs.nasa.gov/citations/19950017797 (leído el 26/12/2026).",
+    "Vitarius et al., «Acoustic Wave Propagation in Pressure Sense Lines», NASA: «The resonance condition for a tube opened at one end is (2n + 1)v/4L = f». https://ntrs.nasa.gov/citations/20030068126 (leído el 26/12/2026)."
+   ],
+   "formula": "Cuerda y tubo abierto: f_n = n·v/(2L). Tubo cerrado por un extremo: f_n = n·v/(4L), n impar",
+   "verificado_el": "2026-12-26",
+   "modulo": "ondas_estacionarias_cuerda_tubo",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "tipo": "s",
+      "largo": 0.5,
+      "v": 340,
+      "n": 1
+     },
+     "esperado": 340.0,
+     "origen": "A mano: f1 = 340/(2·0,5) = 340 Hz; λ = 2L = 1 m",
+     "esperado_detalle": {
+      "f1": 340.0,
+      "lam": 1.0,
+      "nodos": 2,
+      "vientres": 1
+     }
+    },
+    {
+     "entrada": {
+      "tipo": "s",
+      "largo": 1,
+      "v": 100,
+      "n": 3
+     },
+     "esperado": 150.0,
+     "origen": "A mano: f1 = 100/2 = 50 Hz; f3 = 150 Hz; λ = 2/3 m",
+     "esperado_detalle": {
+      "f1": 50.0,
+      "lam": 0.6667,
+      "nodos": 4,
+      "vientres": 3
+     }
+    },
+    {
+     "entrada": {
+      "tipo": "a",
+      "largo": 0.5,
+      "v": 340,
+      "n": 2
+     },
+     "esperado": 680.0,
+     "origen": "A mano: tubo abierto f2 = 2·340/(2·0,5) = 680 Hz; λ = 0,5 m",
+     "esperado_detalle": {
+      "lam": 0.5,
+      "nodos": 2,
+      "vientres": 3
+     }
+    },
+    {
+     "entrada": {
+      "tipo": "c",
+      "largo": 0.5,
+      "v": 340,
+      "n": 1
+     },
+     "esperado": 170.0,
+     "origen": "A mano: tubo cerrado f1 = 340/(4·0,5) = 170 Hz; λ = 4L = 2 m",
+     "esperado_detalle": {
+      "lam": 2.0,
+      "nodos": 1,
+      "vientres": 1
+     }
+    },
+    {
+     "entrada": {
+      "tipo": "c",
+      "largo": 0.85,
+      "v": 340,
+      "n": 3
+     },
+     "esperado": 300.0,
+     "origen": "A mano: f1 = 340/3,4 = 100 Hz; f3 = 300 Hz; λ = 340/300 = 1,1333 m",
+     "esperado_detalle": {
+      "f1": 100.0,
+      "lam": 1.1333,
+      "nodos": 2,
+      "vientres": 2
+     }
+    },
+    {
+     "entrada": {
+      "tipo": "a",
+      "largo": 1.7,
+      "v": 340,
+      "n": 5
+     },
+     "esperado": 500.0,
+     "origen": "A mano: f1 = 340/3,4 = 100 Hz; f5 = 500 Hz; λ = 0,68 m",
+     "esperado_detalle": {
+      "lam": 0.68
+     }
+    },
+    {
+     "entrada": {
+      "tipo": "s",
+      "largo": 2,
+      "v": 200,
+      "n": 10
+     },
+     "esperado": 500.0,
+     "origen": "A mano: f1 = 200/4 = 50 Hz; f10 = 500 Hz; 11 nodos",
+     "esperado_detalle": {
+      "nodos": 11,
+      "vientres": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "ondas_estacionarias_cuerda_tubo__de",
+   "descripcion": "Harmonische einer Saite sowie offener und einseitig geschlossener Rohre.",
+   "fuente": "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Physik: „Anwenden der Interferenz auf stehende transversale Wellen“ (schwingende Saite, Blasinstrumente; festes und loses Ende, Bäuche und Knoten, Wellenlängenbestimmung)",
+   "url_fuente": "https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Physik: „Anwenden der Interferenz auf stehende transversale Wellen“ (schwingende Saite, Blasinstrumente; festes und loses Ende, Bäuche und Knoten, Wellenlängenbestimmung). https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso (gelesen am 26.12.2026).",
+    "Liu und O’Farrell, NASA Contractor Report 4652, 1995: «When both ends of a pipe are open or closed, standing waves form […] based on a wavelength corresponding to twice the length of the pipe». https://ntrs.nasa.gov/citations/19950017797 (gelesen am 26.12.2026).",
+    "Vitarius et al., «Acoustic Wave Propagation in Pressure Sense Lines», NASA: «The resonance condition for a tube opened at one end is (2n + 1)v/4L = f». https://ntrs.nasa.gov/citations/20030068126 (gelesen am 26.12.2026)."
+   ],
+   "formula": "Cuerda y tubo abierto: f_n = n·v/(2L). Tubo cerrado por un extremo: f_n = n·v/(4L), n impar",
+   "verificado_el": "2026-12-26",
+   "modulo": "ondas_estacionarias_cuerda_tubo",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "tipo": "s",
+      "largo": 0.5,
+      "v": 340,
+      "n": 1
+     },
+     "esperado": 340.0,
+     "origen": "A mano: f1 = 340/(2·0,5) = 340 Hz; λ = 2L = 1 m",
+     "esperado_detalle": {
+      "f1": 340.0,
+      "lam": 1.0,
+      "nodos": 2,
+      "vientres": 1
+     }
+    },
+    {
+     "entrada": {
+      "tipo": "s",
+      "largo": 1,
+      "v": 100,
+      "n": 3
+     },
+     "esperado": 150.0,
+     "origen": "A mano: f1 = 100/2 = 50 Hz; f3 = 150 Hz; λ = 2/3 m",
+     "esperado_detalle": {
+      "f1": 50.0,
+      "lam": 0.6667,
+      "nodos": 4,
+      "vientres": 3
+     }
+    },
+    {
+     "entrada": {
+      "tipo": "a",
+      "largo": 0.5,
+      "v": 340,
+      "n": 2
+     },
+     "esperado": 680.0,
+     "origen": "A mano: tubo abierto f2 = 2·340/(2·0,5) = 680 Hz; λ = 0,5 m",
+     "esperado_detalle": {
+      "lam": 0.5,
+      "nodos": 2,
+      "vientres": 3
+     }
+    },
+    {
+     "entrada": {
+      "tipo": "c",
+      "largo": 0.5,
+      "v": 340,
+      "n": 1
+     },
+     "esperado": 170.0,
+     "origen": "A mano: tubo cerrado f1 = 340/(4·0,5) = 170 Hz; λ = 4L = 2 m",
+     "esperado_detalle": {
+      "lam": 2.0,
+      "nodos": 1,
+      "vientres": 1
+     }
+    },
+    {
+     "entrada": {
+      "tipo": "c",
+      "largo": 0.85,
+      "v": 340,
+      "n": 3
+     },
+     "esperado": 300.0,
+     "origen": "A mano: f1 = 340/3,4 = 100 Hz; f3 = 300 Hz; λ = 340/300 = 1,1333 m",
+     "esperado_detalle": {
+      "f1": 100.0,
+      "lam": 1.1333,
+      "nodos": 2,
+      "vientres": 2
+     }
+    },
+    {
+     "entrada": {
+      "tipo": "a",
+      "largo": 1.7,
+      "v": 340,
+      "n": 5
+     },
+     "esperado": 500.0,
+     "origen": "A mano: f1 = 340/3,4 = 100 Hz; f5 = 500 Hz; λ = 0,68 m",
+     "esperado_detalle": {
+      "lam": 0.68
+     }
+    },
+    {
+     "entrada": {
+      "tipo": "s",
+      "largo": 2,
+      "v": 200,
+      "n": 10
+     },
+     "esperado": 500.0,
+     "origen": "A mano: f1 = 200/4 = 50 Hz; f10 = 500 Hz; 11 nodos",
+     "esperado_detalle": {
+      "nodos": 11,
+      "vientres": 10
+     }
+    }
+   ],
+   "calculadora": "ondas_estacionarias_cuerda_tubo",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "ondas_estacionarias_cuerda_tubo__fr",
+   "descripcion": "Modes propres d’une corde et d’un tuyau ouvert ou fermé.",
+   "fuente": "Ministère de l’Enseignement supérieur, programme de physique-chimie de la classe préparatoire MPSI (BO spécial n° 1 du 11/02/2021) : « Exprimer les fréquences des modes propres connaissant la célérité et la longueur de la corde »",
+   "url_fuente": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/imported_files/documents/BOSPE1_MESRI_1378831.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministère de l’Enseignement supérieur, programme de physique-chimie de la classe préparatoire MPSI (BO spécial n° 1 du 11/02/2021) : « Exprimer les fréquences des modes propres connaissant la célérité et la longueur de la corde ». https://www.enseignementsup-recherche.gouv.fr/sites/default/files/imported_files/documents/BOSPE1_MESRI_1378831.pdf (lu le 26/12/2026).",
+    "Liu et O’Farrell, NASA Contractor Report 4652, 1995: «When both ends of a pipe are open or closed, standing waves form […] based on a wavelength corresponding to twice the length of the pipe». https://ntrs.nasa.gov/citations/19950017797 (lu le 26/12/2026).",
+    "Vitarius et al., «Acoustic Wave Propagation in Pressure Sense Lines», NASA: «The resonance condition for a tube opened at one end is (2n + 1)v/4L = f». https://ntrs.nasa.gov/citations/20030068126 (lu le 26/12/2026)."
+   ],
+   "formula": "Cuerda y tubo abierto: f_n = n·v/(2L). Tubo cerrado por un extremo: f_n = n·v/(4L), n impar",
+   "verificado_el": "2026-12-26",
+   "modulo": "ondas_estacionarias_cuerda_tubo",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "tipo": "s",
+      "largo": 0.5,
+      "v": 340,
+      "n": 1
+     },
+     "esperado": 340.0,
+     "origen": "A mano: f1 = 340/(2·0,5) = 340 Hz; λ = 2L = 1 m",
+     "esperado_detalle": {
+      "f1": 340.0,
+      "lam": 1.0,
+      "nodos": 2,
+      "vientres": 1
+     }
+    },
+    {
+     "entrada": {
+      "tipo": "s",
+      "largo": 1,
+      "v": 100,
+      "n": 3
+     },
+     "esperado": 150.0,
+     "origen": "A mano: f1 = 100/2 = 50 Hz; f3 = 150 Hz; λ = 2/3 m",
+     "esperado_detalle": {
+      "f1": 50.0,
+      "lam": 0.6667,
+      "nodos": 4,
+      "vientres": 3
+     }
+    },
+    {
+     "entrada": {
+      "tipo": "a",
+      "largo": 0.5,
+      "v": 340,
+      "n": 2
+     },
+     "esperado": 680.0,
+     "origen": "A mano: tubo abierto f2 = 2·340/(2·0,5) = 680 Hz; λ = 0,5 m",
+     "esperado_detalle": {
+      "lam": 0.5,
+      "nodos": 2,
+      "vientres": 3
+     }
+    },
+    {
+     "entrada": {
+      "tipo": "c",
+      "largo": 0.5,
+      "v": 340,
+      "n": 1
+     },
+     "esperado": 170.0,
+     "origen": "A mano: tubo cerrado f1 = 340/(4·0,5) = 170 Hz; λ = 4L = 2 m",
+     "esperado_detalle": {
+      "lam": 2.0,
+      "nodos": 1,
+      "vientres": 1
+     }
+    },
+    {
+     "entrada": {
+      "tipo": "c",
+      "largo": 0.85,
+      "v": 340,
+      "n": 3
+     },
+     "esperado": 300.0,
+     "origen": "A mano: f1 = 340/3,4 = 100 Hz; f3 = 300 Hz; λ = 340/300 = 1,1333 m",
+     "esperado_detalle": {
+      "f1": 100.0,
+      "lam": 1.1333,
+      "nodos": 2,
+      "vientres": 2
+     }
+    },
+    {
+     "entrada": {
+      "tipo": "a",
+      "largo": 1.7,
+      "v": 340,
+      "n": 5
+     },
+     "esperado": 500.0,
+     "origen": "A mano: f1 = 340/3,4 = 100 Hz; f5 = 500 Hz; λ = 0,68 m",
+     "esperado_detalle": {
+      "lam": 0.68
+     }
+    },
+    {
+     "entrada": {
+      "tipo": "s",
+      "largo": 2,
+      "v": 200,
+      "n": 10
+     },
+     "esperado": 500.0,
+     "origen": "A mano: f1 = 200/4 = 50 Hz; f10 = 500 Hz; 11 nodos",
+     "esperado_detalle": {
+      "nodos": 11,
+      "vientres": 10
+     }
+    }
+   ],
+   "calculadora": "ondas_estacionarias_cuerda_tubo",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "potencial_pila",
+   "descripcion": "Potencial estándar de una pila y espontaneidad.",
+   "fuente": "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), materia Química, «Reacciones redox»: «Potencial estándar de un par redox. Espontaneidad de procesos químicos y electroquímicos que impliquen a dos pares redox»",
+   "url_fuente": "https://www.boe.es/boe/dias/2022/04/06/pdfs/BOE-A-2022-5521.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), materia Química, «Reacciones redox»: «Potencial estándar de un par redox. Espontaneidad de procesos químicos y electroquímicos que impliquen a dos pares redox». https://www.boe.es/boe/dias/2022/04/06/pdfs/BOE-A-2022-5521.pdf (leído el 26/12/2026)."
+   ],
+   "formula": "E°pila = E°cátodo − E°ánodo; espontánea si E°pila > 0",
+   "verificado_el": "2026-12-26",
+   "modulo": "potencial_pila",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "ec": 0.4,
+      "ea": -0.6
+     },
+     "esperado": 1.0,
+     "origen": "0,40 − (−0,60) = 1,00 V",
+     "esperado_detalle": {
+      "signo": 1
+     }
+    },
+    {
+     "entrada": {
+      "ec": 0.8,
+      "ea": 0.34
+     },
+     "esperado": 0.46,
+     "origen": "0,80 − 0,34 = 0,46 V",
+     "esperado_detalle": {
+      "signo": 1
+     }
+    },
+    {
+     "entrada": {
+      "ec": -0.76,
+      "ea": 0.34
+     },
+     "esperado": -1.1,
+     "origen": "−0,76 − 0,34 = −1,10 V",
+     "esperado_detalle": {
+      "signo": -1
+     }
+    },
+    {
+     "entrada": {
+      "ec": 0.25,
+      "ea": 0.25
+     },
+     "esperado": 0,
+     "origen": "Límite: potenciales iguales, 0 V",
+     "esperado_detalle": {
+      "signo": 0
+     }
+    },
+    {
+     "entrada": {
+      "ec": -0.25,
+      "ea": -1.5
+     },
+     "esperado": 1.25,
+     "origen": "−0,25 − (−1,50) = 1,25 V",
+     "esperado_detalle": {
+      "signo": 1
+     }
+    },
+    {
+     "entrada": {
+      "ec": 1.36,
+      "ea": -2.37
+     },
+     "esperado": 3.73,
+     "origen": "1,36 − (−2,37) = 3,73 V",
+     "esperado_detalle": {
+      "signo": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "potencial_pila__de",
+   "descripcion": "Standardzellspannung einer galvanischen Zelle.",
+   "fuente": "LehrplanPLUS Bayern, Gymnasium, Chemie 12 (grundlegendes Anforderungsniveau): „treffen Vorhersagen über den Verlauf von Redoxreaktionen und ermitteln die Leerlaufspannung bzw. Zellspannung galvanischer Zellen mithilfe der elektrochemischen Spannungsreihe.“",
+   "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/chemie/grundlegend",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "LehrplanPLUS Bayern, Gymnasium, Chemie 12 (grundlegendes Anforderungsniveau): „treffen Vorhersagen über den Verlauf von Redoxreaktionen und ermitteln die Leerlaufspannung bzw. Zellspannung galvanischer Zellen mithilfe der elektrochemischen Spannungsreihe.“. https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/chemie/grundlegend (gelesen am 26.12.2026)."
+   ],
+   "formula": "E°pila = E°cátodo − E°ánodo; espontánea si E°pila > 0",
+   "verificado_el": "2026-12-26",
+   "modulo": "potencial_pila",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "ec": 0.4,
+      "ea": -0.6
+     },
+     "esperado": 1.0,
+     "origen": "0,40 − (−0,60) = 1,00 V",
+     "esperado_detalle": {
+      "signo": 1
+     }
+    },
+    {
+     "entrada": {
+      "ec": 0.8,
+      "ea": 0.34
+     },
+     "esperado": 0.46,
+     "origen": "0,80 − 0,34 = 0,46 V",
+     "esperado_detalle": {
+      "signo": 1
+     }
+    },
+    {
+     "entrada": {
+      "ec": -0.76,
+      "ea": 0.34
+     },
+     "esperado": -1.1,
+     "origen": "−0,76 − 0,34 = −1,10 V",
+     "esperado_detalle": {
+      "signo": -1
+     }
+    },
+    {
+     "entrada": {
+      "ec": 0.25,
+      "ea": 0.25
+     },
+     "esperado": 0,
+     "origen": "Límite: potenciales iguales, 0 V",
+     "esperado_detalle": {
+      "signo": 0
+     }
+    },
+    {
+     "entrada": {
+      "ec": -0.25,
+      "ea": -1.5
+     },
+     "esperado": 1.25,
+     "origen": "−0,25 − (−1,50) = 1,25 V",
+     "esperado_detalle": {
+      "signo": 1
+     }
+    },
+    {
+     "entrada": {
+      "ec": 1.36,
+      "ea": -2.37
+     },
+     "esperado": 3.73,
+     "origen": "1,36 − (−2,37) = 3,73 V",
+     "esperado_detalle": {
+      "signo": 1
+     }
+    }
+   ],
+   "calculadora": "potencial_pila",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "potencial_pila__en-gb",
+   "descripcion": "Standard cell EMF from two electrode potentials, with feasibility.",
+   "fuente": "Department for Education, “GCE AS and A level subject content for biology, chemistry, physics and psychology”, chemistry: “electrode potentials and their applications” and “set up electrochemical cells and measuring voltages”",
+   "url_fuente": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, “GCE AS and A level subject content for biology, chemistry, physics and psychology”, chemistry: “electrode potentials and their applications” and “set up electrochemical cells and measuring voltages”. https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf (read on 26 December 2026)."
+   ],
+   "formula": "E°pila = E°cátodo − E°ánodo; espontánea si E°pila > 0",
+   "verificado_el": "2026-12-26",
+   "modulo": "potencial_pila",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "ec": 0.4,
+      "ea": -0.6
+     },
+     "esperado": 1.0,
+     "origen": "0,40 − (−0,60) = 1,00 V",
+     "esperado_detalle": {
+      "signo": 1
+     }
+    },
+    {
+     "entrada": {
+      "ec": 0.8,
+      "ea": 0.34
+     },
+     "esperado": 0.46,
+     "origen": "0,80 − 0,34 = 0,46 V",
+     "esperado_detalle": {
+      "signo": 1
+     }
+    },
+    {
+     "entrada": {
+      "ec": -0.76,
+      "ea": 0.34
+     },
+     "esperado": -1.1,
+     "origen": "−0,76 − 0,34 = −1,10 V",
+     "esperado_detalle": {
+      "signo": -1
+     }
+    },
+    {
+     "entrada": {
+      "ec": 0.25,
+      "ea": 0.25
+     },
+     "esperado": 0,
+     "origen": "Límite: potenciales iguales, 0 V",
+     "esperado_detalle": {
+      "signo": 0
+     }
+    },
+    {
+     "entrada": {
+      "ec": -0.25,
+      "ea": -1.5
+     },
+     "esperado": 1.25,
+     "origen": "−0,25 − (−1,50) = 1,25 V",
+     "esperado_detalle": {
+      "signo": 1
+     }
+    },
+    {
+     "entrada": {
+      "ec": 1.36,
+      "ea": -2.37
+     },
+     "esperado": 3.73,
+     "origen": "1,36 − (−2,37) = 3,73 V",
+     "esperado_detalle": {
+      "signo": 1
+     }
+    }
+   ],
+   "calculadora": "potencial_pila",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "raices_polinomio",
+   "descripcion": "Raíces racionales y factorización de polinomios de grado 3 o 4.",
+   "fuente": "Comunidad de Madrid, Decreto 65/2022 (currículo de la ESO), Matemáticas, sentido algebraico: «Polinomios: raíces y factorización. Utilización de identidades notables».",
+   "url_fuente": "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Comunidad de Madrid, Decreto 65/2022 (currículo de la ESO), Matemáticas, sentido algebraico: «Polinomios: raíces y factorización. Utilización de identidades notables». https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF (leído el 26/12/2026)."
+   ],
+   "formula": "Teorema de las raíces racionales: toda raíz r/q irreducible cumple r | término independiente y q | coeficiente principal; se divide por (q·x − r).",
+   "verificado_el": "2026-12-26",
+   "modulo": "raices_polinomio",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "p": "1 -6 11 -6"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz1": 1,
+      "raiz2": 2,
+      "raiz3": 3,
+      "contenido": 1,
+      "n_distintas": 3,
+      "grado_resto": 0
+     },
+     "origen": "(x−1)(x−2)(x−3) desarrollado a mano"
+    },
+    {
+     "entrada": {
+      "p": "2 -3 -11 6"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz1": -2,
+      "raiz2": 0.5,
+      "raiz3": 3,
+      "n_factores": 3,
+      "grado_resto": 0
+     },
+     "origen": "(x+2)(x−3)(2x−1) = (x²−x−6)(2x−1) = 2x³−3x²−11x+6"
+    },
+    {
+     "entrada": {
+      "p": "1 -3 0 4"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz1": -1,
+      "raiz2": 2,
+      "raiz3": 2,
+      "n_distintas": 2
+     },
+     "origen": "Raíz doble: (x+1)(x−2)² = x³−3x²+4"
+    },
+    {
+     "entrada": {
+      "p": "3 0 0 -24"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "raiz1": 2,
+      "contenido": 3,
+      "grado_resto": 2,
+      "n_factores": 2
+     },
+     "origen": "3(x³−8) = 3(x−2)(x²+2x+4)"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0 0 4"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "contenido": 1,
+      "grado_resto": 4,
+      "n_factores": 2
+     },
+     "origen": "Caso límite sin raíces: x⁴+4 = (x²−2x+2)(x²+2x+2) (identidad de Sophie Germain)"
+    },
+    {
+     "entrada": {
+      "p": "4 0 -4 0 0"
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "raiz1": -1,
+      "raiz2": 0,
+      "raiz3": 0,
+      "raiz4": 1,
+      "contenido": 4,
+      "n_distintas": 3
+     },
+     "origen": "4x²(x−1)(x+1): raíz 0 doble"
+    },
+    {
+     "entrada": {
+      "p": "-2 2 4 0"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz1": -1,
+      "raiz2": 0,
+      "raiz3": 2,
+      "contenido": -2
+     },
+     "origen": "−2x(x²−x−2) = −2x(x−2)(x+1); coeficiente principal negativo"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0 -2"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "grado_resto": 3,
+      "n_factores": 1
+     },
+     "origen": "Caso límite irreducible: ±1 y ±2 no anulan x³−2"
+    }
+   ]
+  },
+  {
+   "id": "raices_polinomio__de",
+   "descripcion": "Rationale Nullstellen und faktorisierte Form eines Polynoms dritten oder vierten Grades.",
+   "fuente": "LehrplanPLUS Bayern, Berufsoberschule 12, Mathematik: „ermitteln Nullstellen ganzrationaler Funktionen samt ihrer Vielfachheit mithilfe geeigneter Verfahren: Ausklammern, Anwenden binomischer Formeln, systematisches Probieren, Polynomdivision und Substitution. Sie stellen den Funktionsterm vollständig faktorisiert dar“.",
+   "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/bos/12/mathematik/abu-s-w-gh-iw",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "LehrplanPLUS Bayern, Berufsoberschule 12, Mathematik: „ermitteln Nullstellen ganzrationaler Funktionen samt ihrer Vielfachheit mithilfe geeigneter Verfahren: Ausklammern, Anwenden binomischer Formeln, systematisches Probieren, Polynomdivision und Substitution. Sie stellen den Funktionsterm vollständig faktorisiert dar“. https://www.lehrplanplus.bayern.de/fachlehrplan/bos/12/mathematik/abu-s-w-gh-iw (gelesen am 26.12.2026)."
+   ],
+   "formula": "Teorema de las raíces racionales: toda raíz r/q irreducible cumple r | término independiente y q | coeficiente principal; se divide por (q·x − r).",
+   "verificado_el": "2026-12-26",
+   "modulo": "raices_polinomio",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "p": "1 -6 11 -6"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz1": 1,
+      "raiz2": 2,
+      "raiz3": 3,
+      "contenido": 1,
+      "n_distintas": 3,
+      "grado_resto": 0
+     },
+     "origen": "(x−1)(x−2)(x−3) desarrollado a mano"
+    },
+    {
+     "entrada": {
+      "p": "2 -3 -11 6"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz1": -2,
+      "raiz2": 0.5,
+      "raiz3": 3,
+      "n_factores": 3,
+      "grado_resto": 0
+     },
+     "origen": "(x+2)(x−3)(2x−1) = (x²−x−6)(2x−1) = 2x³−3x²−11x+6"
+    },
+    {
+     "entrada": {
+      "p": "1 -3 0 4"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz1": -1,
+      "raiz2": 2,
+      "raiz3": 2,
+      "n_distintas": 2
+     },
+     "origen": "Raíz doble: (x+1)(x−2)² = x³−3x²+4"
+    },
+    {
+     "entrada": {
+      "p": "3 0 0 -24"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "raiz1": 2,
+      "contenido": 3,
+      "grado_resto": 2,
+      "n_factores": 2
+     },
+     "origen": "3(x³−8) = 3(x−2)(x²+2x+4)"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0 0 4"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "contenido": 1,
+      "grado_resto": 4,
+      "n_factores": 2
+     },
+     "origen": "Caso límite sin raíces: x⁴+4 = (x²−2x+2)(x²+2x+2) (identidad de Sophie Germain)"
+    },
+    {
+     "entrada": {
+      "p": "4 0 -4 0 0"
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "raiz1": -1,
+      "raiz2": 0,
+      "raiz3": 0,
+      "raiz4": 1,
+      "contenido": 4,
+      "n_distintas": 3
+     },
+     "origen": "4x²(x−1)(x+1): raíz 0 doble"
+    },
+    {
+     "entrada": {
+      "p": "-2 2 4 0"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz1": -1,
+      "raiz2": 0,
+      "raiz3": 2,
+      "contenido": -2
+     },
+     "origen": "−2x(x²−x−2) = −2x(x−2)(x+1); coeficiente principal negativo"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0 -2"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "grado_resto": 3,
+      "n_factores": 1
+     },
+     "origen": "Caso límite irreducible: ±1 y ±2 no anulan x³−2"
+    }
+   ],
+   "calculadora": "raices_polinomio",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "raices_polinomio__en-gb",
+   "descripcion": "Rational roots and factorised form of a cubic or quartic polynomial.",
+   "fuente": "Department for Education, GCE AS and A level mathematics subject content, B6: «Manipulate polynomials algebraically, including expanding brackets and collecting like terms, factorisation and simple algebraic division; use of the factor theorem».",
+   "url_fuente": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, GCE AS and A level mathematics subject content, B6: «Manipulate polynomials algebraically, including expanding brackets and collecting like terms, factorisation and simple algebraic division; use of the factor theorem». https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf (read 26/12/2026)."
+   ],
+   "formula": "Teorema de las raíces racionales: toda raíz r/q irreducible cumple r | término independiente y q | coeficiente principal; se divide por (q·x − r).",
+   "verificado_el": "2026-12-26",
+   "modulo": "raices_polinomio",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "p": "1 -6 11 -6"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz1": 1,
+      "raiz2": 2,
+      "raiz3": 3,
+      "contenido": 1,
+      "n_distintas": 3,
+      "grado_resto": 0
+     },
+     "origen": "(x−1)(x−2)(x−3) desarrollado a mano"
+    },
+    {
+     "entrada": {
+      "p": "2 -3 -11 6"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz1": -2,
+      "raiz2": 0.5,
+      "raiz3": 3,
+      "n_factores": 3,
+      "grado_resto": 0
+     },
+     "origen": "(x+2)(x−3)(2x−1) = (x²−x−6)(2x−1) = 2x³−3x²−11x+6"
+    },
+    {
+     "entrada": {
+      "p": "1 -3 0 4"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz1": -1,
+      "raiz2": 2,
+      "raiz3": 2,
+      "n_distintas": 2
+     },
+     "origen": "Raíz doble: (x+1)(x−2)² = x³−3x²+4"
+    },
+    {
+     "entrada": {
+      "p": "3 0 0 -24"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "raiz1": 2,
+      "contenido": 3,
+      "grado_resto": 2,
+      "n_factores": 2
+     },
+     "origen": "3(x³−8) = 3(x−2)(x²+2x+4)"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0 0 4"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "contenido": 1,
+      "grado_resto": 4,
+      "n_factores": 2
+     },
+     "origen": "Caso límite sin raíces: x⁴+4 = (x²−2x+2)(x²+2x+2) (identidad de Sophie Germain)"
+    },
+    {
+     "entrada": {
+      "p": "4 0 -4 0 0"
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "raiz1": -1,
+      "raiz2": 0,
+      "raiz3": 0,
+      "raiz4": 1,
+      "contenido": 4,
+      "n_distintas": 3
+     },
+     "origen": "4x²(x−1)(x+1): raíz 0 doble"
+    },
+    {
+     "entrada": {
+      "p": "-2 2 4 0"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz1": -1,
+      "raiz2": 0,
+      "raiz3": 2,
+      "contenido": -2
+     },
+     "origen": "−2x(x²−x−2) = −2x(x−2)(x+1); coeficiente principal negativo"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0 -2"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "grado_resto": 3,
+      "n_factores": 1
+     },
+     "origen": "Caso límite irreducible: ±1 y ±2 no anulan x³−2"
+    }
+   ],
+   "calculadora": "raices_polinomio",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "raices_polinomio__en-us",
+   "descripcion": "Rational zeros and factored form of a cubic or quartic polynomial.",
+   "fuente": "California Department of Education, California Common Core State Standards: Mathematics, A-APR.3: «Identify zeros of polynomials when suitable factorizations are available, and use the zeros to construct a rough graph of the function defined by the polynomial».",
+   "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "California Department of Education, California Common Core State Standards: Mathematics, A-APR.3: «Identify zeros of polynomials when suitable factorizations are available, and use the zeros to construct a rough graph of the function defined by the polynomial». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf (read 12/26/2026).",
+    "California Common Core State Standards: Mathematics, A-APR.2: «Know and apply the Remainder Theorem: For a polynomial p(x) and a number a, the remainder on division by x – a is p(a), so p(a) = 0 if and only if (x – a) is a factor of p(x)». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf (read 12/26/2026)."
+   ],
+   "formula": "Teorema de las raíces racionales: toda raíz r/q irreducible cumple r | término independiente y q | coeficiente principal; se divide por (q·x − r).",
+   "verificado_el": "2026-12-26",
+   "modulo": "raices_polinomio",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "p": "1 -6 11 -6"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz1": 1,
+      "raiz2": 2,
+      "raiz3": 3,
+      "contenido": 1,
+      "n_distintas": 3,
+      "grado_resto": 0
+     },
+     "origen": "(x−1)(x−2)(x−3) desarrollado a mano"
+    },
+    {
+     "entrada": {
+      "p": "2 -3 -11 6"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz1": -2,
+      "raiz2": 0.5,
+      "raiz3": 3,
+      "n_factores": 3,
+      "grado_resto": 0
+     },
+     "origen": "(x+2)(x−3)(2x−1) = (x²−x−6)(2x−1) = 2x³−3x²−11x+6"
+    },
+    {
+     "entrada": {
+      "p": "1 -3 0 4"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz1": -1,
+      "raiz2": 2,
+      "raiz3": 2,
+      "n_distintas": 2
+     },
+     "origen": "Raíz doble: (x+1)(x−2)² = x³−3x²+4"
+    },
+    {
+     "entrada": {
+      "p": "3 0 0 -24"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "raiz1": 2,
+      "contenido": 3,
+      "grado_resto": 2,
+      "n_factores": 2
+     },
+     "origen": "3(x³−8) = 3(x−2)(x²+2x+4)"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0 0 4"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "contenido": 1,
+      "grado_resto": 4,
+      "n_factores": 2
+     },
+     "origen": "Caso límite sin raíces: x⁴+4 = (x²−2x+2)(x²+2x+2) (identidad de Sophie Germain)"
+    },
+    {
+     "entrada": {
+      "p": "4 0 -4 0 0"
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "raiz1": -1,
+      "raiz2": 0,
+      "raiz3": 0,
+      "raiz4": 1,
+      "contenido": 4,
+      "n_distintas": 3
+     },
+     "origen": "4x²(x−1)(x+1): raíz 0 doble"
+    },
+    {
+     "entrada": {
+      "p": "-2 2 4 0"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz1": -1,
+      "raiz2": 0,
+      "raiz3": 2,
+      "contenido": -2
+     },
+     "origen": "−2x(x²−x−2) = −2x(x−2)(x+1); coeficiente principal negativo"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0 -2"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "grado_resto": 3,
+      "n_factores": 1
+     },
+     "origen": "Caso límite irreducible: ±1 y ±2 no anulan x³−2"
+    }
+   ],
+   "calculadora": "raices_polinomio",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "raices_polinomio__fr",
+   "descripcion": "Racines rationnelles et factorisation d’un polynôme de degré 3 ou 4.",
+   "fuente": "Programme d’enseignement optionnel de mathématiques expertes de terminale générale, Équations polynomiales, capacités attendues : « Factoriser un polynôme dont une racine est connue » ; Arithmétique, problèmes possibles : « Détermination des racines rationnelles d’un polynôme à coefficients entiers ».",
+   "url_fuente": "https://eduscol.education.fr/document/24574/download",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Programme d’enseignement optionnel de mathématiques expertes de terminale générale, Équations polynomiales, capacités attendues : « Factoriser un polynôme dont une racine est connue » ; Arithmétique, problèmes possibles : « Détermination des racines rationnelles d’un polynôme à coefficients entiers ». https://eduscol.education.fr/document/24574/download (lu le 26/12/2026)."
+   ],
+   "formula": "Teorema de las raíces racionales: toda raíz r/q irreducible cumple r | término independiente y q | coeficiente principal; se divide por (q·x − r).",
+   "verificado_el": "2026-12-26",
+   "modulo": "raices_polinomio",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "p": "1 -6 11 -6"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz1": 1,
+      "raiz2": 2,
+      "raiz3": 3,
+      "contenido": 1,
+      "n_distintas": 3,
+      "grado_resto": 0
+     },
+     "origen": "(x−1)(x−2)(x−3) desarrollado a mano"
+    },
+    {
+     "entrada": {
+      "p": "2 -3 -11 6"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz1": -2,
+      "raiz2": 0.5,
+      "raiz3": 3,
+      "n_factores": 3,
+      "grado_resto": 0
+     },
+     "origen": "(x+2)(x−3)(2x−1) = (x²−x−6)(2x−1) = 2x³−3x²−11x+6"
+    },
+    {
+     "entrada": {
+      "p": "1 -3 0 4"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz1": -1,
+      "raiz2": 2,
+      "raiz3": 2,
+      "n_distintas": 2
+     },
+     "origen": "Raíz doble: (x+1)(x−2)² = x³−3x²+4"
+    },
+    {
+     "entrada": {
+      "p": "3 0 0 -24"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "raiz1": 2,
+      "contenido": 3,
+      "grado_resto": 2,
+      "n_factores": 2
+     },
+     "origen": "3(x³−8) = 3(x−2)(x²+2x+4)"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0 0 4"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "contenido": 1,
+      "grado_resto": 4,
+      "n_factores": 2
+     },
+     "origen": "Caso límite sin raíces: x⁴+4 = (x²−2x+2)(x²+2x+2) (identidad de Sophie Germain)"
+    },
+    {
+     "entrada": {
+      "p": "4 0 -4 0 0"
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "raiz1": -1,
+      "raiz2": 0,
+      "raiz3": 0,
+      "raiz4": 1,
+      "contenido": 4,
+      "n_distintas": 3
+     },
+     "origen": "4x²(x−1)(x+1): raíz 0 doble"
+    },
+    {
+     "entrada": {
+      "p": "-2 2 4 0"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz1": -1,
+      "raiz2": 0,
+      "raiz3": 2,
+      "contenido": -2
+     },
+     "origen": "−2x(x²−x−2) = −2x(x−2)(x+1); coeficiente principal negativo"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0 -2"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "grado_resto": 3,
+      "n_factores": 1
+     },
+     "origen": "Caso límite irreducible: ±1 y ±2 no anulan x³−2"
+    }
+   ],
+   "calculadora": "raices_polinomio",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "raices_polinomio__it",
+   "descripcion": "Radici razionali e scomposizione di un polinomio di terzo o quarto grado.",
+   "fuente": "Indicazioni nazionali per i licei (DM 211/2010), Matematica, secondo biennio, Aritmetica e algebra: «Lo studente apprenderà a fattorizzare semplici polinomi, saprà eseguire semplici casi di divisione con resto fra due polinomi».",
+   "url_fuente": "https://www.indire.it/lucabas/lkmw_file/licei2010/indicazioni_nuovo_impaginato/_decreto_indicazioni_nazionali.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Indicazioni nazionali per i licei (DM 211/2010), Matematica, secondo biennio, Aritmetica e algebra: «Lo studente apprenderà a fattorizzare semplici polinomi, saprà eseguire semplici casi di divisione con resto fra due polinomi». https://www.indire.it/lucabas/lkmw_file/licei2010/indicazioni_nuovo_impaginato/_decreto_indicazioni_nazionali.pdf (letto il 26/12/2026)."
+   ],
+   "formula": "Teorema de las raíces racionales: toda raíz r/q irreducible cumple r | término independiente y q | coeficiente principal; se divide por (q·x − r).",
+   "verificado_el": "2026-12-26",
+   "modulo": "raices_polinomio",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "p": "1 -6 11 -6"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz1": 1,
+      "raiz2": 2,
+      "raiz3": 3,
+      "contenido": 1,
+      "n_distintas": 3,
+      "grado_resto": 0
+     },
+     "origen": "(x−1)(x−2)(x−3) desarrollado a mano"
+    },
+    {
+     "entrada": {
+      "p": "2 -3 -11 6"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz1": -2,
+      "raiz2": 0.5,
+      "raiz3": 3,
+      "n_factores": 3,
+      "grado_resto": 0
+     },
+     "origen": "(x+2)(x−3)(2x−1) = (x²−x−6)(2x−1) = 2x³−3x²−11x+6"
+    },
+    {
+     "entrada": {
+      "p": "1 -3 0 4"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz1": -1,
+      "raiz2": 2,
+      "raiz3": 2,
+      "n_distintas": 2
+     },
+     "origen": "Raíz doble: (x+1)(x−2)² = x³−3x²+4"
+    },
+    {
+     "entrada": {
+      "p": "3 0 0 -24"
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "raiz1": 2,
+      "contenido": 3,
+      "grado_resto": 2,
+      "n_factores": 2
+     },
+     "origen": "3(x³−8) = 3(x−2)(x²+2x+4)"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0 0 4"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "contenido": 1,
+      "grado_resto": 4,
+      "n_factores": 2
+     },
+     "origen": "Caso límite sin raíces: x⁴+4 = (x²−2x+2)(x²+2x+2) (identidad de Sophie Germain)"
+    },
+    {
+     "entrada": {
+      "p": "4 0 -4 0 0"
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "raiz1": -1,
+      "raiz2": 0,
+      "raiz3": 0,
+      "raiz4": 1,
+      "contenido": 4,
+      "n_distintas": 3
+     },
+     "origen": "4x²(x−1)(x+1): raíz 0 doble"
+    },
+    {
+     "entrada": {
+      "p": "-2 2 4 0"
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "raiz1": -1,
+      "raiz2": 0,
+      "raiz3": 2,
+      "contenido": -2
+     },
+     "origen": "−2x(x²−x−2) = −2x(x−2)(x+1); coeficiente principal negativo"
+    },
+    {
+     "entrada": {
+      "p": "1 0 0 -2"
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "grado_resto": 3,
+      "n_factores": 1
+     },
+     "origen": "Caso límite irreducible: ±1 y ±2 no anulan x³−2"
+    }
+   ],
+   "calculadora": "raices_polinomio",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "temperatura_equilibrio_mezcla",
+   "descripcion": "Temperatura de equilibrio al mezclar dos cuerpos o líquidos.",
+   "fuente": "Junta de Andalucía, Orden de 30 de mayo de 2023 (currículo de la ESO, BOJA n.º 104), Física y Química, saber FYQ.4.C.4: «Aplicación del concepto de equilibrio térmico al cálculo del valor de la energía transferida entre cuerpos a distinta temperatura y al valor de la temperatura de equilibrio para resolver problemas sencillos en situaciones de la vida cotidiana»",
+   "url_fuente": "https://www.juntadeandalucia.es/eboja/2023/104/BOJA23-104-00289-9727-01_00284752.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Junta de Andalucía, Orden de 30 de mayo de 2023 (currículo de la ESO, BOJA n.º 104), Física y Química, saber FYQ.4.C.4: «Aplicación del concepto de equilibrio térmico al cálculo del valor de la energía transferida entre cuerpos a distinta temperatura y al valor de la temperatura de equilibrio para resolver problemas sencillos en situaciones de la vida cotidiana». https://www.juntadeandalucia.es/eboja/2023/104/BOJA23-104-00289-9727-01_00284752.pdf (leído el 26/12/2026)."
+   ],
+   "formula": "Tf = (m1·c1·T1 + m2·c2·T2) / (m1·c1 + m2·c2)",
+   "verificado_el": "2026-12-26",
+   "modulo": "temperatura_equilibrio_mezcla",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "m1": 1,
+      "c1": 4000,
+      "t1": 80,
+      "m2": 2,
+      "c2": 1000,
+      "t2": 20
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "calor": 80000,
+      "kj": 80,
+      "dt1": -20,
+      "dt2": 40
+     },
+     "origen": "A mano: (4000·80 + 2000·20)/6000 = 360000/6000 = 60 °C; Q = 4000·20 = 80000 J"
+    },
+    {
+     "entrada": {
+      "m1": 1,
+      "c1": 4200,
+      "t1": 90,
+      "m2": 1,
+      "c2": 4200,
+      "t2": 10
+     },
+     "esperado": 50,
+     "esperado_detalle": {
+      "calor": 168000,
+      "dt1": -40
+     },
+     "origen": "A mano: mismas masas y c, media 50 °C; Q = 4200·40"
+    },
+    {
+     "entrada": {
+      "m1": 3,
+      "c1": 1000,
+      "t1": 0,
+      "m2": 1,
+      "c2": 1000,
+      "t2": 100
+     },
+     "esperado": 25,
+     "esperado_detalle": {
+      "calor": -75000,
+      "dt2": -75
+     },
+     "origen": "A mano: 100000/4000 = 25 °C; el cuerpo 1 recibe 3000·25 = 75000 J"
+    },
+    {
+     "entrada": {
+      "m1": 0.5,
+      "c1": 400,
+      "t1": 200,
+      "m2": 2,
+      "c2": 4000,
+      "t2": 15
+     },
+     "esperado": 19.51219512195122,
+     "esperado_detalle": {
+      "capacidad1": 200,
+      "capacidad2": 8000
+     },
+     "origen": "A mano: (200·200 + 8000·15)/8200 = 160000/8200 = 19,512195 °C"
+    },
+    {
+     "entrada": {
+      "m1": 2,
+      "c1": 900,
+      "t1": 30,
+      "m2": 1,
+      "c2": 500,
+      "t2": 30
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "calor": 0
+     },
+     "origen": "Caso límite: misma temperatura inicial, no hay intercambio"
+    },
+    {
+     "entrada": {
+      "m1": 1,
+      "c1": 2000,
+      "t1": -10,
+      "m2": 1,
+      "c2": 2000,
+      "t2": -30
+     },
+     "esperado": -20,
+     "esperado_detalle": {
+      "kj": 20
+     },
+     "origen": "Temperaturas negativas: media −20 °C; Q = 2000·10 = 20000 J"
+    }
+   ]
+  },
+  {
+   "id": "temperatura_equilibrio_mezcla__de",
+   "descripcion": "Mischungstemperatur zweier Körper oder Flüssigkeiten.",
+   "fuente": "LehrplanPLUS Bayern, Realschule Physik 9 (Wahlpflichtfächergruppe I): „treffen mithilfe des Erwärmungsgesetzes und des Mischungsgesetzes quantitative Voraussagen zu alltäglichen Fragestellungen“; Inhalte: „Energieaustausch bei Körpern mit unterschiedlichen Temperaturen, Mischungsgesetz“",
+   "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/9/physik/wpfg1",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "LehrplanPLUS Bayern, Realschule Physik 9 (Wahlpflichtfächergruppe I): „treffen mithilfe des Erwärmungsgesetzes und des Mischungsgesetzes quantitative Voraussagen zu alltäglichen Fragestellungen“; Inhalte: „Energieaustausch bei Körpern mit unterschiedlichen Temperaturen, Mischungsgesetz“. https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/9/physik/wpfg1 (gelesen am 26.12.2026)."
+   ],
+   "formula": "Tf = (m1·c1·T1 + m2·c2·T2) / (m1·c1 + m2·c2)",
+   "verificado_el": "2026-12-26",
+   "modulo": "temperatura_equilibrio_mezcla",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "m1": 1,
+      "c1": 4000,
+      "t1": 80,
+      "m2": 2,
+      "c2": 1000,
+      "t2": 20
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "calor": 80000,
+      "kj": 80,
+      "dt1": -20,
+      "dt2": 40
+     },
+     "origen": "A mano: (4000·80 + 2000·20)/6000 = 360000/6000 = 60 °C; Q = 4000·20 = 80000 J"
+    },
+    {
+     "entrada": {
+      "m1": 1,
+      "c1": 4200,
+      "t1": 90,
+      "m2": 1,
+      "c2": 4200,
+      "t2": 10
+     },
+     "esperado": 50,
+     "esperado_detalle": {
+      "calor": 168000,
+      "dt1": -40
+     },
+     "origen": "A mano: mismas masas y c, media 50 °C; Q = 4200·40"
+    },
+    {
+     "entrada": {
+      "m1": 3,
+      "c1": 1000,
+      "t1": 0,
+      "m2": 1,
+      "c2": 1000,
+      "t2": 100
+     },
+     "esperado": 25,
+     "esperado_detalle": {
+      "calor": -75000,
+      "dt2": -75
+     },
+     "origen": "A mano: 100000/4000 = 25 °C; el cuerpo 1 recibe 3000·25 = 75000 J"
+    },
+    {
+     "entrada": {
+      "m1": 0.5,
+      "c1": 400,
+      "t1": 200,
+      "m2": 2,
+      "c2": 4000,
+      "t2": 15
+     },
+     "esperado": 19.51219512195122,
+     "esperado_detalle": {
+      "capacidad1": 200,
+      "capacidad2": 8000
+     },
+     "origen": "A mano: (200·200 + 8000·15)/8200 = 160000/8200 = 19,512195 °C"
+    },
+    {
+     "entrada": {
+      "m1": 2,
+      "c1": 900,
+      "t1": 30,
+      "m2": 1,
+      "c2": 500,
+      "t2": 30
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "calor": 0
+     },
+     "origen": "Caso límite: misma temperatura inicial, no hay intercambio"
+    },
+    {
+     "entrada": {
+      "m1": 1,
+      "c1": 2000,
+      "t1": -10,
+      "m2": 1,
+      "c2": 2000,
+      "t2": -30
+     },
+     "esperado": -20,
+     "esperado_detalle": {
+      "kj": 20
+     },
+     "origen": "Temperaturas negativas: media −20 °C; Q = 2000·10 = 20000 J"
+    }
+   ],
+   "calculadora": "temperatura_equilibrio_mezcla",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "temperatura_equilibrio_mezcla__en-us",
+   "descripcion": "Final temperature when two objects or liquids reach thermal equilibrium.",
+   "fuente": "Massachusetts Department of Elementary and Secondary Education, Science and Technology/Engineering Curriculum Framework (2016), HS-PS3-4a (Introductory Physics): “the transfer of thermal energy from higher-temperature objects to lower-temperature objects results in thermal equilibrium [...] temperature changes necessary to achieve thermal equilibrium depend on the specific heat values of the two substances”; clarification: “Energy changes should be described both quantitatively in a single phase (Q = mc∆T)”",
+   "url_fuente": "https://www.doe.mass.edu/frameworks/scitech/2016-04.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Massachusetts Department of Elementary and Secondary Education, Science and Technology/Engineering Curriculum Framework (2016), HS-PS3-4a (Introductory Physics): “the transfer of thermal energy from higher-temperature objects to lower-temperature objects results in thermal equilibrium [...] temperature changes necessary to achieve thermal equilibrium depend on the specific heat values of the two substances”; clarification: “Energy changes should be described both quantitatively in a single phase (Q = mc∆T)”. https://www.doe.mass.edu/frameworks/scitech/2016-04.pdf (read on December 26, 2026)."
+   ],
+   "formula": "Tf = (m1·c1·T1 + m2·c2·T2) / (m1·c1 + m2·c2)",
+   "verificado_el": "2026-12-26",
+   "modulo": "temperatura_equilibrio_mezcla",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "m1": 1,
+      "c1": 4000,
+      "t1": 80,
+      "m2": 2,
+      "c2": 1000,
+      "t2": 20
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "calor": 80000,
+      "kj": 80,
+      "dt1": -20,
+      "dt2": 40
+     },
+     "origen": "A mano: (4000·80 + 2000·20)/6000 = 360000/6000 = 60 °C; Q = 4000·20 = 80000 J"
+    },
+    {
+     "entrada": {
+      "m1": 1,
+      "c1": 4200,
+      "t1": 90,
+      "m2": 1,
+      "c2": 4200,
+      "t2": 10
+     },
+     "esperado": 50,
+     "esperado_detalle": {
+      "calor": 168000,
+      "dt1": -40
+     },
+     "origen": "A mano: mismas masas y c, media 50 °C; Q = 4200·40"
+    },
+    {
+     "entrada": {
+      "m1": 3,
+      "c1": 1000,
+      "t1": 0,
+      "m2": 1,
+      "c2": 1000,
+      "t2": 100
+     },
+     "esperado": 25,
+     "esperado_detalle": {
+      "calor": -75000,
+      "dt2": -75
+     },
+     "origen": "A mano: 100000/4000 = 25 °C; el cuerpo 1 recibe 3000·25 = 75000 J"
+    },
+    {
+     "entrada": {
+      "m1": 0.5,
+      "c1": 400,
+      "t1": 200,
+      "m2": 2,
+      "c2": 4000,
+      "t2": 15
+     },
+     "esperado": 19.51219512195122,
+     "esperado_detalle": {
+      "capacidad1": 200,
+      "capacidad2": 8000
+     },
+     "origen": "A mano: (200·200 + 8000·15)/8200 = 160000/8200 = 19,512195 °C"
+    },
+    {
+     "entrada": {
+      "m1": 2,
+      "c1": 900,
+      "t1": 30,
+      "m2": 1,
+      "c2": 500,
+      "t2": 30
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "calor": 0
+     },
+     "origen": "Caso límite: misma temperatura inicial, no hay intercambio"
+    },
+    {
+     "entrada": {
+      "m1": 1,
+      "c1": 2000,
+      "t1": -10,
+      "m2": 1,
+      "c2": 2000,
+      "t2": -30
+     },
+     "esperado": -20,
+     "esperado_detalle": {
+      "kj": 20
+     },
+     "origen": "Temperaturas negativas: media −20 °C; Q = 2000·10 = 20000 J"
+    }
+   ],
+   "calculadora": "temperatura_equilibrio_mezcla",
+   "idioma": "en-us",
+   "pais": "US"
   }
  ]
 }

@@ -1,0 +1,150 @@
+{
+ "formula": {
+  "id": "ondas_estacionarias_cuerda_tubo__de",
+  "descripcion": "Harmonische einer Saite sowie offener und einseitig geschlossener Rohre.",
+  "fuente": "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Physik: „Anwenden der Interferenz auf stehende transversale Wellen“ (schwingende Saite, Blasinstrumente; festes und loses Ende, Bäuche und Knoten, Wellenlängenbestimmung)",
+  "url_fuente": "https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Physik: „Anwenden der Interferenz auf stehende transversale Wellen“ (schwingende Saite, Blasinstrumente; festes und loses Ende, Bäuche und Knoten, Wellenlängenbestimmung). https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso (gelesen am 26.12.2026).",
+   "Liu und O’Farrell, NASA Contractor Report 4652, 1995: «When both ends of a pipe are open or closed, standing waves form […] based on a wavelength corresponding to twice the length of the pipe». https://ntrs.nasa.gov/citations/19950017797 (gelesen am 26.12.2026).",
+   "Vitarius et al., «Acoustic Wave Propagation in Pressure Sense Lines», NASA: «The resonance condition for a tube opened at one end is (2n + 1)v/4L = f». https://ntrs.nasa.gov/citations/20030068126 (gelesen am 26.12.2026)."
+  ],
+  "formula": "Cuerda y tubo abierto: f_n = n·v/(2L). Tubo cerrado por un extremo: f_n = n·v/(4L), n impar",
+  "verificado_el": "2026-12-26",
+  "modulo": "ondas_estacionarias_cuerda_tubo",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "tipo": "s",
+     "largo": 0.5,
+     "v": 340,
+     "n": 1
+    },
+    "esperado": 340.0,
+    "origen": "A mano: f1 = 340/(2·0,5) = 340 Hz; λ = 2L = 1 m",
+    "esperado_detalle": {
+     "f1": 340.0,
+     "lam": 1.0,
+     "nodos": 2,
+     "vientres": 1
+    }
+   },
+   {
+    "entrada": {
+     "tipo": "s",
+     "largo": 1,
+     "v": 100,
+     "n": 3
+    },
+    "esperado": 150.0,
+    "origen": "A mano: f1 = 100/2 = 50 Hz; f3 = 150 Hz; λ = 2/3 m",
+    "esperado_detalle": {
+     "f1": 50.0,
+     "lam": 0.6667,
+     "nodos": 4,
+     "vientres": 3
+    }
+   },
+   {
+    "entrada": {
+     "tipo": "a",
+     "largo": 0.5,
+     "v": 340,
+     "n": 2
+    },
+    "esperado": 680.0,
+    "origen": "A mano: tubo abierto f2 = 2·340/(2·0,5) = 680 Hz; λ = 0,5 m",
+    "esperado_detalle": {
+     "lam": 0.5,
+     "nodos": 2,
+     "vientres": 3
+    }
+   },
+   {
+    "entrada": {
+     "tipo": "c",
+     "largo": 0.5,
+     "v": 340,
+     "n": 1
+    },
+    "esperado": 170.0,
+    "origen": "A mano: tubo cerrado f1 = 340/(4·0,5) = 170 Hz; λ = 4L = 2 m",
+    "esperado_detalle": {
+     "lam": 2.0,
+     "nodos": 1,
+     "vientres": 1
+    }
+   },
+   {
+    "entrada": {
+     "tipo": "c",
+     "largo": 0.85,
+     "v": 340,
+     "n": 3
+    },
+    "esperado": 300.0,
+    "origen": "A mano: f1 = 340/3,4 = 100 Hz; f3 = 300 Hz; λ = 340/300 = 1,1333 m",
+    "esperado_detalle": {
+     "f1": 100.0,
+     "lam": 1.1333,
+     "nodos": 2,
+     "vientres": 2
+    }
+   },
+   {
+    "entrada": {
+     "tipo": "a",
+     "largo": 1.7,
+     "v": 340,
+     "n": 5
+    },
+    "esperado": 500.0,
+    "origen": "A mano: f1 = 340/3,4 = 100 Hz; f5 = 500 Hz; λ = 0,68 m",
+    "esperado_detalle": {
+     "lam": 0.68
+    }
+   },
+   {
+    "entrada": {
+     "tipo": "s",
+     "largo": 2,
+     "v": 200,
+     "n": 10
+    },
+    "esperado": 500.0,
+    "origen": "A mano: f1 = 200/4 = 50 Hz; f10 = 500 Hz; 11 nodos",
+    "esperado_detalle": {
+     "nodos": 11,
+     "vientres": 10
+    }
+   }
+  ],
+  "calculadora": "ondas_estacionarias_cuerda_tubo",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-ondas-estacionarias-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "ondas_estacionarias_cuerda_tubo__de",
+  "slug": "stehende-wellen-rechner",
+  "titulo_provisional": "Stehende-Wellen-Rechner für Saite und Rohr",
+  "palabras_clave": [
+   "stehende wellen rechner",
+   "eigenfrequenz saite berechnen",
+   "grundfrequenz gedacktes rohr",
+   "offenes rohr oberschwingungen formel",
+   "knoten und bäuche stehende welle",
+   "stehende wellen aufgaben oberstufe"
+  ],
+  "grupo": "ondas_estacionarias_cuerda_tubo",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": []
+}

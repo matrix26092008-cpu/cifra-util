@@ -1,0 +1,130 @@
+{
+ "formula": {
+  "id": "campo_magnetico_conductor_solenoide__de",
+  "descripcion": "Magnetische Flussdichte eines geraden Leiters, einer Leiterschleife und einer langen Spule.",
+  "fuente": "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Physik: „Feld um einen geraden stromdurchflossenen Leiter“, „Flussdichte im Innenraum einer langen schlanken Spule B = μ0·μr·N·I/l“",
+  "url_fuente": "https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Physik: „Feld um einen geraden stromdurchflossenen Leiter“, „Flussdichte im Innenraum einer langen schlanken Spule B = μ0·μr·N·I/l“. https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso (gelesen am 26.12.2026).",
+   "Hessisches Kultusministerium, Kerncurriculum gymnasiale Oberstufe Physik, Q1.2: „Feld eines geraden Leiters und einer stromdurchflossenen langen Spule“, „Flussdichte im Inneren einer langen Spule“. https://www.fortbildung.kultus.hessen.de/sites/kultus.hessen.de/files/2025-10/kernkurriculum_gymnasiale_oberstufe-physik.pdf (gelesen am 26.12.2026).",
+   "NIST, CODATA, magnetische Feldkonstante: 1,256 637 061 27·10^-6 N A^-2. https://physics.nist.gov/cgi-bin/cuu/Value?mu0 (gelesen am 26.12.2026).",
+   "Simpson, Lane, Immer und Youngquist, «Simple Analytic Expressions for the Magnetic Field of a Circular Current Loop», NASA, 2001 (Feld auf der Achse der Leiterschleife). https://ntrs.nasa.gov/citations/20010038494 (gelesen am 26.12.2026)."
+  ],
+  "formula": "Hilo: B = μ0·I/(2π·d). Espira (centro): B = μ0·N·I/(2R). Solenoide: B = μ0·μr·N·I/L",
+  "verificado_el": "2026-12-26",
+  "modulo": "campo_magnetico_conductor_solenoide",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "h",
+     "i": 5,
+     "d": 10
+    },
+    "esperado": 10.0,
+    "origen": "A mano: mu0/(2·pi) ≈ 2·10^-7; 2·10^-7·5/0,10 = 10^-5 T = 10 µT",
+    "esperado_detalle": {
+     "B_uT": 10.0,
+     "B_mT": 0.01
+    }
+   },
+   {
+    "entrada": {
+     "modo": "h",
+     "i": 20,
+     "d": 2
+    },
+    "esperado": 200.0,
+    "origen": "A mano: 2·10^-7·20/0,02 = 2·10^-4 T = 200 µT"
+   },
+   {
+    "entrada": {
+     "modo": "e",
+     "i": 5,
+     "radio": 10,
+     "espiras": 1
+    },
+    "esperado": 31.4159,
+    "origen": "A mano: mu0·I/(2R) = 4·pi·10^-7·5/0,20 = pi·10^-5 T = 31,416 µT"
+   },
+   {
+    "entrada": {
+     "modo": "e",
+     "i": 2,
+     "radio": 5,
+     "espiras": 50
+    },
+    "esperado": 1256.637,
+    "origen": "A mano: 4·pi·10^-7·50·2/0,10 = 4·pi·10^-4 T = 1256,637 µT"
+   },
+   {
+    "entrada": {
+     "modo": "s",
+     "i": 2,
+     "espiras": 500,
+     "largo": 25,
+     "mur": 1
+    },
+    "esperado": 5026.548,
+    "origen": "A mano: n = 500/0,25 = 2000 m^-1; 4·pi·10^-7·2000·2 = 5026,548 µT",
+    "esperado_detalle": {
+     "n": 2000.0,
+     "B_mT": 5.0265
+    }
+   },
+   {
+    "entrada": {
+     "modo": "s",
+     "i": 1,
+     "espiras": 1000,
+     "largo": 50
+    },
+    "esperado": 2513.274,
+    "origen": "A mano: n = 2000 m^-1; 4·pi·10^-7·2000 = 2513,274 µT; mur = 1 por defecto",
+    "esperado_detalle": {
+     "n": 2000.0
+    }
+   },
+   {
+    "entrada": {
+     "modo": "s",
+     "i": 0.5,
+     "espiras": 100,
+     "largo": 20,
+     "mur": 200
+    },
+    "esperado": 62831.853,
+    "origen": "A mano: n = 500 m^-1; 4·pi·10^-7·200·500·0,5 = 0,02·pi T = 62831,853 µT",
+    "esperado_detalle": {
+     "B_mT": 62.8319
+    }
+   }
+  ],
+  "calculadora": "campo_magnetico_conductor_solenoide",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-campo-magnetico-hilo-solenoide-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "campo_magnetico_conductor_solenoide__de",
+  "slug": "magnetfeld-leiter-spule-rechner",
+  "titulo_provisional": "Magnetfeld-Rechner: gerader Leiter, Leiterschleife und Spule",
+  "palabras_clave": [
+   "magnetfeld spule berechnen",
+   "magnetische flussdichte spule rechner",
+   "magnetfeld gerader leiter berechnen",
+   "flussdichte lange spule formel",
+   "magnetfeld leiterschleife mittelpunkt",
+   "magnetfeld rechner physik oberstufe"
+  ],
+  "grupo": "campo_magnetico_conductor_solenoide",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": []
+}
