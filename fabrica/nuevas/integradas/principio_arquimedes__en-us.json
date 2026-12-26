@@ -1,0 +1,135 @@
+{
+ "formula": {
+  "id": "principio_arquimedes__en-us",
+  "descripcion": "Buoyant force, apparent weight and floating by Archimedes’ principle.",
+  "fuente": "Texas Education Agency, 19 TAC §127.408 (Fluid Mechanics, adopted 2025, implemented from 2025-2026), (c)(8): “calculate the buoyant force of floating and submerged objects according to Archimedes’ principle”",
+  "url_fuente": "https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Texas Education Agency, 19 TAC §127.408 (Fluid Mechanics, adopted 2025, implemented from 2025-2026), (c)(8): “calculate the buoyant force of floating and submerged objects according to Archimedes’ principle”. https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf (read on December 26, 2026).",
+   "NIST, CODATA: standard acceleration of gravity 9.80665 m/s² (exact). https://physics.nist.gov/cgi-bin/cuu/Value?gn (read on December 26, 2026)."
+  ],
+  "formula": "E = ρ_f·V_sum·g; P_ap = P − E; V_sum/V = ρ_c/ρ_f si ρ_c < ρ_f",
+  "verificado_el": "2026-12-26",
+  "modulo": "principio_arquimedes",
+  "avisos_obligatorios": [
+   "Your own situation may differ."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "v": 2,
+     "rc": 500,
+     "rf": 1000,
+     "g": 9.80665
+    },
+    "esperado": 9.80665,
+    "esperado_detalle": {
+     "peso": 9.80665,
+     "aparente": 0,
+     "sumergido_pct": 50,
+     "v_sum": 1,
+     "empuje_total": 19.6133
+    },
+    "origen": "A mano: masa 1 kg, peso 9,80665 N; flota con 500/1000 = 50 % sumergido"
+   },
+   {
+    "entrada": {
+     "v": 1,
+     "rc": 2700,
+     "rf": 1000,
+     "g": 10
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "peso": 27,
+     "aparente": 17,
+     "sumergido_pct": 100
+    },
+    "origen": "A mano: peso 2,7·10 = 27 N; empuje 1 kg de agua · 10 = 10 N; aparente 17 N"
+   },
+   {
+    "entrada": {
+     "v": 10,
+     "rc": 920,
+     "rf": 1025,
+     "g": 9.8
+    },
+    "esperado": 90.16,
+    "esperado_detalle": {
+     "sumergido_pct": 89.756098,
+     "v_sum": 8.97561,
+     "empuje_total": 100.45
+    },
+    "origen": "A mano: 9,2 kg·9,8 = 90,16 N; 920/1025 = 0,89756098; 10,25·9,8 = 100,45 N"
+   },
+   {
+    "entrada": {
+     "v": 5,
+     "rc": 1000,
+     "rf": 1000,
+     "g": 10
+    },
+    "esperado": 50,
+    "esperado_detalle": {
+     "peso": 50,
+     "aparente": 0,
+     "sumergido_pct": 100
+    },
+    "origen": "Límite: densidades iguales, 5 kg·10 = 50 N de peso y de empuje"
+   },
+   {
+    "entrada": {
+     "v": 500,
+     "rc": 7800,
+     "rf": 13600,
+     "g": 9.81
+    },
+    "esperado": 38259,
+    "esperado_detalle": {
+     "sumergido_pct": 57.352941,
+     "aparente": 0
+    },
+    "origen": "A mano: 3900 kg·9,81 = 38 259 N; 7800/13600 = 0,57352941"
+   },
+   {
+    "entrada": {
+     "v": 0.1,
+     "rc": 19300,
+     "rf": 1000,
+     "g": 10
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "peso": 19.3,
+     "aparente": 18.3
+    },
+    "origen": "A mano: peso 1,93 kg·10 = 19,3 N; empuje 0,1 kg·10 = 1 N"
+   }
+  ],
+  "calculadora": "principio_arquimedes",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "tema": {
+  "id": "calc-principio-arquimedes-en-us",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "principio_arquimedes__en-us",
+  "slug": "buoyant-force-archimedes-calculator",
+  "titulo_provisional": "Buoyant force calculator: Archimedes’ principle",
+  "palabras_clave": [
+   "buoyant force calculator",
+   "archimedes principle calculator",
+   "will it float calculator",
+   "apparent weight in water",
+   "percent submerged floating object",
+   "buoyancy formula",
+   "buoyant force on a submerged object"
+  ],
+  "grupo": "principio_arquimedes",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "dominios_nuevos": []
+}

@@ -1,0 +1,156 @@
+{
+ "formula": {
+  "id": "caida_libre__fr",
+  "descripcion": "Chute libre et lancer vertical sans frottement : durée, hauteur, vitesse d’arrivée et hauteur maximale.",
+  "fuente": "Ministère de l’Éducation nationale, programme de physique-chimie et mathématiques de première STL : « Caractériser un mouvement de chute libre verticale »",
+  "url_fuente": "https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/86/4/spe645_annexe3_22-1_1063864.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Ministère de l’Éducation nationale, programme de physique-chimie et mathématiques de première STL : « Caractériser un mouvement de chute libre verticale ». https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/86/4/spe645_annexe3_22-1_1063864.pdf (lu le 26/12/2026).",
+   "Ministère de l’Éducation nationale, programme de physique-chimie de première générale (spécialité) : « chute libre en l’absence de frottement ». https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/43/2/spe635_annexe_1063432.pdf (lu le 26/12/2026).",
+   "Unités SI et accélération normale de la pesanteur, 9,80665 m/s² : NIST (CODATA), https://physics.nist.gov/cgi-bin/cuu/Value?gn (lu le 26/12/2026)."
+  ],
+  "formula": "h = g·t²/2; v = g·t; hmáx = h0 + v0²/(2g)",
+  "verificado_el": "2026-12-26",
+  "modulo": "caida_libre",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "altura",
+     "h": 20,
+     "g": 10
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "tiempo": 2,
+     "velocidad": 20,
+     "altura_max": 20
+    },
+    "origen": "A mano: t = √(2·20/10) = 2 s; v = 10·2 = 20 m/s"
+   },
+   {
+    "entrada": {
+     "modo": "altura",
+     "h": 45,
+     "g": 10
+    },
+    "esperado": 3,
+    "esperado_detalle": {
+     "velocidad": 30
+    },
+    "origen": "A mano: t = √9 = 3 s; v = 10·3 = 30 m/s"
+   },
+   {
+    "entrada": {
+     "modo": "tiempo",
+     "t": 4,
+     "g": 10
+    },
+    "esperado": 80,
+    "esperado_detalle": {
+     "velocidad": 40,
+     "altura_max": 80
+    },
+    "origen": "A mano: h = 10·4²/2 = 80 m; v = 40 m/s"
+   },
+   {
+    "entrada": {
+     "modo": "tiempo",
+     "t": 2,
+     "g": 9.80665
+    },
+    "esperado": 19.6133,
+    "esperado_detalle": {
+     "velocidad": 19.6133
+    },
+    "origen": "A mano: h = 9,80665·4/2 = 19,6133 m; v = 9,80665·2 = 19,6133 m/s"
+   },
+   {
+    "entrada": {
+     "modo": "lanz",
+     "v0": 20,
+     "h0": 0,
+     "g": 10
+    },
+    "esperado": 20,
+    "esperado_detalle": {
+     "tiempo": 4,
+     "velocidad": 20,
+     "t_subida": 2
+    },
+    "origen": "A mano: subida 20/10 = 2 s, hmáx = 400/20 = 20 m, vuelo 4 s, llega a 20 m/s"
+   },
+   {
+    "entrada": {
+     "modo": "lanz",
+     "v0": 10,
+     "h0": 15,
+     "g": 10
+    },
+    "esperado": 20,
+    "esperado_detalle": {
+     "tiempo": 3,
+     "velocidad": 20,
+     "t_subida": 1
+    },
+    "origen": "A mano: sube 1 s y 5 m (hmáx 20 m); cae 20 m en 2 s; total 3 s; v = 20 m/s"
+   },
+   {
+    "entrada": {
+     "modo": "lanz",
+     "v0": -5,
+     "h0": 30,
+     "g": 10
+    },
+    "esperado": 30,
+    "esperado_detalle": {
+     "tiempo": 2,
+     "velocidad": 25,
+     "t_subida": 0
+    },
+    "origen": "A mano: hacia abajo: 30 = 5t + 5t² → t = 2 s; v = 5 + 10·2 = 25 m/s"
+   },
+   {
+    "entrada": {
+     "modo": "altura",
+     "h": 20,
+     "g": 1.6
+    },
+    "esperado": 5,
+    "esperado_detalle": {
+     "velocidad": 8
+    },
+    "origen": "A mano: t = √(40/1,6) = √25 = 5 s; v = 1,6·5 = 8 m/s"
+   }
+  ],
+  "calculadora": "caida_libre",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "tema": {
+  "id": "calc-caida-libre-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "caida_libre__fr",
+  "slug": "calculateur-chute-libre",
+  "titulo_provisional": "Calculateur de chute libre et de lancer vertical",
+  "palabras_clave": [
+   "calcul chute libre",
+   "calculer le temps de chute",
+   "vitesse d’arrivée chute libre",
+   "calcul lancer vertical",
+   "hauteur maximale lancer vertical",
+   "formule chute libre"
+  ],
+  "grupo": "caida_libre",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "dominios_nuevos": [
+  "physics.nist.gov",
+  "cache.media.education.gouv.fr"
+ ]
+}

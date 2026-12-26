@@ -1,0 +1,158 @@
+{
+ "formula": {
+  "id": "presion_hidrostatica__en-us",
+  "descripcion": "Total pressure at depth in a liquid at rest, and depth from pressure.",
+  "fuente": "Texas Education Agency, 19 TAC §127.408 (Fluid Mechanics, adopted 2025, implemented from 2025-2026), (c)(8): “differentiate between atmospheric pressure, gauge pressure, and absolute pressure” and “define and calculate hydrostatic pressure”",
+  "url_fuente": "https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Texas Education Agency, 19 TAC §127.408 (Fluid Mechanics, adopted 2025, implemented from 2025-2026), (c)(8): “differentiate between atmospheric pressure, gauge pressure, and absolute pressure” and “define and calculate hydrostatic pressure”. https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf (read on December 26, 2026).",
+   "NIST, CODATA: standard acceleration of gravity 9.80665 m/s² (exact). https://physics.nist.gov/cgi-bin/cuu/Value?gn (read on December 26, 2026).",
+   "NIST, CODATA: standard atmosphere 101,325 Pa (exact). https://physics.nist.gov/cgi-bin/cuu/Value?stdatm (read on December 26, 2026)."
+  ],
+  "formula": "p = p0 + ρ·g·h; h = (p − p0)/(ρ·g)",
+  "verificado_el": "2026-12-26",
+  "modulo": "presion_hidrostatica",
+  "avisos_obligatorios": [
+   "Your own situation may differ."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "p",
+     "rho": 1000,
+     "p0": 101.325,
+     "g": 9.80665,
+     "h": 10
+    },
+    "esperado": 199.3915,
+    "esperado_detalle": {
+     "ph_kpa": 98.0665
+    },
+    "origen": "A mano: 1000·9,80665·10 = 98 066,5 Pa; + 101 325 = 199 391,5 Pa"
+   },
+   {
+    "entrada": {
+     "modo": "p",
+     "rho": 1025,
+     "p0": 101.3,
+     "g": 9.8,
+     "h": 30
+    },
+    "esperado": 402.65,
+    "esperado_detalle": {
+     "ph_kpa": 301.35
+    },
+    "origen": "A mano: 1025·9,8 = 10 045; ·30 = 301 350 Pa; + 101,3 kPa = 402,65 kPa"
+   },
+   {
+    "entrada": {
+     "modo": "p",
+     "rho": 13600,
+     "p0": 0,
+     "g": 9.81,
+     "h": 0.76
+    },
+    "esperado": 101.39616,
+    "esperado_detalle": {
+     "ph_kpa": 101.39616
+    },
+    "origen": "A mano, sin presión exterior: 13 600·9,81 = 133 416; ·0,76 = 101 396,16 Pa"
+   },
+   {
+    "entrada": {
+     "modo": "p",
+     "rho": 1000,
+     "p0": 101.325,
+     "g": 9.80665,
+     "h": 0
+    },
+    "esperado": 101.325,
+    "esperado_detalle": {
+     "ph_kpa": 0
+    },
+    "origen": "Límite: en la superficie (h = 0) solo queda p0"
+   },
+   {
+    "entrada": {
+     "modo": "p",
+     "rho": 800,
+     "p0": 100,
+     "g": 10,
+     "h": 2.5
+    },
+    "esperado": 120,
+    "esperado_detalle": {
+     "ph_kpa": 20
+    },
+    "origen": "A mano: 800·10·2,5 = 20 000 Pa; + 100 kPa = 120 kPa"
+   },
+   {
+    "entrada": {
+     "modo": "h",
+     "rho": 1000,
+     "p0": 100,
+     "g": 10,
+     "p": 200
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "ph_kpa": 100
+    },
+    "origen": "A mano: (200 000 − 100 000)/(1000·10) = 10 m"
+   },
+   {
+    "entrada": {
+     "modo": "h",
+     "rho": 1000,
+     "p0": 101.325,
+     "g": 9.80665,
+     "p": 199.3915
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "ph_kpa": 98.0665
+    },
+    "origen": "Inverso del primer ejercicio: 98 066,5/9806,65 = 10 m"
+   },
+   {
+    "entrada": {
+     "modo": "h",
+     "rho": 1000,
+     "p0": 101.325,
+     "g": 9.80665,
+     "p": 101.325
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "ph_kpa": 0
+    },
+    "origen": "Límite: p = p0 da profundidad 0"
+   }
+  ],
+  "calculadora": "presion_hidrostatica",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "tema": {
+  "id": "calc-presion-hidrostatica-en-us",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "presion_hidrostatica__en-us",
+  "slug": "absolute-pressure-at-depth-calculator",
+  "titulo_provisional": "Absolute pressure at depth calculator",
+  "palabras_clave": [
+   "absolute pressure at depth calculator",
+   "hydrostatic pressure and depth",
+   "find depth from pressure",
+   "pressure at the bottom of a tank absolute",
+   "p = p0 + rho g h calculator",
+   "total pressure in a fluid",
+   "atmospheric plus hydrostatic pressure"
+  ],
+  "grupo": "presion_hidrostatica",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "dominios_nuevos": []
+}

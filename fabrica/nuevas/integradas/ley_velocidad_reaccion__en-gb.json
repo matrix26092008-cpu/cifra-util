@@ -1,0 +1,143 @@
+{
+ "formula": {
+  "id": "ley_velocidad_reaccion__en-gb",
+  "descripcion": "Rate, rate constant and order of reaction with rate = k[A]ᵐ[B]ⁿ.",
+  "fuente": "Department for Education, “GCE AS and A level subject content for biology, chemistry, physics and psychology”, chemistry, Kinetics: “determination and use of rate equations of the form: Rate = k[A]m[B]n, where m and n are integers”",
+  "url_fuente": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Department for Education, “GCE AS and A level subject content for biology, chemistry, physics and psychology”, chemistry, Kinetics: “determination and use of rate equations of the form: Rate = k[A]m[B]n, where m and n are integers”. https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf (read on 26 December 2026)."
+  ],
+  "formula": "rate = k[A]ᵐ[B]ⁿ; m = ln(rate2/rate1) / ln([A]2/[A]1)",
+  "verificado_el": "2026-12-26",
+  "modulo": "ley_velocidad_reaccion",
+  "avisos_obligatorios": [
+   "Your own circumstances may differ"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "v",
+     "k": 0.5,
+     "a": 0.2,
+     "b": 0.1,
+     "m": 1,
+     "n": 1
+    },
+    "esperado": 0.01,
+    "origen": "0,5·0,2·0,1 = 0,01",
+    "esperado_detalle": {
+     "total": 2
+    }
+   },
+   {
+    "entrada": {
+     "modo": "v",
+     "k": 2,
+     "a": 0.3,
+     "b": 0.5,
+     "m": 2,
+     "n": 1
+    },
+    "esperado": 0.09,
+    "origen": "2·0,09·0,5 = 0,09",
+    "esperado_detalle": {
+     "total": 3
+    }
+   },
+   {
+    "entrada": {
+     "modo": "k",
+     "vel": 0.012,
+     "a": 0.2,
+     "b": 0.1,
+     "m": 1,
+     "n": 1
+    },
+    "esperado": 0.6,
+    "origen": "0,012 / 0,02 = 0,6"
+   },
+   {
+    "entrada": {
+     "modo": "k",
+     "vel": 0.004,
+     "a": 0.2,
+     "m": 1,
+     "n": 0
+    },
+    "esperado": 0.02,
+    "origen": "0,004 / 0,2 = 0,02",
+    "esperado_detalle": {
+     "total": 1
+    }
+   },
+   {
+    "entrada": {
+     "modo": "v",
+     "k": 0.05,
+     "a": 0.7,
+     "m": 0,
+     "n": 0
+    },
+    "esperado": 0.05,
+    "origen": "caso límite orden 0: v = k",
+    "esperado_detalle": {
+     "total": 0
+    }
+   },
+   {
+    "entrada": {
+     "modo": "orden",
+     "a1": 0.1,
+     "v1": 0.002,
+     "a2": 0.2,
+     "v2": 0.008
+    },
+    "esperado": 2,
+    "origen": "[A] ×2 y v ×4 = 2² → orden 2",
+    "esperado_detalle": {
+     "rc": 2,
+     "rv": 4
+    }
+   },
+   {
+    "entrada": {
+     "modo": "orden",
+     "a1": 0.1,
+     "v1": 0.003,
+     "a2": 0.3,
+     "v2": 0.009
+    },
+    "esperado": 1,
+    "origen": "[A] ×3 y v ×3 → orden 1",
+    "esperado_detalle": {
+     "rc": 3,
+     "rv": 3
+    }
+   }
+  ],
+  "calculadora": "ley_velocidad_reaccion",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "tema": {
+  "id": "calc-ley-velocidad-reaccion-en-gb",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "ley_velocidad_reaccion__en-gb",
+  "slug": "rate-equation-calculator-uk",
+  "titulo_provisional": "Rate equation calculator",
+  "palabras_clave": [
+   "rate equation calculator",
+   "rate constant calculator",
+   "order of reaction calculator",
+   "units of rate constant",
+   "a level chemistry kinetics",
+   "rate = k[A]m[B]n"
+  ],
+  "grupo": "ley_velocidad_reaccion",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "dominios_nuevos": []
+}

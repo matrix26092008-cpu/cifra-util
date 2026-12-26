@@ -1,0 +1,158 @@
+{
+ "formula": {
+  "id": "presion_hidrostatica__de",
+  "descripcion": "Gesamtdruck in einer ruhenden Flüssigkeit und Tiefe aus dem Druck.",
+  "fuente": "Lehrplan Gymnasium Physik Sachsen (Fassung 2026), Klassenstufe 8, Lernbereich 1 „Mechanik der Flüssigkeiten und Gase“: „Kennen des Schweredrucks in Flüssigkeiten“, p = ρ·g·h, und „Übertragen der Kenntnisse zu Eigenschaften des Schweredrucks in Flüssigkeiten auf den Luftdruck“",
+  "url_fuente": "https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Lehrplan Gymnasium Physik Sachsen (Fassung 2026), Klassenstufe 8, Lernbereich 1 „Mechanik der Flüssigkeiten und Gase“: „Kennen des Schweredrucks in Flüssigkeiten“, p = ρ·g·h, und „Übertragen der Kenntnisse zu Eigenschaften des Schweredrucks in Flüssigkeiten auf den Luftdruck“. https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso (gelesen am 26.12.2026).",
+   "NIST, CODATA: Normfallbeschleunigung 9,80665 m/s² (exakt). https://physics.nist.gov/cgi-bin/cuu/Value?gn (gelesen am 26.12.2026).",
+   "NIST, CODATA: Normatmosphäre 101 325 Pa (exakt). https://physics.nist.gov/cgi-bin/cuu/Value?stdatm (gelesen am 26.12.2026)."
+  ],
+  "formula": "p = p0 + ρ·g·h; h = (p − p0)/(ρ·g)",
+  "verificado_el": "2026-12-26",
+  "modulo": "presion_hidrostatica",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "p",
+     "rho": 1000,
+     "p0": 101.325,
+     "g": 9.80665,
+     "h": 10
+    },
+    "esperado": 199.3915,
+    "esperado_detalle": {
+     "ph_kpa": 98.0665
+    },
+    "origen": "A mano: 1000·9,80665·10 = 98 066,5 Pa; + 101 325 = 199 391,5 Pa"
+   },
+   {
+    "entrada": {
+     "modo": "p",
+     "rho": 1025,
+     "p0": 101.3,
+     "g": 9.8,
+     "h": 30
+    },
+    "esperado": 402.65,
+    "esperado_detalle": {
+     "ph_kpa": 301.35
+    },
+    "origen": "A mano: 1025·9,8 = 10 045; ·30 = 301 350 Pa; + 101,3 kPa = 402,65 kPa"
+   },
+   {
+    "entrada": {
+     "modo": "p",
+     "rho": 13600,
+     "p0": 0,
+     "g": 9.81,
+     "h": 0.76
+    },
+    "esperado": 101.39616,
+    "esperado_detalle": {
+     "ph_kpa": 101.39616
+    },
+    "origen": "A mano, sin presión exterior: 13 600·9,81 = 133 416; ·0,76 = 101 396,16 Pa"
+   },
+   {
+    "entrada": {
+     "modo": "p",
+     "rho": 1000,
+     "p0": 101.325,
+     "g": 9.80665,
+     "h": 0
+    },
+    "esperado": 101.325,
+    "esperado_detalle": {
+     "ph_kpa": 0
+    },
+    "origen": "Límite: en la superficie (h = 0) solo queda p0"
+   },
+   {
+    "entrada": {
+     "modo": "p",
+     "rho": 800,
+     "p0": 100,
+     "g": 10,
+     "h": 2.5
+    },
+    "esperado": 120,
+    "esperado_detalle": {
+     "ph_kpa": 20
+    },
+    "origen": "A mano: 800·10·2,5 = 20 000 Pa; + 100 kPa = 120 kPa"
+   },
+   {
+    "entrada": {
+     "modo": "h",
+     "rho": 1000,
+     "p0": 100,
+     "g": 10,
+     "p": 200
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "ph_kpa": 100
+    },
+    "origen": "A mano: (200 000 − 100 000)/(1000·10) = 10 m"
+   },
+   {
+    "entrada": {
+     "modo": "h",
+     "rho": 1000,
+     "p0": 101.325,
+     "g": 9.80665,
+     "p": 199.3915
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "ph_kpa": 98.0665
+    },
+    "origen": "Inverso del primer ejercicio: 98 066,5/9806,65 = 10 m"
+   },
+   {
+    "entrada": {
+     "modo": "h",
+     "rho": 1000,
+     "p0": 101.325,
+     "g": 9.80665,
+     "p": 101.325
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "ph_kpa": 0
+    },
+    "origen": "Límite: p = p0 da profundidad 0"
+   }
+  ],
+  "calculadora": "presion_hidrostatica",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-presion-hidrostatica-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "presion_hidrostatica__de",
+  "slug": "gesamtdruck-tiefe-rechner",
+  "titulo_provisional": "Gesamtdruck und Tauchtiefe in Flüssigkeiten berechnen",
+  "palabras_clave": [
+   "gesamtdruck in der tiefe berechnen",
+   "absolutdruck wassertiefe",
+   "tiefe aus druck berechnen",
+   "schweredruck plus luftdruck",
+   "p = p0 + rho g h rechner",
+   "druck in 10 meter tiefe",
+   "schweredruck physik klasse 8"
+  ],
+  "grupo": "presion_hidrostatica",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": []
+}

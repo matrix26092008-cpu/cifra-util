@@ -1,0 +1,140 @@
+{
+ "formula": {
+  "id": "conversor_bases_numericas",
+  "descripcion": "Convierte un número entero entre binario, octal, decimal y hexadecimal, con los pasos.",
+  "fuente": "Real Decreto 1629/2009 (título de Técnico Superior ASIR, BOE-A-2009-18355), Planificación y administración de redes: «Sistemas de numeración decimal, binario y hexadecimal. Conversión entre sistemas»",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-18355",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Real Decreto 1629/2009, de 30 de octubre, título de Técnico Superior en Administración de Sistemas Informáticos en Red (BOE-A-2009-18355, texto consolidado abierto el 26/12/2026), módulo «Planificación y administración de redes», contenidos básicos: «Sistemas de numeración decimal, binario y hexadecimal. Conversión entre sistemas.» https://www.boe.es/buscar/act.php?id=BOE-A-2009-18355. Es un currículo de Formación Profesional; no nombra el sistema octal."
+  ],
+  "formula": "valor = Σ cifra · base^posición; para escribirlo en otra base, divisiones sucesivas entre esa base (los restos, de último a primero, son las cifras); bases 2, 8, 10 y 16; enteros de 0 a 4 294 967 295",
+  "verificado_el": "2026-12-26",
+  "modulo": "conversor_bases_numericas",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "numero": "1101",
+     "origen": "2",
+     "destino": "10"
+    },
+    "esperado": 13,
+    "esperado_detalle": {
+     "binario": "1101",
+     "octal": "15",
+     "hexadecimal": "D"
+    },
+    "origen": "A mano: 1·8 + 1·4 + 0·2 + 1·1 = 13; en octal 1·8 + 5 = 15; en hexadecimal 13 = D"
+   },
+   {
+    "entrada": {
+     "numero": "156",
+     "origen": "10",
+     "destino": "2"
+    },
+    "esperado": 156,
+    "esperado_detalle": {
+     "binario": "10011100",
+     "octal": "234",
+     "hexadecimal": "9C"
+    },
+    "origen": "A mano: 156 = 128 + 16 + 8 + 4 = 10011100₂; 2·64 + 3·8 + 4 = 156; 9·16 + 12 = 156"
+   },
+   {
+    "entrada": {
+     "numero": "FF",
+     "origen": "16",
+     "destino": "2"
+    },
+    "esperado": 255,
+    "esperado_detalle": {
+     "binario": "11111111",
+     "octal": "377",
+     "hexadecimal": "FF"
+    },
+    "origen": "A mano: 15·16 + 15 = 255 = 2⁸ − 1 (ocho unos); 3·64 + 7·8 + 7 = 255"
+   },
+   {
+    "entrada": {
+     "numero": "755",
+     "origen": "8",
+     "destino": "16"
+    },
+    "esperado": 493,
+    "esperado_detalle": {
+     "binario": "111101101",
+     "octal": "755",
+     "hexadecimal": "1ED"
+    },
+    "origen": "A mano: 7·64 + 5·8 + 5 = 493; 1·256 + 14·16 + 13 = 493; cada cifra octal son tres bits: 111 101 101"
+   },
+   {
+    "entrada": {
+     "numero": "2a",
+     "origen": "16",
+     "destino": "10"
+    },
+    "esperado": 42,
+    "esperado_detalle": {
+     "binario": "101010",
+     "octal": "52",
+     "hexadecimal": "2A"
+    },
+    "origen": "A mano: 2·16 + 10 = 42 = 32 + 8 + 2; 5·8 + 2 = 42"
+   },
+   {
+    "entrada": {
+     "numero": "0",
+     "origen": "10",
+     "destino": "2"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "binario": "0",
+     "octal": "0",
+     "hexadecimal": "0"
+    },
+    "origen": "Caso límite: el cero se escribe 0 en todas las bases"
+   },
+   {
+    "entrada": {
+     "numero": "4294967295",
+     "origen": "10",
+     "destino": "16"
+    },
+    "esperado": 4294967295,
+    "esperado_detalle": {
+     "binario": "11111111111111111111111111111111",
+     "octal": "37777777777",
+     "hexadecimal": "FFFFFFFF"
+    },
+    "origen": "Caso límite, máximo admitido 2³² − 1: 32 unos, ocho F y 37777777777₈ (3·8¹⁰ + diez sietes)"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-conversor-bases-numericas",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "conversor_bases_numericas",
+  "slug": "calculadora-bases-numericas",
+  "titulo_provisional": "Conversor de binario, octal, decimal y hexadecimal con pasos",
+  "palabras_clave": [
+   "conversor binario decimal",
+   "convertir decimal a binario",
+   "binario a hexadecimal",
+   "decimal a hexadecimal",
+   "conversor de bases numericas",
+   "sistema octal",
+   "calculadora binaria",
+   "pasar de binario a decimal paso a paso"
+  ],
+  "grupo": "conversor_bases_numericas",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

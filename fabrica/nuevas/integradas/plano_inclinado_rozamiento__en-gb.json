@@ -1,0 +1,171 @@
+{
+ "formula": {
+  "id": "plano_inclinado_rozamiento__en-gb",
+  "descripcion": "Rough inclined plane: resolved weight, normal reaction, friction and acceleration from rest.",
+  "fuente": "SQA, Higher Physics Course Specification (valid from session 2026–27): «Resolution of the weight of an object on a slope into component forces parallel and normal to the surface of the slope»",
+  "url_fuente": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-physics.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "SQA, Higher Physics Course Specification (valid from session 2026–27): «Resolution of the weight of an object on a slope into component forces parallel and normal to the surface of the slope». https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-physics.pdf (read on 26 December 2026).",
+   "Department for Education, «GCE AS and A level subject content for mathematics», R6: «Understand and use the F ≤ µR model for friction; coefficient of friction; motion of a body on a rough surface; limiting friction and statics». https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf (read on 26 December 2026).",
+   "SI units and standard acceleration of gravity, 9.80665 m/s²: NIST (CODATA), https://physics.nist.gov/cgi-bin/cuu/Value?gn (read on 26 December 2026)."
+  ],
+  "formula": "Px = m·g·sen θ; N = m·g·cos θ; a = g·(sen θ − μk·cos θ) si tan θ > μs",
+  "verificado_el": "2026-12-26",
+  "modulo": "plano_inclinado_rozamiento",
+  "avisos_obligatorios": [
+   "Your own circumstances may differ."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "m": 10,
+     "ang": 30,
+     "mus": 0.5,
+     "muk": 0.2,
+     "g": 10,
+     "l": 2
+    },
+    "esperado": 3.267949,
+    "esperado_detalle": {
+     "px": 50,
+     "normal": 86.60254,
+     "rozamiento": 17.320508,
+     "tiempo": 1.106347,
+     "velocidad": 3.615494
+    },
+    "origen": "A mano: sen 30° = 0,5; cos 30° = √3/2; a = 5 − 0,2·8,660254 = 3,267949; t = √(4/a); v = √(4a)"
+   },
+   {
+    "entrada": {
+     "m": 10,
+     "ang": 30,
+     "mus": 0.8,
+     "muk": 0.6,
+     "g": 10,
+     "l": 2
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "px": 50,
+     "rozamiento": 50,
+     "roz_max": 69.282032
+    },
+    "origen": "A mano: tan 30° = 0,577 ≤ 0,8: no desliza; rozamiento = 50 N; máximo 0,8·86,60254"
+   },
+   {
+    "entrada": {
+     "m": 10,
+     "ang": 30,
+     "mus": 0,
+     "muk": 0,
+     "g": 10,
+     "l": 10
+    },
+    "esperado": 5,
+    "esperado_detalle": {
+     "rozamiento": 0,
+     "tiempo": 2,
+     "velocidad": 10
+    },
+    "origen": "A mano: sin rozamiento a = 10·0,5 = 5; t = √(20/5) = 2 s; v = 10 m/s"
+   },
+   {
+    "entrada": {
+     "m": 10,
+     "ang": 0,
+     "mus": 0.5,
+     "muk": 0.2,
+     "g": 10,
+     "l": 2
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "px": 0,
+     "normal": 100,
+     "rozamiento": 0
+    },
+    "origen": "A mano: plano horizontal: N = 100 N y no hay fuerza que lo mueva"
+   },
+   {
+    "entrada": {
+     "m": 5,
+     "ang": 36.86989764584402,
+     "mus": 0.5,
+     "muk": 0.25,
+     "g": 10,
+     "l": 8
+    },
+    "esperado": 4,
+    "esperado_detalle": {
+     "px": 30,
+     "normal": 40,
+     "rozamiento": 10,
+     "tiempo": 2,
+     "velocidad": 8
+    },
+    "origen": "A mano: triángulo 3-4-5 (sen 0,6; cos 0,8): 30 N, 40 N, 0,25·40 = 10 N; a = 20/5 = 4; t = 2 s; v = 8 m/s"
+   },
+   {
+    "entrada": {
+     "m": 10,
+     "ang": 45,
+     "mus": 1,
+     "muk": 1,
+     "g": 10,
+     "l": 2
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "px": 70.710678,
+     "normal": 70.710678
+    },
+    "origen": "A mano: caso límite tan 45° = 1 = μs: todavía no desliza"
+   },
+   {
+    "entrada": {
+     "m": 2,
+     "ang": 60,
+     "mus": 0.6,
+     "muk": 0.5,
+     "g": 10,
+     "l": 2
+    },
+    "esperado": 6.160254,
+    "esperado_detalle": {
+     "px": 17.320508,
+     "normal": 10,
+     "rozamiento": 5
+    },
+    "origen": "A mano: 20·√3/2 = 17,320508; N = 20·0,5 = 10; Fr = 5; a = (17,320508 − 5)/2"
+   }
+  ],
+  "calculadora": "plano_inclinado_rozamiento",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "tema": {
+  "id": "calc-plano-inclinado-rozamiento-en-gb",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "plano_inclinado_rozamiento__en-gb",
+  "slug": "inclined-plane-friction-calculator-uk",
+  "titulo_provisional": "Rough Slope Calculator: Resolving Forces and Friction",
+  "palabras_clave": [
+   "rough inclined plane calculator",
+   "resolving forces on a slope",
+   "normal reaction on a slope",
+   "coefficient of friction slope calculator",
+   "limiting friction inclined plane",
+   "higher physics forces on a slope"
+  ],
+  "grupo": "plano_inclinado_rozamiento",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "dominios_nuevos": [
+  "physics.nist.gov",
+  "www.sqa.org.uk",
+  "assets.publishing.service.gov.uk"
+ ]
+}

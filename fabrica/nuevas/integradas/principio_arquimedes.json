@@ -1,0 +1,132 @@
+{
+ "formula": {
+  "id": "principio_arquimedes",
+  "descripcion": "Empuje, peso aparente y flotación de un cuerpo según el principio de Arquímedes.",
+  "fuente": "Comunidad de Madrid, Decreto 65/2022 (BOCM de 26/07/2022), Física y Química de la ESO: «Principio de Arquímedes y Principio de Pascal»",
+  "url_fuente": "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Comunidad de Madrid, Decreto 65/2022 (BOCM de 26/07/2022), Física y Química de la ESO: «Principio de Arquímedes y Principio de Pascal». https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF (leído el 26/12/2026).",
+   "NIST, CODATA: aceleración normal de la gravedad 9,80665 m/s² (exacta). https://physics.nist.gov/cgi-bin/cuu/Value?gn (leído el 26/12/2026)."
+  ],
+  "formula": "E = ρ_f·V_sum·g; P_ap = P − E; V_sum/V = ρ_c/ρ_f si ρ_c < ρ_f",
+  "verificado_el": "2026-12-26",
+  "modulo": "principio_arquimedes",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "v": 2,
+     "rc": 500,
+     "rf": 1000,
+     "g": 9.80665
+    },
+    "esperado": 9.80665,
+    "esperado_detalle": {
+     "peso": 9.80665,
+     "aparente": 0,
+     "sumergido_pct": 50,
+     "v_sum": 1,
+     "empuje_total": 19.6133
+    },
+    "origen": "A mano: masa 1 kg, peso 9,80665 N; flota con 500/1000 = 50 % sumergido"
+   },
+   {
+    "entrada": {
+     "v": 1,
+     "rc": 2700,
+     "rf": 1000,
+     "g": 10
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "peso": 27,
+     "aparente": 17,
+     "sumergido_pct": 100
+    },
+    "origen": "A mano: peso 2,7·10 = 27 N; empuje 1 kg de agua · 10 = 10 N; aparente 17 N"
+   },
+   {
+    "entrada": {
+     "v": 10,
+     "rc": 920,
+     "rf": 1025,
+     "g": 9.8
+    },
+    "esperado": 90.16,
+    "esperado_detalle": {
+     "sumergido_pct": 89.756098,
+     "v_sum": 8.97561,
+     "empuje_total": 100.45
+    },
+    "origen": "A mano: 9,2 kg·9,8 = 90,16 N; 920/1025 = 0,89756098; 10,25·9,8 = 100,45 N"
+   },
+   {
+    "entrada": {
+     "v": 5,
+     "rc": 1000,
+     "rf": 1000,
+     "g": 10
+    },
+    "esperado": 50,
+    "esperado_detalle": {
+     "peso": 50,
+     "aparente": 0,
+     "sumergido_pct": 100
+    },
+    "origen": "Límite: densidades iguales, 5 kg·10 = 50 N de peso y de empuje"
+   },
+   {
+    "entrada": {
+     "v": 500,
+     "rc": 7800,
+     "rf": 13600,
+     "g": 9.81
+    },
+    "esperado": 38259,
+    "esperado_detalle": {
+     "sumergido_pct": 57.352941,
+     "aparente": 0
+    },
+    "origen": "A mano: 3900 kg·9,81 = 38 259 N; 7800/13600 = 0,57352941"
+   },
+   {
+    "entrada": {
+     "v": 0.1,
+     "rc": 19300,
+     "rf": 1000,
+     "g": 10
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "peso": 19.3,
+     "aparente": 18.3
+    },
+    "origen": "A mano: peso 1,93 kg·10 = 19,3 N; empuje 0,1 kg·10 = 1 N"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-principio-arquimedes",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "principio_arquimedes",
+  "slug": "calculadora-principio-arquimedes-empuje",
+  "titulo_provisional": "Calculadora del principio de Arquímedes: empuje y flotación",
+  "palabras_clave": [
+   "calculadora principio de arquimedes",
+   "calcular empuje de un cuerpo sumergido",
+   "peso aparente formula",
+   "saber si un cuerpo flota por densidad",
+   "fraccion sumergida de un cuerpo que flota",
+   "formula del empuje",
+   "ejercicios arquimedes 4 eso"
+  ],
+  "grupo": "principio_arquimedes",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}
