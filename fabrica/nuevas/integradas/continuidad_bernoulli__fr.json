@@ -1,0 +1,159 @@
+{
+ "formula": {
+  "id": "continuidad_bernoulli__fr",
+  "descripcion": "Débit, vitesse et pression d’un fluide parfait dans une conduite.",
+  "fuente": "Ministère de l’Éducation nationale, programme de physique-chimie de terminale générale (spécialité) : « Exploiter la conservation du débit volumique pour déterminer la vitesse d’un fluide incompressible » et « Exploiter la relation de Bernoulli, celle-ci étant fournie, pour étudier qualitativement puis quantitativement l’écoulement d’un fluide incompressible en régime permanent »",
+  "url_fuente": "https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/92/9/spe249_annexe_1158929.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Ministère de l’Éducation nationale, programme de physique-chimie de terminale générale (spécialité) : « Exploiter la conservation du débit volumique pour déterminer la vitesse d’un fluide incompressible » et « Exploiter la relation de Bernoulli, celle-ci étant fournie, pour étudier qualitativement puis quantitativement l’écoulement d’un fluide incompressible en régime permanent ». https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/92/9/spe249_annexe_1158929.pdf (lu le 26/12/2026).",
+   "NIST, CODATA : accélération normale de la pesanteur 9,80665 m/s² (exacte). https://physics.nist.gov/cgi-bin/cuu/Value?gn (lu le 26/12/2026)."
+  ],
+  "formula": "Q = v1·A1 = v2·A2; p1 + ρ·v1²/2 = p2 + ρ·v2²/2 + ρ·g·(z2 − z1)",
+  "verificado_el": "2026-12-26",
+  "modulo": "continuidad_bernoulli",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "d1": 4,
+     "d2": 2,
+     "v1": 2,
+     "p1": 200,
+     "rho": 1000,
+     "dz": 0,
+     "g": 9.80665
+    },
+    "esperado": 170,
+    "esperado_detalle": {
+     "p2_kpa": 170,
+     "v2": 8,
+     "q_ls": 2.513274,
+     "dp_kpa": -30
+    },
+    "origen": "A mano: v2 = 2·2² = 8 m/s; p2 = 200 000 + 500·(4 − 64) = 170 000 Pa; Q = π·0,02²·2 = 0,002513274 m³/s"
+   },
+   {
+    "entrada": {
+     "d1": 10,
+     "d2": 5,
+     "v1": 1,
+     "p1": 150,
+     "rho": 1000,
+     "dz": 0,
+     "g": 9.80665
+    },
+    "esperado": 142.5,
+    "esperado_detalle": {
+     "p2_kpa": 142.5,
+     "v2": 4,
+     "q_ls": 7.853982,
+     "dp_kpa": -7.5
+    },
+    "origen": "A mano: v2 = 4; p2 = 150 000 + 500·(1 − 16) = 142 500 Pa; Q = π·0,05²·1 = 0,007853982 m³/s"
+   },
+   {
+    "entrada": {
+     "d1": 2,
+     "d2": 4,
+     "v1": 8,
+     "p1": 100,
+     "rho": 1000,
+     "dz": 0,
+     "g": 9.80665
+    },
+    "esperado": 130,
+    "esperado_detalle": {
+     "p2_kpa": 130,
+     "v2": 2,
+     "q_ls": 2.513274,
+     "dp_kpa": 30
+    },
+    "origen": "Ensanchamiento, a mano: v2 = 8/4 = 2; p2 = 100 000 + 500·(64 − 4) = 130 000 Pa; Q = π·0,01²·8"
+   },
+   {
+    "entrada": {
+     "d1": 5,
+     "d2": 5,
+     "v1": 3,
+     "p1": 300,
+     "rho": 1000,
+     "dz": 10,
+     "g": 10
+    },
+    "esperado": 200,
+    "esperado_detalle": {
+     "p2_kpa": 200,
+     "v2": 3,
+     "q_ls": 5.890486,
+     "dp_kpa": -100
+    },
+    "origen": "Solo desnivel, a mano: v2 = v1; p2 = 300 000 − 1000·10·10 = 200 000 Pa; Q = π·0,025²·3 = 0,005890486 m³/s"
+   },
+   {
+    "entrada": {
+     "d1": 6,
+     "d2": 3,
+     "v1": 1.5,
+     "p1": 120,
+     "rho": 800,
+     "dz": -2,
+     "g": 10
+    },
+    "esperado": 122.5,
+    "esperado_detalle": {
+     "p2_kpa": 122.5,
+     "v2": 6,
+     "q_ls": 4.24115,
+     "dp_kpa": 2.5
+    },
+    "origen": "A mano: v2 = 6; 400·(2,25 − 36) = −13 500; −800·10·(−2) = +16 000; p2 = 122 500 Pa; Q = π·0,03²·1,5"
+   },
+   {
+    "entrada": {
+     "d1": 4,
+     "d2": 2,
+     "v1": 0,
+     "p1": 101.325,
+     "rho": 1000,
+     "dz": -1,
+     "g": 9.80665
+    },
+    "esperado": 111.13165,
+    "esperado_detalle": {
+     "p2_kpa": 111.13165,
+     "v2": 0,
+     "q_ls": 0,
+     "dp_kpa": 9.80665
+    },
+    "origen": "Límite en reposo: p2 = p1 + ρ·g·1 m = 101 325 + 9806,65 Pa"
+   }
+  ],
+  "calculadora": "continuidad_bernoulli",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "tema": {
+  "id": "calc-continuidad-bernoulli-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "continuidad_bernoulli__fr",
+  "slug": "calcul-bernoulli-debit-venturi",
+  "titulo_provisional": "Calcul de Bernoulli : débit, vitesse et pression",
+  "palabras_clave": [
+   "relation de bernoulli calcul",
+   "conservation du débit volumique",
+   "vitesse dans un rétrécissement",
+   "effet venturi calcul",
+   "débit volumique d'une conduite",
+   "pression dans un tube rétréci",
+   "exercice bernoulli terminale"
+  ],
+  "grupo": "continuidad_bernoulli",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "dominios_nuevos": []
+}

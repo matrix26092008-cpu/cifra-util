@@ -1,0 +1,193 @@
+{
+ "formula": {
+  "id": "configuracion_electronica__it",
+  "descripcion": "Configurazione elettronica di un elemento dal numero atomico.",
+  "fuente": "MUR, Syllabus del semestre filtro a.a. 2026/2027, Chimica e propedeutica biochimica: «I numeri quantici, gli orbitali, il principio di esclusione di Pauli. Regola di Hund. La configurazione elettronica con particolare riferimento agli elementi principalmente presenti negli organismi viventi»",
+  "url_fuente": "https://www.mur.gov.it/sites/default/files/2026-06/Syllabus%20Chim.Prop_.Bioch_.%20-%20finale-%202026.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "MUR, Syllabus del semestre filtro a.a. 2026/2027, Chimica e propedeutica biochimica: «I numeri quantici, gli orbitali, il principio di esclusione di Pauli. Regola di Hund. La configurazione elettronica con particolare riferimento agli elementi principalmente presenti negli organismi viventi». https://www.mur.gov.it/sites/default/files/2026-06/Syllabus%20Chim.Prop_.Bioch_.%20-%20finale-%202026.pdf (letto il 26/12/2026).",
+   "MUR, D.M. n. 941 del 10 luglio 2026 (semestre filtro a.a. 2026/2027), che richiama i Syllabus di cui al D.M. n. 704 del 29 maggio 2026. https://www.mur.gov.it/sites/default/files/2026-07/Decreto%20Ministeriale%20n.%20941%20del%2010-7-2026.pdf (letto il 26/12/2026).",
+   "Kramida, A., Ralchenko, Yu., Reader, J. and NIST ASD Team, NIST Atomic Spectra Database (ver. 5.12), «Ionization Energies», Ground Shells. https://physics.nist.gov/asd, DOI: https://doi.org/10.18434/T4W30F (letto il 26/12/2026)."
+  ],
+  "formula": "Configurazione dello stato fondamentale tabulata dal NIST per Z da 1 a 108",
+  "verificado_el": "2026-12-26",
+  "modulo": "configuracion_electronica",
+  "avisos_obligatorios": [
+   "Il tuo caso concreto può essere diverso."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "z": 1
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "electrones": 1,
+     "n_capas": 1,
+     "abreviada": "1s1",
+     "excepcion": 0
+    },
+    "origen": "NIST: 1s; un electrón en n=1"
+   },
+   {
+    "entrada": {
+     "z": 10
+    },
+    "esperado": 8,
+    "esperado_detalle": {
+     "abreviada": "[He] 2s2 2p6",
+     "completa": "1s2 2s2 2p6",
+     "excepcion": 0,
+     "capa_1": 2,
+     "capa_2": 8,
+     "capa_3": 0,
+     "capa_4": 0,
+     "capa_5": 0,
+     "capa_6": 0,
+     "capa_7": 0
+    },
+    "origen": "NIST: 1s2.2s2.2p6 → capas 2, 8 (contadas a mano)"
+   },
+   {
+    "entrada": {
+     "z": 24
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "abreviada": "[Ar] 3d5 4s1",
+     "regla": "[Ar] 3d4 4s2",
+     "excepcion": 1,
+     "capa_1": 2,
+     "capa_2": 8,
+     "capa_3": 13,
+     "capa_4": 1,
+     "capa_5": 0,
+     "capa_6": 0,
+     "capa_7": 0
+    },
+    "origen": "NIST: [Ar].3d5.4s → n=3: 2+6+5=13; n=4: 1. Moeller daría 3d4 4s2"
+   },
+   {
+    "entrada": {
+     "z": 26
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "simbolo": "Fe",
+     "abreviada": "[Ar] 3d6 4s2",
+     "completa": "1s2 2s2 2p6 3s2 3p6 3d6 4s2",
+     "excepcion": 0,
+     "capa_1": 2,
+     "capa_2": 8,
+     "capa_3": 14,
+     "capa_4": 2,
+     "capa_5": 0,
+     "capa_6": 0,
+     "capa_7": 0
+    },
+    "origen": "NIST: [Ar].3d6.4s2 → capas 2, 8, 14, 2"
+   },
+   {
+    "entrada": {
+     "z": 46
+    },
+    "esperado": 18,
+    "esperado_detalle": {
+     "abreviada": "[Kr] 4d10",
+     "n_capas": 4,
+     "excepcion": 1,
+     "capa_1": 2,
+     "capa_2": 8,
+     "capa_3": 18,
+     "capa_4": 18,
+     "capa_5": 0,
+     "capa_6": 0,
+     "capa_7": 0
+    },
+    "origen": "NIST: [Kr].4d10 sin 5s → capa externa n=4 con 2+6+10=18"
+   },
+   {
+    "entrada": {
+     "z": 57
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "abreviada": "[Xe] 5d1 6s2",
+     "regla": "[Xe] 4f1 6s2",
+     "excepcion": 1,
+     "capa_1": 2,
+     "capa_2": 8,
+     "capa_3": 18,
+     "capa_4": 18,
+     "capa_5": 9,
+     "capa_6": 2,
+     "capa_7": 0
+    },
+    "origen": "NIST: [Xe].5d.6s2 → capas 2, 8, 18, 18, 9, 2; Moeller daría 4f1 6s2"
+   },
+   {
+    "entrada": {
+     "z": 103
+    },
+    "esperado": 3,
+    "esperado_detalle": {
+     "abreviada": "[Rn] 5f14 7s2 7p1",
+     "excepcion": 1,
+     "capa_1": 2,
+     "capa_2": 8,
+     "capa_3": 18,
+     "capa_4": 32,
+     "capa_5": 32,
+     "capa_6": 8,
+     "capa_7": 3
+    },
+    "origen": "NIST: [Rn].5f14.7s2.7p → capas 2, 8, 18, 32, 32, 8, 3"
+   },
+   {
+    "entrada": {
+     "z": 108
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "electrones": 108,
+     "abreviada": "[Rn] 5f14 6d6 7s2",
+     "excepcion": 0,
+     "capa_1": 2,
+     "capa_2": 8,
+     "capa_3": 18,
+     "capa_4": 32,
+     "capa_5": 32,
+     "capa_6": 14,
+     "capa_7": 2
+    },
+    "origen": "Límite superior. NIST: [Rn].5f14.6d6.7s2 → capas 2, 8, 18, 32, 32, 14, 2"
+   }
+  ],
+  "calculadora": "configuracion_electronica",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "tema": {
+  "id": "calc-configuracion-electronica-it",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "configuracion_electronica__it",
+  "slug": "calcolatore-configurazione-elettronica",
+  "titulo_provisional": "Calcolatore della configurazione elettronica di un elemento",
+  "palabras_clave": [
+   "configurazione elettronica calcolatore",
+   "configurazione elettronica degli elementi",
+   "regola di madelung",
+   "eccezioni configurazione elettronica",
+   "configurazione abbreviata gas nobile",
+   "elettroni per livello"
+  ],
+  "grupo": "configuracion_electronica",
+  "idioma": "it",
+  "pais": "IT"
+ },
+ "dominios_nuevos": [
+  "www.mur.gov.it"
+ ]
+}

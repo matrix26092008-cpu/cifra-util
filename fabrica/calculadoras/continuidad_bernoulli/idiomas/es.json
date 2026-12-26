@@ -1,0 +1,106 @@
+{
+ "meta": {
+  "nombre_corto": "Continuidad y Bernoulli",
+  "app_categoria": "EducationalApplication",
+  "aviso_titulo": "Para un fluido ideal en régimen permanente.",
+  "aviso_texto": "Supone densidad constante y sin rozamiento ni turbulencia. No sirve para dimensionar tuberías ni instalaciones reales, ni para gases a gran velocidad.",
+  "nota_metodo": "El título de Técnico Superior en mantenimiento aeromecánico de aviones con motor de turbina (Real Decreto 1445/2018) pide cálculos con la ecuación de continuidad, el teorema de Bernoulli y el efecto Venturi. Gravedad normal: NIST. Tu caso concreto puede variar.",
+  "formula_html": "v₂ = v₁·(d₁/d₂)²; p₂ = p₁ + ρ·(v₁² − v₂²)/2 − ρ·g·Δz."
+ },
+ "t": {
+  "titulo": "Calcula caudal, velocidad y presión",
+  "ejemplo": "Valores de ejemplo de un ejercicio genérico; cámbialos por los tuyos.",
+  "d1": "Diámetro en la sección 1 (d₁)",
+  "d2": "Diámetro en la sección 2 (d₂)",
+  "v1": "Velocidad en la sección 1 (v₁)",
+  "p1": "Presión absoluta en la sección 1 (p₁)",
+  "dz": "Altura de 2 respecto a 1 (Δz)",
+  "rho": "Densidad del fluido (ρ)",
+  "g": "Gravedad (g)",
+  "ayuda_datos": "Δz es positiva si la sección 2 está más alta. La presión es absoluta y g viene con el valor normal (9,80665 m/s²).",
+  "res": "Presión en la sección 2 (p₂)",
+  "nota": "Presión absoluta, según el modelo de fluido ideal.",
+  "v2": "Velocidad en la sección 2 (v₂)",
+  "q": "Caudal (Q)",
+  "dp": "Cambio de presión (p₂ − p₁)",
+  "graf_titulo": "La tubería (esquema)",
+  "formula": "Q = v₁·A₁ = v₂·A₂; p₁ + ρ·v₁²/2 = p₂ + ρ·v₂²/2 + ρ·g·Δz."
+ },
+ "err": {
+  "d1": "Escribe un diámetro mayor que 0 (hasta 1000 cm).",
+  "d2": "Escribe un diámetro mayor que 0 (hasta 1000 cm).",
+  "v1": "Escribe una velocidad entre 0 y 1000 m/s.",
+  "p1": "Escribe una presión absoluta mayor que 0 (hasta 1 000 000 kPa).",
+  "dz": "Escribe un desnivel entre −10 000 y 10 000 m.",
+  "rho": "Escribe una densidad mayor que 0 (hasta 100 000).",
+  "g": "Escribe un valor de g mayor que 0 (hasta 100).",
+  "p2": "Con estos datos la presión absoluta saldría negativa: el modelo de fluido ideal no vale. Revisa los datos."
+ },
+ "cfg": {
+  "campos": {
+   "d1": {
+    "min": 0,
+    "max": 1000,
+    "valor": 4,
+    "step": "any",
+    "rmin": 0.5,
+    "rmax": 50,
+    "paso_rango": 0.5
+   },
+   "d2": {
+    "min": 0,
+    "max": 1000,
+    "valor": 2,
+    "step": "any",
+    "rmin": 0.5,
+    "rmax": 50,
+    "paso_rango": 0.5
+   },
+   "v1": {
+    "min": 0,
+    "max": 1000,
+    "valor": 2,
+    "step": "any",
+    "rmin": 0,
+    "rmax": 20,
+    "paso_rango": 0.1
+   },
+   "p1": {
+    "min": 0,
+    "max": 1000000,
+    "valor": 200,
+    "step": "any",
+    "rmin": 1,
+    "rmax": 1000,
+    "paso_rango": 1
+   },
+   "dz": {
+    "min": -10000,
+    "max": 10000,
+    "valor": 0,
+    "step": "any",
+    "rmin": -20,
+    "rmax": 20,
+    "paso_rango": 0.5
+   },
+   "rho": {
+    "min": 0,
+    "max": 100000,
+    "valor": 1000,
+    "step": "any",
+    "rmin": 100,
+    "rmax": 2000,
+    "paso_rango": 10
+   },
+   "g": {
+    "min": 0,
+    "max": 100,
+    "valor": 9.80665,
+    "step": "any",
+    "rmin": 0,
+    "rmax": 25,
+    "paso_rango": 5e-05
+   }
+  }
+ }
+}

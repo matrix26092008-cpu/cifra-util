@@ -1,0 +1,136 @@
+{
+ "formula": {
+  "id": "radiacion_cuerpo_negro__fr",
+  "descripcion": "Corps noir : loi de Wien et loi de Stefan-Boltzmann.",
+  "fuente": "Programme d’enseignement scientifique de première générale (BO n° 25 du 22 juin 2023) : loi de Wien et loi de Stefan",
+  "url_fuente": "https://www.education.gouv.fr/sites/default/files/ensel806_annexe.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Ministère de l’Éducation nationale, programme d’enseignement scientifique de première générale (BO n° 25 du 22 juin 2023) : « Appliquer la loi de Wien pour déterminer la température de surface d’un objet assimilé à un corps noir » ; « La puissance émise par unité de surface est proportionnelle à la puissance quatrième de la température (loi de Stefan) ». https://www.education.gouv.fr/sites/default/files/ensel806_annexe.pdf (lu le 26/12/2026).",
+   "Programme de physique-chimie de terminale générale (spécialité) : « la loi de Stefan-Boltzmann étant donnée ». https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/92/9/spe249_annexe_1158929.pdf (lu le 26/12/2026).",
+   "NIST, CODATA: σ = 5.670 374 419… × 10⁻⁸ W m⁻² K⁻⁴. https://physics.nist.gov/cgi-bin/cuu/Value?sigma (lu le 26/12/2026).",
+   "NIST, CODATA: b = 2.897 771 955… × 10⁻³ m K. https://physics.nist.gov/cgi-bin/cuu/Value?bwien (lu le 26/12/2026)."
+  ],
+  "formula": "λmax = b/T; P/A = σT⁴",
+  "verificado_el": "2026-12-26",
+  "modulo": "radiacion_cuerpo_negro",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "t",
+     "t": 3000,
+     "a": 1
+    },
+    "esperado": 4593003.279539,
+    "origen": "Calculado aparte (ejemplo de ejercicio) derivando σ = 2π⁵k⁴/(15h³c²) y b = hc/(4,965114…·k) de h, c y k exactas; σT⁴ y λmax = b/T",
+    "esperado_detalle": {
+     "temperatura": 3000,
+     "longitud_onda_nm": 965.923985,
+     "exitancia": 4593003.279539,
+     "potencia": 4593003.279539
+    }
+   },
+   {
+    "entrada": {
+     "modo": "t",
+     "t": 5800,
+     "a": 2
+    },
+    "esperado": 64168769.433203,
+    "origen": "Calculado aparte (temperatura alta) derivando σ = 2π⁵k⁴/(15h³c²) y b = hc/(4,965114…·k) de h, c y k exactas; σT⁴ y λmax = b/T",
+    "esperado_detalle": {
+     "temperatura": 5800,
+     "longitud_onda_nm": 499.615854,
+     "exitancia": 64168769.433203,
+     "potencia": 128337538.866406
+    }
+   },
+   {
+    "entrada": {
+     "modo": "t",
+     "t": 300,
+     "a": 1.7
+    },
+    "esperado": 459.300328,
+    "origen": "Calculado aparte (temperatura ambiente) derivando σ = 2π⁵k⁴/(15h³c²) y b = hc/(4,965114…·k) de h, c y k exactas; σT⁴ y λmax = b/T",
+    "esperado_detalle": {
+     "temperatura": 300,
+     "longitud_onda_nm": 9659.239851,
+     "exitancia": 459.300328,
+     "potencia": 780.810558
+    }
+   },
+   {
+    "entrada": {
+     "modo": "t",
+     "t": 1000,
+     "a": 1
+    },
+    "esperado": 56703.744192,
+    "origen": "Calculado aparte (T = 1000 K: T⁴ = 10¹²) derivando σ = 2π⁵k⁴/(15h³c²) y b = hc/(4,965114…·k) de h, c y k exactas; σT⁴ y λmax = b/T",
+    "esperado_detalle": {
+     "temperatura": 1000,
+     "longitud_onda_nm": 2897.771955,
+     "exitancia": 56703.744192,
+     "potencia": 56703.744192
+    }
+   },
+   {
+    "entrada": {
+     "modo": "l",
+     "l": 1000,
+     "a": 1
+    },
+    "esperado": 2897.771955,
+    "origen": "Calculado aparte (máximo en 1000 nm) derivando σ = 2π⁵k⁴/(15h³c²) y b = hc/(4,965114…·k) de h, c y k exactas; σT⁴ y λmax = b/T",
+    "esperado_detalle": {
+     "temperatura": 2897.771955,
+     "longitud_onda_nm": 1000.0,
+     "exitancia": 3998237.209106,
+     "potencia": 3998237.209106
+    }
+   },
+   {
+    "entrada": {
+     "modo": "l",
+     "l": 10000,
+     "a": 0.5
+    },
+    "esperado": 289.777196,
+    "origen": "Calculado aparte (máximo en el infrarrojo) derivando σ = 2π⁵k⁴/(15h³c²) y b = hc/(4,965114…·k) de h, c y k exactas; σT⁴ y λmax = b/T",
+    "esperado_detalle": {
+     "temperatura": 289.777196,
+     "longitud_onda_nm": 10000.0,
+     "exitancia": 399.823721,
+     "potencia": 199.91186
+    }
+   }
+  ],
+  "calculadora": "radiacion_cuerpo_negro",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "tema": {
+  "id": "calc-cuerpo-negro-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "radiacion_cuerpo_negro__fr",
+  "slug": "calcul-loi-de-wien-stefan-boltzmann",
+  "titulo_provisional": "Loi de Wien et loi de Stefan-Boltzmann : calculateur du corps noir",
+  "palabras_clave": [
+   "calculateur loi de wien",
+   "loi de stefan boltzmann calcul",
+   "rayonnement du corps noir",
+   "température de surface d'une étoile calcul",
+   "longueur d'onde d'émission maximale",
+   "enseignement scientifique première wien"
+  ],
+  "grupo": "radiacion_cuerpo_negro",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "dominios_nuevos": []
+}

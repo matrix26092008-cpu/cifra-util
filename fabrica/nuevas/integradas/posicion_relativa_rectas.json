@@ -1,0 +1,181 @@
+{
+ "formula": {
+  "id": "posicion_relativa_rectas",
+  "descripcion": "Indica si dos rectas del plano se cortan, son paralelas o coincidentes, con el punto de corte y el ángulo.",
+  "fuente": "Comunidad de Madrid, Decreto 64/2022 (currículo de Bachillerato), Matemáticas I: «Estudio de la posición relativa de puntos y rectas en el plano» y «medida de ángulos entre rectas»",
+  "url_fuente": "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-1.PDF",
+  "tipo_fuente": "oficial",
+  "formula": "det = a₁b₂ − a₂b₁; x = (b₁c₂ − b₂c₁)/det; y = (a₂c₁ − a₁c₂)/det; tan θ = |det|/|a₁a₂ + b₁b₂|.",
+  "verificado_el": "2026-12-26",
+  "modulo": "posicion_relativa_rectas",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "a1": 1,
+     "b1": 1,
+     "c1": -5,
+     "a2": 1,
+     "b2": -1,
+     "c2": -1
+    },
+    "esperado": 90,
+    "esperado_detalle": {
+     "posicion": 1,
+     "det": -2,
+     "x": 3,
+     "y": 2
+    },
+    "origen": "A mano: sumando x+y=5 y x−y=1, x=3, y=2; pendientes −1 y 1, perpendiculares (90°)"
+   },
+   {
+    "entrada": {
+     "a1": 2,
+     "b1": -1,
+     "c1": -1,
+     "a2": 1,
+     "b2": 1,
+     "c2": -5
+    },
+    "esperado": 71.565051,
+    "esperado_detalle": {
+     "posicion": 1,
+     "det": 3,
+     "x": 2,
+     "y": 3
+    },
+    "origen": "A mano: y=2x−1 en x+y=5 da x=2, y=3; tan θ=|3|/|2·1+(−1)·1|=3, θ=arctan 3=71,565051°"
+   },
+   {
+    "entrada": {
+     "a1": 1,
+     "b1": 2,
+     "c1": -4,
+     "a2": 2,
+     "b2": 4,
+     "c2": 6
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "posicion": 0,
+     "det": 0
+    },
+    "origen": "A mano: 2x+4y=8 y 2x+4y=−6 tienen la misma parte lineal y distinto término: paralelas"
+   },
+   {
+    "entrada": {
+     "a1": 1,
+     "b1": -3,
+     "c1": 2,
+     "a2": -2,
+     "b2": 6,
+     "c2": -4
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "posicion": 2,
+     "det": 0
+    },
+    "origen": "A mano: la segunda es la primera multiplicada por −2: coincidentes"
+   },
+   {
+    "entrada": {
+     "a1": 1,
+     "b1": 0,
+     "c1": -4,
+     "a2": 0,
+     "b2": 1,
+     "c2": 1
+    },
+    "esperado": 90,
+    "esperado_detalle": {
+     "posicion": 1,
+     "det": 1,
+     "x": 4,
+     "y": -1
+    },
+    "origen": "A mano: x=4 (vertical) e y=−1 (horizontal) se cortan en (4, −1) a 90°"
+   },
+   {
+    "entrada": {
+     "a1": 0,
+     "b1": 1,
+     "c1": 0,
+     "a2": 1,
+     "b2": -1,
+     "c2": -2
+    },
+    "esperado": 45,
+    "esperado_detalle": {
+     "posicion": 1,
+     "det": -1,
+     "x": 2,
+     "y": 0
+    },
+    "origen": "A mano: y=0 e y=x−2 se cortan en (2, 0); la pendiente 1 forma 45° con el eje X"
+   },
+   {
+    "entrada": {
+     "a1": 3,
+     "b1": -4,
+     "c1": 5,
+     "a2": 4,
+     "b2": 3,
+     "c2": -10
+    },
+    "esperado": 90,
+    "esperado_detalle": {
+     "posicion": 1,
+     "det": 25,
+     "x": 1,
+     "y": 2
+    },
+    "origen": "A mano: por reducción 25x=25, x=1, y=2; 3·4+(−4)·3=0, perpendiculares"
+   },
+   {
+    "entrada": {
+     "a1": 1,
+     "b1": -1,
+     "c1": 0,
+     "a2": 1,
+     "b2": 3,
+     "c2": -8
+    },
+    "esperado": 63.434949,
+    "esperado_detalle": {
+     "posicion": 1,
+     "det": 4,
+     "x": 2,
+     "y": 2
+    },
+    "origen": "A mano: y=x en x+3y=8 da x=y=2; tan θ=4/|1−3|=2, θ=arctan 2=63,434949°"
+   }
+  ],
+  "referencias": [
+   "Comunidad de Madrid, Decreto 64/2022 (currículo de Bachillerato), Matemáticas I: «Estudio de la posición relativa de puntos y rectas en el plano» y «medida de ángulos entre rectas». «Planteamiento y resolución de problemas de geometría afín relacionados con la incidencia, el paralelismo y la ortogonalidad de rectas en el plano.» «Planteamiento y resolución de problemas de geometría métrica relacionados con la medida de ángulos entre rectas y la medida de distancias entre puntos y rectas.» «Estudio de la posición relativa de puntos y rectas en el plano.» https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-1.PDF (leído el 26/12/2026)."
+  ]
+ },
+ "tema": {
+  "id": "calc-posicion-relativa-rectas",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "posicion_relativa_rectas",
+  "slug": "calculadora-posicion-relativa-de-dos-rectas",
+  "titulo_provisional": "Posición relativa de dos rectas: corte y ángulo",
+  "palabras_clave": [
+   "posicion relativa de dos rectas",
+   "punto de corte de dos rectas",
+   "saber si dos rectas son paralelas",
+   "rectas secantes paralelas y coincidentes",
+   "angulo entre dos rectas calculadora",
+   "interseccion de dos rectas",
+   "calculadora de rectas en el plano"
+  ],
+  "grupo": "posicion_relativa_rectas",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

@@ -1,0 +1,106 @@
+{
+ "meta": {
+  "nombre_corto": "Continuity and Bernoulli",
+  "app_categoria": "EducationalApplication",
+  "aviso_titulo": "For an ideal fluid in steady flow.",
+  "aviso_texto": "Assumes constant density, no friction and no turbulence. Don’t use it to size real pipes or systems, or for high-speed gas flow.",
+  "nota_metodo": "The Texas Fluid Mechanics course standards (19 TAC §127.408) cover volumetric flow rate with the continuity equation and calculations with Bernoulli’s equation. Standard gravity: NIST. Your own situation may differ.",
+  "formula_html": "v₂ = v₁·(d₁/d₂)²; p₂ = p₁ + ρ·(v₁² − v₂²)/2 − ρ·g·Δz."
+ },
+ "t": {
+  "titulo": "Find flow rate, velocity, and pressure",
+  "ejemplo": "Example values from a generic exercise; replace them with yours.",
+  "d1": "Diameter at section 1 (d₁)",
+  "d2": "Diameter at section 2 (d₂)",
+  "v1": "Velocity at section 1 (v₁)",
+  "p1": "Absolute pressure at section 1 (p₁)",
+  "dz": "Height of 2 above 1 (Δz)",
+  "rho": "Fluid density (ρ)",
+  "g": "Gravity (g)",
+  "ayuda_datos": "Δz is positive if section 2 is higher. Pressure is absolute and g is preset to standard gravity (9.80665 m/s²).",
+  "res": "Pressure at section 2 (p₂)",
+  "nota": "Absolute pressure from the ideal fluid model.",
+  "v2": "Velocity at section 2 (v₂)",
+  "q": "Volumetric flow rate (Q)",
+  "dp": "Pressure change (p₂ − p₁)",
+  "graf_titulo": "The pipe (sketch)",
+  "formula": "Q = v₁·A₁ = v₂·A₂; p₁ + ρ·v₁²/2 = p₂ + ρ·v₂²/2 + ρ·g·Δz."
+ },
+ "err": {
+  "d1": "Enter a diameter above 0 (up to 1,000 cm).",
+  "d2": "Enter a diameter above 0 (up to 1,000 cm).",
+  "v1": "Enter a velocity from 0 to 1,000 m/s.",
+  "p1": "Enter an absolute pressure above 0 (up to 1,000,000 kPa).",
+  "dz": "Enter a height change from −10,000 to 10,000 m.",
+  "rho": "Enter a density above 0 (up to 100,000).",
+  "g": "Enter a g value above 0 (up to 100).",
+  "p2": "These values would give a negative absolute pressure, so the ideal fluid model does not apply. Check your inputs."
+ },
+ "cfg": {
+  "campos": {
+   "d1": {
+    "min": 0,
+    "max": 1000,
+    "valor": 4,
+    "step": "any",
+    "rmin": 0.5,
+    "rmax": 50,
+    "paso_rango": 0.5
+   },
+   "d2": {
+    "min": 0,
+    "max": 1000,
+    "valor": 2,
+    "step": "any",
+    "rmin": 0.5,
+    "rmax": 50,
+    "paso_rango": 0.5
+   },
+   "v1": {
+    "min": 0,
+    "max": 1000,
+    "valor": 2,
+    "step": "any",
+    "rmin": 0,
+    "rmax": 20,
+    "paso_rango": 0.1
+   },
+   "p1": {
+    "min": 0,
+    "max": 1000000,
+    "valor": 200,
+    "step": "any",
+    "rmin": 1,
+    "rmax": 1000,
+    "paso_rango": 1
+   },
+   "dz": {
+    "min": -10000,
+    "max": 10000,
+    "valor": 0,
+    "step": "any",
+    "rmin": -20,
+    "rmax": 20,
+    "paso_rango": 0.5
+   },
+   "rho": {
+    "min": 0,
+    "max": 100000,
+    "valor": 1000,
+    "step": "any",
+    "rmin": 100,
+    "rmax": 2000,
+    "paso_rango": 10
+   },
+   "g": {
+    "min": 0,
+    "max": 100,
+    "valor": 9.80665,
+    "step": "any",
+    "rmin": 0,
+    "rmax": 25,
+    "paso_rango": 5e-05
+   }
+  }
+ }
+}

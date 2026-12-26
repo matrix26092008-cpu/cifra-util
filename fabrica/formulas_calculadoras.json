@@ -13,7 +13,6 @@
   "cuvo.nibis.de",
   "data.ademe.fr",
   "doe.juntaex.es",
-  "www.doe.mass.edu",
   "economiapertutti.bancaditalia.it",
   "education.ohio.gov",
   "eduscol.education.fr",
@@ -57,6 +56,7 @@
   "www.cnmv.es",
   "www.consumerfinance.gov",
   "www.destatis.de",
+  "www.doe.mass.edu",
   "www.ecb.europa.eu",
   "www.education.gouv.fr",
   "www.efficienzaenergetica.enea.it",
@@ -91,6 +91,7 @@
   "www.mim.gov.it",
   "www.miteco.gob.es",
   "www.mivau.gob.es",
+  "www.mur.gov.it",
   "www.nhs.uk",
   "www.niaaa.nih.gov",
   "www.nice.org.uk",
@@ -144713,6 +144714,6609 @@
    "calculadora": "temperatura_equilibrio_mezcla",
    "idioma": "en-us",
    "pais": "US"
+  },
+  {
+   "id": "angulos_poligono_triangulo",
+   "descripcion": "Ángulo que falta en un triángulo o polígono y suma de sus ángulos interiores.",
+   "fuente": "Decreto 65/2022 de la Comunidad de Madrid (currículo de la ESO), Matemáticas: «Ángulos exteriores e interiores de un polígono. Medida y cálculo de ángulos en figuras planas»",
+   "url_fuente": "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Decreto 65/2022 de la Comunidad de Madrid (currículo de la ESO), Matemáticas: «Ángulos exteriores e interiores de un polígono. Medida y cálculo de ángulos en figuras planas». https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF (leído el 26/12/2026)."
+   ],
+   "formula": "Ángulo que falta = (n − 2) · 180° − suma de los conocidos.",
+   "verificado_el": "2026-12-26",
+   "modulo": "angulos_poligono_triangulo",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "lados": 3,
+      "angulos": [
+       50,
+       60
+      ]
+     },
+     "esperado": 70,
+     "esperado_detalle": {
+      "angulo_falta": 70,
+      "suma": 180,
+      "suma_conocidos": 110,
+      "exterior": 110
+     },
+     "origen": "A mano: 180 − (50 + 60) = 70"
+    },
+    {
+     "entrada": {
+      "lados": 3,
+      "angulos": [
+       90,
+       45
+      ]
+     },
+     "esperado": 45,
+     "esperado_detalle": {
+      "angulo_falta": 45,
+      "suma": 180,
+      "suma_conocidos": 135,
+      "exterior": 135
+     },
+     "origen": "A mano: 180 − (90 + 45) = 45"
+    },
+    {
+     "entrada": {
+      "lados": 3,
+      "angulos": [
+       30.5,
+       89.5
+      ]
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "angulo_falta": 60,
+      "suma": 180,
+      "suma_conocidos": 120.0,
+      "exterior": 120
+     },
+     "origen": "A mano: 180 − 120 = 60"
+    },
+    {
+     "entrada": {
+      "lados": 4,
+      "angulos": [
+       90,
+       90,
+       90
+      ]
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "angulo_falta": 90,
+      "suma": 360,
+      "suma_conocidos": 270,
+      "exterior": 90
+     },
+     "origen": "Rectángulo: 360 − 270 = 90"
+    },
+    {
+     "entrada": {
+      "lados": 5,
+      "angulos": [
+       100,
+       110,
+       120,
+       90
+      ]
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "angulo_falta": 120,
+      "suma": 540,
+      "suma_conocidos": 420,
+      "exterior": 60
+     },
+     "origen": "Pentágono: 3·180 = 540; 540 − 420 = 120"
+    },
+    {
+     "entrada": {
+      "lados": 6,
+      "angulos": [
+       100,
+       100,
+       100,
+       100,
+       100
+      ]
+     },
+     "esperado": 220,
+     "esperado_detalle": {
+      "angulo_falta": 220,
+      "suma": 720,
+      "suma_conocidos": 500
+     },
+     "origen": "Hexágono, ángulo cóncavo: 4·180 = 720; 720 − 500 = 220"
+    }
+   ]
+  },
+  {
+   "id": "angulos_poligono_triangulo__de",
+   "descripcion": "Fehlender Winkel im Dreieck oder Vieleck und Innenwinkelsumme.",
+   "fuente": "LehrplanPLUS Bayern, Gymnasium, Mathematik 7: Innenwinkelsumme im Dreieck und im Vieleck",
+   "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/7/mathematik",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "LehrplanPLUS Bayern, Gymnasium, Mathematik 7: „… dass die Innenwinkelsumme im Dreieck 180° beträgt …“ und „erklären, wie von der Innenwinkelsumme im Dreieck auf die Innenwinkelsumme im Vieleck geschlossen werden kann“. https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/7/mathematik (gelesen am 26.12.2026)."
+   ],
+   "formula": "Fehlender Winkel = (n − 2) · 180° − Summe der bekannten Winkel.",
+   "verificado_el": "2026-12-26",
+   "modulo": "angulos_poligono_triangulo",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "lados": 3,
+      "angulos": [
+       50,
+       60
+      ]
+     },
+     "esperado": 70,
+     "esperado_detalle": {
+      "angulo_falta": 70,
+      "suma": 180,
+      "suma_conocidos": 110,
+      "exterior": 110
+     },
+     "origen": "A mano: 180 − (50 + 60) = 70"
+    },
+    {
+     "entrada": {
+      "lados": 3,
+      "angulos": [
+       90,
+       45
+      ]
+     },
+     "esperado": 45,
+     "esperado_detalle": {
+      "angulo_falta": 45,
+      "suma": 180,
+      "suma_conocidos": 135,
+      "exterior": 135
+     },
+     "origen": "A mano: 180 − (90 + 45) = 45"
+    },
+    {
+     "entrada": {
+      "lados": 3,
+      "angulos": [
+       30.5,
+       89.5
+      ]
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "angulo_falta": 60,
+      "suma": 180,
+      "suma_conocidos": 120.0,
+      "exterior": 120
+     },
+     "origen": "A mano: 180 − 120 = 60"
+    },
+    {
+     "entrada": {
+      "lados": 4,
+      "angulos": [
+       90,
+       90,
+       90
+      ]
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "angulo_falta": 90,
+      "suma": 360,
+      "suma_conocidos": 270,
+      "exterior": 90
+     },
+     "origen": "Rectángulo: 360 − 270 = 90"
+    },
+    {
+     "entrada": {
+      "lados": 5,
+      "angulos": [
+       100,
+       110,
+       120,
+       90
+      ]
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "angulo_falta": 120,
+      "suma": 540,
+      "suma_conocidos": 420,
+      "exterior": 60
+     },
+     "origen": "Pentágono: 3·180 = 540; 540 − 420 = 120"
+    },
+    {
+     "entrada": {
+      "lados": 6,
+      "angulos": [
+       100,
+       100,
+       100,
+       100,
+       100
+      ]
+     },
+     "esperado": 220,
+     "esperado_detalle": {
+      "angulo_falta": 220,
+      "suma": 720,
+      "suma_conocidos": 500
+     },
+     "origen": "Hexágono, ángulo cóncavo: 4·180 = 720; 720 − 500 = 220"
+    }
+   ],
+   "calculadora": "angulos_poligono_triangulo",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "angulos_poligono_triangulo__en-gb",
+   "descripcion": "Missing angle in a triangle or polygon and the interior angle sum.",
+   "fuente": "Department for Education, National curriculum in England: mathematics programmes of study, key stage 3: «the sum of angles in a triangle … the angle sum in any polygon»",
+   "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, National curriculum in England, mathematics, key stage 3: «derive and use the sum of angles in a triangle and use it to deduce the angle sum in any polygon, and to derive properties of regular polygons». https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study (read on 26/12/2026)."
+   ],
+   "formula": "Missing angle = (n − 2) · 180° − total of the known angles.",
+   "verificado_el": "2026-12-26",
+   "modulo": "angulos_poligono_triangulo",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "lados": 3,
+      "angulos": [
+       50,
+       60
+      ]
+     },
+     "esperado": 70,
+     "esperado_detalle": {
+      "angulo_falta": 70,
+      "suma": 180,
+      "suma_conocidos": 110,
+      "exterior": 110
+     },
+     "origen": "A mano: 180 − (50 + 60) = 70"
+    },
+    {
+     "entrada": {
+      "lados": 3,
+      "angulos": [
+       90,
+       45
+      ]
+     },
+     "esperado": 45,
+     "esperado_detalle": {
+      "angulo_falta": 45,
+      "suma": 180,
+      "suma_conocidos": 135,
+      "exterior": 135
+     },
+     "origen": "A mano: 180 − (90 + 45) = 45"
+    },
+    {
+     "entrada": {
+      "lados": 3,
+      "angulos": [
+       30.5,
+       89.5
+      ]
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "angulo_falta": 60,
+      "suma": 180,
+      "suma_conocidos": 120.0,
+      "exterior": 120
+     },
+     "origen": "A mano: 180 − 120 = 60"
+    },
+    {
+     "entrada": {
+      "lados": 4,
+      "angulos": [
+       90,
+       90,
+       90
+      ]
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "angulo_falta": 90,
+      "suma": 360,
+      "suma_conocidos": 270,
+      "exterior": 90
+     },
+     "origen": "Rectángulo: 360 − 270 = 90"
+    },
+    {
+     "entrada": {
+      "lados": 5,
+      "angulos": [
+       100,
+       110,
+       120,
+       90
+      ]
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "angulo_falta": 120,
+      "suma": 540,
+      "suma_conocidos": 420,
+      "exterior": 60
+     },
+     "origen": "Pentágono: 3·180 = 540; 540 − 420 = 120"
+    },
+    {
+     "entrada": {
+      "lados": 6,
+      "angulos": [
+       100,
+       100,
+       100,
+       100,
+       100
+      ]
+     },
+     "esperado": 220,
+     "esperado_detalle": {
+      "angulo_falta": 220,
+      "suma": 720,
+      "suma_conocidos": 500
+     },
+     "origen": "Hexágono, ángulo cóncavo: 4·180 = 720; 720 − 500 = 220"
+    }
+   ],
+   "calculadora": "angulos_poligono_triangulo",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "angulos_poligono_triangulo__en-us",
+   "descripcion": "Missing angle of a triangle or polygon and the sum of its interior angles.",
+   "fuente": "Texas Essential Knowledge and Skills for Mathematics, 19 TAC §111.27 (Grade 7), (11)(C): «sum of the angles in a triangle»; §111.41 (Geometry), (5)(A): «interior and exterior angles of polygons»",
+   "url_fuente": "https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111b.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Texas Essential Knowledge and Skills, 19 TAC §111.27(b)(11)(C): «write and solve equations using geometry concepts, including the sum of the angles in a triangle, and angle relationships». https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111b.pdf (read on 12/26/2026).",
+    "Texas Essential Knowledge and Skills, 19 TAC §111.41(c)(5)(A): «…interior and exterior angles of polygons…». https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111c.pdf (read on 12/26/2026)."
+   ],
+   "formula": "Missing angle = (n − 2) · 180° − sum of the known angles.",
+   "verificado_el": "2026-12-26",
+   "modulo": "angulos_poligono_triangulo",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "lados": 3,
+      "angulos": [
+       50,
+       60
+      ]
+     },
+     "esperado": 70,
+     "esperado_detalle": {
+      "angulo_falta": 70,
+      "suma": 180,
+      "suma_conocidos": 110,
+      "exterior": 110
+     },
+     "origen": "A mano: 180 − (50 + 60) = 70"
+    },
+    {
+     "entrada": {
+      "lados": 3,
+      "angulos": [
+       90,
+       45
+      ]
+     },
+     "esperado": 45,
+     "esperado_detalle": {
+      "angulo_falta": 45,
+      "suma": 180,
+      "suma_conocidos": 135,
+      "exterior": 135
+     },
+     "origen": "A mano: 180 − (90 + 45) = 45"
+    },
+    {
+     "entrada": {
+      "lados": 3,
+      "angulos": [
+       30.5,
+       89.5
+      ]
+     },
+     "esperado": 60,
+     "esperado_detalle": {
+      "angulo_falta": 60,
+      "suma": 180,
+      "suma_conocidos": 120.0,
+      "exterior": 120
+     },
+     "origen": "A mano: 180 − 120 = 60"
+    },
+    {
+     "entrada": {
+      "lados": 4,
+      "angulos": [
+       90,
+       90,
+       90
+      ]
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "angulo_falta": 90,
+      "suma": 360,
+      "suma_conocidos": 270,
+      "exterior": 90
+     },
+     "origen": "Rectángulo: 360 − 270 = 90"
+    },
+    {
+     "entrada": {
+      "lados": 5,
+      "angulos": [
+       100,
+       110,
+       120,
+       90
+      ]
+     },
+     "esperado": 120,
+     "esperado_detalle": {
+      "angulo_falta": 120,
+      "suma": 540,
+      "suma_conocidos": 420,
+      "exterior": 60
+     },
+     "origen": "Pentágono: 3·180 = 540; 540 − 420 = 120"
+    },
+    {
+     "entrada": {
+      "lados": 6,
+      "angulos": [
+       100,
+       100,
+       100,
+       100,
+       100
+      ]
+     },
+     "esperado": 220,
+     "esperado_detalle": {
+      "angulo_falta": 220,
+      "suma": 720,
+      "suma_conocidos": 500
+     },
+     "origen": "Hexágono, ángulo cóncavo: 4·180 = 720; 720 − 500 = 220"
+    }
+   ],
+   "calculadora": "angulos_poligono_triangulo",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "colisiones_1d__de",
+   "descripcion": "Zentraler elastischer und unelastischer Stoß in einer Dimension",
+   "fuente": "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Physik, Jahrgangsstufe 11, Leistungskurs, Lernbereich 1 „Erhaltungssätze und ihre Anwendungen“: „Anwenden des Impulserhaltungssatzes auf eindimensionale Probleme“, „zentrale unelastische und zentrale elastische Stöße“",
+   "url_fuente": "https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso",
+   "tipo_fuente": "oficial",
+   "formula": "elastic: v1 = ((m1−m2)u1 + 2 m2 u2)/(m1+m2), v2 = ((m2−m1)u2 + 2 m1 u1)/(m1+m2); perfectly inelastic: v = (m1 u1 + m2 u2)/(m1+m2)",
+   "verificado_el": "2026-12-26",
+   "modulo": "colisiones_1d",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "tipo": "elastico",
+      "m1": 2,
+      "u1": 3,
+      "m2": 1,
+      "u2": 0
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "v1": 1,
+      "v2": 4,
+      "p": 6,
+      "ec_antes": 9,
+      "ec_despues": 9,
+      "perdida": 0
+     },
+     "origen": "A mano: v1 = (2−1)·3/3 = 1; v2 = 2·2·3/3 = 4; p = 6; Ec = ½·2·9 = 9 = ½·2·1 + ½·1·16"
+    },
+    {
+     "entrada": {
+      "tipo": "inelastico",
+      "m1": 2,
+      "u1": 3,
+      "m2": 1,
+      "u2": 0
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "v1": 2,
+      "v2": 2,
+      "p": 6,
+      "ec_antes": 9,
+      "ec_despues": 6,
+      "perdida": 3
+     },
+     "origen": "A mano: v = 6/3 = 2; Ec final = ½·3·4 = 6; pérdida 3 J"
+    },
+    {
+     "entrada": {
+      "tipo": "elastico",
+      "m1": 1,
+      "u1": 5,
+      "m2": 1,
+      "u2": -3
+     },
+     "esperado": -3,
+     "esperado_detalle": {
+      "v1": -3,
+      "v2": 5,
+      "p": 2,
+      "ec_antes": 17,
+      "ec_despues": 17,
+      "perdida": 0
+     },
+     "origen": "Caso límite a mano: masas iguales, se intercambian las velocidades; Ec = 12,5 + 4,5 = 17"
+    },
+    {
+     "entrada": {
+      "tipo": "inelastico",
+      "m1": 3,
+      "u1": 4,
+      "m2": 1,
+      "u2": -4
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "v1": 2,
+      "v2": 2,
+      "p": 8,
+      "ec_antes": 32,
+      "ec_despues": 8,
+      "perdida": 24
+     },
+     "origen": "A mano: p = 12 − 4 = 8; v = 8/4 = 2; Ec 24 + 8 = 32 antes y ½·4·4 = 8 después"
+    },
+    {
+     "entrada": {
+      "tipo": "elastico",
+      "m1": 1,
+      "u1": 6,
+      "m2": 3,
+      "u2": 2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "v1": 0,
+      "v2": 4,
+      "p": 12,
+      "ec_antes": 24,
+      "ec_despues": 24,
+      "perdida": 0
+     },
+     "origen": "A mano: v1 = (−2·6 + 6·2)/4 = 0; v2 = (2·2 + 2·6)/4 = 4; Ec = 18 + 6 = 24 = ½·3·16"
+    },
+    {
+     "entrada": {
+      "tipo": "inelastico",
+      "m1": 4,
+      "u1": 5,
+      "m2": 4,
+      "u2": -5
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "v1": 0,
+      "v2": 0,
+      "p": 0,
+      "ec_antes": 100,
+      "ec_despues": 0,
+      "perdida": 100
+     },
+     "origen": "Caso límite a mano: momento total nulo, quedan en reposo y se pierde toda la Ec (50 + 50 J)"
+    }
+   ],
+   "referencias": [
+    "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Physik, Jahrgangsstufe 11, Leistungskurs, Lernbereich 1 „Erhaltungssätze und ihre Anwendungen“: „Anwenden des Impulserhaltungssatzes auf eindimensionale Probleme“, „zentrale unelastische und zentrale elastische Stöße“. https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso (gelesen am 26.12.2026)."
+   ],
+   "calculadora": "colisiones_1d",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "colisiones_1d__en-gb",
+   "descripcion": "Elastic and perfectly inelastic collisions in one dimension",
+   "fuente": "SQA, Higher Physics Course Specification (version 4.1, valid from session 2026–27), Collisions, explosions, and impulse: «problems involving the momentum, mass and velocity of objects interacting in one dimension» and «total kinetic energy of systems of objects undergoing inelastic collisions, elastic collisions, and explosions»",
+   "url_fuente": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-physics.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "elastic: v1 = ((m1−m2)u1 + 2 m2 u2)/(m1+m2), v2 = ((m2−m1)u2 + 2 m1 u1)/(m1+m2); perfectly inelastic: v = (m1 u1 + m2 u2)/(m1+m2)",
+   "verificado_el": "2026-12-26",
+   "modulo": "colisiones_1d",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "tipo": "elastico",
+      "m1": 2,
+      "u1": 3,
+      "m2": 1,
+      "u2": 0
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "v1": 1,
+      "v2": 4,
+      "p": 6,
+      "ec_antes": 9,
+      "ec_despues": 9,
+      "perdida": 0
+     },
+     "origen": "A mano: v1 = (2−1)·3/3 = 1; v2 = 2·2·3/3 = 4; p = 6; Ec = ½·2·9 = 9 = ½·2·1 + ½·1·16"
+    },
+    {
+     "entrada": {
+      "tipo": "inelastico",
+      "m1": 2,
+      "u1": 3,
+      "m2": 1,
+      "u2": 0
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "v1": 2,
+      "v2": 2,
+      "p": 6,
+      "ec_antes": 9,
+      "ec_despues": 6,
+      "perdida": 3
+     },
+     "origen": "A mano: v = 6/3 = 2; Ec final = ½·3·4 = 6; pérdida 3 J"
+    },
+    {
+     "entrada": {
+      "tipo": "elastico",
+      "m1": 1,
+      "u1": 5,
+      "m2": 1,
+      "u2": -3
+     },
+     "esperado": -3,
+     "esperado_detalle": {
+      "v1": -3,
+      "v2": 5,
+      "p": 2,
+      "ec_antes": 17,
+      "ec_despues": 17,
+      "perdida": 0
+     },
+     "origen": "Caso límite a mano: masas iguales, se intercambian las velocidades; Ec = 12,5 + 4,5 = 17"
+    },
+    {
+     "entrada": {
+      "tipo": "inelastico",
+      "m1": 3,
+      "u1": 4,
+      "m2": 1,
+      "u2": -4
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "v1": 2,
+      "v2": 2,
+      "p": 8,
+      "ec_antes": 32,
+      "ec_despues": 8,
+      "perdida": 24
+     },
+     "origen": "A mano: p = 12 − 4 = 8; v = 8/4 = 2; Ec 24 + 8 = 32 antes y ½·4·4 = 8 después"
+    },
+    {
+     "entrada": {
+      "tipo": "elastico",
+      "m1": 1,
+      "u1": 6,
+      "m2": 3,
+      "u2": 2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "v1": 0,
+      "v2": 4,
+      "p": 12,
+      "ec_antes": 24,
+      "ec_despues": 24,
+      "perdida": 0
+     },
+     "origen": "A mano: v1 = (−2·6 + 6·2)/4 = 0; v2 = (2·2 + 2·6)/4 = 4; Ec = 18 + 6 = 24 = ½·3·16"
+    },
+    {
+     "entrada": {
+      "tipo": "inelastico",
+      "m1": 4,
+      "u1": 5,
+      "m2": 4,
+      "u2": -5
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "v1": 0,
+      "v2": 0,
+      "p": 0,
+      "ec_antes": 100,
+      "ec_despues": 0,
+      "perdida": 100
+     },
+     "origen": "Caso límite a mano: momento total nulo, quedan en reposo y se pierde toda la Ec (50 + 50 J)"
+    }
+   ],
+   "referencias": [
+    "SQA, Higher Physics Course Specification (version 4.1, valid from session 2026–27), Collisions, explosions, and impulse: «problems involving the momentum, mass and velocity of objects interacting in one dimension» and «total kinetic energy of systems of objects undergoing inelastic collisions, elastic collisions, and explosions». https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-physics.pdf (read 26/12/2026)."
+   ],
+   "calculadora": "colisiones_1d",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "colisiones_1d__en-us",
+   "descripcion": "Elastic and perfectly inelastic collisions in one dimension",
+   "fuente": "Massachusetts Department of Elementary and Secondary Education, 2016 Science and Technology/Engineering Curriculum Framework, HS-PS2-2: «Use mathematical representations to show that the total momentum of a system of interacting objects is conserved when there is no net force on the system»; Clarification Statement: «Emphasis is on the qualitative meaning of the conservation of momentum and the quantitative understanding of the conservation of linear momentum in interactions involving elastic and inelastic collisions between two objects in one dimension»",
+   "url_fuente": "https://www.doe.mass.edu/frameworks/scitech/2016-04.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "elastic: v1 = ((m1−m2)u1 + 2 m2 u2)/(m1+m2), v2 = ((m2−m1)u2 + 2 m1 u1)/(m1+m2); perfectly inelastic: v = (m1 u1 + m2 u2)/(m1+m2)",
+   "verificado_el": "2026-12-26",
+   "modulo": "colisiones_1d",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "tipo": "elastico",
+      "m1": 2,
+      "u1": 3,
+      "m2": 1,
+      "u2": 0
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "v1": 1,
+      "v2": 4,
+      "p": 6,
+      "ec_antes": 9,
+      "ec_despues": 9,
+      "perdida": 0
+     },
+     "origen": "A mano: v1 = (2−1)·3/3 = 1; v2 = 2·2·3/3 = 4; p = 6; Ec = ½·2·9 = 9 = ½·2·1 + ½·1·16"
+    },
+    {
+     "entrada": {
+      "tipo": "inelastico",
+      "m1": 2,
+      "u1": 3,
+      "m2": 1,
+      "u2": 0
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "v1": 2,
+      "v2": 2,
+      "p": 6,
+      "ec_antes": 9,
+      "ec_despues": 6,
+      "perdida": 3
+     },
+     "origen": "A mano: v = 6/3 = 2; Ec final = ½·3·4 = 6; pérdida 3 J"
+    },
+    {
+     "entrada": {
+      "tipo": "elastico",
+      "m1": 1,
+      "u1": 5,
+      "m2": 1,
+      "u2": -3
+     },
+     "esperado": -3,
+     "esperado_detalle": {
+      "v1": -3,
+      "v2": 5,
+      "p": 2,
+      "ec_antes": 17,
+      "ec_despues": 17,
+      "perdida": 0
+     },
+     "origen": "Caso límite a mano: masas iguales, se intercambian las velocidades; Ec = 12,5 + 4,5 = 17"
+    },
+    {
+     "entrada": {
+      "tipo": "inelastico",
+      "m1": 3,
+      "u1": 4,
+      "m2": 1,
+      "u2": -4
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "v1": 2,
+      "v2": 2,
+      "p": 8,
+      "ec_antes": 32,
+      "ec_despues": 8,
+      "perdida": 24
+     },
+     "origen": "A mano: p = 12 − 4 = 8; v = 8/4 = 2; Ec 24 + 8 = 32 antes y ½·4·4 = 8 después"
+    },
+    {
+     "entrada": {
+      "tipo": "elastico",
+      "m1": 1,
+      "u1": 6,
+      "m2": 3,
+      "u2": 2
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "v1": 0,
+      "v2": 4,
+      "p": 12,
+      "ec_antes": 24,
+      "ec_despues": 24,
+      "perdida": 0
+     },
+     "origen": "A mano: v1 = (−2·6 + 6·2)/4 = 0; v2 = (2·2 + 2·6)/4 = 4; Ec = 18 + 6 = 24 = ½·3·16"
+    },
+    {
+     "entrada": {
+      "tipo": "inelastico",
+      "m1": 4,
+      "u1": 5,
+      "m2": 4,
+      "u2": -5
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "v1": 0,
+      "v2": 0,
+      "p": 0,
+      "ec_antes": 100,
+      "ec_despues": 0,
+      "perdida": 100
+     },
+     "origen": "Caso límite a mano: momento total nulo, quedan en reposo y se pierde toda la Ec (50 + 50 J)"
+    }
+   ],
+   "referencias": [
+    "Massachusetts Department of Elementary and Secondary Education, 2016 Science and Technology/Engineering Curriculum Framework, HS-PS2-2: «Use mathematical representations to show that the total momentum of a system of interacting objects is conserved when there is no net force on the system»; Clarification Statement: «Emphasis is on the qualitative meaning of the conservation of momentum and the quantitative understanding of the conservation of linear momentum in interactions involving elastic and inelastic collisions between two objects in one dimension». https://www.doe.mass.edu/frameworks/scitech/2016-04.pdf (read 12/26/2026)."
+   ],
+   "calculadora": "colisiones_1d",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "configuracion_electronica",
+   "descripcion": "Configuración electrónica de un elemento a partir de su número atómico.",
+   "fuente": "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), Química: «Utilización del diagrama de Moeller para escribir la configuración electrónica de los elementos químicos»",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), Química: «Utilización del diagrama de Moeller para escribir la configuración electrónica de los elementos químicos». https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521 (leído el 26/12/2026).",
+    "Real Decreto 217/2022 (ESO, BOE-A-2022-4975), Física y Química, cuarto curso: «configuración electrónica de un átomo y su relación con la posición del mismo en la tabla periódica». https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975 (leído el 26/12/2026).",
+    "Kramida, A., Ralchenko, Yu., Reader, J. and NIST ASD Team, NIST Atomic Spectra Database (ver. 5.12), «Ionization Energies», Ground Shells. https://physics.nist.gov/asd, DOI: https://doi.org/10.18434/T4W30F (leído el 26/12/2026)."
+   ],
+   "formula": "Configuración del estado fundamental tabulada por NIST (columna Ground Shells) para Z de 1 a 108",
+   "verificado_el": "2026-12-26",
+   "modulo": "configuracion_electronica",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "z": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "electrones": 1,
+      "n_capas": 1,
+      "abreviada": "1s1",
+      "excepcion": 0
+     },
+     "origen": "NIST: 1s; un electrón en n=1"
+    },
+    {
+     "entrada": {
+      "z": 10
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "abreviada": "[He] 2s2 2p6",
+      "completa": "1s2 2s2 2p6",
+      "excepcion": 0,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 0,
+      "capa_4": 0,
+      "capa_5": 0,
+      "capa_6": 0,
+      "capa_7": 0
+     },
+     "origen": "NIST: 1s2.2s2.2p6 → capas 2, 8 (contadas a mano)"
+    },
+    {
+     "entrada": {
+      "z": 24
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "abreviada": "[Ar] 3d5 4s1",
+      "regla": "[Ar] 3d4 4s2",
+      "excepcion": 1,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 13,
+      "capa_4": 1,
+      "capa_5": 0,
+      "capa_6": 0,
+      "capa_7": 0
+     },
+     "origen": "NIST: [Ar].3d5.4s → n=3: 2+6+5=13; n=4: 1. Moeller daría 3d4 4s2"
+    },
+    {
+     "entrada": {
+      "z": 26
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "simbolo": "Fe",
+      "abreviada": "[Ar] 3d6 4s2",
+      "completa": "1s2 2s2 2p6 3s2 3p6 3d6 4s2",
+      "excepcion": 0,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 14,
+      "capa_4": 2,
+      "capa_5": 0,
+      "capa_6": 0,
+      "capa_7": 0
+     },
+     "origen": "NIST: [Ar].3d6.4s2 → capas 2, 8, 14, 2"
+    },
+    {
+     "entrada": {
+      "z": 46
+     },
+     "esperado": 18,
+     "esperado_detalle": {
+      "abreviada": "[Kr] 4d10",
+      "n_capas": 4,
+      "excepcion": 1,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 18,
+      "capa_4": 18,
+      "capa_5": 0,
+      "capa_6": 0,
+      "capa_7": 0
+     },
+     "origen": "NIST: [Kr].4d10 sin 5s → capa externa n=4 con 2+6+10=18"
+    },
+    {
+     "entrada": {
+      "z": 57
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "abreviada": "[Xe] 5d1 6s2",
+      "regla": "[Xe] 4f1 6s2",
+      "excepcion": 1,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 18,
+      "capa_4": 18,
+      "capa_5": 9,
+      "capa_6": 2,
+      "capa_7": 0
+     },
+     "origen": "NIST: [Xe].5d.6s2 → capas 2, 8, 18, 18, 9, 2; Moeller daría 4f1 6s2"
+    },
+    {
+     "entrada": {
+      "z": 103
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "abreviada": "[Rn] 5f14 7s2 7p1",
+      "excepcion": 1,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 18,
+      "capa_4": 32,
+      "capa_5": 32,
+      "capa_6": 8,
+      "capa_7": 3
+     },
+     "origen": "NIST: [Rn].5f14.7s2.7p → capas 2, 8, 18, 32, 32, 8, 3"
+    },
+    {
+     "entrada": {
+      "z": 108
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "electrones": 108,
+      "abreviada": "[Rn] 5f14 6d6 7s2",
+      "excepcion": 0,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 18,
+      "capa_4": 32,
+      "capa_5": 32,
+      "capa_6": 14,
+      "capa_7": 2
+     },
+     "origen": "Límite superior. NIST: [Rn].5f14.6d6.7s2 → capas 2, 8, 18, 32, 32, 14, 2"
+    }
+   ]
+  },
+  {
+   "id": "configuracion_electronica__de",
+   "descripcion": "Elektronenkonfiguration eines Elements aus der Ordnungszahl.",
+   "fuente": "LehrplanPLUS Bayern, Gymnasium, Chemie 9 (HG, SG, MuG, WWG, SWG): „Energiestufenmodell: Ionisierungsenergie, Elektronenkonfiguration“",
+   "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/9/chemie/ch",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "LehrplanPLUS Bayern, Gymnasium, Chemie 9 (HG, SG, MuG, WWG, SWG): „Energiestufenmodell: Ionisierungsenergie, Elektronenkonfiguration“. https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/9/chemie/ch (gelesen am 26.12.2026).",
+    "Kramida, A., Ralchenko, Yu., Reader, J. and NIST ASD Team, NIST Atomic Spectra Database (ver. 5.12), «Ionization Energies», Ground Shells. https://physics.nist.gov/asd, DOI: https://doi.org/10.18434/T4W30F (gelesen am 26.12.2026)."
+   ],
+   "formula": "Grundzustandskonfiguration laut NIST-Tabelle für Z von 1 bis 108",
+   "verificado_el": "2026-12-26",
+   "modulo": "configuracion_electronica",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "z": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "electrones": 1,
+      "n_capas": 1,
+      "abreviada": "1s1",
+      "excepcion": 0
+     },
+     "origen": "NIST: 1s; un electrón en n=1"
+    },
+    {
+     "entrada": {
+      "z": 10
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "abreviada": "[He] 2s2 2p6",
+      "completa": "1s2 2s2 2p6",
+      "excepcion": 0,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 0,
+      "capa_4": 0,
+      "capa_5": 0,
+      "capa_6": 0,
+      "capa_7": 0
+     },
+     "origen": "NIST: 1s2.2s2.2p6 → capas 2, 8 (contadas a mano)"
+    },
+    {
+     "entrada": {
+      "z": 24
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "abreviada": "[Ar] 3d5 4s1",
+      "regla": "[Ar] 3d4 4s2",
+      "excepcion": 1,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 13,
+      "capa_4": 1,
+      "capa_5": 0,
+      "capa_6": 0,
+      "capa_7": 0
+     },
+     "origen": "NIST: [Ar].3d5.4s → n=3: 2+6+5=13; n=4: 1. Moeller daría 3d4 4s2"
+    },
+    {
+     "entrada": {
+      "z": 26
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "simbolo": "Fe",
+      "abreviada": "[Ar] 3d6 4s2",
+      "completa": "1s2 2s2 2p6 3s2 3p6 3d6 4s2",
+      "excepcion": 0,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 14,
+      "capa_4": 2,
+      "capa_5": 0,
+      "capa_6": 0,
+      "capa_7": 0
+     },
+     "origen": "NIST: [Ar].3d6.4s2 → capas 2, 8, 14, 2"
+    },
+    {
+     "entrada": {
+      "z": 46
+     },
+     "esperado": 18,
+     "esperado_detalle": {
+      "abreviada": "[Kr] 4d10",
+      "n_capas": 4,
+      "excepcion": 1,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 18,
+      "capa_4": 18,
+      "capa_5": 0,
+      "capa_6": 0,
+      "capa_7": 0
+     },
+     "origen": "NIST: [Kr].4d10 sin 5s → capa externa n=4 con 2+6+10=18"
+    },
+    {
+     "entrada": {
+      "z": 57
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "abreviada": "[Xe] 5d1 6s2",
+      "regla": "[Xe] 4f1 6s2",
+      "excepcion": 1,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 18,
+      "capa_4": 18,
+      "capa_5": 9,
+      "capa_6": 2,
+      "capa_7": 0
+     },
+     "origen": "NIST: [Xe].5d.6s2 → capas 2, 8, 18, 18, 9, 2; Moeller daría 4f1 6s2"
+    },
+    {
+     "entrada": {
+      "z": 103
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "abreviada": "[Rn] 5f14 7s2 7p1",
+      "excepcion": 1,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 18,
+      "capa_4": 32,
+      "capa_5": 32,
+      "capa_6": 8,
+      "capa_7": 3
+     },
+     "origen": "NIST: [Rn].5f14.7s2.7p → capas 2, 8, 18, 32, 32, 8, 3"
+    },
+    {
+     "entrada": {
+      "z": 108
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "electrones": 108,
+      "abreviada": "[Rn] 5f14 6d6 7s2",
+      "excepcion": 0,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 18,
+      "capa_4": 32,
+      "capa_5": 32,
+      "capa_6": 14,
+      "capa_7": 2
+     },
+     "origen": "Límite superior. NIST: [Rn].5f14.6d6.7s2 → capas 2, 8, 18, 32, 32, 14, 2"
+    }
+   ],
+   "calculadora": "configuracion_electronica",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "configuracion_electronica__en-gb",
+   "descripcion": "Electronic configuration of an element from its proton number.",
+   "fuente": "Department for Education, «GCE AS and A level subject content for biology, chemistry, physics and psychology», chemistry, atomic structure: «structure and electronic configuration of atoms (up to Z = 36) in terms of main energy levels and s, p and d orbitals»",
+   "url_fuente": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, «GCE AS and A level subject content for biology, chemistry, physics and psychology», chemistry, atomic structure: «structure and electronic configuration of atoms (up to Z = 36) in terms of main energy levels and s, p and d orbitals». https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf (read on 26 December 2026).",
+    "Kramida, A., Ralchenko, Yu., Reader, J. and NIST ASD Team, NIST Atomic Spectra Database (ver. 5.12), «Ionization Energies», Ground Shells. https://physics.nist.gov/asd, DOI: https://doi.org/10.18434/T4W30F (read on 26 December 2026)."
+   ],
+   "formula": "Ground-state shells tabulated by NIST for Z from 1 to 108",
+   "verificado_el": "2026-12-26",
+   "modulo": "configuracion_electronica",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "z": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "electrones": 1,
+      "n_capas": 1,
+      "abreviada": "1s1",
+      "excepcion": 0
+     },
+     "origen": "NIST: 1s; un electrón en n=1"
+    },
+    {
+     "entrada": {
+      "z": 10
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "abreviada": "[He] 2s2 2p6",
+      "completa": "1s2 2s2 2p6",
+      "excepcion": 0,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 0,
+      "capa_4": 0,
+      "capa_5": 0,
+      "capa_6": 0,
+      "capa_7": 0
+     },
+     "origen": "NIST: 1s2.2s2.2p6 → capas 2, 8 (contadas a mano)"
+    },
+    {
+     "entrada": {
+      "z": 24
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "abreviada": "[Ar] 3d5 4s1",
+      "regla": "[Ar] 3d4 4s2",
+      "excepcion": 1,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 13,
+      "capa_4": 1,
+      "capa_5": 0,
+      "capa_6": 0,
+      "capa_7": 0
+     },
+     "origen": "NIST: [Ar].3d5.4s → n=3: 2+6+5=13; n=4: 1. Moeller daría 3d4 4s2"
+    },
+    {
+     "entrada": {
+      "z": 26
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "simbolo": "Fe",
+      "abreviada": "[Ar] 3d6 4s2",
+      "completa": "1s2 2s2 2p6 3s2 3p6 3d6 4s2",
+      "excepcion": 0,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 14,
+      "capa_4": 2,
+      "capa_5": 0,
+      "capa_6": 0,
+      "capa_7": 0
+     },
+     "origen": "NIST: [Ar].3d6.4s2 → capas 2, 8, 14, 2"
+    },
+    {
+     "entrada": {
+      "z": 46
+     },
+     "esperado": 18,
+     "esperado_detalle": {
+      "abreviada": "[Kr] 4d10",
+      "n_capas": 4,
+      "excepcion": 1,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 18,
+      "capa_4": 18,
+      "capa_5": 0,
+      "capa_6": 0,
+      "capa_7": 0
+     },
+     "origen": "NIST: [Kr].4d10 sin 5s → capa externa n=4 con 2+6+10=18"
+    },
+    {
+     "entrada": {
+      "z": 57
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "abreviada": "[Xe] 5d1 6s2",
+      "regla": "[Xe] 4f1 6s2",
+      "excepcion": 1,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 18,
+      "capa_4": 18,
+      "capa_5": 9,
+      "capa_6": 2,
+      "capa_7": 0
+     },
+     "origen": "NIST: [Xe].5d.6s2 → capas 2, 8, 18, 18, 9, 2; Moeller daría 4f1 6s2"
+    },
+    {
+     "entrada": {
+      "z": 103
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "abreviada": "[Rn] 5f14 7s2 7p1",
+      "excepcion": 1,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 18,
+      "capa_4": 32,
+      "capa_5": 32,
+      "capa_6": 8,
+      "capa_7": 3
+     },
+     "origen": "NIST: [Rn].5f14.7s2.7p → capas 2, 8, 18, 32, 32, 8, 3"
+    },
+    {
+     "entrada": {
+      "z": 108
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "electrones": 108,
+      "abreviada": "[Rn] 5f14 6d6 7s2",
+      "excepcion": 0,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 18,
+      "capa_4": 32,
+      "capa_5": 32,
+      "capa_6": 14,
+      "capa_7": 2
+     },
+     "origen": "Límite superior. NIST: [Rn].5f14.6d6.7s2 → capas 2, 8, 18, 32, 32, 14, 2"
+    }
+   ],
+   "calculadora": "configuracion_electronica",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "configuracion_electronica__en-us",
+   "descripcion": "Electron configuration of an element from its atomic number.",
+   "fuente": "Texas Education Agency, 19 TAC §112.43 (Chemistry), (c)(6)(E): «construct models to express the arrangement of electrons in atoms of representative elements using electron configurations and Lewis dot structures»",
+   "url_fuente": "https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Texas Education Agency, 19 TAC §112.43 (Chemistry), (c)(6)(E): «construct models to express the arrangement of electrons in atoms of representative elements using electron configurations and Lewis dot structures». https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf (read on December 26, 2026).",
+    "Kramida, A., Ralchenko, Yu., Reader, J. and NIST ASD Team, NIST Atomic Spectra Database (ver. 5.12), «Ionization Energies», Ground Shells. https://physics.nist.gov/asd, DOI: https://doi.org/10.18434/T4W30F (read on December 26, 2026)."
+   ],
+   "formula": "Ground-state shells tabulated by NIST for Z from 1 to 108",
+   "verificado_el": "2026-12-26",
+   "modulo": "configuracion_electronica",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "z": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "electrones": 1,
+      "n_capas": 1,
+      "abreviada": "1s1",
+      "excepcion": 0
+     },
+     "origen": "NIST: 1s; un electrón en n=1"
+    },
+    {
+     "entrada": {
+      "z": 10
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "abreviada": "[He] 2s2 2p6",
+      "completa": "1s2 2s2 2p6",
+      "excepcion": 0,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 0,
+      "capa_4": 0,
+      "capa_5": 0,
+      "capa_6": 0,
+      "capa_7": 0
+     },
+     "origen": "NIST: 1s2.2s2.2p6 → capas 2, 8 (contadas a mano)"
+    },
+    {
+     "entrada": {
+      "z": 24
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "abreviada": "[Ar] 3d5 4s1",
+      "regla": "[Ar] 3d4 4s2",
+      "excepcion": 1,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 13,
+      "capa_4": 1,
+      "capa_5": 0,
+      "capa_6": 0,
+      "capa_7": 0
+     },
+     "origen": "NIST: [Ar].3d5.4s → n=3: 2+6+5=13; n=4: 1. Moeller daría 3d4 4s2"
+    },
+    {
+     "entrada": {
+      "z": 26
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "simbolo": "Fe",
+      "abreviada": "[Ar] 3d6 4s2",
+      "completa": "1s2 2s2 2p6 3s2 3p6 3d6 4s2",
+      "excepcion": 0,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 14,
+      "capa_4": 2,
+      "capa_5": 0,
+      "capa_6": 0,
+      "capa_7": 0
+     },
+     "origen": "NIST: [Ar].3d6.4s2 → capas 2, 8, 14, 2"
+    },
+    {
+     "entrada": {
+      "z": 46
+     },
+     "esperado": 18,
+     "esperado_detalle": {
+      "abreviada": "[Kr] 4d10",
+      "n_capas": 4,
+      "excepcion": 1,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 18,
+      "capa_4": 18,
+      "capa_5": 0,
+      "capa_6": 0,
+      "capa_7": 0
+     },
+     "origen": "NIST: [Kr].4d10 sin 5s → capa externa n=4 con 2+6+10=18"
+    },
+    {
+     "entrada": {
+      "z": 57
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "abreviada": "[Xe] 5d1 6s2",
+      "regla": "[Xe] 4f1 6s2",
+      "excepcion": 1,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 18,
+      "capa_4": 18,
+      "capa_5": 9,
+      "capa_6": 2,
+      "capa_7": 0
+     },
+     "origen": "NIST: [Xe].5d.6s2 → capas 2, 8, 18, 18, 9, 2; Moeller daría 4f1 6s2"
+    },
+    {
+     "entrada": {
+      "z": 103
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "abreviada": "[Rn] 5f14 7s2 7p1",
+      "excepcion": 1,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 18,
+      "capa_4": 32,
+      "capa_5": 32,
+      "capa_6": 8,
+      "capa_7": 3
+     },
+     "origen": "NIST: [Rn].5f14.7s2.7p → capas 2, 8, 18, 32, 32, 8, 3"
+    },
+    {
+     "entrada": {
+      "z": 108
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "electrones": 108,
+      "abreviada": "[Rn] 5f14 6d6 7s2",
+      "excepcion": 0,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 18,
+      "capa_4": 32,
+      "capa_5": 32,
+      "capa_6": 14,
+      "capa_7": 2
+     },
+     "origen": "Límite superior. NIST: [Rn].5f14.6d6.7s2 → capas 2, 8, 18, 32, 32, 14, 2"
+    }
+   ],
+   "calculadora": "configuracion_electronica",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "configuracion_electronica__fr",
+   "descripcion": "Configuration électronique d’un élément à partir de son numéro atomique.",
+   "fuente": "Ministère de l’Éducation nationale, programme de physique-chimie de seconde générale et technologique : « Configuration électronique (1s, 2s, 2p, 3s, 3p) d’un atome à l’état fondamental et position dans le tableau périodique »",
+   "url_fuente": "https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/98/9/spe634_annexe_1062989.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministère de l’Éducation nationale, programme de physique-chimie de seconde générale et technologique : « Configuration électronique (1s, 2s, 2p, 3s, 3p) d’un atome à l’état fondamental et position dans le tableau périodique ». https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/98/9/spe634_annexe_1062989.pdf (lu le 26/12/2026).",
+    "Ministère de l’Éducation nationale, agrégation externe de physique-chimie, programme de la session 2027 : parmi les programmes en vigueur, « programme de physique-chimie de seconde générale et technologique (BO spécial n°1 du 22 janvier 2019) ». https://www.devenirenseignant.gouv.fr/media/20314/download (lu le 26/12/2026).",
+    "Kramida, A., Ralchenko, Yu., Reader, J. and NIST ASD Team, NIST Atomic Spectra Database (ver. 5.12), «Ionization Energies», Ground Shells. https://physics.nist.gov/asd, DOI: https://doi.org/10.18434/T4W30F (lu le 26/12/2026)."
+   ],
+   "formula": "Configuration à l’état fondamental du tableau du NIST pour Z de 1 à 108",
+   "verificado_el": "2026-12-26",
+   "modulo": "configuracion_electronica",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "z": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "electrones": 1,
+      "n_capas": 1,
+      "abreviada": "1s1",
+      "excepcion": 0
+     },
+     "origen": "NIST: 1s; un electrón en n=1"
+    },
+    {
+     "entrada": {
+      "z": 10
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "abreviada": "[He] 2s2 2p6",
+      "completa": "1s2 2s2 2p6",
+      "excepcion": 0,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 0,
+      "capa_4": 0,
+      "capa_5": 0,
+      "capa_6": 0,
+      "capa_7": 0
+     },
+     "origen": "NIST: 1s2.2s2.2p6 → capas 2, 8 (contadas a mano)"
+    },
+    {
+     "entrada": {
+      "z": 24
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "abreviada": "[Ar] 3d5 4s1",
+      "regla": "[Ar] 3d4 4s2",
+      "excepcion": 1,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 13,
+      "capa_4": 1,
+      "capa_5": 0,
+      "capa_6": 0,
+      "capa_7": 0
+     },
+     "origen": "NIST: [Ar].3d5.4s → n=3: 2+6+5=13; n=4: 1. Moeller daría 3d4 4s2"
+    },
+    {
+     "entrada": {
+      "z": 26
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "simbolo": "Fe",
+      "abreviada": "[Ar] 3d6 4s2",
+      "completa": "1s2 2s2 2p6 3s2 3p6 3d6 4s2",
+      "excepcion": 0,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 14,
+      "capa_4": 2,
+      "capa_5": 0,
+      "capa_6": 0,
+      "capa_7": 0
+     },
+     "origen": "NIST: [Ar].3d6.4s2 → capas 2, 8, 14, 2"
+    },
+    {
+     "entrada": {
+      "z": 46
+     },
+     "esperado": 18,
+     "esperado_detalle": {
+      "abreviada": "[Kr] 4d10",
+      "n_capas": 4,
+      "excepcion": 1,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 18,
+      "capa_4": 18,
+      "capa_5": 0,
+      "capa_6": 0,
+      "capa_7": 0
+     },
+     "origen": "NIST: [Kr].4d10 sin 5s → capa externa n=4 con 2+6+10=18"
+    },
+    {
+     "entrada": {
+      "z": 57
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "abreviada": "[Xe] 5d1 6s2",
+      "regla": "[Xe] 4f1 6s2",
+      "excepcion": 1,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 18,
+      "capa_4": 18,
+      "capa_5": 9,
+      "capa_6": 2,
+      "capa_7": 0
+     },
+     "origen": "NIST: [Xe].5d.6s2 → capas 2, 8, 18, 18, 9, 2; Moeller daría 4f1 6s2"
+    },
+    {
+     "entrada": {
+      "z": 103
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "abreviada": "[Rn] 5f14 7s2 7p1",
+      "excepcion": 1,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 18,
+      "capa_4": 32,
+      "capa_5": 32,
+      "capa_6": 8,
+      "capa_7": 3
+     },
+     "origen": "NIST: [Rn].5f14.7s2.7p → capas 2, 8, 18, 32, 32, 8, 3"
+    },
+    {
+     "entrada": {
+      "z": 108
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "electrones": 108,
+      "abreviada": "[Rn] 5f14 6d6 7s2",
+      "excepcion": 0,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 18,
+      "capa_4": 32,
+      "capa_5": 32,
+      "capa_6": 14,
+      "capa_7": 2
+     },
+     "origen": "Límite superior. NIST: [Rn].5f14.6d6.7s2 → capas 2, 8, 18, 32, 32, 14, 2"
+    }
+   ],
+   "calculadora": "configuracion_electronica",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "configuracion_electronica__it",
+   "descripcion": "Configurazione elettronica di un elemento dal numero atomico.",
+   "fuente": "MUR, Syllabus del semestre filtro a.a. 2026/2027, Chimica e propedeutica biochimica: «I numeri quantici, gli orbitali, il principio di esclusione di Pauli. Regola di Hund. La configurazione elettronica con particolare riferimento agli elementi principalmente presenti negli organismi viventi»",
+   "url_fuente": "https://www.mur.gov.it/sites/default/files/2026-06/Syllabus%20Chim.Prop_.Bioch_.%20-%20finale-%202026.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "MUR, Syllabus del semestre filtro a.a. 2026/2027, Chimica e propedeutica biochimica: «I numeri quantici, gli orbitali, il principio di esclusione di Pauli. Regola di Hund. La configurazione elettronica con particolare riferimento agli elementi principalmente presenti negli organismi viventi». https://www.mur.gov.it/sites/default/files/2026-06/Syllabus%20Chim.Prop_.Bioch_.%20-%20finale-%202026.pdf (letto il 26/12/2026).",
+    "MUR, D.M. n. 941 del 10 luglio 2026 (semestre filtro a.a. 2026/2027), che richiama i Syllabus di cui al D.M. n. 704 del 29 maggio 2026. https://www.mur.gov.it/sites/default/files/2026-07/Decreto%20Ministeriale%20n.%20941%20del%2010-7-2026.pdf (letto il 26/12/2026).",
+    "Kramida, A., Ralchenko, Yu., Reader, J. and NIST ASD Team, NIST Atomic Spectra Database (ver. 5.12), «Ionization Energies», Ground Shells. https://physics.nist.gov/asd, DOI: https://doi.org/10.18434/T4W30F (letto il 26/12/2026)."
+   ],
+   "formula": "Configurazione dello stato fondamentale tabulata dal NIST per Z da 1 a 108",
+   "verificado_el": "2026-12-26",
+   "modulo": "configuracion_electronica",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "z": 1
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "electrones": 1,
+      "n_capas": 1,
+      "abreviada": "1s1",
+      "excepcion": 0
+     },
+     "origen": "NIST: 1s; un electrón en n=1"
+    },
+    {
+     "entrada": {
+      "z": 10
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "abreviada": "[He] 2s2 2p6",
+      "completa": "1s2 2s2 2p6",
+      "excepcion": 0,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 0,
+      "capa_4": 0,
+      "capa_5": 0,
+      "capa_6": 0,
+      "capa_7": 0
+     },
+     "origen": "NIST: 1s2.2s2.2p6 → capas 2, 8 (contadas a mano)"
+    },
+    {
+     "entrada": {
+      "z": 24
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "abreviada": "[Ar] 3d5 4s1",
+      "regla": "[Ar] 3d4 4s2",
+      "excepcion": 1,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 13,
+      "capa_4": 1,
+      "capa_5": 0,
+      "capa_6": 0,
+      "capa_7": 0
+     },
+     "origen": "NIST: [Ar].3d5.4s → n=3: 2+6+5=13; n=4: 1. Moeller daría 3d4 4s2"
+    },
+    {
+     "entrada": {
+      "z": 26
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "simbolo": "Fe",
+      "abreviada": "[Ar] 3d6 4s2",
+      "completa": "1s2 2s2 2p6 3s2 3p6 3d6 4s2",
+      "excepcion": 0,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 14,
+      "capa_4": 2,
+      "capa_5": 0,
+      "capa_6": 0,
+      "capa_7": 0
+     },
+     "origen": "NIST: [Ar].3d6.4s2 → capas 2, 8, 14, 2"
+    },
+    {
+     "entrada": {
+      "z": 46
+     },
+     "esperado": 18,
+     "esperado_detalle": {
+      "abreviada": "[Kr] 4d10",
+      "n_capas": 4,
+      "excepcion": 1,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 18,
+      "capa_4": 18,
+      "capa_5": 0,
+      "capa_6": 0,
+      "capa_7": 0
+     },
+     "origen": "NIST: [Kr].4d10 sin 5s → capa externa n=4 con 2+6+10=18"
+    },
+    {
+     "entrada": {
+      "z": 57
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "abreviada": "[Xe] 5d1 6s2",
+      "regla": "[Xe] 4f1 6s2",
+      "excepcion": 1,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 18,
+      "capa_4": 18,
+      "capa_5": 9,
+      "capa_6": 2,
+      "capa_7": 0
+     },
+     "origen": "NIST: [Xe].5d.6s2 → capas 2, 8, 18, 18, 9, 2; Moeller daría 4f1 6s2"
+    },
+    {
+     "entrada": {
+      "z": 103
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "abreviada": "[Rn] 5f14 7s2 7p1",
+      "excepcion": 1,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 18,
+      "capa_4": 32,
+      "capa_5": 32,
+      "capa_6": 8,
+      "capa_7": 3
+     },
+     "origen": "NIST: [Rn].5f14.7s2.7p → capas 2, 8, 18, 32, 32, 8, 3"
+    },
+    {
+     "entrada": {
+      "z": 108
+     },
+     "esperado": 2,
+     "esperado_detalle": {
+      "electrones": 108,
+      "abreviada": "[Rn] 5f14 6d6 7s2",
+      "excepcion": 0,
+      "capa_1": 2,
+      "capa_2": 8,
+      "capa_3": 18,
+      "capa_4": 32,
+      "capa_5": 32,
+      "capa_6": 14,
+      "capa_7": 2
+     },
+     "origen": "Límite superior. NIST: [Rn].5f14.6d6.7s2 → capas 2, 8, 18, 32, 32, 14, 2"
+    }
+   ],
+   "calculadora": "configuracion_electronica",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "continuidad_bernoulli",
+   "descripcion": "Caudal, velocidad y presión de un fluido ideal en una tubería.",
+   "fuente": "Real Decreto 1445/2018 (BOE-A-2019-545, texto consolidado), título de Técnico Superior en mantenimiento aeromecánico de aviones con motor de turbina, módulo Aerodinámica básica: «Se han realizado cálculos a partir de las fórmulas que definen la “ecuación de continuidad”, según el teorema de Bernouilli y el “efecto Venturi”»",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-545",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 1445/2018 (BOE-A-2019-545, texto consolidado), título de Técnico Superior en mantenimiento aeromecánico de aviones con motor de turbina, módulo Aerodinámica básica: «Se han realizado cálculos a partir de las fórmulas que definen la “ecuación de continuidad”, según el teorema de Bernouilli y el “efecto Venturi”». https://www.boe.es/buscar/act.php?id=BOE-A-2019-545 (leído el 26/12/2026).",
+    "NIST, CODATA: aceleración normal de la gravedad 9,80665 m/s² (exacta). https://physics.nist.gov/cgi-bin/cuu/Value?gn (leído el 26/12/2026)."
+   ],
+   "formula": "Q = v1·A1 = v2·A2; p1 + ρ·v1²/2 = p2 + ρ·v2²/2 + ρ·g·(z2 − z1)",
+   "verificado_el": "2026-12-26",
+   "modulo": "continuidad_bernoulli",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "d1": 4,
+      "d2": 2,
+      "v1": 2,
+      "p1": 200,
+      "rho": 1000,
+      "dz": 0,
+      "g": 9.80665
+     },
+     "esperado": 170,
+     "esperado_detalle": {
+      "p2_kpa": 170,
+      "v2": 8,
+      "q_ls": 2.513274,
+      "dp_kpa": -30
+     },
+     "origen": "A mano: v2 = 2·2² = 8 m/s; p2 = 200 000 + 500·(4 − 64) = 170 000 Pa; Q = π·0,02²·2 = 0,002513274 m³/s"
+    },
+    {
+     "entrada": {
+      "d1": 10,
+      "d2": 5,
+      "v1": 1,
+      "p1": 150,
+      "rho": 1000,
+      "dz": 0,
+      "g": 9.80665
+     },
+     "esperado": 142.5,
+     "esperado_detalle": {
+      "p2_kpa": 142.5,
+      "v2": 4,
+      "q_ls": 7.853982,
+      "dp_kpa": -7.5
+     },
+     "origen": "A mano: v2 = 4; p2 = 150 000 + 500·(1 − 16) = 142 500 Pa; Q = π·0,05²·1 = 0,007853982 m³/s"
+    },
+    {
+     "entrada": {
+      "d1": 2,
+      "d2": 4,
+      "v1": 8,
+      "p1": 100,
+      "rho": 1000,
+      "dz": 0,
+      "g": 9.80665
+     },
+     "esperado": 130,
+     "esperado_detalle": {
+      "p2_kpa": 130,
+      "v2": 2,
+      "q_ls": 2.513274,
+      "dp_kpa": 30
+     },
+     "origen": "Ensanchamiento, a mano: v2 = 8/4 = 2; p2 = 100 000 + 500·(64 − 4) = 130 000 Pa; Q = π·0,01²·8"
+    },
+    {
+     "entrada": {
+      "d1": 5,
+      "d2": 5,
+      "v1": 3,
+      "p1": 300,
+      "rho": 1000,
+      "dz": 10,
+      "g": 10
+     },
+     "esperado": 200,
+     "esperado_detalle": {
+      "p2_kpa": 200,
+      "v2": 3,
+      "q_ls": 5.890486,
+      "dp_kpa": -100
+     },
+     "origen": "Solo desnivel, a mano: v2 = v1; p2 = 300 000 − 1000·10·10 = 200 000 Pa; Q = π·0,025²·3 = 0,005890486 m³/s"
+    },
+    {
+     "entrada": {
+      "d1": 6,
+      "d2": 3,
+      "v1": 1.5,
+      "p1": 120,
+      "rho": 800,
+      "dz": -2,
+      "g": 10
+     },
+     "esperado": 122.5,
+     "esperado_detalle": {
+      "p2_kpa": 122.5,
+      "v2": 6,
+      "q_ls": 4.24115,
+      "dp_kpa": 2.5
+     },
+     "origen": "A mano: v2 = 6; 400·(2,25 − 36) = −13 500; −800·10·(−2) = +16 000; p2 = 122 500 Pa; Q = π·0,03²·1,5"
+    },
+    {
+     "entrada": {
+      "d1": 4,
+      "d2": 2,
+      "v1": 0,
+      "p1": 101.325,
+      "rho": 1000,
+      "dz": -1,
+      "g": 9.80665
+     },
+     "esperado": 111.13165,
+     "esperado_detalle": {
+      "p2_kpa": 111.13165,
+      "v2": 0,
+      "q_ls": 0,
+      "dp_kpa": 9.80665
+     },
+     "origen": "Límite en reposo: p2 = p1 + ρ·g·1 m = 101 325 + 9806,65 Pa"
+    }
+   ]
+  },
+  {
+   "id": "continuidad_bernoulli__de",
+   "descripcion": "Volumenstrom, Geschwindigkeit und Druck einer idealen Flüssigkeit im Rohr.",
+   "fuente": "LehrplanPLUS Bayern, Fachoberschule, Physik, Jahrgangsstufe 12 (ABU): „erläutern Erscheinungen und Anwendungen […] mithilfe der Kontinuitätsgleichung und dem Gesetz von Bernoulli“; Inhalte: „Kontinuitätsgleichung“, „Gesetz von Bernoulli unter Vernachlässigung der Reibung längs einer Rohrwandung“",
+   "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/fos/12/physik/abu",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "LehrplanPLUS Bayern, Fachoberschule, Physik, Jahrgangsstufe 12 (ABU): „erläutern Erscheinungen und Anwendungen […] mithilfe der Kontinuitätsgleichung und dem Gesetz von Bernoulli“; Inhalte: „Kontinuitätsgleichung“, „Gesetz von Bernoulli unter Vernachlässigung der Reibung längs einer Rohrwandung“. https://www.lehrplanplus.bayern.de/fachlehrplan/fos/12/physik/abu (gelesen am 26.12.2026).",
+    "NIST, CODATA: Normfallbeschleunigung 9,80665 m/s² (exakt). https://physics.nist.gov/cgi-bin/cuu/Value?gn (gelesen am 26.12.2026)."
+   ],
+   "formula": "Q = v1·A1 = v2·A2; p1 + ρ·v1²/2 = p2 + ρ·v2²/2 + ρ·g·(z2 − z1)",
+   "verificado_el": "2026-12-26",
+   "modulo": "continuidad_bernoulli",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "d1": 4,
+      "d2": 2,
+      "v1": 2,
+      "p1": 200,
+      "rho": 1000,
+      "dz": 0,
+      "g": 9.80665
+     },
+     "esperado": 170,
+     "esperado_detalle": {
+      "p2_kpa": 170,
+      "v2": 8,
+      "q_ls": 2.513274,
+      "dp_kpa": -30
+     },
+     "origen": "A mano: v2 = 2·2² = 8 m/s; p2 = 200 000 + 500·(4 − 64) = 170 000 Pa; Q = π·0,02²·2 = 0,002513274 m³/s"
+    },
+    {
+     "entrada": {
+      "d1": 10,
+      "d2": 5,
+      "v1": 1,
+      "p1": 150,
+      "rho": 1000,
+      "dz": 0,
+      "g": 9.80665
+     },
+     "esperado": 142.5,
+     "esperado_detalle": {
+      "p2_kpa": 142.5,
+      "v2": 4,
+      "q_ls": 7.853982,
+      "dp_kpa": -7.5
+     },
+     "origen": "A mano: v2 = 4; p2 = 150 000 + 500·(1 − 16) = 142 500 Pa; Q = π·0,05²·1 = 0,007853982 m³/s"
+    },
+    {
+     "entrada": {
+      "d1": 2,
+      "d2": 4,
+      "v1": 8,
+      "p1": 100,
+      "rho": 1000,
+      "dz": 0,
+      "g": 9.80665
+     },
+     "esperado": 130,
+     "esperado_detalle": {
+      "p2_kpa": 130,
+      "v2": 2,
+      "q_ls": 2.513274,
+      "dp_kpa": 30
+     },
+     "origen": "Ensanchamiento, a mano: v2 = 8/4 = 2; p2 = 100 000 + 500·(64 − 4) = 130 000 Pa; Q = π·0,01²·8"
+    },
+    {
+     "entrada": {
+      "d1": 5,
+      "d2": 5,
+      "v1": 3,
+      "p1": 300,
+      "rho": 1000,
+      "dz": 10,
+      "g": 10
+     },
+     "esperado": 200,
+     "esperado_detalle": {
+      "p2_kpa": 200,
+      "v2": 3,
+      "q_ls": 5.890486,
+      "dp_kpa": -100
+     },
+     "origen": "Solo desnivel, a mano: v2 = v1; p2 = 300 000 − 1000·10·10 = 200 000 Pa; Q = π·0,025²·3 = 0,005890486 m³/s"
+    },
+    {
+     "entrada": {
+      "d1": 6,
+      "d2": 3,
+      "v1": 1.5,
+      "p1": 120,
+      "rho": 800,
+      "dz": -2,
+      "g": 10
+     },
+     "esperado": 122.5,
+     "esperado_detalle": {
+      "p2_kpa": 122.5,
+      "v2": 6,
+      "q_ls": 4.24115,
+      "dp_kpa": 2.5
+     },
+     "origen": "A mano: v2 = 6; 400·(2,25 − 36) = −13 500; −800·10·(−2) = +16 000; p2 = 122 500 Pa; Q = π·0,03²·1,5"
+    },
+    {
+     "entrada": {
+      "d1": 4,
+      "d2": 2,
+      "v1": 0,
+      "p1": 101.325,
+      "rho": 1000,
+      "dz": -1,
+      "g": 9.80665
+     },
+     "esperado": 111.13165,
+     "esperado_detalle": {
+      "p2_kpa": 111.13165,
+      "v2": 0,
+      "q_ls": 0,
+      "dp_kpa": 9.80665
+     },
+     "origen": "Límite en reposo: p2 = p1 + ρ·g·1 m = 101 325 + 9806,65 Pa"
+    }
+   ],
+   "calculadora": "continuidad_bernoulli",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "continuidad_bernoulli__en-us",
+   "descripcion": "Flow rate, velocity and pressure of an ideal fluid in a pipe.",
+   "fuente": "Texas Education Agency, 19 TAC §127.408 (Fluid Mechanics, adopted 2025, implemented from 2025-2026): “calculate volumetric flow rate in a steady state system using the continuity equation and conservation of mass” and “calculate unknown variables in varying conditions, including changes in height, velocity, and cross-sectional area of a steady state system using Bernoulli's equation and the conservation of energy”",
+   "url_fuente": "https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Texas Education Agency, 19 TAC §127.408 (Fluid Mechanics, adopted 2025, implemented from 2025-2026): “calculate volumetric flow rate in a steady state system using the continuity equation and conservation of mass” and “calculate unknown variables in varying conditions, including changes in height, velocity, and cross-sectional area of a steady state system using Bernoulli's equation and the conservation of energy”. https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf (read on December 26, 2026).",
+    "NIST, CODATA: standard acceleration of gravity 9.80665 m/s² (exact). https://physics.nist.gov/cgi-bin/cuu/Value?gn (read on December 26, 2026)."
+   ],
+   "formula": "Q = v1·A1 = v2·A2; p1 + ρ·v1²/2 = p2 + ρ·v2²/2 + ρ·g·(z2 − z1)",
+   "verificado_el": "2026-12-26",
+   "modulo": "continuidad_bernoulli",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "d1": 4,
+      "d2": 2,
+      "v1": 2,
+      "p1": 200,
+      "rho": 1000,
+      "dz": 0,
+      "g": 9.80665
+     },
+     "esperado": 170,
+     "esperado_detalle": {
+      "p2_kpa": 170,
+      "v2": 8,
+      "q_ls": 2.513274,
+      "dp_kpa": -30
+     },
+     "origen": "A mano: v2 = 2·2² = 8 m/s; p2 = 200 000 + 500·(4 − 64) = 170 000 Pa; Q = π·0,02²·2 = 0,002513274 m³/s"
+    },
+    {
+     "entrada": {
+      "d1": 10,
+      "d2": 5,
+      "v1": 1,
+      "p1": 150,
+      "rho": 1000,
+      "dz": 0,
+      "g": 9.80665
+     },
+     "esperado": 142.5,
+     "esperado_detalle": {
+      "p2_kpa": 142.5,
+      "v2": 4,
+      "q_ls": 7.853982,
+      "dp_kpa": -7.5
+     },
+     "origen": "A mano: v2 = 4; p2 = 150 000 + 500·(1 − 16) = 142 500 Pa; Q = π·0,05²·1 = 0,007853982 m³/s"
+    },
+    {
+     "entrada": {
+      "d1": 2,
+      "d2": 4,
+      "v1": 8,
+      "p1": 100,
+      "rho": 1000,
+      "dz": 0,
+      "g": 9.80665
+     },
+     "esperado": 130,
+     "esperado_detalle": {
+      "p2_kpa": 130,
+      "v2": 2,
+      "q_ls": 2.513274,
+      "dp_kpa": 30
+     },
+     "origen": "Ensanchamiento, a mano: v2 = 8/4 = 2; p2 = 100 000 + 500·(64 − 4) = 130 000 Pa; Q = π·0,01²·8"
+    },
+    {
+     "entrada": {
+      "d1": 5,
+      "d2": 5,
+      "v1": 3,
+      "p1": 300,
+      "rho": 1000,
+      "dz": 10,
+      "g": 10
+     },
+     "esperado": 200,
+     "esperado_detalle": {
+      "p2_kpa": 200,
+      "v2": 3,
+      "q_ls": 5.890486,
+      "dp_kpa": -100
+     },
+     "origen": "Solo desnivel, a mano: v2 = v1; p2 = 300 000 − 1000·10·10 = 200 000 Pa; Q = π·0,025²·3 = 0,005890486 m³/s"
+    },
+    {
+     "entrada": {
+      "d1": 6,
+      "d2": 3,
+      "v1": 1.5,
+      "p1": 120,
+      "rho": 800,
+      "dz": -2,
+      "g": 10
+     },
+     "esperado": 122.5,
+     "esperado_detalle": {
+      "p2_kpa": 122.5,
+      "v2": 6,
+      "q_ls": 4.24115,
+      "dp_kpa": 2.5
+     },
+     "origen": "A mano: v2 = 6; 400·(2,25 − 36) = −13 500; −800·10·(−2) = +16 000; p2 = 122 500 Pa; Q = π·0,03²·1,5"
+    },
+    {
+     "entrada": {
+      "d1": 4,
+      "d2": 2,
+      "v1": 0,
+      "p1": 101.325,
+      "rho": 1000,
+      "dz": -1,
+      "g": 9.80665
+     },
+     "esperado": 111.13165,
+     "esperado_detalle": {
+      "p2_kpa": 111.13165,
+      "v2": 0,
+      "q_ls": 0,
+      "dp_kpa": 9.80665
+     },
+     "origen": "Límite en reposo: p2 = p1 + ρ·g·1 m = 101 325 + 9806,65 Pa"
+    }
+   ],
+   "calculadora": "continuidad_bernoulli",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "continuidad_bernoulli__fr",
+   "descripcion": "Débit, vitesse et pression d’un fluide parfait dans une conduite.",
+   "fuente": "Ministère de l’Éducation nationale, programme de physique-chimie de terminale générale (spécialité) : « Exploiter la conservation du débit volumique pour déterminer la vitesse d’un fluide incompressible » et « Exploiter la relation de Bernoulli, celle-ci étant fournie, pour étudier qualitativement puis quantitativement l’écoulement d’un fluide incompressible en régime permanent »",
+   "url_fuente": "https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/92/9/spe249_annexe_1158929.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministère de l’Éducation nationale, programme de physique-chimie de terminale générale (spécialité) : « Exploiter la conservation du débit volumique pour déterminer la vitesse d’un fluide incompressible » et « Exploiter la relation de Bernoulli, celle-ci étant fournie, pour étudier qualitativement puis quantitativement l’écoulement d’un fluide incompressible en régime permanent ». https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/92/9/spe249_annexe_1158929.pdf (lu le 26/12/2026).",
+    "NIST, CODATA : accélération normale de la pesanteur 9,80665 m/s² (exacte). https://physics.nist.gov/cgi-bin/cuu/Value?gn (lu le 26/12/2026)."
+   ],
+   "formula": "Q = v1·A1 = v2·A2; p1 + ρ·v1²/2 = p2 + ρ·v2²/2 + ρ·g·(z2 − z1)",
+   "verificado_el": "2026-12-26",
+   "modulo": "continuidad_bernoulli",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "d1": 4,
+      "d2": 2,
+      "v1": 2,
+      "p1": 200,
+      "rho": 1000,
+      "dz": 0,
+      "g": 9.80665
+     },
+     "esperado": 170,
+     "esperado_detalle": {
+      "p2_kpa": 170,
+      "v2": 8,
+      "q_ls": 2.513274,
+      "dp_kpa": -30
+     },
+     "origen": "A mano: v2 = 2·2² = 8 m/s; p2 = 200 000 + 500·(4 − 64) = 170 000 Pa; Q = π·0,02²·2 = 0,002513274 m³/s"
+    },
+    {
+     "entrada": {
+      "d1": 10,
+      "d2": 5,
+      "v1": 1,
+      "p1": 150,
+      "rho": 1000,
+      "dz": 0,
+      "g": 9.80665
+     },
+     "esperado": 142.5,
+     "esperado_detalle": {
+      "p2_kpa": 142.5,
+      "v2": 4,
+      "q_ls": 7.853982,
+      "dp_kpa": -7.5
+     },
+     "origen": "A mano: v2 = 4; p2 = 150 000 + 500·(1 − 16) = 142 500 Pa; Q = π·0,05²·1 = 0,007853982 m³/s"
+    },
+    {
+     "entrada": {
+      "d1": 2,
+      "d2": 4,
+      "v1": 8,
+      "p1": 100,
+      "rho": 1000,
+      "dz": 0,
+      "g": 9.80665
+     },
+     "esperado": 130,
+     "esperado_detalle": {
+      "p2_kpa": 130,
+      "v2": 2,
+      "q_ls": 2.513274,
+      "dp_kpa": 30
+     },
+     "origen": "Ensanchamiento, a mano: v2 = 8/4 = 2; p2 = 100 000 + 500·(64 − 4) = 130 000 Pa; Q = π·0,01²·8"
+    },
+    {
+     "entrada": {
+      "d1": 5,
+      "d2": 5,
+      "v1": 3,
+      "p1": 300,
+      "rho": 1000,
+      "dz": 10,
+      "g": 10
+     },
+     "esperado": 200,
+     "esperado_detalle": {
+      "p2_kpa": 200,
+      "v2": 3,
+      "q_ls": 5.890486,
+      "dp_kpa": -100
+     },
+     "origen": "Solo desnivel, a mano: v2 = v1; p2 = 300 000 − 1000·10·10 = 200 000 Pa; Q = π·0,025²·3 = 0,005890486 m³/s"
+    },
+    {
+     "entrada": {
+      "d1": 6,
+      "d2": 3,
+      "v1": 1.5,
+      "p1": 120,
+      "rho": 800,
+      "dz": -2,
+      "g": 10
+     },
+     "esperado": 122.5,
+     "esperado_detalle": {
+      "p2_kpa": 122.5,
+      "v2": 6,
+      "q_ls": 4.24115,
+      "dp_kpa": 2.5
+     },
+     "origen": "A mano: v2 = 6; 400·(2,25 − 36) = −13 500; −800·10·(−2) = +16 000; p2 = 122 500 Pa; Q = π·0,03²·1,5"
+    },
+    {
+     "entrada": {
+      "d1": 4,
+      "d2": 2,
+      "v1": 0,
+      "p1": 101.325,
+      "rho": 1000,
+      "dz": -1,
+      "g": 9.80665
+     },
+     "esperado": 111.13165,
+     "esperado_detalle": {
+      "p2_kpa": 111.13165,
+      "v2": 0,
+      "q_ls": 0,
+      "dp_kpa": 9.80665
+     },
+     "origen": "Límite en reposo: p2 = p1 + ρ·g·1 m = 101 325 + 9806,65 Pa"
+    }
+   ],
+   "calculadora": "continuidad_bernoulli",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "efecto_joule",
+   "descripcion": "Potencia y calor que disipa una resistencia en un tiempo.",
+   "fuente": "Comunidad de Madrid, Decreto 65/2022, currículo de la ESO (BOCM de 26/07/2022): «Cálculo de los valores de consumo y potencia eléctrica en proyectos y situaciones cotidianas» y «Ley de Ohm»",
+   "url_fuente": "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Comunidad de Madrid, Decreto 65/2022, currículo de la ESO (BOCM de 26/07/2022): «Cálculo de los valores de consumo y potencia eléctrica en proyectos y situaciones cotidianas» y «Ley de Ohm». https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF (leído el 26/12/2026)."
+   ],
+   "formula": "P = I²·R = V²/R; Q = P·t",
+   "verificado_el": "2026-12-26",
+   "modulo": "efecto_joule",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 10,
+      "i": 2,
+      "t": 60
+     },
+     "esperado": 2400,
+     "esperado_detalle": {
+      "p_w": 40,
+      "q_j": 2400,
+      "q_kj": 2.4,
+      "q_kwh": 0.000666667,
+      "i_a": 2,
+      "v_v": 20
+     },
+     "origen": "A mano: P = 2²·10 = 40 W; Q = 40·60 = 2400 J"
+    },
+    {
+     "entrada": {
+      "modo": "rv",
+      "r": 6,
+      "v": 12,
+      "t": 300
+     },
+     "esperado": 7200,
+     "esperado_detalle": {
+      "p_w": 24,
+      "q_j": 7200,
+      "q_kj": 7.2,
+      "q_kwh": 0.002,
+      "i_a": 2,
+      "v_v": 12
+     },
+     "origen": "A mano: P = 12²/6 = 24 W; Q = 24·300 = 7200 J"
+    },
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 100,
+      "i": 0.5,
+      "t": 3600
+     },
+     "esperado": 90000,
+     "esperado_detalle": {
+      "p_w": 25,
+      "q_j": 90000,
+      "q_kj": 90.0,
+      "q_kwh": 0.025,
+      "i_a": 0.5,
+      "v_v": 50
+     },
+     "origen": "A mano: P = 0,25·100 = 25 W; Q = 25·3600 = 90 000 J = 0,025 kWh"
+    },
+    {
+     "entrada": {
+      "modo": "rv",
+      "r": 52.9,
+      "v": 230,
+      "t": 60
+     },
+     "esperado": 60000,
+     "esperado_detalle": {
+      "p_w": 1000,
+      "q_j": 60000,
+      "q_kj": 60.0,
+      "q_kwh": 0.016666667,
+      "i_a": 4.347826,
+      "v_v": 230
+     },
+     "origen": "A mano: 230² = 52 900; /52,9 = 1000 W; Q = 60 000 J; I = 230/52,9"
+    },
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 5,
+      "i": 3,
+      "t": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "p_w": 45,
+      "q_j": 0,
+      "q_kj": 0.0,
+      "q_kwh": 0.0,
+      "i_a": 3,
+      "v_v": 15
+     },
+     "origen": "Límite t = 0: P = 9·5 = 45 W y Q = 0"
+    },
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 5,
+      "i": 0,
+      "t": 100
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "p_w": 0,
+      "q_j": 0,
+      "q_kj": 0.0,
+      "q_kwh": 0.0,
+      "i_a": 0,
+      "v_v": 0
+     },
+     "origen": "Límite sin corriente: P = 0 y Q = 0"
+    },
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 0.5,
+      "i": 10,
+      "t": 120
+     },
+     "esperado": 6000,
+     "esperado_detalle": {
+      "p_w": 50,
+      "q_j": 6000,
+      "q_kj": 6.0,
+      "q_kwh": 0.001666667,
+      "i_a": 10,
+      "v_v": 5
+     },
+     "origen": "A mano: P = 100·0,5 = 50 W; Q = 50·120 = 6000 J"
+    }
+   ]
+  },
+  {
+   "id": "efecto_joule__de",
+   "descripcion": "Elektrische Leistung und Wärme an einem Widerstand in einer Zeit.",
+   "fuente": "Lehrplan Gymnasium Physik Sachsen, Klassenstufe 8, Lernbereich 3 „Eigenschaften elektrischer Bauelemente“: „Anwenden der Kenntnisse über umgewandelte elektrische Energie und Leistung“, E = U·I·t; P = U·I, sowie „Ohm’sches Gesetz“",
+   "url_fuente": "https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Lehrplan Gymnasium Physik Sachsen, Klassenstufe 8, Lernbereich 3 „Eigenschaften elektrischer Bauelemente“: „Anwenden der Kenntnisse über umgewandelte elektrische Energie und Leistung“, E = U·I·t; P = U·I, sowie „Ohm’sches Gesetz“. https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso (gelesen am 26.12.2026)."
+   ],
+   "formula": "P = I²·R = V²/R; Q = P·t",
+   "verificado_el": "2026-12-26",
+   "modulo": "efecto_joule",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 10,
+      "i": 2,
+      "t": 60
+     },
+     "esperado": 2400,
+     "esperado_detalle": {
+      "p_w": 40,
+      "q_j": 2400,
+      "q_kj": 2.4,
+      "q_kwh": 0.000666667,
+      "i_a": 2,
+      "v_v": 20
+     },
+     "origen": "A mano: P = 2²·10 = 40 W; Q = 40·60 = 2400 J"
+    },
+    {
+     "entrada": {
+      "modo": "rv",
+      "r": 6,
+      "v": 12,
+      "t": 300
+     },
+     "esperado": 7200,
+     "esperado_detalle": {
+      "p_w": 24,
+      "q_j": 7200,
+      "q_kj": 7.2,
+      "q_kwh": 0.002,
+      "i_a": 2,
+      "v_v": 12
+     },
+     "origen": "A mano: P = 12²/6 = 24 W; Q = 24·300 = 7200 J"
+    },
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 100,
+      "i": 0.5,
+      "t": 3600
+     },
+     "esperado": 90000,
+     "esperado_detalle": {
+      "p_w": 25,
+      "q_j": 90000,
+      "q_kj": 90.0,
+      "q_kwh": 0.025,
+      "i_a": 0.5,
+      "v_v": 50
+     },
+     "origen": "A mano: P = 0,25·100 = 25 W; Q = 25·3600 = 90 000 J = 0,025 kWh"
+    },
+    {
+     "entrada": {
+      "modo": "rv",
+      "r": 52.9,
+      "v": 230,
+      "t": 60
+     },
+     "esperado": 60000,
+     "esperado_detalle": {
+      "p_w": 1000,
+      "q_j": 60000,
+      "q_kj": 60.0,
+      "q_kwh": 0.016666667,
+      "i_a": 4.347826,
+      "v_v": 230
+     },
+     "origen": "A mano: 230² = 52 900; /52,9 = 1000 W; Q = 60 000 J; I = 230/52,9"
+    },
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 5,
+      "i": 3,
+      "t": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "p_w": 45,
+      "q_j": 0,
+      "q_kj": 0.0,
+      "q_kwh": 0.0,
+      "i_a": 3,
+      "v_v": 15
+     },
+     "origen": "Límite t = 0: P = 9·5 = 45 W y Q = 0"
+    },
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 5,
+      "i": 0,
+      "t": 100
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "p_w": 0,
+      "q_j": 0,
+      "q_kj": 0.0,
+      "q_kwh": 0.0,
+      "i_a": 0,
+      "v_v": 0
+     },
+     "origen": "Límite sin corriente: P = 0 y Q = 0"
+    },
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 0.5,
+      "i": 10,
+      "t": 120
+     },
+     "esperado": 6000,
+     "esperado_detalle": {
+      "p_w": 50,
+      "q_j": 6000,
+      "q_kj": 6.0,
+      "q_kwh": 0.001666667,
+      "i_a": 10,
+      "v_v": 5
+     },
+     "origen": "A mano: P = 100·0,5 = 50 W; Q = 50·120 = 6000 J"
+    }
+   ],
+   "calculadora": "efecto_joule",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "efecto_joule__en-gb",
+   "descripcion": "Power of a resistor and the energy it transfers by heating.",
+   "fuente": "Department for Education, “Combined science: GCSE subject content”, equations: “power = potential difference x current = (current)2 x resistance” and “energy transferred = power x time”",
+   "url_fuente": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, “Combined science: GCSE subject content”, equations: “power = potential difference x current = (current)2 x resistance” and “energy transferred = power x time”. https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf (read on 26 December 2026)."
+   ],
+   "formula": "P = I²·R = V²/R; Q = P·t",
+   "verificado_el": "2026-12-26",
+   "modulo": "efecto_joule",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 10,
+      "i": 2,
+      "t": 60
+     },
+     "esperado": 2400,
+     "esperado_detalle": {
+      "p_w": 40,
+      "q_j": 2400,
+      "q_kj": 2.4,
+      "q_kwh": 0.000666667,
+      "i_a": 2,
+      "v_v": 20
+     },
+     "origen": "A mano: P = 2²·10 = 40 W; Q = 40·60 = 2400 J"
+    },
+    {
+     "entrada": {
+      "modo": "rv",
+      "r": 6,
+      "v": 12,
+      "t": 300
+     },
+     "esperado": 7200,
+     "esperado_detalle": {
+      "p_w": 24,
+      "q_j": 7200,
+      "q_kj": 7.2,
+      "q_kwh": 0.002,
+      "i_a": 2,
+      "v_v": 12
+     },
+     "origen": "A mano: P = 12²/6 = 24 W; Q = 24·300 = 7200 J"
+    },
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 100,
+      "i": 0.5,
+      "t": 3600
+     },
+     "esperado": 90000,
+     "esperado_detalle": {
+      "p_w": 25,
+      "q_j": 90000,
+      "q_kj": 90.0,
+      "q_kwh": 0.025,
+      "i_a": 0.5,
+      "v_v": 50
+     },
+     "origen": "A mano: P = 0,25·100 = 25 W; Q = 25·3600 = 90 000 J = 0,025 kWh"
+    },
+    {
+     "entrada": {
+      "modo": "rv",
+      "r": 52.9,
+      "v": 230,
+      "t": 60
+     },
+     "esperado": 60000,
+     "esperado_detalle": {
+      "p_w": 1000,
+      "q_j": 60000,
+      "q_kj": 60.0,
+      "q_kwh": 0.016666667,
+      "i_a": 4.347826,
+      "v_v": 230
+     },
+     "origen": "A mano: 230² = 52 900; /52,9 = 1000 W; Q = 60 000 J; I = 230/52,9"
+    },
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 5,
+      "i": 3,
+      "t": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "p_w": 45,
+      "q_j": 0,
+      "q_kj": 0.0,
+      "q_kwh": 0.0,
+      "i_a": 3,
+      "v_v": 15
+     },
+     "origen": "Límite t = 0: P = 9·5 = 45 W y Q = 0"
+    },
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 5,
+      "i": 0,
+      "t": 100
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "p_w": 0,
+      "q_j": 0,
+      "q_kj": 0.0,
+      "q_kwh": 0.0,
+      "i_a": 0,
+      "v_v": 0
+     },
+     "origen": "Límite sin corriente: P = 0 y Q = 0"
+    },
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 0.5,
+      "i": 10,
+      "t": 120
+     },
+     "esperado": 6000,
+     "esperado_detalle": {
+      "p_w": 50,
+      "q_j": 6000,
+      "q_kj": 6.0,
+      "q_kwh": 0.001666667,
+      "i_a": 10,
+      "v_v": 5
+     },
+     "origen": "A mano: P = 100·0,5 = 50 W; Q = 50·120 = 6000 J"
+    }
+   ],
+   "calculadora": "efecto_joule",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "efecto_joule__en-us",
+   "descripcion": "Power and heat released by a resistor over a given time.",
+   "fuente": "Texas Education Agency, 19 TAC §127.397 (Engineering Science): “define and calculate work and power in electrical systems”; “understands the relationships between material conductivity, resistance, and geometry in order to calculate energy transfer and determine power loss and efficiency”",
+   "url_fuente": "https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Texas Education Agency, 19 TAC §127.397 (Engineering Science): “define and calculate work and power in electrical systems”; “understands the relationships between material conductivity, resistance, and geometry in order to calculate energy transfer and determine power loss and efficiency”. https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf (read on December 26, 2026)."
+   ],
+   "formula": "P = I²·R = V²/R; Q = P·t",
+   "verificado_el": "2026-12-26",
+   "modulo": "efecto_joule",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 10,
+      "i": 2,
+      "t": 60
+     },
+     "esperado": 2400,
+     "esperado_detalle": {
+      "p_w": 40,
+      "q_j": 2400,
+      "q_kj": 2.4,
+      "q_kwh": 0.000666667,
+      "i_a": 2,
+      "v_v": 20
+     },
+     "origen": "A mano: P = 2²·10 = 40 W; Q = 40·60 = 2400 J"
+    },
+    {
+     "entrada": {
+      "modo": "rv",
+      "r": 6,
+      "v": 12,
+      "t": 300
+     },
+     "esperado": 7200,
+     "esperado_detalle": {
+      "p_w": 24,
+      "q_j": 7200,
+      "q_kj": 7.2,
+      "q_kwh": 0.002,
+      "i_a": 2,
+      "v_v": 12
+     },
+     "origen": "A mano: P = 12²/6 = 24 W; Q = 24·300 = 7200 J"
+    },
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 100,
+      "i": 0.5,
+      "t": 3600
+     },
+     "esperado": 90000,
+     "esperado_detalle": {
+      "p_w": 25,
+      "q_j": 90000,
+      "q_kj": 90.0,
+      "q_kwh": 0.025,
+      "i_a": 0.5,
+      "v_v": 50
+     },
+     "origen": "A mano: P = 0,25·100 = 25 W; Q = 25·3600 = 90 000 J = 0,025 kWh"
+    },
+    {
+     "entrada": {
+      "modo": "rv",
+      "r": 52.9,
+      "v": 230,
+      "t": 60
+     },
+     "esperado": 60000,
+     "esperado_detalle": {
+      "p_w": 1000,
+      "q_j": 60000,
+      "q_kj": 60.0,
+      "q_kwh": 0.016666667,
+      "i_a": 4.347826,
+      "v_v": 230
+     },
+     "origen": "A mano: 230² = 52 900; /52,9 = 1000 W; Q = 60 000 J; I = 230/52,9"
+    },
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 5,
+      "i": 3,
+      "t": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "p_w": 45,
+      "q_j": 0,
+      "q_kj": 0.0,
+      "q_kwh": 0.0,
+      "i_a": 3,
+      "v_v": 15
+     },
+     "origen": "Límite t = 0: P = 9·5 = 45 W y Q = 0"
+    },
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 5,
+      "i": 0,
+      "t": 100
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "p_w": 0,
+      "q_j": 0,
+      "q_kj": 0.0,
+      "q_kwh": 0.0,
+      "i_a": 0,
+      "v_v": 0
+     },
+     "origen": "Límite sin corriente: P = 0 y Q = 0"
+    },
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 0.5,
+      "i": 10,
+      "t": 120
+     },
+     "esperado": 6000,
+     "esperado_detalle": {
+      "p_w": 50,
+      "q_j": 6000,
+      "q_kj": 6.0,
+      "q_kwh": 0.001666667,
+      "i_a": 10,
+      "v_v": 5
+     },
+     "origen": "A mano: P = 100·0,5 = 50 W; Q = 50·120 = 6000 J"
+    }
+   ],
+   "calculadora": "efecto_joule",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "efecto_joule__fr",
+   "descripcion": "Puissance et énergie dissipées par une résistance pendant une durée.",
+   "fuente": "Ministère de l’Éducation nationale, programme de physique-chimie de première générale (spécialité) : « Puissance et énergie. Bilan de puissance dans un circuit. Effet Joule. Cas des dipôles ohmiques. »",
+   "url_fuente": "https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/43/2/spe635_annexe_1063432.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministère de l’Éducation nationale, programme de physique-chimie de première générale (spécialité) : « Puissance et énergie. Bilan de puissance dans un circuit. Effet Joule. Cas des dipôles ohmiques. ». https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/43/2/spe635_annexe_1063432.pdf (lu le 26/12/2026)."
+   ],
+   "formula": "P = I²·R = V²/R; Q = P·t",
+   "verificado_el": "2026-12-26",
+   "modulo": "efecto_joule",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 10,
+      "i": 2,
+      "t": 60
+     },
+     "esperado": 2400,
+     "esperado_detalle": {
+      "p_w": 40,
+      "q_j": 2400,
+      "q_kj": 2.4,
+      "q_kwh": 0.000666667,
+      "i_a": 2,
+      "v_v": 20
+     },
+     "origen": "A mano: P = 2²·10 = 40 W; Q = 40·60 = 2400 J"
+    },
+    {
+     "entrada": {
+      "modo": "rv",
+      "r": 6,
+      "v": 12,
+      "t": 300
+     },
+     "esperado": 7200,
+     "esperado_detalle": {
+      "p_w": 24,
+      "q_j": 7200,
+      "q_kj": 7.2,
+      "q_kwh": 0.002,
+      "i_a": 2,
+      "v_v": 12
+     },
+     "origen": "A mano: P = 12²/6 = 24 W; Q = 24·300 = 7200 J"
+    },
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 100,
+      "i": 0.5,
+      "t": 3600
+     },
+     "esperado": 90000,
+     "esperado_detalle": {
+      "p_w": 25,
+      "q_j": 90000,
+      "q_kj": 90.0,
+      "q_kwh": 0.025,
+      "i_a": 0.5,
+      "v_v": 50
+     },
+     "origen": "A mano: P = 0,25·100 = 25 W; Q = 25·3600 = 90 000 J = 0,025 kWh"
+    },
+    {
+     "entrada": {
+      "modo": "rv",
+      "r": 52.9,
+      "v": 230,
+      "t": 60
+     },
+     "esperado": 60000,
+     "esperado_detalle": {
+      "p_w": 1000,
+      "q_j": 60000,
+      "q_kj": 60.0,
+      "q_kwh": 0.016666667,
+      "i_a": 4.347826,
+      "v_v": 230
+     },
+     "origen": "A mano: 230² = 52 900; /52,9 = 1000 W; Q = 60 000 J; I = 230/52,9"
+    },
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 5,
+      "i": 3,
+      "t": 0
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "p_w": 45,
+      "q_j": 0,
+      "q_kj": 0.0,
+      "q_kwh": 0.0,
+      "i_a": 3,
+      "v_v": 15
+     },
+     "origen": "Límite t = 0: P = 9·5 = 45 W y Q = 0"
+    },
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 5,
+      "i": 0,
+      "t": 100
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "p_w": 0,
+      "q_j": 0,
+      "q_kj": 0.0,
+      "q_kwh": 0.0,
+      "i_a": 0,
+      "v_v": 0
+     },
+     "origen": "Límite sin corriente: P = 0 y Q = 0"
+    },
+    {
+     "entrada": {
+      "modo": "ri",
+      "r": 0.5,
+      "i": 10,
+      "t": 120
+     },
+     "esperado": 6000,
+     "esperado_detalle": {
+      "p_w": 50,
+      "q_j": 6000,
+      "q_kj": 6.0,
+      "q_kwh": 0.001666667,
+      "i_a": 10,
+      "v_v": 5
+     },
+     "origen": "A mano: P = 100·0,5 = 50 W; Q = 50·120 = 6000 J"
+    }
+   ],
+   "calculadora": "efecto_joule",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "elipse_ecuacion__en-us",
+   "descripcion": "Semi-axes, foci and eccentricity of an ellipse with axes parallel to the coordinate axes.",
+   "fuente": "California Common Core State Standards: Mathematics, G-GPE.3 and G-GPE.3.1",
+   "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "(x − h)²/p² + (y − k)²/q² = 1; a = máx(p,q), b = mín(p,q), c = √(a² − b²), e = c/a.",
+   "verificado_el": "2026-12-26",
+   "modulo": "elipse_ecuacion",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "h": 0,
+      "k": 0,
+      "p": 5,
+      "q": 3
+     },
+     "esperado": 0.8,
+     "esperado_detalle": {
+      "excentricidad": 0.8,
+      "a": 5,
+      "b": 3,
+      "c": 4,
+      "f1x": -4,
+      "f1y": 0,
+      "f2x": 4,
+      "f2y": 0,
+      "suma": 10
+     },
+     "origen": "A mano: c=√(25−9)=4, e=4/5"
+    },
+    {
+     "entrada": {
+      "h": 0,
+      "k": 0,
+      "p": 3,
+      "q": 5
+     },
+     "esperado": 0.8,
+     "esperado_detalle": {
+      "excentricidad": 0.8,
+      "a": 5,
+      "b": 3,
+      "c": 4,
+      "f1x": 0,
+      "f1y": -4,
+      "f2x": 0,
+      "f2y": 4,
+      "suma": 10
+     },
+     "origen": "A mano: semieje mayor vertical; c=4, focos (0, ±4)"
+    },
+    {
+     "entrada": {
+      "h": 2,
+      "k": -1,
+      "p": 13,
+      "q": 12
+     },
+     "esperado": 0.384615,
+     "esperado_detalle": {
+      "excentricidad": 0.384615,
+      "a": 13,
+      "b": 12,
+      "c": 5,
+      "f1x": -3,
+      "f1y": -1,
+      "f2x": 7,
+      "f2y": -1,
+      "suma": 26
+     },
+     "origen": "A mano: c=√(169−144)=5, e=5/13; focos (2∓5, −1)"
+    },
+    {
+     "entrada": {
+      "h": 0,
+      "k": 0,
+      "p": 4,
+      "q": 4
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "excentricidad": 0,
+      "a": 4,
+      "b": 4,
+      "c": 0,
+      "f1x": 0,
+      "f1y": 0,
+      "f2x": 0,
+      "f2y": 0,
+      "suma": 8
+     },
+     "origen": "Caso límite: circunferencia, c=0 y e=0"
+    },
+    {
+     "entrada": {
+      "h": 1,
+      "k": 1,
+      "p": 10,
+      "q": 6
+     },
+     "esperado": 0.8,
+     "esperado_detalle": {
+      "excentricidad": 0.8,
+      "a": 10,
+      "b": 6,
+      "c": 8,
+      "f1x": -7,
+      "f1y": 1,
+      "f2x": 9,
+      "f2y": 1,
+      "suma": 20
+     },
+     "origen": "A mano: c=√(100−36)=8, e=8/10; focos (1∓8, 1)"
+    },
+    {
+     "entrada": {
+      "h": -3,
+      "k": 2,
+      "p": 2,
+      "q": 1
+     },
+     "esperado": 0.866025,
+     "esperado_detalle": {
+      "excentricidad": 0.866025,
+      "a": 2,
+      "b": 1,
+      "c": 1.732051,
+      "f1x": -4.732051,
+      "f1y": 2,
+      "f2x": -1.267949,
+      "f2y": 2,
+      "suma": 4
+     },
+     "origen": "A mano: c=√3=1,732051; e=√3/2=0,866025"
+    },
+    {
+     "entrada": {
+      "h": 0,
+      "k": 0,
+      "p": 7,
+      "q": 25
+     },
+     "esperado": 0.96,
+     "esperado_detalle": {
+      "excentricidad": 0.96,
+      "a": 25,
+      "b": 7,
+      "c": 24,
+      "f1x": 0,
+      "f1y": -24,
+      "f2x": 0,
+      "f2y": 24,
+      "suma": 50
+     },
+     "origen": "A mano: c=√(625−49)=24, e=24/25"
+    }
+   ],
+   "referencias": [
+    "California Common Core State Standards: Mathematics, G-GPE.3 and G-GPE.3.1. G-GPE.3: «(+) Derive the equations of ellipses and hyperbolas given the foci, using the fact that the sum or difference of distances from the foci is constant»; 3.1 (CA): «use the method for completing the square to put the equation into standard form; identify whether the graph of the equation is a circle, ellipse, parabola, or hyperbola». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf (read 12/26/2026)."
+   ],
+   "calculadora": "elipse_ecuacion",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "espejo_esferico",
+   "descripcion": "Espejo esférico cóncavo o convexo (convenio DIN): imagen, distancia focal u objeto y aumento.",
+   "fuente": "Real Decreto 243/2022 (Bachillerato), Física: «Sistemas ópticos: lentes delgadas, espejos planos y curvos y sus aplicaciones»",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), Física: «Sistemas ópticos: lentes delgadas, espejos planos y curvos y sus aplicaciones». https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521 (leído el 26/12/2026).",
+    "Directrices y orientaciones PAU (Andalucía), Física, curso 2026-27: «Utilizar la ecuación de las lentes delgadas y su equivalente para los espejos esféricos para determinar las características de la imagen (tamaño, posición y tipo)». https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_fisica.pdf (leído el 26/12/2026)."
+   ],
+   "formula": "1/s' + 1/s = 1/f; f = R/2; A = −s'/s",
+   "verificado_el": "2026-12-26",
+   "modulo": "espejo_esferico",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "i",
+      "conv": "dc",
+      "f": -10,
+      "o": -30
+     },
+     "esperado": -15,
+     "origen": "Convenio DIN/cartesiano. A mano: cóncavo de f = 10 cm y objeto a 30 cm: 1/di = 1/10 − 1/30 = 1/15; aumento −15/30 = −0,5; radio 20 cm",
+     "esperado_detalle": {
+      "f": -10,
+      "objeto": -30,
+      "imagen": -15,
+      "aumento": -0.5,
+      "radio": -20,
+      "concavo": 1,
+      "real": 1
+     }
+    },
+    {
+     "entrada": {
+      "modo": "i",
+      "conv": "dc",
+      "f": -10,
+      "o": -5
+     },
+     "esperado": 10,
+     "origen": "Convenio DIN/cartesiano. A mano: objeto entre el foco y el espejo: 1/di = 1/10 − 1/5 = −1/10, imagen virtual; aumento 10/5 = 2",
+     "esperado_detalle": {
+      "f": -10,
+      "objeto": -5,
+      "imagen": 10,
+      "aumento": 2,
+      "radio": -20,
+      "concavo": 1,
+      "real": 0
+     }
+    },
+    {
+     "entrada": {
+      "modo": "i",
+      "conv": "dc",
+      "f": 15,
+      "o": -30
+     },
+     "esperado": 10,
+     "origen": "Convenio DIN/cartesiano. A mano: convexo: 1/di = −1/15 − 1/30 = −1/10, imagen virtual; aumento 10/30 = 0,333333",
+     "esperado_detalle": {
+      "f": 15,
+      "objeto": -30,
+      "imagen": 10,
+      "aumento": 0.333333,
+      "radio": 30,
+      "concavo": 0,
+      "real": 0
+     }
+    },
+    {
+     "entrada": {
+      "modo": "f",
+      "conv": "dc",
+      "o": -30,
+      "i": -15
+     },
+     "esperado": -10,
+     "origen": "Convenio DIN/cartesiano. A mano: 1/f = 1/30 + 1/15 = 3/30: f = 10 cm",
+     "esperado_detalle": {
+      "f": -10,
+      "objeto": -30,
+      "imagen": -15,
+      "aumento": -0.5,
+      "radio": -20,
+      "concavo": 1,
+      "real": 1
+     }
+    },
+    {
+     "entrada": {
+      "modo": "o",
+      "conv": "dc",
+      "f": -10,
+      "i": -15
+     },
+     "esperado": -30,
+     "origen": "Convenio DIN/cartesiano. A mano: 1/do = 1/10 − 1/15 = 1/30: objeto a 30 cm",
+     "esperado_detalle": {
+      "f": -10,
+      "objeto": -30,
+      "imagen": -15,
+      "aumento": -0.5,
+      "radio": -20,
+      "concavo": 1,
+      "real": 1
+     }
+    },
+    {
+     "entrada": {
+      "modo": "i",
+      "conv": "dc",
+      "f": -10,
+      "o": -20
+     },
+     "esperado": -20,
+     "origen": "Convenio DIN/cartesiano. A mano: caso límite, objeto en el centro de curvatura (do = 2f): imagen a 20 cm, mismo tamaño e invertida",
+     "esperado_detalle": {
+      "f": -10,
+      "objeto": -20,
+      "imagen": -20,
+      "aumento": -1,
+      "radio": -20,
+      "concavo": 1,
+      "real": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "espejo_esferico__en-us",
+   "descripcion": "Mirror equation for concave and convex mirrors: image distance, focal length or object distance, with magnification.",
+   "fuente": "Indiana Academic Standards for Science, Physics II, HS-PSII-8.1: focal length, image distance and object distance for converging and diverging mirrors",
+   "url_fuente": "https://media.doe.in.gov/news/physics-2-standards.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Indiana Department of Education, Indiana Academic Standards for Science, Physics II, HS-PSII-8.1: «describe the relationships between the focal length, the image distance, and the object distance for planar, converging, and diverging mirrors and apply those representations to qualitatively and quantitatively describe how changing the object distance affects the image distance». https://media.doe.in.gov/news/physics-2-standards.pdf (read on December 26, 2026)."
+   ],
+   "formula": "1/f = 1/do + 1/di; f = R/2; m = −di/do",
+   "verificado_el": "2026-12-26",
+   "modulo": "espejo_esferico",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "i",
+      "conv": "rp",
+      "f": 10,
+      "o": 30
+     },
+     "esperado": 15,
+     "origen": "Convenio real positivo. A mano: cóncavo de f = 10 cm y objeto a 30 cm: 1/di = 1/10 − 1/30 = 1/15; aumento −15/30 = −0,5; radio 20 cm",
+     "esperado_detalle": {
+      "f": 10,
+      "objeto": 30,
+      "imagen": 15,
+      "aumento": -0.5,
+      "radio": 20,
+      "concavo": 1,
+      "real": 1
+     }
+    },
+    {
+     "entrada": {
+      "modo": "i",
+      "conv": "rp",
+      "f": 10,
+      "o": 5
+     },
+     "esperado": -10,
+     "origen": "Convenio real positivo. A mano: objeto entre el foco y el espejo: 1/di = 1/10 − 1/5 = −1/10, imagen virtual; aumento 10/5 = 2",
+     "esperado_detalle": {
+      "f": 10,
+      "objeto": 5,
+      "imagen": -10,
+      "aumento": 2,
+      "radio": 20,
+      "concavo": 1,
+      "real": 0
+     }
+    },
+    {
+     "entrada": {
+      "modo": "i",
+      "conv": "rp",
+      "f": -15,
+      "o": 30
+     },
+     "esperado": -10,
+     "origen": "Convenio real positivo. A mano: convexo: 1/di = −1/15 − 1/30 = −1/10, imagen virtual; aumento 10/30 = 0,333333",
+     "esperado_detalle": {
+      "f": -15,
+      "objeto": 30,
+      "imagen": -10,
+      "aumento": 0.333333,
+      "radio": -30,
+      "concavo": 0,
+      "real": 0
+     }
+    },
+    {
+     "entrada": {
+      "modo": "f",
+      "conv": "rp",
+      "o": 30,
+      "i": 15
+     },
+     "esperado": 10,
+     "origen": "Convenio real positivo. A mano: 1/f = 1/30 + 1/15 = 3/30: f = 10 cm",
+     "esperado_detalle": {
+      "f": 10,
+      "objeto": 30,
+      "imagen": 15,
+      "aumento": -0.5,
+      "radio": 20,
+      "concavo": 1,
+      "real": 1
+     }
+    },
+    {
+     "entrada": {
+      "modo": "o",
+      "conv": "rp",
+      "f": 10,
+      "i": 15
+     },
+     "esperado": 30,
+     "origen": "Convenio real positivo. A mano: 1/do = 1/10 − 1/15 = 1/30: objeto a 30 cm",
+     "esperado_detalle": {
+      "f": 10,
+      "objeto": 30,
+      "imagen": 15,
+      "aumento": -0.5,
+      "radio": 20,
+      "concavo": 1,
+      "real": 1
+     }
+    },
+    {
+     "entrada": {
+      "modo": "i",
+      "conv": "rp",
+      "f": 10,
+      "o": 20
+     },
+     "esperado": 20,
+     "origen": "Convenio real positivo. A mano: caso límite, objeto en el centro de curvatura (do = 2f): imagen a 20 cm, mismo tamaño e invertida",
+     "esperado_detalle": {
+      "f": 10,
+      "objeto": 20,
+      "imagen": 20,
+      "aumento": -1,
+      "radio": 20,
+      "concavo": 1,
+      "real": 1
+     }
+    }
+   ],
+   "calculadora": "espejo_esferico",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "momento_inercia__en-gb",
+   "descripcion": "Moment of inertia of a point mass, rod, disc and solid sphere",
+   "fuente": "SQA, Advanced Higher Physics Course Specification (version 3.1, valid from session 2026–27), Rotational dynamics: «Use of an appropriate relationship to calculate the moment of inertia for a point mass» and «Use of appropriate relationships to calculate the moment of inertia for rods, discs, and spheres about given axes»",
+   "url_fuente": "https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-physics.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "point mass I = m r²; rod about centre I = m l²/12; rod about end I = m l²/3; disc about centre I = m r²/2; solid sphere about centre I = 2 m r²/5",
+   "verificado_el": "2026-12-26",
+   "modulo": "momento_inercia",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "forma": "disco",
+      "m": 2,
+      "d": 0.5
+     },
+     "esperado": 0.25,
+     "esperado_detalle": {
+      "i": 0.25,
+      "k": 0.5
+     },
+     "origen": "A mano: ½·2·0,25 = 0,25"
+    },
+    {
+     "entrada": {
+      "forma": "punto",
+      "m": 3,
+      "d": 2
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "i": 12,
+      "k": 1
+     },
+     "origen": "A mano: 3·2² = 12"
+    },
+    {
+     "entrada": {
+      "forma": "varilla_centro",
+      "m": 12,
+      "d": 2
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "i": 4,
+      "k": 0.083333
+     },
+     "origen": "A mano: 12·2²/12 = 4"
+    },
+    {
+     "entrada": {
+      "forma": "varilla_extremo",
+      "m": 6,
+      "d": 3
+     },
+     "esperado": 18,
+     "esperado_detalle": {
+      "i": 18,
+      "k": 0.333333
+     },
+     "origen": "A mano: 6·3²/3 = 18"
+    },
+    {
+     "entrada": {
+      "forma": "esfera",
+      "m": 10,
+      "d": 0.5
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "i": 1,
+      "k": 0.4
+     },
+     "origen": "A mano: 0,4·10·0,25 = 1"
+    },
+    {
+     "entrada": {
+      "forma": "disco",
+      "m": 8,
+      "d": 3
+     },
+     "esperado": 36,
+     "esperado_detalle": {
+      "i": 36,
+      "k": 0.5
+     },
+     "origen": "A mano: ½·8·9 = 36"
+    }
+   ],
+   "referencias": [
+    "SQA, Advanced Higher Physics Course Specification (version 3.1, valid from session 2026–27), Rotational dynamics: «Use of an appropriate relationship to calculate the moment of inertia for a point mass» and «Use of appropriate relationships to calculate the moment of inertia for rods, discs, and spheres about given axes». https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-physics.pdf (read 26/12/2026)."
+   ],
+   "calculadora": "momento_inercia",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "particulas_atomo",
+   "descripcion": "Protones, neutrones y electrones de un isótopo o ion.",
+   "fuente": "Real Decreto 217/2022 (ESO, BOE-A-2022-4975), Física y Química, cuarto curso: «Modelos atómicos: desarrollo histórico de los principales modelos atómicos clásicos y cuánticos y descripción de las partículas subatómicas»",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 217/2022 (ESO, BOE-A-2022-4975), Física y Química, cuarto curso: «Modelos atómicos: desarrollo histórico de los principales modelos atómicos clásicos y cuánticos y descripción de las partículas subatómicas». https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975 (leído el 26/12/2026).",
+    "Real Decreto 217/2022, Física y Química, cursos de primero a tercero: «existencia, formación y propiedades de los isótopos». https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975 (leído el 26/12/2026).",
+    "Universidad de Castilla-La Mancha, pruebas de acceso para mayores de 25 años, Química, curso 2025/2026, Tema 1: «Número atómico, número másico e isótopos». https://www.uclm.es/-/media/Files/A04-Gestion-Academica/PDFEstudiantes/PDFAccesoM254540/Temarios/2025-2026/CRITERIOS-QUIMICA.ashx?la=es (leído el 26/12/2026).",
+    "Kramida, A., Ralchenko, Yu., Reader, J. and NIST ASD Team, NIST Atomic Spectra Database (ver. 5.12), «Ionization Energies», Ground Shells. https://physics.nist.gov/asd, DOI: https://doi.org/10.18434/T4W30F (leído el 26/12/2026)."
+   ],
+   "formula": "protones = Z; neutrones = A − Z; electrones = Z − carga",
+   "verificado_el": "2026-12-26",
+   "modulo": "particulas_atomo",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "z": 17,
+      "a": 35,
+      "q": -1
+     },
+     "esperado": 18,
+     "esperado_detalle": {
+      "protones": 17,
+      "electrones": 18,
+      "simbolo": "Cl"
+     },
+     "origen": "A mano: neutrones 35−17=18; electrones 17+1=18"
+    },
+    {
+     "entrada": {
+      "z": 11,
+      "a": 23,
+      "q": 1
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "protones": 11,
+      "electrones": 10,
+      "simbolo": "Na"
+     },
+     "origen": "A mano: 23−11=12; 11−1=10"
+    },
+    {
+     "entrada": {
+      "z": 6,
+      "a": 14,
+      "q": 0
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "protones": 6,
+      "electrones": 6,
+      "simbolo": "C"
+     },
+     "origen": "A mano: 14−6=8; neutro, 6 electrones"
+    },
+    {
+     "entrada": {
+      "z": 26,
+      "a": 56,
+      "q": 3
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "electrones": 23,
+      "simbolo": "Fe"
+     },
+     "origen": "A mano: 56−26=30; 26−3=23"
+    },
+    {
+     "entrada": {
+      "z": 1,
+      "a": 1,
+      "q": 1
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "protones": 1,
+      "electrones": 0,
+      "simbolo": "H"
+     },
+     "origen": "Caso límite: ion H+ de protio: 0 neutrones y 0 electrones"
+    },
+    {
+     "entrada": {
+      "z": 92,
+      "a": 238,
+      "q": 0
+     },
+     "esperado": 146,
+     "esperado_detalle": {
+      "electrones": 92,
+      "simbolo": "U"
+     },
+     "origen": "A mano: 238−92=146"
+    },
+    {
+     "entrada": {
+      "z": 8,
+      "a": 16,
+      "q": -2
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "electrones": 10,
+      "simbolo": "O"
+     },
+     "origen": "A mano: 16−8=8; 8+2=10"
+    }
+   ]
+  },
+  {
+   "id": "particulas_atomo__de",
+   "descripcion": "Protonen, Neutronen und Elektronen eines Isotops oder Ions.",
+   "fuente": "LehrplanPLUS Bayern, Gymnasium, Chemie 9 (HG, SG, MuG, WWG, SWG): „ordnen Protonen und Neutronen dem Atomkern und Elektronen der Atomhülle zu“; Inhalte: „gekürztes Periodensystem: Protonenzahl, Nukleonenzahl“",
+   "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/9/chemie/ch",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "LehrplanPLUS Bayern, Gymnasium, Chemie 9 (HG, SG, MuG, WWG, SWG): „ordnen Protonen und Neutronen dem Atomkern und Elektronen der Atomhülle zu“; Inhalte: „gekürztes Periodensystem: Protonenzahl, Nukleonenzahl“. https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/9/chemie/ch (gelesen am 26.12.2026).",
+    "LehrplanPLUS Bayern, Gymnasium, Physik 10: „Aufbau des Atomkerns aus Protonen und Neutronen“. https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/10/physik (gelesen am 26.12.2026).",
+    "Kramida, A., Ralchenko, Yu., Reader, J. and NIST ASD Team, NIST Atomic Spectra Database (ver. 5.12), «Ionization Energies», Ground Shells. https://physics.nist.gov/asd, DOI: https://doi.org/10.18434/T4W30F (gelesen am 26.12.2026)."
+   ],
+   "formula": "Protonen = Z; Neutronen = A − Z; Elektronen = Z − Ladung",
+   "verificado_el": "2026-12-26",
+   "modulo": "particulas_atomo",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "z": 17,
+      "a": 35,
+      "q": -1
+     },
+     "esperado": 18,
+     "esperado_detalle": {
+      "protones": 17,
+      "electrones": 18,
+      "simbolo": "Cl"
+     },
+     "origen": "A mano: neutrones 35−17=18; electrones 17+1=18"
+    },
+    {
+     "entrada": {
+      "z": 11,
+      "a": 23,
+      "q": 1
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "protones": 11,
+      "electrones": 10,
+      "simbolo": "Na"
+     },
+     "origen": "A mano: 23−11=12; 11−1=10"
+    },
+    {
+     "entrada": {
+      "z": 6,
+      "a": 14,
+      "q": 0
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "protones": 6,
+      "electrones": 6,
+      "simbolo": "C"
+     },
+     "origen": "A mano: 14−6=8; neutro, 6 electrones"
+    },
+    {
+     "entrada": {
+      "z": 26,
+      "a": 56,
+      "q": 3
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "electrones": 23,
+      "simbolo": "Fe"
+     },
+     "origen": "A mano: 56−26=30; 26−3=23"
+    },
+    {
+     "entrada": {
+      "z": 1,
+      "a": 1,
+      "q": 1
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "protones": 1,
+      "electrones": 0,
+      "simbolo": "H"
+     },
+     "origen": "Caso límite: ion H+ de protio: 0 neutrones y 0 electrones"
+    },
+    {
+     "entrada": {
+      "z": 92,
+      "a": 238,
+      "q": 0
+     },
+     "esperado": 146,
+     "esperado_detalle": {
+      "electrones": 92,
+      "simbolo": "U"
+     },
+     "origen": "A mano: 238−92=146"
+    },
+    {
+     "entrada": {
+      "z": 8,
+      "a": 16,
+      "q": -2
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "electrones": 10,
+      "simbolo": "O"
+     },
+     "origen": "A mano: 16−8=8; 8+2=10"
+    }
+   ],
+   "calculadora": "particulas_atomo",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "particulas_atomo__en-gb",
+   "descripcion": "Numbers of protons, neutrons and electrons in atoms and ions.",
+   "fuente": "Department for Education, «GCSE single science: subject content», chemistry: «calculate numbers of protons, neutrons and electrons in atoms and ions, given atomic number and mass number of isotopes»",
+   "url_fuente": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, «GCSE single science: subject content», chemistry: «calculate numbers of protons, neutrons and electrons in atoms and ions, given atomic number and mass number of isotopes». https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf (read on 26 December 2026).",
+    "Kramida, A., Ralchenko, Yu., Reader, J. and NIST ASD Team, NIST Atomic Spectra Database (ver. 5.12), «Ionization Energies», Ground Shells. https://physics.nist.gov/asd, DOI: https://doi.org/10.18434/T4W30F (read on 26 December 2026)."
+   ],
+   "formula": "protons = Z; neutrons = A − Z; electrons = Z − charge",
+   "verificado_el": "2026-12-26",
+   "modulo": "particulas_atomo",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "z": 17,
+      "a": 35,
+      "q": -1
+     },
+     "esperado": 18,
+     "esperado_detalle": {
+      "protones": 17,
+      "electrones": 18,
+      "simbolo": "Cl"
+     },
+     "origen": "A mano: neutrones 35−17=18; electrones 17+1=18"
+    },
+    {
+     "entrada": {
+      "z": 11,
+      "a": 23,
+      "q": 1
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "protones": 11,
+      "electrones": 10,
+      "simbolo": "Na"
+     },
+     "origen": "A mano: 23−11=12; 11−1=10"
+    },
+    {
+     "entrada": {
+      "z": 6,
+      "a": 14,
+      "q": 0
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "protones": 6,
+      "electrones": 6,
+      "simbolo": "C"
+     },
+     "origen": "A mano: 14−6=8; neutro, 6 electrones"
+    },
+    {
+     "entrada": {
+      "z": 26,
+      "a": 56,
+      "q": 3
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "electrones": 23,
+      "simbolo": "Fe"
+     },
+     "origen": "A mano: 56−26=30; 26−3=23"
+    },
+    {
+     "entrada": {
+      "z": 1,
+      "a": 1,
+      "q": 1
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "protones": 1,
+      "electrones": 0,
+      "simbolo": "H"
+     },
+     "origen": "Caso límite: ion H+ de protio: 0 neutrones y 0 electrones"
+    },
+    {
+     "entrada": {
+      "z": 92,
+      "a": 238,
+      "q": 0
+     },
+     "esperado": 146,
+     "esperado_detalle": {
+      "electrones": 92,
+      "simbolo": "U"
+     },
+     "origen": "A mano: 238−92=146"
+    },
+    {
+     "entrada": {
+      "z": 8,
+      "a": 16,
+      "q": -2
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "electrones": 10,
+      "simbolo": "O"
+     },
+     "origen": "A mano: 16−8=8; 8+2=10"
+    }
+   ],
+   "calculadora": "particulas_atomo",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "particulas_atomo__en-us",
+   "descripcion": "Protons, neutrons and electrons of an isotope or ion.",
+   "fuente": "Texas Education Agency, 19 TAC §112.43 (Chemistry), (c)(6)(B): «describe the structure of atoms and ions, including the masses, electrical charges, and locations of protons and neutrons in the nucleus and electrons in the electron cloud»",
+   "url_fuente": "https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Texas Education Agency, 19 TAC §112.43 (Chemistry), (c)(6)(B): «describe the structure of atoms and ions, including the masses, electrical charges, and locations of protons and neutrons in the nucleus and electrons in the electron cloud». https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf (read on December 26, 2026).",
+    "Kramida, A., Ralchenko, Yu., Reader, J. and NIST ASD Team, NIST Atomic Spectra Database (ver. 5.12), «Ionization Energies», Ground Shells. https://physics.nist.gov/asd, DOI: https://doi.org/10.18434/T4W30F (read on December 26, 2026)."
+   ],
+   "formula": "protons = Z; neutrons = A − Z; electrons = Z − charge",
+   "verificado_el": "2026-12-26",
+   "modulo": "particulas_atomo",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "z": 17,
+      "a": 35,
+      "q": -1
+     },
+     "esperado": 18,
+     "esperado_detalle": {
+      "protones": 17,
+      "electrones": 18,
+      "simbolo": "Cl"
+     },
+     "origen": "A mano: neutrones 35−17=18; electrones 17+1=18"
+    },
+    {
+     "entrada": {
+      "z": 11,
+      "a": 23,
+      "q": 1
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "protones": 11,
+      "electrones": 10,
+      "simbolo": "Na"
+     },
+     "origen": "A mano: 23−11=12; 11−1=10"
+    },
+    {
+     "entrada": {
+      "z": 6,
+      "a": 14,
+      "q": 0
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "protones": 6,
+      "electrones": 6,
+      "simbolo": "C"
+     },
+     "origen": "A mano: 14−6=8; neutro, 6 electrones"
+    },
+    {
+     "entrada": {
+      "z": 26,
+      "a": 56,
+      "q": 3
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "electrones": 23,
+      "simbolo": "Fe"
+     },
+     "origen": "A mano: 56−26=30; 26−3=23"
+    },
+    {
+     "entrada": {
+      "z": 1,
+      "a": 1,
+      "q": 1
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "protones": 1,
+      "electrones": 0,
+      "simbolo": "H"
+     },
+     "origen": "Caso límite: ion H+ de protio: 0 neutrones y 0 electrones"
+    },
+    {
+     "entrada": {
+      "z": 92,
+      "a": 238,
+      "q": 0
+     },
+     "esperado": 146,
+     "esperado_detalle": {
+      "electrones": 92,
+      "simbolo": "U"
+     },
+     "origen": "A mano: 238−92=146"
+    },
+    {
+     "entrada": {
+      "z": 8,
+      "a": 16,
+      "q": -2
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "electrones": 10,
+      "simbolo": "O"
+     },
+     "origen": "A mano: 16−8=8; 8+2=10"
+    }
+   ],
+   "calculadora": "particulas_atomo",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "particulas_atomo__fr",
+   "descripcion": "Protons, neutrons et électrons d’un isotope ou d’un ion.",
+   "fuente": "Ministère de l’Éducation nationale, programme de physique-chimie de seconde générale et technologique : « Établir l’écriture conventionnelle d’un noyau à partir de sa composition et inversement »",
+   "url_fuente": "https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/98/9/spe634_annexe_1062989.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministère de l’Éducation nationale, programme de physique-chimie de seconde générale et technologique : « Établir l’écriture conventionnelle d’un noyau à partir de sa composition et inversement ». https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/98/9/spe634_annexe_1062989.pdf (lu le 26/12/2026).",
+    "Ministère de l’Éducation nationale, agrégation externe de physique-chimie, programme de la session 2027 : parmi les programmes en vigueur, « programme de physique-chimie de seconde générale et technologique (BO spécial n°1 du 22 janvier 2019) ». https://www.devenirenseignant.gouv.fr/media/20314/download (lu le 26/12/2026).",
+    "Kramida, A., Ralchenko, Yu., Reader, J. and NIST ASD Team, NIST Atomic Spectra Database (ver. 5.12), «Ionization Energies», Ground Shells. https://physics.nist.gov/asd, DOI: https://doi.org/10.18434/T4W30F (lu le 26/12/2026)."
+   ],
+   "formula": "protons = Z ; neutrons = A − Z ; électrons = Z − charge",
+   "verificado_el": "2026-12-26",
+   "modulo": "particulas_atomo",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "z": 17,
+      "a": 35,
+      "q": -1
+     },
+     "esperado": 18,
+     "esperado_detalle": {
+      "protones": 17,
+      "electrones": 18,
+      "simbolo": "Cl"
+     },
+     "origen": "A mano: neutrones 35−17=18; electrones 17+1=18"
+    },
+    {
+     "entrada": {
+      "z": 11,
+      "a": 23,
+      "q": 1
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "protones": 11,
+      "electrones": 10,
+      "simbolo": "Na"
+     },
+     "origen": "A mano: 23−11=12; 11−1=10"
+    },
+    {
+     "entrada": {
+      "z": 6,
+      "a": 14,
+      "q": 0
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "protones": 6,
+      "electrones": 6,
+      "simbolo": "C"
+     },
+     "origen": "A mano: 14−6=8; neutro, 6 electrones"
+    },
+    {
+     "entrada": {
+      "z": 26,
+      "a": 56,
+      "q": 3
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "electrones": 23,
+      "simbolo": "Fe"
+     },
+     "origen": "A mano: 56−26=30; 26−3=23"
+    },
+    {
+     "entrada": {
+      "z": 1,
+      "a": 1,
+      "q": 1
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "protones": 1,
+      "electrones": 0,
+      "simbolo": "H"
+     },
+     "origen": "Caso límite: ion H+ de protio: 0 neutrones y 0 electrones"
+    },
+    {
+     "entrada": {
+      "z": 92,
+      "a": 238,
+      "q": 0
+     },
+     "esperado": 146,
+     "esperado_detalle": {
+      "electrones": 92,
+      "simbolo": "U"
+     },
+     "origen": "A mano: 238−92=146"
+    },
+    {
+     "entrada": {
+      "z": 8,
+      "a": 16,
+      "q": -2
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "electrones": 10,
+      "simbolo": "O"
+     },
+     "origen": "A mano: 16−8=8; 8+2=10"
+    }
+   ],
+   "calculadora": "particulas_atomo",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "particulas_atomo__it",
+   "descripcion": "Protoni, neutroni ed elettroni di un isotopo o ione.",
+   "fuente": "MUR, Syllabus del semestre filtro a.a. 2026/2027, Chimica e propedeutica biochimica: «Struttura dell’atomo: protoni, neutroni e elettroni. Numero atomico e numero di massa. Gli isotopi»",
+   "url_fuente": "https://www.mur.gov.it/sites/default/files/2026-06/Syllabus%20Chim.Prop_.Bioch_.%20-%20finale-%202026.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "MUR, Syllabus del semestre filtro a.a. 2026/2027, Chimica e propedeutica biochimica: «Struttura dell’atomo: protoni, neutroni e elettroni. Numero atomico e numero di massa. Gli isotopi». https://www.mur.gov.it/sites/default/files/2026-06/Syllabus%20Chim.Prop_.Bioch_.%20-%20finale-%202026.pdf (letto il 26/12/2026).",
+    "MUR, D.M. n. 941 del 10 luglio 2026 (semestre filtro a.a. 2026/2027), che richiama i Syllabus di cui al D.M. n. 704 del 29 maggio 2026. https://www.mur.gov.it/sites/default/files/2026-07/Decreto%20Ministeriale%20n.%20941%20del%2010-7-2026.pdf (letto il 26/12/2026).",
+    "Kramida, A., Ralchenko, Yu., Reader, J. and NIST ASD Team, NIST Atomic Spectra Database (ver. 5.12), «Ionization Energies», Ground Shells. https://physics.nist.gov/asd, DOI: https://doi.org/10.18434/T4W30F (letto il 26/12/2026)."
+   ],
+   "formula": "protoni = Z; neutroni = A − Z; elettroni = Z − carica",
+   "verificado_el": "2026-12-26",
+   "modulo": "particulas_atomo",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "z": 17,
+      "a": 35,
+      "q": -1
+     },
+     "esperado": 18,
+     "esperado_detalle": {
+      "protones": 17,
+      "electrones": 18,
+      "simbolo": "Cl"
+     },
+     "origen": "A mano: neutrones 35−17=18; electrones 17+1=18"
+    },
+    {
+     "entrada": {
+      "z": 11,
+      "a": 23,
+      "q": 1
+     },
+     "esperado": 12,
+     "esperado_detalle": {
+      "protones": 11,
+      "electrones": 10,
+      "simbolo": "Na"
+     },
+     "origen": "A mano: 23−11=12; 11−1=10"
+    },
+    {
+     "entrada": {
+      "z": 6,
+      "a": 14,
+      "q": 0
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "protones": 6,
+      "electrones": 6,
+      "simbolo": "C"
+     },
+     "origen": "A mano: 14−6=8; neutro, 6 electrones"
+    },
+    {
+     "entrada": {
+      "z": 26,
+      "a": 56,
+      "q": 3
+     },
+     "esperado": 30,
+     "esperado_detalle": {
+      "electrones": 23,
+      "simbolo": "Fe"
+     },
+     "origen": "A mano: 56−26=30; 26−3=23"
+    },
+    {
+     "entrada": {
+      "z": 1,
+      "a": 1,
+      "q": 1
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "protones": 1,
+      "electrones": 0,
+      "simbolo": "H"
+     },
+     "origen": "Caso límite: ion H+ de protio: 0 neutrones y 0 electrones"
+    },
+    {
+     "entrada": {
+      "z": 92,
+      "a": 238,
+      "q": 0
+     },
+     "esperado": 146,
+     "esperado_detalle": {
+      "electrones": 92,
+      "simbolo": "U"
+     },
+     "origen": "A mano: 238−92=146"
+    },
+    {
+     "entrada": {
+      "z": 8,
+      "a": 16,
+      "q": -2
+     },
+     "esperado": 8,
+     "esperado_detalle": {
+      "electrones": 10,
+      "simbolo": "O"
+     },
+     "origen": "A mano: 16−8=8; 8+2=10"
+    }
+   ],
+   "calculadora": "particulas_atomo",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "posicion_relativa_rectas",
+   "descripcion": "Indica si dos rectas del plano se cortan, son paralelas o coincidentes, con el punto de corte y el ángulo.",
+   "fuente": "Comunidad de Madrid, Decreto 64/2022 (currículo de Bachillerato), Matemáticas I: «Estudio de la posición relativa de puntos y rectas en el plano» y «medida de ángulos entre rectas»",
+   "url_fuente": "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-1.PDF",
+   "tipo_fuente": "oficial",
+   "formula": "det = a₁b₂ − a₂b₁; x = (b₁c₂ − b₂c₁)/det; y = (a₂c₁ − a₁c₂)/det; tan θ = |det|/|a₁a₂ + b₁b₂|.",
+   "verificado_el": "2026-12-26",
+   "modulo": "posicion_relativa_rectas",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": 1,
+      "c1": -5,
+      "a2": 1,
+      "b2": -1,
+      "c2": -1
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": -2,
+      "x": 3,
+      "y": 2
+     },
+     "origen": "A mano: sumando x+y=5 y x−y=1, x=3, y=2; pendientes −1 y 1, perpendiculares (90°)"
+    },
+    {
+     "entrada": {
+      "a1": 2,
+      "b1": -1,
+      "c1": -1,
+      "a2": 1,
+      "b2": 1,
+      "c2": -5
+     },
+     "esperado": 71.565051,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": 3,
+      "x": 2,
+      "y": 3
+     },
+     "origen": "A mano: y=2x−1 en x+y=5 da x=2, y=3; tan θ=|3|/|2·1+(−1)·1|=3, θ=arctan 3=71,565051°"
+    },
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": 2,
+      "c1": -4,
+      "a2": 2,
+      "b2": 4,
+      "c2": 6
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "posicion": 0,
+      "det": 0
+     },
+     "origen": "A mano: 2x+4y=8 y 2x+4y=−6 tienen la misma parte lineal y distinto término: paralelas"
+    },
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": -3,
+      "c1": 2,
+      "a2": -2,
+      "b2": 6,
+      "c2": -4
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "posicion": 2,
+      "det": 0
+     },
+     "origen": "A mano: la segunda es la primera multiplicada por −2: coincidentes"
+    },
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": 0,
+      "c1": -4,
+      "a2": 0,
+      "b2": 1,
+      "c2": 1
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": 1,
+      "x": 4,
+      "y": -1
+     },
+     "origen": "A mano: x=4 (vertical) e y=−1 (horizontal) se cortan en (4, −1) a 90°"
+    },
+    {
+     "entrada": {
+      "a1": 0,
+      "b1": 1,
+      "c1": 0,
+      "a2": 1,
+      "b2": -1,
+      "c2": -2
+     },
+     "esperado": 45,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": -1,
+      "x": 2,
+      "y": 0
+     },
+     "origen": "A mano: y=0 e y=x−2 se cortan en (2, 0); la pendiente 1 forma 45° con el eje X"
+    },
+    {
+     "entrada": {
+      "a1": 3,
+      "b1": -4,
+      "c1": 5,
+      "a2": 4,
+      "b2": 3,
+      "c2": -10
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": 25,
+      "x": 1,
+      "y": 2
+     },
+     "origen": "A mano: por reducción 25x=25, x=1, y=2; 3·4+(−4)·3=0, perpendiculares"
+    },
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": -1,
+      "c1": 0,
+      "a2": 1,
+      "b2": 3,
+      "c2": -8
+     },
+     "esperado": 63.434949,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": 4,
+      "x": 2,
+      "y": 2
+     },
+     "origen": "A mano: y=x en x+3y=8 da x=y=2; tan θ=4/|1−3|=2, θ=arctan 2=63,434949°"
+    }
+   ],
+   "referencias": [
+    "Comunidad de Madrid, Decreto 64/2022 (currículo de Bachillerato), Matemáticas I: «Estudio de la posición relativa de puntos y rectas en el plano» y «medida de ángulos entre rectas». «Planteamiento y resolución de problemas de geometría afín relacionados con la incidencia, el paralelismo y la ortogonalidad de rectas en el plano.» «Planteamiento y resolución de problemas de geometría métrica relacionados con la medida de ángulos entre rectas y la medida de distancias entre puntos y rectas.» «Estudio de la posición relativa de puntos y rectas en el plano.» https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-1.PDF (leído el 26/12/2026)."
+   ]
+  },
+  {
+   "id": "posicion_relativa_rectas__de",
+   "descripcion": "Prüft, ob sich zwei Geraden schneiden, parallel oder identisch sind, mit Schnittpunkt und Winkel.",
+   "fuente": "Sachsen-Anhalt, Fachlehrplan Mathematik Gymnasium (01.08.2022): Schnittpunkte von Graphen linearer Funktionen; Lagebeziehung Gerade-Gerade",
+   "url_fuente": "https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/FLP_Mathe_Gym_010822_swd.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "det = a₁b₂ − a₂b₁; x = (b₁c₂ − b₂c₁)/det; y = (a₂c₁ − a₁c₂)/det; tan θ = |det|/|a₁a₂ + b₁b₂|.",
+   "verificado_el": "2026-12-26",
+   "modulo": "posicion_relativa_rectas",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": 1,
+      "c1": -5,
+      "a2": 1,
+      "b2": -1,
+      "c2": -1
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": -2,
+      "x": 3,
+      "y": 2
+     },
+     "origen": "A mano: sumando x+y=5 y x−y=1, x=3, y=2; pendientes −1 y 1, perpendiculares (90°)"
+    },
+    {
+     "entrada": {
+      "a1": 2,
+      "b1": -1,
+      "c1": -1,
+      "a2": 1,
+      "b2": 1,
+      "c2": -5
+     },
+     "esperado": 71.565051,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": 3,
+      "x": 2,
+      "y": 3
+     },
+     "origen": "A mano: y=2x−1 en x+y=5 da x=2, y=3; tan θ=|3|/|2·1+(−1)·1|=3, θ=arctan 3=71,565051°"
+    },
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": 2,
+      "c1": -4,
+      "a2": 2,
+      "b2": 4,
+      "c2": 6
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "posicion": 0,
+      "det": 0
+     },
+     "origen": "A mano: 2x+4y=8 y 2x+4y=−6 tienen la misma parte lineal y distinto término: paralelas"
+    },
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": -3,
+      "c1": 2,
+      "a2": -2,
+      "b2": 6,
+      "c2": -4
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "posicion": 2,
+      "det": 0
+     },
+     "origen": "A mano: la segunda es la primera multiplicada por −2: coincidentes"
+    },
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": 0,
+      "c1": -4,
+      "a2": 0,
+      "b2": 1,
+      "c2": 1
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": 1,
+      "x": 4,
+      "y": -1
+     },
+     "origen": "A mano: x=4 (vertical) e y=−1 (horizontal) se cortan en (4, −1) a 90°"
+    },
+    {
+     "entrada": {
+      "a1": 0,
+      "b1": 1,
+      "c1": 0,
+      "a2": 1,
+      "b2": -1,
+      "c2": -2
+     },
+     "esperado": 45,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": -1,
+      "x": 2,
+      "y": 0
+     },
+     "origen": "A mano: y=0 e y=x−2 se cortan en (2, 0); la pendiente 1 forma 45° con el eje X"
+    },
+    {
+     "entrada": {
+      "a1": 3,
+      "b1": -4,
+      "c1": 5,
+      "a2": 4,
+      "b2": 3,
+      "c2": -10
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": 25,
+      "x": 1,
+      "y": 2
+     },
+     "origen": "A mano: por reducción 25x=25, x=1, y=2; 3·4+(−4)·3=0, perpendiculares"
+    },
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": -1,
+      "c1": 0,
+      "a2": 1,
+      "b2": 3,
+      "c2": -8
+     },
+     "esperado": 63.434949,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": 4,
+      "x": 2,
+      "y": 2
+     },
+     "origen": "A mano: y=x en x+3y=8 da x=y=2; tan θ=4/|1−3|=2, θ=arctan 2=63,434949°"
+    }
+   ],
+   "referencias": [
+    "Sachsen-Anhalt, Fachlehrplan Mathematik Gymnasium (01.08.2022): Schnittpunkte von Graphen linearer Funktionen; Lagebeziehung Gerade-Gerade. Schuljahrgänge 7/8: „Koordinaten von Schnittpunkten von Graphen linearer Funktionen rechnerisch und grafisch ermitteln“; Schuljahrgänge 11/12: „Lagebeziehung Gerade-Gerade und Gerade-Ebene untersuchen sowie Koordinaten von Schnittpunkten und Winkelgrößen berechnen“. https://www.bildung-lsa.de/files/b45de329c361a40a2f0a7211902d5815/FLP_Mathe_Gym_010822_swd.pdf (gelesen am 26.12.2026)."
+   ],
+   "calculadora": "posicion_relativa_rectas",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "posicion_relativa_rectas__en-gb",
+   "descripcion": "Shows whether two straight lines cross, are parallel or identical, with the point of intersection and angle.",
+   "fuente": "Department for Education, National curriculum in England: mathematics programmes of study, key stage 4",
+   "url_fuente": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+   "tipo_fuente": "oficial",
+   "formula": "det = a₁b₂ − a₂b₁; x = (b₁c₂ − b₂c₁)/det; y = (a₂c₁ − a₁c₂)/det; tan θ = |det|/|a₁a₂ + b₁b₂|.",
+   "verificado_el": "2026-12-26",
+   "modulo": "posicion_relativa_rectas",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": 1,
+      "c1": -5,
+      "a2": 1,
+      "b2": -1,
+      "c2": -1
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": -2,
+      "x": 3,
+      "y": 2
+     },
+     "origen": "A mano: sumando x+y=5 y x−y=1, x=3, y=2; pendientes −1 y 1, perpendiculares (90°)"
+    },
+    {
+     "entrada": {
+      "a1": 2,
+      "b1": -1,
+      "c1": -1,
+      "a2": 1,
+      "b2": 1,
+      "c2": -5
+     },
+     "esperado": 71.565051,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": 3,
+      "x": 2,
+      "y": 3
+     },
+     "origen": "A mano: y=2x−1 en x+y=5 da x=2, y=3; tan θ=|3|/|2·1+(−1)·1|=3, θ=arctan 3=71,565051°"
+    },
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": 2,
+      "c1": -4,
+      "a2": 2,
+      "b2": 4,
+      "c2": 6
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "posicion": 0,
+      "det": 0
+     },
+     "origen": "A mano: 2x+4y=8 y 2x+4y=−6 tienen la misma parte lineal y distinto término: paralelas"
+    },
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": -3,
+      "c1": 2,
+      "a2": -2,
+      "b2": 6,
+      "c2": -4
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "posicion": 2,
+      "det": 0
+     },
+     "origen": "A mano: la segunda es la primera multiplicada por −2: coincidentes"
+    },
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": 0,
+      "c1": -4,
+      "a2": 0,
+      "b2": 1,
+      "c2": 1
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": 1,
+      "x": 4,
+      "y": -1
+     },
+     "origen": "A mano: x=4 (vertical) e y=−1 (horizontal) se cortan en (4, −1) a 90°"
+    },
+    {
+     "entrada": {
+      "a1": 0,
+      "b1": 1,
+      "c1": 0,
+      "a2": 1,
+      "b2": -1,
+      "c2": -2
+     },
+     "esperado": 45,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": -1,
+      "x": 2,
+      "y": 0
+     },
+     "origen": "A mano: y=0 e y=x−2 se cortan en (2, 0); la pendiente 1 forma 45° con el eje X"
+    },
+    {
+     "entrada": {
+      "a1": 3,
+      "b1": -4,
+      "c1": 5,
+      "a2": 4,
+      "b2": 3,
+      "c2": -10
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": 25,
+      "x": 1,
+      "y": 2
+     },
+     "origen": "A mano: por reducción 25x=25, x=1, y=2; 3·4+(−4)·3=0, perpendiculares"
+    },
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": -1,
+      "c1": 0,
+      "a2": 1,
+      "b2": 3,
+      "c2": -8
+     },
+     "esperado": 63.434949,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": 4,
+      "x": 2,
+      "y": 2
+     },
+     "origen": "A mano: y=x en x+3y=8 da x=y=2; tan θ=4/|1−3|=2, θ=arctan 2=63,434949°"
+    }
+   ],
+   "referencias": [
+    "Department for Education, National curriculum in England: mathematics programmes of study, key stage 4. Key stage 4: «use the form y = mx + c to identify parallel {and perpendicular} lines»; «solve 2 simultaneous equations in 2 variables (linear/linear {or linear/quadratic}) algebraically; find approximate solutions using a graph». https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study (read 26/12/2026)."
+   ],
+   "calculadora": "posicion_relativa_rectas",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "posicion_relativa_rectas__en-us",
+   "descripcion": "Tells whether two lines intersect, are parallel or are the same line, with the intersection point and angle.",
+   "fuente": "California Common Core State Standards: Mathematics, 8.EE.C.8a and G-GPE.5",
+   "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "det = a₁b₂ − a₂b₁; x = (b₁c₂ − b₂c₁)/det; y = (a₂c₁ − a₁c₂)/det; tan θ = |det|/|a₁a₂ + b₁b₂|.",
+   "verificado_el": "2026-12-26",
+   "modulo": "posicion_relativa_rectas",
+   "avisos_obligatorios": [
+    "Your own situation may differ."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": 1,
+      "c1": -5,
+      "a2": 1,
+      "b2": -1,
+      "c2": -1
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": -2,
+      "x": 3,
+      "y": 2
+     },
+     "origen": "A mano: sumando x+y=5 y x−y=1, x=3, y=2; pendientes −1 y 1, perpendiculares (90°)"
+    },
+    {
+     "entrada": {
+      "a1": 2,
+      "b1": -1,
+      "c1": -1,
+      "a2": 1,
+      "b2": 1,
+      "c2": -5
+     },
+     "esperado": 71.565051,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": 3,
+      "x": 2,
+      "y": 3
+     },
+     "origen": "A mano: y=2x−1 en x+y=5 da x=2, y=3; tan θ=|3|/|2·1+(−1)·1|=3, θ=arctan 3=71,565051°"
+    },
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": 2,
+      "c1": -4,
+      "a2": 2,
+      "b2": 4,
+      "c2": 6
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "posicion": 0,
+      "det": 0
+     },
+     "origen": "A mano: 2x+4y=8 y 2x+4y=−6 tienen la misma parte lineal y distinto término: paralelas"
+    },
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": -3,
+      "c1": 2,
+      "a2": -2,
+      "b2": 6,
+      "c2": -4
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "posicion": 2,
+      "det": 0
+     },
+     "origen": "A mano: la segunda es la primera multiplicada por −2: coincidentes"
+    },
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": 0,
+      "c1": -4,
+      "a2": 0,
+      "b2": 1,
+      "c2": 1
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": 1,
+      "x": 4,
+      "y": -1
+     },
+     "origen": "A mano: x=4 (vertical) e y=−1 (horizontal) se cortan en (4, −1) a 90°"
+    },
+    {
+     "entrada": {
+      "a1": 0,
+      "b1": 1,
+      "c1": 0,
+      "a2": 1,
+      "b2": -1,
+      "c2": -2
+     },
+     "esperado": 45,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": -1,
+      "x": 2,
+      "y": 0
+     },
+     "origen": "A mano: y=0 e y=x−2 se cortan en (2, 0); la pendiente 1 forma 45° con el eje X"
+    },
+    {
+     "entrada": {
+      "a1": 3,
+      "b1": -4,
+      "c1": 5,
+      "a2": 4,
+      "b2": 3,
+      "c2": -10
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": 25,
+      "x": 1,
+      "y": 2
+     },
+     "origen": "A mano: por reducción 25x=25, x=1, y=2; 3·4+(−4)·3=0, perpendiculares"
+    },
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": -1,
+      "c1": 0,
+      "a2": 1,
+      "b2": 3,
+      "c2": -8
+     },
+     "esperado": 63.434949,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": 4,
+      "x": 2,
+      "y": 2
+     },
+     "origen": "A mano: y=x en x+3y=8 da x=y=2; tan θ=4/|1−3|=2, θ=arctan 2=63,434949°"
+    }
+   ],
+   "referencias": [
+    "California Common Core State Standards: Mathematics, 8.EE.C.8a and G-GPE.5. 8.EE.C.8a: «solutions to a system of two linear equations in two variables correspond to points of intersection of their graphs»; G-GPE.5: «Prove the slope criteria for parallel and perpendicular lines and use them to solve geometric problems». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf (read 12/26/2026)."
+   ],
+   "calculadora": "posicion_relativa_rectas",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "posicion_relativa_rectas__fr",
+   "descripcion": "Indique si deux droites sont sécantes, parallèles ou confondues, avec le point d’intersection et l’angle.",
+   "fuente": "Programme de mathématiques de seconde générale et technologique (BO n° 14 du 2 avril 2026), Droites du plan",
+   "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2014%20du%202%20avril%202026-515432.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "det = a₁b₂ − a₂b₁; x = (b₁c₂ − b₂c₁)/det; y = (a₂c₁ − a₁c₂)/det; tan θ = |det|/|a₁a₂ + b₁b₂|.",
+   "verificado_el": "2026-12-26",
+   "modulo": "posicion_relativa_rectas",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": 1,
+      "c1": -5,
+      "a2": 1,
+      "b2": -1,
+      "c2": -1
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": -2,
+      "x": 3,
+      "y": 2
+     },
+     "origen": "A mano: sumando x+y=5 y x−y=1, x=3, y=2; pendientes −1 y 1, perpendiculares (90°)"
+    },
+    {
+     "entrada": {
+      "a1": 2,
+      "b1": -1,
+      "c1": -1,
+      "a2": 1,
+      "b2": 1,
+      "c2": -5
+     },
+     "esperado": 71.565051,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": 3,
+      "x": 2,
+      "y": 3
+     },
+     "origen": "A mano: y=2x−1 en x+y=5 da x=2, y=3; tan θ=|3|/|2·1+(−1)·1|=3, θ=arctan 3=71,565051°"
+    },
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": 2,
+      "c1": -4,
+      "a2": 2,
+      "b2": 4,
+      "c2": 6
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "posicion": 0,
+      "det": 0
+     },
+     "origen": "A mano: 2x+4y=8 y 2x+4y=−6 tienen la misma parte lineal y distinto término: paralelas"
+    },
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": -3,
+      "c1": 2,
+      "a2": -2,
+      "b2": 6,
+      "c2": -4
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "posicion": 2,
+      "det": 0
+     },
+     "origen": "A mano: la segunda es la primera multiplicada por −2: coincidentes"
+    },
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": 0,
+      "c1": -4,
+      "a2": 0,
+      "b2": 1,
+      "c2": 1
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": 1,
+      "x": 4,
+      "y": -1
+     },
+     "origen": "A mano: x=4 (vertical) e y=−1 (horizontal) se cortan en (4, −1) a 90°"
+    },
+    {
+     "entrada": {
+      "a1": 0,
+      "b1": 1,
+      "c1": 0,
+      "a2": 1,
+      "b2": -1,
+      "c2": -2
+     },
+     "esperado": 45,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": -1,
+      "x": 2,
+      "y": 0
+     },
+     "origen": "A mano: y=0 e y=x−2 se cortan en (2, 0); la pendiente 1 forma 45° con el eje X"
+    },
+    {
+     "entrada": {
+      "a1": 3,
+      "b1": -4,
+      "c1": 5,
+      "a2": 4,
+      "b2": 3,
+      "c2": -10
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": 25,
+      "x": 1,
+      "y": 2
+     },
+     "origen": "A mano: por reducción 25x=25, x=1, y=2; 3·4+(−4)·3=0, perpendiculares"
+    },
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": -1,
+      "c1": 0,
+      "a2": 1,
+      "b2": 3,
+      "c2": -8
+     },
+     "esperado": 63.434949,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": 4,
+      "x": 2,
+      "y": 2
+     },
+     "origen": "A mano: y=x en x+3y=8 da x=y=2; tan θ=4/|1−3|=2, θ=arctan 2=63,434949°"
+    }
+   ],
+   "referencias": [
+    "Programme de mathématiques de seconde générale et technologique (BO n° 14 du 2 avril 2026), Droites du plan. Seconde, Droites du plan, capacités attendues : « Déterminer si deux droites sont parallèles ou sécantes. » « Déterminer le point d’intersection de deux droites sécantes données par leur équation réduite. » https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2014%20du%202%20avril%202026-515432.pdf (lu le 26/12/2026)."
+   ],
+   "calculadora": "posicion_relativa_rectas",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "posicion_relativa_rectas__it",
+   "descripcion": "Dice se due rette sono incidenti, parallele o coincidenti, con punto di intersezione e angolo.",
+   "fuente": "Indicazioni nazionali per i licei (DM 211/2010), Matematica: punti e rette nel piano, parallelismo e perpendicolarità",
+   "url_fuente": "https://www.indire.it/lucabas/lkmw_file/licei2010/indicazioni_nuovo_impaginato/_decreto_indicazioni_nazionali.pdf",
+   "tipo_fuente": "oficial",
+   "formula": "det = a₁b₂ − a₂b₁; x = (b₁c₂ − b₂c₁)/det; y = (a₂c₁ − a₁c₂)/det; tan θ = |det|/|a₁a₂ + b₁b₂|.",
+   "verificado_el": "2026-12-26",
+   "modulo": "posicion_relativa_rectas",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": 1,
+      "c1": -5,
+      "a2": 1,
+      "b2": -1,
+      "c2": -1
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": -2,
+      "x": 3,
+      "y": 2
+     },
+     "origen": "A mano: sumando x+y=5 y x−y=1, x=3, y=2; pendientes −1 y 1, perpendiculares (90°)"
+    },
+    {
+     "entrada": {
+      "a1": 2,
+      "b1": -1,
+      "c1": -1,
+      "a2": 1,
+      "b2": 1,
+      "c2": -5
+     },
+     "esperado": 71.565051,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": 3,
+      "x": 2,
+      "y": 3
+     },
+     "origen": "A mano: y=2x−1 en x+y=5 da x=2, y=3; tan θ=|3|/|2·1+(−1)·1|=3, θ=arctan 3=71,565051°"
+    },
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": 2,
+      "c1": -4,
+      "a2": 2,
+      "b2": 4,
+      "c2": 6
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "posicion": 0,
+      "det": 0
+     },
+     "origen": "A mano: 2x+4y=8 y 2x+4y=−6 tienen la misma parte lineal y distinto término: paralelas"
+    },
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": -3,
+      "c1": 2,
+      "a2": -2,
+      "b2": 6,
+      "c2": -4
+     },
+     "esperado": 0,
+     "esperado_detalle": {
+      "posicion": 2,
+      "det": 0
+     },
+     "origen": "A mano: la segunda es la primera multiplicada por −2: coincidentes"
+    },
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": 0,
+      "c1": -4,
+      "a2": 0,
+      "b2": 1,
+      "c2": 1
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": 1,
+      "x": 4,
+      "y": -1
+     },
+     "origen": "A mano: x=4 (vertical) e y=−1 (horizontal) se cortan en (4, −1) a 90°"
+    },
+    {
+     "entrada": {
+      "a1": 0,
+      "b1": 1,
+      "c1": 0,
+      "a2": 1,
+      "b2": -1,
+      "c2": -2
+     },
+     "esperado": 45,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": -1,
+      "x": 2,
+      "y": 0
+     },
+     "origen": "A mano: y=0 e y=x−2 se cortan en (2, 0); la pendiente 1 forma 45° con el eje X"
+    },
+    {
+     "entrada": {
+      "a1": 3,
+      "b1": -4,
+      "c1": 5,
+      "a2": 4,
+      "b2": 3,
+      "c2": -10
+     },
+     "esperado": 90,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": 25,
+      "x": 1,
+      "y": 2
+     },
+     "origen": "A mano: por reducción 25x=25, x=1, y=2; 3·4+(−4)·3=0, perpendiculares"
+    },
+    {
+     "entrada": {
+      "a1": 1,
+      "b1": -1,
+      "c1": 0,
+      "a2": 1,
+      "b2": 3,
+      "c2": -8
+     },
+     "esperado": 63.434949,
+     "esperado_detalle": {
+      "posicion": 1,
+      "det": 4,
+      "x": 2,
+      "y": 2
+     },
+     "origen": "A mano: y=x en x+3y=8 da x=y=2; tan θ=4/|1−3|=2, θ=arctan 2=63,434949°"
+    }
+   ],
+   "referencias": [
+    "Indicazioni nazionali per i licei (DM 211/2010), Matematica: punti e rette nel piano, parallelismo e perpendicolarità. Liceo, Geometria: «Lo studente apprenderà a far uso del metodo delle coordinate cartesiane, in una prima fase limitato alla rappresentazione di punti e rette nel piano e di proprietà come il parallelismo e la perpendicolarità.» https://www.indire.it/lucabas/lkmw_file/licei2010/indicazioni_nuovo_impaginato/_decreto_indicazioni_nazionali.pdf (letto il 26/12/2026)."
+   ],
+   "calculadora": "posicion_relativa_rectas",
+   "idioma": "it",
+   "pais": "IT"
+  },
+  {
+   "id": "radiacion_cuerpo_negro",
+   "descripcion": "Radiación del cuerpo negro: ley de Wien y ley de Stefan-Boltzmann.",
+   "fuente": "González Bello, S. L. (2021), Cad. Bras. Ens. Fís. 38(1), doi 10.5007/2175-7941.2021.e59698: leyes de Stefan-Boltzmann y de Wien",
+   "url_fuente": "https://doi.org/10.5007/2175-7941.2021.e59698",
+   "tipo_fuente": "publicacion_cientifica",
+   "referencias": [
+    "S. L. González Bello (2021), «Procedimiento didáctico para el estudio de la fórmula de Planck en carreras de ingeniería», Caderno Brasileiro de Ensino de Física 38(1), 270-292: «la Ley de Stefan-Boltzmann y la ley del desplazamiento o ley de Wien». https://doi.org/10.5007/2175-7941.2021.e59698 (leído el 26/12/2026).",
+    "Comunidad de Madrid, Decreto 64/2022 (Bachillerato, BOCM 26/07/2022), Física: «radiación del cuerpo negro» (nombra el tema, no las leyes). https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-1.PDF (leído el 26/12/2026).",
+    "NIST, CODATA: σ = 5.670 374 419… × 10⁻⁸ W m⁻² K⁻⁴. https://physics.nist.gov/cgi-bin/cuu/Value?sigma (leído el 26/12/2026).",
+    "NIST, CODATA: b = 2.897 771 955… × 10⁻³ m K. https://physics.nist.gov/cgi-bin/cuu/Value?bwien (leído el 26/12/2026)."
+   ],
+   "formula": "λmax = b/T; P/A = σT⁴",
+   "verificado_el": "2026-12-26",
+   "modulo": "radiacion_cuerpo_negro",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "t",
+      "t": 3000,
+      "a": 1
+     },
+     "esperado": 4593003.279539,
+     "origen": "Calculado aparte (ejemplo de ejercicio) derivando σ = 2π⁵k⁴/(15h³c²) y b = hc/(4,965114…·k) de h, c y k exactas; σT⁴ y λmax = b/T",
+     "esperado_detalle": {
+      "temperatura": 3000,
+      "longitud_onda_nm": 965.923985,
+      "exitancia": 4593003.279539,
+      "potencia": 4593003.279539
+     }
+    },
+    {
+     "entrada": {
+      "modo": "t",
+      "t": 5800,
+      "a": 2
+     },
+     "esperado": 64168769.433203,
+     "origen": "Calculado aparte (temperatura alta) derivando σ = 2π⁵k⁴/(15h³c²) y b = hc/(4,965114…·k) de h, c y k exactas; σT⁴ y λmax = b/T",
+     "esperado_detalle": {
+      "temperatura": 5800,
+      "longitud_onda_nm": 499.615854,
+      "exitancia": 64168769.433203,
+      "potencia": 128337538.866406
+     }
+    },
+    {
+     "entrada": {
+      "modo": "t",
+      "t": 300,
+      "a": 1.7
+     },
+     "esperado": 459.300328,
+     "origen": "Calculado aparte (temperatura ambiente) derivando σ = 2π⁵k⁴/(15h³c²) y b = hc/(4,965114…·k) de h, c y k exactas; σT⁴ y λmax = b/T",
+     "esperado_detalle": {
+      "temperatura": 300,
+      "longitud_onda_nm": 9659.239851,
+      "exitancia": 459.300328,
+      "potencia": 780.810558
+     }
+    },
+    {
+     "entrada": {
+      "modo": "t",
+      "t": 1000,
+      "a": 1
+     },
+     "esperado": 56703.744192,
+     "origen": "Calculado aparte (T = 1000 K: T⁴ = 10¹²) derivando σ = 2π⁵k⁴/(15h³c²) y b = hc/(4,965114…·k) de h, c y k exactas; σT⁴ y λmax = b/T",
+     "esperado_detalle": {
+      "temperatura": 1000,
+      "longitud_onda_nm": 2897.771955,
+      "exitancia": 56703.744192,
+      "potencia": 56703.744192
+     }
+    },
+    {
+     "entrada": {
+      "modo": "l",
+      "l": 1000,
+      "a": 1
+     },
+     "esperado": 2897.771955,
+     "origen": "Calculado aparte (máximo en 1000 nm) derivando σ = 2π⁵k⁴/(15h³c²) y b = hc/(4,965114…·k) de h, c y k exactas; σT⁴ y λmax = b/T",
+     "esperado_detalle": {
+      "temperatura": 2897.771955,
+      "longitud_onda_nm": 1000.0,
+      "exitancia": 3998237.209106,
+      "potencia": 3998237.209106
+     }
+    },
+    {
+     "entrada": {
+      "modo": "l",
+      "l": 10000,
+      "a": 0.5
+     },
+     "esperado": 289.777196,
+     "origen": "Calculado aparte (máximo en el infrarrojo) derivando σ = 2π⁵k⁴/(15h³c²) y b = hc/(4,965114…·k) de h, c y k exactas; σT⁴ y λmax = b/T",
+     "esperado_detalle": {
+      "temperatura": 289.777196,
+      "longitud_onda_nm": 10000.0,
+      "exitancia": 399.823721,
+      "potencia": 199.91186
+     }
+    }
+   ]
+  },
+  {
+   "id": "radiacion_cuerpo_negro__de",
+   "descripcion": "Schwarzer Körper: Wiensches Verschiebungsgesetz und Stefan-Boltzmann-Gesetz.",
+   "fuente": "LehrplanPLUS Bayern, Gymnasium, Physik 13 (grundlegend, Astrophysik)",
+   "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/13/physik/grundlegend-astro",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "ISB Bayern, LehrplanPLUS, Gymnasium, Physik 13 (grundlegend, Astrophysik): «schätzen mithilfe des Stefan‑Boltzmann-Gesetzes und des Wien’schen Verschiebungsgesetzes die Oberflächentemperatur der Sonne ab». https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/13/physik/grundlegend-astro (gelesen am 26.12.2026).",
+    "NIST, CODATA: σ = 5.670 374 419… × 10⁻⁸ W m⁻² K⁻⁴. https://physics.nist.gov/cgi-bin/cuu/Value?sigma (gelesen am 26.12.2026).",
+    "NIST, CODATA: b = 2.897 771 955… × 10⁻³ m K. https://physics.nist.gov/cgi-bin/cuu/Value?bwien (gelesen am 26.12.2026)."
+   ],
+   "formula": "λmax = b/T; P/A = σT⁴",
+   "verificado_el": "2026-12-26",
+   "modulo": "radiacion_cuerpo_negro",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "t",
+      "t": 3000,
+      "a": 1
+     },
+     "esperado": 4593003.279539,
+     "origen": "Calculado aparte (ejemplo de ejercicio) derivando σ = 2π⁵k⁴/(15h³c²) y b = hc/(4,965114…·k) de h, c y k exactas; σT⁴ y λmax = b/T",
+     "esperado_detalle": {
+      "temperatura": 3000,
+      "longitud_onda_nm": 965.923985,
+      "exitancia": 4593003.279539,
+      "potencia": 4593003.279539
+     }
+    },
+    {
+     "entrada": {
+      "modo": "t",
+      "t": 5800,
+      "a": 2
+     },
+     "esperado": 64168769.433203,
+     "origen": "Calculado aparte (temperatura alta) derivando σ = 2π⁵k⁴/(15h³c²) y b = hc/(4,965114…·k) de h, c y k exactas; σT⁴ y λmax = b/T",
+     "esperado_detalle": {
+      "temperatura": 5800,
+      "longitud_onda_nm": 499.615854,
+      "exitancia": 64168769.433203,
+      "potencia": 128337538.866406
+     }
+    },
+    {
+     "entrada": {
+      "modo": "t",
+      "t": 300,
+      "a": 1.7
+     },
+     "esperado": 459.300328,
+     "origen": "Calculado aparte (temperatura ambiente) derivando σ = 2π⁵k⁴/(15h³c²) y b = hc/(4,965114…·k) de h, c y k exactas; σT⁴ y λmax = b/T",
+     "esperado_detalle": {
+      "temperatura": 300,
+      "longitud_onda_nm": 9659.239851,
+      "exitancia": 459.300328,
+      "potencia": 780.810558
+     }
+    },
+    {
+     "entrada": {
+      "modo": "t",
+      "t": 1000,
+      "a": 1
+     },
+     "esperado": 56703.744192,
+     "origen": "Calculado aparte (T = 1000 K: T⁴ = 10¹²) derivando σ = 2π⁵k⁴/(15h³c²) y b = hc/(4,965114…·k) de h, c y k exactas; σT⁴ y λmax = b/T",
+     "esperado_detalle": {
+      "temperatura": 1000,
+      "longitud_onda_nm": 2897.771955,
+      "exitancia": 56703.744192,
+      "potencia": 56703.744192
+     }
+    },
+    {
+     "entrada": {
+      "modo": "l",
+      "l": 1000,
+      "a": 1
+     },
+     "esperado": 2897.771955,
+     "origen": "Calculado aparte (máximo en 1000 nm) derivando σ = 2π⁵k⁴/(15h³c²) y b = hc/(4,965114…·k) de h, c y k exactas; σT⁴ y λmax = b/T",
+     "esperado_detalle": {
+      "temperatura": 2897.771955,
+      "longitud_onda_nm": 1000.0,
+      "exitancia": 3998237.209106,
+      "potencia": 3998237.209106
+     }
+    },
+    {
+     "entrada": {
+      "modo": "l",
+      "l": 10000,
+      "a": 0.5
+     },
+     "esperado": 289.777196,
+     "origen": "Calculado aparte (máximo en el infrarrojo) derivando σ = 2π⁵k⁴/(15h³c²) y b = hc/(4,965114…·k) de h, c y k exactas; σT⁴ y λmax = b/T",
+     "esperado_detalle": {
+      "temperatura": 289.777196,
+      "longitud_onda_nm": 10000.0,
+      "exitancia": 399.823721,
+      "potencia": 199.91186
+     }
+    }
+   ],
+   "calculadora": "radiacion_cuerpo_negro",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "radiacion_cuerpo_negro__fr",
+   "descripcion": "Corps noir : loi de Wien et loi de Stefan-Boltzmann.",
+   "fuente": "Programme d’enseignement scientifique de première générale (BO n° 25 du 22 juin 2023) : loi de Wien et loi de Stefan",
+   "url_fuente": "https://www.education.gouv.fr/sites/default/files/ensel806_annexe.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Ministère de l’Éducation nationale, programme d’enseignement scientifique de première générale (BO n° 25 du 22 juin 2023) : « Appliquer la loi de Wien pour déterminer la température de surface d’un objet assimilé à un corps noir » ; « La puissance émise par unité de surface est proportionnelle à la puissance quatrième de la température (loi de Stefan) ». https://www.education.gouv.fr/sites/default/files/ensel806_annexe.pdf (lu le 26/12/2026).",
+    "Programme de physique-chimie de terminale générale (spécialité) : « la loi de Stefan-Boltzmann étant donnée ». https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/92/9/spe249_annexe_1158929.pdf (lu le 26/12/2026).",
+    "NIST, CODATA: σ = 5.670 374 419… × 10⁻⁸ W m⁻² K⁻⁴. https://physics.nist.gov/cgi-bin/cuu/Value?sigma (lu le 26/12/2026).",
+    "NIST, CODATA: b = 2.897 771 955… × 10⁻³ m K. https://physics.nist.gov/cgi-bin/cuu/Value?bwien (lu le 26/12/2026)."
+   ],
+   "formula": "λmax = b/T; P/A = σT⁴",
+   "verificado_el": "2026-12-26",
+   "modulo": "radiacion_cuerpo_negro",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer."
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "modo": "t",
+      "t": 3000,
+      "a": 1
+     },
+     "esperado": 4593003.279539,
+     "origen": "Calculado aparte (ejemplo de ejercicio) derivando σ = 2π⁵k⁴/(15h³c²) y b = hc/(4,965114…·k) de h, c y k exactas; σT⁴ y λmax = b/T",
+     "esperado_detalle": {
+      "temperatura": 3000,
+      "longitud_onda_nm": 965.923985,
+      "exitancia": 4593003.279539,
+      "potencia": 4593003.279539
+     }
+    },
+    {
+     "entrada": {
+      "modo": "t",
+      "t": 5800,
+      "a": 2
+     },
+     "esperado": 64168769.433203,
+     "origen": "Calculado aparte (temperatura alta) derivando σ = 2π⁵k⁴/(15h³c²) y b = hc/(4,965114…·k) de h, c y k exactas; σT⁴ y λmax = b/T",
+     "esperado_detalle": {
+      "temperatura": 5800,
+      "longitud_onda_nm": 499.615854,
+      "exitancia": 64168769.433203,
+      "potencia": 128337538.866406
+     }
+    },
+    {
+     "entrada": {
+      "modo": "t",
+      "t": 300,
+      "a": 1.7
+     },
+     "esperado": 459.300328,
+     "origen": "Calculado aparte (temperatura ambiente) derivando σ = 2π⁵k⁴/(15h³c²) y b = hc/(4,965114…·k) de h, c y k exactas; σT⁴ y λmax = b/T",
+     "esperado_detalle": {
+      "temperatura": 300,
+      "longitud_onda_nm": 9659.239851,
+      "exitancia": 459.300328,
+      "potencia": 780.810558
+     }
+    },
+    {
+     "entrada": {
+      "modo": "t",
+      "t": 1000,
+      "a": 1
+     },
+     "esperado": 56703.744192,
+     "origen": "Calculado aparte (T = 1000 K: T⁴ = 10¹²) derivando σ = 2π⁵k⁴/(15h³c²) y b = hc/(4,965114…·k) de h, c y k exactas; σT⁴ y λmax = b/T",
+     "esperado_detalle": {
+      "temperatura": 1000,
+      "longitud_onda_nm": 2897.771955,
+      "exitancia": 56703.744192,
+      "potencia": 56703.744192
+     }
+    },
+    {
+     "entrada": {
+      "modo": "l",
+      "l": 1000,
+      "a": 1
+     },
+     "esperado": 2897.771955,
+     "origen": "Calculado aparte (máximo en 1000 nm) derivando σ = 2π⁵k⁴/(15h³c²) y b = hc/(4,965114…·k) de h, c y k exactas; σT⁴ y λmax = b/T",
+     "esperado_detalle": {
+      "temperatura": 2897.771955,
+      "longitud_onda_nm": 1000.0,
+      "exitancia": 3998237.209106,
+      "potencia": 3998237.209106
+     }
+    },
+    {
+     "entrada": {
+      "modo": "l",
+      "l": 10000,
+      "a": 0.5
+     },
+     "esperado": 289.777196,
+     "origen": "Calculado aparte (máximo en el infrarrojo) derivando σ = 2π⁵k⁴/(15h³c²) y b = hc/(4,965114…·k) de h, c y k exactas; σT⁴ y λmax = b/T",
+     "esperado_detalle": {
+      "temperatura": 289.777196,
+      "longitud_onda_nm": 10000.0,
+      "exitancia": 399.823721,
+      "potencia": 199.91186
+     }
+    }
+   ],
+   "calculadora": "radiacion_cuerpo_negro",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "tabla_frecuencias",
+   "descripcion": "Tabla de frecuencias absolutas, relativas y acumuladas de una lista de datos, con gráfico de barras.",
+   "fuente": "Real Decreto 157/2022 (Educación Primaria, BOE-A-2022-3296), Matemáticas, sentido estocástico: «Tablas de frecuencias absolutas y relativas: interpretación»",
+   "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-3296",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Real Decreto 157/2022 (BOE-A-2022-3296), Matemáticas, sentido estocástico, tercer ciclo: «… recogida, registro y organización de datos cualitativos y cuantitativos … Tablas de frecuencias absolutas y relativas: interpretación». El texto citado no nombra las frecuencias acumuladas: se añaden como suma sucesiva. https://www.boe.es/buscar/act.php?id=BOE-A-2022-3296 (leído el 26/12/2026)."
+   ],
+   "formula": "h = f / n; F = suma de las f hasta ese valor; H = F / n.",
+   "verificado_el": "2026-12-26",
+   "modulo": "tabla_frecuencias",
+   "avisos_obligatorios": [
+    "Tu caso concreto puede variar"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "datos": [
+       2,
+       3,
+       1,
+       2,
+       4,
+       2,
+       3,
+       2,
+       1,
+       3
+      ]
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "n": 10,
+      "distintos": 4,
+      "frecuencia_max": 4,
+      "relativa_max": 0.4,
+      "porcentaje_max": 40.0
+     },
+     "origen": "Recuento a mano: 1 sale 2 veces, 2 cuatro, 3 tres, 4 una; total 10; 4/10 = 0,4"
+    },
+    {
+     "entrada": {
+      "datos": [
+       5
+      ]
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "n": 1,
+      "distintos": 1,
+      "frecuencia_max": 1,
+      "relativa_max": 1.0,
+      "porcentaje_max": 100.0
+     },
+     "origen": "Un solo dato: frecuencia 1 de 1"
+    },
+    {
+     "entrada": {
+      "datos": [
+       7,
+       7,
+       7,
+       7
+      ]
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "n": 4,
+      "distintos": 1,
+      "frecuencia_max": 4,
+      "relativa_max": 1.0,
+      "porcentaje_max": 100.0
+     },
+     "origen": "Todos iguales: 4 de 4"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "n": 8,
+      "distintos": 8,
+      "frecuencia_max": 1,
+      "relativa_max": 0.125,
+      "porcentaje_max": 12.5
+     },
+     "origen": "Ninguno se repite: 1/8 = 0,125"
+    },
+    {
+     "entrada": {
+      "datos": [
+       "rojo",
+       "azul",
+       "rojo",
+       "verde",
+       "rojo"
+      ]
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "n": 5,
+      "distintos": 3,
+      "frecuencia_max": 3,
+      "relativa_max": 0.6,
+      "porcentaje_max": 60.0
+     },
+     "origen": "Categorías: «rojo» 3 veces, «azul» 1, «verde» 1; 3/5 = 0,6"
+    },
+    {
+     "entrada": {
+      "datos": [
+       -1.5,
+       0,
+       -1.5,
+       2.5,
+       0,
+       -1.5
+      ]
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "n": 6,
+      "distintos": 3,
+      "frecuencia_max": 3,
+      "relativa_max": 0.5,
+      "porcentaje_max": 50.0
+     },
+     "origen": "Negativos y decimales: −1,5 tres veces, 0 dos, 2,5 una; 3/6 = 0,5"
+    }
+   ]
+  },
+  {
+   "id": "tabla_frecuencias__de",
+   "descripcion": "Häufigkeitstabelle mit absoluten, relativen und kumulierten Häufigkeiten und Säulendiagramm.",
+   "fuente": "LehrplanPLUS Bayern, Gymnasium, Mathematik 6, Daten und Zufall: „absolute und relative Häufigkeiten“",
+   "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/6/mathematik",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "LehrplanPLUS Bayern, Gymnasium, Mathematik 6: „bestimmen zu Daten aus statistischen Erhebungen absolute und relative Häufigkeiten“ und „stellen so aufbereitete Daten u. a. mithilfe eines Tabellenkalkulationsprogramms graphisch strukturiert dar (insbesondere in Form von Kreis- und Säulendiagrammen)“. Kumulierte Häufigkeiten werden dort nicht genannt. https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/6/mathematik (gelesen am 26.12.2026)."
+   ],
+   "formula": "h = H / n mit H = absolute Häufigkeit, n = Anzahl der Daten.",
+   "verificado_el": "2026-12-26",
+   "modulo": "tabla_frecuencias",
+   "avisos_obligatorios": [
+    "Ihr konkreter Fall kann abweichen"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "datos": [
+       2,
+       3,
+       1,
+       2,
+       4,
+       2,
+       3,
+       2,
+       1,
+       3
+      ]
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "n": 10,
+      "distintos": 4,
+      "frecuencia_max": 4,
+      "relativa_max": 0.4,
+      "porcentaje_max": 40.0
+     },
+     "origen": "Recuento a mano: 1 sale 2 veces, 2 cuatro, 3 tres, 4 una; total 10; 4/10 = 0,4"
+    },
+    {
+     "entrada": {
+      "datos": [
+       5
+      ]
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "n": 1,
+      "distintos": 1,
+      "frecuencia_max": 1,
+      "relativa_max": 1.0,
+      "porcentaje_max": 100.0
+     },
+     "origen": "Un solo dato: frecuencia 1 de 1"
+    },
+    {
+     "entrada": {
+      "datos": [
+       7,
+       7,
+       7,
+       7
+      ]
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "n": 4,
+      "distintos": 1,
+      "frecuencia_max": 4,
+      "relativa_max": 1.0,
+      "porcentaje_max": 100.0
+     },
+     "origen": "Todos iguales: 4 de 4"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "n": 8,
+      "distintos": 8,
+      "frecuencia_max": 1,
+      "relativa_max": 0.125,
+      "porcentaje_max": 12.5
+     },
+     "origen": "Ninguno se repite: 1/8 = 0,125"
+    },
+    {
+     "entrada": {
+      "datos": [
+       "rot",
+       "blau",
+       "rot",
+       "gelb",
+       "rot"
+      ]
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "n": 5,
+      "distintos": 3,
+      "frecuencia_max": 3,
+      "relativa_max": 0.6,
+      "porcentaje_max": 60.0
+     },
+     "origen": "Categorías: «rot» 3 veces, «blau» 1, «gelb» 1; 3/5 = 0,6"
+    },
+    {
+     "entrada": {
+      "datos": [
+       -1.5,
+       0,
+       -1.5,
+       2.5,
+       0,
+       -1.5
+      ]
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "n": 6,
+      "distintos": 3,
+      "frecuencia_max": 3,
+      "relativa_max": 0.5,
+      "porcentaje_max": 50.0
+     },
+     "origen": "Negativos y decimales: −1,5 tres veces, 0 dos, 2,5 una; 3/6 = 0,5"
+    }
+   ],
+   "calculadora": "tabla_frecuencias",
+   "idioma": "de",
+   "pais": "DE"
+  },
+  {
+   "id": "tabla_frecuencias__en-gb",
+   "descripcion": "Frequency, relative and cumulative frequency table from a list of data, with a bar chart.",
+   "fuente": "Department for Education, GCSE mathematics subject content and assessment objectives, Statistics: «frequency tables, bar charts» and «cumulative frequency graphs»",
+   "url_fuente": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Department for Education, GCSE mathematics subject content, Statistics 2 and 3: «interpret and construct tables, charts and diagrams, including frequency tables, bar charts, pie charts…» and «…histograms with equal and unequal class intervals and cumulative frequency graphs». https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf (read on 26/12/2026)."
+   ],
+   "formula": "h = f / n; F = running total of f; H = F / n.",
+   "verificado_el": "2026-12-26",
+   "modulo": "tabla_frecuencias",
+   "avisos_obligatorios": [
+    "Your own circumstances may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "datos": [
+       2,
+       3,
+       1,
+       2,
+       4,
+       2,
+       3,
+       2,
+       1,
+       3
+      ]
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "n": 10,
+      "distintos": 4,
+      "frecuencia_max": 4,
+      "relativa_max": 0.4,
+      "porcentaje_max": 40.0
+     },
+     "origen": "Recuento a mano: 1 sale 2 veces, 2 cuatro, 3 tres, 4 una; total 10; 4/10 = 0,4"
+    },
+    {
+     "entrada": {
+      "datos": [
+       5
+      ]
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "n": 1,
+      "distintos": 1,
+      "frecuencia_max": 1,
+      "relativa_max": 1.0,
+      "porcentaje_max": 100.0
+     },
+     "origen": "Un solo dato: frecuencia 1 de 1"
+    },
+    {
+     "entrada": {
+      "datos": [
+       7,
+       7,
+       7,
+       7
+      ]
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "n": 4,
+      "distintos": 1,
+      "frecuencia_max": 4,
+      "relativa_max": 1.0,
+      "porcentaje_max": 100.0
+     },
+     "origen": "Todos iguales: 4 de 4"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "n": 8,
+      "distintos": 8,
+      "frecuencia_max": 1,
+      "relativa_max": 0.125,
+      "porcentaje_max": 12.5
+     },
+     "origen": "Ninguno se repite: 1/8 = 0,125"
+    },
+    {
+     "entrada": {
+      "datos": [
+       "red",
+       "blue",
+       "red",
+       "green",
+       "red"
+      ]
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "n": 5,
+      "distintos": 3,
+      "frecuencia_max": 3,
+      "relativa_max": 0.6,
+      "porcentaje_max": 60.0
+     },
+     "origen": "Categorías: «red» 3 veces, «blue» 1, «green» 1; 3/5 = 0,6"
+    },
+    {
+     "entrada": {
+      "datos": [
+       -1.5,
+       0,
+       -1.5,
+       2.5,
+       0,
+       -1.5
+      ]
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "n": 6,
+      "distintos": 3,
+      "frecuencia_max": 3,
+      "relativa_max": 0.5,
+      "porcentaje_max": 50.0
+     },
+     "origen": "Negativos y decimales: −1,5 tres veces, 0 dos, 2,5 una; 3/6 = 0,5"
+    }
+   ],
+   "calculadora": "tabla_frecuencias",
+   "idioma": "en-gb",
+   "pais": "GB"
+  },
+  {
+   "id": "tabla_frecuencias__en-us",
+   "descripcion": "Frequency, relative and cumulative frequency table from a list of data, with a bar graph.",
+   "fuente": "Texas Essential Knowledge and Skills for Mathematics, 19 TAC §111.26 (Grade 6), (12)(D): «relative frequency table» and «percent bar graph»",
+   "url_fuente": "https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111b.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Texas Essential Knowledge and Skills, 19 TAC §111.26(b)(12)(D): «summarize categorical data with numerical and graphical summaries, including the mode, the percent of values in each category (relative frequency table), and the percent bar graph». The cited text does not name cumulative frequencies. https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111b.pdf (read on 12/26/2026)."
+   ],
+   "formula": "h = f / n; F = sum of f up to that value; H = F / n.",
+   "verificado_el": "2026-12-26",
+   "modulo": "tabla_frecuencias",
+   "avisos_obligatorios": [
+    "Your own situation may differ"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "datos": [
+       2,
+       3,
+       1,
+       2,
+       4,
+       2,
+       3,
+       2,
+       1,
+       3
+      ]
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "n": 10,
+      "distintos": 4,
+      "frecuencia_max": 4,
+      "relativa_max": 0.4,
+      "porcentaje_max": 40.0
+     },
+     "origen": "Recuento a mano: 1 sale 2 veces, 2 cuatro, 3 tres, 4 una; total 10; 4/10 = 0,4"
+    },
+    {
+     "entrada": {
+      "datos": [
+       5
+      ]
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "n": 1,
+      "distintos": 1,
+      "frecuencia_max": 1,
+      "relativa_max": 1.0,
+      "porcentaje_max": 100.0
+     },
+     "origen": "Un solo dato: frecuencia 1 de 1"
+    },
+    {
+     "entrada": {
+      "datos": [
+       7,
+       7,
+       7,
+       7
+      ]
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "n": 4,
+      "distintos": 1,
+      "frecuencia_max": 4,
+      "relativa_max": 1.0,
+      "porcentaje_max": 100.0
+     },
+     "origen": "Todos iguales: 4 de 4"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "n": 8,
+      "distintos": 8,
+      "frecuencia_max": 1,
+      "relativa_max": 0.125,
+      "porcentaje_max": 12.5
+     },
+     "origen": "Ninguno se repite: 1/8 = 0,125"
+    },
+    {
+     "entrada": {
+      "datos": [
+       "red",
+       "blue",
+       "red",
+       "green",
+       "red"
+      ]
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "n": 5,
+      "distintos": 3,
+      "frecuencia_max": 3,
+      "relativa_max": 0.6,
+      "porcentaje_max": 60.0
+     },
+     "origen": "Categorías: «red» 3 veces, «blue» 1, «green» 1; 3/5 = 0,6"
+    },
+    {
+     "entrada": {
+      "datos": [
+       -1.5,
+       0,
+       -1.5,
+       2.5,
+       0,
+       -1.5
+      ]
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "n": 6,
+      "distintos": 3,
+      "frecuencia_max": 3,
+      "relativa_max": 0.5,
+      "porcentaje_max": 50.0
+     },
+     "origen": "Negativos y decimales: −1,5 tres veces, 0 dos, 2,5 una; 3/6 = 0,5"
+    }
+   ],
+   "calculadora": "tabla_frecuencias",
+   "idioma": "en-us",
+   "pais": "US"
+  },
+  {
+   "id": "tabla_frecuencias__fr",
+   "descripcion": "Tableau des effectifs, fréquences et effectifs cumulés d’une liste de données, avec diagramme en barres.",
+   "fuente": "Programme de mathématiques du cycle 4, classe de cinquième (BO n° 10 du 5 mars 2026, en vigueur depuis la rentrée 2026) : « Calculer des effectifs et des fréquences »",
+   "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2010%20du%205%20mars%202026-480719.pdf",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Programme de mathématiques du cycle 4 (BO n° 10 du 5 mars 2026), cinquième : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage) » ; « diagramme en barres ». Les effectifs cumulés croissants figurent en troisième dans le même texte, applicable à cette classe à la rentrée 2028. https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2010%20du%205%20mars%202026-480719.pdf (lu le 26/12/2026)."
+   ],
+   "formula": "f = effectif / effectif total.",
+   "verificado_el": "2026-12-26",
+   "modulo": "tabla_frecuencias",
+   "avisos_obligatorios": [
+    "Votre situation personnelle peut différer"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "datos": [
+       2,
+       3,
+       1,
+       2,
+       4,
+       2,
+       3,
+       2,
+       1,
+       3
+      ]
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "n": 10,
+      "distintos": 4,
+      "frecuencia_max": 4,
+      "relativa_max": 0.4,
+      "porcentaje_max": 40.0
+     },
+     "origen": "Recuento a mano: 1 sale 2 veces, 2 cuatro, 3 tres, 4 una; total 10; 4/10 = 0,4"
+    },
+    {
+     "entrada": {
+      "datos": [
+       5
+      ]
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "n": 1,
+      "distintos": 1,
+      "frecuencia_max": 1,
+      "relativa_max": 1.0,
+      "porcentaje_max": 100.0
+     },
+     "origen": "Un solo dato: frecuencia 1 de 1"
+    },
+    {
+     "entrada": {
+      "datos": [
+       7,
+       7,
+       7,
+       7
+      ]
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "n": 4,
+      "distintos": 1,
+      "frecuencia_max": 4,
+      "relativa_max": 1.0,
+      "porcentaje_max": 100.0
+     },
+     "origen": "Todos iguales: 4 de 4"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "n": 8,
+      "distintos": 8,
+      "frecuencia_max": 1,
+      "relativa_max": 0.125,
+      "porcentaje_max": 12.5
+     },
+     "origen": "Ninguno se repite: 1/8 = 0,125"
+    },
+    {
+     "entrada": {
+      "datos": [
+       "rouge",
+       "bleu",
+       "rouge",
+       "vert",
+       "rouge"
+      ]
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "n": 5,
+      "distintos": 3,
+      "frecuencia_max": 3,
+      "relativa_max": 0.6,
+      "porcentaje_max": 60.0
+     },
+     "origen": "Categorías: «rouge» 3 veces, «bleu» 1, «vert» 1; 3/5 = 0,6"
+    },
+    {
+     "entrada": {
+      "datos": [
+       -1.5,
+       0,
+       -1.5,
+       2.5,
+       0,
+       -1.5
+      ]
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "n": 6,
+      "distintos": 3,
+      "frecuencia_max": 3,
+      "relativa_max": 0.5,
+      "porcentaje_max": 50.0
+     },
+     "origen": "Negativos y decimales: −1,5 tres veces, 0 dos, 2,5 una; 3/6 = 0,5"
+    }
+   ],
+   "calculadora": "tabla_frecuencias",
+   "idioma": "fr",
+   "pais": "FR"
+  },
+  {
+   "id": "tabla_frecuencias__it",
+   "descripcion": "Tabella delle frequenze assolute, relative e cumulate di un elenco di dati, con grafico a barre.",
+   "fuente": "Ministero dell’istruzione e del merito, Indicazioni nazionali per il curricolo del primo ciclo (DM 221 del 9 dicembre 2025), Matematica, Dati e previsioni: «distribuzioni delle frequenze e delle frequenze relative»",
+   "url_fuente": "https://www.mim.gov.it/documents/20182/10554370/curricolo_web.pdf/f91c31a0-5ed4-65f3-bfea-fb49adaba55f",
+   "tipo_fuente": "oficial",
+   "referencias": [
+    "Indicazioni nazionali (DM 221 del 9 dicembre 2025), Matematica, scuola secondaria di primo grado, Dati e previsioni: «…confrontare dati al fine di prendere decisioni, utilizzando le distribuzioni delle frequenze e delle frequenze relative». Il testo citato non nomina le frequenze cumulate. https://www.mim.gov.it/documents/20182/10554370/curricolo_web.pdf/f91c31a0-5ed4-65f3-bfea-fb49adaba55f (letto il 26/12/2026)."
+   ],
+   "formula": "frequenza relativa = frequenza assoluta / numero di dati.",
+   "verificado_el": "2026-12-26",
+   "modulo": "tabla_frecuencias",
+   "avisos_obligatorios": [
+    "Il tuo caso concreto può essere diverso"
+   ],
+   "casos_prueba": [
+    {
+     "entrada": {
+      "datos": [
+       2,
+       3,
+       1,
+       2,
+       4,
+       2,
+       3,
+       2,
+       1,
+       3
+      ]
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "n": 10,
+      "distintos": 4,
+      "frecuencia_max": 4,
+      "relativa_max": 0.4,
+      "porcentaje_max": 40.0
+     },
+     "origen": "Recuento a mano: 1 sale 2 veces, 2 cuatro, 3 tres, 4 una; total 10; 4/10 = 0,4"
+    },
+    {
+     "entrada": {
+      "datos": [
+       5
+      ]
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "n": 1,
+      "distintos": 1,
+      "frecuencia_max": 1,
+      "relativa_max": 1.0,
+      "porcentaje_max": 100.0
+     },
+     "origen": "Un solo dato: frecuencia 1 de 1"
+    },
+    {
+     "entrada": {
+      "datos": [
+       7,
+       7,
+       7,
+       7
+      ]
+     },
+     "esperado": 4,
+     "esperado_detalle": {
+      "n": 4,
+      "distintos": 1,
+      "frecuencia_max": 4,
+      "relativa_max": 1.0,
+      "porcentaje_max": 100.0
+     },
+     "origen": "Todos iguales: 4 de 4"
+    },
+    {
+     "entrada": {
+      "datos": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     },
+     "esperado": 1,
+     "esperado_detalle": {
+      "n": 8,
+      "distintos": 8,
+      "frecuencia_max": 1,
+      "relativa_max": 0.125,
+      "porcentaje_max": 12.5
+     },
+     "origen": "Ninguno se repite: 1/8 = 0,125"
+    },
+    {
+     "entrada": {
+      "datos": [
+       "rosso",
+       "blu",
+       "rosso",
+       "verde",
+       "rosso"
+      ]
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "n": 5,
+      "distintos": 3,
+      "frecuencia_max": 3,
+      "relativa_max": 0.6,
+      "porcentaje_max": 60.0
+     },
+     "origen": "Categorías: «rosso» 3 veces, «blu» 1, «verde» 1; 3/5 = 0,6"
+    },
+    {
+     "entrada": {
+      "datos": [
+       -1.5,
+       0,
+       -1.5,
+       2.5,
+       0,
+       -1.5
+      ]
+     },
+     "esperado": 3,
+     "esperado_detalle": {
+      "n": 6,
+      "distintos": 3,
+      "frecuencia_max": 3,
+      "relativa_max": 0.5,
+      "porcentaje_max": 50.0
+     },
+     "origen": "Negativos y decimales: −1,5 tres veces, 0 dos, 2,5 una; 3/6 = 0,5"
+    }
+   ],
+   "calculadora": "tabla_frecuencias",
+   "idioma": "it",
+   "pais": "IT"
   }
  ]
 }

@@ -1,0 +1,33 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <fieldset class="cx-modo"><legend>{{T_forma}}</legend>
+          <div class="cx-seg" style="flex-wrap:wrap"><label><input type="radio" name="forma" value="punto"><span>{{T_punto}}</span></label><label><input type="radio" name="forma" value="varilla_centro"><span>{{T_varilla_centro}}</span></label><label><input type="radio" name="forma" value="varilla_extremo"><span>{{T_varilla_extremo}}</span></label><label><input type="radio" name="forma" value="disco" checked><span>{{T_disco}}</span></label><label><input type="radio" name="forma" value="esfera"><span>{{T_esfera}}</span></label></div>
+        </fieldset>
+        <div class="cx-campo"><label for="c-m">{{T_m}}</label><div class="cx-entrada"><input id="c-m" type="number" inputmode="decimal" step="any"><span class="cx-uni">kg</span></div><input class="cx-rango" id="s-m" type="range" aria-label="{{T_m}}"></div>
+        <div class="cx-campo"><label for="c-d" id="l-d">{{T_d_disco}}</label><div class="cx-entrada"><input id="c-d" type="number" inputmode="decimal" step="any"><span class="cx-uni">m</span></div><input class="cx-rango" id="s-d" type="range" aria-label="{{T_d}}"></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res}}</p>
+        <div class="cx-cifra num" id="r-principal" style="overflow-wrap:anywhere;font-size:clamp(1.6rem,1.1rem + 2.4vw,2.6rem)">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_formula}}</span><b id="r-f" style="overflow-wrap:anywhere;min-width:0">—</b></li>
+          <li><span>{{T_res_doble}}</span><b id="r-doble" style="overflow-wrap:anywhere;min-width:0">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-fig"></div>
+        </div>
+        <p class="cx-ayuda">{{T_formula}}</p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>
