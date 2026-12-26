@@ -1,0 +1,141 @@
+{
+ "formula": {
+  "id": "longitud_onda_de_broglie__fr",
+  "descripcion": "Longueur d’onde de de Broglie d’une particule à partir de sa masse et de sa vitesse.",
+  "fuente": "Ministère de l’Enseignement supérieur, programme de physique de MPSI : « Onde de matière associée à une particule. Relation de de Broglie »",
+  "url_fuente": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/imported_files/documents/BOSPE1_MESRI_1378831.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Ministère de l’Enseignement supérieur, de la Recherche et de l’Innovation, programme de physique de MPSI : « Onde de matière associée à une particule. Relation de de Broglie. » ; « Évaluer des ordres de grandeurs typiques intervenant dans des phénomènes quantiques ». https://www.enseignementsup-recherche.gouv.fr/sites/default/files/imported_files/documents/BOSPE1_MESRI_1378831.pdf (lu le 26/12/2026).",
+   "NIST, valeurs CODATA: h = 6.626 070 15 × 10⁻³⁴ J Hz⁻¹ (exacta). https://physics.nist.gov/cgi-bin/cuu/Value?h (lu le 26/12/2026).",
+   "NIST, valeurs CODATA: mₑ = 9.109 383 7139 × 10⁻³¹ kg. https://physics.nist.gov/cgi-bin/cuu/Value?me (lu le 26/12/2026).",
+   "NIST, valeurs CODATA: mₚ = 1.672 621 925 95 × 10⁻²⁷ kg. https://physics.nist.gov/cgi-bin/cuu/Value?mp (lu le 26/12/2026).",
+   "NIST, valeurs CODATA: mₙ = 1.674 927 500 56 × 10⁻²⁷ kg. https://physics.nist.gov/cgi-bin/cuu/Value?mn (lu le 26/12/2026).",
+   "NIST, valeurs CODATA: e = 1.602 176 634 × 10⁻¹⁹ C (exacta). https://physics.nist.gov/cgi-bin/cuu/Value?e (lu le 26/12/2026)."
+  ],
+  "formula": "λ = h / p; p = m·v = √(2·m·Ec)",
+  "verificado_el": "2026-12-26",
+  "modulo": "longitud_onda_de_broglie",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "part": "e",
+     "modo": "v",
+     "vel": 1000000
+    },
+    "esperado": 727.3895093352238,
+    "origen": "A mano: h/mₑ = 6,62607015·10⁻³⁴/9,1093837139·10⁻³¹ = 7,27390·10⁻⁴ m²/s; /10⁶ m/s = 7,27390·10⁻¹⁰ m = 727,39 pm"
+   },
+   {
+    "entrada": {
+     "part": "p",
+     "modo": "v",
+     "vel": 1000
+    },
+    "esperado": 396.1487080373281,
+    "origen": "A mano: h/mₚ = 3,96149·10⁻⁷ m²/s; /1000 = 3,96149·10⁻¹⁰ m = 396,15 pm"
+   },
+   {
+    "entrada": {
+     "part": "n",
+     "modo": "v",
+     "vel": 2000
+    },
+    "esperado": 197.80170030597208,
+    "origen": "A mano: h/mₙ = 3,95603·10⁻⁷ m²/s; /2000 = 1,97802·10⁻¹⁰ m = 197,80 pm"
+   },
+   {
+    "entrada": {
+     "part": "o",
+     "modo": "v",
+     "m": 0.145,
+     "vel": 40
+    },
+    "esperado": 1.1424258879310345e-22,
+    "origen": "A mano: p = 0,145·40 = 5,8 kg·m/s; 6,62607015·10⁻³⁴/5,8 = 1,14243·10⁻³⁴ m = 1,14·10⁻²² pm",
+    "esperado_detalle": {
+     "p": 5.8
+    }
+   },
+   {
+    "entrada": {
+     "part": "o",
+     "modo": "v",
+     "m": 6.62607015e-34,
+     "vel": 1
+    },
+    "esperado": 1000000000000.0,
+    "origen": "Límite: m = h kg y v = 1 m/s dan λ = 1 m = 10¹² pm",
+    "esperado_detalle": {
+     "l_m": 1.0
+    }
+   },
+   {
+    "entrada": {
+     "part": "e",
+     "modo": "v",
+     "vel": 100000000
+    },
+    "esperado": 7.273895093352238,
+    "origen": "A mano: 727,39 pm/100 = 7,2739 pm; v/c = 0,334 supera 0,1 (aviso)",
+    "esperado_detalle": {
+     "aviso_rel": true
+    }
+   },
+   {
+    "entrada": {
+     "part": "e",
+     "modo": "k",
+     "ek": 100
+    },
+    "esperado": 122.64259653234231,
+    "origen": "Aparte en decimal: h/√(2·mₑ·100 eV) = 122,64 pm (regla 1,2264 nm/√(E en eV))"
+   },
+   {
+    "entrada": {
+     "part": "n",
+     "modo": "k",
+     "ek": 0.025
+    },
+    "esperado": 180.89135992103357,
+    "origen": "Aparte en decimal: p = √(2·1,67493·10⁻²⁷·0,025·1,602177·10⁻¹⁹) ≈ 3,663·10⁻²⁴; h/p = 180,89 pm"
+   },
+   {
+    "entrada": {
+     "part": "e",
+     "modo": "k",
+     "ek": 1.602176634e-17,
+     "ue": "j"
+    },
+    "esperado": 122.64259653234231,
+    "origen": "1,602176634·10⁻¹⁷ J son 100 eV: mismo resultado, 122,64 pm"
+   }
+  ],
+  "calculadora": "longitud_onda_de_broglie",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "tema": {
+  "id": "calc-de-broglie-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "longitud_onda_de_broglie__fr",
+  "slug": "calcul-longueur-onde-de-broglie",
+  "titulo_provisional": "Calculer la longueur d’onde de de Broglie",
+  "palabras_clave": [
+   "longueur d’onde de de broglie calcul",
+   "relation de de broglie",
+   "longueur d’onde d’un électron",
+   "onde de matière calcul",
+   "calculer lambda = h/p",
+   "physique quantique prépa de broglie"
+  ],
+  "grupo": "longitud_onda_de_broglie",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "dominios_nuevos": []
+}

@@ -1,0 +1,268 @@
+{
+ "formula": {
+  "id": "ecuacion_valor_absoluto__fr",
+  "calculadora": "ecuacion_valor_absoluto",
+  "idioma": "fr",
+  "pais": "FR",
+  "descripcion": "Équations et inéquations avec une valeur absolue |ax + b|.",
+  "fuente": "Programme de mathématiques de seconde générale et technologique (BO n° 14 du 2 avril 2026) : « Inéquation du type |x – a| ⩽ r. Représentation graphique des solutions, intervalle [a – r, a + r] » ; « Pour les fonctions affines, valeur absolue, carré, inverse, racine carrée et cube, résoudre graphiquement ou algébriquement une équation ou une inéquation du type ƒ(x) = k, ƒ(x) < k »",
+  "url_fuente": "https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2014%20du%202%20avril%202026-515432.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Programme de mathématiques de seconde générale et technologique (BO n° 14 du 2 avril 2026) : « Inéquation du type |x – a| ⩽ r. Représentation graphique des solutions, intervalle [a – r, a + r] » ; « Pour les fonctions affines, valeur absolue, carré, inverse, racine carrée et cube, résoudre graphiquement ou algébriquement une équation ou une inéquation du type ƒ(x) = k, ƒ(x) < k ». https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2014%20du%202%20avril%202026-515432.pdf (lu le 26/12/2026)."
+  ],
+  "formula": "|ax + b| = c ⇔ ax + b = c o ax + b = −c (c ≥ 0). |ax + b| < c ⇔ −c < ax + b < c. |ax + b| > c ⇔ ax + b < −c o ax + b > c. Centro −b/a, radio c/|a|.",
+  "verificado_el": "2026-12-26",
+  "modulo": "ecuacion_valor_absoluto",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "a": 2,
+     "b": -3,
+     "c": 5,
+     "signo": "eq"
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "forma": "dos_puntos",
+     "x1": -1,
+     "x2": 4,
+     "centro": 1.5,
+     "radio": 2.5,
+     "intervalos": [
+      [
+       -1,
+       -1,
+       true,
+       true
+      ],
+      [
+       4,
+       4,
+       true,
+       true
+      ]
+     ]
+    },
+    "origen": "A mano: 2x − 3 = 5 da x = 4; 2x − 3 = −5 da x = −1"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": 2,
+     "c": 4,
+     "signo": "eq"
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "x1": -6,
+     "x2": 2
+    },
+    "origen": "A mano: |x + 2| = 4: x + 2 = 4 da x = 2; x + 2 = −4 da x = −6"
+   },
+   {
+    "entrada": {
+     "a": 2,
+     "b": -3,
+     "c": 5,
+     "signo": "le"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "forma": "segmento",
+     "intervalos": [
+      [
+       -1,
+       4,
+       true,
+       true
+      ]
+     ]
+    },
+    "origen": "A mano: −5 ≤ 2x − 3 ≤ 5 ⇔ −2 ≤ 2x ≤ 8 ⇔ −1 ≤ x ≤ 4"
+   },
+   {
+    "entrada": {
+     "a": -3,
+     "b": 6,
+     "c": 9,
+     "signo": "gt"
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "forma": "dos_semirrectas",
+     "intervalos": [
+      [
+       null,
+       -1,
+       false,
+       false
+      ],
+      [
+       5,
+       null,
+       false,
+       false
+      ]
+     ]
+    },
+    "origen": "A mano: −3x + 6 > 9 da x < −1; −3x + 6 < −9 da x > 5"
+   },
+   {
+    "entrada": {
+     "a": 3,
+     "b": 1,
+     "c": 2,
+     "signo": "ge"
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "intervalos": [
+      [
+       null,
+       -1,
+       false,
+       true
+      ],
+      [
+       0.3333,
+       null,
+       true,
+       false
+      ]
+     ]
+    },
+    "origen": "A mano: 3x + 1 ≥ 2 da x ≥ 1/3; 3x + 1 ≤ −2 da x ≤ −1"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": -3,
+     "c": 5,
+     "signo": "lt"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "centro": 3,
+     "radio": 5,
+     "intervalos": [
+      [
+       -2,
+       8,
+       false,
+       false
+      ]
+     ]
+    },
+    "origen": "A mano: |x − 3| < 5 son los puntos a menos de 5 de 3: (−2, 8)"
+   },
+   {
+    "entrada": {
+     "a": 2,
+     "b": 1,
+     "c": -2,
+     "signo": "lt"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "forma": "vacio",
+     "intervalos": []
+    },
+    "origen": "Límite: un valor absoluto nunca es menor que −2"
+   },
+   {
+    "entrada": {
+     "a": 2,
+     "b": 1,
+     "c": -2,
+     "signo": "gt"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "forma": "reales",
+     "intervalos": [
+      [
+       null,
+       null,
+       false,
+       false
+      ]
+     ]
+    },
+    "origen": "Límite: un valor absoluto siempre es mayor que −2"
+   },
+   {
+    "entrada": {
+     "a": 4,
+     "b": -2,
+     "c": 0,
+     "signo": "eq"
+    },
+    "esperado": 1,
+    "esperado_detalle": {
+     "forma": "punto",
+     "intervalos": [
+      [
+       0.5,
+       0.5,
+       true,
+       true
+      ]
+     ]
+    },
+    "origen": "Límite: |4x − 2| = 0 solo si 4x = 2, x = 0,5"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": -3,
+     "c": 0,
+     "signo": "gt"
+    },
+    "esperado": 2,
+    "esperado_detalle": {
+     "forma": "menos_punto",
+     "x1": 3
+    },
+    "origen": "Límite: |x − 3| > 0 para todo x distinto de 3"
+   },
+   {
+    "entrada": {
+     "a": 1,
+     "b": -3,
+     "c": 0,
+     "signo": "lt"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "forma": "vacio"
+    },
+    "origen": "Límite: |x − 3| < 0 es imposible"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-valor-absoluto-fr",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "ecuacion_valor_absoluto__fr",
+  "slug": "calculatrice-inequation-valeur-absolue",
+  "titulo_provisional": "Inéquation avec valeur absolue : |x − a| ≤ r",
+  "palabras_clave": [
+   "inéquation valeur absolue",
+   "équation avec valeur absolue",
+   "résoudre valeur absolue",
+   "valeur absolue intervalle",
+   "distance entre deux réels",
+   "|x-a|<r intervalle",
+   "valeur absolue seconde"
+  ],
+  "grupo": "ecuacion_valor_absoluto",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "dominios_nuevos": []
+}

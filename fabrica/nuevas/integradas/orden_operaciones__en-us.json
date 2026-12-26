@@ -1,0 +1,124 @@
+{
+ "formula": {
+  "id": "orden_operaciones__en-us",
+  "descripcion": "Order of operations: parentheses, exponents, multiplication and addition, step by step.",
+  "fuente": "California Department of Education, California Common Core State Standards: Mathematics, 6.EE.A.2c: «Perform arithmetic operations, including those involving whole-number exponents, in the conventional order when there are no parentheses to specify a particular order (Order of Operations)»",
+  "url_fuente": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "California Department of Education, California Common Core State Standards: Mathematics, 6.EE.A.2c: «Perform arithmetic operations, including those involving whole-number exponents, in the conventional order when there are no parentheses to specify a particular order (Order of Operations)». https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf (read on 12/26/2026)."
+  ],
+  "formula": "parentheses → powers (right to left) → × ÷ (left to right) → + − (left to right)",
+  "verificado_el": "2026-12-26",
+  "modulo": "orden_operaciones",
+  "avisos_obligatorios": [
+   "Your own situation may differ."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "expr": "3 + 4 * (2 + 1)^2"
+    },
+    "esperado": 39,
+    "origen": "A mano: 2+1=3; 3^2=9; 4·9=36; 3+36=39",
+    "esperado_detalle": {
+     "pasos": 4
+    }
+   },
+   {
+    "entrada": {
+     "expr": "2 + 1 x 3"
+    },
+    "esperado": 5,
+    "origen": "Ejemplo del National curriculum in England (year 6): 2 + 1 x 3 = 5",
+    "esperado_detalle": {
+     "pasos": 2
+    }
+   },
+   {
+    "entrada": {
+     "expr": "(2 + 1) × 3"
+    },
+    "esperado": 9,
+    "origen": "Ejemplo del National curriculum in England (year 6): (2 + 1) x 3 = 9",
+    "esperado_detalle": {
+     "pasos": 2
+    }
+   },
+   {
+    "entrada": {
+     "expr": "20 - 6 ÷ 2 × 3 + 1"
+    },
+    "esperado": 12,
+    "origen": "A mano, de izquierda a derecha: 6÷2=3; 3·3=9; 20−9=11; 11+1=12",
+    "esperado_detalle": {
+     "pasos": 4
+    }
+   },
+   {
+    "entrada": {
+     "expr": "-3^2 + (-3)^2"
+    },
+    "esperado": 0,
+    "origen": "A mano: −(3^2) = −9; (−3)^2 = 9; suma 0",
+    "esperado_detalle": {
+     "pasos": 3
+    }
+   },
+   {
+    "entrada": {
+     "expr": "2^3^2"
+    },
+    "esperado": 512,
+    "origen": "A mano: la cadena de potencias va de derecha a izquierda: 3^2=9; 2^9=512",
+    "esperado_detalle": {
+     "pasos": 2
+    }
+   },
+   {
+    "entrada": {
+     "expr": "[10 - (4,5 - 1.5)] * {2 + 2^-1}"
+    },
+    "esperado": 17.5,
+    "origen": "A mano: 4,5−1,5=3; 10−3=7; 2^−1=0,5; 2+0,5=2,5; 7·2,5=17,5",
+    "esperado_detalle": {
+     "pasos": 5
+    }
+   },
+   {
+    "entrada": {
+     "expr": "-(5)"
+    },
+    "esperado": -5,
+    "origen": "Caso límite sin operaciones: el opuesto de 5",
+    "esperado_detalle": {
+     "pasos": 0
+    }
+   }
+  ],
+  "calculadora": "orden_operaciones",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "tema": {
+  "id": "calc-orden-operaciones-en-us",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "orden_operaciones__en-us",
+  "slug": "order-of-operations-calculator",
+  "titulo_provisional": "Order of operations calculator with steps",
+  "palabras_clave": [
+   "order of operations calculator",
+   "pemdas calculator",
+   "pemdas calculator with steps",
+   "evaluate expression with parentheses",
+   "order of operations with exponents",
+   "how to solve order of operations",
+   "numerical expression calculator"
+  ],
+  "grupo": "orden_operaciones",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "dominios_nuevos": []
+}

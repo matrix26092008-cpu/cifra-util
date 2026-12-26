@@ -1,0 +1,138 @@
+{
+ "formula": {
+  "id": "viscosidad_conversion__en-us",
+  "descripcion": "Converts dynamic viscosity (Pa·s, mPa·s, poise, centipoise and pound-foot units) and kinematic viscosity (m²/s, mm²/s, stokes, centistokes and ft²/s).",
+  "fuente": "NIST SP 811, Appendix B.8 and Table 10 (poise, stokes and pound-foot units)",
+  "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "NIST SP 811, Appendix B.8 (opened and read on 26 December 2026): «poise (P) → pascal second (Pa · s) 1.0 E−01», «centipoise (cP) → 1.0 E−03», «stokes (St) → meter squared per second 1.0 E−04», «centistokes (cSt) → 1.0 E−06», «pound per foot second → 1.488 164 E+00», «pound-force second per square foot → 4.788 026 E+01». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "NIST SP 811 (2008), Table 10 (opened and read on 26 December 2026): «1 P = 1 dyn · s/cm2 = 0.1 Pa · s», «1 St = 1 cm2/s = 10−4 m2/s». https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+   "BIPM, SI Brochure, 9th edition (opened and read on 26 December 2026): «dynamic viscosity — pascal second — Pa s — kg m−1 s−1». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+  ],
+  "formula": "result = value × factor of starting unit ÷ factor of target unit, within one quantity",
+  "verificado_el": "2026-12-26",
+  "modulo": "viscosidad_conversion",
+  "avisos_obligatorios": [
+   "Your own situation may differ."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "P",
+     "a": "mPa_s"
+    },
+    "esperado": 100,
+    "origen": "1 P = 0,1 Pa·s = 100 mPa·s = 100 cP",
+    "esperado_detalle": {
+     "Pa_s": 0.1,
+     "cP": 100
+    }
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "cP",
+     "a": "mPa_s"
+    },
+    "esperado": 1,
+    "origen": "1 cP = 0,001 Pa·s = 1 mPa·s = 0,01 P",
+    "esperado_detalle": {
+     "P": 0.01
+    }
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "Pa_s",
+     "a": "P"
+    },
+    "esperado": 10,
+    "origen": "1/0,1 = 10 P = 1000 cP",
+    "esperado_detalle": {
+     "cP": 1000
+    }
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "lb_ft_s",
+     "a": "Pa_s"
+    },
+    "esperado": 1.488164,
+    "origen": "0,45359237/0,3048 = 1,488164 (NIST B.8: 1,488164)"
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "lbf_s_ft2",
+     "a": "Pa_s"
+    },
+    "esperado": 47.880259,
+    "origen": "0,45359237 · 9,80665/0,09290304 = 47,880259 (NIST B.8: 47,88026); en lb/(ft·s): 9,80665/0,3048 = 32,174049",
+    "esperado_detalle": {
+     "lb_ft_s": 32.174049
+    }
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "St",
+     "a": "mm2_s"
+    },
+    "esperado": 100,
+    "origen": "1 St = 1 cm²/s = 100 mm²/s = 100 cSt = 0,0001 m²/s",
+    "esperado_detalle": {
+     "cSt": 100,
+     "m2_s": 0.0001
+    }
+   },
+   {
+    "entrada": {
+     "valor": 1,
+     "de": "ft2_s",
+     "a": "cSt"
+    },
+    "esperado": 92903.04,
+    "origen": "0,3048² = 0,09290304 m²/s = 92 903,04 mm²/s = 929,0304 St",
+    "esperado_detalle": {
+     "St": 929.0304
+    }
+   },
+   {
+    "entrada": {
+     "valor": 0,
+     "de": "cSt",
+     "a": "St"
+    },
+    "esperado": 0,
+    "origen": "Caso límite: cero"
+   }
+  ],
+  "calculadora": "viscosidad_conversion",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "tema": {
+  "id": "calc-conversor-viscosidad-en-us",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "viscosidad_conversion__en-us",
+  "slug": "viscosity-converter",
+  "titulo_provisional": "Viscosity converter: centipoise, Pa·s, stokes and centistokes",
+  "palabras_clave": [
+   "viscosity converter",
+   "centipoise to pascal second",
+   "cp to pa s",
+   "centistokes to m2/s",
+   "poise to centipoise",
+   "lb ft s to pa s",
+   "stokes to ft2/s"
+  ],
+  "grupo": "viscosidad_conversion",
+  "idioma": "en-us",
+  "pais": "US"
+ },
+ "dominios_nuevos": []
+}

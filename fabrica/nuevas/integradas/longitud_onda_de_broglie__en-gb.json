@@ -1,0 +1,141 @@
+{
+ "formula": {
+  "id": "longitud_onda_de_broglie__en-gb",
+  "descripcion": "de Broglie wavelength of a particle from its mass and speed.",
+  "fuente": "SQA, «Advanced Higher Physics Course Specification»: «problems involving the de Broglie wavelength of a particle and its momentum», «λ = h/p»",
+  "url_fuente": "https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-physics.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Qualifications Scotland (SQA), «Advanced Higher Physics Course Specification», version 3.1, September 2026: «Use of an appropriate relationship to solve problems involving the de Broglie wavelength of a particle and its momentum», «λ = h/p». https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-physics.pdf (read on 26 December 2026).",
+   "NIST, CODATA values: h = 6.626 070 15 × 10⁻³⁴ J Hz⁻¹ (exacta). https://physics.nist.gov/cgi-bin/cuu/Value?h (read on 26 December 2026).",
+   "NIST, CODATA values: mₑ = 9.109 383 7139 × 10⁻³¹ kg. https://physics.nist.gov/cgi-bin/cuu/Value?me (read on 26 December 2026).",
+   "NIST, CODATA values: mₚ = 1.672 621 925 95 × 10⁻²⁷ kg. https://physics.nist.gov/cgi-bin/cuu/Value?mp (read on 26 December 2026).",
+   "NIST, CODATA values: mₙ = 1.674 927 500 56 × 10⁻²⁷ kg. https://physics.nist.gov/cgi-bin/cuu/Value?mn (read on 26 December 2026).",
+   "NIST, CODATA values: e = 1.602 176 634 × 10⁻¹⁹ C (exacta). https://physics.nist.gov/cgi-bin/cuu/Value?e (read on 26 December 2026)."
+  ],
+  "formula": "λ = h / p; p = m·v = √(2·m·Ec)",
+  "verificado_el": "2026-12-26",
+  "modulo": "longitud_onda_de_broglie",
+  "avisos_obligatorios": [
+   "Your own circumstances may differ."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "part": "e",
+     "modo": "v",
+     "vel": 1000000
+    },
+    "esperado": 727.3895093352238,
+    "origen": "A mano: h/mₑ = 6,62607015·10⁻³⁴/9,1093837139·10⁻³¹ = 7,27390·10⁻⁴ m²/s; /10⁶ m/s = 7,27390·10⁻¹⁰ m = 727,39 pm"
+   },
+   {
+    "entrada": {
+     "part": "p",
+     "modo": "v",
+     "vel": 1000
+    },
+    "esperado": 396.1487080373281,
+    "origen": "A mano: h/mₚ = 3,96149·10⁻⁷ m²/s; /1000 = 3,96149·10⁻¹⁰ m = 396,15 pm"
+   },
+   {
+    "entrada": {
+     "part": "n",
+     "modo": "v",
+     "vel": 2000
+    },
+    "esperado": 197.80170030597208,
+    "origen": "A mano: h/mₙ = 3,95603·10⁻⁷ m²/s; /2000 = 1,97802·10⁻¹⁰ m = 197,80 pm"
+   },
+   {
+    "entrada": {
+     "part": "o",
+     "modo": "v",
+     "m": 0.145,
+     "vel": 40
+    },
+    "esperado": 1.1424258879310345e-22,
+    "origen": "A mano: p = 0,145·40 = 5,8 kg·m/s; 6,62607015·10⁻³⁴/5,8 = 1,14243·10⁻³⁴ m = 1,14·10⁻²² pm",
+    "esperado_detalle": {
+     "p": 5.8
+    }
+   },
+   {
+    "entrada": {
+     "part": "o",
+     "modo": "v",
+     "m": 6.62607015e-34,
+     "vel": 1
+    },
+    "esperado": 1000000000000.0,
+    "origen": "Límite: m = h kg y v = 1 m/s dan λ = 1 m = 10¹² pm",
+    "esperado_detalle": {
+     "l_m": 1.0
+    }
+   },
+   {
+    "entrada": {
+     "part": "e",
+     "modo": "v",
+     "vel": 100000000
+    },
+    "esperado": 7.273895093352238,
+    "origen": "A mano: 727,39 pm/100 = 7,2739 pm; v/c = 0,334 supera 0,1 (aviso)",
+    "esperado_detalle": {
+     "aviso_rel": true
+    }
+   },
+   {
+    "entrada": {
+     "part": "e",
+     "modo": "k",
+     "ek": 100
+    },
+    "esperado": 122.64259653234231,
+    "origen": "Aparte en decimal: h/√(2·mₑ·100 eV) = 122,64 pm (regla 1,2264 nm/√(E en eV))"
+   },
+   {
+    "entrada": {
+     "part": "n",
+     "modo": "k",
+     "ek": 0.025
+    },
+    "esperado": 180.89135992103357,
+    "origen": "Aparte en decimal: p = √(2·1,67493·10⁻²⁷·0,025·1,602177·10⁻¹⁹) ≈ 3,663·10⁻²⁴; h/p = 180,89 pm"
+   },
+   {
+    "entrada": {
+     "part": "e",
+     "modo": "k",
+     "ek": 1.602176634e-17,
+     "ue": "j"
+    },
+    "esperado": 122.64259653234231,
+    "origen": "1,602176634·10⁻¹⁷ J son 100 eV: mismo resultado, 122,64 pm"
+   }
+  ],
+  "calculadora": "longitud_onda_de_broglie",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "tema": {
+  "id": "calc-de-broglie-gb",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "longitud_onda_de_broglie__en-gb",
+  "slug": "de-broglie-wavelength-calculator-uk",
+  "titulo_provisional": "Matter wavelength from mass and speed",
+  "palabras_clave": [
+   "de broglie wavelength calculator",
+   "wavelength of an electron calculator",
+   "de broglie equation calculator",
+   "advanced higher physics de broglie",
+   "matter wave calculator",
+   "lambda = h/p calculator"
+  ],
+  "grupo": "longitud_onda_de_broglie",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "dominios_nuevos": []
+}

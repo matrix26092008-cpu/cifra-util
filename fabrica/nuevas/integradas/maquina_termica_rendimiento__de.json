@@ -1,0 +1,110 @@
+{
+ "formula": {
+  "id": "maquina_termica_rendimiento__de",
+  "descripcion": "Wirkungsgrad einer Wärmekraftmaschine und Carnot-Wirkungsgrad.",
+  "fuente": "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Physik, Jahrgangsstufe 12 Leistungskurs: „Carnot’scher Kreisprozess als Prinzip einer Wärmekraftmaschine“ und „maximaler Wirkungsgrad einer Wärmekraftmaschine“ (1 − T₂/T₁)",
+  "url_fuente": "https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Physik, Jahrgangsstufe 12 Leistungskurs: „Carnot’scher Kreisprozess als Prinzip einer Wärmekraftmaschine“ und „maximaler Wirkungsgrad einer Wärmekraftmaschine“ (1 − T₂/T₁). https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso (gelesen am 26.12.2026)."
+  ],
+  "formula": "η = W/Q₁ = (Q₁ − Q₂)/Q₁; η max = 1 − T₂/T₁",
+  "verificado_el": "2026-12-26",
+  "modulo": "maquina_termica_rendimiento",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "calor",
+     "q1": 1000,
+     "w": 300
+    },
+    "esperado": 30,
+    "esperado_detalle": {
+     "cedido": 700,
+     "perdido_pct": 70
+    },
+    "origen": "A mano: 300/1000 = 30 %; 1000 − 300 = 700 J"
+   },
+   {
+    "entrada": {
+     "modo": "calor",
+     "q1": 2500,
+     "w": 1000
+    },
+    "esperado": 40,
+    "esperado_detalle": {
+     "cedido": 1500
+    },
+    "origen": "A mano: 1000/2500 = 40 %"
+   },
+   {
+    "entrada": {
+     "modo": "carnot",
+     "t1": 500,
+     "t2": 300
+    },
+    "esperado": 40,
+    "esperado_detalle": {
+     "perdido_pct": 60
+    },
+    "origen": "A mano: 1 − 300/500 = 0,4"
+   },
+   {
+    "entrada": {
+     "modo": "carnot",
+     "t1": 800,
+     "t2": 200
+    },
+    "esperado": 75,
+    "origen": "A mano: 1 − 200/800 = 0,75"
+   },
+   {
+    "entrada": {
+     "modo": "carnot",
+     "t1": 350,
+     "t2": 350
+    },
+    "esperado": 0,
+    "origen": "Límite: focos a igual temperatura, η = 0"
+   },
+   {
+    "entrada": {
+     "modo": "calor",
+     "q1": 600,
+     "w": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "cedido": 600
+    },
+    "origen": "Límite: sin trabajo, todo el calor se cede"
+   }
+  ],
+  "calculadora": "maquina_termica_rendimiento",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-maquina-termica-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "maquina_termica_rendimiento__de",
+  "slug": "wirkungsgrad-waermekraftmaschine-rechner",
+  "titulo_provisional": "Carnot-Wirkungsgrad und Wirkungsgrad einer Wärmekraftmaschine berechnen",
+  "palabras_clave": [
+   "carnot wirkungsgrad rechner",
+   "wirkungsgrad wärmekraftmaschine berechnen",
+   "maximaler wirkungsgrad berechnen",
+   "carnot kreisprozess wirkungsgrad",
+   "wirkungsgrad aus wärme und arbeit",
+   "thermodynamik wirkungsgrad"
+  ],
+  "grupo": "maquina_termica_rendimiento",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": []
+}

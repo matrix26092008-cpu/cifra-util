@@ -1,0 +1,108 @@
+{
+ "formula": {
+  "id": "maquina_termica_rendimiento",
+  "descripcion": "Rendimiento de un motor térmico y rendimiento máximo de Carnot.",
+  "fuente": "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), Tecnología e Ingeniería II: «Analizar las máquinas térmicas: máquinas frigoríficas, bombas de calor y motores térmicos, comprendiendo su funcionamiento y realizando simulaciones y cálculos básicos sobre su eficiencia»",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), Tecnología e Ingeniería II: «Analizar las máquinas térmicas: máquinas frigoríficas, bombas de calor y motores térmicos, comprendiendo su funcionamiento y realizando simulaciones y cálculos básicos sobre su eficiencia». https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521 (leído el 26/12/2026).",
+   "Fórmula del límite de Carnot: Sächsisches Staatsministerium für Kultus, Lehrplan Gymnasium Physik, Jahrgangsstufe 12 Leistungskurs: „Carnot’scher Kreisprozess als Prinzip einer Wärmekraftmaschine“ und „maximaler Wirkungsgrad einer Wärmekraftmaschine“ (1 − T₂/T₁). https://www.schulportal.sachsen.de/lplandb/lehrplan/file/523/brEvxekIvE368J1fdpso (leído el 26/12/2026)."
+  ],
+  "formula": "η = W/Q₁ = (Q₁ − Q₂)/Q₁; η máx = 1 − T₂/T₁",
+  "verificado_el": "2026-12-26",
+  "modulo": "maquina_termica_rendimiento",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "calor",
+     "q1": 1000,
+     "w": 300
+    },
+    "esperado": 30,
+    "esperado_detalle": {
+     "cedido": 700,
+     "perdido_pct": 70
+    },
+    "origen": "A mano: 300/1000 = 30 %; 1000 − 300 = 700 J"
+   },
+   {
+    "entrada": {
+     "modo": "calor",
+     "q1": 2500,
+     "w": 1000
+    },
+    "esperado": 40,
+    "esperado_detalle": {
+     "cedido": 1500
+    },
+    "origen": "A mano: 1000/2500 = 40 %"
+   },
+   {
+    "entrada": {
+     "modo": "carnot",
+     "t1": 500,
+     "t2": 300
+    },
+    "esperado": 40,
+    "esperado_detalle": {
+     "perdido_pct": 60
+    },
+    "origen": "A mano: 1 − 300/500 = 0,4"
+   },
+   {
+    "entrada": {
+     "modo": "carnot",
+     "t1": 800,
+     "t2": 200
+    },
+    "esperado": 75,
+    "origen": "A mano: 1 − 200/800 = 0,75"
+   },
+   {
+    "entrada": {
+     "modo": "carnot",
+     "t1": 350,
+     "t2": 350
+    },
+    "esperado": 0,
+    "origen": "Límite: focos a igual temperatura, η = 0"
+   },
+   {
+    "entrada": {
+     "modo": "calor",
+     "q1": 600,
+     "w": 0
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "cedido": 600
+    },
+    "origen": "Límite: sin trabajo, todo el calor se cede"
+   }
+  ]
+ },
+ "tema": {
+  "id": "calc-maquina-termica",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "maquina_termica_rendimiento",
+  "slug": "calculadora-rendimiento-maquina-termica",
+  "titulo_provisional": "Calculadora de rendimiento de una máquina térmica (y de Carnot)",
+  "palabras_clave": [
+   "calculadora rendimiento máquina térmica",
+   "rendimiento de Carnot calculadora",
+   "calcular rendimiento motor térmico",
+   "ciclo de Carnot rendimiento",
+   "calor absorbido y trabajo rendimiento",
+   "eficiencia máquina térmica"
+  ],
+  "grupo": "maquina_termica_rendimiento",
+  "idioma": "es",
+  "pais": "ES"
+ },
+ "dominios_nuevos": []
+}

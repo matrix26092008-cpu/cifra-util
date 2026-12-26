@@ -1,0 +1,41 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <fieldset class="cx-modo"><legend>{{T_modo}}</legend>
+        <div class="cx-seg"><label><input type="radio" name="modo" value="lineal" checked><span>{{T_m_lineal}}</span></label><label><input type="radio" name="modo" value="superficial"><span>{{T_m_superficial}}</span></label><label><input type="radio" name="modo" value="volumetrica"><span>{{T_m_volumetrica}}</span></label></div>
+      </fieldset>
+      <div class="cx-campos">
+        <div class="cx-campo" id="f-x0"><label for="c-x0" id="e-x0">{{T_x0_lineal}}</label>
+          <div class="cx-entrada"><input id="c-x0" type="number" inputmode="decimal" step="any"><span class="cx-uni" id="u-x0">m</span></div>
+          <input class="cx-rango" id="s-x0" type="range" aria-label="{{T_x0_lineal}}"></div>
+        <div class="cx-campo" id="f-coef"><label for="c-coef" id="e-coef">{{T_coef_a}}</label>
+          <div class="cx-entrada"><input id="c-coef" type="number" inputmode="decimal" step="any"><span class="cx-uni" id="u-coef">10⁻⁶ K⁻¹</span></div></div>
+        <div class="cx-campo" id="f-dt"><label for="c-dt" id="e-dt">{{T_dt}}</label>
+          <div class="cx-entrada"><input id="c-dt" type="number" inputmode="decimal" step="any"><span class="cx-uni" id="u-dt">K</span></div>
+          <input class="cx-rango" id="s-dt" type="range" aria-label="{{T_dt}}"></div>
+      </div>
+      <p class="cx-ayuda">{{T_ayuda_coef}}</p>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res" id="r-etq">{{T_res}}</p>
+        <div class="cx-cifra num" id="r-principal" style="overflow-wrap:anywhere;font-size:clamp(1.8rem,1.2rem + 3vw,2.8rem)">—</div>
+        <ul class="cx-desglose">
+          <li id="l-delta"><span id="n-delta">{{T_res_lineal}}</span><b id="r-delta">—</b></li>
+          <li id="l-final"><span id="n-final">{{T_final_lineal}}</span><b id="r-final">—</b></li>
+          <li id="l-coef"><span id="n-coef">{{T_coef_usado}}</span><b id="r-coef">—</b></li>
+          <li id="l-rel"><span id="n-rel">{{T_relativa}}</span><b id="r-rel">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-x"></div>
+        </div>
+        <p class="cx-ayuda">{{T_formula}}</p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

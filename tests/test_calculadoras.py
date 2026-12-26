@@ -325,6 +325,9 @@ class PaisesEIdiomas(unittest.TestCase):
             alt = idiomas.alternos_de(t, TEMAS, base)
             # solo las versiones que existen (p. ej. agua_diaria no tiene en-us: no hay fuente oficial de EE. UU. abierta)
             hay = {x.get("idioma", "es") for x in TEMAS.values() if x.get("grupo") == t["grupo"]}
+            if len(hay) == 1:  # única versión (p. ej. length-converter-uk): no debe declarar alternativas que no existen
+                self.assertEqual(alt, [], t["id"])
+                continue
             esperado = [h for h, loc in (("es-ES", "es"), ("en-US", "en-us"), ("de-DE", "de"), ("fr-FR", "fr"), ("it-IT", "it"), ("en-GB", "en-gb"))
                         if loc in hay] + ["x-default"]
             self.assertEqual([h for h, _ in alt], esperado, t["id"])

@@ -1,0 +1,124 @@
+{
+ "formula": {
+  "id": "orden_operaciones__de",
+  "descripcion": "Reihenfolge der Rechenschritte: Klammern, Potenzen, Punkt vor Strich, mit Rechenweg.",
+  "fuente": "Staatsinstitut für Schulqualität und Bildungsforschung (ISB), LehrplanPLUS Gymnasium Bayern, Mathematik 5: „dabei wenden sie auch Regeln für die Reihenfolge der Rechenschritte (insbesondere ‚Punkt vor Strich‘) an“",
+  "url_fuente": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/5/mathematik",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Staatsinstitut für Schulqualität und Bildungsforschung (ISB), LehrplanPLUS Gymnasium Bayern, Mathematik 5: „dabei wenden sie auch Regeln für die Reihenfolge der Rechenschritte (insbesondere ‚Punkt vor Strich‘) an“. https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/5/mathematik (gelesen am 26.12.2026)."
+  ],
+  "formula": "parentheses → powers (right to left) → × ÷ (left to right) → + − (left to right)",
+  "verificado_el": "2026-12-26",
+  "modulo": "orden_operaciones",
+  "avisos_obligatorios": [
+   "Ihr konkreter Fall kann abweichen."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "expr": "3 + 4 * (2 + 1)^2"
+    },
+    "esperado": 39,
+    "origen": "A mano: 2+1=3; 3^2=9; 4·9=36; 3+36=39",
+    "esperado_detalle": {
+     "pasos": 4
+    }
+   },
+   {
+    "entrada": {
+     "expr": "2 + 1 x 3"
+    },
+    "esperado": 5,
+    "origen": "Ejemplo del National curriculum in England (year 6): 2 + 1 x 3 = 5",
+    "esperado_detalle": {
+     "pasos": 2
+    }
+   },
+   {
+    "entrada": {
+     "expr": "(2 + 1) × 3"
+    },
+    "esperado": 9,
+    "origen": "Ejemplo del National curriculum in England (year 6): (2 + 1) x 3 = 9",
+    "esperado_detalle": {
+     "pasos": 2
+    }
+   },
+   {
+    "entrada": {
+     "expr": "20 - 6 ÷ 2 × 3 + 1"
+    },
+    "esperado": 12,
+    "origen": "A mano, de izquierda a derecha: 6÷2=3; 3·3=9; 20−9=11; 11+1=12",
+    "esperado_detalle": {
+     "pasos": 4
+    }
+   },
+   {
+    "entrada": {
+     "expr": "-3^2 + (-3)^2"
+    },
+    "esperado": 0,
+    "origen": "A mano: −(3^2) = −9; (−3)^2 = 9; suma 0",
+    "esperado_detalle": {
+     "pasos": 3
+    }
+   },
+   {
+    "entrada": {
+     "expr": "2^3^2"
+    },
+    "esperado": 512,
+    "origen": "A mano: la cadena de potencias va de derecha a izquierda: 3^2=9; 2^9=512",
+    "esperado_detalle": {
+     "pasos": 2
+    }
+   },
+   {
+    "entrada": {
+     "expr": "[10 - (4,5 - 1.5)] * {2 + 2^-1}"
+    },
+    "esperado": 17.5,
+    "origen": "A mano: 4,5−1,5=3; 10−3=7; 2^−1=0,5; 2+0,5=2,5; 7·2,5=17,5",
+    "esperado_detalle": {
+     "pasos": 5
+    }
+   },
+   {
+    "entrada": {
+     "expr": "-(5)"
+    },
+    "esperado": -5,
+    "origen": "Caso límite sin operaciones: el opuesto de 5",
+    "esperado_detalle": {
+     "pasos": 0
+    }
+   }
+  ],
+  "calculadora": "orden_operaciones",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "tema": {
+  "id": "calc-orden-operaciones-de",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "orden_operaciones__de",
+  "slug": "punkt-vor-strich-rechner",
+  "titulo_provisional": "Punkt-vor-Strich-Rechner mit Rechenweg",
+  "palabras_clave": [
+   "punkt vor strich rechner",
+   "klammerrechner mit rechenweg",
+   "rechenreihenfolge",
+   "term berechnen mit rechenweg",
+   "klammer vor punkt vor strich",
+   "potenz vor punkt rechner",
+   "terme mit klammern berechnen"
+  ],
+  "grupo": "orden_operaciones",
+  "idioma": "de",
+  "pais": "DE"
+ },
+ "dominios_nuevos": []
+}

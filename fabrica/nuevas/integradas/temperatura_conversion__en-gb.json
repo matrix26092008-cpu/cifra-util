@@ -1,0 +1,123 @@
+{
+ "formula": {
+  "id": "temperatura_conversion__en-gb",
+  "descripcion": "Converts a temperature between degrees Celsius, degrees Fahrenheit, kelvin and degrees Rankine.",
+  "fuente": "NIST SP 811, Appendix B.8 (Celsius, Fahrenheit, Rankine and kelvin); BIPM SI Brochure, 9th edition (Celsius and kelvin)",
+  "url_fuente": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "NIST SP 811, Appendix B.8 (opened and read on 26 December 2026): «degree Celsius (temperature) (°C) → kelvin (K): T/K = t/°C + 273.15», «degree Fahrenheit (temperature) (°F) → T/K = (t/°F + 459.67)/1.8», «degree Rankine (°R) → T/K = (T/°R)/1.8». https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+   "BIPM, SI Brochure, 9th edition (opened and read on 26 December 2026): «t/°C = T/K − 273.15». https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf"
+  ],
+  "formula": "T/K = t/°C + 273.15 = (t/°F + 459.67)/1.8 = (T/°R)/1.8",
+  "verificado_el": "2026-12-26",
+  "modulo": "temperatura_conversion",
+  "avisos_obligatorios": [
+   "Your own circumstances may differ."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "valor": 100,
+     "de": "C",
+     "a": "F"
+    },
+    "esperado": 212,
+    "origen": "100 · 1,8 + 32 = 212; 100 + 273,15 = 373,15 K; 373,15 · 1,8 = 671,67 °R",
+    "esperado_detalle": {
+     "K": 373.15,
+     "R": 671.67
+    }
+   },
+   {
+    "entrada": {
+     "valor": -40,
+     "de": "C",
+     "a": "F"
+    },
+    "esperado": -40,
+    "origen": "-40 · 1,8 + 32 = -40; K = 233,15; °R = 233,15 · 1,8 = 419,67",
+    "esperado_detalle": {
+     "K": 233.15,
+     "R": 419.67
+    }
+   },
+   {
+    "entrada": {
+     "valor": 0,
+     "de": "K",
+     "a": "C"
+    },
+    "esperado": -273.15,
+    "origen": "Cero absoluto: 0 − 273,15; °F = 0 − 459,67",
+    "esperado_detalle": {
+     "F": -459.67,
+     "R": 0
+    }
+   },
+   {
+    "entrada": {
+     "valor": 98.6,
+     "de": "F",
+     "a": "C"
+    },
+    "esperado": 37,
+    "origen": "(98,6 − 32)/1,8 = 37; K = 310,15; °R = 98,6 + 459,67 = 558,27",
+    "esperado_detalle": {
+     "K": 310.15,
+     "R": 558.27
+    }
+   },
+   {
+    "entrada": {
+     "valor": 491.67,
+     "de": "R",
+     "a": "C"
+    },
+    "esperado": 0,
+    "origen": "491,67/1,8 = 273,15 K = 0 °C = 32 °F",
+    "esperado_detalle": {
+     "K": 273.15,
+     "F": 32
+    }
+   },
+   {
+    "entrada": {
+     "valor": 300,
+     "de": "K",
+     "a": "R"
+    },
+    "esperado": 540,
+    "origen": "300 · 1,8 = 540; 300 − 273,15 = 26,85; 540 − 459,67 = 80,33",
+    "esperado_detalle": {
+     "C": 26.85,
+     "F": 80.33
+    }
+   }
+  ],
+  "calculadora": "temperatura_conversion",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "tema": {
+  "id": "calc-conversor-temperatura-en-gb",
+  "categoria": "calculadoras",
+  "tipo": "calculadora",
+  "formula": "temperatura_conversion__en-gb",
+  "slug": "temperature-converter-uk",
+  "titulo_provisional": "Temperature converter: Celsius, Fahrenheit, kelvin, Rankine",
+  "palabras_clave": [
+   "temperature converter uk",
+   "celsius to fahrenheit",
+   "fahrenheit to celsius",
+   "celsius to kelvin",
+   "kelvin to celsius",
+   "rankine to kelvin",
+   "convert degrees c to f"
+  ],
+  "grupo": "temperatura_conversion",
+  "idioma": "en-gb",
+  "pais": "GB"
+ },
+ "dominios_nuevos": []
+}
