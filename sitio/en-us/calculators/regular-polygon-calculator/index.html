@@ -398,7 +398,7 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
   <div class="tarjeta texto-redactado">
 <p>Geometry homework on polygons usually comes down to one bridge between angles and area: the apothem, the perpendicular segment from the center to a side. Once you have it, the area takes one multiplication.</p>
 <h3>The area chain</h3>
-<p>1. Find the perimeter, <strong>P = n × s</strong>. 2. Find the apothem, <strong>a = s ÷ (2 × tan(180°/n))</strong>. 3. Compute <strong>A = P × a ÷ 2</strong>.</p>
+<ol><li>Find the perimeter, <strong>P = n × s</strong>.</li><li>Find the apothem, <strong>a = s ÷ (2 × tan(180°/n))</strong>.</li><li>Compute <strong>A = P × a ÷ 2</strong>.</li></ol>
 <p>The circumradius, from the center to a vertex, uses sine instead: R = s ÷ (2 × sin(180°/n)). Mixing up those two radii is an easy way to lose points.</p>
 <h3>Triangle and dodecagon side by side</h3>
 <p>An equilateral triangle with side 2 has a perimeter of 6, an apothem of 0.58, a circumradius of 1.15 and an area of 1.73.</p>
@@ -433,7 +433,7 @@ summary{cursor:pointer;color:var(--acento);font-weight:600}
     <p><strong>Cifra Útil</strong> · Calculators with official sources for the United States.</p>
     <p>Each page names its source and the formula it uses.</p>
     <p>This website is not affiliated with, sponsored by or endorsed by any public body. No cookies and no requests to other servers: every calculation runs in your browser.</p>
-    <p class="pie__meta">Last checked: 12/25/2026 · Page generated: 12/25/2026 · <a href="../../../aviso-legal.html" hreflang="es" lang="es">Legal notice (Spanish)</a> · <a href="../../../privacidad.html" hreflang="es" lang="es">Privacy (Spanish)</a></p>
+    <p class="pie__meta">Last checked: 12/25/2026 · Page generated: 12/26/2026 · <a href="../../../aviso-legal.html" hreflang="es" lang="es">Legal notice (Spanish)</a> · <a href="../../../privacidad.html" hreflang="es" lang="es">Privacy (Spanish)</a></p>
   </div>
 </footer>
 
@@ -573,7 +573,7 @@ function interactivo(cont,svgW,n,xDe,cb){
     var a=p[n-1],b=p[0],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
     var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+escapar(T('aria_graf'))+'">';
     s+='<path class="cx-a" d="M'+cx+' '+cy+' L'+c(a)+' L'+c(b)+' Z"/>';
-    s+='<path class="cx-eje" fill="none" d="M'+p.map(c).join(' L')+' Z"/>';
+    s+='<path fill="none" stroke="var(--cx-suave)" stroke-width="1.5" d="M'+p.map(c).join(' L')+' Z"/>';
     s+='<line class="cx-eje" x1="'+cx+'" y1="'+cy+'" x2="'+mx.toFixed(2)+'" y2="'+my.toFixed(2)+'"/>';
     $('g-fig').innerHTML=s+'</svg>';
   }
