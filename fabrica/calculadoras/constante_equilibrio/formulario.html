@@ -1,0 +1,43 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <fieldset class="cx-modo"><legend>{{T_modo}}</legend>
+        <div class="cx-seg"><label><input type="radio" name="modo" value="kc" checked><span>{{T_modo_kc}}</span></label><label><input type="radio" name="modo" value="q"><span>{{T_modo_q}}</span></label></div>
+      </fieldset>
+      <p class="cx-ayuda">a A + b B ⇌ c C + d D. {{T_ayuda}}</p>
+      <div class="cx-campos">
+        <div class="cx-campo"><label for="c-a">{{T_a}}</label><div class="cx-entrada"><input id="c-a" type="number" inputmode="numeric" step="1"></div></div>
+        <div class="cx-campo" id="f-ca"><label for="c-ca">{{T_ca}}</label><div class="cx-entrada"><input id="c-ca" type="number" inputmode="decimal" step="any"><span class="cx-uni">mol/L</span></div></div>
+        <div class="cx-campo"><label for="c-b">{{T_b}}</label><div class="cx-entrada"><input id="c-b" type="number" inputmode="numeric" step="1"></div></div>
+        <div class="cx-campo" id="f-cb"><label for="c-cb">{{T_cb}}</label><div class="cx-entrada"><input id="c-cb" type="number" inputmode="decimal" step="any"><span class="cx-uni">mol/L</span></div></div>
+        <div class="cx-campo"><label for="c-c">{{T_c}}</label><div class="cx-entrada"><input id="c-c" type="number" inputmode="numeric" step="1"></div></div>
+        <div class="cx-campo" id="f-cc"><label for="c-cc">{{T_cc}}</label><div class="cx-entrada"><input id="c-cc" type="number" inputmode="decimal" step="any"><span class="cx-uni">mol/L</span></div></div>
+        <div class="cx-campo"><label for="c-d">{{T_d}}</label><div class="cx-entrada"><input id="c-d" type="number" inputmode="numeric" step="1"></div></div>
+        <div class="cx-campo" id="f-cd"><label for="c-cd">{{T_cd}}</label><div class="cx-entrada"><input id="c-cd" type="number" inputmode="decimal" step="any"><span class="cx-uni">mol/L</span></div></div>
+        <div class="cx-campo cx-oculto" id="f-k"><label for="c-k">{{T_k}}</label><div class="cx-entrada"><input id="c-k" type="number" inputmode="decimal" step="any"></div></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res" id="r-etq">Kc</p>
+        <div class="cx-cifra num" id="r-principal" style="overflow-wrap:anywhere;font-size:clamp(1.8rem,1.2rem + 3vw,2.8rem)">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_numerador}}</span><b id="r-num">—</b></li>
+          <li><span>{{T_denominador}}</span><b id="r-den">—</b></li>
+          <li><span>Δn</span><b id="r-dn">—</b></li>
+          <li><span>{{T_unidad}}</span><b id="r-uni">—</b></li>
+        </ul>
+        <div class="cx-graf cx-oculto" id="g-caja">
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-kc"></div>
+        </div>
+        <p class="cx-ayuda">{{T_formula}}</p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

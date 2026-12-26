@@ -331,7 +331,10 @@ class PaisesEIdiomas(unittest.TestCase):
             esperado = [h for h, loc in (("es-ES", "es"), ("en-US", "en-us"), ("de-DE", "de"), ("fr-FR", "fr"), ("it-IT", "it"), ("en-GB", "en-gb"))
                         if loc in hay] + ["x-default"]
             self.assertEqual([h for h, _ in alt], esperado, t["id"])
-            self.assertEqual(dict(alt)["x-default"], dict(alt)["es-ES"])
+            if "es" in hay:
+                self.assertEqual(dict(alt)["x-default"], dict(alt)["es-ES"])
+            else:  # grupo sin versión española (p. ej. coordenadas_polares): x-default es una de las que existen
+                self.assertIn(dict(alt)["x-default"], [u for h, u in alt if h != "x-default"], t["id"])
             # reciprocidad: todas las versiones declaran exactamente el mismo conjunto
             for otro in (x for x in TEMAS.values() if x.get("grupo") == t["grupo"]):
                 self.assertEqual(idiomas.alternos_de(otro, TEMAS, base), alt)

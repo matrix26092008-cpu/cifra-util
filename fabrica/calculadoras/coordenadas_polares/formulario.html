@@ -1,0 +1,41 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <fieldset class="cx-modo"><legend>{{T_modo}}</legend>
+          <div class="cx-seg" style="flex-wrap:wrap"><label><input type="radio" name="modo" value="polar" checked><span>{{T_modo_polar}}</span></label><label><input type="radio" name="modo" value="cartesianas"><span>{{T_modo_cart}}</span></label></div>
+        </fieldset>
+        <fieldset class="cx-modo"><legend>{{T_unidad}}</legend>
+          <div class="cx-seg" style="flex-wrap:wrap"><label><input type="radio" name="unidad" value="grados" checked><span>{{T_grados}}</span></label><label><input type="radio" name="unidad" value="rad"><span>{{T_radianes}}</span></label></div>
+        </fieldset>
+        <div class="cx-campo" id="bl-x"><label for="c-x">{{T_x}}</label><div class="cx-entrada"><input id="c-x" type="number" inputmode="decimal" step="any"></div></div>
+        <div class="cx-campo" id="bl-y"><label for="c-y">{{T_y}}</label><div class="cx-entrada"><input id="c-y" type="number" inputmode="decimal" step="any"></div></div>
+        <div class="cx-campo" id="bl-r"><label for="c-r">{{T_r}}</label><div class="cx-entrada"><input id="c-r" type="number" inputmode="decimal" step="any"></div></div>
+        <div class="cx-campo" id="bl-a"><label for="c-a">{{T_a}}</label><div class="cx-entrada"><input id="c-a" type="number" inputmode="decimal" step="any"></div></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res}}</p>
+        <div class="cx-cifra num" id="r-principal" style="overflow-wrap:anywhere;font-size:clamp(1.4rem,1rem + 2vw,2.2rem)">—</div>
+        <p class="cx-nota-cifra" id="r-nota" style="overflow-wrap:anywhere"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_res_cart}}</span><b id="r-cart" style="overflow-wrap:anywhere;min-width:0">—</b></li>
+          <li><span>{{T_res_r}}</span><b id="r-r" style="overflow-wrap:anywhere;min-width:0">—</b></li>
+          <li><span>{{T_res_grados}}</span><b id="r-g" style="overflow-wrap:anywhere;min-width:0">—</b></li>
+          <li><span>{{T_res_radianes}}</span><b id="r-rad" style="overflow-wrap:anywhere;min-width:0">—</b></li>
+          <li><span>{{T_res_360}}</span><b id="r-360" style="overflow-wrap:anywhere;min-width:0">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-fig"></div>
+        </div>
+        <p class="cx-ayuda">{{T_formula}}</p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>

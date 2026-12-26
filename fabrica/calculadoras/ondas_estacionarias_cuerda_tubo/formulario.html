@@ -1,0 +1,43 @@
+<section class="cx" aria-labelledby="t-calc">
+  <div class="cx-cab"><h2 id="t-calc">{{T_titulo}}</h2><p class="cx-ejemplo">{{T_ejemplo}}</p></div>
+  <div class="cx-grid">
+    <div class="cx-panel">
+      <div class="cx-campos">
+        <div class="cx-campo"><label for="c-tipo">{{T_tipo}}</label>
+          <select id="c-tipo"><option value="s">{{T_cuerda}}</option><option value="a">{{T_abierto}}</option><option value="c">{{T_cerrado}}</option></select></div>
+        <div class="cx-campo"><label for="c-largo">{{T_largo}}</label>
+          <div class="cx-entrada"><input id="c-largo" type="number" inputmode="decimal" step="any"><span class="cx-uni">m</span></div>
+          <input class="cx-rango" id="s-largo" type="range" aria-label="{{T_largo}}"></div>
+        <div class="cx-campo"><label for="c-v">{{T_v}}</label>
+          <div class="cx-entrada"><input id="c-v" type="number" inputmode="decimal" step="any"><span class="cx-uni">m/s</span></div>
+          <p class="cx-ayuda">{{T_v_ayuda}}</p></div>
+        <div class="cx-campo"><label for="c-n">{{T_n}}</label>
+          <div class="cx-entrada"><input id="c-n" type="number" inputmode="numeric" step="1"></div>
+          <input class="cx-rango" id="s-n" type="range" aria-label="{{T_n}}"></div>
+      </div>
+    </div>
+    <div class="cx-resultado">
+      <p class="cx-error cx-oculto" id="c-error" role="alert"></p>
+      <div id="c-res">
+        <p class="cx-etq-res">{{T_res}}</p>
+        <div class="cx-cifra num" id="r-principal" style="overflow-wrap:anywhere;font-size:clamp(1.8rem,1.2rem + 3vw,2.8rem)">—</div>
+        <p class="cx-nota-cifra" id="r-nota"></p>
+        <ul class="cx-desglose">
+          <li><span>{{T_f1}}</span><b id="r-f1">—</b></li>
+          <li><span>{{T_lam}}</span><b id="r-lam">—</b></li>
+          <li><span>{{T_nodos}}</span><b id="r-nodos">—</b></li>
+          <li><span>{{T_vientres}}</span><b id="r-vientres">—</b></li>
+        </ul>
+        <div class="cx-graf">
+          <h3>{{T_graf_titulo}}</h3>
+          <div id="g-on"></div>
+          <p class="cx-ayuda">{{T_graf_ayuda}}</p>
+        </div>
+        <div class="cx-graf"><h3>{{T_serie}}</h3><ul class="cx-desglose" id="r-serie"></ul></div>
+        <p class="cx-ayuda" id="r-formula"></p>
+      </div>
+      <p class="oculto-visual" id="r-voz" aria-live="polite"></p>
+      <div class="cx-acciones"><button type="button" class="cx-boton" id="c-copiar">{{T_copiar}}</button><span class="cx-estado" id="c-copiado" role="status"></span></div>
+    </div>
+  </div>
+</section>
