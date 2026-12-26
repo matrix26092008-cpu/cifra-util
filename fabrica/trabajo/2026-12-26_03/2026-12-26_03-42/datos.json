@@ -1,0 +1,211 @@
+{
+ "calculadora": {
+  "id": "plano_inclinado_rozamiento",
+  "descripcion": "Plano inclinado: componentes del peso, normal, rozamiento y aceleración de un cuerpo que parte del reposo.",
+  "fuente": "Junta de Castilla y León, Decreto 39/2022, currículo de la ESO (BOCyL de 30/09/2022), materia Laboratorio de Ciencias: «estudio experimental de la fuerza de rozamiento, cálculo del coeficiente de rozamiento estático en un plano inclinado»",
+  "url_fuente": "https://bocyl.jcyl.es/boletines/2022/09/30/pdf/BOCYL-D-30092022-3.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Junta de Castilla y León, Decreto 39/2022, currículo de la ESO (BOCyL de 30/09/2022), materia Laboratorio de Ciencias: «estudio experimental de la fuerza de rozamiento, cálculo del coeficiente de rozamiento estático en un plano inclinado». https://bocyl.jcyl.es/boletines/2022/09/30/pdf/BOCYL-D-30092022-3.pdf (leído el 26/12/2026).",
+   "Región de Murcia, Decreto n.º 251/2022, currículo de Bachillerato (BORM de 24/12/2022), Física y Química: «El estudio de planos inclinados y cuerpos enlazados supone la aplicación de estas leyes». https://www.borm.es/services/anuncio/ano/2022/numero/6755/pdf?id=814198 (leído el 26/12/2026).",
+   "Unidades SI y gravedad normal g = 9,80665 m/s²: NIST (CODATA), https://physics.nist.gov/cgi-bin/cuu/Value?gn (leído el 26/12/2026)."
+  ],
+  "formula": "Px = m·g·sen θ; N = m·g·cos θ; a = g·(sen θ − μk·cos θ) si tan θ > μs",
+  "verificado_el": "2026-12-26",
+  "modulo": "plano_inclinado_rozamiento",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "m": 10,
+     "ang": 30,
+     "mus": 0.5,
+     "muk": 0.2,
+     "g": 10,
+     "l": 2
+    },
+    "esperado": 3.267949,
+    "esperado_detalle": {
+     "px": 50,
+     "normal": 86.60254,
+     "rozamiento": 17.320508,
+     "tiempo": 1.106347,
+     "velocidad": 3.615494
+    },
+    "origen": "A mano: sen 30° = 0,5; cos 30° = √3/2; a = 5 − 0,2·8,660254 = 3,267949; t = √(4/a); v = √(4a)"
+   },
+   {
+    "entrada": {
+     "m": 10,
+     "ang": 30,
+     "mus": 0.8,
+     "muk": 0.6,
+     "g": 10,
+     "l": 2
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "px": 50,
+     "rozamiento": 50,
+     "roz_max": 69.282032
+    },
+    "origen": "A mano: tan 30° = 0,577 ≤ 0,8: no desliza; rozamiento = 50 N; máximo 0,8·86,60254"
+   },
+   {
+    "entrada": {
+     "m": 10,
+     "ang": 30,
+     "mus": 0,
+     "muk": 0,
+     "g": 10,
+     "l": 10
+    },
+    "esperado": 5,
+    "esperado_detalle": {
+     "rozamiento": 0,
+     "tiempo": 2,
+     "velocidad": 10
+    },
+    "origen": "A mano: sin rozamiento a = 10·0,5 = 5; t = √(20/5) = 2 s; v = 10 m/s"
+   },
+   {
+    "entrada": {
+     "m": 10,
+     "ang": 0,
+     "mus": 0.5,
+     "muk": 0.2,
+     "g": 10,
+     "l": 2
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "px": 0,
+     "normal": 100,
+     "rozamiento": 0
+    },
+    "origen": "A mano: plano horizontal: N = 100 N y no hay fuerza que lo mueva"
+   },
+   {
+    "entrada": {
+     "m": 5,
+     "ang": 36.86989764584402,
+     "mus": 0.5,
+     "muk": 0.25,
+     "g": 10,
+     "l": 8
+    },
+    "esperado": 4,
+    "esperado_detalle": {
+     "px": 30,
+     "normal": 40,
+     "rozamiento": 10,
+     "tiempo": 2,
+     "velocidad": 8
+    },
+    "origen": "A mano: triángulo 3-4-5 (sen 0,6; cos 0,8): 30 N, 40 N, 0,25·40 = 10 N; a = 20/5 = 4; t = 2 s; v = 8 m/s"
+   },
+   {
+    "entrada": {
+     "m": 10,
+     "ang": 45,
+     "mus": 1,
+     "muk": 1,
+     "g": 10,
+     "l": 2
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "px": 70.710678,
+     "normal": 70.710678
+    },
+    "origen": "A mano: caso límite tan 45° = 1 = μs: todavía no desliza"
+   },
+   {
+    "entrada": {
+     "m": 2,
+     "ang": 60,
+     "mus": 0.6,
+     "muk": 0.5,
+     "g": 10,
+     "l": 2
+    },
+    "esperado": 6.160254,
+    "esperado_detalle": {
+     "px": 17.320508,
+     "normal": 10,
+     "rozamiento": 5
+    },
+    "origen": "A mano: 20·√3/2 = 17,320508; N = 20·0,5 = 10; Fr = 5; a = (17,320508 − 5)/2"
+   }
+  ]
+ },
+ "cifras_citables": [
+  0.0,
+  0.2,
+  0.25,
+  0.5,
+  0.6,
+  0.8,
+  0.8058063485061187,
+  1.0,
+  1.106347,
+  1.1063495097571092,
+  2.0,
+  3.0,
+  3.267949,
+  3.2679491924311224,
+  3.6154939869573135,
+  3.615494,
+  4.0,
+  4.9639718121054575,
+  4.999999999999999,
+  5.0,
+  5.000000000000001,
+  6.000000000000001,
+  6.160254,
+  6.1602540378443855,
+  8.0,
+  9.0,
+  9.80665,
+  10.0,
+  10.000000000000002,
+  12.0,
+  17.320508,
+  17.32050807568877,
+  17.320508075688775,
+  20.0,
+  24.0,
+  26.0,
+  26.56505117707799,
+  30.0,
+  30.96375653207352,
+  36.86989764584402,
+  38.659808254090095,
+  39.0,
+  40.0,
+  43.30127018922194,
+  45.0,
+  49.99999999999999,
+  50.0,
+  60.0,
+  69.282032,
+  69.2820323027551,
+  70.710678,
+  70.71067811865474,
+  70.71067811865476,
+  86.60254,
+  86.60254037844388,
+  100.0,
+  251.0,
+  2022.0,
+  2026.0,
+  6755.0,
+  814198.0,
+  30092022.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-26"
+}

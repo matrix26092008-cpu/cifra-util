@@ -1,0 +1,145 @@
+{
+ "calculadora": {
+  "id": "valoracion_acido_base",
+  "descripcion": "Concentración desconocida de un ácido o una base en el punto de equivalencia.",
+  "fuente": "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), materia Química, saberes básicos, «Reacciones ácido-base»: «Reacciones entre ácidos y bases. Concepto de neutralización. Volumetrías ácido-base»",
+  "url_fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Real Decreto 243/2022 (Bachillerato, BOE-A-2022-5521), materia Química, saberes básicos, «Reacciones ácido-base»: «Reacciones entre ácidos y bases. Concepto de neutralización. Volumetrías ácido-base». https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521 (leído el 26/12/2026)."
+  ],
+  "formula": "c_x = c_t · V_t · (coef_x / coef_t) / V_x",
+  "verificado_el": "2026-12-26",
+  "modulo": "valoracion_acido_base",
+  "avisos_obligatorios": [
+   "Tu caso concreto puede variar"
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "acido",
+     "ct": 0.1,
+     "vt": 20,
+     "vx": 25,
+     "na": 1,
+     "nb": 1
+    },
+    "esperado": 0.08,
+    "origen": "0,1·20 = 2 mmol de base; 1:1 → 2 mmol de ácido en 25 mL = 0,08 mol/L",
+    "esperado_detalle": {
+     "mmol_t": 2,
+     "mmol_x": 2
+    }
+   },
+   {
+    "entrada": {
+     "modo": "acido",
+     "ct": 0.2,
+     "vt": 30,
+     "vx": 20,
+     "na": 1,
+     "nb": 2
+    },
+    "esperado": 0.15,
+    "origen": "H2SO4 + 2 NaOH: 6 mmol NaOH → 3 mmol H2SO4; 3/20 = 0,15",
+    "esperado_detalle": {
+     "mmol_t": 6,
+     "mmol_x": 3
+    }
+   },
+   {
+    "entrada": {
+     "modo": "base",
+     "ct": 0.5,
+     "vt": 12,
+     "vx": 10,
+     "na": 1,
+     "nb": 2
+    },
+    "esperado": 1.2,
+    "origen": "H2SO4 valorante: 6 mmol → 12 mmol NaOH; 12/10 = 1,2",
+    "esperado_detalle": {
+     "mmol_x": 12
+    }
+   },
+   {
+    "entrada": {
+     "modo": "base",
+     "ct": 0.1,
+     "vt": 15,
+     "vx": 50,
+     "na": 1,
+     "nb": 1
+    },
+    "esperado": 0.03,
+    "origen": "1,5 mmol / 50 mL = 0,03",
+    "esperado_detalle": {
+     "mmol_x": 1.5
+    }
+   },
+   {
+    "entrada": {
+     "modo": "acido",
+     "ct": 0.3,
+     "vt": 25,
+     "vx": 10,
+     "na": 1,
+     "nb": 3
+    },
+    "esperado": 0.25,
+    "origen": "H3PO4 + 3 NaOH: 7,5 mmol NaOH → 2,5 mmol; 2,5/10 = 0,25",
+    "esperado_detalle": {
+     "mmol_x": 2.5
+    }
+   },
+   {
+    "entrada": {
+     "modo": "acido",
+     "ct": 1,
+     "vt": 10,
+     "vx": 10,
+     "na": 2,
+     "nb": 1
+    },
+    "esperado": 2,
+    "origen": "caso límite 2 ácido : 1 base (2 HCl + Ca(OH)2): 10 mmol de base → 20 mmol de ácido; 20/10 = 2",
+    "esperado_detalle": {
+     "mmol_x": 20
+    }
+   }
+  ]
+ },
+ "cifras_citables": [
+  0.03,
+  0.08,
+  0.1,
+  0.15,
+  0.2,
+  0.25,
+  0.3,
+  0.5,
+  1.0,
+  1.2,
+  1.5,
+  2.0,
+  2.5,
+  3.0,
+  6.0,
+  7.5,
+  10.0,
+  12.0,
+  15.0,
+  20.0,
+  25.0,
+  26.0,
+  30.0,
+  50.0,
+  243.0,
+  2022.0,
+  2026.0,
+  5521.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-26"
+}

@@ -1,0 +1,177 @@
+{
+ "calculadora": {
+  "id": "presion_hidrostatica__fr",
+  "descripcion": "Pression totale dans un liquide au repos et profondeur à partir de la pression.",
+  "fuente": "Ministère de l’Éducation nationale, programme de physique-chimie de première générale (spécialité) : « Dans le cas d’un fluide incompressible au repos, utiliser la relation fournie exprimant la loi fondamentale de la statique des fluides : P2-P1 = ρg(z1-z2) »",
+  "url_fuente": "https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/43/2/spe635_annexe_1063432.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Ministère de l’Éducation nationale, programme de physique-chimie de première générale (spécialité) : « Dans le cas d’un fluide incompressible au repos, utiliser la relation fournie exprimant la loi fondamentale de la statique des fluides : P2-P1 = ρg(z1-z2) ». https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/43/2/spe635_annexe_1063432.pdf (lu le 26/12/2026).",
+   "NIST, CODATA : accélération normale de la pesanteur 9,80665 m/s² (exacte). https://physics.nist.gov/cgi-bin/cuu/Value?gn (lu le 26/12/2026).",
+   "NIST, CODATA : atmosphère normale 101 325 Pa (exacte). https://physics.nist.gov/cgi-bin/cuu/Value?stdatm (lu le 26/12/2026)."
+  ],
+  "formula": "p = p0 + ρ·g·h; h = (p − p0)/(ρ·g)",
+  "verificado_el": "2026-12-26",
+  "modulo": "presion_hidrostatica",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "modo": "p",
+     "rho": 1000,
+     "p0": 101.325,
+     "g": 9.80665,
+     "h": 10
+    },
+    "esperado": 199.3915,
+    "esperado_detalle": {
+     "ph_kpa": 98.0665
+    },
+    "origen": "A mano: 1000·9,80665·10 = 98 066,5 Pa; + 101 325 = 199 391,5 Pa"
+   },
+   {
+    "entrada": {
+     "modo": "p",
+     "rho": 1025,
+     "p0": 101.3,
+     "g": 9.8,
+     "h": 30
+    },
+    "esperado": 402.65,
+    "esperado_detalle": {
+     "ph_kpa": 301.35
+    },
+    "origen": "A mano: 1025·9,8 = 10 045; ·30 = 301 350 Pa; + 101,3 kPa = 402,65 kPa"
+   },
+   {
+    "entrada": {
+     "modo": "p",
+     "rho": 13600,
+     "p0": 0,
+     "g": 9.81,
+     "h": 0.76
+    },
+    "esperado": 101.39616,
+    "esperado_detalle": {
+     "ph_kpa": 101.39616
+    },
+    "origen": "A mano, sin presión exterior: 13 600·9,81 = 133 416; ·0,76 = 101 396,16 Pa"
+   },
+   {
+    "entrada": {
+     "modo": "p",
+     "rho": 1000,
+     "p0": 101.325,
+     "g": 9.80665,
+     "h": 0
+    },
+    "esperado": 101.325,
+    "esperado_detalle": {
+     "ph_kpa": 0
+    },
+    "origen": "Límite: en la superficie (h = 0) solo queda p0"
+   },
+   {
+    "entrada": {
+     "modo": "p",
+     "rho": 800,
+     "p0": 100,
+     "g": 10,
+     "h": 2.5
+    },
+    "esperado": 120,
+    "esperado_detalle": {
+     "ph_kpa": 20
+    },
+    "origen": "A mano: 800·10·2,5 = 20 000 Pa; + 100 kPa = 120 kPa"
+   },
+   {
+    "entrada": {
+     "modo": "h",
+     "rho": 1000,
+     "p0": 100,
+     "g": 10,
+     "p": 200
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "ph_kpa": 100
+    },
+    "origen": "A mano: (200 000 − 100 000)/(1000·10) = 10 m"
+   },
+   {
+    "entrada": {
+     "modo": "h",
+     "rho": 1000,
+     "p0": 101.325,
+     "g": 9.80665,
+     "p": 199.3915
+    },
+    "esperado": 10,
+    "esperado_detalle": {
+     "ph_kpa": 98.0665
+    },
+    "origen": "Inverso del primer ejercicio: 98 066,5/9806,65 = 10 m"
+   },
+   {
+    "entrada": {
+     "modo": "h",
+     "rho": 1000,
+     "p0": 101.325,
+     "g": 9.80665,
+     "p": 101.325
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "ph_kpa": 0
+    },
+    "origen": "Límite: p = p0 da profundidad 0"
+   }
+  ],
+  "calculadora": "presion_hidrostatica",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "cifras_citables": [
+  0.0,
+  0.76,
+  1.0,
+  2.0,
+  2.5,
+  9.8,
+  9.80665,
+  9.81,
+  10.0,
+  12.0,
+  20.0,
+  22.0,
+  26.0,
+  30.0,
+  43.0,
+  98.0665,
+  100.0,
+  101.0,
+  101.3,
+  101.325,
+  101.39616,
+  101.39616000000001,
+  120.0,
+  199.3915,
+  200.0,
+  301.35,
+  325.0,
+  402.65,
+  402.65000000000003,
+  800.0,
+  1000.0,
+  1025.0,
+  2019.0,
+  2026.0,
+  13600.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-26"
+}

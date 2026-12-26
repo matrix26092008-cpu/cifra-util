@@ -1,0 +1,181 @@
+{
+ "calculadora": {
+  "id": "conversor_bases_numericas__fr",
+  "descripcion": "Convertit un entier entre les bases 2, 8, 10 et 16 en détaillant les étapes.",
+  "fuente": "Programme de NSI de première (BO spécial n° 1 du 22/1/2019) : « Écriture d'un entier positif dans une base b ⩾ 2 » ; « Passer de la représentation d'une base dans une autre »",
+  "url_fuente": "https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/26/8/spe633_annexe_1063268.pdf",
+  "tipo_fuente": "oficial",
+  "referencias": [
+   "Ministère de l'Éducation nationale, programme de numérique et sciences informatiques de première générale (BO spécial n° 1 du 22 janvier 2019, PDF ouvert le 26/12/2026), « Représentation des données : types et valeurs de base » : « Écriture d'un entier positif dans une base b ⩾ 2 », capacité « Passer de la représentation d'une base dans une autre », commentaire « Les bases 2, 10 et 16 sont privilégiées ». https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/26/8/spe633_annexe_1063268.pdf. La base 8 entre dans « une base b ⩾ 2 » sans être citée."
+  ],
+  "formula": "valeur = Σ chiffre · base^rang ; changement de base par divisions successives, restes lus du dernier au premier ; bases 2, 8, 10 et 16 ; entiers de 0 à 4 294 967 295",
+  "verificado_el": "2026-12-26",
+  "modulo": "conversor_bases_numericas",
+  "avisos_obligatorios": [
+   "Votre situation personnelle peut différer."
+  ],
+  "casos_prueba": [
+   {
+    "entrada": {
+     "numero": "1101",
+     "origen": "2",
+     "destino": "10"
+    },
+    "esperado": 13,
+    "esperado_detalle": {
+     "binario": "1101",
+     "octal": "15",
+     "hexadecimal": "D"
+    },
+    "origen": "A mano: 1·8 + 1·4 + 0·2 + 1·1 = 13; en octal 1·8 + 5 = 15; en hexadecimal 13 = D"
+   },
+   {
+    "entrada": {
+     "numero": "156",
+     "origen": "10",
+     "destino": "2"
+    },
+    "esperado": 156,
+    "esperado_detalle": {
+     "binario": "10011100",
+     "octal": "234",
+     "hexadecimal": "9C"
+    },
+    "origen": "A mano: 156 = 128 + 16 + 8 + 4 = 10011100₂; 2·64 + 3·8 + 4 = 156; 9·16 + 12 = 156"
+   },
+   {
+    "entrada": {
+     "numero": "FF",
+     "origen": "16",
+     "destino": "2"
+    },
+    "esperado": 255,
+    "esperado_detalle": {
+     "binario": "11111111",
+     "octal": "377",
+     "hexadecimal": "FF"
+    },
+    "origen": "A mano: 15·16 + 15 = 255 = 2⁸ − 1 (ocho unos); 3·64 + 7·8 + 7 = 255"
+   },
+   {
+    "entrada": {
+     "numero": "755",
+     "origen": "8",
+     "destino": "16"
+    },
+    "esperado": 493,
+    "esperado_detalle": {
+     "binario": "111101101",
+     "octal": "755",
+     "hexadecimal": "1ED"
+    },
+    "origen": "A mano: 7·64 + 5·8 + 5 = 493; 1·256 + 14·16 + 13 = 493; cada cifra octal son tres bits: 111 101 101"
+   },
+   {
+    "entrada": {
+     "numero": "2a",
+     "origen": "16",
+     "destino": "10"
+    },
+    "esperado": 42,
+    "esperado_detalle": {
+     "binario": "101010",
+     "octal": "52",
+     "hexadecimal": "2A"
+    },
+    "origen": "A mano: 2·16 + 10 = 42 = 32 + 8 + 2; 5·8 + 2 = 42"
+   },
+   {
+    "entrada": {
+     "numero": "0",
+     "origen": "10",
+     "destino": "2"
+    },
+    "esperado": 0,
+    "esperado_detalle": {
+     "binario": "0",
+     "octal": "0",
+     "hexadecimal": "0"
+    },
+    "origen": "Caso límite: el cero se escribe 0 en todas las bases"
+   },
+   {
+    "entrada": {
+     "numero": "4294967295",
+     "origen": "10",
+     "destino": "16"
+    },
+    "esperado": 4294967295,
+    "esperado_detalle": {
+     "binario": "11111111111111111111111111111111",
+     "octal": "37777777777",
+     "hexadecimal": "FFFFFFFF"
+    },
+    "origen": "Caso límite, máximo admitido 2³² − 1: 32 unos, ocho F y 37777777777₈ (3·8¹⁰ + diez sietes)"
+   }
+  ],
+  "calculadora": "conversor_bases_numericas",
+  "idioma": "fr",
+  "pais": "FR"
+ },
+ "cifras_citables": [
+  0.0,
+  1.0,
+  2.0,
+  3.0,
+  4.0,
+  5.0,
+  6.0,
+  7.0,
+  8.0,
+  9.0,
+  10.0,
+  12.0,
+  13.0,
+  14.0,
+  15.0,
+  16.0,
+  19.0,
+  22.0,
+  26.0,
+  30.0,
+  31.0,
+  32.0,
+  39.0,
+  40.0,
+  42.0,
+  50.0,
+  63.0,
+  78.0,
+  90.0,
+  100.0,
+  127.0,
+  156.0,
+  200.0,
+  240.0,
+  255.0,
+  294.0,
+  295.0,
+  448.0,
+  493.0,
+  967.0,
+  2019.0,
+  2026.0,
+  4095.0,
+  7000.0,
+  60000.0,
+  65535.0,
+  900000.0,
+  1048575.0,
+  4000000.0,
+  16777215.0,
+  90000000.0,
+  200000000.0,
+  268435455.0,
+  4000000000.0,
+  4294967295.0
+ ],
+ "periodo_datos": null,
+ "ficha": null,
+ "actualizado": "2026-12-26"
+}
